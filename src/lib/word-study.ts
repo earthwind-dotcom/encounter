@@ -2,7 +2,7 @@ import 'server-only';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { BOOK_CODES, BOOK_NAMES, isNewTestament } from './bible-books';
-import { parseStrong } from './word-segments';
+import { parseStrong, segmentVerse } from './word-segments';
 
 /**
  * Word study over open data, built by scripts/build-word-study.mts (sources and licenses in
@@ -104,4 +104,68 @@ export function getOccurrences(strong: string, { offset = 0, limit = 50 } = {}):
   const id = parseStrong(strong);
   const keys = id ? load<Record<string, number[]>>(`concordance/${id.lang}.json`)?.[id.n] ?? [] : [];
   return { total: keys.length, refs: keys.slice(offset, offset + limit).map(decode) };
+}
+
+// ---------------------------------------------------------------- reader and panel shapes
+
+/** One original word, as the reader's panel shows it. */
+export interface ReaderWord {
+  english: string;
+  strong: string | null;
+  original: string;
+  translit: string;
+  parsing: string;
+}
+
+export interface ReaderVerse {
+  chapter: number;
+  verse: number;
+  /** The verse cut into runs; `w` lists indexes into `words` for a tappable run. */
+  segments: { t: string; w?: number[] }[];
+  words: ReaderWord[];
+}
+
+/** A passage ready for the tap-a-word reader, from a parsed reference. */
+export function getReaderVerses(ref: { book: string; from: [number, number]; to: [number, number] }, max = 80): ReaderVerse[] {
+  const out: ReaderVerse[] = [];
+  const text = load<Record<string, Record<string, string>>>(`bsb/${ref.book}.json`);
+  if (!text) return out;
+  for (let c = ref.from[0]; c <= ref.to[0] && out.length < max; c++) {
+    const chapter = text[c];
+    if (!chapter) break;
+    const first = c === ref.from[0] ? ref.from[1] : 1;
+    const last = c === ref.to[0] ? ref.to[1] : Math.max(...Object.keys(chapter).map(Number));
+    for (let v = first; v <= last && out.length < max; v++) {
+      const sv = getStudyVerse(ref.book, c, v);
+      if (!sv) continue;
+      out.push({
+        chapter: c,
+        verse: v,
+        segments: segmentVerse(sv.text, sv.words).map((s) => (s.words.length ? { t: s.text, w: s.words } : { t: s.text })),
+        words: sv.words.map(({ english, strong, original, translit, parsing }) => ({ english, strong, original, translit, parsing })),
+      });
+    }
+  }
+  return out;
+}
+
+export interface WordUse extends Occurrence {
+  text: string;
+  /** English spans in `text` that render this word. */
+  marks: [number, number][];
+}
+
+/** Verses that use a word, each with its text and the English that renders the word marked. */
+export function getWordUses(strong: string, { book, offset = 0, limit = 20 }: { book?: string; offset?: number; limit?: number } = {}) {
+  const id = parseStrong(strong);
+  const all = id ? load<Record<string, number[]>>(`concordance/${id.lang}.json`)?.[id.n] ?? [] : [];
+  const keys = book ? all.filter((k) => BOOK_CODES[Math.floor(k / 1e6) - 1] === book) : all;
+  const norm = id ? `${id.lang === 'greek' ? 'G' : 'H'}${id.n}` : '';
+  const uses: WordUse[] = keys.slice(offset, offset + limit).map((k) => {
+    const o = decode(k);
+    const sv = getStudyVerse(o.book, o.chapter, o.verse);
+    const marks = (sv?.words ?? []).filter((w) => w.strong === norm && w.start >= 0).map((w) => [w.start, w.end] as [number, number]);
+    return { ...o, text: sv?.text ?? '', marks: [...new Map(marks.map((m) => [m.join(':'), m])).values()] };
+  });
+  return { total: keys.length, all: all.length, uses };
 }

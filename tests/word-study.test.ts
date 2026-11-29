@@ -2,8 +2,10 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BOOK_CODES } from '@/lib/bible-books';
-import { parseStrong, segmentVerse } from '@/lib/word-segments';
-import { getLexiconEntry, getOccurrences, getStudyVerse } from '@/lib/word-study';
+import { formatGloss, parseStrong, segmentVerse } from '@/lib/word-segments';
+import { getLexiconEntry, getOccurrences, getReaderVerses, getStudyVerse, getWordUses } from '@/lib/word-study';
+import { appendLine, SUGGESTED_PASSAGES } from '@/lib/notebook';
+import { getLessons } from '@/lib/study';
 
 const DIR = path.join(process.cwd(), 'content/bible');
 const json = (rel: string) => JSON.parse(readFileSync(path.join(DIR, rel), 'utf8'));
@@ -92,11 +94,43 @@ describe('word-study lookups', () => {
     expect(segs.find((s) => s.text === 'ahead of You')!.words).toHaveLength(3);
     expect(parseStrong('h0430')).toEqual({ lang: 'hebrew', n: 430 });
     expect(parseStrong('X12')).toBeNull();
+    expect(formatGloss('to release: leave', ['to release: forgive'])).toBe('to release (leave, forgive)');
+    expect(formatGloss('kindness', ['shame'])).toBe('kindness; shame');
   });
   it('every session passage exists in the BSB too', async () => {
     const { getSessions } = await import('@/lib/content');
     const { parseRefs } = await import('@/lib/bible');
     for (const s of getSessions('en'))
       for (const r of parseRefs(s.passage)) expect(getStudyVerse(r.book, r.from[0], r.from[1]), r.label).not.toBeNull();
+  });
+});
+
+describe('the tap-a-word reader', () => {
+  it('builds a passage whose runs rebuild each verse, with the repeats findable', async () => {
+    const { parseRefs } = await import('@/lib/bible');
+    const verses = getReaderVerses(parseRefs('Mark 2:1–12')[0]);
+    expect(verses).toHaveLength(12);
+    for (const v of verses) expect(v.segments.map((s) => s.t).join('')).toBe(getStudyVerse('MRK', v.chapter, v.verse)!.text);
+    // "Forgive" (G863) comes back four times in the worked example, the point lesson 7 makes.
+    const forgive = verses.filter((v) => v.words.some((w) => w.strong === 'G863')).map((v) => v.verse);
+    expect(forgive).toEqual([5, 7, 9, 10]);
+  });
+  it('opens every suggested notebook passage', async () => {
+    const { parseRefs } = await import('@/lib/bible');
+    for (const p of SUGGESTED_PASSAGES) expect(getReaderVerses(parseRefs(p.ref)[0]).length, p.ref).toBeGreaterThan(3);
+  });
+  it('lists uses with the English marked, and narrows to one book', () => {
+    const all = getWordUses('G863', { limit: 5 });
+    expect(all.total).toBeGreaterThan(100);
+    for (const u of all.uses) for (const [s, e] of u.marks) expect(u.text.slice(s, e)).toMatch(/\S/);
+    const mark = getWordUses('G863', { book: 'MRK', limit: 100 });
+    expect(mark.total).toBeLessThan(all.total);
+    expect(mark.uses.every((u) => u.book === 'MRK')).toBe(true);
+    expect(mark.uses.some((u) => u.chapter === 1 && u.verse === 18)).toBe(true); // "left their nets"
+  });
+  it('saves into the lesson 8 short word study, after what is already written', () => {
+    expect(getLessons().find((l) => l.n === 8)!.notebook.some((f) => f.id === 'word-short')).toBe(true);
+    expect(appendLine('', '  first ')).toBe('first');
+    expect(appendLine('mine\n\n', 'next')).toBe('mine\n\nnext');
   });
 });

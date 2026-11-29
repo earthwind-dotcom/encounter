@@ -30,6 +30,7 @@ You don't need to know Greek or Hebrew for this. Free tools now do what used to 
 
 ## Tools (all free)
 
+- **Right here.** Switch the passage above to **Word study** and tap any word. You'll see the original word, its number, its range of meaning, and every verse that uses it, with your own book first if you want. **Save to my notebook** drops the basics into your word study below. For any other passage, use [Word study](/study/words).
 - **STEPBible** (stepbible.org), made by Tyndale House in Cambridge. Tap any word in a passage to see the original word, its basic meaning, and every place it's used. The best single free tool.
 - **Blue Letter Bible** (blueletterbible.org). Tap "Interlinear" next to a verse. Shows each original word with its number and a list of where it occurs.
 - **Bible Hub** (biblehub.com). Its interlinear and concordance pages work the same way.
@@ -42,9 +43,9 @@ The standard printed dictionaries scholars use (Bauer's Greek lexicon, often cal
 
 Use this for any word you need to understand. About 45 minutes.
 
-1. **Find the original word.** Open your verse in STEPBible or Blue Letter Bible and tap the English word. Note the original word, how it's spelled in English letters, and its number.
+1. **Find the original word.** Open your verse in word study (above, or in STEPBible) and tap the English word. Note the original word, how it's spelled in English letters, and its number.
 2. **Find its range.** Read the definition. Write down the main meanings it lists, not just the first one.
-3. **See it used.** Open the list of every place it occurs. Read ten or so, especially in your own book. Notice the different ways it's used.
+3. **See it used.** Open the list of every place it occurs. Start with "In Mark" (or your own book). Read ten or so, especially in your own book. Notice the different ways it's used.
 4. **Decide what it means here.** Which meaning fits your passage, and why? Write a short paragraph.
 
 ## How to do it: the long version

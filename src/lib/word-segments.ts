@@ -39,3 +39,15 @@ export function parseStrong(id: string): { lang: 'greek' | 'hebrew'; n: number }
   if (!m || +m[2] === 0) return null;
   return { lang: m[1].toUpperCase() === 'G' ? 'greek' : 'hebrew', n: +m[2] };
 }
+
+/**
+ * STEPBible glosses for a word with several senses repeat a head: "to release: leave",
+ * "to release: forgive". Folds them into "to release (leave, forgive)". Otherwise joins with "; ".
+ */
+export function formatGloss(gloss: string, senses: string[] = []): string {
+  const all = [gloss, ...senses].filter(Boolean);
+  const heads = all.map((g) => g.split(/:\s*/));
+  const head = heads[0]?.length === 2 ? heads[0][0] : null;
+  if (head && heads.every((h) => h.length === 2 && h[0] === head)) return `${head} (${heads.map((h) => h[1]).join(', ')})`;
+  return all.join('; ');
+}

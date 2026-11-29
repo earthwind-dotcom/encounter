@@ -190,17 +190,28 @@ flush();
 
 // ---------------------------------------------------------------- STEPBible lexicons
 interface Entry { lemma: string; translit: string; gloss: string; senses?: string[]; def: string }
+// Extended Strong's splits one classic number into variants (H7462 is a place name, "to pasture",
+// "to accompany"...). The BSB tags the classic number, so the entry leads with the best plain
+// sense: a direct entry ("H7462B =") before "a Name of" / "a Part of" rows, and a common word
+// before a proper name (morph "N:..."). Other common-word variants become senses.
+interface Row { lemma: string; translit: string; gloss: string; def: string; rank: number; name: boolean }
 function lexicon(file: string, prefix: 'G' | 'H') {
-  const out: Record<string, Entry> = {};
+  const rows: Record<string, Row[]> = {};
   for (const line of readFileSync(path.join(SRC, file), 'utf8').normalize('NFC').split(/\r?\n/)) {
     const f = line.split('\t');
     const m = f[0]?.match(new RegExp(`^${prefix}(\\d{4,5})[a-zA-Z]?$`));
     if (!m || f.length < 7) continue;
     const n = String(Number(m[1]));
-    const gloss = f[6].trim();
-    const e = out[n];
-    if (!e) out[n] = { lemma: f[3].trim(), translit: f[4].trim(), gloss, def: sanitize(f[7] ?? '') };
-    else if (gloss && gloss !== e.gloss && !e.senses?.includes(gloss)) (e.senses ??= []).push(gloss);
+    const relation = (f[1] ?? '').replace(/^\S+\s*=\s*/, '').trim();
+    const name = /^N:/.test(f[5]?.trim() ?? '');
+    const rank = (relation === '' || relation.startsWith('a Meaning of') || relation.startsWith('a Spelling of') ? 0 : 2) + (name ? 1 : 0);
+    (rows[n] ??= []).push({ lemma: f[3].trim(), translit: f[4].trim(), gloss: f[6].trim(), def: sanitize(f[7] ?? ''), rank, name });
+  }
+  const out: Record<string, Entry> = {};
+  for (const [n, list] of Object.entries(rows)) {
+    const best = [...list].sort((a, b) => a.rank - b.rank)[0];
+    const senses = [...new Set(list.filter((r) => r !== best && r.rank === 0 && r.gloss && r.gloss !== best.gloss).map((r) => r.gloss))];
+    out[n] = { lemma: best.lemma, translit: best.translit, gloss: best.gloss, def: best.def || list.find((r) => r.def)?.def || '', ...(senses.length ? { senses } : {}) };
   }
   return out;
 }

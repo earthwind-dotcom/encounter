@@ -9,18 +9,18 @@ import { completedKeys } from '@/lib/learner';
 import { getDb } from '@/lib/db';
 import { EXAMPLE_PASSAGE, getLesson, getLessons, lessonKey, STUDY_PARTS, studyModules } from '@/lib/study';
 import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
-import { getPassage, parseRefs } from '@/lib/bible';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
 import { ReadingProgress } from '@/components/reading';
 import { CourseOutline } from '@/components/lms/course-outline';
 import { LessonSteps } from '@/components/lms/lesson-steps';
 import { LessonComplete } from '@/components/lms/lesson-complete';
-import { PassageReader } from '@/components/lms/passage-reader';
+import { WordReader } from '@/components/word-study/word-reader';
 import { PrintButton } from '@/components/lms/print-button';
 import { NotebookFields } from '@/components/notebook/notebook-fields';
 import { PassagePicker } from '@/components/notebook/passage-picker';
 import { STUDY_COPY as C } from '../copy';
+import { readerLabels, readerPassage } from '../word-reader-data';
 
 export function generateStaticParams() {
   return getLessons().map((l) => ({ n: String(l.n) }));
@@ -32,10 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
   return l ? { title: `${pick(C.lesson, lang)} ${l.n}: ${l.title} · ${pick(C.course, lang)}`, description: l.question } : {};
 }
 
-const verses = (ref: string) => {
-  const r = parseRefs(ref)[0];
-  return r ? getPassage(r, 80) : [];
-};
+/** The lessons about words open the passage in word-study mode. */
+const WORD_LESSONS = new Set([7, 8]);
 
 export default async function LessonPage({ params }: { params: Promise<{ n: string }> }) {
   const n = Number((await params).n);
@@ -62,9 +60,9 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   if (l.notebook.length) toc.push({ id: 'notebook', text: pick(C.yourNotebook, lang) });
 
   const passages = [
-    { label: `${EXAMPLE_PASSAGE} · ${pick(C.example, lang)}`, verses: verses(EXAMPLE_PASSAGE) },
-    ...(study && study.passage !== EXAMPLE_PASSAGE ? [{ label: `${study.passage} · ${pick(C.yours, lang)}`, verses: verses(study.passage) }] : []),
-  ].filter((p) => p.verses.length);
+    readerPassage(EXAMPLE_PASSAGE, `${EXAMPLE_PASSAGE} · ${pick(C.example, lang)}`),
+    study && study.passage !== EXAMPLE_PASSAGE ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`) : null,
+  ].filter((p) => p !== null);
 
   return (
     <article className="shell pb-28 pt-8 lg:pb-10" lang={textLang}>
@@ -116,9 +114,13 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             <p className="relative mt-3 max-w-[30ch] text-[clamp(1.4rem,1.1rem+1.2vw,2rem)] italic leading-[1.2] tracking-[-.01em]">{l.question}</p>
           </div>
 
-          <PassageReader
+          <WordReader
             passages={passages}
-            labels={{ title: pick(C.readText, lang), translation: 'World English Bible', readAll: pick(C.readAll, lang), fold: pick(C.fold, lang) }}
+            labels={readerLabels(lang, { title: pick(C.readText, lang), readAll: pick(C.readAll, lang), fold: pick(C.fold, lang) })}
+            defaultMode={WORD_LESSONS.has(n) ? 'study' : 'read'}
+            studyId={study?.id ?? null}
+            startHref="/study/notebook"
+            textLang={textLang}
           />
 
           <LessonSteps steps={toc} label={pick(C.inThisLesson, lang)} />

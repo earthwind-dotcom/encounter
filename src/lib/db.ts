@@ -15,7 +15,11 @@ export interface Db {
   exec(sql: string): Promise<void>;
 }
 
-let dbPromise: Promise<Db> | null = null;
+// One connection per process. Next can load this module more than once (pages and route handlers
+// are bundled separately), and two PGlite instances on one folder don't see each other's writes,
+// so locally an API route couldn't see a session made by a page. Keep it on globalThis.
+const g = globalThis as unknown as { __encounterDb?: Promise<Db> | null };
+let dbPromise: Promise<Db> | null = g.__encounterDb ?? null;
 
 async function connect(): Promise<Db> {
   const url = process.env.DATABASE_URL;
@@ -57,8 +61,10 @@ export function getDb(): Promise<Db> {
       await migrate(db);
       return db;
     });
+    g.__encounterDb = dbPromise;
     dbPromise.catch(() => {
       dbPromise = null;
+      g.__encounterDb = null;
     });
   }
   return dbPromise;
