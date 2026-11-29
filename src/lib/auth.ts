@@ -3,7 +3,8 @@ import { promisify } from 'node:util';
 import type { Db } from './db';
 
 /**
- * Accounts and sessions, with no third-party auth service.
+ * Accounts and sessions, with no third-party auth service. Sign in with Google (optional) is
+ * plain OpenID Connect in google.ts and lands in the same sessions; see `resolveGoogleSignIn`.
  *
  * - Passwords: scrypt with a per-user salt, compared in constant time.
  * - Sessions: a random 256-bit token in an httpOnly cookie. The database stores only its
@@ -207,4 +208,85 @@ export async function redeemPasswordReset(db: Db, token: string, newPassword: st
   await db.query('UPDATE users SET password_hash = $1 WHERE id = $2', [await hashPassword(newPassword), userId]);
   await db.query('DELETE FROM sessions WHERE user_id = $1', [userId]);
   return userId;
+}
+
+// ---------- Sign in with Google ----------
+
+export interface GoogleProfile {
+  sub: string;
+  email: string;
+  emailVerified: boolean;
+  name: string;
+  /** From google.ts `googleIsAuthoritative`: Google vouches the person owns this address today. */
+  authoritative: boolean;
+}
+
+export type GoogleOutcome = { userId: number; created: boolean } | { error: 'email_exists' | 'linked_elsewhere' | 'unverified' };
+
+/**
+ * Decides who a Google sign-in is. In order:
+ * 1. The Google account is already linked: that account (or, if someone else is signed in and it
+ *    belongs to a different account, refuse).
+ * 2. Someone is signed in (connecting from their page): link it to them.
+ * 3. An account already has this email: link only when Google is authoritative for the address
+ *    (Gmail or Workspace). Otherwise the person signs in with their password and connects Google
+ *    from their page, so an old address on someone else's Google account can't take an account over.
+ * 4. Nobody: a new account, with no password, if Google has verified the email.
+ */
+export async function resolveGoogleSignIn(
+  db: Db,
+  p: GoogleProfile,
+  { currentUserId = null, lang = 'en' }: { currentUserId?: number | null; lang?: User['lang'] } = {},
+): Promise<GoogleOutcome> {
+  const email = normalizeEmail(p.email);
+  const linked = await db.query<{ user_id: number }>("SELECT user_id FROM identities WHERE provider = 'google' AND subject = $1", [p.sub]);
+  if (linked[0]) {
+    const userId = linked[0].user_id;
+    if (currentUserId !== null && currentUserId !== userId) return { error: 'linked_elsewhere' };
+    await db.query("UPDATE identities SET email = $1 WHERE provider = 'google' AND subject = $2", [email, p.sub]);
+    await db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [userId]);
+    return { userId, created: false };
+  }
+
+  const link = async (userId: number) => {
+    // Replaces an earlier Google account on the same Encounter account, if any.
+    await db.query("DELETE FROM identities WHERE provider = 'google' AND user_id = $1", [userId]);
+    await db.query("INSERT INTO identities (provider, subject, user_id, email) VALUES ('google', $1, $2, $3)", [p.sub, userId, email]);
+    await db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [userId]);
+  };
+
+  if (currentUserId !== null) {
+    await link(currentUserId);
+    return { userId: currentUserId, created: false };
+  }
+
+  const existing = await findUserByEmail(db, email);
+  if (existing) {
+    if (!p.authoritative) return { error: 'email_exists' };
+    await link(existing.id);
+    return { userId: existing.id, created: false };
+  }
+
+  if (!p.emailVerified) return { error: 'unverified' };
+  const rows = await db.query<{ id: number }>(
+    'INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, NULL, $3, $4) RETURNING id',
+    [email, p.name.trim() || email.split('@')[0], lang, await defaultRole(db, email)],
+  );
+  await link(rows[0].id);
+  return { userId: rows[0].id, created: true };
+}
+
+/** How a person can sign in, for their account page. */
+export async function signInMethods(db: Db, userId: number): Promise<{ hasPassword: boolean; googleEmail: string | null }> {
+  const [u] = await db.query<{ has_password: boolean }>('SELECT password_hash IS NOT NULL AS has_password FROM users WHERE id = $1', [userId]);
+  const [g] = await db.query<{ email: string }>("SELECT email FROM identities WHERE provider = 'google' AND user_id = $1", [userId]);
+  return { hasPassword: !!u?.has_password, googleEmail: g?.email ?? null };
+}
+
+/** Disconnects Google, but never the last way in: an account without a password keeps it. */
+export async function unlinkGoogle(db: Db, userId: number): Promise<boolean> {
+  const { hasPassword } = await signInMethods(db, userId);
+  if (!hasPassword) return false;
+  await db.query("DELETE FROM identities WHERE provider = 'google' AND user_id = $1", [userId]);
+  return true;
 }

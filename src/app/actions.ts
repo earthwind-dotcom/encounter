@@ -16,6 +16,7 @@ import {
   findUserByEmail,
   normalizeEmail,
   throttle,
+  unlinkGoogle,
 } from '@/lib/auth';
 import { getCurrentUser } from '@/lib/session';
 import { LANG_COOKIE, isLang } from '@/lib/i18n';
@@ -127,6 +128,14 @@ export async function signOut() {
   await deleteSession(await getDb(), jar.get(SESSION_COOKIE)?.value);
   jar.delete(SESSION_COOKIE);
   redirect('/');
+}
+
+/** Disconnects Google from the signed-in account. Refused (silently) if it's their only way in. */
+export async function unlinkGoogleAction() {
+  const user = await getCurrentUser();
+  if (!user) redirect('/signin');
+  await unlinkGoogle(await getDb(), user.id);
+  revalidatePath('/account');
 }
 
 /** Deletes the account and everything attached to it. Conversation requests are unlinked, not kept against the person. */

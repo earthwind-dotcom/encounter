@@ -144,4 +144,23 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       );
     `,
   },
+  {
+    id: 8,
+    name: 'sign in with Google: linked identities, and accounts that may have no password',
+    sql: `
+      -- An account made with Google has no password until the person sets one (via /forgot).
+      ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL;
+      -- One row per outside sign-in linked to an account. Matched on the provider's stable
+      -- subject id, never on email alone. email is what the provider last reported, for display.
+      CREATE TABLE IF NOT EXISTS identities (
+        provider   text NOT NULL CHECK (provider IN ('google')),
+        subject    text NOT NULL,
+        user_id    integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        email      text NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (provider, subject),
+        UNIQUE (user_id, provider)
+      );
+    `,
+  },
 ];

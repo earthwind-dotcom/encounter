@@ -34,6 +34,12 @@ const COPY = {
   a3: { en: 'Private to you. Facilitators and admins can’t read them in the app.', es: 'Son solo tuyas. Ni los facilitadores ni los administradores pueden leerlas en la aplicación.', pt: 'São só suas. Facilitadores e administradores não podem lê-las no aplicativo.' },
   a4b: { en: 'Where you are with following Jesus', es: 'Dónde estás en cuanto a seguir a Jesús', pt: 'Onde você está em relação a seguir Jesus' },
   a4: { en: ', only if you choose to say. It’s for you, not a scoreboard.', es: ', solo si decides decirlo. Es para ti, no es un marcador.', pt: ', só se você quiser dizer. É para você, não um placar.' },
+  a5b: { en: 'If you sign in with Google:', es: 'Si entras con Google:', pt: 'Se você entrar com o Google:' },
+  a5: {
+    en: 'Google tells us your name, your email and an ID number for your Google account, so we know it’s you next time. We ask for nothing else. We never see your Google password, contacts, files or anything in your Google account, and Google isn’t told what you read here. You can disconnect it from your page.',
+    es: 'Google nos da tu nombre, tu correo y un número que identifica tu cuenta de Google, para reconocerte la próxima vez. No pedimos nada más. Nunca vemos tu contraseña de Google, tus contactos, tus archivos ni nada de tu cuenta de Google, y Google no se entera de lo que lees aquí. Puedes desconectarlo desde tu página.',
+    pt: 'O Google nos informa seu nome, seu e-mail e um número que identifica sua conta do Google, para reconhecermos você da próxima vez. Não pedimos mais nada. Nunca vemos sua senha do Google, seus contatos, seus arquivos nem nada da sua conta do Google, e o Google não fica sabendo o que você lê aqui. Você pode desconectá-lo pela sua página.',
+  },
   group: { en: 'If you join a group', es: 'Si te unes a un grupo', pt: 'Se você entrar em um grupo' },
   groupP: {
     en: 'The group’s facilitator can see your name and which course sessions you’ve marked done. Not your notes, and not your answer to where you are with following Jesus. You can leave a group at any time from your page.',
@@ -48,9 +54,9 @@ const COPY = {
   },
   cookies: { en: 'Cookies', es: 'Cookies', pt: 'Cookies' },
   cookiesP: {
-    en: 'One to keep you signed in, one to remember your language. Your light or dark choice stays in your own browser.',
-    es: 'Una para mantener tu sesión abierta y otra para recordar tu idioma. Tu elección de modo claro u oscuro se queda en tu propio navegador.',
-    pt: 'Um para manter você conectado e outro para lembrar seu idioma. Sua escolha de modo claro ou escuro fica no seu próprio navegador.',
+    en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started. Your light or dark choice stays in your own browser.',
+    es: 'Una para mantener tu sesión abierta y otra para recordar tu idioma. Si entras con Google, otra dura diez minutos, solo para asegurar que la entrada que regresa es la que tú empezaste. Tu elección de modo claro u oscuro se queda en tu propio navegador.',
+    pt: 'Um para manter você conectado e outro para lembrar seu idioma. Se você entrar com o Google, mais um dura dez minutos, só para garantir que a entrada que volta é a que você começou. Sua escolha de modo claro ou escuro fica no seu próprio navegador.',
   },
   deleting: { en: 'Deleting everything', es: 'Borrar todo', pt: 'Apagar tudo' },
   del1: { en: 'You can delete your account from', es: 'Puedes borrar tu cuenta desde', pt: 'Você pode excluir sua conta pela' },
@@ -78,6 +84,7 @@ export default async function Privacy() {
             <li><strong>{c('a2b')}</strong>{c('a2')}</li>
             <li><strong>{c('a3b')}</strong> {c('a3')}</li>
             <li><strong>{c('a4b')}</strong>{c('a4')}</li>
+            <li><strong>{c('a5b')}</strong> {c('a5')}</li>
           </ul>
           <h2>{c('group')}</h2>
           <p>{c('groupP')}</p>
