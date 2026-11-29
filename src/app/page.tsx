@@ -12,6 +12,7 @@ import { canOpen, withLocks } from '@/lib/access';
 import { FreeAccountTag } from '@/components/member-gate';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
+import { MemberHome } from '@/components/home/member-home';
 
 const copy = {
   heroTitle: {
@@ -69,6 +70,9 @@ const copy = {
 
 export default async function Home() {
   const lang = await getLang();
+  // Members get their own home: where they left off, their notebook, their tools.
+  const member = await getCurrentUser();
+  if (member) return <MemberHome user={member} lang={lang} />;
   const c = (k: keyof typeof copy) => pick(copy[k], lang);
   const all = getQuestions(lang);
   const questions = all.slice(0, 6);

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpen, BookOpenText, CornerDownLeft, GraduationCap, HelpCircle, Info, Languages, Library, Loader2, LockKeyhole, MessageCircle, NotebookPen, Search, User, Users, WifiOff } from 'lucide-react';
+import { ArrowRight, BookOpen, BookOpenText, CornerDownLeft, GraduationCap, HelpCircle, Home, Info, Languages, Library, Loader2, LockKeyhole, MessageCircle, NotebookPen, Search, User, Users, WifiOff } from 'lucide-react';
 import { canOpen } from '@/lib/access';
 import { pick, type Lang } from '@/lib/i18n';
 
@@ -100,6 +100,7 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
   }, [q]);
 
   const icons: Record<string, React.ReactNode> = {
+    '/': <Home size={16} />,
     '/questions': <HelpCircle size={16} />,
     '/course': <GraduationCap size={16} />,
     '/library': <Library size={16} />,

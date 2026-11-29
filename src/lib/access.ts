@@ -59,7 +59,7 @@ export const isPublic = (href: string) => gateFor(href) === null;
 export const canOpen = (href: string, signedIn: boolean) => signedIn || isPublic(href);
 
 /** A `next` value that can only point back into this site. */
-export function safeNext(next: string | undefined | null, fallback = '/account'): string {
+export function safeNext(next: string | undefined | null, fallback = '/'): string {
   if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return fallback;
   return next;
 }

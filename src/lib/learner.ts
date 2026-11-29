@@ -2,6 +2,7 @@ import 'server-only';
 import { getDb } from './db';
 import { getCurrentUser } from './session';
 import { t, type Lang } from './i18n';
+import { recordVisit } from './last-visited';
 
 /** Everything a page needs to render LearnerTools for one item. */
 export async function learnerState(itemKey: string, lang: Lang) {
@@ -39,4 +40,16 @@ export async function learnerState(itemKey: string, lang: Lang) {
 export async function completedKeys(userId: number): Promise<Set<string>> {
   const rows = await (await getDb()).query<{ item_key: string }>('SELECT item_key FROM progress WHERE user_id = $1', [userId]);
   return new Set(rows.map((r) => r.item_key));
+}
+
+/**
+ * Remembers that a member opened this lesson or article, for "Pick up where you left off".
+ * Never lets a failed write break the page they are reading.
+ */
+export async function noteVisit(userId: number, itemKey: string): Promise<void> {
+  try {
+    await recordVisit(await getDb(), userId, itemKey);
+  } catch (err) {
+    console.error('last-visited: could not record', err);
+  }
 }

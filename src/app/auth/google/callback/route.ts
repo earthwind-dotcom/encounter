@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     return res;
   };
   const fail = (code: GoogleError) => {
-    const back = current ? '/account' : `/signin?next=${encodeURIComponent(flow?.next ?? '/account')}`;
+    const back = current ? '/account' : `/signin?next=${encodeURIComponent(flow?.next ?? '/')}`;
     return finish(`${back}${back.includes('?') ? '&' : '?'}google=${code}`);
   };
 

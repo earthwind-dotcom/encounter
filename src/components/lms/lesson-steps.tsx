@@ -2,13 +2,35 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { LessonStep } from './types';
+import { saveStep } from '@/app/actions';
+import type { Lang } from '@/lib/i18n';
 
 /**
  * The lesson's sections as a row of steps that sticks under the header. The step you're
  * reading is lit and the ones behind it are filled, so you always know how far through you are.
  */
-export function LessonSteps({ steps, label }: { steps: LessonStep[]; label: string }) {
+export function LessonSteps({ steps, label, track }: { steps: LessonStep[]; label: string; track?: { itemKey: string; lang: Lang } }) {
   const [active, setActive] = useState(0);
+  // For a member, the step they settle on is remembered for "Pick up where you left off".
+  // The first value is only where the page opened, so it isn't saved; a short pause skips the
+  // steps a fast scroll passes through.
+  const settled = useRef<number | null>(null);
+  const itemKey = track?.itemKey;
+  const trackLang = track?.lang;
+  useEffect(() => {
+    if (!itemKey || !trackLang || !steps[active]) return;
+    if (settled.current === null) {
+      settled.current = active;
+      return;
+    }
+    if (settled.current === active) return;
+    const id = window.setTimeout(() => {
+      settled.current = active;
+      const s = steps[active];
+      saveStep(itemKey, { id: s.id, index: active, label: s.text, lang: trackLang }).catch(() => {});
+    }, 1200);
+    return () => clearTimeout(id);
+  }, [active, steps, itemKey, trackLang]);
   const rail = useRef<HTMLOListElement>(null);
   // While a tapped jump is scrolling, the tapped step stays lit instead of the lit step
   // walking through every section the page passes on the way.

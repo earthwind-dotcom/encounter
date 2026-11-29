@@ -36,9 +36,9 @@ describe('the account gate', () => {
 describe('next', () => {
   it('only points back into the site', () => {
     expect(safeNext('/course/4')).toBe('/course/4');
-    expect(safeNext('https://evil.example')).toBe('/account');
-    expect(safeNext('//evil.example')).toBe('/account');
-    expect(safeNext('/\\evil.example')).toBe('/account');
+    expect(safeNext('https://evil.example')).toBe('/');
+    expect(safeNext('//evil.example')).toBe('/');
+    expect(safeNext('/\\evil.example')).toBe('/');
     expect(safeNext(undefined, '/')).toBe('/');
   });
   it('keeps the search query', () => {

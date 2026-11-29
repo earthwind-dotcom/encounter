@@ -38,7 +38,7 @@ describe('protocol pieces', () => {
 
   it('only returns to paths on this site', () => {
     expect(safeNext('/library/roots')).toBe('/library/roots');
-    for (const bad of ['//evil.example', '/\\evil.example', 'https://evil.example', 42, undefined]) expect(safeNext(bad)).toBe('/account');
+    for (const bad of ['//evil.example', '/\\evil.example', 'https://evil.example', 42, undefined]) expect(safeNext(bad)).toBe('/');
   });
 
   it('asks Google for the basic scopes with S256 PKCE', () => {

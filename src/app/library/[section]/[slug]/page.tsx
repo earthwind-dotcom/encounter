@@ -7,6 +7,7 @@ import { pick, t } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
 import { JoinPanel } from '@/components/member-gate';
 import { LegacyArticle } from '@/components/legacy-article';
+import { noteVisit } from '@/lib/learner';
 
 // Wonder (children's) is reachable but not listed, as on Marginalia, until its research pass is done.
 const SECTIONS = ['reflections', 'roots', 'provenance', 'wonder'] as const;
@@ -27,7 +28,7 @@ export default async function LibraryArticlePage({ params }: { params: Promise<{
   if (!(SECTIONS as readonly string[]).includes(section)) notFound();
   const lang = await getLang();
   const label = isLibraryKey(section) ? LIBRARY_SECTIONS[section].name : 'Wonder';
-  const { locked } = await pageAccess(`/library/${section}/${slug}`);
+  const { user, locked } = await pageAccess(`/library/${section}/${slug}`);
   if (locked) {
     // Signed out: the title, the reference and the opening lines, then the free-account card.
     const a = getLibraryArticle(section, slug);
@@ -49,6 +50,8 @@ export default async function LibraryArticlePage({ params }: { params: Promise<{
       </div>
     );
   }
+  // Remembered for the member home's Explore row (only articles that exist).
+  if (user && section !== 'wonder' && getLibraryArticle(section, slug)) await noteVisit(user.id, `library:${section}/${slug}`);
   return (
     <LegacyArticle
       section={section}

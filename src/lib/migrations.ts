@@ -163,4 +163,23 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       );
     `,
   },
+  {
+    id: 9,
+    name: 'last visited: where a member left off, so the member home can say "pick up here"',
+    sql: `
+      -- One row per kind per person: 'lesson' is the last course session or study lesson opened
+      -- (and the step they were on), 'library' the last Library article. Private to them.
+      CREATE TABLE IF NOT EXISTS last_visited (
+        user_id    integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        kind       text NOT NULL CHECK (kind IN ('lesson', 'library')),
+        item_key   text NOT NULL,
+        step_id    text,
+        step_index integer,
+        step_label text,
+        step_lang  text,
+        updated_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (user_id, kind)
+      );
+    `,
+  },
 ];

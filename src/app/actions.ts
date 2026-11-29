@@ -1,5 +1,6 @@
 'use server';
 
+import { cleanStep, recordStep } from '@/lib/last-visited';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -53,7 +54,8 @@ async function fail(message: string): Promise<FormState> {
 
 const safeNext = (v: FormDataEntryValue | null) => {
   const s = typeof v === 'string' ? v : '';
-  return s.startsWith('/') && !s.startsWith('//') ? s : '/account';
+  // With nowhere asked for, a member lands on their home.
+  return s.startsWith('/') && !s.startsWith('//') && !s.startsWith('/\\') ? s : '/';
 };
 
 async function clientIp() {
@@ -130,6 +132,16 @@ export async function signOut() {
   redirect('/');
 }
 
+/** Renames the signed-in account: what the site calls them. */
+export async function updateName(form: FormData) {
+  const user = await getCurrentUser();
+  if (!user) redirect('/signin?next=/account');
+  const name = String(form.get('name') ?? '').trim().replace(/\s+/g, ' ').slice(0, 80);
+  if (name) await (await getDb()).query('UPDATE users SET name = $1 WHERE id = $2', [name, user.id]);
+  revalidatePath('/', 'layout');
+  redirect('/account?saved=name');
+}
+
 /** Disconnects Google from the signed-in account. Refused (silently) if it's their only way in. */
 export async function unlinkGoogleAction() {
   const user = await getCurrentUser();
@@ -186,6 +198,15 @@ export async function logPractice(itemKey: string, day: string, on: boolean): Pr
   }
   revalidatePath('/account');
   return on;
+}
+
+/** The step a member is reading in a lesson, for "Pick up where you left off" on their home. */
+export async function saveStep(itemKey: string, step: { id: string; index: number; label: string; lang: string }): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (!user) return false;
+  const clean = cleanStep(step);
+  if (!clean) return false;
+  return recordStep(await getDb(), user.id, itemKey, clean);
 }
 
 export async function saveNote(itemKey: string, body: string): Promise<boolean> {
@@ -415,5 +436,5 @@ export async function resetPassword(_: FormState, form: FormData): Promise<FormS
     return fail('This link has expired or was already used. Ask for a new one.');
   }
   await startSession(userId);
-  redirect('/account');
+  redirect('/');
 }

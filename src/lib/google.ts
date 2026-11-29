@@ -64,7 +64,7 @@ export function decodeFlow(raw: string | undefined): Flow | null {
   }
 }
 
-export const safeNext = (v: unknown) => (typeof v === 'string' && v.startsWith('/') && !v.startsWith('//') && !v.startsWith('/\\') ? v : '/account');
+export const safeNext = (v: unknown) => (typeof v === 'string' && v.startsWith('/') && !v.startsWith('//') && !v.startsWith('/\\') ? v : '/');
 
 export const pkceChallenge = (verifier: string) => b64url(createHash('sha256').update(verifier).digest());
 

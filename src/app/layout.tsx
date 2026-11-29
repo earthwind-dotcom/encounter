@@ -43,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn">
           {t('skipToContent', lang)}
         </a>
-        <SiteHeader lang={lang} user={user ? { name: user.name, role: user.role } : null} />
+        <SiteHeader lang={lang} user={user ? { name: user.name, email: user.email, role: user.role } : null} />
         <main id="main" className="min-h-[60vh]">{children}</main>
         <SiteFooter lang={lang} signedIn={!!user} />
       </body>
