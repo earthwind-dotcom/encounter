@@ -9,7 +9,7 @@ import type { OutlineModule } from './types';
 export function JourneyTrack({ modules, nextId, label }: { modules: OutlineModule[]; nextId?: string; label: string }) {
   return (
     <nav aria-label={label} className="journey">
-      <ol className="m-0 grid list-none gap-5 p-0 md:flex md:gap-0">
+      <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-5 p-0 md:flex md:gap-0">
         {modules.map((m, mi) => {
           const doneCount = m.lessons.filter((l) => l.done).length;
           return (
@@ -30,7 +30,7 @@ export function JourneyTrack({ modules, nextId, label }: { modules: OutlineModul
                         href={l.href}
                         aria-label={`${String(l.n).padStart(2, '0')} ${l.title}`}
                         title={l.title}
-                        className={`journey-node group relative z-[1] grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 text-[.8rem] font-semibold transition-transform duration-300 hover:scale-110 focus-visible:scale-110 ${
+                        className={`journey-node group relative z-[1] grid h-7 w-7 shrink-0 text-[.7rem] min-[360px]:h-9 min-[360px]:w-9 min-[360px]:text-[.8rem] sm:h-11 sm:w-11 place-items-center rounded-full border-2 font-semibold transition-transform duration-300 hover:scale-110 focus-visible:scale-110 ${
                           l.done
                             ? 'border-transparent bg-[var(--ok)] text-[var(--paper)]'
                             : isNext
@@ -39,7 +39,7 @@ export function JourneyTrack({ modules, nextId, label }: { modules: OutlineModul
                         }`}
                       >
                         <span className="sans">{l.done ? <Check size={16} strokeWidth={3} /> : String(l.n).padStart(2, '0')}</span>
-                        <span role="tooltip" className="journey-tip sans pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 w-max max-w-[220px] -translate-x-1/2 rounded-xl bg-[var(--ink)] px-3 py-2 text-center text-[.76rem] font-medium leading-snug text-[var(--paper)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                        <span role="tooltip" className="journey-tip sans pointer-events-none invisible absolute max-md:hidden group-hover:visible group-focus-visible:visible bottom-[calc(100%+10px)] left-1/2 w-max max-w-[220px] -translate-x-1/2 rounded-xl bg-[var(--ink)] px-3 py-2 text-center text-[.76rem] font-medium leading-snug text-[var(--paper)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                           {l.title}
                         </span>
                       </Link>

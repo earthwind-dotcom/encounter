@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { CheckCircle2, Send } from 'lucide-react';
-import { useActionState } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import { requestConversation, requestPasswordReset, signIn, signUp, type FormState } from '@/app/actions';
 import type { Lang } from '@/lib/i18n';
 
@@ -59,15 +59,42 @@ const TOPICS: [string, Record<Lang, string>][] = [
   ['course', { en: 'Joining or running the course', es: 'Unirme al curso o dirigirlo', pt: 'Participar ou conduzir o curso' }],
 ];
 
+type Action = (prev: FormState, data: FormData) => Promise<FormState>;
+
+/**
+ * useActionState for these forms, plus: React resets a form after its action runs, which would wipe
+ * what someone typed when the server says no. On an error we keep every field except passwords and
+ * remount the inputs with those values, then move focus to the error so it's read out.
+ */
+function useKeptForm(serverAction: Action) {
+  const [kept, setKept] = useState<Record<string, string>>({});
+  const [round, setRound] = useState(0);
+  const [state, action, pending] = useActionState<FormState, FormData>(async (prev, data) => {
+    const res = await serverAction(prev, data);
+    if (res?.error) {
+      setKept(Object.fromEntries([...data.entries()].filter(([k, v]) => typeof v === 'string' && !/password/i.test(k)) as [string, string][]));
+      setRound((r) => r + 1);
+    }
+    return res;
+  }, undefined);
+  const alert = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (state?.error) alert.current?.focus();
+  }, [state, round]);
+  const v = (name: string, fallback = '') => kept[name] ?? fallback;
+  const error = state?.error ? <p ref={alert} tabIndex={-1} className="error" role="alert">{state.error}</p> : null;
+  return { state, action, pending, v, round, error, checked: (name: string) => kept[name] === 'on' };
+}
+
 export function SignInForm({ next, lang }: { next: string; lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
-  const [state, action, pending] = useActionState<FormState, FormData>(signIn, undefined);
+  const { action, pending, v, round, error } = useKeptForm(signIn);
   return (
-    <form action={action} className="mt-8 lg:mt-0">
+    <form action={action} className="mt-8 lg:mt-0" key={round}>
       <input type="hidden" name="next" value={next} />
-      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required /></label>
+      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
       <label className="field"><span>{c('password')}</span><input className="input" name="password" type="password" autoComplete="current-password" required /></label>
-      {state?.error && <p className="error" role="alert">{state.error}</p>}
+      {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('signingIn') : c('signIn')}</button>
       <p className="sans mt-6 text-[.88rem] text-[var(--ink-soft)]">
         {c('newHere')} <Link href={`/signup?next=${encodeURIComponent(next)}`}>{c('createOne')}</Link>. {c('noNeed')}
@@ -81,7 +108,7 @@ export function SignInForm({ next, lang }: { next: string; lang: Lang }) {
 
 export function ForgotForm({ lang }: { lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
-  const [state, action, pending] = useActionState<FormState, FormData>(requestPasswordReset, undefined);
+  const { state, action, pending, v, round, error } = useKeptForm(requestPasswordReset);
   if (state?.ok) {
     return (
       <div className="mt-8 lg:mt-0" role="status">
@@ -93,9 +120,9 @@ export function ForgotForm({ lang }: { lang: Lang }) {
     );
   }
   return (
-    <form action={action} className="mt-8 lg:mt-0">
-      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required /></label>
-      {state?.error && <p className="error" role="alert">{state.error}</p>}
+    <form action={action} className="mt-8 lg:mt-0" key={round}>
+      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
+      {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('sending') : c('sendLink')}</button>
       <p className="sans mt-6 text-[.88rem] text-[var(--ink-soft)]"><Link href="/signin">{c('backToSignIn')}</Link></p>
     </form>
@@ -104,20 +131,20 @@ export function ForgotForm({ lang }: { lang: Lang }) {
 
 export function SignUpForm({ next, lang }: { next: string; lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
-  const [state, action, pending] = useActionState<FormState, FormData>(signUp, undefined);
+  const { action, pending, v, round, error, checked } = useKeptForm(signUp);
   return (
-    <form action={action} className="mt-8 lg:mt-0">
+    <form action={action} className="mt-8 lg:mt-0" key={round}>
       <input type="hidden" name="next" value={next} />
-      <label className="field"><span>{c('callYou')}</span><input className="input" name="name" autoComplete="given-name" required maxLength={80} /></label>
-      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required /></label>
+      <label className="field"><span>{c('callYou')}</span><input className="input" name="name" autoComplete="given-name" required maxLength={80} defaultValue={v('name')} /></label>
+      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
       <label className="field"><span>{c('pw10')}</span><input className="input" name="password" type="password" autoComplete="new-password" minLength={10} required /></label>
       <label className="sans mb-5 flex gap-3 text-[.86rem] leading-snug text-[var(--ink-soft)]">
-        <input type="checkbox" name="consent" required className="mt-1" />
+        <input type="checkbox" name="consent" required className="mt-1" defaultChecked={checked('consent')} />
         <span>
           {c('agreeData')} <Link href="/privacy">{c('privacyNotice')}</Link>. {c('notesPrivate')}
         </span>
       </label>
-      {state?.error && <p className="error" role="alert">{state.error}</p>}
+      {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('creating') : c('create')}</button>
       <p className="sans mt-6 text-[.88rem] text-[var(--ink-soft)]">
         {c('haveOne')} <Link href={`/signin?next=${encodeURIComponent(next)}`}>{c('signIn')}</Link>.
@@ -128,7 +155,7 @@ export function SignUpForm({ next, lang }: { next: string; lang: Lang }) {
 
 export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defaultName?: string; defaultContact?: string; lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
-  const [state, action, pending] = useActionState<FormState, FormData>(requestConversation, undefined);
+  const { state, action, pending, v, round, error, checked } = useKeptForm(requestConversation);
   if (state?.ok) {
     return (
       <div className="py-6 text-center" role="status">
@@ -139,24 +166,24 @@ export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defa
     );
   }
   return (
-    <form action={action}>
-      <label className="field"><span>{c('yourName')}</span><input className="input" name="name" defaultValue={defaultName} required maxLength={80} /></label>
-      <label className="field"><span>{c('contact')}</span><input className="input" name="contact" defaultValue={defaultContact} required maxLength={160} /></label>
+    <form action={action} key={round}>
+      <label className="field"><span>{c('yourName')}</span><input className="input" name="name" defaultValue={v('name', defaultName)} required maxLength={80} /></label>
+      <label className="field"><span>{c('contact')}</span><input className="input" name="contact" defaultValue={v('contact', defaultContact)} required maxLength={160} /></label>
       <label className="field">
         <span>{c('about')}</span>
-        <select className="input" name="topic" defaultValue="">
+        <select className="input" name="topic" defaultValue={v('topic')}>
           {TOPICS.map(([v, l]) => (
             <option key={v} value={v}>{l[lang]}</option>
           ))}
         </select>
       </label>
-      <label className="field"><span>{c('message')}</span><textarea className="input" name="message" required maxLength={5000} /></label>
+      <label className="field"><span>{c('message')}</span><textarea className="input" name="message" required maxLength={5000} defaultValue={v('message')} /></label>
       <label className="hidden" aria-hidden="true">{c('leaveEmpty')}<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <label className="sans mb-5 flex gap-3 text-[.86rem] leading-snug text-[var(--ink-soft)]">
-        <input type="checkbox" name="consent" required className="mt-1" />
+        <input type="checkbox" name="consent" required className="mt-1" defaultChecked={checked('consent')} />
         <span>{c('agreeMsg')} <Link href="/privacy">{c('privacyNotice')}</Link>.</span>
       </label>
-      {state?.error && <p className="error" role="alert">{state.error}</p>}
+      {error}
       <button className="btn w-full sm:w-auto" disabled={pending}><Send size={15} /> {pending ? c('sending') : c('send')}</button>
     </form>
   );

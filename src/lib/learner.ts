@@ -30,6 +30,8 @@ export async function learnerState(itemKey: string, lang: Lang) {
       notesHint: t('notesHint', lang),
       save: t('save', lang),
       saved: t('saved', lang),
+      saving: t('saving', lang),
+      saveError: t('saveError', lang),
     },
   };
 }

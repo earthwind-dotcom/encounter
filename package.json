@@ -16,7 +16,8 @@
     "migrate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/migrate.mts",
     "import:vault": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-vault.mts",
     "bible:fetch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-bible-sources.mts",
-    "bible:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-word-study.mts"
+    "bible:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-word-study.mts",
+    "check:layout": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-layout.mts"
   },
   "engines": {
     "node": ">=20.9"
@@ -40,6 +41,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.2.12",
+    "playwright": "1.63.0",
     "railway": "3.16.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",

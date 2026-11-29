@@ -22,3 +22,11 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Phone layout (no page wider than 320 or 390px)
+        env:
+          PGLITE_DIR: ${{ runner.temp }}/pglite
+        run: |
+          npx playwright install --with-deps chromium
+          npx next start -p 3417 > "$RUNNER_TEMP/next.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3417/api/health && break; sleep 1; done
+          npm run check:layout || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
