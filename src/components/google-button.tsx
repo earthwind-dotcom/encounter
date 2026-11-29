@@ -63,7 +63,7 @@ function GoogleG() {
  * A plain link, no script: the server handles the whole flow. `connect` is the account-page
  * version for someone already signed in.
  */
-export function GoogleButton({ next = '/account', lang, connect = false }: { next?: string; lang: Lang; connect?: boolean }) {
+export function GoogleButton({ next = '/', lang, connect = false }: { next?: string; lang: Lang; connect?: boolean }) {
   return (
     <a href={`/auth/google?next=${encodeURIComponent(next)}`} className="btn btn-ghost google-btn w-full" rel="nofollow">
       <GoogleG />

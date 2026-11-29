@@ -38,6 +38,6 @@ export async function pageAccess(path: string): Promise<{ user: User | null; loc
 
 export async function requireFacilitator(): Promise<User> {
   const user = await requireUser('/facilitate');
-  if (!canFacilitate(user)) redirect('/account');
+  if (!canFacilitate(user)) redirect('/');
   return user;
 }

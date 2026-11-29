@@ -7,7 +7,7 @@ import { renderMarkdown } from '@/lib/content';
 import { pageAccess } from '@/lib/session';
 import { withLocks } from '@/lib/access';
 import { JoinPanel, StepsPreview } from '@/components/member-gate';
-import { completedKeys } from '@/lib/learner';
+import { completedKeys, noteVisit } from '@/lib/learner';
 import { getDb } from '@/lib/db';
 import { EXAMPLE_PASSAGE, getLesson, getLessons, lessonKey, STUDY_PARTS, studyModules } from '@/lib/study';
 import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
@@ -55,6 +55,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   ]);
   const entries = user && study ? await getEntries(db, user.id, study.id) : {};
   const key = lessonKey(n);
+  if (user && !locked) await noteVisit(user.id, key);
   const label = (x: { n: number }) => `${pick(C.lesson, lang)} ${x.n}`;
 
   // Code blocks (worked outlines) scroll sideways on phones, so they take keyboard focus too.
@@ -140,7 +141,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             textLang={textLang}
           />
 
-          <LessonSteps steps={toc} label={pick(C.inThisLesson, lang)} />
+          <LessonSteps steps={toc} label={pick(C.inThisLesson, lang)} track={user ? { itemKey: key, lang } : undefined} />
 
           <div className="glass reading-sheet rise rise-2 rounded-[24px] p-6 sm:p-10">
             <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: html }} />

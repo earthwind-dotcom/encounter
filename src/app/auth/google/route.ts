@@ -5,7 +5,7 @@ import { FLOW_MAX_AGE_S, appOrigin, authorizationUrl, encodeFlow, flowCookieName
 export function GET(request: NextRequest) {
   const origin = appOrigin(request.nextUrl.origin);
   if (!googleEnabled()) return NextResponse.redirect(new URL('/signin', origin));
-  const flow = newFlow(request.nextUrl.searchParams.get('next') ?? '/account');
+  const flow = newFlow(request.nextUrl.searchParams.get('next') ?? '/');
   const res = NextResponse.redirect(authorizationUrl(flow, redirectUri(origin)));
   res.cookies.set(flowCookieName(), encodeFlow(flow), {
     httpOnly: true,

@@ -45,7 +45,7 @@ function titleFor(next: string, lang: Lang): { context?: string; title?: string 
 export default async function SignUp({ searchParams }: { searchParams: Promise<{ next?: string; google?: string }> }) {
   const params = await searchParams;
   const asked = params.next ? safeNext(params.next, '') || null : null;
-  const next = asked ?? '/account';
+  const next = asked ?? '/';
   const notice = isGoogleError(params.google) ? params.google : null;
   if (await getCurrentUser()) redirect(next);
   const lang = await getLang();

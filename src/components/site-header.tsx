@@ -7,6 +7,7 @@ import { NavLinks } from './nav-links';
 import { CommandPalette } from './command-palette';
 import { MobileMenu } from './mobile-menu';
 import { ScrollChrome } from './scroll-chrome';
+import { AccountMenu, type AccountMenuItem } from './account-menu';
 
 /** The brand mark: the favicon's "E", lit like the dawn behind it. */
 export function Mark({ size = 30 }: { size?: number }) {
@@ -26,26 +27,25 @@ export function Mark({ size = 30 }: { size?: number }) {
   );
 }
 
-function Initials({ name }: { name: string }) {
-  const letters = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || '·';
-  return (
-    <span className="sans grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#a9532b] to-[#6e3018] text-[.75rem] font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)]">
-      {letters}
-    </span>
-  );
-}
-
-export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; role: string } | null }) {
-  const links = [
-    { href: '/questions', label: t('navQuestions', lang) },
-    { href: '/course', label: t('navCourse', lang) },
-    { href: '/study', label: t('navStudy', lang) },
-    { href: '/library', label: t('navLibrary', lang) },
+export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; email: string; role: string } | null }) {
+  const questions = { href: '/questions', label: t('navQuestions', lang) };
+  const course = { href: '/course', label: t('navCourse', lang) };
+  const study = { href: '/study', label: t('navStudy', lang) };
+  const library = { href: '/library', label: t('navLibrary', lang) };
+  // Members start from their own home and the courses they are in; visitors from the questions.
+  const home = { href: '/', label: t('navHome', lang) };
+  const links = user ? [home, course, study, questions, library] : [questions, course, study, library];
+  const facilitator = !!user && (user.role === 'facilitator' || user.role === 'admin');
+  const yours: AccountMenuItem[] = [
+    { href: '/study/notebook', label: t('notebook', lang), icon: 'notebook' },
+    { href: '/study/words', label: t('wordStudy', lang), icon: 'words' },
+    ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang), icon: 'desk' } as const] : []),
+    { href: '/account', label: t('accountSettings', lang), icon: 'settings' },
   ];
   // About stays in the phone menu, the palette and the footer; the bar keeps room for the two CTAs.
   const about = { href: '/about', label: t('navAbout', lang) };
   const talk = { href: '/talk', label: t('navTalk', lang) };
-  const account = user ? { href: '/account', label: t('account', lang) } : { href: '/signin', label: t('signIn', lang) };
+  const account = user ? { href: '/account', label: t('accountSettings', lang) } : { href: '/signin', label: t('signIn', lang) };
   const join = user ? null : { href: '/signup?next=/course/1', label: t('signUp', lang) };
   const search = { href: '/search', label: t('search', lang) };
   // The tools carry the words people type for them ("greek", "strong's", "journal").
@@ -53,7 +53,7 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
     { href: '/study/words', label: t('wordStudy', lang), keywords: 'word study greek hebrew strongs strong\'s lexicon original griego hebreo grego hebraico palabras palavras' },
     { href: '/study/notebook', label: t('notebook', lang), keywords: 'notebook notes journal cuaderno notas caderno anotações' },
   ];
-  const paletteLinks = [...links, ...tools, about, talk, account, ...(user && user.role !== 'learner' ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
+  const paletteLinks = [...links, ...tools, about, talk, account, ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
   const settings: SettingsLabels = {
     settings: t('settings', lang),
     theme: t('theme', lang),
@@ -83,11 +83,9 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
               <SettingsMenu lang={lang} labels={settings} />
             </div>
             {user ? (
-              <Link href="/account" className="hidden rounded-full p-0.5 transition-transform hover:scale-105 lg:block" title={`${user.name} · ${t('account', lang)}`}>
-                {/* Accessible name "LT, Your account": it starts with the initials you can see. */}
-                <Initials name={user.name} />
-                <span className="sr-only">, {t('account', lang)}</span>
-              </Link>
+              <div className="hidden lg:block">
+                <AccountMenu name={user.name} email={user.email} items={yours} label={t('accountMenu', lang)} signOutLabel={t('signOut', lang)} />
+              </div>
             ) : (
               <>
                 <Link href="/signin" className="sans hidden whitespace-nowrap rounded-full px-2.5 py-1.5 text-[.88rem] font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:block">
@@ -103,7 +101,8 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
               <MessageCircle size={15} aria-hidden="true" /> <span className="hidden xl:inline">{talk.label}</span>
             </Link>
             <MobileMenu
-              links={[...links, about]}
+              links={[...links.filter((l) => l !== home), about]}
+              yours={user ? { title: t('yours', lang), links: [home, ...yours.map(({ href, label }) => ({ href, label }))], signOut: t('signOut', lang) } : null}
               talk={talk}
               account={account}
               join={join}

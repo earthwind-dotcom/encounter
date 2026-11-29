@@ -3,12 +3,14 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { ChevronRight, Menu, MessageCircle, Search, X } from 'lucide-react';
+import { ChevronRight, LogOut, Menu, MessageCircle, Search, X } from 'lucide-react';
+import { signOut } from '@/app/actions';
 import { isCurrent } from './nav-links';
 
 /** Phone navigation: a glass sheet from the top, as a native <dialog>. Closes on navigation. */
 export function MobileMenu({
   links,
+  yours,
   talk,
   account,
   join,
@@ -19,6 +21,8 @@ export function MobileMenu({
   children,
 }: {
   links: { href: string; label: string }[];
+  /** For members: their own pages (home, notebook, word study, desk, settings) and sign out. */
+  yours: { title: string; links: { href: string; label: string }[]; signOut: string } | null;
   talk: { href: string; label: string };
   /** "Sign in" for visitors, the account page for members. */
   account: { href: string; label: string };
@@ -69,10 +73,16 @@ export function MobileMenu({
             <X size={19} />
           </button>
         </div>
-        <nav className="px-3 pb-2 pt-1" aria-label={navLabel}>
+        {yours && (
+          <section className="px-3 pt-1" aria-labelledby="menu-yours">
+            <h2 id="menu-yours" className="kicker px-4 pb-1 pt-2">{yours.title}</h2>
+            {yours.links.map((l) => row(l))}
+          </section>
+        )}
+        <nav className={`px-3 pb-2 ${yours ? 'mt-1 border-t border-[var(--rule)] pt-2' : 'pt-1'}`} aria-label={navLabel}>
           {links.map((l) => row(l))}
           {row(search, <Search size={17} className="text-[var(--faint)]" aria-hidden="true" />)}
-          {!join && row(account)}
+          {!join && !yours && row(account)}
         </nav>
         <div className="border-t border-[var(--rule)] px-5 py-4">{children}</div>
         <div className="space-y-3 px-5 pb-5">
@@ -85,6 +95,13 @@ export function MobileMenu({
           <Link href={talk.href} onClick={() => closeIfHere(talk.href)} className="btn btn-ghost w-full">
             <MessageCircle size={16} aria-hidden="true" /> {talk.label}
           </Link>
+          {yours && (
+            <form action={signOut}>
+              <button type="submit" className="sans flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[.9rem] font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]">
+                <LogOut size={15} aria-hidden="true" /> {yours.signOut}
+              </button>
+            </form>
+          )}
         </div>
       </dialog>
     </>

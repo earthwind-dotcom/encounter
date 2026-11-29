@@ -7,7 +7,7 @@ import { pageAccess } from '@/lib/session';
 import { withLocks } from '@/lib/access';
 import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { canFacilitate } from '@/lib/auth';
-import { completedKeys, learnerState } from '@/lib/learner';
+import { completedKeys, learnerState, noteVisit } from '@/lib/learner';
 import { courseModules, sessionKey } from '@/lib/course-outline';
 import { pick, t } from '@/lib/i18n';
 import { LearnerTools } from '@/components/learner-tools';
@@ -97,6 +97,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
     user ? practiceDays(user.id) : Promise.resolve([] as string[]),
   ]);
   const modules = withLocks(courseModules(lang, done, all), !!user);
+  if (user && !locked) await noteVisit(user.id, key);
 
   // The question leads the page in its own card, so drop the guide's opening copy of it.
   const body = promoteLeadLabels(renderMarkdown(s.participant, textLang)).replace(/^\s*<h2>([^<]*)<\/h2>\s*<p>[\s\S]*?<\/p>/, (whole, h: string) =>
@@ -199,7 +200,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             </p>
           )}
 
-          <LessonSteps steps={toc} label={pick(L.steps, lang)} />
+          <LessonSteps steps={toc} label={pick(L.steps, lang)} track={user ? { itemKey: key, lang } : undefined} />
 
           {s.status === 'outline' && (
             <p className="sans flex items-start gap-3 rounded-2xl border border-dashed border-[var(--rule-strong)] bg-[var(--glass-inner-2)] p-4 text-[.84rem] leading-relaxed text-[var(--ink-soft)]">
@@ -315,7 +316,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             prev={prev && { href: `/course/${prev.n}`, title: prev.title, label: label(prev) }}
             next={next && { href: `/course/${next.n}`, title: next.title, label: label(next) }}
             lessonLabel={label(s)}
-            finishHref="/account"
+            finishHref="/"
             returnTo={`/course/${n}`}
             labels={{
               complete: pick(L.complete, lang),

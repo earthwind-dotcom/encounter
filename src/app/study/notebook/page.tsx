@@ -14,6 +14,7 @@ import { PrintButton } from '@/components/lms/print-button';
 import { PassagePicker } from '@/components/notebook/passage-picker';
 import { StudySwitcher } from '@/components/notebook/study-switcher';
 import { STUDY_COPY as C } from '../copy';
+import { describeItem } from '@/lib/describe-item';
 
 export const metadata: Metadata = { title: 'Your notebook · Reading the Bible Well', robots: { index: false } };
 
@@ -39,13 +40,25 @@ const N = {
   private: { en: 'Private to you. Facilitators and groups never see your notebook.', es: 'Privado. Ni facilitadores ni grupos ven tu cuaderno.', pt: 'Privado. Nem facilitadores nem grupos veem seu caderno.' },
   begin: { en: 'Begin with lesson 1', es: 'Empieza con la lección 1', pt: 'Comece pela lição 1' },
   passage: { en: 'Your passage', es: 'Tu pasaje', pt: 'Sua passagem' },
+  pageNotes: { en: 'Notes on pages', es: 'Notas en páginas', pt: 'Notas em páginas' },
+  pageNotesHint: {
+    en: 'What you’ve written under a session, a hard question or an article, newest first.',
+    es: 'Lo que escribiste debajo de una sesión, una pregunta difícil o un artículo, lo más reciente primero.',
+    pt: 'O que você escreveu sob uma sessão, uma pergunta difícil ou um artigo, o mais recente primeiro.',
+  },
 };
 
 export default async function NotebookPage({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
   const user = await requireMember('/study/notebook');
   const lang = await getLang();
   const db = await getDb();
-  const studies = await listStudies(db, user.id);
+  const [studies, notes] = await Promise.all([
+    listStudies(db, user.id),
+    db.query<{ item_key: string; body: string; updated_at: string }>(
+      'SELECT item_key, body, updated_at::text FROM notes WHERE user_id = $1 ORDER BY updated_at DESC LIMIT 50',
+      [user.id],
+    ),
+  ]);
   const asked = Number((await searchParams).s);
   const study = (asked && (await getStudy(db, user.id, asked))) || studies[0] || null;
   const entries = study ? await getEntries(db, user.id, study.id) : {};
@@ -142,6 +155,28 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
             </details>
           </aside>
         </div>
+      )}
+      {notes.length > 0 && (
+        <section id="notes" className="mt-14 scroll-mt-28 border-t border-[var(--rule-strong)] pt-8" aria-labelledby="notes-h">
+          <h2 id="notes-h" className="flex items-center gap-2.5 text-[1.45rem] font-medium"><PenLine size={18} className="text-[var(--accent)]" aria-hidden="true" /> {pick(N.pageNotes, lang)}</h2>
+          <p className="sans mt-1.5 text-[.88rem] text-[var(--ink-soft)]">{pick(N.pageNotesHint, lang)}</p>
+          <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-2">
+            {notes.map((n) => {
+              const d = describeItem(n.item_key, lang);
+              return (
+                <li key={n.item_key}>
+                  <Link href={d.href} className="well lift block h-full p-4 text-[var(--ink)] hover:!bg-[var(--glass-hover)]">
+                    <span className="block font-medium leading-snug">{d.title}</span>
+                    <span className="mt-1.5 line-clamp-3 block whitespace-pre-line text-[.95rem] text-[var(--ink-soft)]">{n.body}</span>
+                    <span className="sans mt-3 block text-[.75rem] text-[var(--faint)]">
+                      {new Date(n.updated_at).toLocaleDateString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium' })}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       )}
     </div>
   );
