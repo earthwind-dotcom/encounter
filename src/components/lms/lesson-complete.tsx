@@ -48,6 +48,7 @@ export function LessonComplete({
   finishHref,
   returnTo,
   labels,
+  extra,
 }: {
   itemKey: string;
   signedIn: boolean;
@@ -58,6 +59,8 @@ export function LessonComplete({
   finishHref: string;
   returnTo: string;
   labels: Labels;
+  /** Something optional to offer at the end of this lesson (Session 1 asks the faith-status question). */
+  extra?: React.ReactNode;
 }) {
   const [done, setDone] = useState(initialDone);
   const [failed, setFailed] = useState(false);
@@ -113,11 +116,11 @@ export function LessonComplete({
 
   return (
     <>
-      <section ref={card} className="glass-strong no-print relative overflow-hidden !rounded-[26px] p-6 sm:p-8" aria-label={labels.endOf}>
+      <section ref={card} className="paper no-print relative overflow-hidden !rounded-surface p-6 sm:p-8" aria-label={labels.endOf}>
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,var(--accent-glow),transparent)] blur-2xl" />
         <div className="relative flex flex-wrap items-center gap-5">
           <span
-            className={`complete-mark grid h-14 w-14 shrink-0 place-items-center rounded-2xl transition-colors duration-500 ${
+            className={`complete-mark grid h-14 w-14 shrink-0 place-items-center rounded-control transition-colors duration-500 ${
               done ? 'bg-[var(--ok)] text-[var(--paper)]' : 'bg-[var(--accent-soft)] text-[var(--accent)]'
             }`}
             data-done={done || undefined}
@@ -126,7 +129,7 @@ export function LessonComplete({
           </span>
           <div className="min-w-0 flex-1">
             <p className="kicker">{labels.endOf} · {lessonLabel}</p>
-            <p className="mt-1 text-[1.25rem] font-medium leading-snug">
+            <p className="mt-1 text-title font-medium leading-snug">
               {done ? (next ? labels.completed : labels.finished) : next ? `${labels.next}: ${next.title}` : labels.finishedHint}
             </p>
           </div>
@@ -151,7 +154,7 @@ export function LessonComplete({
             )}
           </div>
           {failed && (
-            <p className="sans m-0 flex w-full flex-wrap items-center gap-3 text-[.9rem] text-[var(--danger)]">
+            <p className="sans m-0 flex w-full flex-wrap items-center gap-3 text-small text-[var(--danger)]">
               {labels.saveError}
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => !pending && primary()}>
                 <RotateCcw size={14} /> {labels.retry}
@@ -159,6 +162,7 @@ export function LessonComplete({
             </p>
           )}
         </div>
+        {extra && <div className="relative mt-7 border-t border-[var(--rule)] pt-6">{extra}</div>}
         {/* Completion is announced, not only shown. */}
         <p role="status" aria-live="polite" className="sr-only">{announce}</p>
       </section>
@@ -182,7 +186,7 @@ export function LessonComplete({
               type="button"
               onClick={() => !pending && primary()}
               aria-disabled={pending || undefined}
-              className={`sans flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[.86rem] font-medium transition-colors ${
+              className={`sans flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-small font-medium transition-colors ${
                 done ? 'bg-[var(--ok-soft)] text-[var(--ink)]' : 'bg-[var(--accent)] text-[var(--on-accent)]'
               }`}
             >
@@ -190,7 +194,7 @@ export function LessonComplete({
               <span className="truncate">{primaryText}</span>
             </button>
           ) : (
-            <Link href={signInHref} className="sans flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-[.84rem] font-medium text-[var(--ink-soft)]">
+            <Link href={signInHref} className="sans flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-small font-medium text-[var(--ink-soft)]">
               <LogIn size={15} /> {labels.signInToTrack}
             </Link>
           )}

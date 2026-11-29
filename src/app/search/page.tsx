@@ -38,13 +38,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <div className="shell max-w-4xl">
       <PageHeader kicker={t('search', lang)} title={pick({ en: 'Find anything.', es: 'Encuentra lo que sea.', pt: 'Encontre qualquer coisa.' }, lang)} />
-      <form role="search" action="/search" className="glass-strong rise rise-1 mt-8 flex items-center gap-2 rounded-full p-1.5 pl-5">
+      <form role="search" action="/search" className="paper rise rise-1 mt-8 flex items-center gap-2 rounded-full p-1.5 pl-5">
         <Search size={19} className="shrink-0 text-[var(--faint)]" />
         <label className="sr-only" htmlFor="q">{t('search', lang)}</label>
-        <input id="q" name="q" type="search" defaultValue={q} autoFocus className="sans h-11 w-full min-w-0 bg-transparent text-[1.05rem] text-[var(--ink)] outline-none placeholder:text-[var(--faint)]" placeholder={pick({ en: 'Search questions, sessions and the library', es: 'Busca preguntas, sesiones y la biblioteca', pt: 'Busque perguntas, sessões e a biblioteca' }, lang)} />
+        <input id="q" name="q" type="search" defaultValue={q} autoFocus className="sans h-11 w-full min-w-0 bg-transparent text-ui text-[var(--ink)] outline-none placeholder:text-[var(--faint)]" placeholder={pick({ en: 'Search questions, sessions and the library', es: 'Busca preguntas, sesiones y la biblioteca', pt: 'Busque perguntas, sessões e a biblioteca' }, lang)} />
         <button className="btn">{t('search', lang)}</button>
       </form>
-      <p className="sans mt-3 px-5 text-[.78rem] text-[var(--faint)]">
+      <p className="sans mt-3 px-5 text-micro text-[var(--faint)]">
         {pick({ en: 'Tip: press', es: 'Consejo: presiona', pt: 'Dica: pressione' }, lang)} <kbd>⌘K</kbd> {pick({ en: 'anywhere to search.', es: 'en cualquier página para buscar.', pt: 'em qualquer página para buscar.' }, lang)}
       </p>
       {q && (
@@ -64,19 +64,19 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <ul className="mt-4 list-none space-y-3 p-0">
         {hits.map((h) => (
           <li key={h.href}>
-            <Link href={h.href} className="glass lift group block p-5 text-[var(--ink)]">
+            <Link href={h.href} className="paper lift group block p-5 text-[var(--ink)]">
               <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="pill pill-accent">{h.section}</span>
                 {!canOpen(h.href, !!user) && <FreeAccountTag lang={lang} />}
               </span>
-              <span className="mt-2.5 block text-[1.18rem] font-medium leading-snug">{h.title}</span>
-              <span className="mt-1 block text-[.93rem] leading-normal text-[var(--ink-soft)]"><Highlight text={h.snippet} term={first} /></span>
+              <span className="mt-2.5 block text-body font-medium leading-snug">{h.title}</span>
+              <span className="mt-1 block text-ui leading-normal text-[var(--ink-soft)]"><Highlight text={h.snippet} term={first} /></span>
             </Link>
           </li>
         ))}
       </ul>
       {q && hits.length === 0 && (
-        <div className="glass mt-4 flex flex-col items-center gap-3 p-10 text-center">
+        <div className="paper mt-4 flex flex-col items-center gap-3 p-10 text-center">
           <IconTile><SearchX size={19} /></IconTile>
           <p className="text-[var(--ink-soft)]">
             {pick({ en: 'Nothing matched. Try fewer words, or ask a person:', es: 'No hubo coincidencias. Prueba con menos palabras, o pregúntale a una persona:', pt: 'Nada encontrado. Tente menos palavras, ou pergunte a uma pessoa:' }, lang)}{' '}

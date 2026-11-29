@@ -23,7 +23,7 @@ const ICONS = {
 export function Initials({ name }: { name: string }) {
   const letters = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || '·';
   return (
-    <span aria-hidden="true" className="sans grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#a9532b] to-[#6e3018] text-[.75rem] font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)]">
+    <span aria-hidden="true" className="sans grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#a9532b] to-[#6e3018] text-micro font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)]">
       {letters}
     </span>
   );
@@ -89,7 +89,7 @@ export function AccountMenu({ name, email, items, label, signOutLabel }: { name:
     else if (e.key === 'Tab') setOpen(false);
   };
 
-  const row = 'sans flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[.9rem] font-medium text-[var(--ink)] outline-none transition-colors hover:bg-[var(--glass-inner-hover)] focus:bg-[var(--accent-soft)] focus:text-[var(--accent-ink)]';
+  const row = 'sans flex w-full cursor-pointer items-center gap-3 rounded-control px-3 py-2.5 text-left text-small font-medium text-[var(--ink)] outline-none transition-colors hover:bg-[var(--glass-inner-hover)] focus:bg-[var(--accent-soft)] focus:text-[var(--accent-ink)]';
 
   return (
     <div ref={wrap} className="relative">
@@ -115,11 +115,11 @@ export function AccountMenu({ name, email, items, label, signOutLabel }: { name:
         aria-label={label}
         hidden={!open}
         onKeyDown={onMenuKey}
-        className="settings-pop glass-strong absolute right-0 top-11 z-50 w-[260px] rounded-2xl p-2"
+        className="settings-pop glass-strong absolute right-0 top-11 z-50 w-[260px] rounded-control p-2"
       >
         <div className="px-3 pb-2 pt-1.5" role="none">
-          <p className="truncate text-[1rem] font-medium leading-snug">{name}</p>
-          <p className="sans truncate text-[.8rem] text-[var(--ink-soft)]">{email}</p>
+          <p className="truncate text-ui font-medium leading-snug">{name}</p>
+          <p className="sans truncate text-micro text-[var(--ink-soft)]">{email}</p>
         </div>
         <div className="my-1 border-t border-[var(--rule)]" role="none" />
         {items.map((it) => {

@@ -3,7 +3,7 @@ title: "Qué es Encounter"
 n: "01"
 ref: "la premisa"
 eyebrow: "Acerca de 01 · La premisa"
-lede: "Quién lo hace, para qué sirve, y qué intenta no ser."
+lede: "Para qué sirve, qué intenta no ser, y en qué trabajo se apoya."
 revised: "28 de septiembre de 2026"
 ---
 
@@ -48,17 +48,12 @@ o que todavía no, y de seguir viniendo.
   (Provenance).
 - **Habla con alguien.** Una persona real lee cada mensaje.
 
-## Quién hace esto
+## En qué trabajo se apoya
 
-Encounter lo escribe Irwin Ortega. El método sobre el que funciona es el procedimiento
-exegético inductivo que se enseña en la secuencia de prácticas de exposición y exégesis bíblica
-de Life Pacific University, aplicado a cada pasaje antes de escribir una sola palabra de la
-pieza pública.
-
-Esa es toda la credencial, y se dice con claridad por la misma razón que todo lo demás: para que
-la puedas sopesar. La investigación en la que se apoya Encounter no es nuestra. Se nombra en cada
-página, y donde las personas que la produjeron no están de acuerdo entre sí, el desacuerdo se
-publica en lugar de resolverse en silencio a nuestro favor.
+Cómo se hace cada pieza: cada pasaje se lee de cerca, paso a paso, antes de escribir una sola
+palabra de la pieza pública. La investigación en la que se apoya no es nuestra, y donde las
+personas que la produjeron no están de acuerdo entre sí, el desacuerdo se publica en lugar de
+resolverse en silencio a nuestro favor.
 
 El tono le debe mucho a *The Bible for Normal People* y la investigación a especialistas de todo
 el espectro, incluidos el BibleProject y escépticos como Bart Ehrman, cuyos mejores argumentos se

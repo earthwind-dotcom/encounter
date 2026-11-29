@@ -43,15 +43,15 @@ export function PassagePicker({
           {suggestions.map((s, i) => (
             <label key={s.ref} className={`passage-option ${choice === s.ref ? 'is-on' : ''}`}>
               <input type="radio" name="passage" value={s.ref} checked={choice === s.ref} onChange={() => setChoice(s.ref)} className="sr-only" />
-              <span className="mono text-[.75rem] text-[var(--faint)]">{s.ref}</span>
-              <span className="mt-0.5 block text-[.98rem] font-medium leading-snug">{s.title}</span>
-              {i === 0 && <span className="pill pill-accent mt-2 !text-[.75rem]">{labels.recommended}</span>}
+              <span className="mono text-micro text-[var(--faint)]">{s.ref}</span>
+              <span className="mt-0.5 block text-ui font-medium leading-snug">{s.title}</span>
+              {i === 0 && <span className="pill pill-accent mt-2 !text-micro">{labels.recommended}</span>}
             </label>
           ))}
           <label className={`passage-option ${choice === '__other' ? 'is-on' : ''}`}>
             <input type="radio" name="passage" value="__other" checked={choice === '__other'} onChange={() => setChoice('__other')} className="sr-only" />
-            <span className="mono text-[.75rem] text-[var(--faint)]"><BookOpen size={11} className="inline -translate-y-px" /></span>
-            <span className="mt-0.5 block text-[.98rem] font-medium leading-snug">{labels.other}</span>
+            <span className="mono text-micro text-[var(--faint)]"><BookOpen size={11} className="inline -translate-y-px" /></span>
+            <span className="mt-0.5 block text-ui font-medium leading-snug">{labels.other}</span>
           </label>
         </div>
       </fieldset>
@@ -69,7 +69,7 @@ export function PassagePicker({
         <button type="submit" className="btn" disabled={pending || !passage.trim()}>
           {labels.start} <ArrowRight size={16} />
         </button>
-        {error && <p role="alert" className="sans m-0 text-[.86rem] text-[var(--accent)]">{error}</p>}
+        {error && <p role="alert" className="sans m-0 text-small text-[var(--accent)]">{error}</p>}
       </div>
     </form>
   );

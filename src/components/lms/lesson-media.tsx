@@ -77,7 +77,7 @@ export function LessonMedia({
   const track = captions ? <track kind="captions" src={captions} srcLang={captionsLang} label={labels.captions} default /> : null;
 
   return (
-    <figure className="glass-strong no-print m-0 overflow-hidden !rounded-[24px]">
+    <figure className="paper no-print m-0 overflow-hidden !rounded-surface">
       {kind === 'video' ? (
         <div className="relative aspect-video bg-black">
           <video ref={ref} className="h-full w-full" controls preload="metadata" playsInline poster={poster} aria-label={title}>
@@ -87,7 +87,7 @@ export function LessonMedia({
         </div>
       ) : (
         <div className="flex items-center gap-4 p-5">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[var(--gold)] text-[var(--on-accent)]">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-control bg-gradient-to-br from-[var(--accent)] to-[var(--gold)] text-[var(--on-accent)]">
             <Headphones size={20} />
           </span>
           <div className="min-w-0 flex-1">
@@ -99,7 +99,7 @@ export function LessonMedia({
           </div>
         </div>
       )}
-      <figcaption className="sans flex flex-wrap items-center gap-3 border-t border-[var(--rule)] px-5 py-3 text-[.8rem] text-[var(--ink-soft)]">
+      <figcaption className="sans flex flex-wrap items-center gap-3 border-t border-[var(--rule)] px-5 py-3 text-micro text-[var(--ink-soft)]">
         <span className="min-w-0 flex-1 truncate">{title}</span>
         {resumed && <span className="pill pill-accent">{labels.resumed}</span>}
         <button type="button" onClick={cycle} className="btn btn-ghost btn-sm" aria-label={`${labels.speed}: ${rate}×`}>

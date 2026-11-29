@@ -115,7 +115,7 @@ export function LessonSteps({ steps, label, track }: { steps: LessonStep[]; labe
               href={`#${s.id}`}
               onClick={(e) => jump(e, i, s.id)}
               aria-current={i === active ? 'step' : undefined}
-              className={`sans flex items-center gap-2 whitespace-nowrap rounded-full min-h-10 px-3 py-2 text-[.8rem] font-medium transition-colors duration-300 ${
+              className={`sans flex items-center gap-2 whitespace-nowrap rounded-full min-h-10 px-3 py-2 text-micro font-medium transition-colors duration-300 ${
                 i === active
                   ? 'bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_6px_16px_-8px_var(--accent-glow)]'
                   : i < active
@@ -125,7 +125,7 @@ export function LessonSteps({ steps, label, track }: { steps: LessonStep[]; labe
             >
               <span
                 aria-hidden="true"
-                className={`mono grid h-[18px] w-[18px] place-items-center rounded-full text-[.75rem] ${
+                className={`mono grid h-[18px] w-[18px] place-items-center rounded-full text-micro ${
                   i === active ? 'bg-[var(--on-accent)]/20' : i < active ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--glass-inner-2)]'
                 }`}
               >

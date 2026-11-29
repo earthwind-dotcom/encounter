@@ -14,6 +14,7 @@ import { LearnerTools } from '@/components/learner-tools';
 import { promoteLeadLabels, withToc } from '@/lib/toc';
 import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, MessageCircle, NotebookPen, PencilLine, Sprout, Users } from 'lucide-react';
 import { ReadingProgress } from '@/components/reading';
+import { marginLabels, STEP_WORD } from '@/lib/annotate';
 import { CourseOutline } from '@/components/lms/course-outline';
 import { LessonSteps } from '@/components/lms/lesson-steps';
 import { LessonMedia } from '@/components/lms/lesson-media';
@@ -23,6 +24,8 @@ import { PracticeCheckin } from '@/components/lms/practice';
 import { PassageReader } from '@/components/lms/passage-reader';
 import { getPassage, parseRefs } from '@/lib/bible';
 import { practiceDays } from '@/lib/practice';
+import { hasStage } from '@/lib/learner';
+import { StageAsk } from '@/components/stage-ask';
 import { Marked } from 'marked';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
@@ -91,10 +94,12 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const { user, locked } = await pageAccess(`/course/${n}`);
   const facilitator = canFacilitate(user);
   const key = sessionKey(n);
-  const [tools, done, pdays] = await Promise.all([
+  const [tools, done, pdays, stageSet] = await Promise.all([
     locked ? Promise.resolve(null) : learnerState(key, lang),
     user ? completedKeys(user.id) : Promise.resolve(new Set<string>()),
     user ? practiceDays(user.id) : Promise.resolve([] as string[]),
+    // Session 1's end card offers the optional faith-status question until it's been answered.
+    user && n === 1 ? hasStage(user.id) : Promise.resolve(true),
   ]);
   const modules = withLocks(courseModules(lang, done, all), !!user);
   if (user && !locked) await noteVisit(user.id, key);
@@ -137,7 +142,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
               <div className="min-w-0">
                 <h1 className="page-title max-w-[24ch]">{s.title}</h1>
-                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[.875rem] text-[var(--ink-soft)]">
+                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
                   <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {s.minutes} {pick(L.minRead, lang)}</span>
                   <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> <span dangerouslySetInnerHTML={{ __html: inline.parseInline(s.passage.replace(/\.$/, '')) as string }} /></span>
                   {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
@@ -148,10 +153,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             {!s.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
           </div>
 
-          <div className="glass-strong rise rise-1 relative overflow-hidden !rounded-[24px] p-6 sm:p-8">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,var(--dawn-2),transparent)] blur-xl" />
-            <p className="kicker kicker-accent relative flex items-center gap-2"><HelpCircle size={14} /> {pick({ en: 'The question', es: 'La pregunta', pt: 'A pergunta' }, lang)}</p>
-            <p className="relative mt-3 max-w-[30ch] text-[clamp(1.4rem,1.1rem+1.2vw,2rem)] italic leading-[1.2] tracking-[-.01em]">{s.question}</p>
+          <div className="ask rise rise-1">
+            <p className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {pick({ en: 'The question', es: 'La pregunta', pt: 'A pergunta' }, lang)}</p>
+            <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]">{s.question}</p>
           </div>
 
           {locked ? (
@@ -163,7 +167,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 title={`${pick(SESSION, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
                 body={pick({ en: 'Session 1 is open to anyone. A free account opens the other twelve, keeps your place, and holds private notes nobody else can read. No mailing list.', es: 'La sesión 1 está abierta para todos. Una cuenta gratis abre las otras doce, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'A sessão 1 é aberta a todos. Uma conta grátis abre as outras doze, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
               />
-              <p className="sans text-center text-[.9rem] text-[var(--ink-soft)]">
+              <p className="sans text-center text-small text-[var(--ink-soft)]">
                 <Link href="/course/1">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
               </p>
             </>
@@ -193,7 +197,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           />
 
           {studyRef && (
-            <p className="sans -mt-2 text-[.9rem]">
+            <p className="sans -mt-2 text-small">
               <Link href={`/study/words?ref=${encodeURIComponent(studyRef)}`} className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-ink)]">
                 <Languages size={15} aria-hidden="true" /> {pick(L.studyPassage, lang)}
               </Link>
@@ -203,7 +207,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           <LessonSteps steps={toc} label={pick(L.steps, lang)} track={user ? { itemKey: key, lang } : undefined} />
 
           {s.status === 'outline' && (
-            <p className="sans flex items-start gap-3 rounded-2xl border border-dashed border-[var(--rule-strong)] bg-[var(--glass-inner-2)] p-4 text-[.84rem] leading-relaxed text-[var(--ink-soft)]">
+            <p className="sans flex items-start gap-3 rounded-control border border-dashed border-[var(--rule-strong)] bg-[var(--glass-inner-2)] p-4 text-small leading-relaxed text-[var(--ink-soft)]">
               <PencilLine size={16} className="mt-0.5 shrink-0 text-[var(--gold)]" />
               <span>
                 {pick({ en: 'This session is an outline. The full guide is still being researched and written, so what follows is the plan: the question, the text, and what the session will cover.', es: 'Esta sesión es un esquema. La guía completa todavía se está investigando y escribiendo; lo que sigue es el plan: la pregunta, el texto y lo que cubrirá la sesión.', pt: 'Esta sessão é um esboço. O guia completo ainda está sendo pesquisado e escrito; o que segue é o plano: a pergunta, o texto e o que a sessão vai cobrir.' }, lang)}
@@ -211,16 +215,19 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             </p>
           )}
 
-          <div className="glass reading-sheet rise rise-2 rounded-[24px] p-6 sm:p-10">
-            <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: html }} />
+          {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
+          <div className="annotated">
+            <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
+              <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+            </div>
           </div>
 
           {(s.practice || nextStep) && (
             <section id="practice" className={`grid scroll-mt-36 gap-4 ${s.practice && nextStep ? 'sm:grid-cols-2' : ''}`} aria-label={pick(L.practice, lang)}>
               {s.practice && (
-                <div className="glass-strong practice-card relative overflow-hidden !rounded-[22px] p-6">
+                <div className="paper practice-card relative overflow-hidden !rounded-surface p-6">
                   <p className="kicker kicker-accent flex items-center gap-2"><Sprout size={14} /> {pick(L.practice, lang)}</p>
-                  <p className="mt-3 text-[1.08rem] leading-relaxed">{s.practice}</p>
+                  <p className="mt-3 text-body leading-relaxed">{s.practice}</p>
                   {user && (
                     <PracticeCheckin
                       itemKey={key}
@@ -231,19 +238,19 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 </div>
               )}
               {nextStep && (
-                <div className="glass !rounded-[22px] p-6">
+                <div className="paper !rounded-surface p-6">
                   <p className="kicker flex items-center gap-2"><DoorOpen size={14} /> {pick(L.nextStep, lang)}</p>
-                  <p className="mt-3 text-[1.02rem] leading-relaxed text-[var(--ink-soft)]">{nextStep}</p>
+                  <p className="mt-3 text-ui leading-relaxed text-[var(--ink-soft)]">{nextStep}</p>
                 </div>
               )}
             </section>
           )}
 
           {s.invitation && (
-            <section className="glass-strong relative overflow-hidden rounded-[24px] p-6 sm:p-9" aria-labelledby="invite">
+            <section className="paper relative overflow-hidden rounded-surface p-6 sm:p-9" aria-labelledby="invite">
               <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,var(--accent-glow),transparent)] blur-xl" />
               <h2 id="invite" className="kicker kicker-accent relative flex items-center gap-2"><DoorOpen size={14} /> {pick({ en: 'The invitation', es: 'La invitación', pt: 'O convite' }, lang)}</h2>
-              <p className="relative mt-3 max-w-[60ch] text-[1.12rem] leading-relaxed">
+              <p className="relative mt-3 max-w-[60ch] text-body leading-relaxed">
                 {pick(
                   {
                     en: 'This session makes the invitation plainly. If this is true, it isn’t neutral information: the claim is that Jesus is alive and asking you to trust him and follow him. You can respond today, in your own words. You can also say “not yet” and keep coming. Both are honest answers.',
@@ -261,9 +268,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           )}
 
           {!next && (
-            <section className="glass-strong rise relative overflow-hidden rounded-[24px] p-6 sm:p-9" aria-labelledby="whats-next">
+            <section className="paper rise relative overflow-hidden rounded-surface p-6 sm:p-9" aria-labelledby="whats-next">
               <p className="kicker kicker-accent">{pick({ en: 'What’s next', es: 'Lo que sigue', pt: 'O que vem agora' }, lang)}</p>
-              <h2 id="whats-next" className="mt-2 max-w-[30ch] text-[clamp(1.35rem,1.1rem+.9vw,1.8rem)] font-medium leading-tight">
+              <h2 id="whats-next" className="mt-2 max-w-[30ch] text-heading font-medium leading-tight">
                 {pick({ en: 'That’s the last session. Here are three ways to keep going.', es: 'Esa es la última sesión. Aquí hay tres maneras de seguir.', pt: 'Essa é a última sessão. Aqui estão três jeitos de continuar.' }, lang)}
               </h2>
               <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-3">
@@ -273,15 +280,15 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                   { href: '/talk', icon: <MessageCircle size={18} />, title: t('navTalk', lang), body: pick({ en: 'Questions, doubts, or a decision you want to say out loud. A real person reads every message.', es: 'Preguntas, dudas o una decisión que quieres decir en voz alta. Una persona real lee cada mensaje.', pt: 'Perguntas, dúvidas ou uma decisão que você quer dizer em voz alta. Uma pessoa real lê cada mensagem.' }, lang) },
                 ].map((x) => (
                   <li key={x.title}>
-                    <Link href={x.href} className="glass lift flex h-full flex-col gap-3 rounded-[20px] p-5 text-[var(--ink)]">
-                      <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">{x.icon}</span>
-                      <span className="text-[1.1rem] font-medium leading-snug">{x.title}</span>
-                      <span className="sans text-[.9rem] leading-relaxed text-[var(--ink-soft)]">{x.body}</span>
+                    <Link href={x.href} className="paper lift flex h-full flex-col gap-3 rounded-surface p-5 text-[var(--ink)]">
+                      <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]">{x.icon}</span>
+                      <span className="text-body font-medium leading-snug">{x.title}</span>
+                      <span className="sans text-small leading-relaxed text-[var(--ink-soft)]">{x.body}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <p className="sans mt-5 text-[.92rem] text-[var(--ink-soft)]">
+              <p className="sans mt-5 text-ui text-[var(--ink-soft)]">
                 {pick({ en: 'Wondering what following Jesus would actually mean?', es: '¿Te preguntas qué significaría de verdad seguir a Jesús?', pt: 'Quer saber o que seguir Jesus significaria de verdade?' }, lang)}{' '}
                 <Link href="/course/pathway/offer">{pick({ en: 'Read it in plain words', es: 'Léelo en palabras sencillas', pt: 'Leia em palavras simples' }, lang)}</Link>.
               </p>
@@ -300,7 +307,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           )}
 
           {facilitator && s.facilitator && (
-            <details className="glass group p-5 sm:p-7">
+            <details className="paper group p-5 sm:p-7">
               <summary className="sans flex cursor-pointer list-none items-center gap-3 font-medium text-[var(--accent)]">
                 <Users size={17} /> {pick({ en: 'Facilitator guide', es: 'Guía para facilitadores', pt: 'Guia do facilitador' }, lang)}
                 <ChevronDown size={16} className="ml-auto transition-transform group-open:rotate-180" />
@@ -318,6 +325,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             lessonLabel={label(s)}
             finishHref="/"
             returnTo={`/course/${n}`}
+            extra={user && !stageSet ? <StageAsk lang={lang} context="session" /> : undefined}
             labels={{
               complete: pick(L.complete, lang),
               completeContinue: pick(L.completeContinue, lang),

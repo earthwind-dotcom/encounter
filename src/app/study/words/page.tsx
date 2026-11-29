@@ -62,14 +62,14 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-5">
-          <form action="/study/words" method="get" className="glass flex flex-wrap items-end gap-3 rounded-[22px] p-4 sm:p-5" role="search">
+          <form action="/study/words" method="get" className="paper flex flex-wrap items-end gap-3 rounded-surface p-4 sm:p-5" role="search">
             <label className="min-w-[14rem] flex-1">
               <span className="kicker mb-1.5 block">{pick(W.label, lang)}</span>
               <RefInput defaultValue={asked || passage?.label || ''} invalid={missing} errorId="ref-error" label={pick(W.label, lang)} />
             </label>
             <button type="submit" className="btn"><Search size={15} /> {pick(W.go, lang)}</button>
-            {missing && <p id="ref-error" role="alert" className="sans m-0 w-full text-[.9rem] font-medium text-[var(--danger)]">{problem}</p>}
-            <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-[.8rem] text-[var(--ink-soft)]">
+            {missing && <p id="ref-error" role="alert" className="sans m-0 w-full text-small font-medium text-[var(--danger)]">{problem}</p>}
+            <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-micro text-[var(--ink-soft)]">
               {pick(W.try, lang)}:
               {TRY.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="font-medium">{t}</Link>)}
             </p>
@@ -86,15 +86,15 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <section className="glass p-5">
+          <section className="paper p-5">
             <p className="kicker">{pick(W.method, lang)}</p>
-            <p className="mt-2 text-[.95rem] leading-relaxed text-[var(--ink-soft)]">{pick(W.methodBody, lang)}</p>
-            <Link href="/study/8" className="sans mt-3 inline-flex items-center gap-1.5 text-[.86rem] font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
+            <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.methodBody, lang)}</p>
+            <Link href="/study/8" className="sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
           </section>
           {study && (
-            <Link href="/study/notebook" className="glass-strong lift flex items-center gap-3 rounded-[20px] p-4 text-[var(--ink)]">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><NotebookPen size={18} /></span>
-              <span className="min-w-0 text-[.88rem] leading-snug text-[var(--ink-soft)]">{pick(W.notebook, lang)} <strong className="font-medium text-[var(--ink)]">{study.passage}</strong></span>
+            <Link href="/study/notebook" className="paper lift flex items-center gap-3 rounded-surface p-4 text-[var(--ink)]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><NotebookPen size={18} /></span>
+              <span className="min-w-0 text-small leading-snug text-[var(--ink-soft)]">{pick(W.notebook, lang)} <strong className="font-medium text-[var(--ink)]">{study.passage}</strong></span>
             </Link>
           )}
         </aside>

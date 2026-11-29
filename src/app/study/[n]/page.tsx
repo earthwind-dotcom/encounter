@@ -14,6 +14,7 @@ import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
 import { ReadingProgress } from '@/components/reading';
+import { marginLabels, STEP_WORD } from '@/lib/annotate';
 import { CourseOutline } from '@/components/lms/course-outline';
 import { LessonSteps } from '@/components/lms/lesson-steps';
 import { LessonComplete } from '@/components/lms/lesson-complete';
@@ -79,11 +80,11 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             labels={{ outline: pick(C.course, lang), done: pick(C.done, lang), of: pick(C.of, lang), minutes: 'min', show: pick(C.show, lang), hide: pick(C.hide, lang), locked: t('freeAccountNeeded', lang) }}
           />
           {study && (
-            <Link href="/study/notebook" className="glass lift hidden items-center gap-3 rounded-[20px] p-4 text-[var(--ink)] lg:flex">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><NotebookPen size={18} /></span>
+            <Link href="/study/notebook" className="paper lift hidden items-center gap-3 rounded-surface p-4 text-[var(--ink)] lg:flex">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><NotebookPen size={18} /></span>
               <span className="min-w-0">
                 <span className="kicker">{pick(C.yourNotebook, lang)}</span>
-                <span className="block truncate text-[.98rem] font-medium">{study.passage}</span>
+                <span className="block truncate text-ui font-medium">{study.passage}</span>
               </span>
             </Link>
           )}
@@ -100,7 +101,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
               <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
               <div className="min-w-0">
                 <h1 lang={lang} className="page-title max-w-[24ch]">{l.title}</h1>
-                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[.875rem] text-[var(--ink-soft)]">
+                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
                   <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {l.minutes} {pick(C.minRead, lang)}</span>
                   {l.doTime && <span className="inline-flex items-center gap-1.5"><Timer size={14} /> {l.doTime} {pick(C.onYours, lang)}</span>}
                   <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> {l.step}</span>
@@ -111,10 +112,9 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
           </div>
 
-          <div className="glass-strong rise rise-1 relative overflow-hidden !rounded-[24px] p-6 sm:p-8">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,var(--dawn-2),transparent)] blur-xl" />
-            <p className="kicker kicker-accent relative flex items-center gap-2"><HelpCircle size={14} /> {pick(C.question, lang)}</p>
-            <p className="relative mt-3 max-w-[30ch] text-[clamp(1.4rem,1.1rem+1.2vw,2rem)] italic leading-[1.2] tracking-[-.01em]">{l.question}</p>
+          <div className="ask rise rise-1">
+            <p className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {pick(C.question, lang)}</p>
+            <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]">{l.question}</p>
           </div>
 
           {locked ? (
@@ -126,7 +126,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
                 title={`${pick(C.lesson, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
                 body={pick({ en: 'Lesson 1 is open to anyone. A free account opens the other thirteen and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre las otras trece y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre as outras treze e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
               />
-              <p className="sans text-center text-[.9rem] text-[var(--ink-soft)]">
+              <p className="sans text-center text-small text-[var(--ink-soft)]">
                 <Link href="/study/1">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
               </p>
             </>
@@ -143,8 +143,11 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
 
           <LessonSteps steps={toc} label={pick(C.inThisLesson, lang)} track={user ? { itemKey: key, lang } : undefined} />
 
-          <div className="glass reading-sheet rise rise-2 rounded-[24px] p-6 sm:p-10">
-            <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: html }} />
+          {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
+          <div className="annotated">
+            <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
+              <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+            </div>
           </div>
 
           {l.notebook.length > 0 && !user && (
@@ -159,14 +162,14 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           )}
 
           {l.notebook.length > 0 && user && (
-            <section id="notebook" className="glass-strong notebook-sheet scroll-mt-36 relative overflow-hidden !rounded-[24px] p-5 pl-8 sm:p-9 sm:pl-14" aria-labelledby="notebook-h">
+            <section id="notebook" className="paper notebook-sheet scroll-mt-36 relative overflow-hidden !rounded-surface p-5 pl-8 sm:p-9 sm:pl-14" aria-labelledby="notebook-h">
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={14} /> {pick(C.yourNotebook, lang)}</p>
-                  <h2 id="notebook-h" className="mt-1.5 text-[1.45rem] font-medium leading-tight">
+                  <h2 id="notebook-h" className="mt-1.5 text-title font-medium leading-tight">
                     {study ? `${l.step}: ${study.passage}` : pick(C.pickFirst, lang)}
                   </h2>
-                  {study && <p className="sans mt-1 text-[.84rem] text-[var(--ink-soft)]">{pick(C.autosave, lang)}</p>}
+                  {study && <p className="sans mt-1 text-small text-[var(--ink-soft)]">{pick(C.autosave, lang)}</p>}
                 </div>
                 {study && <Link href="/study/notebook" className="btn btn-ghost btn-sm no-print">{pick(C.openNotebook, lang)}</Link>}
               </div>
@@ -179,7 +182,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
                 />
               ) : (
                 <>
-                  <p className="mb-5 max-w-[60ch] text-[1rem] leading-relaxed text-[var(--ink-soft)]">{pick(C.pickWhy, lang)}</p>
+                  <p className="mb-5 max-w-[60ch] text-ui leading-relaxed text-[var(--ink-soft)]">{pick(C.pickWhy, lang)}</p>
                   <PassagePicker
                     suggestions={SUGGESTED_PASSAGES.map((p) => ({ ref: p.ref, title: pick(p.title, lang) }))}
                     labels={{ suggested: pick(C.suggested, lang), other: pick(C.other, lang), placeholder: pick(C.placeholder, lang), start: pick(C.start, lang), invalid: pick(C.invalid, lang), recommended: pick(C.recommended, lang) }}

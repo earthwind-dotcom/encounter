@@ -146,7 +146,7 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
         type="button"
         onClick={open}
         aria-label={c('search')}
-        className="sans hidden h-9 items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--glass-inner)] pl-3 pr-1.5 text-[.84rem] text-[var(--faint)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] lg:inline-flex"
+        className="sans hidden h-9 items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--glass-inner)] pl-3 pr-1.5 text-small text-[var(--faint)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] lg:inline-flex"
       >
         <Search size={15} aria-hidden="true" />
         <kbd>⌘K</kbd>
@@ -156,7 +156,7 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
         ref={dialog}
         aria-label={c('search')}
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
-        className="glass-strong m-0 mx-auto mt-[12vh] w-[min(640px,calc(100vw-24px))] max-w-none overflow-hidden rounded-[22px] p-0"
+        className="glass-strong m-0 mx-auto mt-[12vh] w-[min(640px,calc(100vw-24px))] max-w-none overflow-hidden rounded-surface p-0"
       >
         <div className="flex items-center gap-3 border-b border-[var(--rule)] px-5">
           {pending ? <Loader2 size={18} aria-hidden="true" className="shrink-0 animate-spin text-[var(--accent)] motion-reduce:animate-none" /> : <Search size={18} aria-hidden="true" className="shrink-0 text-[var(--faint)]" />}
@@ -176,20 +176,20 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
             role="combobox"
             aria-expanded="true"
             aria-busy={pending || undefined}
-            className="sans h-14 w-full bg-transparent text-[1.02rem] text-[var(--ink)] outline-none placeholder:text-[var(--faint)]"
+            className="sans h-14 w-full bg-transparent text-ui text-[var(--ink)] outline-none placeholder:text-[var(--faint)]"
           />
           <kbd className="shrink-0">esc</kbd>
         </div>
 
         <div className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
           {pending ? (
-            <p className="sans flex items-center gap-2 px-3 pb-1 pt-2 text-[.86rem] text-[var(--ink-soft)]" role="status">{c('searching')}…</p>
+            <p className="sans flex items-center gap-2 px-3 pb-1 pt-2 text-small text-[var(--ink-soft)]" role="status">{c('searching')}…</p>
           ) : failed ? (
-            <p className="sans flex items-center gap-2 px-3 py-3 text-[.92rem] text-[var(--ink-soft)]" role="alert"><WifiOff size={15} aria-hidden="true" /> {c('failed')}</p>
+            <p className="sans flex items-center gap-2 px-3 py-3 text-ui text-[var(--ink-soft)]" role="alert"><WifiOff size={15} aria-hidden="true" /> {c('failed')}</p>
           ) : (
             <p className="kicker px-3 pb-1 pt-2">{hits ? c('results') : c('jump')}</p>
           )}
-          {hits && hits.length === 0 && <p className="sans px-3 py-3 text-[.92rem] text-[var(--ink-soft)]" role="status">{c('none')}</p>}
+          {hits && hits.length === 0 && <p className="sans px-3 py-3 text-ui text-[var(--ink-soft)]" role="status">{c('none')}</p>}
           <ul id="palette-list" role="listbox" className="m-0 list-none p-0">
             {items.map((it, i) => (
               <li
@@ -199,18 +199,18 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
                 aria-selected={i === active}
                 onMouseMove={() => setActive(i)}
                 onClick={() => choose(i)}
-                className={`sans flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 ${i === active ? 'bg-[var(--accent-soft)]' : ''}`}
+                className={`sans flex cursor-pointer items-center gap-3 rounded-control px-3 py-2.5 ${i === active ? 'bg-[var(--accent-soft)]' : ''}`}
               >
-                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-[var(--rule)] ${i === active ? 'text-[var(--accent)]' : 'text-[var(--faint)]'}`}>
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-control border border-[var(--rule)] ${i === active ? 'text-[var(--accent)]' : 'text-[var(--faint)]'}`}>
                   {it.icon ?? <BookOpen size={15} />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[.95rem] font-medium text-[var(--ink)]">{it.title}</span>
-                  <span className="flex items-center gap-1.5 truncate text-[.76rem] text-[var(--ink-soft)]">
+                  <span className="block truncate text-ui font-medium text-[var(--ink)]">{it.title}</span>
+                  <span className="flex items-center gap-1.5 truncate text-micro text-[var(--ink-soft)]">
                     {it.section}
                     {it.locked && <><span aria-hidden="true">·</span><LockKeyhole size={11} aria-hidden="true" /> {c('free')}</>}
                   </span>
-                  {it.snippet && <span className="palette-snippet mt-0.5 block truncate text-[.8rem] text-[var(--ink-soft)]"><Snippet text={it.snippet} term={term} /></span>}
+                  {it.snippet && <span className="palette-snippet mt-0.5 block truncate text-micro text-[var(--ink-soft)]"><Snippet text={it.snippet} term={term} /></span>}
                 </span>
                 {i === active && <CornerDownLeft size={15} className="text-[var(--accent)]" />}
               </li>
@@ -222,14 +222,14 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
                 aria-selected={active === items.length}
                 onMouseMove={() => setActive(items.length)}
                 onClick={() => choose(items.length)}
-                className={`sans mt-1 flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-[.9rem] text-[var(--accent)] ${active === items.length ? 'bg-[var(--accent-soft)]' : ''}`}
+                className={`sans mt-1 flex cursor-pointer items-center gap-3 rounded-control px-3 py-2.5 text-small text-[var(--accent)] ${active === items.length ? 'bg-[var(--accent-soft)]' : ''}`}
               >
                 <ArrowRight size={15} /> {c('all')} “{q.trim()}”
               </li>
             )}
           </ul>
         </div>
-        <div className="sans flex gap-4 border-t border-[var(--rule)] px-5 py-2.5 text-[.75rem] text-[var(--faint)]">
+        <div className="sans flex gap-4 border-t border-[var(--rule)] px-5 py-2.5 text-micro text-[var(--faint)]">
           <span><kbd>↵</kbd> {c('open')}</span>
           <span><kbd>↑</kbd> <kbd>↓</kbd> {c('move')}</span>
         </div>

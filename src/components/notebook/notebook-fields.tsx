@@ -161,14 +161,14 @@ function Field({ studyId, spec, initial, labels }: { studyId: number; spec: Fiel
   return (
     <div className="notebook-field">
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="sans text-[.92rem] font-semibold text-[var(--ink)]">{spec.label}</label>
-        <span className="sans inline-flex shrink-0 items-center gap-1.5 text-[.8rem] text-[var(--ink-soft)]" role="status" aria-live="polite">
+        <label htmlFor={id} className="sans text-ui font-semibold text-[var(--ink)]">{spec.label}</label>
+        <span className="sans inline-flex shrink-0 items-center gap-1.5 text-micro text-[var(--ink-soft)]" role="status" aria-live="polite">
           {status === 'saving' && <><Loader2 size={12} className="animate-spin motion-reduce:animate-none" /> {labels.saving}</>}
           {status === 'saved' && <><Check size={12} className="text-[var(--ok)]" /> {labels.saved}</>}
           {status === 'error' && <><CloudOff size={12} className="text-[var(--danger)]" /> {labels.error}</>}
         </span>
       </div>
-      {spec.hint && <p id={`${id}-hint`} className="sans mb-2 mt-1 text-[.82rem] leading-snug text-[var(--ink-soft)]">{spec.hint}</p>}
+      {spec.hint && <p id={`${id}-hint`} className="sans mb-2 mt-1 text-small leading-snug text-[var(--ink-soft)]">{spec.hint}</p>}
       {status === 'error' && labels.retry && (
         <button type="button" onClick={retryNow} className="btn btn-ghost btn-sm mb-2 min-h-10">
           <RotateCcw size={14} aria-hidden="true" /> {labels.retry}
@@ -190,7 +190,7 @@ function Field({ studyId, spec, initial, labels }: { studyId: number; spec: Fiel
       ) : (
         <textarea
           ref={area}
-          className={`input notebook-area ${spec.kind === 'outline' ? 'mono !text-[.86rem] !leading-[1.65]' : ''}`}
+          className={`input notebook-area ${spec.kind === 'outline' ? 'mono !text-small !leading-[1.65]' : ''}`}
           rows={spec.kind === 'outline' ? 10 : 5}
           spellCheck={spec.kind !== 'outline'}
           onKeyDown={
@@ -213,7 +213,7 @@ function Field({ studyId, spec, initial, labels }: { studyId: number; spec: Fiel
           {...common}
         />
       )}
-      {spec.kind === 'outline' && labels.tabHint && <p id={`${id}-keys`} className="outline-keys sans mt-1.5 text-[.78rem] text-[var(--ink-soft)]">{labels.tabHint}</p>}
+      {spec.kind === 'outline' && labels.tabHint && <p id={`${id}-keys`} className="outline-keys sans mt-1.5 text-micro text-[var(--ink-soft)]">{labels.tabHint}</p>}
     </div>
   );
 }

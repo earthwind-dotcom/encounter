@@ -80,7 +80,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
       <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
         <PageHeader kicker={`${pick(C.course, lang)} · ${pick(C.yourNotebook, lang)}`} title={study ? study.passage : pick(N.title, lang)} dek={pick(N.dek, lang)} />
         {study && (
-          <div className="glass-strong rise rise-2 no-print flex items-center gap-5 rounded-[24px] p-5 lg:w-[340px]">
+          <div className="paper rise rise-2 no-print flex items-center gap-5 rounded-surface p-5 lg:w-[340px]">
             <ProgressRing value={filledSteps} total={totalSteps} size={84} />
             <div className="min-w-0">
               <p className="kicker kicker-accent">{filledSteps} {pick(C.of, lang)} {totalSteps} {pick(N.steps, lang)}</p>
@@ -90,14 +90,14 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
         )}
       </div>
 
-      <p className="sans no-print mt-6 inline-flex items-center gap-2 text-[.82rem] text-[var(--faint)]"><Lock size={13} /> {pick(N.private, lang)}</p>
+      <p className="sans no-print mt-6 inline-flex items-center gap-2 text-small text-[var(--faint)]"><Lock size={13} /> {pick(N.private, lang)}</p>
 
       {!study ? (
-        <section className="glass-strong mt-8 !rounded-[26px] p-6 sm:p-8">
-          <h2 className="text-[1.4rem] font-medium">{pick(C.pickFirst, lang)}</h2>
+        <section className="paper mt-8 !rounded-surface p-6 sm:p-8">
+          <h2 className="text-title font-medium">{pick(C.pickFirst, lang)}</h2>
           <p className="mb-6 mt-2 max-w-[62ch] leading-relaxed text-[var(--ink-soft)]">{pick(C.pickWhy, lang)}</p>
           {picker}
-          <p className="mt-6"><Link href="/study/1" className="sans inline-flex items-center gap-1.5 text-[.9rem] font-medium">{pick(N.begin, lang)} <ArrowRight size={14} /></Link></p>
+          <p className="mt-6"><Link href="/study/1" className="sans inline-flex items-center gap-1.5 text-small font-medium">{pick(N.begin, lang)} <ArrowRight size={14} /></Link></p>
         </section>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -109,23 +109,23 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
               const inPart = lessons.filter((l) => l.part === part && l.notebook.length);
               if (!inPart.length) return null;
               return (
-                <section key={part} className="glass notebook-sheet !rounded-[24px] p-5 pl-8 sm:p-8 sm:pl-14" aria-labelledby={`nb-${part}`}>
+                <section key={part} className="paper notebook-sheet !rounded-surface p-5 pl-8 sm:p-8 sm:pl-14" aria-labelledby={`nb-${part}`}>
                   <p className="kicker kicker-accent">{STUDY_PARTS[part].badge} · {pick(STUDY_PARTS[part], lang)}</p>
                   <h2 id={`nb-${part}`} className="sr-only">{pick(STUDY_PARTS[part], lang)}</h2>
                   <div className="mt-4 space-y-8">
                     {inPart.map((l) => (
                       <div key={l.n} className="notebook-entry">
                         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-2">
-                          <h3 className="text-[1.2rem] font-medium leading-snug">{l.step}</h3>
-                          <Link href={`/study/${l.n}#notebook`} className="sans no-print inline-flex items-center gap-1 text-[.8rem] font-medium">
+                          <h3 className="text-body font-medium leading-snug">{l.step}</h3>
+                          <Link href={`/study/${l.n}#notebook`} className="sans no-print inline-flex items-center gap-1 text-micro font-medium">
                             <PenLine size={13} /> {l.notebook.some((f) => entries[f.id]?.trim()) ? pick(N.edit, lang) : pick(N.write, lang)}
                           </Link>
                         </div>
                         <dl className="mt-3 space-y-4">
                           {fields.filter((f) => f.lesson.n === l.n).map((f) => (
                             <div key={f.id}>
-                              <dt className="sans text-[.8rem] font-semibold text-[var(--ink-soft)]">{f.label}</dt>
-                              <dd className={`m-0 mt-1 text-[1rem] leading-relaxed ${entries[f.id]?.trim() ? `notebook-answer ${f.kind === 'outline' ? 'is-outline' : ''}` : 'italic text-[var(--faint)]'}`}>
+                              <dt className="sans text-micro font-semibold text-[var(--ink-soft)]">{f.label}</dt>
+                              <dd className={`m-0 mt-1 text-ui leading-relaxed ${entries[f.id]?.trim() ? `notebook-answer ${f.kind === 'outline' ? 'is-outline' : ''}` : 'italic text-[var(--faint)]'}`}>
                                 {entries[f.id]?.trim() || pick(N.empty, lang)}
                               </dd>
                             </div>
@@ -140,7 +140,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
           </div>
 
           <aside className="no-print space-y-4 lg:sticky lg:top-24 lg:self-start">
-            <section className="glass p-5" aria-labelledby="studies-h">
+            <section className="paper p-5" aria-labelledby="studies-h">
               <h2 id="studies-h" className="kicker flex items-center gap-2"><NotebookPen size={13} /> {pick(N.others, lang)}</h2>
               <StudySwitcher
                 currentId={study.id}
@@ -148,9 +148,9 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
                 labels={{ open: pick({ en: 'Open', es: 'Abrir', pt: 'Abrir' }, lang), current: pick({ en: 'Open now', es: 'Abierto', pt: 'Aberto' }, lang), remove: pick({ en: 'Delete', es: 'Borrar', pt: 'Apagar' }, lang), confirm: pick({ en: 'Delete this study for good?', es: '¿Borrar este estudio para siempre?', pt: 'Apagar este estudo para sempre?' }, lang), yes: pick({ en: 'Delete', es: 'Borrar', pt: 'Apagar' }, lang), no: pick({ en: 'Keep', es: 'Conservar', pt: 'Manter' }, lang), answer: pick({ en: 'answer', es: 'respuesta', pt: 'resposta' }, lang), answers: pick({ en: 'answers', es: 'respuestas', pt: 'respostas' }, lang) }}
               />
             </section>
-            <details className="glass group p-5">
+            <details className="paper group p-5">
               <summary className="sans cursor-pointer list-none font-medium text-[var(--accent)]">{pick(N.newStudy, lang)}</summary>
-              <p className="sans mt-3 text-[.84rem] leading-snug text-[var(--ink-soft)]">{pick(N.newHint, lang)}</p>
+              <p className="sans mt-3 text-small leading-snug text-[var(--ink-soft)]">{pick(N.newHint, lang)}</p>
               <div className="mt-4">{picker}</div>
             </details>
           </aside>
@@ -158,8 +158,8 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
       )}
       {notes.length > 0 && (
         <section id="notes" className="mt-14 scroll-mt-28 border-t border-[var(--rule-strong)] pt-8" aria-labelledby="notes-h">
-          <h2 id="notes-h" className="flex items-center gap-2.5 text-[1.45rem] font-medium"><PenLine size={18} className="text-[var(--accent)]" aria-hidden="true" /> {pick(N.pageNotes, lang)}</h2>
-          <p className="sans mt-1.5 text-[.88rem] text-[var(--ink-soft)]">{pick(N.pageNotesHint, lang)}</p>
+          <h2 id="notes-h" className="flex items-center gap-2.5 text-title font-medium"><PenLine size={18} className="text-[var(--accent)]" aria-hidden="true" /> {pick(N.pageNotes, lang)}</h2>
+          <p className="sans mt-1.5 text-small text-[var(--ink-soft)]">{pick(N.pageNotesHint, lang)}</p>
           <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-2">
             {notes.map((n) => {
               const d = describeItem(n.item_key, lang);
@@ -167,8 +167,8 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
                 <li key={n.item_key}>
                   <Link href={d.href} className="well lift block h-full p-4 text-[var(--ink)] hover:!bg-[var(--glass-hover)]">
                     <span className="block font-medium leading-snug">{d.title}</span>
-                    <span className="mt-1.5 line-clamp-3 block whitespace-pre-line text-[.95rem] text-[var(--ink-soft)]">{n.body}</span>
-                    <span className="sans mt-3 block text-[.75rem] text-[var(--faint)]">
+                    <span className="mt-1.5 line-clamp-3 block whitespace-pre-line text-ui text-[var(--ink-soft)]">{n.body}</span>
+                    <span className="sans mt-3 block text-micro text-[var(--faint)]">
                       {new Date(n.updated_at).toLocaleDateString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium' })}
                     </span>
                   </Link>

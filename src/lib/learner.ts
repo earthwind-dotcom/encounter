@@ -1,5 +1,5 @@
 import 'server-only';
-import { getDb } from './db';
+import { getDb, type Db } from './db';
 import { getCurrentUser } from './session';
 import { t, type Lang } from './i18n';
 import { recordVisit } from './last-visited';
@@ -51,5 +51,20 @@ export async function noteVisit(userId: number, itemKey: string): Promise<void> 
     await recordVisit(await getDb(), userId, itemKey);
   } catch (err) {
     console.error('last-visited: could not record', err);
+  }
+}
+
+/** Whether a member has answered the optional faith-status question (journey_stage). */
+export async function stageAnswered(db: Db, userId: number): Promise<boolean> {
+  const rows = await db.query<{ stage: string }>('SELECT stage FROM journey_stage WHERE user_id = $1', [userId]);
+  return rows.length > 0;
+}
+
+/** The same, on the app's database; a failed read never blocks the page (it just doesn't ask). */
+export async function hasStage(userId: number): Promise<boolean> {
+  try {
+    return await stageAnswered(await getDb(), userId);
+  } catch {
+    return true;
   }
 }

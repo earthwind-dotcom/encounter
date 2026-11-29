@@ -46,24 +46,24 @@ export default async function LibraryPage() {
       )}
       <div className={`${user ? 'mt-12' : 'mt-8'} grid gap-5 lg:grid-cols-3`}>
         {(Object.keys(LIBRARY_SECTIONS) as LibraryKey[]).map((key, i) => (
-          <section key={key} className={`glass rise rise-${i + 1} flex flex-col p-6`} aria-labelledby={`lib-${key}`}>
+          <section key={key} className={`paper rise rise-${i + 1} flex flex-col p-6`} aria-labelledby={`lib-${key}`}>
             <header className="flex items-start gap-4 border-b border-[var(--rule)] pb-5">
               <IconTile>{icons[key]}</IconTile>
               <div className="min-w-0">
-                <h2 id={`lib-${key}`} className="text-[1.45rem] font-medium leading-tight">
+                <h2 id={`lib-${key}`} className="text-title font-medium leading-tight">
                   <Link href={`/library/${key}`} className="text-[var(--ink)] hover:text-[var(--accent)]">{LIBRARY_SECTIONS[key].name}</Link>
                 </h2>
-                <p className="mt-1 text-[.93rem] italic leading-snug text-[var(--ink-soft)]">{pick(LIBRARY_SECTIONS[key].blurb, lang)}</p>
-                {libraryAudience(key, lang) && <p className="sans mt-2 text-[.82rem] leading-snug text-[var(--faint)]">{libraryAudience(key, lang)}</p>}
+                <p className="mt-1 text-ui italic leading-snug text-[var(--ink-soft)]">{pick(LIBRARY_SECTIONS[key].blurb, lang)}</p>
+                {libraryAudience(key, lang) && <p className="sans mt-2 text-small leading-snug text-[var(--faint)]">{libraryAudience(key, lang)}</p>}
               </div>
             </header>
             <ul className="-mx-2 mt-3 list-none p-0">
               {lib[key].articles.map((a) => (
                 <li key={a.slug}>
-                  <Link href={`/library/${key}/${a.slug}`} className="group flex items-start gap-3 rounded-xl px-2 py-2.5 text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
+                  <Link href={`/library/${key}/${a.slug}`} className="group flex items-start gap-3 rounded-control px-2 py-2.5 text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[1rem] leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
-                      <span className="mono text-[.75rem] text-[var(--faint)]">{a.ref}</span>
+                      <span className="block text-ui leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
+                      <span className="mono text-micro text-[var(--faint)]">{a.ref}</span>
                     </span>
                     {!user && <span className="mt-1 shrink-0"><LockMark label={t('freeAccountNeeded', lang)} /></span>}
                     <ArrowRight size={14} className="mt-1 shrink-0 text-[var(--faint)] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-[var(--accent)] group-hover:opacity-100" />
@@ -71,7 +71,7 @@ export default async function LibraryPage() {
                 </li>
               ))}
             </ul>
-            <p className="sans mt-auto pt-4 text-[.78rem] text-[var(--faint)]">
+            <p className="sans mt-auto pt-4 text-micro text-[var(--faint)]">
               {lib[key].articles.length} {pick({ en: 'entries', es: 'entradas', pt: 'entradas' }, lang)}
             </p>
           </section>

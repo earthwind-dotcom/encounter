@@ -21,7 +21,7 @@ export default async function GospelPlainly() {
   return (
     <div className="shell" lang={doc.lang}>
       <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={pick({ en: 'Guide', es: 'Guía', pt: 'Guia' }, lang)} title={doc.title} />
-      <div className="glass rise rise-1 mt-10 rounded-[24px] p-6 sm:p-10">
+      <div className="paper rise rise-1 mt-10 rounded-surface p-6 sm:p-10">
         <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} />
       </div>
     </div>

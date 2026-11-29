@@ -92,9 +92,9 @@ export function LearnerTools({
   if (!signedIn && !progress) return null;
   if (!signedIn) {
     return (
-      <div className="glass no-print flex flex-wrap items-center gap-4 p-5">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><Bookmark size={18} /></span>
-        <p className="sans m-0 min-w-0 flex-1 text-[.92rem] text-[var(--ink-soft)]">{labels.signInToTrack}</p>
+      <div className="paper no-print flex flex-wrap items-center gap-4 p-5">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><Bookmark size={18} /></span>
+        <p className="sans m-0 min-w-0 flex-1 text-ui text-[var(--ink-soft)]">{labels.signInToTrack}</p>
         <Link href={`/signin?next=${encodeURIComponent(returnTo)}`} className="btn btn-ghost btn-sm">
           <LogIn size={14} /> {labels.markDone}
         </Link>
@@ -103,12 +103,12 @@ export function LearnerTools({
   }
 
   return (
-    <section className="glass no-print p-5 sm:p-6" aria-label={labels.yourNotes}>
+    <section className="paper no-print p-5 sm:p-6" aria-label={labels.yourNotes}>
       {notes && (
         <div className="field">
-          <label htmlFor={`note-${itemKey}`} className="!flex items-center gap-2 font-sans text-[.8rem] font-[550] text-[var(--ink-soft)] mb-[.4rem]"><NotebookPen size={14} /> {labels.yourNotes}</label>
+          <label htmlFor={`note-${itemKey}`} className="!flex items-center gap-2 font-sans text-micro font-[550] text-[var(--ink-soft)] mb-[.4rem]"><NotebookPen size={14} /> {labels.yourNotes}</label>
           <textarea id={`note-${itemKey}`} className="input" value={note} onChange={(e) => change(e.target.value)} onBlur={() => void flush()} maxLength={20000} />
-          <div className="sans mt-2 flex flex-wrap items-center justify-between gap-2 text-[.8rem] text-[var(--faint)]">
+          <div className="sans mt-2 flex flex-wrap items-center justify-between gap-2 text-micro text-[var(--faint)]">
             <p className="m-0">{labels.notesHint}</p>
             <p role="status" aria-live="polite" className={`m-0 inline-flex items-center gap-1 ${status === 'error' ? 'text-[var(--danger)]' : ''}`}>
               {status === 'saving' && labels.saving}

@@ -15,7 +15,7 @@ export function NavLinks({ links }: { links: { href: string; label: string }[] }
         key={l.href}
         href={l.href}
         aria-current={current ? 'page' : undefined}
-        className={`sans whitespace-nowrap rounded-full px-3 py-1.5 text-[.88rem] font-medium transition-colors ${
+        className={`sans whitespace-nowrap rounded-full px-3 py-1.5 text-small font-medium transition-colors ${
           current
             ? 'bg-[var(--glass-strong)] text-[var(--ink)] shadow-[var(--shadow-glass)]'
             : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'

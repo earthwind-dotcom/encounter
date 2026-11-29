@@ -59,7 +59,7 @@ export function StagePicker({ initial, lang }: { initial: string | null; lang: L
             className="sr-only"
           />
           <span className="block font-medium">{pick(o.label, lang)}</span>
-          <span className="sans mt-1 block text-[.84rem] leading-snug text-[var(--ink-soft)]">{pick(o.hint, lang)}</span>
+          <span className="sans mt-1 block text-small leading-snug text-[var(--ink-soft)]">{pick(o.hint, lang)}</span>
         </label>
       ))}
     </fieldset>

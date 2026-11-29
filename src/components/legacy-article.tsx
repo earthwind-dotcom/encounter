@@ -45,7 +45,7 @@ export async function LegacyArticle({
       <ReadingProgress />
       {showList && (
       <nav aria-label={label} className="no-print lg:sticky lg:top-24 lg:self-start">
-        <div className="glass p-4 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+        <div className="border-t border-[var(--rule-strong)] pt-4 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
           <p className="kicker mb-3 px-2">
             {parent && (
               <>
@@ -62,11 +62,11 @@ export async function LegacyArticle({
                   <Link
                     href={`${base}/${a.slug}`}
                     aria-current={current ? 'page' : undefined}
-                    className={`block rounded-xl px-2.5 py-2 text-[.9rem] leading-snug transition-colors ${
+                    className={`block rounded-control px-2.5 py-2 text-small leading-snug transition-colors ${
                       current ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
                     } max-lg:whitespace-nowrap max-lg:border max-lg:border-[var(--rule)]`}
                   >
-                    <span className="mono hidden text-[.75rem] text-[var(--ink-soft)] lg:block">{a.n}</span>
+                    <span className="mono hidden text-micro text-[var(--ink-soft)] lg:block">{a.n}</span>
                     {pick(a.title, lang)}
                   </Link>
                 </li>
@@ -82,18 +82,19 @@ export async function LegacyArticle({
             <Link href={parent.href} className="kicker kicker-accent">{parent.label}</Link> <span className="text-[var(--rule-strong)]">/</span> {label}
           </p>
         )}
-        <div className="glass reading-sheet rise rounded-[24px] p-6 sm:p-10 lg:p-12">
-          <div className="max-w-[var(--measure)]">
-            {libraryAudience(section, lang) && <p className="audience-note mb-6">{libraryAudience(section, lang)}</p>}
+        {/* On paper, no card: the research summary and section numbers sit in the margin when there's room. */}
+        <div className="annotated rise">
+          <div className="annot-main">
+            {libraryAudience(section, lang) && <p className="audience-note mb-8">{libraryAudience(section, lang)}</p>}
             <ArticleHtml html={article.html} />
           </div>
         </div>
         {lookUp && (
-          <Link href={lookUp} className="glass lift no-print flex items-center gap-4 rounded-[22px] p-5 text-[var(--ink)]">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={19} /></span>
+          <Link href={lookUp} className="paper lift no-print flex items-center gap-4 rounded-surface p-5 text-[var(--ink)]">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={19} /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[1.08rem] font-medium leading-snug">{pick({ en: 'Look up the words yourself', es: 'Busca tú mismo las palabras', pt: 'Pesquise você mesmo as palavras' }, lang)}</span>
-              <span className="sans block text-[.86rem] text-[var(--ink-soft)]">
+              <span className="block text-body font-medium leading-snug">{pick({ en: 'Look up the words yourself', es: 'Busca tú mismo las palabras', pt: 'Pesquise você mesmo as palavras' }, lang)}</span>
+              <span className="sans block text-small text-[var(--ink-soft)]">
                 {pick({ en: 'Open', es: 'Abre', pt: 'Abra' }, lang)} {article.ref.split(' · ')[0]} {pick({ en: 'in the word study and tap any word for the Hebrew or Greek behind it.', es: 'en el estudio de palabras y toca cualquier palabra para ver el hebreo o el griego detrás.', pt: 'no estudo de palavras e toque em qualquer palavra para ver o hebraico ou o grego por trás dela.' }, lang)}
               </span>
             </span>

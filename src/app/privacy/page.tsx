@@ -74,7 +74,7 @@ export default async function Privacy() {
   return (
     <div className="shell">
       <PageHeader kicker={pick(TITLE, lang)} title={c('heading')} dek={c('intro')} />
-      <div className="glass rise rise-1 mt-10 rounded-[24px] p-6 sm:p-10">
+      <div className="paper rise rise-1 mt-10 rounded-surface p-6 sm:p-10">
         <div className="prose">
           <h2>{c('reading')}</h2>
           <p>{c('readingP')}</p>

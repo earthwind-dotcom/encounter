@@ -95,15 +95,15 @@ export default async function Facilitate() {
         <Stat label={c('sayFollowing')} value={counts.following} icon={<Footprints size={19} />} />
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Link href="/facilitate/groups" className="glass lift flex items-center gap-4 p-5 text-[var(--ink)]">
+        <Link href="/facilitate/groups" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><Users size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('course')}</span><span className="block font-medium">{c('groups')}</span></span>
         </Link>
-        <Link href="/facilitate/gospel-plainly" className="glass lift flex items-center gap-4 p-5 text-[var(--ink)]">
+        <Link href="/facilitate/gospel-plainly" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><BookHeart size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{c('gospel')}</span></span>
         </Link>
-        <Link href="/facilitate/pathway/overview" className="glass lift flex items-center gap-4 p-5 text-[var(--ink)] sm:col-span-2 lg:col-span-1">
+        <Link href="/facilitate/pathway/overview" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)] sm:col-span-2 lg:col-span-1">
           <IconTile><Route size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{pick(GROUP_VERSION, lang)} →</span></span>
         </Link>
@@ -111,28 +111,28 @@ export default async function Facilitate() {
 
       <ul className="mt-10 list-none space-y-4 p-0">
         {requests.length === 0 && (
-          <li className="glass flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
+          <li className="paper flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
             <IconTile><Inbox size={19} /></IconTile>
             {c('noMessages')}
           </li>
         )}
         {requests.map((r) => (
-          <li key={r.id} className={`glass relative overflow-hidden p-5 sm:p-6 ${r.status === 'new' ? '' : 'opacity-80'}`}>
+          <li key={r.id} className={`paper relative overflow-hidden p-5 sm:p-6 ${r.status === 'new' ? '' : 'opacity-80'}`}>
             {r.status === 'new' && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[var(--accent)] to-[var(--gold)]" />}
             <div className="flex flex-wrap items-start gap-4">
-              <span className="sans grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-[.78rem] font-semibold text-[var(--accent)]">{initials(r.name)}</span>
+              <span className="sans grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-micro font-semibold text-[var(--accent)]">{initials(r.name)}</span>
               <div className="min-w-0 flex-1">
                 <p className="font-medium leading-snug">{r.name}</p>
-                <p className="mono text-[.76rem] text-[var(--ink-soft)]">{r.contact}</p>
+                <p className="mono text-micro text-[var(--ink-soft)]">{r.contact}</p>
               </div>
               <div className="sans flex flex-wrap items-center gap-1.5">
                 <span className={`pill ${r.status === 'new' ? 'pill-accent' : r.status === 'replied' ? 'pill-ok' : ''}`}>{pick(STATUS[r.status as keyof typeof STATUS], lang) || r.status}</span>
                 <span className="pill">{r.topic || c('general')}</span>
                 <span className="pill uppercase">{r.lang}</span>
-                <span className="text-[.76rem] text-[var(--faint)]">{fmt(r.created_at)}</span>
+                <span className="text-micro text-[var(--faint)]">{fmt(r.created_at)}</span>
               </div>
             </div>
-            <p className="well mt-4 whitespace-pre-line p-4 text-[.98rem] leading-relaxed">{r.message}</p>
+            <p className="well mt-4 whitespace-pre-line p-4 text-ui leading-relaxed">{r.message}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {(['replied', 'closed', 'new'] as const)
                 .filter((st) => st !== r.status)
@@ -147,13 +147,13 @@ export default async function Facilitate() {
       </ul>
 
       {me.role === 'admin' && (
-        <section className="glass mt-12 p-5 sm:p-7" aria-labelledby="people">
-          <h2 id="people" className="flex items-center gap-2.5 text-[1.4rem] font-medium"><ShieldCheck size={19} className="text-[var(--accent)]" /> {c('people')}</h2>
-          <p className="sans mt-1 text-[.88rem] text-[var(--ink-soft)]">{c('rolesNote')}</p>
+        <section className="paper mt-12 p-5 sm:p-7" aria-labelledby="people">
+          <h2 id="people" className="flex items-center gap-2.5 text-title font-medium"><ShieldCheck size={19} className="text-[var(--accent)]" /> {c('people')}</h2>
+          <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('rolesNote')}</p>
           <div className="mt-5 overflow-x-auto">
-            <table className="sans w-full border-collapse text-[.88rem]">
+            <table className="sans w-full border-collapse text-small">
               <thead>
-                <tr className="text-left text-[.76rem] text-[var(--faint)]">
+                <tr className="text-left text-micro text-[var(--faint)]">
                   <th className="px-3 py-2 font-medium">{c('name')}</th>
                   <th className="px-3 py-2 font-medium">{c('email')}</th>
                   <th className="px-3 py-2 font-medium">{c('role')}</th>
@@ -164,7 +164,7 @@ export default async function Facilitate() {
                 {users.map((u) => (
                   <tr key={u.id} className="border-t border-[var(--rule)] hover:bg-[var(--glass-inner-hover)]">
                     <td className="px-3 py-2.5 font-medium">{u.name}</td>
-                    <td className="mono px-3 text-[.76rem] text-[var(--ink-soft)]">{u.email}</td>
+                    <td className="mono px-3 text-micro text-[var(--ink-soft)]">{u.email}</td>
                     <td className="px-3"><span className={`pill ${u.role === 'admin' ? 'pill-accent' : u.role === 'facilitator' ? 'pill-ok' : ''}`}>{pick(ROLE[u.role as keyof typeof ROLE], lang) || u.role}</span></td>
                     <td className="whitespace-nowrap px-3 text-right">
                       {u.id !== me.id &&
@@ -172,7 +172,7 @@ export default async function Facilitate() {
                           .filter((r) => r !== u.role)
                           .map((r) => (
                             <form key={r} action={setRole.bind(null, u.id, r)} className="inline">
-                              <button className="ml-1 cursor-pointer rounded-full px-2.5 py-1 text-[.76rem] text-[var(--ink-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]">{pick(MAKE, lang)} {pick(ROLE[r], lang)}</button>
+                              <button className="ml-1 cursor-pointer rounded-full px-2.5 py-1 text-micro text-[var(--ink-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]">{pick(MAKE, lang)} {pick(ROLE[r], lang)}</button>
                             </form>
                           ))}
                       {u.id !== me.id && <ResetLinkButton userId={u.id} lang={lang} />}

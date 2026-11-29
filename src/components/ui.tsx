@@ -52,9 +52,8 @@ export function EvidenceBar({ labels, lang, className = '', caption }: { labels:
       </span>
       <span className="evidence-counts">
         {counts.map(({ key, n }) => (
-          <span key={key} className="evidence-count">
-            <span aria-hidden="true" className="evidence-swatch" style={{ background: CONF_VAR[key] }} />
-            <span className="font-semibold text-[var(--ink)]">{n}</span> {CONFIDENCE[key][lang]}
+          <span key={key} className="conf" data-conf={key} data-weight="quiet">
+            <b>{n}</b> {CONFIDENCE[key][lang]}
           </span>
         ))}
       </span>
@@ -65,13 +64,11 @@ export function EvidenceBar({ labels, lang, className = '', caption }: { labels:
 /** The five labels in one line, each with its color: the key to every evidence bar on the page. */
 export function EvidenceKey({ lang, title }: { lang: Lang; title: string }) {
   return (
-    <details className="evidence-key well group px-4 py-3">
-      <summary className="sans flex min-h-10 cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 text-[.84rem] text-[var(--ink-soft)]">
+    <details className="evidence-key group border-y border-[var(--rule-strong)] py-2">
+      <summary className="sans flex min-h-10 cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
         <span className="font-semibold text-[var(--ink)]">{title}</span>
         {(Object.keys(CONFIDENCE) as Confidence[]).map((k) => (
-          <span key={k} className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="evidence-swatch" style={{ background: CONF_VAR[k] }} /> {CONFIDENCE[k][lang]}
-          </span>
+          <span key={k} className="conf" data-conf={k} data-weight="quiet">{CONFIDENCE[k][lang]}</span>
         ))}
         <ArrowRight size={14} aria-hidden="true" className="ml-auto rotate-90 text-[var(--accent)] transition-transform group-open:-rotate-90" />
       </summary>
@@ -87,11 +84,11 @@ export function ConfBadge({ k, lang }: { k: Confidence; lang: Lang }) {
 /** The five labels with their meanings: the trust engine, explained. */
 export function ConfidenceLegend({ lang, className = '' }: { lang: Lang; className?: string }) {
   return (
-    <ul className={`m-0 grid list-none gap-2 p-0 ${className}`}>
+    <ul className={`ruled m-0 list-none p-0 ${className}`}>
       {(Object.keys(CONFIDENCE) as Confidence[]).map((k) => (
-        <li key={k} className="well flex items-center gap-3 px-3.5 py-2.5">
-          <ConfBadge k={k} lang={lang} />
-          <span className="sans text-[.86rem] leading-snug text-[var(--ink-soft)]">{pick(CONFIDENCE_MEANING[k], lang)}</span>
+        <li key={k} className="grid items-center gap-x-4 gap-y-1.5 py-3.5 sm:grid-cols-[10.5rem_minmax(0,1fr)]">
+          <span><ConfBadge k={k} lang={lang} /></span>
+          <span className="sans text-small leading-snug text-[var(--ink-soft)]">{pick(CONFIDENCE_MEANING[k], lang)}</span>
         </li>
       ))}
     </ul>
@@ -138,10 +135,10 @@ export function SectionHead({ id, kicker, title, href, linkLabel }: { id?: strin
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         <p className="kicker kicker-accent">{kicker}</p>
-        {title && <h2 id={id} className="mt-2 text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-medium leading-tight tracking-[-.012em]">{title}</h2>}
+        {title && <h2 id={id} className="mt-2 text-heading font-medium leading-tight tracking-[-.012em]">{title}</h2>}
       </div>
       {href && linkLabel && (
-        <Link href={href} className="sans group inline-flex items-center gap-1.5 text-[.88rem] font-medium">
+        <Link href={href} className="sans group inline-flex items-center gap-1.5 text-small font-medium">
           {linkLabel} <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
@@ -179,8 +176,8 @@ export function ProgressRing({ value, total, size = 92, label }: { value: number
       </svg>
       <span className="sans absolute inset-0 grid place-items-center text-center leading-none">
         <span>
-          <span className="block text-[1.35rem] font-semibold text-[var(--ink)]">{value}</span>
-          <span className="block text-[.75rem] text-[var(--faint)]">/ {total}</span>
+          <span className="block text-title font-semibold text-[var(--ink)]">{value}</span>
+          <span className="block text-micro text-[var(--faint)]">/ {total}</span>
         </span>
       </span>
     </div>
@@ -190,7 +187,7 @@ export function ProgressRing({ value, total, size = 92, label }: { value: number
 /** A rounded icon tile, tinted with the accent. */
 export function IconTile({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)] shadow-[var(--shadow-glass)] ${className}`}>
+    <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-control border border-[color-mix(in_srgb,var(--accent)_18%,transparent)] bg-[var(--accent-soft)] text-[var(--accent)] ${className}`}>
       {children}
     </span>
   );
@@ -199,12 +196,12 @@ export function IconTile({ children, className = '' }: { children: React.ReactNo
 /** A big number with a label, for dashboards. */
 export function Stat({ label, value, hint, icon }: { label: string; value: React.ReactNode; hint?: React.ReactNode; icon?: React.ReactNode }) {
   return (
-    <div className="glass flex items-start gap-4 p-5">
+    <div className="paper flex items-start gap-4 p-5">
       {icon && <IconTile>{icon}</IconTile>}
       <div className="min-w-0">
-        <p className="sans text-[.8rem] font-medium text-[var(--ink-soft)]">{label}</p>
-        <p className="sans mt-1 text-[1.9rem] font-semibold leading-none tracking-[-.02em] text-[var(--ink)]">{value}</p>
-        {hint && <p className="sans mt-2 text-[.8rem] text-[var(--faint)]">{hint}</p>}
+        <p className="sans text-micro font-medium text-[var(--ink-soft)]">{label}</p>
+        <p className="sans mt-1 text-heading font-semibold leading-none tracking-[-.02em] text-[var(--ink)]">{value}</p>
+        {hint && <p className="sans mt-2 text-micro text-[var(--faint)]">{hint}</p>}
       </div>
     </div>
   );

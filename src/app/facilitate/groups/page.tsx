@@ -48,7 +48,7 @@ export default async function Groups() {
       <div className="mt-8"><CreateCohortForm lang={lang} /></div>
 
       {cohorts.length === 0 && (
-        <div className="glass mt-8 flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
+        <div className="paper mt-8 flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
           <IconTile><Users size={19} /></IconTile>
           {tx('none')}
         </div>
@@ -57,11 +57,11 @@ export default async function Groups() {
         const members = progress[i];
         const pct = members.length ? Math.round((members.reduce((n, m) => n + m.done.length, 0) / (members.length * sessions.length)) * 100) : 0;
         return (
-          <section key={c.id} className={`glass mt-6 p-5 sm:p-7 ${c.archived ? 'opacity-60' : ''}`} aria-labelledby={`g-${c.id}`}>
+          <section key={c.id} className={`paper mt-6 p-5 sm:p-7 ${c.archived ? 'opacity-60' : ''}`} aria-labelledby={`g-${c.id}`}>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 id={`g-${c.id}`} className="text-[1.4rem] font-medium leading-tight">{c.name}</h2>
-                <p className="sans mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[.82rem] text-[var(--ink-soft)]">
+                <h2 id={`g-${c.id}`} className="text-title font-medium leading-tight">{c.name}</h2>
+                <p className="sans mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-[var(--ink-soft)]">
                   <span>{members.length} {members.length === 1 ? pick({ en: 'person', es: 'persona', pt: 'pessoa' }, lang) : pick({ en: 'people', es: 'personas', pt: 'pessoas' }, lang)}</span>
                   {c.starts_on && <span className="inline-flex items-center gap-1"><CalendarDays size={13} /> {pick(COPY.starts, lang)} {c.starts_on}</span>}
                   {me.role === 'admin' && c.facilitator_name && <span>{pick(COPY.ledBy, lang)} {c.facilitator_name}</span>}
@@ -69,24 +69,24 @@ export default async function Groups() {
               </div>
               <div className="well flex items-center gap-3 px-4 py-2.5">
                 <span className="kicker">{tx('code')}</span>
-                <span className="mono text-[1.1rem] font-medium tracking-[.25em] text-[var(--accent)]">{c.code}</span>
+                <span className="mono text-body font-medium tracking-[.25em] text-[var(--accent)]">{c.code}</span>
               </div>
             </div>
             {members.length === 0 ? (
-              <p className="well mt-5 p-4 text-[.95rem] text-[var(--ink-soft)]">{pick(COPY.empty, lang)}</p>
+              <p className="well mt-5 p-4 text-ui text-[var(--ink-soft)]">{pick(COPY.empty, lang)}</p>
             ) : (
               <>
                 <div className="mt-5 flex items-center gap-3">
                   <div className="bar flex-1"><span style={{ width: `${pct}%` }} /></div>
-                  <span className="sans text-[.8rem] font-medium text-[var(--ink-soft)]">{pct}%</span>
+                  <span className="sans text-micro font-medium text-[var(--ink-soft)]">{pct}%</span>
                 </div>
                 <div className="well mt-4 overflow-x-auto p-2">
-                  <table className="sans w-full border-collapse text-[.86rem]">
+                  <table className="sans w-full border-collapse text-small">
                     <thead>
                       <tr>
-                        <th className="px-3 py-2 text-left text-[.75rem] font-medium text-[var(--faint)]">{pick(COPY.person, lang)}</th>
+                        <th className="px-3 py-2 text-left text-micro font-medium text-[var(--faint)]">{pick(COPY.person, lang)}</th>
                         {sessions.map((s) => (
-                          <th key={s.n} className="w-9 text-center text-[.75rem] font-medium text-[var(--faint)]" title={s.title}>{s.n}</th>
+                          <th key={s.n} className="w-9 text-center text-micro font-medium text-[var(--faint)]" title={s.title}>{s.n}</th>
                         ))}
                       </tr>
                     </thead>

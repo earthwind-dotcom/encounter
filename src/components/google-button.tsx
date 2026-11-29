@@ -78,11 +78,11 @@ export function GoogleChoice({ next, lang, signup = false }: { next: string; lan
     <div className="mt-8 lg:mt-0">
       <GoogleButton next={next} lang={lang} />
       {signup && (
-        <p className="sans mt-3 text-center text-[.8rem] leading-snug text-[var(--faint)]">
+        <p className="sans mt-3 text-center text-micro leading-snug text-[var(--faint)]">
           {COPY.agree[lang]} <a href="/privacy">{COPY.notice[lang]}</a>. {COPY.only[lang]}
         </p>
       )}
-      <div className="sans my-6 flex items-center gap-3 text-[.8rem] text-[var(--faint)]" role="separator">
+      <div className="sans my-6 flex items-center gap-3 text-micro text-[var(--faint)]" role="separator">
         <span className="h-px flex-1 bg-[var(--rule)]" />
         {COPY.or[lang]}
         <span className="h-px flex-1 bg-[var(--rule)]" />
@@ -94,7 +94,7 @@ export function GoogleChoice({ next, lang, signup = false }: { next: string; lan
 export function GoogleNotice({ code, lang }: { code: GoogleError | 'connected'; lang: Lang }) {
   const ok = code === 'connected';
   return (
-    <p className={ok ? 'notice-ok sans mb-5 rounded-2xl px-4 py-3 text-[.9rem]' : 'error mb-5'} role={ok ? 'status' : 'alert'}>
+    <p className={ok ? 'notice-ok sans mb-5 rounded-control px-4 py-3 text-small' : 'error mb-5'} role={ok ? 'status' : 'alert'}>
       {GOOGLE_MESSAGES[code][lang]}
     </p>
   );

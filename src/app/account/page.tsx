@@ -89,8 +89,8 @@ function Row({ id, icon, title, hint, children }: { id: string; icon: React.Reac
   return (
     <section id={id} className="grid scroll-mt-28 gap-4 border-t border-[var(--rule)] py-8 md:grid-cols-[240px_minmax(0,1fr)] md:gap-10" aria-labelledby={`${id}-h`}>
       <div>
-        <h2 id={`${id}-h`} className="flex items-center gap-2.5 text-[1.2rem] font-medium leading-snug"><span className="text-[var(--accent)]" aria-hidden="true">{icon}</span> {title}</h2>
-        {hint && <p className="sans mt-1.5 text-[.86rem] leading-relaxed text-[var(--ink-soft)]">{hint}</p>}
+        <h2 id={`${id}-h`} className="flex items-center gap-2.5 text-body font-medium leading-snug"><span className="text-[var(--accent)]" aria-hidden="true">{icon}</span> {title}</h2>
+        {hint && <p className="sans mt-1.5 text-small leading-relaxed text-[var(--ink-soft)]">{hint}</p>}
       </div>
       <div className="min-w-0">{children}</div>
     </section>
@@ -124,10 +124,10 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   return (
     <div className="shell max-w-5xl pb-10">
       <PageHeader kicker={t('account', lang)} title={c('title')} dek={c('dek')} />
-      <p className="sans mt-4"><Link href="/" className="inline-flex items-center gap-1.5 text-[.9rem] font-medium">{c('goHome')} <ArrowRight size={14} aria-hidden="true" /></Link></p>
+      <p className="sans mt-4"><Link href="/" className="inline-flex items-center gap-1.5 text-small font-medium">{c('goHome')} <ArrowRight size={14} aria-hidden="true" /></Link></p>
       {notice && <div className="mt-6 max-w-2xl"><GoogleNotice code={notice} lang={lang} /></div>}
 
-      <div className="glass rise rise-1 mt-10 !rounded-[28px] px-6 sm:px-10 [&>section:first-child]:border-t-0">
+      <div className="paper rise rise-1 mt-10 !rounded-surface px-6 sm:px-10 [&>section:first-child]:border-t-0">
         <Row id="profile" icon={<UserRound size={18} />} title={c('profile')} hint={c('profileHint')}>
           <form action={updateName} className="flex flex-wrap items-end gap-3">
             <label className="field !mb-0 min-w-0 flex-1 basis-60">
@@ -136,25 +136,25 @@ export default async function Account({ searchParams }: { searchParams: Promise<
             </label>
             <button className="btn btn-ghost" type="submit">{c('save')}</button>
           </form>
-          {params.saved === 'name' && <p className="sans mt-3 inline-flex items-center gap-1.5 text-[.9rem] text-[var(--ok)]" role="status"><Check size={15} aria-hidden="true" /> {c('savedName')}</p>}
-          <p className="sans mt-5 text-[.8rem] font-medium text-[var(--ink-soft)]">{c('email')}</p>
-          <p className="mt-1 break-all text-[1.02rem]">{user.email}</p>
+          {params.saved === 'name' && <p className="sans mt-3 inline-flex items-center gap-1.5 text-small text-[var(--ok)]" role="status"><Check size={15} aria-hidden="true" /> {c('savedName')}</p>}
+          <p className="sans mt-5 text-micro font-medium text-[var(--ink-soft)]">{c('email')}</p>
+          <p className="mt-1 break-all text-ui">{user.email}</p>
         </Row>
 
         <Row id="signin-methods" icon={<KeyRound size={18} />} title={c('howSignIn')} hint={c('signInHint')}>
           <ul className="sans m-0 grid list-none gap-3 p-0">
-            <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--rule)] px-4 py-3.5">
+            <li className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-[var(--rule)] px-4 py-3.5">
               <span className="min-w-0">
-                <span className="block text-[.95rem] font-medium">{c('password')}</span>
-                <span className="block text-[.85rem] text-[var(--ink-soft)]">{methods.hasPassword ? c('hasPassword') : c('noPassword')}</span>
+                <span className="block text-ui font-medium">{c('password')}</span>
+                <span className="block text-small text-[var(--ink-soft)]">{methods.hasPassword ? c('hasPassword') : c('noPassword')}</span>
               </span>
               <Link href="/forgot" className="btn btn-ghost btn-sm">{methods.hasPassword ? c('changePassword') : c('setPassword')}</Link>
             </li>
             {(googleEnabled() || methods.googleEmail) && (
-              <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--rule)] px-4 py-3.5">
+              <li className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-[var(--rule)] px-4 py-3.5">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[.95rem] font-medium">Google</span>
-                  <span className={`block text-[.85rem] text-[var(--ink-soft)] ${methods.googleEmail ? 'truncate' : 'text-pretty'}`}>
+                  <span className="block text-ui font-medium">Google</span>
+                  <span className={`block text-small text-[var(--ink-soft)] ${methods.googleEmail ? 'truncate' : 'text-pretty'}`}>
                     {methods.googleEmail ? <><span className="text-[var(--ok)]">{c('googleOn')}</span> · {methods.googleEmail}</> : c('googleOff')}
                   </span>
                 </span>
@@ -162,7 +162,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                   methods.hasPassword ? (
                     <form action={unlinkGoogleAction}><button className="btn btn-ghost btn-sm">{c('disconnect')}</button></form>
                   ) : (
-                    <span className="w-full text-[.8rem] text-[var(--faint)]">{c('keepOne')}</span>
+                    <span className="w-full text-micro text-[var(--faint)]">{c('keepOne')}</span>
                   )
                 ) : (
                   googleEnabled() && <span className="w-full sm:w-auto"><GoogleButton lang={lang} connect /></span>
@@ -192,7 +192,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                 <li key={g.id} className="well flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                   <span>
                     <span className="font-medium">{g.name}</span>
-                    {g.facilitator_name && <span className="sans block text-[.84rem] text-[var(--ink-soft)]">{c('with')} {g.facilitator_name}</span>}
+                    {g.facilitator_name && <span className="sans block text-small text-[var(--ink-soft)]">{c('with')} {g.facilitator_name}</span>}
                   </span>
                   <form action={leaveCohortAction.bind(null, g.id)}>
                     <button className="btn btn-ghost btn-sm">{c('leave')}</button>
@@ -202,12 +202,12 @@ export default async function Account({ searchParams }: { searchParams: Promise<
             </ul>
           )}
           <JoinCohortForm lang={lang} />
-          <p className="sans mt-4 flex gap-2 text-[.8rem] leading-relaxed text-[var(--faint)]"><ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden="true" /> {c('facSees')}</p>
+          <p className="sans mt-4 flex gap-2 text-micro leading-relaxed text-[var(--faint)]"><ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden="true" /> {c('facSees')}</p>
         </Row>
 
         {showStage && (
           <Row id="stage" icon={<Compass size={18} />} title={c('whereAreYou')}>
-            <p className="sans text-[.88rem] leading-relaxed text-[var(--ink-soft)]">
+            <p className="sans text-small leading-relaxed text-[var(--ink-soft)]">
               <Lock size={12} className="mr-1 inline -translate-y-px" aria-hidden="true" /> {c('onlyYou')} <Link href="/course/pathway/offer">{c('readPlain')}</Link> {c('or')} <Link href="/talk">{c('talk')}</Link>.
             </p>
             <StagePicker initial={stageRows[0]?.stage ?? null} lang={lang} />
@@ -225,7 +225,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </Row>
 
         <Row id="delete" icon={<Trash2 size={18} />} title={c('danger')} hint={c('dangerHint')}>
-          <details className="sans text-[.9rem]">
+          <details className="sans text-small">
             <summary className="inline-flex cursor-pointer list-none rounded-full border border-[var(--rule-strong)] px-4 py-2 font-medium text-[var(--danger)] hover:bg-[var(--glass-inner-hover)] [&::-webkit-details-marker]:hidden">{c('deleteMine')}</summary>
             <form action={deleteAccount} className="well mt-3 max-w-md p-5">
               <p className="mb-4 text-[var(--ink-soft)]">{c('deleteWarn')}</p>

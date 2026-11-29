@@ -5,7 +5,8 @@ import { getLibrary, getQuestions, getSessions, LIBRARY_SECTIONS, withBadges, ty
 import { pick, t, type Lang } from '@/lib/i18n';
 import { ConfidenceLegend, IconTile, SectionHead } from '@/components/ui';
 import { JourneyTrack } from '@/components/lms/journey-track';
-import { PhotoFrame } from '@/components/photo';
+import { PhotoFrame, Plate } from '@/components/photo';
+import { AuthorStrip } from '@/components/author-note';
 import { PHOTOS } from '@/lib/photos';
 import { courseModules, sessionKey } from '@/lib/course-outline';
 import { canOpen, withLocks } from '@/lib/access';
@@ -88,18 +89,18 @@ export default async function Home() {
 
   return (
     <>
-      <section className="shell grid items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_.9fr] lg:gap-14">
+      <section className="shell grid items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
         <div className="rise">
-          <span className="pill pill-accent"><Sparkles size={13} /> {c('badge')}</span>
-          <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,1.5rem+4.2vw,4.6rem)] font-medium leading-[1.02] tracking-[-.028em] text-balance">
+          <span className="pill pill-accent"><Sparkles size={13} aria-hidden="true" /> {c('badge')}</span>
+          <h1 className="mt-6 max-w-[15ch] text-display font-medium leading-[1.02] tracking-[-.028em] text-balance">
             {c('heroTitle')}
           </h1>
-          <p className="dek mt-6 !text-[1.16rem]">{c('heroBody')}</p>
+          <p className="dek mt-6 !text-body">{c('heroBody')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/questions" className="btn">{c('doorQ')} <ArrowRight size={16} /></Link>
+            <Link href="/questions" className="btn">{c('doorQ')} <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link href="/course" className="btn btn-ghost">{c('startHere')}</Link>
           </div>
-          <ul className="sans m-0 mt-10 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
+          <ul className="sans m-0 mt-10 flex list-none flex-wrap gap-x-8 gap-y-3 border-t border-[var(--rule)] p-0 pt-5">
             {(
               [
                 [all.length, c('statQ')],
@@ -108,36 +109,33 @@ export default async function Home() {
               ] as const
             ).map(([n, l]) => (
               <li key={l} className="flex items-baseline gap-2">
-                <span className="text-[1.6rem] font-semibold tracking-[-.02em] text-[var(--ink)]">{n}</span>
-                <span className="text-[.86rem] text-[var(--faint)]">{l}</span>
+                <span className="text-title font-semibold tracking-[-.02em] text-[var(--ink)]">{n}</span>
+                <span className="text-small text-[var(--ink-soft)]">{l}</span>
               </li>
             ))}
           </ul>
         </div>
 
         {featured && (
-          <div className="rise rise-2 relative pt-44 sm:pt-56 lg:pt-48">
-            <PhotoFrame photo={PHOTOS.hero} priority position="24% 50%" className="hero-photo !absolute inset-x-0 top-0 h-[300px] sm:h-[380px] lg:-right-8 lg:left-10 lg:h-[420px]" sizes="(min-width: 1024px) 620px, 100vw" />
-            <Link href={`/questions/${featured.slug}`} className="glass-strong lift group relative z-[3] block rounded-[28px] p-6 text-[var(--ink)] sm:p-8 lg:mr-14">
-              <div className="flex items-center justify-between gap-3">
-                <span className="kicker kicker-accent">{c('preview')}</span>
-                <IconTile className="!h-9 !w-9 !rounded-xl"><HelpCircle size={17} /></IconTile>
-              </div>
-              <p className="mt-5 text-[1.6rem] font-medium leading-tight tracking-[-.01em]">{featured.title}</p>
-              <p className="mt-3 line-clamp-4 text-[1rem] leading-relaxed text-[var(--ink-soft)]">{featured.short}</p>
-              {/* The card sits over a photo: the list gets a near-opaque well so it holds 4.5:1 in both themes. */}
-              <div className="well hero-evidence mt-6 p-4">
+          <div className="rise rise-2 relative pt-[16rem] sm:pt-72 lg:pt-[19rem]">
+            {/* The documents, not a sunset: the oldest complete New Testament, with its museum plate on the case. */}
+            <PhotoFrame photo={PHOTOS.hero} lang={lang} priority position="50% 46%" className="hero-photo !absolute inset-x-0 top-0 h-[300px] sm:h-[400px] lg:-right-6 lg:left-8 lg:h-[440px]" sizes="(min-width: 1024px) 640px, 100vw" />
+            <Link href={`/questions/${featured.slug}`} className="glass-strong lift group relative z-[3] block rounded-surface p-6 text-[var(--ink)] sm:p-7 lg:mr-16">
+              <span className="kicker kicker-accent block">{c('preview')}</span>
+              <p className="mt-4 text-title font-medium leading-tight tracking-[-.01em]">{featured.title}</p>
+              <p className="mt-3 line-clamp-3 text-ui leading-relaxed text-[var(--ink-soft)]">{featured.short}</p>
+              <div className="hero-evidence mt-5 border-t border-[var(--rule-strong)] pt-4">
                 <p className="kicker mb-3 !text-[var(--ink-soft)]">{c('evidence')}</p>
-                <ul className="m-0 list-none space-y-2.5 p-0">
-                  {featured.standing.slice(0, 3).map((s, i) => (
-                    <li key={i} className="text-[.92rem] leading-snug text-[var(--ink)]">
+                <ul className="m-0 list-none space-y-3 p-0">
+                  {featured.standing.slice(0, 2).map((s, i) => (
+                    <li key={i} className="text-small leading-snug text-[var(--ink)]">
                       <span dangerouslySetInnerHTML={{ __html: withBadges(`[${s.label}]`, lang) }} /> {s.claim}
                     </li>
                   ))}
                 </ul>
               </div>
-              <span className="sans mt-6 inline-flex items-center gap-1.5 text-[.9rem] font-medium text-[var(--accent-ink)]">
-                {c('readFull')} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+              <span className="sans mt-6 inline-flex items-center gap-1.5 text-small font-medium text-[var(--accent-ink)]">
+                {c('readFull')} <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           </div>
@@ -145,7 +143,7 @@ export default async function Home() {
       </section>
 
       <section className="shell" aria-label={c('ways')}>
-        <div className="glass grid overflow-hidden !rounded-[28px] md:grid-cols-3 md:divide-x md:divide-[var(--rule)] max-md:divide-y max-md:divide-[var(--rule)]">
+        <div className="grid border-y border-[var(--rule-strong)] md:grid-cols-3 md:divide-x md:divide-[var(--rule)] max-md:divide-y max-md:divide-[var(--rule)]">
           {(
             [
               ['/questions', 'doorQ', 'doorQ2', 'ctaQ', <HelpCircle key="q" size={20} />],
@@ -153,15 +151,15 @@ export default async function Home() {
               ['/library', 'doorL', 'doorL2', 'ctaL', <Library key="l" size={20} />],
             ] as const
           ).map(([href, h, b, cta, icon], i) => (
-            <Link key={href} href={href} className={`rise rise-${i + 1} group relative flex flex-col p-6 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)] sm:p-8`}>
+            <Link key={href} href={href} className={`ruled-row rise rise-${i + 1} group relative flex flex-col px-1 py-7 text-[var(--ink)] sm:py-8 md:px-7 md:first:pl-1`}>
               <span className="flex items-center justify-between">
                 <IconTile>{icon}</IconTile>
-                <span className="mono text-[.75rem] text-[var(--faint)]">0{i + 1}</span>
+                <span className="mono text-micro text-[var(--ink-soft)]">0{i + 1}</span>
               </span>
-              <span className="mt-5 block text-[1.32rem] font-medium leading-tight group-hover:text-[var(--accent)]">{c(h)}</span>
-              <span className="mt-2 block flex-1 text-[.96rem] leading-normal text-[var(--ink-soft)]">{c(b)}</span>
-              <span className="sans mt-5 inline-flex items-center gap-1.5 text-[.875rem] font-medium text-[var(--accent-ink)]">
-                {c(cta)} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+              <span className="mt-5 block text-title font-medium leading-tight group-hover:text-[var(--accent-ink)]">{c(h)}</span>
+              <span className="mt-2 block flex-1 text-ui leading-normal text-[var(--ink-soft)]">{c(b)}</span>
+              <span className="sans mt-5 inline-flex items-center gap-1.5 text-small font-medium text-[var(--accent-ink)]">
+                {c(cta)} <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           ))}
@@ -170,86 +168,87 @@ export default async function Home() {
 
       <section className="shell mt-24" aria-labelledby="home-q">
         <SectionHead id="home-q" kicker={t('navQuestions', lang)} title={c('qTitle')} href="/questions" linkLabel={c('allQuestions')} />
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          {lead && (
-            <Link href={`/questions/${lead.slug}`} className="group relative block min-h-[340px] overflow-hidden rounded-[28px] text-white">
-              <PhotoFrame photo={PHOTOS.questions} inLink position="50% 60%" className="!absolute inset-0 !rounded-[28px]" sizes="(min-width: 1024px) 560px, 100vw" />
-              {/* A scrim under the headline so it never sits on the bright sun (was 1.22:1). */}
-              <span aria-hidden="true" className="absolute inset-0 z-[1] rounded-[28px] bg-[linear-gradient(to_top,rgb(0_0_0/.78)_0%,rgb(0_0_0/.62)_50%,rgb(0_0_0/.4)_75%,rgb(0_0_0/.15))]" />
-              <span className="relative z-[2] flex h-full min-h-[340px] flex-col justify-end p-7 sm:p-9">
-                <span className="mono text-[.8rem] text-white">{String(lead.order).padStart(2, '0')}</span>
-                <span className="mt-2 block max-w-[20ch] text-[clamp(1.6rem,1.2rem+1.2vw,2.1rem)] font-medium leading-[1.12] tracking-[-.012em] [text-shadow:0_2px_18px_rgb(0_0_0/.35)]">{lead.title}</span>
-                <span className="glass-strong mt-5 block max-w-[46ch] !rounded-2xl !bg-[color-mix(in_srgb,var(--paper)_90%,transparent)] p-4 text-[.95rem] leading-relaxed text-[var(--ink)]">
-                  <span className="line-clamp-3">{lead.short}</span>
-                  <span className="sans mt-2 inline-flex items-center gap-1.5 text-[.875rem] font-medium text-[var(--accent-ink)]">{c('readFull')} <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></span>
-                </span>
-              </span>
-            </Link>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          {/* A museum plate, not a mood photo: the stone that names Pilate. */}
+          {PHOTOS.questions && (
+            <Plate photo={PHOTOS.questions} lang={lang} no={pick({ en: 'Object 02', es: 'Objeto 02', pt: 'Objeto 02' }, lang)} ratio="4 / 5" position="50% 40%" sizes="(min-width: 1024px) 440px, 100vw" className="max-lg:max-w-[460px]" />
           )}
-          <ul className="glass m-0 list-none divide-y divide-[var(--rule)] overflow-hidden !rounded-[28px] p-0">
-            {rest.map((q) => (
-              <li key={q.slug}>
-                <Link href={`/questions/${q.slug}`} className="group grid grid-cols-[2.2rem_minmax(0,1fr)_auto] items-start gap-3 px-6 py-5 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)]">
-                  <span className="mono pt-1 text-[.75rem] text-[var(--accent)]">{String(q.order).padStart(2, '0')}</span>
-                  <span className="min-w-0">
-                    <span className="block text-[1.1rem] font-medium leading-snug group-hover:text-[var(--accent)]">{q.title}</span>
-                    <span className="mt-1 line-clamp-1 text-[.9rem] text-[var(--ink-soft)]">{q.short}</span>
-                  </span>
-                  <ArrowRight size={16} className="mt-1 text-[var(--faint)] transition-all group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="min-w-0">
+            {lead && (
+              <Link href={`/questions/${lead.slug}`} className="group block border-t border-[var(--rule-strong)] pb-7 pt-6 text-[var(--ink)]">
+                <span className="mono text-micro text-[var(--accent-ink)]">{String(lead.order).padStart(2, '0')}</span>
+                <span className="mt-2 block max-w-[24ch] text-heading font-medium leading-[1.12] tracking-[-.012em] group-hover:text-[var(--accent-ink)]">{lead.title}</span>
+                <span className="mt-3 block max-w-[56ch] text-body leading-relaxed text-[var(--ink-soft)]"><span className="line-clamp-3">{lead.short}</span></span>
+                <span className="sans mt-4 inline-flex items-center gap-1.5 text-small font-medium text-[var(--accent-ink)]">{c('readFull')} <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></span>
+              </Link>
+            )}
+            <ul className="ruled m-0 list-none p-0">
+              {rest.map((q) => (
+                <li key={q.slug}>
+                  <Link href={`/questions/${q.slug}`} className="ruled-row group grid grid-cols-[2.2rem_minmax(0,1fr)_auto] items-start gap-3 py-4 text-[var(--ink)]">
+                    <span className="mono pt-1 text-micro text-[var(--accent-ink)]">{String(q.order).padStart(2, '0')}</span>
+                    <span className="min-w-0">
+                      <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{q.title}</span>
+                      <span className="mt-1 line-clamp-1 text-small text-[var(--ink-soft)]">{q.short}</span>
+                    </span>
+                    <ArrowRight size={16} aria-hidden="true" className="mt-1 text-[var(--faint)] transition-all group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       <section className="shell mt-24" aria-labelledby="home-course">
-        <div className="glass grid gap-10 !rounded-[28px] p-7 sm:p-10 lg:grid-cols-[.75fr_1.25fr]">
+        <div className="grid gap-10 border-t border-[var(--rule-strong)] pt-10 lg:grid-cols-[.75fr_1.25fr]">
           <div>
             <p className="kicker kicker-accent">{c('courseTitle')}</p>
-            <h2 id="home-course" className="mt-3 text-[clamp(1.6rem,1.2rem+1.4vw,2.2rem)] font-medium leading-tight tracking-[-.012em]">{c('courseBody')}</h2>
-            <p className="mt-4 text-[1rem] text-[var(--ink-soft)]">{c('doorC2')}</p>
-            <Link href="/course" className="btn mt-7">{c('startHere')} <ArrowRight size={16} /></Link>
+            <h2 id="home-course" className="mt-3 text-heading font-medium leading-tight tracking-[-.012em]">{c('courseBody')}</h2>
+            <p className="mt-4 text-ui text-[var(--ink-soft)]">{c('doorC2')}</p>
+            <Link href="/course" className="btn mt-7">{c('startHere')} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <div className="min-w-0 self-center">
             <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={user ? sessionKey(nextSession.n) : undefined} label={c('courseTitle')} lockedLabel={t('freeAccount', lang)} lang={lang} />
-            <Link href={`/course/${nextSession.n}`} className="well lift group mt-7 flex items-center gap-4 p-4 text-[var(--ink)] hover:!bg-[var(--glass-hover)]">
-              <span className="lesson-numeral !text-[2.4rem]">{String(nextSession.n).padStart(2, '0')}</span>
+            <Link href={`/course/${nextSession.n}`} className="ruled-row group mt-7 flex items-center gap-4 border-y border-[var(--rule-strong)] px-1 py-4 text-[var(--ink)]">
+              <span className="lesson-numeral !text-heading">{String(nextSession.n).padStart(2, '0')}</span>
               <span className="min-w-0 flex-1">
                 <span className="kicker">{user && done.size ? pick({ en: 'Up next for you', es: 'Lo que sigue para ti', pt: 'O próximo para você' }, lang) : pick({ en: 'Session one', es: 'Sesión uno', pt: 'Sessão um' }, lang)}</span>
-                <span className="mt-1 block text-[1.08rem] font-medium leading-snug">{nextSession.title}</span>
+                <span className="mt-1 block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{nextSession.title}</span>
                 {!canOpen(`/course/${nextSession.n}`, !!user) && <FreeAccountTag lang={lang} className="mt-1" />}
               </span>
-              <ArrowRight size={18} className="text-[var(--accent)] transition-transform group-hover:translate-x-1" />
+              <ArrowRight size={18} aria-hidden="true" className="text-[var(--accent)] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="shell mt-6" aria-labelledby="home-honest">
-        <div className="glass grid gap-10 p-7 sm:p-10 md:grid-cols-[1fr_1.1fr]">
+      <section className="shell mt-24" aria-labelledby="home-honest">
+        <div className="grid gap-10 border-t border-[var(--rule-strong)] pt-10 md:grid-cols-[1fr_1.1fr] md:gap-14">
           <div>
             <p className="kicker kicker-accent">{c('honestTitle')}</p>
-            <h2 id="home-honest" className="mt-3 text-[clamp(1.6rem,1.2rem+1.4vw,2.2rem)] font-medium leading-tight tracking-[-.012em]">
+            <h2 id="home-honest" className="mt-3 text-heading font-medium leading-tight tracking-[-.012em]">
               {pick({ en: 'Five labels. Every claim.', es: 'Cinco etiquetas. Cada afirmación.', pt: 'Cinco rótulos. Cada afirmação.' }, lang)}
             </h2>
-            <p className="mt-4 text-[1.02rem] leading-relaxed text-[var(--ink-soft)]">{c('honestBody')}</p>
-            <Link href="/about/method" className="sans mt-6 inline-flex items-center gap-1.5 text-[.9rem] font-medium">
-              {pick({ en: 'How the work is done', es: 'Cómo se hace el trabajo', pt: 'Como o trabalho é feito' }, lang)} <ArrowRight size={15} />
+            <p className="mt-4 text-body leading-relaxed text-[var(--ink-soft)]">{c('honestBody')}</p>
+            <Link href="/about/method" className="sans mt-6 inline-flex items-center gap-1.5 text-small font-medium">
+              {pick({ en: 'How the work is done', es: 'Cómo se hace el trabajo', pt: 'Como o trabalho é feito' }, lang)} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
           <ConfidenceLegend lang={lang} />
         </div>
       </section>
 
-      <section className="shell mt-24" aria-labelledby="home-invite">
-        <PhotoFrame photo={PHOTOS.invite} className="!rounded-[32px] px-4 py-16 sm:px-10 sm:py-24" sizes="(min-width: 1280px) 1200px, 100vw">
-          <div className="glass-strong relative z-[2] mx-auto max-w-[760px] !rounded-[28px] px-7 py-12 text-center sm:px-12 sm:py-14">
+      <AuthorStrip lang={lang} />
+
+      <section className="shell mt-16" aria-labelledby="home-invite">
+        <PhotoFrame photo={PHOTOS.invite} className="!rounded-surface px-4 py-16 sm:px-10 sm:py-24" sizes="(min-width: 1280px) 1200px, 100vw">
+          <div className="glass-strong relative z-[2] mx-auto max-w-[760px] !rounded-surface px-7 py-12 text-center sm:px-12 sm:py-14">
             <p className="kicker kicker-accent relative">{c('inviteTitle')}</p>
-            <p id="home-invite" className="relative mx-auto mt-5 max-w-[46ch] text-[clamp(1.25rem,1rem+.9vw,1.6rem)] leading-relaxed text-balance">{c('inviteBody')}</p>
+            <p id="home-invite" className="relative mx-auto mt-5 max-w-[46ch] text-title leading-relaxed text-balance">{c('inviteBody')}</p>
             <div className="relative mt-9 flex flex-wrap justify-center gap-3">
               <Link href="/course/pathway/offer" className="btn">{c('inviteCta')}</Link>
-              <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} /> {c('talkCta')}</Link>
+              <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} aria-hidden="true" /> {c('talkCta')}</Link>
             </div>
           </div>
         </PhotoFrame>
