@@ -36,7 +36,8 @@ Si tuvieras que resumir en una frase de qué se trataba lo de Jesús, ¿qué dir
 El examen, una práctica antigua del siglo XVI. Esta noche recorre tu día hacia atrás, despacio.
 Nombra un momento por el que estás agradecido. Nombra uno que harías distinto. Eso es todo.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Qué anuncia realmente Jesús en Marcos 1:15? ¿Qué le pide a la gente que haga al respecto?
 2. Si hubieras vivido bajo un ejército de ocupación, ¿cómo habría sonado "el reino de Dios se ha acercado"?
 3. Vuelve a leer las dos listas de bienaventuranzas. ¿Cuál te pega más fuerte, y por qué?

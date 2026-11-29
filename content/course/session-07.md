@@ -38,14 +38,15 @@ Who was Jesus actually for?
 One act of hospitality this week toward someone outside your usual circle. A coffee, a
 meal, a real conversation. Then notice how it felt.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. Who is at Levi's table, and who is standing outside looking in?
 2. What did it cost Jesus, socially, to sit there?
 3. Who would be "the wrong people" at your table? Who would think *you* were?
 4. Someone says: "Welcoming everyone means nothing matters." Does that follow?
 
 **One next step**
-Do the act of hospitality. Bring what you noticed next week.
+Do the act of hospitality. Write down what you noticed. Keep it. You'll come back to it.
 
 <!-- facilitator -->
 

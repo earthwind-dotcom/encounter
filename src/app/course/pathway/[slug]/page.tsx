@@ -1,13 +1,18 @@
-import { requireMember } from '@/lib/session';
 import type { Metadata } from 'next';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getLang } from '@/lib/lang';
-import { getLibrary, getLibraryArticle } from '@/lib/content';
-import { t } from '@/lib/i18n';
+import { getLibraryArticle } from '@/lib/content';
+import { pick, t } from '@/lib/i18n';
 import { LegacyArticle } from '@/components/legacy-article';
-import { isPublic } from '@/lib/access';
+import { movedTo, PUBLIC_PATHWAY_SLUG } from '@/lib/routes';
 
+/**
+ * "In plain words", the invitation, open to anyone. The rest of the pathway moved to
+ * /facilitate/pathway as "How the group version works"; next.config.ts redirects the old
+ * addresses, and this page does too in case a request reaches it.
+ */
 export function generateStaticParams() {
-  return getLibrary().encounter.articles.map((a) => ({ slug: a.slug }));
+  return [{ slug: PUBLIC_PATHWAY_SLUG }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -16,16 +21,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function PathwayPage({ params }: { params: Promise<{ slug: string }> }) {
-  // "What it means, in plain words" stays open to anyone: the invitation is never behind a login.
-  const { slug: gateSlug } = await params;
-  if (!isPublic(`/course/pathway/${gateSlug}`)) await requireMember(`/course/pathway/${gateSlug}`);
+  const { slug } = await params;
+  if (slug !== PUBLIC_PATHWAY_SLUG) {
+    const to = movedTo(`/course/pathway/${slug}`);
+    if (to) permanentRedirect(to);
+    notFound();
+  }
   const lang = await getLang();
   return (
     <LegacyArticle
       section="encounter"
       base="/course/pathway"
-      slug={(await params).slug}
-      label="Pathway"
+      slug={slug}
+      slugs={[PUBLIC_PATHWAY_SLUG]}
+      label={pick({ en: 'In plain words', es: 'En palabras sencillas', pt: 'Em palavras simples' }, lang)}
       parent={{ href: '/course', label: t('navCourse', lang) }}
       lang={lang}
       track={false}

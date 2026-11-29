@@ -105,10 +105,11 @@ export function SettingsMenu({ lang, labels }: { lang: Lang; labels: SettingsLab
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        aria-label={`${labels.settings}: ${labels.theme}, ${labels.language} (${lang.toUpperCase()})`}
+        // Starts with the visible "ES" so the name matches what a voice-control user sees.
+        aria-label={`${lang.toUpperCase()}, ${labels.settings}: ${labels.theme}, ${labels.language}`}
         title={labels.settings}
         onClick={() => setOpen((o) => !o)}
-        className="sans inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-2 text-[.72rem] font-semibold uppercase tracking-[.06em] text-[var(--ink-soft)] transition-colors hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)] aria-expanded:bg-[var(--glass-inner-hover)] aria-expanded:text-[var(--ink)]"
+        className="sans inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-2 text-[.75rem] font-semibold uppercase tracking-[.06em] text-[var(--ink-soft)] transition-colors hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)] aria-expanded:bg-[var(--glass-inner-hover)] aria-expanded:text-[var(--ink)]"
       >
         <Settings2 size={16} aria-hidden="true" />
         <span aria-hidden="true">{lang}</span>

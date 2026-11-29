@@ -19,4 +19,14 @@ describe('search', () => {
   it('reaches the imported library', () => {
     expect(search('praus', 'en').some((h) => h.href === '/library/roots/praus')).toBe(true);
   });
+  it('shows confidence labels by their real names, never the raw tokens', () => {
+    const hits = search('grace', 'en', 200);
+    expect(hits.length).toBeGreaterThan(0);
+    for (const h of hits) expect(h.snippet, h.href).not.toMatch(/\bmy read\b|one major view/i);
+    expect(search('consensus', 'en', 200).some((h) => h.href === '/course/1' && /\(Consensus\)/.test(h.snippet))).toBe(true);
+  });
+  it('points pathway pages at their new home, and the invitation at its public address', () => {
+    const hrefs = search('threshold', 'en', 200).map((h) => h.href);
+    expect(hrefs.some((h) => h.startsWith('/course/pathway/') && h !== '/course/pathway/offer')).toBe(false);
+  });
 });

@@ -30,12 +30,13 @@ source: "Session 10 — What his death was meant to mean.md"
 - Ninguna "teoría" única de la cruz es la del propio Nuevo Testamento. Las teorías formales llegaron siglos después. *[consensus]*
 - Los primeros cristianos leyeron Isaías 53 a la luz de la muerte de Jesús desde muy temprano. Si Jesús mismo se basó en ese texto está en debate. *[strong majority: sobre la iglesia primitiva; en debate sobre Jesús]*
 - Las imágenes vienen del templo, del mercado, del tribunal y del campo de batalla: los lugares donde la gente de ese mundo sabía lo que era quedar libre, perdonado o puesto en orden. *[consensus]*
-- *Nuestra lectura:* todas las imágenes apuntan a una sola oferta. Lo que cargas y no puedes soltar, él lo toma.
+- Todas las imágenes apuntan a una sola oferta. Lo que cargas y no puedes soltar, él lo toma. *[our read]*
 
 **Prueba esto**
 Nombra una cosa que cargas y que no logras soltar. Escríbela en un papel. Guarda el papel.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. En Marcos 10:45, ¿quién sirve a quién? ¿Por qué es el "rescate"?
 2. ¿Cuál de las imágenes (rescate, sacrificio, victoria, reconciliación, perdón de una deuda) te hace más sentido? ¿Cuál menos?
 3. ¿Por qué necesitaría el Nuevo Testamento más de una imagen?

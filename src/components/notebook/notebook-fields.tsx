@@ -109,7 +109,7 @@ function Field({ studyId, spec, initial, labels }: { studyId: number; spec: Fiel
     <div className="notebook-field">
       <div className="flex items-baseline justify-between gap-3">
         <label htmlFor={id} className="sans text-[.92rem] font-semibold text-[var(--ink)]">{spec.label}</label>
-        <span className="sans inline-flex shrink-0 items-center gap-1 text-[.74rem] text-[var(--faint)]" aria-live="polite">
+        <span className="sans inline-flex shrink-0 items-center gap-1 text-[.75rem] text-[var(--faint)]" aria-live="polite">
           {status === 'saving' && <><Loader2 size={12} className="animate-spin motion-reduce:animate-none" /> {labels.saving}</>}
           {status === 'saved' && <><Check size={12} className="text-[var(--ok)]" /> {labels.saved}</>}
           {status === 'error' && <><CloudOff size={12} className="text-[var(--accent)]" /> {labels.error}</>}

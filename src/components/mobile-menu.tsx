@@ -15,6 +15,7 @@ export function MobileMenu({
   search,
   label,
   closeLabel,
+  navLabel,
   children,
 }: {
   links: { href: string; label: string }[];
@@ -26,6 +27,8 @@ export function MobileMenu({
   search: { href: string; label: string };
   label: string;
   closeLabel: string;
+  /** The localized name for the main navigation landmark. */
+  navLabel: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -59,12 +62,12 @@ export function MobileMenu({
         className="glass-strong m-0 mx-auto mt-3 max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-none overflow-y-auto rounded-[24px] p-0"
       >
         <div className="flex items-center justify-between px-5 pt-4">
-          <span className="mono text-[.74rem] font-medium tracking-[.3em] uppercase">Encounter</span>
+          <span className="mono text-[.75rem] font-medium tracking-[.3em] uppercase">Encounter</span>
           <button type="button" className="icon-btn" aria-label={closeLabel} onClick={() => ref.current?.close()}>
             <X size={19} />
           </button>
         </div>
-        <nav className="px-3 pb-2 pt-1" aria-label={label}>
+        <nav className="px-3 pb-2 pt-1" aria-label={navLabel}>
           {links.map((l) => row(l))}
           {row(search, <Search size={17} className="text-[var(--faint)]" aria-hidden="true" />)}
           {!join && row(account)}

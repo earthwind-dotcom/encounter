@@ -144,3 +144,31 @@ describe('the study notebook', () => {
     expect(await startStudy(db, me, 'Mark 16:1–8')).toBeNull();
   });
 });
+
+describe('Reading the Bible Well in Spanish and Portuguese', () => {
+  it('names every lesson in the reader’s language, so an index never mixes languages', async () => {
+    const { getLessons } = await import('@/lib/study');
+    const en = getLessons('en');
+    for (const lang of ['es', 'pt'] as const) {
+      const local = getLessons(lang);
+      expect(local.map((l) => l.n)).toEqual(en.map((l) => l.n));
+      for (const l of local) {
+        const e = en.find((x) => x.n === l.n)!;
+        expect(l.title, `${lang} ${l.n}`).not.toBe(e.title);
+        expect(l.question, `${lang} ${l.n}`).not.toBe(e.question);
+        expect(l.step, `${lang} ${l.n}`).not.toBe(e.step);
+        expect(l.translated, `${lang} ${l.n}`).toBe(false);
+      }
+    }
+  });
+});
+
+describe('counted words', () => {
+  it('says "1 question" and "2 questions" in every language', async () => {
+    const { countLabel, QUESTION_WORD } = await import('@/lib/i18n');
+    expect(countLabel(1, QUESTION_WORD, 'en')).toBe('1 question');
+    expect(countLabel(2, QUESTION_WORD, 'en')).toBe('2 questions');
+    expect(countLabel(1, QUESTION_WORD, 'es')).toBe('1 pregunta');
+    expect(countLabel(1, QUESTION_WORD, 'pt')).toBe('1 pergunta');
+  });
+});

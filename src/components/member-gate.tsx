@@ -49,7 +49,7 @@ export function StepsPreview({ label, steps }: { label: string; steps: { id: str
       <ol className="mt-4 grid list-none gap-x-8 gap-y-0 p-0 sm:grid-cols-2">
         {steps.map((s, i) => (
           <li key={s.id} className="flex items-baseline gap-3 border-t border-[var(--rule)] py-3 text-[1rem] leading-snug text-[var(--ink-soft)]">
-            <span className="mono text-[.72rem] text-[var(--accent)]">{String(i + 1).padStart(2, '0')}</span>
+            <span className="mono text-[.75rem] text-[var(--accent)]">{String(i + 1).padStart(2, '0')}</span>
             {s.text}
           </li>
         ))}

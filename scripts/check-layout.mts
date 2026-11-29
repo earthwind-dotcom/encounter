@@ -14,7 +14,7 @@ const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:layout runs against a local server only, not ${BASE}`);
 
 const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/pathway/offer', '/study', '/library', '/about', '/about/what', '/talk', '/signup', '/signin', '/forgot', '/privacy', '/does-not-exist'];
-const MEMBER = ['/', '/account', '/questions/bible-changed', '/course/1', '/course/gospel-plainly', '/course/pathway/overview', '/study', '/study/3', '/study/8', '/study/notebook', '/study/words?ref=Psalm%2023', '/library/reflections', '/library/reflections/meek', '/library/roots', '/facilitate', '/search?q=forgive'];
+const MEMBER = ['/', '/account', '/questions/bible-changed', '/course/1', '/facilitate/gospel-plainly', '/facilitate/pathway/overview', '/study', '/study/3', '/study/8', '/study/notebook', '/study/words?ref=Psalm%2023', '/library/reflections', '/library/reflections/meek', '/library/roots', '/facilitate', '/search?q=forgive'];
 const WIDTHS = [320, 390];
 
 async function overflow(page: Page) {

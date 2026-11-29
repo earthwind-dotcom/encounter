@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { getCurrentUser } from '@/lib/session';
 import { getLang } from '@/lib/lang';
-import { getLibrary, isLibraryKey, LIBRARY_SECTIONS, libraryExcerpt } from '@/lib/content';
+import { getLibrary, isLibraryKey, LIBRARY_SECTIONS, libraryAudience, libraryExcerpt } from '@/lib/content';
 import { pick, t } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
@@ -34,7 +34,9 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
 
   return (
     <div className="shell max-w-4xl">
-      <PageHeader crumb={{ href: '/library', label: t('navLibrary', lang) }} kicker={`${articles.length} ${pick({ en: 'entries', es: 'entradas', pt: 'entradas' }, lang)}`} title={name} dek={blurb} />
+      <PageHeader crumb={{ href: '/library', label: t('navLibrary', lang) }} kicker={`${articles.length} ${pick({ en: 'entries', es: 'entradas', pt: 'entradas' }, lang)}`} title={name} dek={blurb}>
+        {libraryAudience(section, lang) && <p className="audience-note rise rise-1 mt-5">{libraryAudience(section, lang)}</p>}
+      </PageHeader>
 
       {!user && (
         <JoinPanel
@@ -50,11 +52,11 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
         {articles.map((a) => (
           <li key={a.slug}>
             <Link href={`/library/${section}/${a.slug}`} className="group grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-start gap-3 px-5 py-5 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)] sm:px-7">
-              <span className="mono pt-1 text-[.74rem] text-[var(--accent)]">{a.n}</span>
+              <span className="mono pt-1 text-[.75rem] text-[var(--accent)]">{a.n}</span>
               <span className="min-w-0">
                 <span className="block text-[1.12rem] font-medium leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[var(--faint)]">
-                  <span className="mono text-[.74rem]">{a.ref}</span>
+                  <span className="mono text-[.75rem]">{a.ref}</span>
                   {!user && <><span aria-hidden="true">·</span><FreeAccountTag lang={lang} /></>}
                 </span>
                 <span className="mt-1.5 line-clamp-2 block text-[.95rem] leading-normal text-[var(--ink-soft)]">{libraryExcerpt(a, lang)}</span>

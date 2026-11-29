@@ -33,6 +33,16 @@ export function withBadges(md: string, lang: Lang = 'en'): string {
   });
 }
 
+/** The same labels as plain words ("Our read: ..."), for search snippets and other text-only places. */
+export function labelsAsText(md: string, lang: Lang = 'en'): string {
+  return md.replace(LABEL_RE, (_, raw: string, rest: string) => {
+    const key = raw.toLowerCase() === 'my read' ? 'our read' : raw.toLowerCase();
+    const label = isConfidence(key) ? CONFIDENCE[key][lang] : raw;
+    const tail = rest.replace(/^[:;,]\s*/, '').trim();
+    return tail ? `(${label}: ${tail})` : `(${label})`;
+  });
+}
+
 export const renderMarkdown = (md: string, lang: Lang = 'en') => marked.parse(withBadges(md, lang)) as string;
 
 // ---------- library ----------
@@ -54,11 +64,27 @@ export interface LibrarySection {
 }
 
 export const LIBRARY_SECTIONS = {
-  reflections: { name: 'Reflections', blurb: { en: 'Sermons, printed with the research they rest on.', es: 'Sermones, publicados con la investigación en la que se apoyan.', pt: 'Sermões, publicados com a pesquisa em que se apoiam.' } },
-  roots: { name: 'Roots', blurb: { en: 'Word studies: what the original words actually carried.', es: 'Estudios de palabras: lo que de verdad cargaban las palabras originales.', pt: 'Estudos de palavras: o que as palavras originais realmente carregavam.' } },
+  // Ordered for someone outside the faith: where the texts came from and what the words meant
+  // come before the sermons, which are written for people who already follow Jesus.
   provenance: { name: 'Provenance', blurb: { en: 'Where the texts came from, and how they reached us.', es: 'De dónde vienen los textos y cómo nos llegaron.', pt: 'De onde vieram os textos e como chegaram até nós.' } },
+  roots: { name: 'Roots', blurb: { en: 'Word studies: what the original words actually carried.', es: 'Estudios de palabras: lo que de verdad cargaban las palabras originales.', pt: 'Estudos de palavras: o que as palavras originais realmente carregavam.' } },
+  reflections: {
+    name: 'Reflections',
+    blurb: { en: 'Sermons, printed with the research they rest on.', es: 'Sermones, publicados con la investigación en la que se apoyan.', pt: 'Sermões, publicados com a pesquisa em que se apoiam.' },
+    audience: {
+      en: 'Written for people who already follow Jesus. The working behind each one is shown at the end.',
+      es: 'Escritos para personas que ya siguen a Jesús. El trabajo detrás de cada uno se muestra al final.',
+      pt: 'Escritos para pessoas que já seguem Jesus. O trabalho por trás de cada um aparece no final.',
+    },
+  },
 } as const;
 export type LibraryKey = keyof typeof LIBRARY_SECTIONS;
+
+/** Who a Library section is written for, when that isn't everyone. */
+export function libraryAudience(key: string, lang: Lang): string | null {
+  const s = (LIBRARY_SECTIONS as Record<string, { audience?: Partial<Record<Lang, string>> }>)[key];
+  return s?.audience ? s.audience[lang] ?? s.audience.en ?? null : null;
+}
 
 const ENTITIES: Record<string, string> = {
   amp: '&', nbsp: ' ', hellip: '…', middot: '·', ndash: '–', ldquo: '“', rdquo: '”', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»', iquest: '¿',
@@ -114,9 +140,51 @@ export function tagLegacyBadges(html: string): string {
   });
 }
 
+/**
+ * The Reflections were written on a sermon worksheet, and its labels ("Hook & Big Idea",
+ * "Apparatus") mean nothing to a reader. These plain names replace them when the article is shown.
+ */
+const REFLECTION_LABELS: [RegExp, string][] = [
+  [/Hook (?:&amp;|&|\+) Big Idea/g, 'The big idea'],
+  [/The Tension(?=<\/h2>|\s*$|\s)/g, 'Where it gets personal'],
+  [/The Turn (?:&amp;|&|\+) Take-home/g, 'What to take with you'],
+  [/<h3>Apparatus<\/h3>/g, '<h3>The working, shown</h3>'],
+  [/<dt>Exegetical idea<\/dt>/g, '<dt>The passage in one sentence</dt>'],
+  [/Same passage, same worksheet, different job\. /g, 'Three ways into one passage: '],
+  [/Mismo pasaje, misma hoja de trabajo, distinto trabajo\. /g, 'Tres maneras de entrar en un pasaje: '],
+  [/Mesma passagem, mesma folha de trabalho, trabalho diferente\. /g, 'Três maneiras de entrar numa passagem: '],
+];
+export function plainReflectionLabels(html: string): string {
+  return REFLECTION_LABELS.reduce((s, [re, to]) => s.replace(re, to), html);
+}
+
+/** In "Also on this passage", the outsider-friendly sections come first: Provenance, then Roots. */
+const XREF_ORDER = ['provenance', 'roots', 'reflections', 'wonder'];
+export function orderCrossLinks(html: string): string {
+  return html.replace(/(<aside class="xref">[\s\S]*?<ul>)([\s\S]*?)(<\/ul>)/g, (_, open: string, items: string, close: string) => {
+    const lis = items.match(/<li>[\s\S]*?<\/li>/g);
+    if (!lis) return open + items + close;
+    const rank = (li: string) => {
+      const sec = li.match(/data-xsec="([a-z]+)"/)?.[1] ?? '';
+      const i = XREF_ORDER.indexOf(sec);
+      return i < 0 ? XREF_ORDER.length : i;
+    };
+    const sorted = lis.map((li, i) => ({ li, i })).sort((a, b) => rank(a.li) - rank(b.li) || a.i - b.i).map((x) => x.li);
+    return `${open}\n          ${sorted.join('\n          ')}\n          ${close}`;
+  });
+}
+
 export const getLibrary = cache((): Record<string, LibrarySection> => {
   const lib: Record<string, LibrarySection> = JSON.parse(readFileSync(path.join(CONTENT, 'library.json'), 'utf8'));
-  for (const section of Object.values(lib)) for (const a of section.articles) a.html = tagLegacyBadges(a.html);
+  for (const [key, section] of Object.entries(lib)) {
+    for (const a of section.articles) {
+      a.html = orderCrossLinks(tagLegacyBadges(a.html));
+      if (key === 'reflections') {
+        a.html = plainReflectionLabels(a.html);
+        a.text = plainReflectionLabels(a.text);
+      }
+    }
+  }
   return lib;
 });
 

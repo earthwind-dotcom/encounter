@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getLibrary, getLibraryArticle } from '@/lib/content';
+import { getLibrary, getLibraryArticle, libraryAudience } from '@/lib/content';
 import { learnerState } from '@/lib/learner';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { ArticleHtml } from './article-html';
@@ -19,6 +19,7 @@ export async function LegacyArticle({
   parent,
   lang,
   track = true,
+  slugs,
 }: {
   section: string;
   base: string;
@@ -27,15 +28,19 @@ export async function LegacyArticle({
   parent?: { href: string; label: string };
   lang: Lang;
   track?: boolean;
+  /** Only these articles of the section in the side list; a single slug drops the list. */
+  slugs?: readonly string[];
 }) {
   const article = getLibraryArticle(section, slug);
   if (!article) notFound();
-  const list = getLibrary()[section].articles;
+  const list = getLibrary()[section].articles.filter((a) => !slugs || slugs.includes(a.slug));
+  const showList = list.length > 1;
   const tools = track ? await learnerState(`library:${section}/${slug}`, lang) : null;
 
   return (
-    <div className="shell grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
+    <div className={`shell grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 lg:gap-10 ${showList ? 'lg:grid-cols-[250px_minmax(0,1fr)]' : 'max-w-[920px]'}`}>
       <ReadingProgress />
+      {showList && (
       <nav aria-label={label} className="no-print lg:sticky lg:top-24 lg:self-start">
         <div className="glass p-4 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
           <p className="kicker mb-3 px-2">
@@ -58,7 +63,7 @@ export async function LegacyArticle({
                       current ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
                     } max-lg:whitespace-nowrap max-lg:border max-lg:border-[var(--rule)]`}
                   >
-                    <span className="mono hidden text-[.62rem] text-[var(--faint)] lg:block">{a.n}</span>
+                    <span className="mono hidden text-[.75rem] text-[var(--ink-soft)] lg:block">{a.n}</span>
                     {pick(a.title, lang)}
                   </Link>
                 </li>
@@ -67,9 +72,16 @@ export async function LegacyArticle({
           </ol>
         </div>
       </nav>
+      )}
       <div className="min-w-0 space-y-6 pb-10">
+        {!showList && parent && (
+          <p className="kicker">
+            <Link href={parent.href} className="kicker kicker-accent">{parent.label}</Link> <span className="text-[var(--rule-strong)]">/</span> {label}
+          </p>
+        )}
         <div className="glass rise rounded-[24px] p-6 sm:p-10 lg:p-12">
           <div className="max-w-[var(--measure)]">
+            {libraryAudience(section, lang) && <p className="audience-note mb-6">{libraryAudience(section, lang)}</p>}
             <ArticleHtml html={article.html} />
           </div>
         </div>

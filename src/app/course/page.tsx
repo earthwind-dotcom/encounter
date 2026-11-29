@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLang } from '@/lib/lang';
-import { getLibrary, getSessions, UNITS } from '@/lib/content';
+import { getSessions, UNITS } from '@/lib/content';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { Check, NotebookPen, Play, Route } from 'lucide-react';
+import { Check, NotebookPen, Play, Users } from 'lucide-react';
 import { IconTile, PageHeader, ProgressRing } from '@/components/ui';
 import { JourneyTrack } from '@/components/lms/journey-track';
 import { JoinPanel, LockMark } from '@/components/member-gate';
@@ -32,7 +32,6 @@ const STATUS: Record<string, Record<Lang, string>> = {
 export default async function CoursePage() {
   const lang = await getLang();
   const sessions = getSessions(lang);
-  const pathway = getLibrary().encounter.articles;
   const user = await getCurrentUser();
   const done = user ? await completedKeys(user.id) : new Set<string>();
   const completed = sessions.filter((s) => done.has(`course:${s.n}`)).length;
@@ -47,9 +46,9 @@ export default async function CoursePage() {
           title={pick({ en: 'Trust the sources. Meet the person. Weigh the claim. Start the life.', es: 'Confía en las fuentes. Conoce a la persona. Sopesa la afirmación. Empieza la vida.', pt: 'Confie nas fontes. Conheça a pessoa. Pese a afirmação. Comece a vida.' }, lang)}
           dek={pick(
             {
-              en: 'Thirteen sessions, each built around one honest question and one primary text, read directly. Real scholarship with its confidence labelled, a practice to try, questions for the table, and a clear invitation. Work through it alone, with a friend, or in a group around a meal.',
-              es: 'Trece sesiones, cada una construida alrededor de una pregunta honesta y un texto primario, leído directamente. Investigación real con su nivel de certeza indicado, una práctica, preguntas para la mesa y una invitación clara. Hazlo solo, con un amigo o en grupo alrededor de una comida.',
-              pt: 'Treze sessões, cada uma construída em torno de uma pergunta honesta e um texto primário, lido diretamente. Pesquisa real com o grau de certeza indicado, uma prática, perguntas para a mesa e um convite claro. Faça sozinho, com um amigo ou em grupo ao redor de uma refeição.',
+              en: 'Thirteen sessions, each built around one honest question and one primary text, read directly. Real scholarship with its confidence labelled, a practice to try, questions to sit with, and a clear invitation. Work through it alone, with a friend, or in a group around a meal.',
+              es: 'Trece sesiones, cada una construida alrededor de una pregunta honesta y un texto primario, leído directamente. Investigación real con su nivel de certeza indicado, una práctica, preguntas para quedarte con ellas y una invitación clara. Hazlo solo, con un amigo o en grupo alrededor de una comida.',
+              pt: 'Treze sessões, cada uma construída em torno de uma pergunta honesta e um texto primário, lido diretamente. Pesquisa real com o grau de certeza indicado, uma prática, perguntas para pensar com calma e um convite claro. Faça sozinho, com um amigo ou em grupo ao redor de uma refeição.',
             },
             lang,
           )}
@@ -71,21 +70,23 @@ export default async function CoursePage() {
       <section className="glass-strong rise rise-3 relative z-[3] mx-2 -mt-24 !rounded-[28px] p-6 sm:mx-8 sm:-mt-28 sm:p-8" aria-labelledby="journey-h">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="kicker kicker-accent">{pick({ en: 'Your journey', es: 'Tu recorrido', pt: 'Sua jornada' }, lang)}</p>
+            <p className="kicker kicker-accent">{pick({ en: 'The sessions', es: 'Las sesiones', pt: 'As sessões' }, lang)}</p>
             <h2 id="journey-h" className="mt-1.5 text-[1.45rem] font-medium leading-tight">
               {user
                 ? completed === sessions.length
                   ? pick({ en: 'Every session done.', es: 'Todas las sesiones hechas.', pt: 'Todas as sessões feitas.' }, lang)
                   : `${completed} ${pick({ en: 'of', es: 'de', pt: 'de' }, lang)} ${sessions.length} ${pick({ en: 'sessions done', es: 'sesiones hechas', pt: 'sessões feitas' }, lang)}`
-                : pick({ en: 'Thirteen sessions, four movements', es: 'Trece sesiones, cuatro movimientos', pt: 'Treze sessões, quatro movimentos' }, lang)}
+                : pick({ en: 'Thirteen sessions in four parts', es: 'Trece sesiones en cuatro partes', pt: 'Treze sessões em quatro partes' }, lang)}
             </h2>
           </div>
-          <p className="sans m-0 flex items-center gap-4 text-[.78rem] text-[var(--faint)]">
-            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[var(--ok)]" /> {pick({ en: 'Done', es: 'Hecha', pt: 'Feita' }, lang)}</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" /> {pick({ en: 'Up next', es: 'Sigue', pt: 'A seguir' }, lang)}</span>
-          </p>
+          {user && (
+            <p className="sans m-0 flex items-center gap-4 text-[.78rem] text-[var(--faint)]">
+              <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[var(--ok)]" /> {pick({ en: 'Done', es: 'Hecha', pt: 'Feita' }, lang)}</span>
+              <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" /> {pick({ en: 'Up next', es: 'Sigue', pt: 'A seguir' }, lang)}</span>
+            </p>
+          )}
         </div>
-        <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={next ? sessionKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso', pt: 'Mapa do curso' }, lang)} lockedLabel={t('freeAccount', lang)} />
+        <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={next ? sessionKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso', pt: 'Mapa do curso' }, lang)} lockedLabel={t('freeAccount', lang)} lang={lang} />
       </section>
 
       {!user && (
@@ -108,7 +109,7 @@ export default async function CoursePage() {
                 <header className="flex flex-wrap items-start gap-4">
                   <span className="sans grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[var(--gold)] text-[1.1rem] font-semibold text-[var(--on-accent)] shadow-[0_8px_20px_-8px_var(--accent-glow)]">{u}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="sans text-[.78rem] font-medium text-[var(--faint)]">{pick({ en: 'Unit', es: 'Unidad', pt: 'Unidade' }, lang)} {u} · {list.length} {pick({ en: 'sessions', es: 'sesiones', pt: 'sessões' }, lang)}</p>
+                    <p className="sans text-[.78rem] font-medium text-[var(--faint)]">{pick({ en: 'Part', es: 'Parte', pt: 'Parte' }, lang)} {u} · {list.length} {pick({ en: 'sessions', es: 'sesiones', pt: 'sessões' }, lang)}</p>
                     <h2 id={`unit-${u}`} className="mt-0.5 text-[1.5rem] font-medium leading-tight">{pick(UNITS[u], lang)}</h2>
                     <p className="text-[.96rem] italic text-[var(--ink-soft)]">{pick(UNITS[u].q, lang)}</p>
                   </div>
@@ -127,7 +128,7 @@ export default async function CoursePage() {
                           <span className="min-w-0">
                             <span className="block text-[1.1rem] font-medium leading-snug group-hover:text-[var(--accent)]">{s.title}</span>
                             <span className="mt-0.5 block text-[.92rem] italic leading-snug text-[var(--ink-soft)]">{s.question}</span>
-                            <span className="mono mt-1 block text-[.68rem] text-[var(--faint)]">{s.minutes} min</span>
+                            <span className="sans mt-1 block text-[.875rem] text-[var(--faint)]">{s.minutes} {pick({ en: 'min read', es: 'min de lectura', pt: 'min de leitura' }, lang)}{s.practice ? ` · ${pick({ en: 'a week to try it', es: 'una semana para practicarla', pt: 'uma semana para praticar' }, lang)}` : ''}</span>
                           </span>
                           <span className="flex items-center gap-2 pt-1">
                             {STATUS[s.status]?.[lang] && !isDone ? <span className="pill">{STATUS[s.status][lang]}</span> : null}
@@ -144,24 +145,15 @@ export default async function CoursePage() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <nav className="glass p-5" aria-labelledby="pathway">
-            <h2 id="pathway" className="kicker flex items-center gap-2"><Route size={13} /> {pick({ en: 'The whole pathway', es: 'Todo el camino', pt: 'Todo o caminho' }, lang)}</h2>
-            <ol className="mt-3 list-none space-y-1 p-0">
-              {pathway.map((a, i) => (
-                <li key={a.slug}>
-                  <Link href={`/course/pathway/${a.slug}`} className="group flex gap-3 rounded-xl p-2 text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
-                    <span className="sans mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-[.7rem] font-semibold text-[var(--accent)]">{i + 1}</span>
-                    <span className="min-w-0">
-                      <span className="flex items-center gap-2 text-[.95rem] leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}{!canOpen(`/course/pathway/${a.slug}`, !!user) && <LockMark label={t('freeAccountNeeded', lang)} />}</span>
-                      <span className="mono block text-[.66rem] text-[var(--faint)]">{a.ref}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <p className="glass sans flex items-start gap-3 p-5 text-[.95rem] leading-snug text-[var(--ink-soft)]">
+            <Users size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--accent)]" />
+            <span>
+              {pick({ en: 'Want to do this with a group?', es: '¿Quieres hacerlo con un grupo?', pt: 'Quer fazer isso com um grupo?' }, lang)}{' '}
+              <Link href="/talk" className="font-medium">{pick({ en: 'Ask us.', es: 'Pregúntanos.', pt: 'Pergunte-nos.' }, lang)}</Link>
+            </span>
+          </p>
           <Link href="/study" className="glass-strong lift block rounded-[22px] p-5 text-[var(--ink)]">
-            <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} /> {pick({ en: 'A second course', es: 'Un segundo curso', pt: 'Um segundo curso' }, lang)}</p>
+            <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} /> {t('navStudy', lang)}</p>
             <p className="mt-2 text-[1.12rem] font-medium leading-snug">{pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)}</p>
             <p className="sans mt-1 text-[.86rem] leading-snug text-[var(--ink-soft)]">{pick({ en: 'Fourteen lessons on reading any passage carefully, with a notebook for your own study.', es: 'Catorce lecciones para leer con cuidado cualquier pasaje, con un cuaderno para tu propio estudio.', pt: 'Catorze lições para ler com cuidado qualquer passagem, com um caderno para seu estudo.' }, lang)}</p>
           </Link>

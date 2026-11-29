@@ -25,16 +25,17 @@ flat to take it seriously?
 *Kinds of writing: John 1 is a poetic prologue; 2 Timothy is a pastoral letter; Luke 24 is narrative.*
 
 **What Christians actually say**
-- The "Word of God," in John 1, is a person: "the Word became flesh." The first and deepest meaning of the phrase is Jesus, not a book. The Bible is the church's trusted witness that points to him. *[the plain reading of John 1; widely held across the church]*
-- One way to hold it together: revealed (Jesus), written (Scripture), proclaimed (a sermon): all called "word" because the last two point to the first. *[Barth's model; one major view]*
-- On how the Bible was written, two main views: (a) God worked through real people writing as people of their time, with their own idioms and limits, the way God worked through a real human life in Jesus; (b) the text, rightly interpreted, contains no error in anything it affirms. *[two major views; both are held by thoughtful people]*
-- "Take it seriously, not literally." Reading each part as the kind of writing it is (poem as poem, parable as parable) is how nearly all biblical scholars read, and it is often the *more* faithful reading. *[near consensus as a method]*
+- The "Word of God," in John 1, is a person: "the Word became flesh." The first and deepest meaning of the phrase is Jesus, not a book. The Bible is the church's trusted witness that points to him. *[strong majority: the plain reading of John 1; widely held across the church]*
+- One way to hold it together: revealed (Jesus), written (Scripture), proclaimed (a sermon): all called "word" because the last two point to the first. *[debated: Barth's model; a leading view]*
+- On how the Bible was written, two main views: (a) God worked through real people writing as people of their time, with their own idioms and limits, the way God worked through a real human life in Jesus; (b) the text, rightly interpreted, contains no error in anything it affirms. *[debated: two major views; both are held by thoughtful people]*
+- "Take it seriously, not literally." Reading each part as the kind of writing it is (poem as poem, parable as parable) is how nearly all biblical scholars read, and it is often the *more* faithful reading. *[strong majority: near consensus as a method]*
 
 **Try this**
 Read Psalm 23 three ways this week: once for information, once slowly as poetry, once out
 loud. Notice what each reading gives you, and what it misses.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. If the "Word of God" is first a person and not a book, what changes about any pressure you feel around the Bible?
 2. Genesis 1 as a poem versus Genesis 1 as a science report: what does each reading let you see, and what does each cost?
 3. Where have you seen the Bible read badly by being read flat?
@@ -67,21 +68,21 @@ point to Jesus.
    life. Christians who talk about "the Word of God" are, at the deepest level, talking
    about Jesus. The Bible is the church's trusted witness to him. Luther's image: Scripture
    is "the manger" and "the swaddling clothes" that hold the Christ; you go to it for him.
-   *[John 1 plain reading; Luther, Prefaces to the Old Testament, 1523]*
+   *[strong majority: John 1 plain reading; Luther, Prefaces to the Old Testament, 1523]*
 2. *A way to hold it together.* Karl Barth described a "threefold form of the Word of God":
    revealed (Jesus, the Word himself), written (Scripture, which testifies to him), and
    proclaimed (preaching, when it faithfully points there). One reality, three forms, Jesus
    at the centre. It keeps the Bible essential without making it a fourth person of the
-   Trinity. *[Barth, Church Dogmatics I/1 §4; one major view]*
+   Trinity. *[debated: Barth, Church Dogmatics I/1 §4; a leading view]*
 3. *How it got written, two models.*
    - **Incarnational / accommodation.** God spoke through real people who wrote as people
      of their time, with their own idioms and their own assumptions about the cosmos. The
      humanness is the medium, not a flaw to explain away, like the humanity of Jesus.
-     Calvin said God "lisps" to us the way a nurse talks to an infant. *[Enns, Inspiration
-     and Incarnation; one major view, common in the mainline and a growing evangelical
+     Calvin said God "lisps" to us the way a nurse talks to an infant. *[debated: Enns, Inspiration
+     and Incarnation; a leading view, common in the mainline and a growing evangelical
      stream]*
    - **Inerrancy.** Scripture, rightly interpreted, teaches no error in anything it
-     affirms, including history and science. *[the other major view, dominant in
+     affirms, including history and science. *[debated: the other major view, dominant in
      conservative evangelicalism; the Chicago Statement, 1978]*
    Present both fairly. Say which is yours as "my read," briefly, then move on.
 4. *Serious, not literal.* To take a text seriously is to read it as what it is. Genesis 1
@@ -92,7 +93,7 @@ point to Jesus.
    writing, not a timetable), Job (a philosophical drama). "Literal" often collapses into
    "flat," and flat is frequently the least faithful reading. This is not a liberal dodge;
    it is how the text asks to be read, and it is the genre step behind this whole course.
-   *[Borg, Reading the Bible Again for the First Time; Walton, The Lost World of Genesis
+   *[strong majority: Borg, Reading the Bible Again for the First Time; Walton, The Lost World of Genesis
    One; near consensus as scholarly method]*
 
 **The practice, how to introduce it.** "You already do this. You don't read a text from a

@@ -2,11 +2,11 @@
 n: 12
 unit: D
 unitTitle: "Living It"
-title: "Prayer, silence, and Scripture: how to actually do them"
+title: "Prayer, silence and reading the Bible: how to actually do them"
 question: "What would a daily rhythm even look like?"
 passage: "Matthew 6:9–13 next to Luke 11:1–4 (compare the two versions of the Lord's Prayer)."
 practice: "Design a 15-minute daily rhythm you'll actually keep. Small enough to be boring."
-nextStep: "Run your rhythm for a week and report what broke."
+nextStep: "Run your rhythm for a week and notice what broke."
 status: "published"
 source: "Session 12 — Prayer, silence, and Scripture.md"
 ---
@@ -42,14 +42,15 @@ Design a daily rhythm of fifteen minutes that you'll actually keep. Small enough
 For example: five minutes of silence, five minutes reading a few verses of Mark slowly, the
 Lord's Prayer, and the examen at night.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. What's in both versions of the prayer? What's only in one?
 2. What does the order of the requests teach about what prayer is?
 3. Which line of the prayer is hardest for you to say honestly?
 4. Someone says: "I tried praying and felt nothing." What would you say to them?
 
 **One next step**
-Run your rhythm for a week and report what broke.
+Run your rhythm for a week and notice what broke.
 
 <!-- facilitator -->
 

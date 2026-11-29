@@ -43,7 +43,7 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
                     current ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
                   } max-lg:whitespace-nowrap max-lg:border max-lg:border-[var(--rule)]`}
                 >
-                  <span className="mono hidden text-[.62rem] text-[var(--faint)] lg:block">{p.n}</span>
+                  <span className="mono hidden text-[.75rem] text-[var(--faint)] lg:block">{p.n}</span>
                   {pick(p.title, lang)}
                 </Link>
               </li>

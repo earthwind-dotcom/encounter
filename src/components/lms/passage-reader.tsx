@@ -26,7 +26,7 @@ export function PassageReader({ passages, labels, textLang = 'en' }: { passages:
       <header className="flex flex-wrap items-center gap-3 border-b border-[var(--rule)] px-5 py-4 sm:px-7">
         <BookOpen size={16} className="text-[var(--accent)]" />
         <h2 id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</h2>
-        <span className="sans ml-auto text-[.74rem] text-[var(--faint)]">{labels.translation}</span>
+        <span className="sans ml-auto text-[.75rem] text-[var(--faint)]">{labels.translation}</span>
       </header>
       {passages.length > 1 && (
         <div role="tablist" aria-label={labels.title} className="scrollbar-none flex gap-1.5 overflow-x-auto px-5 pt-4 sm:px-7">
@@ -55,7 +55,7 @@ export function PassageReader({ passages, labels, textLang = 'en' }: { passages:
             {p.verses.map((v, i) => (
               <span key={`${v.chapter}:${v.verse}`}>
                 {multiChapter && (i === 0 || v.chapter !== p.verses[i - 1].chapter) && <span className="sans mr-1 text-[.8rem] font-semibold text-[var(--accent)]">{v.chapter}</span>}
-                <sup className="sans mr-0.5 text-[.62rem] font-medium text-[var(--faint)]">{v.verse}</sup>
+                <sup className="sans mr-0.5 text-[.75rem] font-medium text-[var(--faint)]">{v.verse}</sup>
                 {v.text}{' '}
               </span>
             ))}

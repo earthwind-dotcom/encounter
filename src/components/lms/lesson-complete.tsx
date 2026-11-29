@@ -90,7 +90,7 @@ export function LessonComplete({
                   </button>
                 )}
                 <button type="button" className="btn flex-1 sm:flex-none" onClick={completeAndGo} disabled={pending}>
-                  {done ? labels.next : labels.completeContinue} <ArrowRight size={16} />
+                  {done ? labels.next : next ? labels.completeContinue : labels.complete} <ArrowRight size={16} />
                 </button>
               </>
             ) : (

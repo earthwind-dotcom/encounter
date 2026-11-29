@@ -1,4 +1,5 @@
 import { pick, type Lang } from './i18n';
+import { PUBLIC_PATHWAY_SLUG } from './routes';
 
 /**
  * Who can open what: the one place the account gate is decided.
@@ -8,8 +9,10 @@ import { pick, type Lang } from './i18n';
  * Library index and its section pages, "In plain words" (the pathway offer), and search.
  *
  * A free account opens the depth: Sessions 2 to 13, Lessons 2 to 14, the full Library articles,
- * the other pathway pages, the study notebook and the word-study tool, plus everything that
- * saves (progress, notes, groups). /account and /facilitate need a signed-in user as before.
+ * "How the group version works" (the pathway pages, now under /facilitate/pathway), the study
+ * notebook and the word-study tool, plus everything that saves (progress, notes, groups).
+ * /account and the facilitator desk need a signed-in user as before; the desk and the
+ * facilitators' gospel guide also need the facilitator role, checked on the page.
  *
  * Pure, with no server imports, so pages, client components and tests all share it.
  */
@@ -23,7 +26,7 @@ export type Locked =
   | { kind: 'members'; path: string };
 
 /** Pathway pages anyone can read. "In plain words" is the invitation, never behind a login. */
-export const PUBLIC_PATHWAY = new Set(['offer']);
+export const PUBLIC_PATHWAY = new Set([PUBLIC_PATHWAY_SLUG]);
 
 const pathOnly = (href: string) => {
   const p = href.split(/[?#]/)[0].replace(/\/+$/, '');
@@ -46,7 +49,9 @@ export function gateFor(href: string): Locked | null {
   if (path === '/study/words') return { kind: 'words' };
   if ((m = path.match(/^\/library\/([^/]+)\/([^/]+)$/))) return { kind: 'library', section: m[1], slug: m[2] };
   if ((m = path.match(/^\/course\/pathway\/([^/]+)$/))) return PUBLIC_PATHWAY.has(m[1]) ? null : { kind: 'pathway', slug: m[1] };
-  if (path === '/course/gospel-plainly') return { kind: 'members', path };
+  // How the group version works: member reading, with the facilitators.
+  if ((m = path.match(/^\/facilitate\/pathway\/([^/]+)$/))) return { kind: 'pathway', slug: m[1] };
+  if (path === '/course/gospel-plainly' || path === '/facilitate/gospel-plainly') return { kind: 'members', path };
   return null;
 }
 
@@ -63,6 +68,9 @@ export function safeNext(next: string | undefined | null, fallback = '/account')
 export function withLocks<M extends { lessons: { href: string; locked?: boolean }[] }>(modules: M[], signedIn: boolean): M[] {
   return modules.map((m) => ({ ...m, lessons: m.lessons.map((l) => ({ ...l, locked: !canOpen(l.href, signedIn) })) }));
 }
+
+/** The name of the pathway material now that it lives with the facilitators. */
+export const GROUP_VERSION = { en: 'How the group version works', es: 'Cómo funciona la versión en grupo', pt: 'Como funciona a versão em grupo' };
 
 export const signupHref = (next: string) => `/signup?next=${encodeURIComponent(next)}`;
 
@@ -111,6 +119,7 @@ export function unlockCopy(next: string | null, lang: Lang, title?: string): { h
     case 'words':
       return { heading: pick({ en: 'Word study is free with an account', es: 'El estudio de palabras es gratis con una cuenta', pt: 'O estudo de palavras é grátis com uma conta' }, lang), back: { href: '/study', label: `${pick(W.back, lang)} ${pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)}` } };
     case 'pathway':
+      return { heading: `${pick(GROUP_VERSION, lang)}: ${pick({ en: 'free with an account', es: 'gratis con una cuenta', pt: 'grátis com uma conta' }, lang)}`, back: { href: '/course', label: `${pick(W.back, lang)} ${pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)}` } };
     case 'members':
       return { heading: title ? `“${title}” ${free}` : pick({ en: 'This page is free with an account', es: 'Esta página es gratis con una cuenta', pt: 'Esta página é grátis com uma conta' }, lang), back: { href: '/course', label: `${pick(W.back, lang)} ${pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)}` } };
   }

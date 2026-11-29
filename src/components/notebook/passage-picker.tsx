@@ -43,14 +43,14 @@ export function PassagePicker({
           {suggestions.map((s, i) => (
             <label key={s.ref} className={`passage-option ${choice === s.ref ? 'is-on' : ''}`}>
               <input type="radio" name="passage" value={s.ref} checked={choice === s.ref} onChange={() => setChoice(s.ref)} className="sr-only" />
-              <span className="mono text-[.7rem] text-[var(--faint)]">{s.ref}</span>
+              <span className="mono text-[.75rem] text-[var(--faint)]">{s.ref}</span>
               <span className="mt-0.5 block text-[.98rem] font-medium leading-snug">{s.title}</span>
-              {i === 0 && <span className="pill pill-accent mt-2 !text-[.66rem]">{labels.recommended}</span>}
+              {i === 0 && <span className="pill pill-accent mt-2 !text-[.75rem]">{labels.recommended}</span>}
             </label>
           ))}
           <label className={`passage-option ${choice === '__other' ? 'is-on' : ''}`}>
             <input type="radio" name="passage" value="__other" checked={choice === '__other'} onChange={() => setChoice('__other')} className="sr-only" />
-            <span className="mono text-[.7rem] text-[var(--faint)]"><BookOpen size={11} className="inline -translate-y-px" /></span>
+            <span className="mono text-[.75rem] text-[var(--faint)]"><BookOpen size={11} className="inline -translate-y-px" /></span>
             <span className="mt-0.5 block text-[.98rem] font-medium leading-snug">{labels.other}</span>
           </label>
         </div>

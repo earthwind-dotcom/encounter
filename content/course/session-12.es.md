@@ -2,11 +2,11 @@
 n: 12
 unit: D
 unitTitle: "Vivirlo"
-title: "Oración, silencio y Escritura: cómo hacerlos de verdad"
+title: "Oración, silencio y leer la Biblia: cómo hacerlos de verdad"
 question: "¿Cómo se vería siquiera un ritmo diario?"
 passage: "Mateo 6:9–13 junto a Lucas 11:1–4 (compara las dos versiones del Padre Nuestro)."
 practice: "Diseña un ritmo diario de 15 minutos que de verdad vayas a mantener. Tan pequeño que sea aburrido."
-nextStep: "Sigue tu ritmo una semana y cuenta qué se rompió."
+nextStep: "Sigue tu ritmo una semana y fíjate en qué se rompió."
 status: "published"
 source: "Session 12 — Prayer, silence, and Scripture.md"
 ---
@@ -42,14 +42,15 @@ Diseña un ritmo diario de quince minutos que de verdad vayas a mantener. Tan pe
 aburrido. Por ejemplo: cinco minutos de silencio, cinco minutos leyendo despacio unos
 versículos de Marcos, el Padre Nuestro, y el examen en la noche.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Qué está en las dos versiones de la oración? ¿Qué está solo en una?
 2. ¿Qué enseña el orden de las peticiones sobre lo que es orar?
 3. ¿Qué línea de la oración te cuesta más decir con honestidad?
 4. Alguien dice: "Intenté orar y no sentí nada." ¿Qué le dirías?
 
 **Un siguiente paso**
-Sigue tu ritmo una semana y cuenta qué se rompió.
+Sigue tu ritmo una semana y fíjate en qué se rompió.
 
 <!-- facilitator -->
 

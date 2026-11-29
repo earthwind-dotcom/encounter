@@ -18,25 +18,27 @@ import { STUDY_COPY as C } from '../copy';
 export const metadata: Metadata = { title: 'Your notebook · Reading the Bible Well', robots: { index: false } };
 
 const N = {
-  title: { en: 'Your study, in one place.', es: 'Tu estudio, en un solo lugar.' },
+  title: { en: 'Your study, in one place.', es: 'Tu estudio, en un solo lugar.', pt: 'Seu estudo, num só lugar.' },
   dek: {
     en: 'Everything you’ve written in the lessons, in order. When every step is filled in, this is a full study of your passage, by you. Print it, or bring it to someone and talk it through.',
     es: 'Todo lo que escribiste en las lecciones, en orden. Cuando cada paso esté lleno, esto es un estudio completo de tu pasaje, hecho por ti. Imprímelo o llévalo a alguien para conversarlo.',
+    pt: 'Tudo o que você escreveu nas lições, em ordem. Quando cada passo estiver preenchido, isto é um estudo completo da sua passagem, feito por você. Imprima ou leve a alguém para conversar.',
   },
-  empty: { en: 'Not written yet.', es: 'Todavía sin escribir.' },
-  write: { en: 'Write it', es: 'Escribirlo' },
-  edit: { en: 'Edit', es: 'Editar' },
-  steps: { en: 'steps written', es: 'pasos escritos' },
-  print: { en: 'Print my study', es: 'Imprimir mi estudio' },
-  others: { en: 'Your studies', es: 'Tus estudios' },
-  newStudy: { en: 'Start another passage', es: 'Empezar otro pasaje' },
+  empty: { en: 'Not written yet.', es: 'Todavía sin escribir.', pt: 'Ainda não escrito.' },
+  write: { en: 'Write it', es: 'Escribirlo', pt: 'Escrever' },
+  edit: { en: 'Edit', es: 'Editar', pt: 'Editar' },
+  steps: { en: 'steps written', es: 'pasos escritos', pt: 'passos escritos' },
+  print: { en: 'Print my study', es: 'Imprimir mi estudio', pt: 'Imprimir meu estudo' },
+  others: { en: 'Your studies', es: 'Tus estudios', pt: 'Seus estudos' },
+  newStudy: { en: 'Start another passage', es: 'Empezar otro pasaje', pt: 'Começar outra passagem' },
   newHint: {
     en: 'Finished one? The steps work on any passage. A new notebook starts empty; your other studies stay here.',
     es: '¿Terminaste uno? Los pasos sirven para cualquier pasaje. Un cuaderno nuevo empieza vacío; tus otros estudios se quedan aquí.',
+    pt: 'Terminou um? Os passos servem para qualquer passagem. Um caderno novo começa vazio; seus outros estudos ficam aqui.',
   },
-  private: { en: 'Private to you. Facilitators and groups never see your notebook.', es: 'Privado. Ni facilitadores ni grupos ven tu cuaderno.' },
-  begin: { en: 'Begin with lesson 1', es: 'Empieza con la lección 1' },
-  passage: { en: 'Your passage', es: 'Tu pasaje' },
+  private: { en: 'Private to you. Facilitators and groups never see your notebook.', es: 'Privado. Ni facilitadores ni grupos ven tu cuaderno.', pt: 'Privado. Nem facilitadores nem grupos veem seu caderno.' },
+  begin: { en: 'Begin with lesson 1', es: 'Empieza con la lección 1', pt: 'Comece pela lição 1' },
+  passage: { en: 'Your passage', es: 'Tu pasaje', pt: 'Sua passagem' },
 };
 
 export default async function NotebookPage({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
@@ -130,7 +132,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
               <StudySwitcher
                 currentId={study.id}
                 studies={studies.map((s) => ({ id: s.id, passage: s.passage, filled: s.filled }))}
-                labels={{ open: pick({ en: 'Open', es: 'Abrir' }, lang), current: pick({ en: 'Open now', es: 'Abierto' }, lang), remove: pick({ en: 'Delete', es: 'Borrar' }, lang), confirm: pick({ en: 'Delete this study for good?', es: '¿Borrar este estudio para siempre?' }, lang), yes: pick({ en: 'Delete', es: 'Borrar' }, lang), no: pick({ en: 'Keep', es: 'Conservar' }, lang), answer: pick({ en: 'answer', es: 'respuesta' }, lang), answers: pick({ en: 'answers', es: 'respuestas' }, lang) }}
+                labels={{ open: pick({ en: 'Open', es: 'Abrir', pt: 'Abrir' }, lang), current: pick({ en: 'Open now', es: 'Abierto', pt: 'Aberto' }, lang), remove: pick({ en: 'Delete', es: 'Borrar', pt: 'Apagar' }, lang), confirm: pick({ en: 'Delete this study for good?', es: '¿Borrar este estudio para siempre?', pt: 'Apagar este estudo para sempre?' }, lang), yes: pick({ en: 'Delete', es: 'Borrar', pt: 'Apagar' }, lang), no: pick({ en: 'Keep', es: 'Conservar', pt: 'Manter' }, lang), answer: pick({ en: 'answer', es: 'respuesta', pt: 'resposta' }, lang), answers: pick({ en: 'answers', es: 'respuestas', pt: 'respostas' }, lang) }}
               />
             </section>
             <details className="glass group p-5">

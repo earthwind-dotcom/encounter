@@ -30,20 +30,21 @@ Do I have to have it all worked out before I can follow Jesus?
 - The Greek word usually translated "faith," *pistis*, means trust, faithfulness and loyalty, not only believing facts. *[strong majority]*
 - In Matthew 28:17, the doubters are given the same mission as everyone else in the next verses. *[consensus on the text]*
 - Doubt and trust coexist throughout the Psalms, which Jesus prayed. *[consensus]*
-- *My read:* certainty isn't the entry requirement. Trust is, and trust can be small.
+- Certainty isn't the entry requirement. Trust is, and trust can be small. *[our read]*
 
 **Try this**
 Write out your live doubts, plainly and specifically. Not to solve them. To see them. Then
 take last week's paper (the thing you carry) and read it alongside.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. What does Jesus do with each doubter in these three scenes?
 2. Why would the Gospel writers keep "but some doubted" in their story?
 3. If faith means trust and loyalty more than certainty, what changes for you?
 4. Someone says: "If you still have doubts, you're not really a believer." Is that true?
 
 **One next step**
-Bring one doubt to the table next week, if you want to.
+Write down one doubt, if you want to. Keep it. You'll come back to it.
 
 <!-- facilitator -->
 

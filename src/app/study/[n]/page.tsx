@@ -98,8 +98,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             <div className="mt-5 flex items-start gap-5">
               <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
               <div className="min-w-0">
-                <h1 className="page-title max-w-[24ch]">{l.title}</h1>
-                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[.84rem] text-[var(--ink-soft)]">
+                <h1 lang={lang} className="page-title max-w-[24ch]">{l.title}</h1>
+                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[.875rem] text-[var(--ink-soft)]">
                   <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {l.minutes} {pick(C.minRead, lang)}</span>
                   {l.doTime && <span className="inline-flex items-center gap-1.5"><Timer size={14} /> {l.doTime} {pick(C.onYours, lang)}</span>}
                   <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> {l.step}</span>

@@ -4,7 +4,7 @@ import { getLang } from '@/lib/lang';
 import { getQuestions } from '@/lib/content';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
-import { pick, t, type Lang } from '@/lib/i18n';
+import { countLabel, pick, QUESTION_WORD, t, type Lang } from '@/lib/i18n';
 import { ArrowRight, Check, CheckCircle2, MessageCircle } from 'lucide-react';
 import { ConfDots, IconTile, PageHeader } from '@/components/ui';
 import { FilterChips } from '@/components/filter-chips';
@@ -54,6 +54,7 @@ export default async function QuestionsPage() {
       </PageHeader>
 
       <PhotoFrame photo={PHOTOS.questionsPage} className="rise rise-2 mt-10 mb-2 h-[180px] !rounded-[28px] sm:h-[240px]" sizes="(min-width: 1280px) 1200px, 100vw">
+        <span aria-hidden="true" className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgb(0_0_0/.6),rgb(0_0_0/.25)_55%,transparent)]" />
         <p className="absolute bottom-5 left-6 z-[2] m-0 max-w-[34ch] text-[clamp(1.1rem,.9rem+.8vw,1.5rem)] italic leading-snug text-white [text-shadow:0_2px_14px_rgb(0_0_0/.5)] sm:left-8">
           {pick({ en: 'Doubt was never a disqualifier. Bring all of it.', es: 'La duda nunca descalificó a nadie. Trae todo.', pt: 'A dúvida nunca desqualificou ninguém. Traga tudo.' }, lang)}
         </p>
@@ -78,7 +79,7 @@ export default async function QuestionsPage() {
             <div className="lg:sticky lg:top-28 lg:self-start lg:pt-6">
               <h2 id={`theme-${theme}`} className="text-[1.5rem] font-medium leading-tight tracking-[-.01em]">{THEMES[theme]?.[lang] ?? theme}</h2>
               <p className="sans mt-1 text-[.82rem] text-[var(--faint)]">
-                {questions.filter((q) => q.theme === theme).length} {pick({ en: 'questions', es: 'preguntas', pt: 'perguntas' }, lang)}
+                {countLabel(questions.filter((q) => q.theme === theme).length, QUESTION_WORD, lang)}
               </p>
             </div>
             <ul className="glass m-0 list-none divide-y divide-[var(--rule)] overflow-hidden !rounded-[24px] p-0">
@@ -98,7 +99,7 @@ export default async function QuestionsPage() {
                           <span className="mt-1.5 max-w-[68ch] text-[.95rem] leading-normal text-[var(--ink-soft)]">{q.short}</span>
                           <span className="mt-3 flex items-center gap-2.5">
                             <ConfDots labels={q.standing.map((s) => s.label)} lang={lang} />
-                            <span className="sans text-[.7rem] text-[var(--faint)]">{q.standing.length} {pick({ en: 'labelled claims', es: 'afirmaciones con etiqueta', pt: 'afirmações com rótulo' }, lang)}</span>
+                            <span className="sans text-[.75rem] text-[var(--faint)]">{q.standing.length} {pick({ en: 'labelled claims', es: 'afirmaciones con etiqueta', pt: 'afirmações com rótulo' }, lang)}</span>
                           </span>
                         </span>
                         <span className="mt-1.5 flex items-center gap-2">

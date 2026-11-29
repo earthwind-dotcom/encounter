@@ -29,19 +29,20 @@ source: "Session 01 — Where did these documents come from.md"
 - Los cuatro evangelios se escribieron más o menos entre 40 y 70 años después de la muerte de Jesús, entre el año 70 y el 100 d. C., aproximadamente. Por lo general se fecha primero a Marcos. Las cartas de Pablo son anteriores, de los años 50. *[consensus]*
 - Al principio circularon sin nombre de autor. Los títulos "según Mateo / Marcos / Lucas / Juan" aparecen en el siglo II; Ireneo nombra a los cuatro hacia el año 180. *[consensus: que los títulos son posteriores; en debate si los nombres tradicionales son exactos]*
 - Tenemos más de 5.000 manuscritos griegos, además de traducciones y citas. Difieren en miles de detalles pequeños (ortografía, orden de las palabras) y en unos pocos más grandes (el final de Marcos, la mujer sorprendida en adulterio), todos señalados en las Biblias modernas. Ninguna enseñanza de la iglesia depende de una lectura en disputa. *[consensus]*
-- En el mundo de Lucas, "testigo ocular" y "relato ordenado" significaban material heredado, organizado y moldeado con un propósito. Más flexible que el acta de un juicio, más firme que una leyenda. *[una de las posturas principales]*
+- En el mundo de Lucas, "testigo ocular" y "relato ordenado" significaban material heredado, organizado y moldeado con un propósito. Más flexible que el acta de un juicio, más firme que una leyenda. *[debated: una postura destacada]*
 
 **Prueba esto**
 Esta noche lee el capítulo 1 de Marcos como si nunca hubieras oído nada de eso. Escribe tres o
 cuatro frases con tu primera impresión honesta. Guárdalas.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Qué dice Lucas que está haciendo en los versículos 1–4?
 2. Saber que se escribieron décadas después, por personas que organizaban material heredado, ¿te hace confiar más o menos en ellos? ¿Por qué?
 3. ¿Qué haría falta para que consideraras confiable un documento así?
 
 **Un siguiente paso**
-Tu primera impresión escrita de Marcos 1. Tráela la próxima semana.
+Tu primera impresión escrita de Marcos 1. Guárdala. Vas a volver a ella.
 
 <!-- facilitator -->
 
@@ -78,7 +79,7 @@ patrocinador). Pregúntale al grupo qué clase de documento empieza así.
    organizaban el material para decir algo, componían discursos, suavizaban la cronología. Eso
    no los hace mentirosos; los hace escritores antiguos. La pregunta no es "¿cada detalle es la
    transcripción de un video?" sino "¿nos están dando lo esencial de lo que pasó y de lo que
-   significó?". *[una de las posturas principales]*
+   significó?". *[debated: una postura destacada]*
 
 Presenta aquí las etiquetas de confianza y úsalas durante todo el curso.
 

@@ -29,8 +29,8 @@ const copy = {
   doorC: { en: 'I want to meet Jesus properly', es: 'Quiero conocer a Jesús de verdad', pt: 'Quero conhecer Jesus de verdade' },
   doorC2: { en: 'Thirteen sessions, from where the documents came from to what a life following him looks like. Alone, with a friend, or at a table.', es: 'Trece sesiones, desde de dónde vienen los documentos hasta cómo es una vida siguiéndolo. Solo, con un amigo o en una mesa.', pt: 'Treze sessões, de onde vieram os documentos até como é uma vida seguindo-o. Sozinho, com um amigo ou em grupo.' },
   doorL: { en: 'I want to go deeper', es: 'Quiero profundizar', pt: 'Quero ir mais fundo' },
-  doorL2: { en: 'The research library: sermons with their working shown, word studies, and where the texts came from.', es: 'La biblioteca de investigación: sermones con su trabajo a la vista, estudios de palabras y el origen de los textos.', pt: 'A biblioteca de pesquisa: sermões com o trabalho à mostra, estudos de palavras e a origem dos textos.' },
-  startHere: { en: 'Start here', es: 'Empieza aquí', pt: 'Comece aqui' },
+  doorL2: { en: 'Where the texts came from, what the original words carried, and sermons with their working shown.', es: 'De dónde vienen los textos, lo que cargaban las palabras originales y sermones con su trabajo a la vista.', pt: 'De onde vieram os textos, o que as palavras originais carregavam e sermões com o trabalho à mostra.' },
+  startHere: { en: 'Start the course', es: 'Empieza el curso', pt: 'Comece o curso' },
   honestTitle: { en: 'How we tell you what we know', es: 'Cómo te decimos lo que sabemos', pt: 'Como dizemos o que sabemos' },
   honestBody: {
     en: 'Every claim carries one of five labels, so you always know whether you are reading what nearly every scholar agrees on, or our own read. We never invent a source. Where something is widely repeated but unchecked, we say so.',
@@ -59,8 +59,10 @@ const copy = {
   preview: { en: 'A hard question, answered', es: 'Una pregunta difícil, respondida', pt: 'Uma pergunta difícil, respondida' },
   readFull: { en: 'Read the full answer', es: 'Lee la respuesta completa', pt: 'Leia a resposta completa' },
   evidence: { en: 'Where the evidence stands', es: 'Dónde está la evidencia', pt: 'Onde está a evidência' },
-  explore: { en: 'Explore', es: 'Explora', pt: 'Explore' },
-  unit: { en: 'Unit', es: 'Unidad', pt: 'Unidade' },
+  ctaQ: { en: 'Read the answers', es: 'Lee las respuestas', pt: 'Leia as respostas' },
+  ctaC: { en: 'Start session 1', es: 'Empieza la sesión 1', pt: 'Comece a sessão 1' },
+  ctaL: { en: 'Open the Library', es: 'Abre la biblioteca', pt: 'Abra a biblioteca' },
+  unit: { en: 'Part', es: 'Parte', pt: 'Parte' },
   ways: { en: 'Three ways in', es: 'Tres maneras de entrar', pt: 'Três maneiras de entrar' },
   qTitle: { en: 'The questions people actually ask', es: 'Las preguntas que la gente de verdad hace', pt: 'As perguntas que as pessoas realmente fazem' },
 } satisfies Record<string, Record<Lang, string>>;
@@ -129,7 +131,7 @@ export default async function Home() {
                   ))}
                 </ul>
               </div>
-              <span className="sans mt-6 inline-flex items-center gap-1.5 text-[.9rem] font-medium text-[var(--accent)]">
+              <span className="sans mt-6 inline-flex items-center gap-1.5 text-[.9rem] font-medium text-[var(--accent-ink)]">
                 {c('readFull')} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
@@ -141,20 +143,20 @@ export default async function Home() {
         <div className="glass grid overflow-hidden !rounded-[28px] md:grid-cols-3 md:divide-x md:divide-[var(--rule)] max-md:divide-y max-md:divide-[var(--rule)]">
           {(
             [
-              ['/questions', 'doorQ', 'doorQ2', <HelpCircle key="q" size={20} />],
-              ['/course', 'doorC', 'doorC2', <Compass key="c" size={20} />],
-              ['/library', 'doorL', 'doorL2', <Library key="l" size={20} />],
+              ['/questions', 'doorQ', 'doorQ2', 'ctaQ', <HelpCircle key="q" size={20} />],
+              ['/course/1', 'doorC', 'doorC2', 'ctaC', <Compass key="c" size={20} />],
+              ['/library', 'doorL', 'doorL2', 'ctaL', <Library key="l" size={20} />],
             ] as const
-          ).map(([href, h, b, icon], i) => (
+          ).map(([href, h, b, cta, icon], i) => (
             <Link key={href} href={href} className={`rise rise-${i + 1} group relative flex flex-col p-6 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)] sm:p-8`}>
               <span className="flex items-center justify-between">
                 <IconTile>{icon}</IconTile>
-                <span className="mono text-[.72rem] text-[var(--faint)]">0{i + 1}</span>
+                <span className="mono text-[.75rem] text-[var(--faint)]">0{i + 1}</span>
               </span>
               <span className="mt-5 block text-[1.32rem] font-medium leading-tight group-hover:text-[var(--accent)]">{c(h)}</span>
               <span className="mt-2 block flex-1 text-[.96rem] leading-normal text-[var(--ink-soft)]">{c(b)}</span>
-              <span className="sans mt-5 inline-flex items-center gap-1.5 text-[.86rem] font-medium text-[var(--accent)]">
-                {c('explore')} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+              <span className="sans mt-5 inline-flex items-center gap-1.5 text-[.875rem] font-medium text-[var(--accent-ink)]">
+                {c(cta)} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           ))}
@@ -167,12 +169,14 @@ export default async function Home() {
           {lead && (
             <Link href={`/questions/${lead.slug}`} className="group relative block min-h-[340px] overflow-hidden rounded-[28px] text-white">
               <PhotoFrame photo={PHOTOS.questions} inLink position="50% 60%" className="!absolute inset-0 !rounded-[28px]" sizes="(min-width: 1024px) 560px, 100vw" />
+              {/* A scrim under the headline so it never sits on the bright sun (was 1.22:1). */}
+              <span aria-hidden="true" className="absolute inset-0 z-[1] rounded-[28px] bg-[linear-gradient(to_top,rgb(0_0_0/.78)_0%,rgb(0_0_0/.62)_50%,rgb(0_0_0/.4)_75%,rgb(0_0_0/.15))]" />
               <span className="relative z-[2] flex h-full min-h-[340px] flex-col justify-end p-7 sm:p-9">
-                <span className="mono text-[.74rem] text-white/80">{String(lead.order).padStart(2, '0')}</span>
+                <span className="mono text-[.8rem] text-white">{String(lead.order).padStart(2, '0')}</span>
                 <span className="mt-2 block max-w-[20ch] text-[clamp(1.6rem,1.2rem+1.2vw,2.1rem)] font-medium leading-[1.12] tracking-[-.012em] [text-shadow:0_2px_18px_rgb(0_0_0/.35)]">{lead.title}</span>
-                <span className="glass-strong mt-5 block max-w-[46ch] !rounded-2xl p-4 text-[.95rem] leading-relaxed text-[var(--ink)]">
+                <span className="glass-strong mt-5 block max-w-[46ch] !rounded-2xl !bg-[color-mix(in_srgb,var(--paper)_90%,transparent)] p-4 text-[.95rem] leading-relaxed text-[var(--ink)]">
                   <span className="line-clamp-3">{lead.short}</span>
-                  <span className="sans mt-2 inline-flex items-center gap-1.5 text-[.84rem] font-medium text-[var(--accent)]">{c('readFull')} <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></span>
+                  <span className="sans mt-2 inline-flex items-center gap-1.5 text-[.875rem] font-medium text-[var(--accent-ink)]">{c('readFull')} <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></span>
                 </span>
               </span>
             </Link>
@@ -181,7 +185,7 @@ export default async function Home() {
             {rest.map((q) => (
               <li key={q.slug}>
                 <Link href={`/questions/${q.slug}`} className="group grid grid-cols-[2.2rem_minmax(0,1fr)_auto] items-start gap-3 px-6 py-5 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)]">
-                  <span className="mono pt-1 text-[.72rem] text-[var(--accent)]">{String(q.order).padStart(2, '0')}</span>
+                  <span className="mono pt-1 text-[.75rem] text-[var(--accent)]">{String(q.order).padStart(2, '0')}</span>
                   <span className="min-w-0">
                     <span className="block text-[1.1rem] font-medium leading-snug group-hover:text-[var(--accent)]">{q.title}</span>
                     <span className="mt-1 line-clamp-1 text-[.9rem] text-[var(--ink-soft)]">{q.short}</span>
@@ -203,7 +207,7 @@ export default async function Home() {
             <Link href="/course" className="btn mt-7">{c('startHere')} <ArrowRight size={16} /></Link>
           </div>
           <div className="min-w-0 self-center">
-            <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={user ? sessionKey(nextSession.n) : undefined} label={c('courseTitle')} lockedLabel={t('freeAccount', lang)} />
+            <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={user ? sessionKey(nextSession.n) : undefined} label={c('courseTitle')} lockedLabel={t('freeAccount', lang)} lang={lang} />
             <Link href={`/course/${nextSession.n}`} className="well lift group mt-7 flex items-center gap-4 p-4 text-[var(--ink)] hover:!bg-[var(--glass-hover)]">
               <span className="lesson-numeral !text-[2.4rem]">{String(nextSession.n).padStart(2, '0')}</span>
               <span className="min-w-0 flex-1">

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, Globe } from 'lucide-react';
 import { setLanguage } from '@/app/actions';
-import { LANGS, type Lang } from '@/lib/i18n';
+import { LANGS, t, type Lang } from '@/lib/i18n';
 
 const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Português' };
 
@@ -24,7 +24,7 @@ function useSetLang() {
 export function LangSwitch({ lang }: { lang: Lang }) {
   const [pending, set] = useSetLang();
   return (
-    <div className="flex items-center rounded-full border border-[var(--rule)] bg-[var(--glass-inner-2)] p-0.5" role="group" aria-label="Language">
+    <div className="flex items-center rounded-full border border-[var(--rule)] bg-[var(--glass-inner-2)] p-0.5" role="group" aria-label={t('language', lang)}>
       {LANGS.map((l) => (
         <button
           key={l}
@@ -33,7 +33,7 @@ export function LangSwitch({ lang }: { lang: Lang }) {
           aria-pressed={l === lang}
           disabled={pending}
           onClick={() => set(l)}
-          className={`sans h-8 min-w-10 cursor-pointer rounded-full px-2.5 text-[.74rem] font-semibold uppercase tracking-[.06em] transition-colors ${
+          className={`sans h-8 min-w-10 cursor-pointer rounded-full px-2.5 text-[.75rem] font-semibold uppercase tracking-[.06em] transition-colors ${
             l === lang ? 'bg-[var(--glass-strong)] text-[var(--accent)] shadow-[var(--shadow-glass)]' : 'text-[var(--faint)] hover:text-[var(--ink)]'
           }`}
         >
@@ -68,9 +68,10 @@ export function LangMenu({ lang }: { lang: Lang }) {
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`Language: ${NAMES[lang]}`}
+        // The name starts with the visible text ("EN") so voice control users can say what they see.
+        aria-label={`${lang.toUpperCase()}, ${t('language', lang)}: ${NAMES[lang]}`}
         onClick={() => setOpen((o) => !o)}
-        className="sans inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[.74rem] font-semibold uppercase tracking-[.06em] text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]"
+        className="sans inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[.75rem] font-semibold uppercase tracking-[.06em] text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]"
       >
         <Globe size={16} /> {lang}
       </button>

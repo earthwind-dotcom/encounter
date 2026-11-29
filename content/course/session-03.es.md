@@ -47,13 +47,14 @@ no una división entre creyentes y escépticos.
 Cinco minutos de silencio esta semana. Sin orar por nada en particular. Siéntate, pon un
 temporizador y fíjate qué hace tu mente con la quietud.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Te cambia algo que una fuente romana hostil mencione la ejecución?
 2. La lista de arriba es más corta que los evangelios. ¿Te sirve más una lista corta y segura que una larga y discutida?
 3. ¿Qué punto de la lista de "lo que de verdad está abierto" te gustaría más ver resuelto?
 
 **Un siguiente paso**
-Dos ratos más de cinco minutos antes de volver a vernos.
+Dos ratos más de cinco minutos antes de la próxima sesión.
 
 <!-- facilitator -->
 
@@ -98,7 +99,7 @@ suavizándolo.
    material vergonzoso para quienes lo transmitían, material que encaja en un ambiente galileo
    del siglo I. El bautismo y la crucifixión son los ejemplos de libro de texto del criterio de
    vergüenza. Las dos son cosas que la iglesia primitiva tuvo que explicar, no cosas que
-   inventaría. *[los criterios eran lo estándar; ve la advertencia de abajo]*
+   inventaría. *[strong majority: los criterios eran lo estándar; ve la advertencia de abajo]*
 
 4. *Una advertencia honesta sobre el método.* En los últimos quince años el enfoque de los
    criterios ha recibido fuertes críticas desde dentro del campo, porque trata la tradición

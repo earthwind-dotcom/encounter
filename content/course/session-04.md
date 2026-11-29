@@ -6,7 +6,7 @@ title: "The world he walked into"
 question: "What did his first hearers assume that we have to be told?"
 passage: "Luke 15:11–32 (the lost son), read with situational reconstruction."
 practice: "Read one page of a Gospel and write down every question it raises for you (the observation step)."
-nextStep: "Bring your three best questions to session 5."
+nextStep: "Write down your three best questions. Keep them. You'll come back to them in session 5."
 status: "published"
 source: "Session 04 — The world he walked into.md"
 ---
@@ -28,7 +28,7 @@ What did his first hearers assume that we have to be told?
 **What we know**
 - Jesus was a first-century Galilean Jew speaking to first-century Jews under Roman occupation. Everything he says is aimed at people who already knew things we have to be told. *[consensus]*
 - Family property, honor and public reputation were not private matters. They belonged to the whole village. A son asking for his share early was doing something socially violent, whatever its exact legal status. *[consensus on the social world; the precise legal mechanics are less certain]*
-- An older man of standing running in public would have had to gather up his robe to do it. In that culture it cost him dignity in front of everyone watching. *[one major view, associated with Kenneth Bailey]*
+- An older man of standing running in public would have had to gather up his robe to do it. In that culture it cost him dignity in front of everyone watching. *[debated: a leading view, associated with Kenneth Bailey]*
 - The Pharisees were a serious renewal movement trying to help ordinary people live faithfully, not villains in a costume. Most of what the Gospels show Jesus arguing with them about is the kind of argument insiders have. *[consensus]*
 
 **Try this**
@@ -36,13 +36,14 @@ Read one page of any of the four accounts of Jesus' life. Just one page. Write d
 question it raises for you, including the ones that feel stupid or hostile. Do not try to
 answer any of them.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. What did you assume about this story before tonight, and where did that assumption come from?
 2. If the father losing dignity in public is the point, what is the story actually claiming about God?
 3. The story stops without telling you what the older brother decided. Why do you think Jesus left it there?
 
 **One next step**
-Bring your three best questions to session 5.
+Write down your three best questions. Keep them. You'll come back to them in session 5.
 
 <!-- facilitator -->
 
@@ -76,7 +77,7 @@ ends with the older brother outside and no resolution.
    and exposing his legs, which was undignified in front of the whole village. Kenneth
    Bailey argued that the father runs to reach his son before the village does, taking the
    humiliation onto himself. It is a beautiful reading, and it is one scholar's
-   reconstruction rather than a settled fact. Say which it is. *[one major view]*
+   reconstruction rather than a settled fact. Say which it is. *[debated: a leading view]*
 
 3. *A caution worth giving out loud.* Bailey built much of his reading on modern Middle
    Eastern village life, and other scholars have questioned whether that is a safe window

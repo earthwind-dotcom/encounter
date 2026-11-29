@@ -19,7 +19,7 @@ const dict = {
   },
   navQuestions: { en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' },
   navCourse: { en: 'The Course', es: 'El curso', pt: 'O curso' },
-  navStudy: { en: 'Read Well', es: 'Leer bien', pt: 'Ler bem' },
+  navStudy: { en: 'Read the Bible', es: 'Leer la Biblia', pt: 'Ler a Bíblia' },
   navLibrary: { en: 'Library', es: 'Biblioteca', pt: 'Biblioteca' },
   navAbout: { en: 'About', es: 'Acerca de', pt: 'Sobre' },
   navTalk: { en: 'Talk to someone', es: 'Habla con alguien', pt: 'Fale com alguém' },
@@ -33,7 +33,7 @@ const dict = {
   themeDark: { en: 'Dark', es: 'Oscuro', pt: 'Escuro' },
   themeSystem: { en: 'Auto', es: 'Auto', pt: 'Auto' },
   signOut: { en: 'Sign out', es: 'Salir', pt: 'Sair' },
-  account: { en: 'Your path', es: 'Tu camino', pt: 'Seu caminho' },
+  account: { en: 'Your account', es: 'Tu cuenta', pt: 'Sua conta' },
   theme: { en: 'Theme', es: 'Tema', pt: 'Tema' },
   search: { en: 'Search', es: 'Buscar', pt: 'Buscar' },
   notTranslated: {
@@ -43,6 +43,13 @@ const dict = {
   },
   markDone: { en: 'Mark as done', es: 'Marcar como hecho', pt: 'Marcar como feito' },
   done: { en: 'Done', es: 'Hecho', pt: 'Feito' },
+  statusDone: { en: 'done', es: 'hecho', pt: 'feito' },
+  statusNext: { en: 'up next', es: 'lo siguiente', pt: 'a seguir' },
+  skipToContent: { en: 'Skip to content', es: 'Saltar al contenido', pt: 'Pular para o conteúdo' },
+  homeLabel: { en: 'Encounter, home', es: 'Encounter, inicio', pt: 'Encounter, início' },
+  mainNav: { en: 'Main', es: 'Principal', pt: 'Principal' },
+  close: { en: 'Close', es: 'Cerrar', pt: 'Fechar' },
+  menu: { en: 'Menu', es: 'Menú', pt: 'Menu' },
   signInToTrack: {
     en: 'Sign in to keep your place and your notes.',
     es: 'Entra para guardar tu avance y tus notas.',
@@ -84,3 +91,17 @@ export const CONFIDENCE = {
 } as const;
 export type Confidence = keyof typeof CONFIDENCE;
 export const isConfidence = (v: string): v is Confidence => v in CONFIDENCE;
+
+/** Singular and plural forms of a counted word. */
+export type Plural = Record<Lang, { one: string; other: string }>;
+export const QUESTION_WORD: Plural = {
+  en: { one: 'question', other: 'questions' },
+  es: { one: 'pregunta', other: 'preguntas' },
+  pt: { one: 'pergunta', other: 'perguntas' },
+};
+
+/** "1 question", "3 questions", with the plural rule of the language. */
+export function countLabel(n: number, word: Plural, lang: Lang): string {
+  const form = new Intl.PluralRules(lang).select(n) === 'one' ? 'one' : 'other';
+  return `${n} ${word[lang][form]}`;
+}

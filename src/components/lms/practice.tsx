@@ -81,7 +81,7 @@ export function PracticeCalendar({ days, labels }: { days: string[]; labels: { t
       </div>
       <div className="mt-4 grid max-w-[260px] grid-cols-7 gap-1.5" role="img" aria-label={`${labels.title}: ${in28}`}>
         {labels.weekdays.map((w, i) => (
-          <span key={i} aria-hidden="true" className="sans text-center text-[.66rem] font-medium uppercase text-[var(--faint)]">{w}</span>
+          <span key={i} aria-hidden="true" className="sans text-center text-[.75rem] font-medium uppercase text-[var(--faint)]">{w}</span>
         ))}
         {cells.map((d) => (
           <span
