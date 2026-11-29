@@ -97,3 +97,60 @@ export function getPassage(ref: PassageRef, max = 80): Verse[] {
   }
   return out;
 }
+
+export type PassageProblem =
+  | { kind: 'format' }
+  | { kind: 'book'; asked: string; suggestion: string | null }
+  | { kind: 'chapter'; book: string; chapters: number }
+  | { kind: 'verse'; book: string; chapter: number; verses: number };
+
+const lev = (a: string, b: string) => {
+  const d = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = d[0];
+    d[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = d[j];
+      d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return d[b.length];
+};
+const titleCase = (s: string) => s.replace(/(^|\s)\p{L}/gu, (m) => m.toUpperCase());
+
+/**
+ * Why a passage couldn't be opened, so the word study can say something specific: a book it
+ * doesn't know (with the nearest name), a chapter past the end of the book, or a verse past the end
+ * of the chapter. Null when the reference looks fine.
+ */
+export function diagnosePassage(text: string): PassageProblem | null {
+  const m = text.trim().match(/^((?:[123]\s*)?\p{L}[\p{L} ]*?)\s*(\d+)(?::(\d+))?/u);
+  if (!m) return { kind: 'format' };
+  const asked = m[1].trim().replace(/^([123])\s*/, '$1 ').replace(/\s+/g, ' ');
+  const key = asked.toLowerCase();
+  const code = BOOKS[key];
+  if (!code) {
+    let best: string | null = null;
+    let score = Infinity;
+    for (const name of Object.keys(BOOKS)) {
+      const d = lev(key, name);
+      if (d < score) [best, score] = [name, d];
+    }
+    const close = best && score <= Math.max(2, Math.floor(best.length / 3));
+    return { kind: 'book', asked, suggestion: close ? titleCase(best!) : null };
+  }
+  const b = book(code);
+  if (!b) return { kind: 'format' };
+  const name = titleCase(key);
+  const chapters = Object.keys(b).length;
+  const ch = Number(m[2]);
+  if (ch < 1 || ch > chapters) return { kind: 'chapter', book: name, chapters };
+  if (m[3]) {
+    const verses = Object.keys(b[String(ch)]).length;
+    const v = Number(m[3]);
+    if (v < 1 || v > verses) return { kind: 'verse', book: name, chapter: ch, verses };
+  }
+  return null;
+}
+

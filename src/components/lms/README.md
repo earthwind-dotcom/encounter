@@ -9,7 +9,7 @@ languages or copy: a page maps its own content into the shapes in `types.ts` and
 | `CourseOutline` | Rail beside a lesson: modules, lessons, ticks, progress bar. Collapses to a panel on phones. Pass `key={currentId}`. |
 | `LessonSteps` | The lesson's `<h2>` sections as a sticky row of steps, lit as you scroll. Feed it `withToc()` output. |
 | `LessonMedia` | Video or audio talk: native controls, captions track, resume where you stopped (localStorage), speed, `onMostlyDone` at 90%. |
-| `LessonComplete` | End-of-lesson panel: complete and continue in one press. Also a phone bar fixed to the bottom with prev / complete / next. |
+| `LessonComplete` | End-of-lesson panel: one action ("Done, next lesson", then "Next: <title>"); moves on only after a confirmed save and announces it. A phone bar with prev / the same action / next, which hides while the end card is on screen, while scrolling down and while typing. |
 | `JourneyTrack` | The whole course as one path of nodes, done ones filled and the next one glowing. For the course home. |
 | `PracticeCheckin`, `PracticeCalendar` | "I did it today" with a seven-day strip and streak; a four-week grid for the dashboard. |
 | `PrintButton` | Prints the lesson as a handout (see `@media print` in `globals.css`). |

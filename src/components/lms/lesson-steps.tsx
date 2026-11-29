@@ -85,7 +85,7 @@ export function LessonSteps({ steps, label }: { steps: LessonStep[]; label: stri
 
   if (steps.length < 2) return null;
   return (
-    <nav aria-label={label} className="no-print sticky top-[78px] z-20 -mx-1 lg:top-[88px]">
+    <nav aria-label={label} className="lesson-steps no-print sticky top-[78px] z-20 -mx-1 lg:top-[88px]">
       <ol ref={rail} className="glass-strong scrollbar-none m-0 flex list-none gap-1 overflow-x-auto !rounded-full p-1.5">
         {steps.map((s, i) => (
           <li key={s.id} className="shrink-0">
@@ -93,7 +93,7 @@ export function LessonSteps({ steps, label }: { steps: LessonStep[]; label: stri
               href={`#${s.id}`}
               onClick={(e) => jump(e, i, s.id)}
               aria-current={i === active ? 'step' : undefined}
-              className={`sans flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[.78rem] font-medium transition-colors duration-300 ${
+              className={`sans flex items-center gap-2 whitespace-nowrap rounded-full min-h-10 px-3 py-2 text-[.8rem] font-medium transition-colors duration-300 ${
                 i === active
                   ? 'bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_6px_16px_-8px_var(--accent-glow)]'
                   : i < active

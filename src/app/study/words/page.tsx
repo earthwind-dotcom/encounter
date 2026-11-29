@@ -5,6 +5,9 @@ import { getLang } from '@/lib/lang';
 import { requireMember } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { currentStudy, normalizePassage } from '@/lib/notebook';
+import { diagnosePassage } from '@/lib/bible';
+import { problemText } from '@/lib/passage-problem';
+import { RefInput } from '@/components/word-study/ref-input';
 import { EXAMPLE_PASSAGE } from '@/lib/study';
 import { pick } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
@@ -24,7 +27,6 @@ const W = {
   },
   label: { en: 'Passage', es: 'Pasaje', pt: 'Passagem' },
   go: { en: 'Open', es: 'Abrir', pt: 'Abrir' },
-  notFound: { en: 'We couldn’t find that passage. Write it like “John 1:1–14”, up to 80 verses.', es: 'No encontramos ese pasaje. Escríbelo como “John 1:1–14”, hasta 80 versículos.', pt: 'Não encontramos essa passagem. Escreva como “John 1:1–14”, até 80 versículos.' },
   try: { en: 'Try', es: 'Prueba', pt: 'Experimente' },
   method: { en: 'How to use it well', es: 'Cómo usarlo bien', pt: 'Como usar bem' },
   methodBody: {
@@ -47,6 +49,7 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
   const ref = asked && !/:\d/.test(asked) && /\d$/.test(asked) ? `${asked}:1–200` : asked;
   const passage = readerPassage(ref || study?.passage || EXAMPLE_PASSAGE, asked || undefined);
   const missing = !!asked && !passage;
+  const problem = missing ? problemText(diagnosePassage(asked), lang) : '';
 
   return (
     <div className="shell pb-24 pt-10">
@@ -62,15 +65,15 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
           <form action="/study/words" method="get" className="glass flex flex-wrap items-end gap-3 rounded-[22px] p-4 sm:p-5" role="search">
             <label className="min-w-[14rem] flex-1">
               <span className="kicker mb-1.5 block">{pick(W.label, lang)}</span>
-              <input name="ref" defaultValue={asked || passage?.label || ''} placeholder="John 1:1–14" className="input" autoComplete="off" />
+              <RefInput defaultValue={asked || passage?.label || ''} invalid={missing} errorId="ref-error" label={pick(W.label, lang)} />
             </label>
             <button type="submit" className="btn"><Search size={15} /> {pick(W.go, lang)}</button>
+            {missing && <p id="ref-error" role="alert" className="sans m-0 w-full text-[.9rem] font-medium text-[var(--danger)]">{problem}</p>}
             <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-[.8rem] text-[var(--ink-soft)]">
               {pick(W.try, lang)}:
               {TRY.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="font-medium">{t}</Link>)}
             </p>
           </form>
-          {missing && <p role="alert" className="sans text-[.9rem] text-[var(--accent)]">{pick(W.notFound, lang)}</p>}
           {passage && (
             <WordReader
               passages={[passage]}

@@ -24,7 +24,7 @@ const L = {
   close: { en: 'Close', es: 'Cerrar', pt: 'Fechar' },
   original: { en: 'The original word', es: 'La palabra original', pt: 'A palavra original' },
   meaning: { en: 'Range of meaning', es: 'Rango de significado', pt: 'Faixa de significado' },
-  fullEntry: { en: 'Read the full entry', es: 'Leer la entrada completa', pt: 'Ler o verbete completo' },
+  fullEntry: { en: 'Full dictionary entry', es: 'Entrada completa del diccionario', pt: 'Verbete completo do dicionário' },
   shorter: { en: 'Show less', es: 'Mostrar menos', pt: 'Mostrar menos' },
   inPassage: { en: '{n} times in this passage', es: '{n} veces en este pasaje', pt: '{n} vezes nesta passagem' },
   usedIn: { en: 'Used in {n} verses', es: 'Usada en {n} versículos', pt: 'Usada em {n} versículos' },
@@ -44,6 +44,7 @@ const L = {
   },
   creditStep: { en: 'STEP Bible', es: 'STEP Bible', pt: 'STEP Bible' },
   basicMeaning: { en: 'Basic meaning', es: 'Sentido básico', pt: 'Sentido básico' },
+  keysHint: { en: 'Use the arrow keys to move between words, and Enter to open one.', es: 'Usa las flechas para moverte entre palabras y Enter para abrir una.', pt: 'Use as setas para mover entre as palavras e Enter para abrir uma.' },
 } as const;
 
 export function readerLabels(lang: Lang, base: { title: string; readAll: string; fold: string; readTranslation?: string; note?: string }): WordReaderLabels {

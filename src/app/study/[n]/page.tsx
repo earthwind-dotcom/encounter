@@ -142,7 +142,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
 
           <LessonSteps steps={toc} label={pick(C.inThisLesson, lang)} />
 
-          <div className="glass rise rise-2 rounded-[24px] p-6 sm:p-10">
+          <div className="glass reading-sheet rise rise-2 rounded-[24px] p-6 sm:p-10">
             <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: html }} />
           </div>
 
@@ -158,7 +158,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           )}
 
           {l.notebook.length > 0 && user && (
-            <section id="notebook" className="glass-strong notebook-sheet scroll-mt-36 relative overflow-hidden !rounded-[24px] p-6 pl-12 sm:p-9 sm:pl-14" aria-labelledby="notebook-h">
+            <section id="notebook" className="glass-strong notebook-sheet scroll-mt-36 relative overflow-hidden !rounded-[24px] p-5 pl-8 sm:p-9 sm:pl-14" aria-labelledby="notebook-h">
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={14} /> {pick(C.yourNotebook, lang)}</p>
@@ -174,7 +174,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
                   studyId={study.id}
                   fields={l.notebook}
                   initial={entries}
-                  labels={{ saving: pick(C.saving, lang), saved: pick(C.saved, lang), error: pick(C.saveError, lang) }}
+                  labels={{ saving: pick(C.saving, lang), saved: pick(C.saved, lang), error: pick(C.saveError, lang), retry: pick(C.saveRetry, lang), indent: pick(C.indent, lang), outdent: pick(C.outdent, lang), tabHint: pick(C.tabHint, lang) }}
                 />
               ) : (
                 <>
@@ -209,6 +209,9 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
               finishedHint: pick(C.finishedHint, lang),
               next: pick(C.next, lang),
               prev: pick(C.prev, lang),
+              saveError: pick(C.progressError, lang),
+              retry: pick(C.retry, lang),
+              finishLabel: pick(C.finishLabel, lang),
             }}
           />
 

@@ -77,6 +77,15 @@ export async function deleteStudy(db: Db, userId: number, studyId: number): Prom
   return rows.length > 0;
 }
 
+/** How many answers someone has written across all their studies (for the notebook count). */
+export async function countEntries(db: Db, userId: number): Promise<number> {
+  const rows = await db.query<{ n: number }>(
+    'SELECT count(*)::int AS n FROM notebook_entries e JOIN notebook_studies s ON s.id = e.study_id WHERE s.user_id = $1',
+    [userId],
+  );
+  return rows[0]?.n ?? 0;
+}
+
 export async function getEntries(db: Db, userId: number, studyId: number): Promise<Record<string, string>> {
   const rows = await db.query<{ field: string; body: string }>(
     `SELECT e.field, e.body FROM notebook_entries e JOIN notebook_studies s ON s.id = e.study_id

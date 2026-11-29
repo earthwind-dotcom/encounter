@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { Bookmark, Check, CheckCircle2, Circle, LogIn, NotebookPen } from 'lucide-react';
 import { saveNote, toggleProgress } from '@/app/actions';
+import { keepaliveSave } from '@/lib/keepalive-save';
 
 interface Labels {
   markDone: string;
@@ -59,25 +60,31 @@ export function LearnerTools({
     setStatus('saving');
     const ok = await saveNote(itemKey, text).catch(() => false);
     if (ok) saved.current = text;
-    setStatus(ok ? (latest.current === text ? 'saved' : 'saving') : 'error');
+    setStatus(ok ? (latest.current === text ? 'saved' : 'idle') : 'error');
   }
 
   function change(v: string) {
     latest.current = v;
     setNote(v);
-    setStatus('saving');
+    // Nothing shows while you type; "Saving" appears only while the request is in flight.
+    setStatus((s) => (s === 'error' ? s : 'idle'));
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(flush, 900);
   }
 
   useEffect(() => {
-    const onHide = () => void (latest.current !== saved.current && flush());
+    // Leaving the page: a request that outlives it (a server action is often cut off on unload).
+    const onHide = () => {
+      if (latest.current === saved.current) return;
+      keepaliveSave({ kind: 'note', itemKey, body: latest.current });
+      saved.current = latest.current;
+    };
     window.addEventListener('pagehide', onHide);
     return () => {
       window.removeEventListener('pagehide', onHide);
       if (timer.current) clearTimeout(timer.current);
       // Navigating inside the app unmounts this without a pagehide: send what's left.
-      if (latest.current !== saved.current) void saveNote(itemKey, latest.current).catch(() => false);
+      onHide();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

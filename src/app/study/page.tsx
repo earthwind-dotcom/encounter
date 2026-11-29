@@ -110,6 +110,27 @@ export default async function StudyPage() {
         />
       )}
 
+      {/* Phones: the tools come before the fourteen lessons, not after them. */}
+      <section className="mt-8 lg:hidden" aria-labelledby="tools-h">
+        <h2 id="tools-h" className="kicker mb-3">{pick({ en: 'Your tools', es: 'Tus herramientas', pt: 'Suas ferramentas' }, lang)}</h2>
+        <div className="grid grid-cols-2 gap-3">
+          <Link href={user ? '/study/words' : '/signup?next=/study/words'} className="glass lift flex min-h-[7.5rem] flex-col gap-2 rounded-[20px] p-4 text-[var(--ink)]">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={18} /></span>
+            <span className="text-[1.02rem] font-medium leading-tight">{pick({ en: 'Word study', es: 'Estudio de palabras', pt: 'Estudo de palavras' }, lang)}</span>
+            <span className="sans text-[.8rem] leading-snug text-[var(--ink-soft)]">{pick({ en: 'The Hebrew or Greek behind a word', es: 'El hebreo o el griego detrás de una palabra', pt: 'O hebraico ou o grego por trás de uma palavra' }, lang)}</span>
+          </Link>
+          <Link href={user ? '/study/notebook' : '/signup?next=/study/notebook'} className="glass lift flex min-h-[7.5rem] flex-col gap-2 rounded-[20px] p-4 text-[var(--ink)]">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><NotebookPen size={18} /></span>
+            <span className="text-[1.02rem] font-medium leading-tight">{pick(C.yourNotebook, lang)}</span>
+            <span className="sans text-[.8rem] leading-snug text-[var(--ink-soft)]">
+              {study
+                ? `${study.passage} · ${study.filled} ${study.filled === 1 ? pick({ en: 'answer', es: 'respuesta', pt: 'resposta' }, lang) : pick({ en: 'answers', es: 'respuestas', pt: 'respostas' }, lang)}`
+                : pick({ en: 'One passage, every step, in your words', es: 'Un pasaje, cada paso, con tus palabras', pt: 'Uma passagem, cada passo, com suas palavras' }, lang)}
+            </span>
+          </Link>
+        </div>
+      </section>
+
       <section className="glass rise mt-8 p-6 sm:p-8" aria-labelledby="map-h">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -166,7 +187,7 @@ export default async function StudyPage() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <Link href={user ? '/study/notebook' : '/signup?next=/study/notebook'} className="glass-strong lift block rounded-[22px] p-5 text-[var(--ink)]">
+          <Link href={user ? '/study/notebook' : '/signup?next=/study/notebook'} className="glass-strong lift hidden rounded-[22px] p-5 text-[var(--ink)] lg:block">
             <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} /> {pick(C.yourNotebook, lang)}</p>
             <p className="mt-2 text-[1.15rem] font-medium leading-snug">{study ? study.passage : pick({ en: 'One passage, every step, in your words.', es: 'Un pasaje, cada paso, con tus palabras.', pt: 'Uma passagem, cada passo, com suas palavras.' }, lang)}</p>
             <p className="sans mt-1 text-[.84rem] text-[var(--ink-soft)]">
@@ -175,7 +196,7 @@ export default async function StudyPage() {
                 : pick({ en: 'By the end you have a full study you wrote yourself. Private to you.', es: 'Al final tienes un estudio completo escrito por ti. Privado.', pt: 'No fim você tem um estudo completo escrito por você. Só você vê.' }, lang)}
             </p>
           </Link>
-          <Link href={user ? '/study/words' : '/signup?next=/study/words'} className="glass lift flex items-start gap-3 rounded-[22px] p-5 text-[var(--ink)]">
+          <Link href={user ? '/study/words' : '/signup?next=/study/words'} className="glass lift hidden items-start gap-3 rounded-[22px] p-5 text-[var(--ink)] lg:flex">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={18} /></span>
             <span className="min-w-0">
               <span className="kicker kicker-accent block">{pick({ en: 'Word study', es: 'Estudio de palabras', pt: 'Estudo de palavras' }, lang)}</span>

@@ -57,6 +57,9 @@ const L = {
   finishedHint: { en: 'The last session. Mark it as done to finish the course.', es: 'La última sesión. Márcala como hecha para terminar el curso.', pt: 'A última sessão. Marque como feita para terminar o curso.' },
   next: { en: 'Next', es: 'Siguiente', pt: 'Próxima' },
   prev: { en: 'Previous', es: 'Anterior', pt: 'Anterior' },
+  saveError: { en: 'That didn’t save. You may need to sign in again.', es: 'No se guardó. Quizá tengas que entrar de nuevo.', pt: 'Não foi salvo. Talvez você precise entrar de novo.' },
+  retry: { en: 'Try again', es: 'Intentar de nuevo', pt: 'Tentar de novo' },
+  finishLabel: { en: 'See your progress', es: 'Ver tu avance', pt: 'Ver seu progresso' },
   speed: { en: 'Playback speed', es: 'Velocidad', pt: 'Velocidade' },
   resumed: { en: 'Picked up where you stopped', es: 'Sigues donde te quedaste', pt: 'Continuando de onde parou' },
   captions: { en: 'Captions', es: 'Subtítulos', pt: 'Legendas' },
@@ -207,7 +210,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             </p>
           )}
 
-          <div className="glass rise rise-2 rounded-[24px] p-6 sm:p-10">
+          <div className="glass reading-sheet rise rise-2 rounded-[24px] p-6 sm:p-10">
             <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: html }} />
           </div>
 
@@ -325,6 +328,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               finishedHint: pick(L.finishedHint, lang),
               next: pick(L.next, lang),
               prev: pick(L.prev, lang),
+              saveError: pick(L.saveError, lang),
+              retry: pick(L.retry, lang),
+              finishLabel: pick(L.finishLabel, lang),
             }}
           />
 

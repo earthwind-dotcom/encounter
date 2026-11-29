@@ -6,9 +6,8 @@ import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { countLabel, pick, QUESTION_WORD, t, type Lang } from '@/lib/i18n';
 import { ArrowRight, Check, CheckCircle2, MessageCircle } from 'lucide-react';
-import { ConfDots, IconTile, PageHeader } from '@/components/ui';
+import { EvidenceBar, EvidenceKey, IconTile, PageHeader } from '@/components/ui';
 import { FilterChips } from '@/components/filter-chips';
-import { JoinPanel, LockMark } from '@/components/member-gate';
 import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
 
@@ -42,6 +41,9 @@ export default async function QuestionsPage() {
   const themes = [...new Set(questions.map((q) => q.theme))];
 
   const read = questions.filter((q) => done.has(`question:${q.slug}`)).length;
+  // Numbered in the order they appear on the page (grouped by theme), not by their file order.
+  const number = new Map<string, number>();
+  for (const th of themes) for (const q of questions.filter((x) => x.theme === th)) number.set(q.slug, number.size + 1);
 
   return (
     <div className="shell">
@@ -60,15 +62,9 @@ export default async function QuestionsPage() {
         </p>
       </PhotoFrame>
 
-      {!user && (
-        <JoinPanel
-          lang={lang}
-          next="/questions"
-          className="mb-4 mt-6"
-          title={pick({ en: 'Read the short answers here. The full ones are free with an account.', es: 'Lee aquí las respuestas cortas. Las completas son gratis con una cuenta.', pt: 'Leia aqui as respostas curtas. As completas são grátis com uma conta.' }, lang)}
-          body={pick({ en: 'Each full answer shows the evidence, labels how sure scholars are, and names the real debates.', es: 'Cada respuesta completa muestra la evidencia, indica qué tan seguros están los especialistas y nombra los debates reales.', pt: 'Cada resposta completa mostra a evidência, indica o quanto os especialistas estão seguros e nomeia os debates reais.' }, lang)}
-        />
-      )}
+      <div className="mb-2 mt-6">
+        <EvidenceKey lang={lang} title={pick({ en: 'How sure the evidence is:', es: 'Qué tan segura es la evidencia:', pt: 'Quão segura é a evidência:' }, lang)} />
+      </div>
 
       <FilterChips
         allLabel={pick({ en: 'All', es: 'Todas', pt: 'Todas' }, lang)}
@@ -90,20 +86,16 @@ export default async function QuestionsPage() {
                   return (
                     <li key={q.slug}>
                       <Link href={`/questions/${q.slug}`} className="group grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[2.4rem_minmax(0,1fr)_auto] gap-x-4 gap-y-2 p-5 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)] sm:p-6">
-                        <span className="mono hidden pt-1.5 text-[.76rem] text-[var(--accent)] sm:block">{String(q.order).padStart(2, '0')}</span>
+                        <span className="mono hidden pt-1.5 text-[.8rem] text-[var(--accent-ink)] sm:block">{String(number.get(q.slug)).padStart(2, '0')}</span>
                         <span className="min-w-0">
                           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                             <span className="text-[1.22rem] font-medium leading-snug group-hover:text-[var(--accent)]">{q.title}</span>
                             {isDone && <span className="pill pill-ok"><Check size={12} /> {t('done', lang)}</span>}
                           </span>
-                          <span className="mt-1.5 max-w-[68ch] text-[.95rem] leading-normal text-[var(--ink-soft)]">{q.short}</span>
-                          <span className="mt-3 flex items-center gap-2.5">
-                            <ConfDots labels={q.standing.map((s) => s.label)} lang={lang} />
-                            <span className="sans text-[.75rem] text-[var(--faint)]">{q.standing.length} {pick({ en: 'labelled claims', es: 'afirmaciones con etiqueta', pt: 'afirmações com rótulo' }, lang)}</span>
-                          </span>
+                          <span className="mt-1.5 block max-w-[68ch] text-[.95rem] leading-normal text-[var(--ink-soft)]">{q.short}</span>
+                          <EvidenceBar labels={q.standing.map((s) => s.label)} lang={lang} className="mt-3" />
                         </span>
                         <span className="mt-1.5 flex items-center gap-2">
-                          {!user && <LockMark label={pick({ en: 'Full answer with a free account', es: 'Respuesta completa con cuenta gratis', pt: 'Resposta completa com conta grátis' }, lang)} />}
                           <ArrowRight size={18} className="text-[var(--faint)] transition-all group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
                         </span>
                       </Link>

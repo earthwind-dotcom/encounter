@@ -96,7 +96,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
               const inPart = lessons.filter((l) => l.part === part && l.notebook.length);
               if (!inPart.length) return null;
               return (
-                <section key={part} className="glass notebook-sheet !rounded-[24px] p-6 pl-12 sm:p-8 sm:pl-14" aria-labelledby={`nb-${part}`}>
+                <section key={part} className="glass notebook-sheet !rounded-[24px] p-5 pl-8 sm:p-8 sm:pl-14" aria-labelledby={`nb-${part}`}>
                   <p className="kicker kicker-accent">{STUDY_PARTS[part].badge} · {pick(STUDY_PARTS[part], lang)}</p>
                   <h2 id={`nb-${part}`} className="sr-only">{pick(STUDY_PARTS[part], lang)}</h2>
                   <div className="mt-4 space-y-8">

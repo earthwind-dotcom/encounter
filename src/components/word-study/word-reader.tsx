@@ -48,8 +48,14 @@ export interface WordReaderLabels {
   credit: string;
   creditStep: string;
   basicMeaning: string;
+  /** For keyboard and screen-reader users: how to move between the words. */
+  keysHint?: string;
   note?: string;
 }
+
+/** Below this width the panel is a modal bottom sheet; at and above it, a side panel beside the text. */
+const SHEET_QUERY = '(max-width: 1023.98px)';
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 interface Entry { strong: string; lang: 'greek' | 'hebrew'; lemma: string; translit: string; gloss: string; senses?: string[]; def: string; verses: number }
 interface Use { label: string; book: string; chapter: number; verse: number; text: string; marks: [number, number][] }
@@ -85,6 +91,9 @@ export function WordReader({
   const [wordIx, setWordIx] = useState(0);
   const id = useId();
   const lastButton = useRef<HTMLElement | null>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  // Roving tabindex: the passage is one tab stop, and the arrow keys move between its words.
+  const [stop, setStop] = useState<string | null>(null);
   const p = passages[Math.min(tab, passages.length - 1)];
 
   const selected = pick && p ? p.words[pick.verse] : null;
@@ -107,12 +116,36 @@ export function WordReader({
 
   const choose = (el: HTMLElement, vi: number, si: number) => {
     lastButton.current = el;
+    setStop(`${vi}:${si}`);
     setOpen(true);
     setWordIx(0);
-    setPick(pick?.verse === vi && pick.seg === si ? null : { verse: vi, seg: si });
+    const closing = pick?.verse === vi && pick.seg === si;
+    setPick(closing ? null : { verse: vi, seg: si });
+    // On a phone the sheet covers the lower half: bring the tapped verse into the top part first.
+    if (!closing && matchMedia(SHEET_QUERY).matches) {
+      const r = el.getBoundingClientRect();
+      if (r.top < 90 || r.bottom > innerHeight * 0.42) scrollBy({ top: r.top - innerHeight * 0.24, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
+  };
+
+  const move = (e: React.KeyboardEvent<HTMLElement>) => {
+    const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+    if (!keys.includes(e.key)) return false;
+    const all = [...(textRef.current?.querySelectorAll<HTMLElement>('.ws-word') ?? [])];
+    const at = all.indexOf(e.currentTarget);
+    if (at < 0 || !all.length) return false;
+    e.preventDefault();
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : e.key === 'ArrowRight' || e.key === 'ArrowDown' ? Math.min(all.length - 1, at + 1) : Math.max(0, at - 1);
+    if (!open) setOpen(true);
+    setStop(all[to].dataset.k ?? null);
+    all[to].focus();
+    return true;
   };
 
   if (!p) return null;
+  let firstKey: string | null = null;
+  p.words.some((v, vi) => v.segments.some((s, si) => s.w?.some((i) => v.words[i].strong) && (firstKey = `${vi}:${si}`)));
+  const tabStop = stop ?? firstKey;
   const verses = mode === 'study' ? p.words : p.read;
   const long = verses.length > 8;
   const multiChapter = verses.some((v) => v.chapter !== verses[0].chapter);
@@ -142,7 +175,7 @@ export function WordReader({
               aria-selected={i === tab}
               aria-controls={`${id}-panel`}
               onClick={() => { setTab(i); setOpen(false); setPick(null); }}
-              className={`sans shrink-0 rounded-full px-3 py-1.5 text-[.78rem] font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
+              className={`sans min-h-10 shrink-0 rounded-full px-3.5 py-2 text-[.8rem] font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
             >
               {x.label}
             </button>
@@ -155,10 +188,15 @@ export function WordReader({
           <p className="m-0 text-[1.05rem] font-medium">{p.label}</p>
           <span className="sans text-[.75rem] text-[var(--faint)]">{mode === 'study' ? labels.studyTranslation : labels.readTranslation}</span>
         </div>
-        {mode === 'study' && <p className="sans mb-4 mt-0 flex items-center gap-2 text-[.82rem] text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-hint-dot" />{labels.hint}</p>}
+        {mode === 'study' && (
+          <p id={`${id}-hint`} className="sans mb-4 mt-0 flex items-center gap-2 text-[.82rem] text-[var(--ink-soft)]">
+            <span aria-hidden="true" className="ws-hint-dot" />{labels.hint}
+            {labels.keysHint && <span className="sr-only"> {labels.keysHint}</span>}
+          </p>
+        )}
 
         <div className={`relative ${long && !open ? 'max-h-[260px] overflow-hidden' : ''}`}>
-          <p lang={mode === 'study' ? 'en' : textLang} className={`passage-text m-0 max-w-[var(--measure)] text-[1.08rem] leading-[1.85] ${mode === 'study' ? 'ws-text' : ''}`}>
+          <p ref={textRef} lang={mode === 'study' ? 'en' : textLang} className={`passage-text m-0 max-w-[var(--measure)] text-[1.08rem] leading-[1.85] ${mode === 'study' ? 'ws-text' : ''}`}>
             {mode === 'read'
               ? p.read.map((v, i) => (
                   <span key={`${v.chapter}:${v.verse}`}>
@@ -178,7 +216,9 @@ export function WordReader({
                         <span
                           key={si}
                           role="button"
-                          tabIndex={0}
+                          tabIndex={tabStop === `${vi}:${si}` ? 0 : -1}
+                          data-k={`${vi}:${si}`}
+                          aria-describedby={tabStop === `${vi}:${si}` ? `${id}-hint` : undefined}
                           className="ws-word"
                           data-on={pick?.verse === vi && pick.seg === si ? '' : undefined}
                           data-same={!(pick?.verse === vi && pick.seg === si) && same.has(`${vi}:${si}`) ? '' : undefined}
@@ -186,6 +226,7 @@ export function WordReader({
                           aria-expanded={pick?.verse === vi && pick.seg === si}
                           onClick={(e) => choose(e.currentTarget, vi, si)}
                           onKeyDown={(e) => {
+                            if (move(e)) return;
                             if (e.key !== 'Enter' && e.key !== ' ') return;
                             e.preventDefault();
                             choose(e.currentTarget, vi, si);
@@ -218,7 +259,7 @@ export function WordReader({
 
       {pick && selected && run && word && (
         <WordPanel
-          key={`${tab}:${pick.verse}:${pick.seg}:${word.strong}`}
+          key={`${tab}:${pick.verse}:${pick.seg}`}
           passage={p}
           verse={selected}
           english={run.t}
@@ -253,7 +294,138 @@ function WordPanel({
 }) {
   const word = words[wordIx];
   const headingId = useId();
-  const panel = useRef<HTMLDivElement>(null);
+  const dlg = useRef<HTMLDialogElement>(null);
+  const [closing, setClosing] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const sheet = useRef(false);
+  const drag = useRef<{ y: number; t: number; dy: number } | null>(null);
+  const ref = `${passage.bookName} ${verse.chapter}:${verse.verse}`;
+
+  // A short exit (slide and fade) before unmounting; instant under reduced motion.
+  const requestClose = useCallback(() => {
+    if (closing) return;
+    setClosing(true);
+    window.setTimeout(onClose, reducedMotion() ? 0 : 170);
+  }, [closing, onClose]);
+
+  // Phones: a modal sheet (native <dialog>, so focus stays inside and the page behind is inert).
+  // Wide screens: a non-modal side panel beside the text you're reading.
+  useEffect(() => {
+    const d = dlg.current;
+    if (!d) return;
+    sheet.current = matchMedia(SHEET_QUERY).matches;
+    try {
+      if (sheet.current) d.showModal();
+      else d.show();
+    } catch {}
+    d.focus();
+    return () => {
+      if (d.open) d.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && requestClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [requestClose]);
+
+  // Drag the handle: down past a third (or a quick flick) dismisses, up opens to full height.
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!sheet.current || (e.target as HTMLElement).closest('button, a')) return;
+    drag.current = { y: e.clientY, t: performance.now(), dy: 0 };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    if (dlg.current) dlg.current.style.transition = 'none';
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = drag.current;
+    const d = dlg.current;
+    if (!g || !d) return;
+    g.dy = e.clientY - g.y;
+    // Follows the finger down; resists going up (a rubber band), which expands it on release.
+    d.style.transform = `translateY(${g.dy > 0 ? g.dy : g.dy / 4}px)`;
+  };
+  const onPointerUp = () => {
+    const g = drag.current;
+    const d = dlg.current;
+    drag.current = null;
+    if (!g || !d) return;
+    const speed = g.dy / Math.max(1, performance.now() - g.t);
+    d.style.transition = '';
+    if (g.dy > d.offsetHeight * 0.3 || (g.dy > 24 && speed > 0.6)) {
+      d.style.transform = 'translateY(100%)';
+      d.style.opacity = '0';
+      window.setTimeout(onClose, reducedMotion() ? 0 : 200);
+      return;
+    }
+    d.style.transform = '';
+    if (Math.abs(g.dy) < 4) setExpanded((x) => !x);
+    else if (g.dy < -30) setExpanded(true);
+    else if (g.dy > 30) setExpanded(false);
+  };
+
+  // Portaled to <body>: the passage card's backdrop blur would otherwise trap position: fixed.
+  return createPortal(
+    <dialog
+      ref={dlg}
+      aria-labelledby={headingId}
+      tabIndex={-1}
+      className="ws-panel glass-strong"
+      data-closing={closing || undefined}
+      data-expanded={expanded || undefined}
+      onCancel={(e) => e.preventDefault()}
+      onClick={(e) => {
+        // A tap on the dimmed page around the sheet closes it.
+        if (e.target !== dlg.current) return;
+        const r = dlg.current.getBoundingClientRect();
+        if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) requestClose();
+      }}
+    >
+      <div className="ws-grab" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+        <div aria-hidden="true" className="ws-handle" />
+        <div className="flex items-start gap-3 border-b border-[var(--rule)] px-5 pb-3.5 pt-3 sm:px-6 lg:pt-4">
+          <div className="min-w-0 flex-1">
+            <p className="kicker kicker-accent m-0">{ref}</p>
+            <h3 id={headingId} className="m-0 mt-1 text-[1.4rem] font-medium leading-tight lg:text-[1.5rem]">“{english}”</h3>
+          </div>
+          <button type="button" onClick={requestClose} className="ws-icon-btn" aria-label={labels.close}><X size={18} /></button>
+        </div>
+      </div>
+      <WordBody
+        key={word.strong}
+        passage={passage}
+        verse={verse}
+        english={english}
+        refLabel={ref}
+        words={words}
+        wordIx={wordIx}
+        setWordIx={setWordIx}
+        repeats={repeats}
+        studyId={studyId}
+        startHref={startHref}
+        labels={labels}
+      />
+    </dialog>,
+    document.body,
+  );
+}
+
+function WordBody({
+  passage, verse, english, refLabel, words, wordIx, setWordIx, repeats, studyId, startHref, labels,
+}: {
+  passage: WordReaderPassage;
+  verse: ReaderVerse;
+  english: string;
+  refLabel: string;
+  words: ReaderWord[];
+  wordIx: number;
+  setWordIx: (i: number) => void;
+  repeats: number;
+  studyId: number | null;
+  startHref: string;
+  labels: WordReaderLabels;
+}) {
+  const word = words[wordIx];
   const [scope, setScope] = useState<'all' | 'book'>('all');
   // Results are kept with the request they answer, so loading is simply "no answer for this one yet".
   const reqKey = `${word.strong}|${scope}`;
@@ -263,17 +435,8 @@ function WordPanel({
   const extra = current?.extra ?? [];
   const state: 'loading' | 'ok' | 'error' = !current ? 'loading' : data ? 'ok' : 'error';
   const [more, setMore] = useState(false);
-  const [full, setFull] = useState(false);
   const [saved, setSaved] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  const ref = `${passage.bookName} ${verse.chapter}:${verse.verse}`;
   const hebrew = word.strong?.startsWith('H');
-
-  useEffect(() => {
-    panel.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
 
   useEffect(() => {
     if (!word.strong) return;
@@ -299,7 +462,7 @@ function WordPanel({
   async function save() {
     if (!studyId || !data) return;
     const e = data.entry;
-    const text = `${ref}, “${english}”: ${e.lemma} (${e.translit}, ${e.strong}), here ${word.original}. ${labels.basicMeaning}: ${formatGloss(e.gloss, e.senses)}.`;
+    const text = `${refLabel}, “${english}”: ${e.lemma} (${e.translit}, ${e.strong}), here ${word.original}. ${labels.basicMeaning}: ${formatGloss(e.gloss, e.senses)}.`;
     const detail: NotebookAppend = { studyId, field: 'word-short', text };
     window.dispatchEvent(new CustomEvent(NOTEBOOK_APPEND, { detail }));
     if (detail.handled) return setSaved('saved');
@@ -309,116 +472,105 @@ function WordPanel({
 
   const uses = data ? [...data.uses, ...extra] : [];
   const def = data?.entry.def ?? '';
-  const shortDef = def.length > 520 && !full;
 
-  // Portaled to <body>: the passage card's backdrop blur would otherwise trap position: fixed.
-  return createPortal(
-    <>
-      <button type="button" aria-label={labels.close} onClick={onClose} className="ws-backdrop" tabIndex={-1} />
-      <div ref={panel} role="dialog" aria-modal="false" aria-labelledby={headingId} tabIndex={-1} className="ws-panel glass-strong">
-        <div aria-hidden="true" className="ws-handle" />
-        <div className="flex items-start gap-3 border-b border-[var(--rule)] px-5 pb-4 pt-4 sm:px-6">
-          <div className="min-w-0 flex-1">
-            <p className="kicker kicker-accent m-0">{ref}</p>
-            <h3 id={headingId} className="m-0 mt-1 text-[1.5rem] font-medium leading-tight">“{english}”</h3>
-          </div>
-          <button type="button" onClick={onClose} className="ws-icon-btn" aria-label={labels.close}><X size={18} /></button>
+  return (
+    <div className="ws-panel-body space-y-5 px-5 py-4 sm:px-6 lg:space-y-6 lg:py-5">
+      {words.length > 1 && (
+        <div role="tablist" aria-label={labels.original} className="flex flex-wrap gap-1.5">
+          {words.map((w, i) => (
+            <button key={`${w.strong}:${i}`} role="tab" type="button" aria-selected={i === wordIx} onClick={() => setWordIx(i)} className={`ws-chip ${i === wordIx ? 'ws-chip-on' : ''}`}>
+              <span lang={w.strong?.startsWith('H') ? 'he' : 'el'} className="orig">{w.original}</span>
+            </button>
+          ))}
         </div>
+      )}
 
-        <div className="ws-panel-body space-y-6 px-5 py-5 sm:px-6">
-          {words.length > 1 && (
-            <div role="tablist" aria-label={labels.original} className="flex flex-wrap gap-1.5">
-              {words.map((w, i) => (
-                <button key={`${w.strong}:${i}`} role="tab" type="button" aria-selected={i === wordIx} onClick={() => setWordIx(i)} className={`ws-chip ${i === wordIx ? 'ws-chip-on' : ''}`}>
-                  <span lang={w.strong?.startsWith('H') ? 'he' : 'el'} className="orig">{w.original}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="ws-word-card">
-            <p className="kicker m-0">{labels.original}</p>
-            <p lang={hebrew ? 'he' : 'el'} dir={hebrew ? 'rtl' : 'ltr'} className={`orig m-0 mt-2 text-[2.1rem] leading-tight ${hebrew ? 'text-right' : ''}`}>{word.original}</p>
-            <p className="m-0 mt-1 text-[1.05rem] italic text-[var(--ink-soft)]">{word.translit}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="pill pill-accent mono !text-[.75rem]">{word.strong}</span>
-              {word.parsing && <span className="sans text-[.78rem] text-[var(--faint)]">{word.parsing.replace(/ \| /g, ' + ')}</span>}
-            </div>
-          </div>
-
-          {state === 'loading' && <p className="sans flex items-center gap-2 text-[.86rem] text-[var(--ink-soft)]"><Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> {labels.loading}</p>}
-          {state === 'error' && <p className="sans text-[.86rem] text-[var(--accent)]">{labels.failed}</p>}
-
-          {state === 'ok' && data && (
-            <>
-              <section aria-label={labels.meaning}>
-                <p className="kicker m-0">{labels.meaning}</p>
-                <p className="m-0 mt-2 text-[1.12rem]">
-                  <span lang={hebrew ? 'he' : 'el'} className="orig">{data.entry.lemma}</span>{' '}
-                  <span className="italic text-[var(--ink-soft)]">{data.entry.translit}</span>
-                  <span className="text-[var(--faint)]"> · </span>
-                  <strong className="font-semibold">{formatGloss(data.entry.gloss, data.entry.senses)}</strong>
-                </p>
-                {def && (
-                  <div className="ws-def mt-3">
-                    <RichText text={shortDef ? `${def.slice(0, 520).replace(/\s+\S*$/, '')}…` : def} />
-                    {def.length > 520 && (
-                      <button type="button" onClick={() => setFull((f) => !f)} className="sans mt-2 text-[.8rem] font-medium text-[var(--accent)] hover:underline">
-                        {full ? labels.shorter : labels.fullEntry}
-                      </button>
-                    )}
-                  </div>
-                )}
-              </section>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {studyId ? (
-                  <button type="button" onClick={() => saved !== 'saving' && saved !== 'saved' && save()} aria-disabled={saved === 'saving' || saved === 'saved' || undefined} className="btn btn-sm">
-                    {saved === 'saved' ? <Check size={14} /> : saved === 'saving' ? <Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> : <NotebookPen size={14} />}
-                    {saved === 'saved' ? labels.saved : labels.save}
-                  </button>
-                ) : (
-                  <a href={startHref} className="btn btn-ghost btn-sm"><NotebookPen size={14} /> {labels.startNotebook}</a>
-                )}
-                {/* Focus stays on the button (aria-disabled, not disabled); the result is announced here. */}
-                <span role="status" className={saved === 'error' ? 'sans text-[.8rem] text-[var(--accent)]' : 'sr-only'}>
-                  {saved === 'saved' ? labels.saved : saved === 'error' ? labels.saveFailed : ''}
-                </span>
-                {repeats > 1 && <span className="sans text-[.8rem] text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-same-swatch" /> {fill(labels.inPassage, repeats)}</span>}
-              </div>
-
-              <section aria-label={fill(labels.usedIn, data.all)}>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="kicker m-0">{fill(labels.usedIn, data.all)}</p>
-                  <div role="group" className="ws-switch ws-switch-sm">
-                    <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')}>{labels.all}</button>
-                    <button type="button" aria-pressed={scope === 'book'} onClick={() => setScope('book')}>{labels.inBook.replace('{book}', passage.bookName)}</button>
-                  </div>
-                </div>
-                <ol className="ws-uses m-0 mt-3 list-none space-y-2 p-0">
-                  {uses.map((u) => (
-                    <li key={`${u.book}:${u.chapter}:${u.verse}`} className={u.book === passage.book && u.chapter === verse.chapter && u.verse === verse.verse ? 'ws-use-here' : ''}>
-                      <p className="sans m-0 text-[.75rem] font-semibold text-[var(--accent)]">{u.label}</p>
-                      <p className="m-0 mt-0.5 text-[.95rem] leading-snug"><Marked text={u.text} marks={u.marks} /></p>
-                    </li>
-                  ))}
-                </ol>
-                {uses.length < data.total && (
-                  <button type="button" onClick={loadMore} disabled={more} className="btn btn-ghost btn-sm mt-3">
-                    {more && <Loader2 size={14} className="animate-spin motion-reduce:animate-none" />} {labels.more} ({data.total - uses.length})
-                  </button>
-                )}
-              </section>
-            </>
-          )}
-
-          <p className="sans m-0 border-t border-[var(--rule)] pt-4 text-[.75rem] leading-relaxed text-[var(--faint)]">
-            {labels.credit} <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">{labels.creditStep}</a>.
-          </p>
+      {/* 1. The original word. */}
+      <div className="ws-word-card">
+        <p className="kicker m-0">{labels.original}</p>
+        <div className={`mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 ${hebrew ? 'flex-row-reverse justify-end' : ''}`}>
+          <p lang={hebrew ? 'he' : 'el'} dir={hebrew ? 'rtl' : 'ltr'} className="orig m-0 text-[1.9rem] leading-tight lg:text-[2.1rem]">{word.original}</p>
+          <p className="m-0 text-[1.05rem] italic text-[var(--ink-soft)]">{word.translit}</p>
+        </div>
+        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <span className="pill pill-accent mono !text-[.75rem]">{word.strong}</span>
+          {word.parsing && <span className="sans text-[.8rem] text-[var(--ink-soft)]">{word.parsing.replace(/ \| /g, ' + ')}</span>}
         </div>
       </div>
-    </>,
-    document.body,
+
+      {state === 'loading' && <p className="sans flex items-center gap-2 text-[.86rem] text-[var(--ink-soft)]"><Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> {labels.loading}</p>}
+      {state === 'error' && <p className="sans text-[.86rem] text-[var(--danger)]">{labels.failed}</p>}
+
+      {state === 'ok' && data && (
+        <>
+          {/* 2. The plain gloss. */}
+          <section aria-label={labels.basicMeaning}>
+            <p className="kicker m-0">{labels.basicMeaning}</p>
+            <p className="m-0 mt-1.5 text-[1.12rem] leading-snug">
+              <span lang={hebrew ? 'he' : 'el'} className="orig">{data.entry.lemma}</span>{' '}
+              <span className="italic text-[var(--ink-soft)]">{data.entry.translit}</span>
+              <span className="text-[var(--faint)]"> · </span>
+              <strong className="font-semibold">{formatGloss(data.entry.gloss, data.entry.senses)}</strong>
+            </p>
+          </section>
+
+          {/* 3. Save, and how often it comes up here. */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            {studyId ? (
+              <button type="button" onClick={() => saved !== 'saving' && saved !== 'saved' && save()} aria-disabled={saved === 'saving' || saved === 'saved' || undefined} className="btn btn-sm min-h-10">
+                {saved === 'saved' ? <Check size={14} /> : saved === 'saving' ? <Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> : <NotebookPen size={14} />}
+                {saved === 'saved' ? labels.saved : labels.save}
+              </button>
+            ) : (
+              <a href={startHref} className="btn btn-ghost btn-sm min-h-10"><NotebookPen size={14} /> {labels.startNotebook}</a>
+            )}
+            {/* Focus stays on the button (aria-disabled, not disabled); the result is announced here. */}
+            <span role="status" className={saved === 'error' ? 'sans text-[.8rem] text-[var(--danger)]' : 'sr-only'}>
+              {saved === 'saved' ? labels.saved : saved === 'error' ? labels.saveFailed : ''}
+            </span>
+            {repeats > 1 && <span className="sans text-[.84rem] text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-same-swatch" /> {fill(labels.inPassage, repeats)}</span>}
+          </div>
+
+          {/* 4. The word in use. */}
+          <section aria-label={fill(labels.usedIn, data.all)}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="kicker m-0">{fill(labels.usedIn, data.all)}</p>
+              <div role="group" className="ws-switch ws-switch-sm">
+                <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')}>{labels.all}</button>
+                <button type="button" aria-pressed={scope === 'book'} onClick={() => setScope('book')}>{labels.inBook.replace('{book}', passage.bookName)}</button>
+              </div>
+            </div>
+            <ol className="ws-uses m-0 mt-3 list-none space-y-2 p-0">
+              {uses.map((u) => (
+                <li key={`${u.book}:${u.chapter}:${u.verse}`} className={u.book === passage.book && u.chapter === verse.chapter && u.verse === verse.verse ? 'ws-use-here' : ''}>
+                  <p className="sans m-0 text-[.75rem] font-semibold text-[var(--accent-ink)]">{u.label}</p>
+                  <p className="m-0 mt-0.5 text-[.95rem] leading-snug"><Marked text={u.text} marks={u.marks} /></p>
+                </li>
+              ))}
+            </ol>
+            {uses.length < data.total && (
+              <button type="button" onClick={() => !more && loadMore()} aria-disabled={more || undefined} className="btn btn-ghost btn-sm mt-3 min-h-10">
+                {more && <Loader2 size={14} className="animate-spin motion-reduce:animate-none" />} {labels.more} ({data.total - uses.length})
+              </button>
+            )}
+          </section>
+
+          {/* 5. The raw dictionary entry, folded away. */}
+          {def && (
+            <details className="ws-entry group">
+              <summary className="sans flex min-h-10 cursor-pointer list-none items-center gap-2 text-[.86rem] font-medium text-[var(--accent-ink)]">
+                <ChevronDown size={15} aria-hidden="true" className="transition-transform group-open:rotate-180" /> {labels.fullEntry}
+              </summary>
+              <div className="ws-def mt-2"><RichText text={def} /></div>
+            </details>
+          )}
+        </>
+      )}
+
+      <p className="sans m-0 border-t border-[var(--rule)] pt-4 text-[.75rem] leading-relaxed text-[var(--ink-soft)]">
+        {labels.credit} <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">{labels.creditStep}</a>.
+      </p>
+    </div>
   );
 }
 
