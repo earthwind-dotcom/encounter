@@ -14,7 +14,7 @@ import { pick, t, type Lang } from '@/lib/i18n';
 import { PHOTOS } from '@/lib/photos';
 import { PhotoFrame } from '@/components/photo';
 import { PracticeCheckin } from '@/components/lms/practice';
-import { StagePicker } from '@/components/stage-picker';
+import { StageAsk } from '@/components/stage-ask';
 
 const H = {
   welcomeBack: { en: 'Welcome back, {name}.', es: 'Qué bueno verte, {name}.', pt: 'Que bom ver você, {name}.' },
@@ -79,14 +79,6 @@ const H = {
   },
   manage: { en: 'Manage', es: 'Administrar', pt: 'Gerenciar' },
   progress: { en: 'How far you’ve come', es: 'Cuánto has avanzado', pt: 'Quanto você avançou' },
-  stageKicker: { en: 'One private question, if you want it', es: 'Una pregunta privada, si quieres', pt: 'Uma pergunta privada, se quiser' },
-  stageQ: { en: 'Where are you with following Jesus?', es: '¿Dónde estás en cuanto a seguir a Jesús?', pt: 'Onde você está em relação a seguir Jesus?' },
-  stageBody: {
-    en: 'You’ve finished Session 1. Some people find it helps to name where they are. Only you can see it, there’s no wrong answer, and you can skip it or change it any time.',
-    es: 'Terminaste la sesión 1. A algunas personas les ayuda ponerle nombre a dónde están. Solo tú puedes verlo, no hay respuesta equivocada, y puedes saltarlo o cambiarlo cuando quieras.',
-    pt: 'Você terminou a sessão 1. Algumas pessoas acham útil dar nome a onde estão. Só você pode ver, não há resposta errada, e você pode pular ou mudar quando quiser.',
-  },
-  stageOpen: { en: 'Answer privately', es: 'Responder en privado', pt: 'Responder em privado' },
   explore: { en: 'Explore', es: 'Explora', pt: 'Explore' },
   hqBody: { en: 'Straight answers on suffering, hell, science and the church.', es: 'Respuestas directas sobre el sufrimiento, el infierno, la ciencia y la iglesia.', pt: 'Respostas diretas sobre sofrimento, inferno, ciência e a igreja.' },
   libBody: { en: 'Where the texts came from, and what the original words carried.', es: 'De dónde vienen los textos y lo que cargaban las palabras originales.', pt: 'De onde vieram os textos e o que as palavras originais carregavam.' },
@@ -168,7 +160,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
     <div className="shell pb-8 pt-10 sm:pt-14">
       <header className="rise max-w-3xl">
         <p className="kicker kicker-accent">{c('home')}</p>
-        <h1 className="mt-3 text-[clamp(2.1rem,1.5rem+2.4vw,3.3rem)] font-medium leading-[1.05] tracking-[-.024em] text-balance">
+        <h1 className="mt-3 text-display font-medium leading-[1.05] tracking-[-.024em] text-balance">
           {c(isNew ? 'welcome' : 'welcomeBack').replace('{name}', first)}
         </h1>
       </header>
@@ -176,12 +168,12 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
       <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
         <ContinueCard target={target} lang={lang} sessions={sessions} lessons={lessons} courseDone={courseDone} lessonsDone={lessonsDone} />
 
-        <aside className="glass rise rise-2 flex flex-col p-6 sm:p-7" aria-labelledby="words-h">
-          <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true">
+        <aside className="paper rise rise-2 flex flex-col p-6 sm:p-7" aria-labelledby="words-h">
+          <span className="grid h-11 w-11 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true">
             <Languages size={20} />
           </span>
-          <h2 id="words-h" className="mt-5 text-[1.35rem] font-medium leading-tight">{c('wordsTitle')}</h2>
-          <p className="sans mt-2 text-[.92rem] leading-relaxed text-[var(--ink-soft)]">{c('wordsBody')}</p>
+          <h2 id="words-h" className="mt-5 text-title font-medium leading-tight">{c('wordsTitle')}</h2>
+          <p className="sans mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{c('wordsBody')}</p>
           <form action="/study/words" method="get" className="mt-5 flex gap-2" role="search" aria-label={t('wordStudy', lang)}>
             <label htmlFor="home-ref" className="sr-only">{c('wordsLabel')}</label>
             <input
@@ -196,46 +188,29 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             />
             <button className="btn shrink-0" type="submit">{c('wordsGo')} <ArrowRight size={15} aria-hidden="true" /></button>
           </form>
-          <p className="sans mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[.84rem]">
+          <p className="sans mt-3 flex flex-wrap gap-x-3 gap-y-1 text-small">
             {[study?.passage, EXAMPLE_PASSAGE, 'John 1:1–5'].filter((r, i, a): r is string => !!r && a.indexOf(r) === i).slice(0, 3).map((r) => (
               <Link key={r} href={`/study/words?ref=${encodeURIComponent(r)}`} className="font-medium">{r}</Link>
             ))}
           </p>
           {/* A specimen of what the tool shows: the word under the English, with its meaning. */}
           <figure className="m-0 mt-auto border-t border-[var(--rule)] pt-5 max-lg:mt-6" aria-label={c('specimenLabel')}>
-            <p lang="grc" className="orig m-0 text-[2.1rem] leading-none text-[var(--ink)]">λόγος</p>
-            <figcaption className="sans mt-2 text-[.84rem] leading-snug text-[var(--ink-soft)]">
+            <p lang="grc" className="orig m-0 text-heading leading-none text-[var(--ink)]">λόγος</p>
+            <figcaption className="sans mt-2 text-small leading-snug text-[var(--ink-soft)]">
               <span className="italic">logos</span> · {c('specimen')} <span className="text-[var(--faint)]">(John 1:1)</span>
             </figcaption>
           </figure>
         </aside>
       </div>
 
-      {askStage && (
-        <section className="glass-strong rise relative mt-6 overflow-hidden !rounded-[24px] p-6 sm:p-8" aria-labelledby="stage-h">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,var(--dawn-2),transparent)] blur-xl" />
-          <details className="group relative">
-            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-              <span className="min-w-0">
-                <span className="kicker kicker-accent flex items-center gap-2"><Compass size={14} aria-hidden="true" /> {c('stageKicker')}</span>
-                <span id="stage-h" className="mt-2 block text-[clamp(1.25rem,1.05rem+.7vw,1.6rem)] font-medium italic leading-snug">{c('stageQ')}</span>
-              </span>
-              <span className="btn btn-ghost btn-sm group-open:hidden">{c('stageOpen')}</span>
-            </summary>
-            <p className="sans mt-4 max-w-[62ch] text-[.92rem] leading-relaxed text-[var(--ink-soft)]">
-              <Lock size={12} className="mr-1 inline -translate-y-px" aria-hidden="true" /> {c('stageBody')}
-            </p>
-            <StagePicker initial={null} lang={lang} />
-          </details>
-        </section>
-      )}
+      {askStage && <StageAsk lang={lang} className="rise mt-6" />}
 
       {/* The notebook, set like an annotated page: a margin column, then entries between hairlines. */}
       <section className="mt-16 grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12" aria-labelledby="nb-h">
         <div>
           <p className="kicker flex items-center gap-2"><NotebookPen size={14} aria-hidden="true" /> {t('notebook', lang)}</p>
-          <h2 id="nb-h" className="mt-3 text-[clamp(1.5rem,1.2rem+1vw,1.9rem)] font-medium leading-tight tracking-[-.01em]">{c('notebookTitle')}</h2>
-          <p className="sans mt-3 inline-flex items-center gap-1.5 text-[.82rem] text-[var(--faint)]"><Lock size={12} aria-hidden="true" /> {c('private')}</p>
+          <h2 id="nb-h" className="mt-3 text-heading font-medium leading-tight tracking-[-.01em]">{c('notebookTitle')}</h2>
+          <p className="sans mt-3 inline-flex items-center gap-1.5 text-small text-[var(--faint)]"><Lock size={12} aria-hidden="true" /> {c('private')}</p>
           <p className="mt-5">
             <Link href="/study/notebook" className="btn btn-ghost btn-sm">{c('notebookOpen')} <ArrowRight size={14} aria-hidden="true" /></Link>
           </p>
@@ -245,17 +220,17 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             {jottings.map((j) => (
               <li key={j.key} className="border-b border-[var(--rule)]">
                 <Link href={j.href} className="group grid gap-x-6 gap-y-1 py-5 text-[var(--ink)] sm:grid-cols-[minmax(0,1fr)_auto]">
-                  <span className="sans block truncate text-[.78rem] font-semibold uppercase tracking-[.08em] text-[var(--accent-ink)]">{j.context}</span>
-                  <span className="mono row-start-1 hidden text-[.75rem] text-[var(--faint)] sm:col-start-2 sm:block">{fmtDate(j.at, lang)}</span>
-                  <span className="line-clamp-2 block whitespace-pre-line text-[1.08rem] leading-relaxed text-[var(--ink-soft)] transition-colors group-hover:text-[var(--ink)] sm:col-span-2">{j.body}</span>
+                  <span className="sans block truncate text-micro font-semibold uppercase tracking-[.08em] text-[var(--accent-ink)]">{j.context}</span>
+                  <span className="mono row-start-1 hidden text-micro text-[var(--faint)] sm:col-start-2 sm:block">{fmtDate(j.at, lang)}</span>
+                  <span className="line-clamp-2 block whitespace-pre-line text-body leading-relaxed text-[var(--ink-soft)] transition-colors group-hover:text-[var(--ink)] sm:col-span-2">{j.body}</span>
                 </Link>
               </li>
             ))}
           </ol>
         ) : (
           <div className="border-y border-[var(--rule-strong)] py-8">
-            <p className="max-w-[52ch] text-[1.12rem] italic leading-relaxed text-[var(--ink-soft)]">{c('notebookEmpty')}</p>
-            <Link href="/study/notebook" className="sans mt-4 inline-flex items-center gap-1.5 text-[.9rem] font-medium">{c('notebookStart')} <ArrowRight size={14} aria-hidden="true" /></Link>
+            <p className="max-w-[52ch] text-body italic leading-relaxed text-[var(--ink-soft)]">{c('notebookEmpty')}</p>
+            <Link href="/study/notebook" className="sans mt-4 inline-flex items-center gap-1.5 text-small font-medium">{c('notebookStart')} <ArrowRight size={14} aria-hidden="true" /></Link>
           </div>
         )}
       </section>
@@ -263,10 +238,10 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
       {(practiced || groups.length > 0 || courseDone > 0 || lessonsDone > 0) && (
         <div className={`mt-16 grid gap-5 lg:items-start lg:gap-8 ${practiced ? 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : ''}`}>
           {practiced && (
-            <section className="glass-strong practice-card relative overflow-hidden !rounded-[24px] p-6 sm:p-8" aria-labelledby="practice-h">
+            <section className="paper practice-card relative overflow-hidden !rounded-surface p-6 sm:p-8" aria-labelledby="practice-h">
               <h2 id="practice-h" className="kicker kicker-accent flex items-center gap-2"><Sprout size={14} aria-hidden="true" /> {c('practice')}</h2>
-              <p className="mt-3 max-w-[48ch] text-[1.2rem] leading-relaxed">{practiced.practice}</p>
-              <p className="sans mt-2 text-[.84rem] text-[var(--ink-soft)]">
+              <p className="mt-3 max-w-[48ch] text-body leading-relaxed">{practiced.practice}</p>
+              <p className="sans mt-2 text-small text-[var(--ink-soft)]">
                 {c('fromSession')} <Link href={`/course/${practiced.n}#practice`}>{t('session', lang).toLowerCase()} {practiced.n}</Link>
               </p>
               <PracticeCheckin itemKey={`course:${practiced.n}`} days={pdays} labels={{ did: c('did'), didToday: c('didToday'), streak: c('streak'), week: c('week') }} />
@@ -279,12 +254,12 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
                 <ul className="m-0 mt-3 list-none space-y-3 p-0">
                   {groups.map((g) => (
                     <li key={g.id}>
-                      <span className="block text-[1.3rem] font-medium leading-snug">{g.name}</span>
-                      {g.facilitator_name && <span className="sans block text-[.88rem] text-[var(--ink-soft)]">{c('with')} {g.facilitator_name}</span>}
+                      <span className="block text-title font-medium leading-snug">{g.name}</span>
+                      {g.facilitator_name && <span className="sans block text-small text-[var(--ink-soft)]">{c('with')} {g.facilitator_name}</span>}
                     </li>
                   ))}
                 </ul>
-                <p className="sans mt-4 text-[.8rem] leading-relaxed text-[var(--ink-soft)]">
+                <p className="sans mt-4 text-micro leading-relaxed text-[var(--ink-soft)]">
                   {c('groupSees')} <Link href="/account#group">{c('manage')}</Link>
                 </p>
               </section>
@@ -303,10 +278,10 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
                     .map(([n, total, name, unit, href, icon]) => (
                       <li key={href}>
                         <Link href={href} className="group block text-[var(--ink)]">
-                          <span className="flex items-center gap-2 text-[1.12rem] font-medium group-hover:text-[var(--accent)]"><span className="text-[var(--accent)]">{icon}</span> {name}</span>
+                          <span className="flex items-center gap-2 text-body font-medium group-hover:text-[var(--accent)]"><span className="text-[var(--accent)]">{icon}</span> {name}</span>
                           <span className="mt-3 flex items-baseline gap-2">
-                            <span className="sans text-[2.4rem] font-semibold leading-none tracking-[-.03em]">{n}</span>
-                            <span className="sans text-[.88rem] text-[var(--ink-soft)]">{c('of')} {total} {unit}</span>
+                            <span className="sans text-heading font-semibold leading-none tracking-[-.03em]">{n}</span>
+                            <span className="sans text-small text-[var(--ink-soft)]">{c('of')} {total} {unit}</span>
                           </span>
                           <span className="bar mt-3 block" role="img" aria-label={`${n} ${c('of')} ${total} ${unit}`}>
                             <span style={{ width: `${Math.round((n / total) * 100)}%` }} />
@@ -324,23 +299,23 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
       <section className="mt-16" aria-labelledby="explore-h">
         <h2 id="explore-h" className="kicker">{c('explore')}</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          <Link href="/questions" className="group relative block min-h-[220px] overflow-hidden rounded-[24px] text-white">
-            <PhotoFrame photo={PHOTOS.questionsPage} inLink position="50% 55%" className="!absolute inset-0 !rounded-[24px]" sizes="(min-width: 768px) 640px, 100vw" />
+          <Link href="/questions" className="group relative block min-h-[220px] overflow-hidden rounded-surface text-white">
+            <PhotoFrame photo={PHOTOS.questionsPage} inLink position="50% 55%" className="!absolute inset-0 !rounded-surface" sizes="(min-width: 768px) 640px, 100vw" />
             <span aria-hidden="true" className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgb(0_0_0/.78),rgb(0_0_0/.35)_60%,rgb(0_0_0/.1))]" />
             <span className="relative z-[2] flex h-full min-h-[220px] flex-col justify-end p-6 sm:p-7">
               <HelpCircle size={20} aria-hidden="true" />
-              <span className="mt-3 block text-[1.6rem] font-medium leading-tight">{t('navQuestions', lang)}</span>
-              <span className="sans mt-1 block max-w-[40ch] text-[.92rem] text-white/90">{c('hqBody')}</span>
+              <span className="mt-3 block text-title font-medium leading-tight">{t('navQuestions', lang)}</span>
+              <span className="sans mt-1 block max-w-[40ch] text-ui text-white/90">{c('hqBody')}</span>
             </span>
           </Link>
-          <Link href={library?.href ?? '/library'} className="glass lift group flex min-h-[220px] flex-col justify-between !rounded-[24px] p-6 text-[var(--ink)] sm:p-7">
+          <Link href={library?.href ?? '/library'} className="paper lift group flex min-h-[220px] flex-col justify-between !rounded-surface p-6 text-[var(--ink)] sm:p-7">
             <span className="flex items-center justify-between">
-              <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true"><Library size={20} /></span>
+              <span className="grid h-11 w-11 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true"><Library size={20} /></span>
               <ArrowRight size={18} className="text-[var(--accent)] transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </span>
             <span>
               <span className="kicker">{library ? `${t('navLibrary', lang)} · ${c('keepReading')}` : t('navLibrary', lang)}</span>
-              <span className="mt-2 block text-[1.4rem] font-medium leading-snug group-hover:text-[var(--accent)]">{library ? library.title : c('libBody')}</span>
+              <span className="mt-2 block text-title font-medium leading-snug group-hover:text-[var(--accent)]">{library ? library.title : c('libBody')}</span>
             </span>
           </Link>
         </div>
@@ -366,7 +341,7 @@ function ContinueCard({
   lessonsDone: number;
 }) {
   const c = (k: keyof typeof H) => pick(H[k], lang);
-  const shell = 'glass-strong rise rise-1 relative grid overflow-hidden !rounded-[28px] sm:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]';
+  const shell = 'paper rise rise-1 relative grid overflow-hidden !rounded-surface sm:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]';
 
   if (target.mode === 'finished') {
     return (
@@ -374,8 +349,8 @@ function ContinueCard({
         <PhotoFrame photo={PHOTOS.about} className="!rounded-none min-h-[180px] sm:min-h-full" sizes="(min-width: 1024px) 360px, 100vw" />
         <div className="p-6 sm:p-9">
           <p className="kicker kicker-accent">{c('pickUp')}</p>
-          <h2 id="continue-h" className="mt-3 text-[clamp(1.6rem,1.2rem+1.3vw,2.2rem)] font-medium leading-tight">{c('finishedTitle')}</h2>
-          <p className="mt-3 max-w-[48ch] text-[1.02rem] leading-relaxed text-[var(--ink-soft)]">{c('finishedBody')}</p>
+          <h2 id="continue-h" className="mt-3 text-heading font-medium leading-tight">{c('finishedTitle')}</h2>
+          <p className="mt-3 max-w-[48ch] text-ui leading-relaxed text-[var(--ink-soft)]">{c('finishedBody')}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/library" className="btn">{t('navLibrary', lang)} <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link href="/talk" className="btn btn-ghost">{t('navTalk', lang)}</Link>
@@ -391,21 +366,21 @@ function ContinueCard({
     return (
       <section className={shell} aria-labelledby="continue-h">
         <PhotoFrame photo={PHOTOS.study} priority position="50% 60%" className="!rounded-none min-h-[180px] sm:min-h-full" sizes="(min-width: 1024px) 360px, 100vw">
-          <span aria-hidden="true" className="lesson-numeral absolute bottom-4 left-5 z-[2] !text-[4.2rem] !text-white [text-shadow:0_4px_24px_rgb(0_0_0/.45)]">01</span>
+          <span aria-hidden="true" className="lesson-numeral absolute bottom-4 left-5 z-[2] !text-display !text-white [text-shadow:0_4px_24px_rgb(0_0_0/.45)]">01</span>
         </PhotoFrame>
         <div className="flex flex-col p-6 sm:p-9">
           <p className="kicker kicker-accent flex items-center gap-2"><Play size={13} aria-hidden="true" /> {c('startHere')}</p>
-          <p className="sans mt-4 text-[.84rem] text-[var(--ink-soft)]">{c('courseName')} · {t('session', lang)} 1</p>
-          <h2 id="continue-h" className="mt-1 text-[clamp(1.6rem,1.2rem+1.3vw,2.2rem)] font-medium leading-tight tracking-[-.012em]">{s1.title}</h2>
-          <p className="mt-3 max-w-[48ch] text-[1rem] italic leading-relaxed text-[var(--ink-soft)]">{s1.question}</p>
-          <p className="sans mt-3 max-w-[52ch] text-[.9rem] leading-relaxed text-[var(--ink-soft)]">{c('startBody')}</p>
+          <p className="sans mt-4 text-small text-[var(--ink-soft)]">{c('courseName')} · {t('session', lang)} 1</p>
+          <h2 id="continue-h" className="mt-1 text-heading font-medium leading-tight tracking-[-.012em]">{s1.title}</h2>
+          <p className="mt-3 max-w-[48ch] text-ui italic leading-relaxed text-[var(--ink-soft)]">{s1.question}</p>
+          <p className="sans mt-3 max-w-[52ch] text-small leading-relaxed text-[var(--ink-soft)]">{c('startBody')}</p>
           <div className="mt-7">
             <Link href="/course/1" className="btn">{c('startSession')} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <Link href="/study/1" className="group mt-7 flex items-center gap-4 border-t border-[var(--rule)] pt-5 text-[var(--ink)]">
             <BookOpenText size={18} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
             <span className="min-w-0 flex-1">
-              <span className="sans block text-[.8rem] text-[var(--ink-soft)]">{c('orRead')}</span>
+              <span className="sans block text-micro text-[var(--ink-soft)]">{c('orRead')}</span>
               <span className="block font-medium leading-snug group-hover:text-[var(--accent)]">{c('lesson')} 1: {l1.title}</span>
             </span>
             <ArrowRight size={16} className="text-[var(--accent)] transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -439,17 +414,17 @@ function ContinueCard({
   return (
     <section className={shell} aria-labelledby="continue-h">
       <PhotoFrame photo={isCourse ? PHOTOS.study : PHOTOS.about} priority position="50% 60%" className="!rounded-none min-h-[180px] sm:min-h-full" sizes="(min-width: 1024px) 360px, 100vw">
-        <span aria-hidden="true" className="lesson-numeral absolute bottom-4 left-5 z-[2] !text-[4.2rem] !text-white [text-shadow:0_4px_24px_rgb(0_0_0/.45)]">{String(target.n).padStart(2, '0')}</span>
+        <span aria-hidden="true" className="lesson-numeral absolute bottom-4 left-5 z-[2] !text-display !text-white [text-shadow:0_4px_24px_rgb(0_0_0/.45)]">{String(target.n).padStart(2, '0')}</span>
       </PhotoFrame>
       <div className="flex flex-col p-6 sm:p-9">
         <p className="kicker kicker-accent flex items-center gap-2"><Play size={13} aria-hidden="true" /> {target.mode === 'resume' ? c('pickUp') : c('upNext')}</p>
-        <p className="sans mt-4 text-[.84rem] text-[var(--ink-soft)]">{where}</p>
-        <h2 id="continue-h" className="mt-1 text-[clamp(1.6rem,1.2rem+1.3vw,2.2rem)] font-medium leading-tight tracking-[-.012em]">
+        <p className="sans mt-4 text-small text-[var(--ink-soft)]">{where}</p>
+        <h2 id="continue-h" className="mt-1 text-heading font-medium leading-tight tracking-[-.012em]">
           <span className="sr-only">{unitWord} {target.n}: </span>{title}
         </h2>
-        {question && <p className="mt-3 max-w-[48ch] text-[1rem] italic leading-relaxed text-[var(--ink-soft)]">{question}</p>}
+        {question && <p className="mt-3 max-w-[48ch] text-ui italic leading-relaxed text-[var(--ink-soft)]">{question}</p>}
         {stepText && (
-          <p className="sans mt-5 inline-flex max-w-full items-center gap-2 self-start rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-[.84rem] font-medium text-[var(--accent-ink)]">
+          <p className="sans mt-5 inline-flex max-w-full items-center gap-2 self-start rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-small font-medium text-[var(--accent-ink)]">
             <span className="shrink-0 text-[var(--ink-soft)]">{c('youWereAt')}</span> <span className="truncate">{stepText}</span>
           </p>
         )}
@@ -457,12 +432,12 @@ function ContinueCard({
           <Link href={target.href} className="btn">
             {target.mode === 'resume' ? c('continue') : `${c('open')} ${unitWord.toLowerCase()} ${target.n}`} <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Link href={isCourse ? '/course' : '/study'} className="sans text-[.88rem] font-medium">{isCourse ? c('allSessions') : c('allLessons')}</Link>
+          <Link href={isCourse ? '/course' : '/study'} className="sans text-small font-medium">{isCourse ? c('allSessions') : c('allLessons')}</Link>
         </div>
         {doneN > 0 && (
           <div className="mt-auto pt-7">
             <span className="bar block" aria-hidden="true"><span style={{ width: `${Math.round((doneN / total) * 100)}%` }} /></span>
-            <p className="sans mt-2 text-[.8rem] text-[var(--ink-soft)]">{doneN} {c('of')} {total} {unit}</p>
+            <p className="sans mt-2 text-micro text-[var(--ink-soft)]">{doneN} {c('of')} {total} {unit}</p>
           </div>
         )}
       </div>

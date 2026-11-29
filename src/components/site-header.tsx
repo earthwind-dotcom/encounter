@@ -70,7 +70,7 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; e
         <div className="glass-strong flex h-14 items-center gap-1.5 rounded-full pl-3 pr-2 sm:gap-2 sm:pl-4">
           <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
             <Mark />
-            <span className="mono hidden text-[.78rem] font-medium tracking-[.3em] uppercase sm:inline lg:hidden xl:inline">Encounter</span>
+            <span className="mono hidden text-micro font-medium tracking-[.3em] uppercase sm:inline lg:hidden xl:inline">Encounter</span>
           </Link>
 
           <nav aria-label={t('mainNav', lang)} className="ml-2 hidden items-center gap-0.5 lg:flex xl:ml-3">
@@ -88,7 +88,7 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; e
               </div>
             ) : (
               <>
-                <Link href="/signin" className="sans hidden whitespace-nowrap rounded-full px-2.5 py-1.5 text-[.88rem] font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:block">
+                <Link href="/signin" className="sans hidden whitespace-nowrap rounded-full px-2.5 py-1.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:block">
                   {t('signIn', lang)}
                 </Link>
                 <Link href={join!.href} className="btn btn-sm whitespace-nowrap">

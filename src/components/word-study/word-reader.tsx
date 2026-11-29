@@ -150,10 +150,10 @@ export function WordReader({
   const long = verses.length > 8;
   const multiChapter = verses.some((v) => v.chapter !== verses[0].chapter);
   const chapterMark = (i: number, ch: number) =>
-    multiChapter && (i === 0 || ch !== verses[i - 1].chapter) ? <span className="sans mr-1 text-[.8rem] font-semibold text-[var(--accent)]">{ch}</span> : null;
+    multiChapter && (i === 0 || ch !== verses[i - 1].chapter) ? <span className="sans mr-1 text-micro font-semibold text-[var(--accent)]">{ch}</span> : null;
 
   return (
-    <section className="glass passage !rounded-[24px]" aria-labelledby={`${id}-h`}>
+    <section className="paper passage !rounded-surface" aria-labelledby={`${id}-h`}>
       <header className="flex flex-wrap items-center gap-x-3 gap-y-3 border-b border-[var(--rule)] px-5 py-4 sm:px-7">
         <BookOpen size={16} className="text-[var(--accent)]" />
         <h2 id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</h2>
@@ -175,7 +175,7 @@ export function WordReader({
               aria-selected={i === tab}
               aria-controls={`${id}-panel`}
               onClick={() => { setTab(i); setOpen(false); setPick(null); }}
-              className={`sans min-h-10 shrink-0 rounded-full px-3.5 py-2 text-[.8rem] font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
+              className={`sans min-h-10 shrink-0 rounded-full px-3.5 py-2 text-micro font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
             >
               {x.label}
             </button>
@@ -185,30 +185,30 @@ export function WordReader({
 
       <div id={`${id}-panel`} role={passages.length > 1 ? 'tabpanel' : undefined} className="px-5 pb-5 pt-4 sm:px-7 sm:pb-7">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <p className="m-0 text-[1.05rem] font-medium">{p.label}</p>
-          <span className="sans text-[.75rem] text-[var(--faint)]">{mode === 'study' ? labels.studyTranslation : labels.readTranslation}</span>
+          <p className="m-0 text-ui font-medium">{p.label}</p>
+          <span className="sans text-micro text-[var(--faint)]">{mode === 'study' ? labels.studyTranslation : labels.readTranslation}</span>
         </div>
         {mode === 'study' && (
-          <p id={`${id}-hint`} className="sans mb-4 mt-0 flex items-center gap-2 text-[.82rem] text-[var(--ink-soft)]">
+          <p id={`${id}-hint`} className="sans mb-4 mt-0 flex items-center gap-2 text-small text-[var(--ink-soft)]">
             <span aria-hidden="true" className="ws-hint-dot" />{labels.hint}
             {labels.keysHint && <span className="sr-only"> {labels.keysHint}</span>}
           </p>
         )}
 
         <div className={`relative ${long && !open ? 'max-h-[260px] overflow-hidden' : ''}`}>
-          <p ref={textRef} lang={mode === 'study' ? 'en' : textLang} className={`passage-text m-0 max-w-[var(--measure)] text-[1.08rem] leading-[1.85] ${mode === 'study' ? 'ws-text' : ''}`}>
+          <p ref={textRef} lang={mode === 'study' ? 'en' : textLang} className={`passage-text m-0 max-w-[var(--measure)] text-body leading-[1.85] ${mode === 'study' ? 'ws-text' : ''}`}>
             {mode === 'read'
               ? p.read.map((v, i) => (
                   <span key={`${v.chapter}:${v.verse}`}>
                     {chapterMark(i, v.chapter)}
-                    <sup className="sans mr-0.5 text-[.75rem] font-medium text-[var(--faint)]">{v.verse}</sup>
+                    <sup className="sans mr-0.5 text-micro font-medium text-[var(--faint)]">{v.verse}</sup>
                     {v.text}{' '}
                   </span>
                 ))
               : p.words.map((v, vi) => (
                   <span key={`${v.chapter}:${v.verse}`}>
                     {chapterMark(vi, v.chapter)}
-                    <sup className="sans mr-0.5 text-[.75rem] font-medium text-[var(--faint)]">{v.verse}</sup>
+                    <sup className="sans mr-0.5 text-micro font-medium text-[var(--faint)]">{v.verse}</sup>
                     {v.segments.map((s, si) =>
                       s.w && s.w.some((i) => v.words[i].strong) ? (
                         // A span, not a <button>: buttons are always inline-block, so a phrase couldn't
@@ -249,11 +249,11 @@ export function WordReader({
           </button>
         )}
         {mode === 'study' ? (
-          <p className="sans mt-4 text-[.75rem] leading-relaxed text-[var(--faint)]">
+          <p className="sans mt-4 text-micro leading-relaxed text-[var(--faint)]">
             {labels.credit} <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">{labels.creditStep}</a>.
           </p>
         ) : (
-          labels.note && <p className="sans mt-4 text-[.78rem] text-[var(--faint)]">{labels.note}</p>
+          labels.note && <p className="sans mt-4 text-micro text-[var(--faint)]">{labels.note}</p>
         )}
       </div>
 
@@ -386,7 +386,7 @@ function WordPanel({
         <div className="flex items-start gap-3 border-b border-[var(--rule)] px-5 pb-3.5 pt-3 sm:px-6 lg:pt-4">
           <div className="min-w-0 flex-1">
             <p className="kicker kicker-accent m-0">{ref}</p>
-            <h3 id={headingId} className="m-0 mt-1 text-[1.4rem] font-medium leading-tight lg:text-[1.5rem]">“{english}”</h3>
+            <h3 id={headingId} className="m-0 mt-1 text-title font-medium leading-tight lg:text-title">“{english}”</h3>
           </div>
           <button type="button" onClick={requestClose} className="ws-icon-btn" aria-label={labels.close}><X size={18} /></button>
         </div>
@@ -489,24 +489,24 @@ function WordBody({
       <div className="ws-word-card">
         <p className="kicker m-0">{labels.original}</p>
         <div className={`mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 ${hebrew ? 'flex-row-reverse justify-end' : ''}`}>
-          <p lang={hebrew ? 'he' : 'el'} dir={hebrew ? 'rtl' : 'ltr'} className="orig m-0 text-[1.9rem] leading-tight lg:text-[2.1rem]">{word.original}</p>
-          <p className="m-0 text-[1.05rem] italic text-[var(--ink-soft)]">{word.translit}</p>
+          <p lang={hebrew ? 'he' : 'el'} dir={hebrew ? 'rtl' : 'ltr'} className="orig m-0 text-heading leading-tight lg:text-heading">{word.original}</p>
+          <p className="m-0 text-ui italic text-[var(--ink-soft)]">{word.translit}</p>
         </div>
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          <span className="pill pill-accent mono !text-[.75rem]">{word.strong}</span>
-          {word.parsing && <span className="sans text-[.8rem] text-[var(--ink-soft)]">{word.parsing.replace(/ \| /g, ' + ')}</span>}
+          <span className="pill pill-accent mono !text-micro">{word.strong}</span>
+          {word.parsing && <span className="sans text-micro text-[var(--ink-soft)]">{word.parsing.replace(/ \| /g, ' + ')}</span>}
         </div>
       </div>
 
-      {state === 'loading' && <p className="sans flex items-center gap-2 text-[.86rem] text-[var(--ink-soft)]"><Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> {labels.loading}</p>}
-      {state === 'error' && <p className="sans text-[.86rem] text-[var(--danger)]">{labels.failed}</p>}
+      {state === 'loading' && <p className="sans flex items-center gap-2 text-small text-[var(--ink-soft)]"><Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> {labels.loading}</p>}
+      {state === 'error' && <p className="sans text-small text-[var(--danger)]">{labels.failed}</p>}
 
       {state === 'ok' && data && (
         <>
           {/* 2. The plain gloss. */}
           <section aria-label={labels.basicMeaning}>
             <p className="kicker m-0">{labels.basicMeaning}</p>
-            <p className="m-0 mt-1.5 text-[1.12rem] leading-snug">
+            <p className="m-0 mt-1.5 text-body leading-snug">
               <span lang={hebrew ? 'he' : 'el'} className="orig">{data.entry.lemma}</span>{' '}
               <span className="italic text-[var(--ink-soft)]">{data.entry.translit}</span>
               <span className="text-[var(--faint)]"> · </span>
@@ -525,10 +525,10 @@ function WordBody({
               <a href={startHref} className="btn btn-ghost btn-sm min-h-10"><NotebookPen size={14} /> {labels.startNotebook}</a>
             )}
             {/* Focus stays on the button (aria-disabled, not disabled); the result is announced here. */}
-            <span role="status" className={saved === 'error' ? 'sans text-[.8rem] text-[var(--danger)]' : 'sr-only'}>
+            <span role="status" className={saved === 'error' ? 'sans text-micro text-[var(--danger)]' : 'sr-only'}>
               {saved === 'saved' ? labels.saved : saved === 'error' ? labels.saveFailed : ''}
             </span>
-            {repeats > 1 && <span className="sans text-[.84rem] text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-same-swatch" /> {fill(labels.inPassage, repeats)}</span>}
+            {repeats > 1 && <span className="sans text-small text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-same-swatch" /> {fill(labels.inPassage, repeats)}</span>}
           </div>
 
           {/* 4. The word in use. */}
@@ -543,8 +543,8 @@ function WordBody({
             <ol className="ws-uses m-0 mt-3 list-none space-y-2 p-0">
               {uses.map((u) => (
                 <li key={`${u.book}:${u.chapter}:${u.verse}`} className={u.book === passage.book && u.chapter === verse.chapter && u.verse === verse.verse ? 'ws-use-here' : ''}>
-                  <p className="sans m-0 text-[.75rem] font-semibold text-[var(--accent-ink)]">{u.label}</p>
-                  <p className="m-0 mt-0.5 text-[.95rem] leading-snug"><Marked text={u.text} marks={u.marks} /></p>
+                  <p className="sans m-0 text-micro font-semibold text-[var(--accent-ink)]">{u.label}</p>
+                  <p className="m-0 mt-0.5 text-ui leading-snug"><Marked text={u.text} marks={u.marks} /></p>
                 </li>
               ))}
             </ol>
@@ -558,7 +558,7 @@ function WordBody({
           {/* 5. The raw dictionary entry, folded away. */}
           {def && (
             <details className="ws-entry group">
-              <summary className="sans flex min-h-10 cursor-pointer list-none items-center gap-2 text-[.86rem] font-medium text-[var(--accent-ink)]">
+              <summary className="sans flex min-h-10 cursor-pointer list-none items-center gap-2 text-small font-medium text-[var(--accent-ink)]">
                 <ChevronDown size={15} aria-hidden="true" className="transition-transform group-open:rotate-180" /> {labels.fullEntry}
               </summary>
               <div className="ws-def mt-2"><RichText text={def} /></div>
@@ -567,7 +567,7 @@ function WordBody({
         </>
       )}
 
-      <p className="sans m-0 border-t border-[var(--rule)] pt-4 text-[.75rem] leading-relaxed text-[var(--ink-soft)]">
+      <p className="sans m-0 border-t border-[var(--rule)] pt-4 text-micro leading-relaxed text-[var(--ink-soft)]">
         {labels.credit} <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">{labels.creditStep}</a>.
       </p>
     </div>

@@ -5,6 +5,7 @@ import { cache } from 'react';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
 import { CONFIDENCE, isConfidence, type Lang } from './i18n';
+import { annotateStanding } from './annotate';
 
 /**
  * Everything the app publishes lives in /content and is read at build or request time:
@@ -178,7 +179,7 @@ export const getLibrary = cache((): Record<string, LibrarySection> => {
   const lib: Record<string, LibrarySection> = JSON.parse(readFileSync(path.join(CONTENT, 'library.json'), 'utf8'));
   for (const [key, section] of Object.entries(lib)) {
     for (const a of section.articles) {
-      a.html = orderCrossLinks(tagLegacyBadges(a.html));
+      a.html = annotateStanding(orderCrossLinks(tagLegacyBadges(a.html)));
       if (key === 'reflections') {
         a.html = plainReflectionLabels(a.html);
         a.text = plainReflectionLabels(a.text);

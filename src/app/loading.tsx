@@ -12,13 +12,13 @@ export default function Loading() {
       <div aria-hidden="true" className="page-loading-bar" />
       <div aria-hidden="true" className="space-y-4">
         <div className="skeleton h-3 w-32 rounded-full" />
-        <div className="skeleton h-10 w-[min(32rem,90%)] rounded-2xl" />
+        <div className="skeleton h-10 w-[min(32rem,90%)] rounded-control" />
         <div className="skeleton h-4 w-[min(40rem,95%)] rounded-full" />
         <div className="skeleton h-4 w-[min(30rem,80%)] rounded-full" />
       </div>
       <div aria-hidden="true" className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="glass h-64 !rounded-[24px]" />
-        <div className="glass h-40 !rounded-[24px]" />
+        <div className="paper h-64 !rounded-surface" />
+        <div className="paper h-40 !rounded-surface" />
       </div>
     </div>
   );

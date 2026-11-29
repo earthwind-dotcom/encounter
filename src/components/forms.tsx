@@ -96,10 +96,10 @@ export function SignInForm({ next, lang }: { next: string; lang: Lang }) {
       <label className="field"><span>{c('password')}</span><input className="input" name="password" type="password" autoComplete="current-password" required /></label>
       {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('signingIn') : c('signIn')}</button>
-      <p className="sans mt-6 text-[.88rem] text-[var(--ink-soft)]">
+      <p className="sans mt-6 text-small text-[var(--ink-soft)]">
         {c('newHere')} <Link href={`/signup?next=${encodeURIComponent(next)}`}>{c('createOne')}</Link>. {c('noNeed')}
       </p>
-      <p className="sans mt-2 text-[.88rem] text-[var(--ink-soft)]">
+      <p className="sans mt-2 text-small text-[var(--ink-soft)]">
         {c('forgot')} <Link href="/forgot">{c('resetIt')}</Link>.
       </p>
     </form>
@@ -113,9 +113,9 @@ export function ForgotForm({ lang }: { lang: Lang }) {
     return (
       <div className="mt-8 lg:mt-0" role="status">
         <span className="grid h-14 w-14 place-items-center rounded-full bg-[var(--ok-soft)] text-[var(--ok)]"><Send size={24} /></span>
-        <p className="mt-5 text-[1.3rem] leading-snug">{c('checkInbox')}</p>
-        <p className="sans mt-3 text-[.9rem] leading-relaxed text-[var(--ink-soft)]">{c('checkInboxBody')}</p>
-        <p className="sans mt-6 text-[.88rem]"><Link href="/signin">{c('backToSignIn')}</Link></p>
+        <p className="mt-5 text-title leading-snug">{c('checkInbox')}</p>
+        <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('checkInboxBody')}</p>
+        <p className="sans mt-6 text-small"><Link href="/signin">{c('backToSignIn')}</Link></p>
       </div>
     );
   }
@@ -124,7 +124,7 @@ export function ForgotForm({ lang }: { lang: Lang }) {
       <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
       {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('sending') : c('sendLink')}</button>
-      <p className="sans mt-6 text-[.88rem] text-[var(--ink-soft)]"><Link href="/signin">{c('backToSignIn')}</Link></p>
+      <p className="sans mt-6 text-small text-[var(--ink-soft)]"><Link href="/signin">{c('backToSignIn')}</Link></p>
     </form>
   );
 }
@@ -138,7 +138,7 @@ export function SignUpForm({ next, lang }: { next: string; lang: Lang }) {
       <label className="field"><span>{c('callYou')}</span><input className="input" name="name" autoComplete="given-name" required maxLength={80} defaultValue={v('name')} /></label>
       <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
       <label className="field"><span>{c('pw10')}</span><input className="input" name="password" type="password" autoComplete="new-password" minLength={10} required /></label>
-      <label className="sans mb-5 flex gap-3 text-[.86rem] leading-snug text-[var(--ink-soft)]">
+      <label className="sans mb-5 flex gap-3 text-small leading-snug text-[var(--ink-soft)]">
         <input type="checkbox" name="consent" required className="mt-1" defaultChecked={checked('consent')} />
         <span>
           {c('agreeData')} <Link href="/privacy">{c('privacyNotice')}</Link>. {c('notesPrivate')}
@@ -146,7 +146,7 @@ export function SignUpForm({ next, lang }: { next: string; lang: Lang }) {
       </label>
       {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('creating') : c('create')}</button>
-      <p className="sans mt-6 text-[.88rem] text-[var(--ink-soft)]">
+      <p className="sans mt-6 text-small text-[var(--ink-soft)]">
         {c('haveOne')} <Link href={`/signin?next=${encodeURIComponent(next)}`}>{c('signIn')}</Link>.
       </p>
     </form>
@@ -160,8 +160,8 @@ export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defa
     return (
       <div className="py-6 text-center" role="status">
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--ok-soft)] text-[var(--ok)]"><CheckCircle2 size={28} /></span>
-        <p className="mt-5 text-[1.2rem] leading-snug">{c('thanks')}</p>
-        <p className="sans mx-auto mt-3 max-w-sm text-[.88rem] text-[var(--ink-soft)]">{c('danger')}</p>
+        <p className="mt-5 text-body leading-snug">{c('thanks')}</p>
+        <p className="sans mx-auto mt-3 max-w-sm text-small text-[var(--ink-soft)]">{c('danger')}</p>
       </div>
     );
   }
@@ -179,7 +179,7 @@ export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defa
       </label>
       <label className="field"><span>{c('message')}</span><textarea className="input" name="message" required maxLength={5000} defaultValue={v('message')} /></label>
       <label className="hidden" aria-hidden="true">{c('leaveEmpty')}<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      <label className="sans mb-5 flex gap-3 text-[.86rem] leading-snug text-[var(--ink-soft)]">
+      <label className="sans mb-5 flex gap-3 text-small leading-snug text-[var(--ink-soft)]">
         <input type="checkbox" name="consent" required className="mt-1" defaultChecked={checked('consent')} />
         <span>{c('agreeMsg')} <Link href="/privacy">{c('privacyNotice')}</Link>.</span>
       </label>

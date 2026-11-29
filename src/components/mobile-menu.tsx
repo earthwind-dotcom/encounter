@@ -47,7 +47,7 @@ export function MobileMenu({
       href={l.href}
       aria-current={isCurrent(path, l.href) ? 'page' : undefined}
       onClick={() => closeIfHere(l.href)}
-      className={`sans flex items-center justify-between rounded-2xl px-4 py-3.5 text-[1.05rem] font-medium ${
+      className={`sans flex items-center justify-between rounded-control px-4 py-3.5 text-ui font-medium ${
         isCurrent(path, l.href) ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink)]'
       }`}
     >
@@ -65,10 +65,10 @@ export function MobileMenu({
         ref={ref}
         aria-label={label}
         onClick={(e) => e.target === ref.current && ref.current?.close()}
-        className="glass-strong m-0 mx-auto mt-3 max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-none overflow-y-auto rounded-[24px] p-0"
+        className="glass-strong m-0 mx-auto mt-3 max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-none overflow-y-auto rounded-surface p-0"
       >
         <div className="flex items-center justify-between px-5 pt-4">
-          <span className="mono text-[.75rem] font-medium tracking-[.3em] uppercase">Encounter</span>
+          <span className="mono text-micro font-medium tracking-[.3em] uppercase">Encounter</span>
           <button type="button" className="icon-btn" aria-label={closeLabel} onClick={() => ref.current?.close()}>
             <X size={19} />
           </button>
@@ -97,7 +97,7 @@ export function MobileMenu({
           </Link>
           {yours && (
             <form action={signOut}>
-              <button type="submit" className="sans flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[.9rem] font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]">
+              <button type="submit" className="sans flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]">
                 <LogOut size={15} aria-hidden="true" /> {yours.signOut}
               </button>
             </form>

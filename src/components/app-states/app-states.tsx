@@ -38,11 +38,11 @@ export function ErrorPanel({ error, retry, plainLinks = false }: { error: Error 
   const A = plainLinks ? 'a' : Link;
   return (
     <div className="shell max-w-2xl pb-16 pt-16">
-      <div className="glass-strong rise relative overflow-hidden rounded-[28px] p-8 text-center sm:p-12" role="alert">
+      <div className="paper rise relative overflow-hidden rounded-surface p-8 text-center sm:p-12" role="alert">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,var(--dawn-2),transparent)] blur-2xl" />
         <p className="kicker kicker-accent relative">{c('kicker')}</p>
-        <h1 className="relative mt-3 text-[clamp(1.9rem,1.5rem+1.6vw,2.4rem)] font-medium leading-tight">{c('title')}</h1>
-        <p className="relative mx-auto mt-4 max-w-[46ch] text-[1.02rem] leading-relaxed text-[var(--ink-soft)]">{c('body')}</p>
+        <h1 className="relative mt-3 text-heading font-medium leading-tight">{c('title')}</h1>
+        <p className="relative mx-auto mt-4 max-w-[46ch] text-ui leading-relaxed text-[var(--ink-soft)]">{c('body')}</p>
         <p className="relative mt-8 flex flex-wrap justify-center gap-3">
           <button type="button" className="btn" onClick={() => retry()}>
             <RotateCcw size={16} aria-hidden="true" /> {c('retry')}
@@ -51,10 +51,10 @@ export function ErrorPanel({ error, retry, plainLinks = false }: { error: Error 
             <MessageCircle size={16} aria-hidden="true" /> {c('talk')}
           </A>
         </p>
-        <p className="sans relative mt-6 text-[.86rem]">
+        <p className="sans relative mt-6 text-small">
           <A href="/">{c('home')}</A>
         </p>
-        {error.digest && <p className="mono relative mt-6 text-[.75rem] text-[var(--ink-soft)]">{c('code')}: {error.digest}</p>}
+        {error.digest && <p className="mono relative mt-6 text-micro text-[var(--ink-soft)]">{c('code')}: {error.digest}</p>}
       </div>
     </div>
   );

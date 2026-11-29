@@ -48,7 +48,7 @@ export function Toc({ items, label }: { items: TocItem[]; label: string }) {
   }, [items]);
   if (items.length < 2) return null;
   return (
-    <nav aria-label={label} className="glass p-5">
+    <nav aria-label={label} className="paper p-5">
       <p className="kicker mb-3">{label}</p>
       <ol className="m-0 list-none space-y-0.5 p-0">
         {items.map((i) => (
@@ -56,7 +56,7 @@ export function Toc({ items, label }: { items: TocItem[]; label: string }) {
             <a
               href={`#${i.id}`}
               aria-current={active === i.id ? 'location' : undefined}
-              className={`sans block border-l-2 py-1.5 pl-3 text-[.84rem] leading-snug transition-colors ${
+              className={`sans block border-l-2 py-1.5 pl-3 text-small leading-snug transition-colors ${
                 active === i.id ? 'border-[var(--accent)] font-medium text-[var(--ink)]' : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]'
               }`}
             >

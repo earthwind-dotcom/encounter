@@ -16,10 +16,10 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' 
           return (
             <li key={m.id} className="journey-module min-w-0 md:flex-[var(--n)]" // A one-lesson module still gets room for its name.
             style={{ ['--n' as string]: Math.max(m.lessons.length, 1.75) }}>
-              <p className="sans mb-3 flex items-baseline gap-2 pr-4 text-[.75rem] font-medium uppercase tracking-[.12em] text-[var(--faint)]">
+              <p className="sans mb-3 flex items-baseline gap-2 pr-4 text-micro font-medium uppercase tracking-[.12em] text-[var(--faint)]">
                 <span className="text-[var(--accent)]">{m.badge}</span>
-                <span className="truncate normal-case tracking-normal text-[.86rem] text-[var(--ink-soft)]">{m.title}</span>
-                <span className="mono ml-auto text-[.75rem] md:hidden">{doneCount}/{m.lessons.length}</span>
+                <span className="truncate normal-case tracking-normal text-small text-[var(--ink-soft)]">{m.title}</span>
+                <span className="mono ml-auto text-micro md:hidden">{doneCount}/{m.lessons.length}</span>
               </p>
               <ol className="relative m-0 flex list-none items-center p-0">
                 {m.lessons.map((l, i) => {
@@ -33,7 +33,7 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' 
                         aria-label={`${String(l.n).padStart(2, '0')} ${l.title}${l.done ? `, ${tr('statusDone', lang)}` : isNext ? `, ${tr('statusNext', lang)}` : ''}${l.locked && lockedLabel ? ` · ${lockedLabel}` : ''}`}
                         aria-current={isNext ? 'step' : undefined}
                         title={l.title}
-                        className={`journey-node group relative z-[1] grid h-7 w-7 shrink-0 text-[.75rem] min-[360px]:h-9 min-[360px]:w-9 min-[360px]:text-[.8rem] sm:h-11 sm:w-11 place-items-center rounded-full border-2 font-semibold transition-transform duration-300 hover:scale-110 focus-visible:scale-110 ${
+                        className={`journey-node group relative z-[1] grid h-7 w-7 shrink-0 text-micro min-[360px]:h-9 min-[360px]:w-9 min-[360px]:text-micro sm:h-11 sm:w-11 place-items-center rounded-full border-2 font-semibold transition-transform duration-300 hover:scale-110 focus-visible:scale-110 ${
                           l.done
                             ? 'border-transparent bg-[var(--ok)] text-[var(--paper)]'
                             : isNext
@@ -47,9 +47,9 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' 
                             <LockKeyhole size={9} strokeWidth={2.5} />
                           </span>
                         )}
-                        <span role="tooltip" className="journey-tip sans pointer-events-none invisible absolute max-md:hidden group-hover:visible group-focus-visible:visible bottom-[calc(100%+10px)] left-1/2 w-max max-w-[220px] -translate-x-1/2 rounded-xl bg-[var(--ink)] px-3 py-2 text-center text-[.76rem] font-medium leading-snug text-[var(--paper)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                        <span role="tooltip" className="journey-tip sans pointer-events-none invisible absolute max-md:hidden group-hover:visible group-focus-visible:visible bottom-[calc(100%+10px)] left-1/2 w-max max-w-[220px] -translate-x-1/2 rounded-control bg-[var(--ink)] px-3 py-2 text-center text-micro font-medium leading-snug text-[var(--paper)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                           {l.title}
-                          {l.locked && lockedLabel && <span className="block text-[.75rem] font-normal opacity-75">{lockedLabel}</span>}
+                          {l.locked && lockedLabel && <span className="block text-micro font-normal opacity-75">{lockedLabel}</span>}
                         </span>
                       </Link>
                       {!lastOverall && (

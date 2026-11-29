@@ -36,8 +36,8 @@ export default async function LibraryArticlePage({ params }: { params: Promise<{
     return (
       <div className="shell max-w-4xl">
         <PageHeader crumb={{ href: `/library/${section}`, label: `${t('navLibrary', lang)} · ${label}` }} kicker={`${label} ${a.n}`} title={pick(a.title, lang)} dek={a.ref} />
-        <div className="glass rise rise-1 relative mt-10 overflow-hidden !rounded-[24px] p-6 sm:p-10">
-          <p className="max-w-[var(--measure)] text-[1.12rem] leading-relaxed text-[var(--ink-soft)]">{libraryExcerpt(a, lang, 480)}</p>
+        <div className="paper rise rise-1 relative mt-10 overflow-hidden !rounded-surface p-6 sm:p-10">
+          <p className="max-w-[var(--measure)] text-body leading-relaxed text-[var(--ink-soft)]">{libraryExcerpt(a, lang, 480)}</p>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--glass-strong)] to-transparent" />
         </div>
         <JoinPanel

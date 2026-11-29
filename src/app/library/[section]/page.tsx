@@ -48,18 +48,18 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
         />
       )}
 
-      <ol className="glass rise rise-2 mt-8 list-none divide-y divide-[var(--rule)] overflow-hidden !rounded-[24px] p-0">
+      <ol className="ruled rise rise-2 mt-8 list-none p-0">
         {articles.map((a) => (
           <li key={a.slug}>
-            <Link href={`/library/${section}/${a.slug}`} className="group grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-start gap-3 px-5 py-5 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)] sm:px-7">
-              <span className="mono pt-1 text-[.75rem] text-[var(--accent)]">{a.n}</span>
+            <Link href={`/library/${section}/${a.slug}`} className="ruled-row group grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-start gap-3 px-1 py-5 text-[var(--ink)] sm:px-2">
+              <span className="mono pt-1 text-micro text-[var(--accent)]">{a.n}</span>
               <span className="min-w-0">
-                <span className="block text-[1.12rem] font-medium leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
+                <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[var(--faint)]">
-                  <span className="mono text-[.75rem]">{a.ref}</span>
+                  <span className="mono text-micro">{a.ref}</span>
                   {!user && <><span aria-hidden="true">·</span><FreeAccountTag lang={lang} /></>}
                 </span>
-                <span className="mt-1.5 line-clamp-2 block text-[.95rem] leading-normal text-[var(--ink-soft)]">{libraryExcerpt(a, lang)}</span>
+                <span className="mt-1.5 line-clamp-2 block text-ui leading-normal text-[var(--ink-soft)]">{libraryExcerpt(a, lang)}</span>
               </span>
               <ArrowRight size={16} className="mt-1 text-[var(--faint)] transition-all group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
             </Link>

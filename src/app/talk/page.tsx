@@ -4,7 +4,9 @@ import { getCurrentUser } from '@/lib/session';
 import { getLang } from '@/lib/lang';
 import { pick, t } from '@/lib/i18n';
 import { TalkForm } from '@/components/forms';
-import { Hand, MailX, UserRound } from 'lucide-react';
+import Image from 'next/image';
+import { Hand, MailX } from 'lucide-react';
+import { AUTHOR } from '@/components/author-note';
 import { IconTile, PageHeader } from '@/components/ui';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Talk() {
   const [user, lang] = await Promise.all([getCurrentUser(), getLang()]);
   const points: [React.ReactNode, string][] = [
-    [<UserRound key="u" size={17} />, pick({ en: 'A real person reads every message.', es: 'Una persona real lee cada mensaje.', pt: 'Uma pessoa real lê cada mensagem.' }, lang)],
+    [
+      <span key="u" className="relative block h-full w-full overflow-hidden rounded-control"><Image src={AUTHOR.photo} alt="" fill sizes="36px" className="object-cover" style={{ objectPosition: '50% 28%' }} /></span>,
+      pick({ en: 'Irwin reads every message and usually replies within 1 to 2 days.', es: 'Irwin lee cada mensaje y normalmente responde en 1 o 2 días.', pt: 'O Irwin lê cada mensagem e normalmente responde em 1 ou 2 dias.' }, lang),
+    ],
     [<MailX key="m" size={17} />, pick({ en: 'No mailing list, and we never pass on your details.', es: 'Sin listas de correo, y nunca compartimos tus datos.', pt: 'Sem lista de e-mails, e nunca repassamos seus dados.' }, lang)],
     [<Hand key="h" size={17} />, pick({ en: 'You can stop the conversation at any point.', es: 'Puedes terminar la conversación cuando quieras.', pt: 'Você pode encerrar a conversa quando quiser.' }, lang)],
   ];
@@ -38,17 +43,17 @@ export default async function Talk() {
       >
         <ul className="sans mt-8 list-none space-y-3 p-0">
           {points.map(([icon, text]) => (
-            <li key={text} className="flex items-center gap-3 text-[.95rem] text-[var(--ink-soft)]">
-              <IconTile className="!h-9 !w-9 !rounded-xl">{icon}</IconTile> {text}
+            <li key={text} className="flex items-center gap-3 border-b border-[var(--rule)] pb-3 text-ui text-[var(--ink-soft)] last:border-b-0">
+              <IconTile className="!h-9 !w-9 overflow-hidden">{icon}</IconTile> {text}
             </li>
           ))}
         </ul>
-        <p className="sans mt-8 max-w-[46ch] text-[.95rem] leading-relaxed text-[var(--ink-soft)]">
+        <p className="sans mt-8 max-w-[46ch] text-ui leading-relaxed text-[var(--ink-soft)]">
           {pick({ en: 'Not ready to write yet? That’s fine.', es: '¿Todavía no quieres escribir? Está bien.', pt: 'Ainda não quer escrever? Tudo bem.' }, lang)}{' '}
           <Link href="/course/pathway/offer">{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
         </p>
       </PageHeader>
-      <div className="glass-strong rise rise-1 rounded-[28px] p-6 sm:p-9 lg:mt-16">
+      <div className="paper rise rise-1 rounded-surface p-6 sm:p-9 lg:mt-16">
         <TalkForm defaultName={user?.name} defaultContact={user?.email} lang={lang} />
       </div>
     </div>

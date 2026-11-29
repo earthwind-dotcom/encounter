@@ -5,7 +5,9 @@ import { getLang } from '@/lib/lang';
 import { getAboutMd, getAboutPages, renderMarkdown } from '@/lib/content';
 import { pick, t } from '@/lib/i18n';
 import { ArticleHtml } from '@/components/article-html';
-import { PhotoFrame } from '@/components/photo';
+import { Plate } from '@/components/photo';
+import { AuthorIntro } from '@/components/author-note';
+import { marginLabels } from '@/lib/annotate';
 import { PHOTOS } from '@/lib/photos';
 
 export function generateStaticParams() {
@@ -29,7 +31,7 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
   return (
     <div className="shell grid gap-8 pt-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
       <nav aria-label={t('navAbout', lang)} className="no-print min-w-0 lg:sticky lg:top-24 lg:self-start">
-        <div className="glass p-4">
+        <div className="border-t border-[var(--rule-strong)] pt-4">
         <p className="kicker mb-3 px-2">{t('navAbout', lang)}</p>
         <ol className="-mx-1 flex list-none gap-1.5 overflow-x-auto p-0 px-1 pb-1 lg:mx-0 lg:block lg:space-y-0.5 lg:overflow-visible lg:px-0 lg:pb-0">
           {pages.map((p) => {
@@ -39,11 +41,11 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
                 <Link
                   href={`/about/${p.slug}`}
                   aria-current={current ? 'page' : undefined}
-                  className={`block rounded-xl px-2.5 py-2 text-[.9rem] leading-snug transition-colors ${
+                  className={`block rounded-control px-2.5 py-2 text-small leading-snug transition-colors ${
                     current ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
                   } max-lg:whitespace-nowrap max-lg:border max-lg:border-[var(--rule)]`}
                 >
-                  <span className="mono hidden text-[.75rem] text-[var(--faint)] lg:block">{p.n}</span>
+                  <span className="mono hidden text-micro text-[var(--faint)] lg:block">{p.n}</span>
                   {pick(p.title, lang)}
                 </Link>
               </li>
@@ -53,24 +55,27 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
         </div>
       </nav>
       <div className="min-w-0">
-      {slug === 'what' && <PhotoFrame photo={PHOTOS.about} priority className="rise mb-[-64px] h-[220px] !rounded-[28px] sm:h-[300px]" sizes="(min-width: 1280px) 900px, 100vw" />}
-      <div className={`glass rise relative z-[3] min-w-0 rounded-[24px] p-6 sm:p-10 lg:p-12 ${slug === 'what' ? 'mx-2 sm:mx-6' : ''}`}>
-        <div className="max-w-[var(--measure)]">
+      {/* On paper, no card. */}
+      <div className="annotated">
+        <div className="annot-main">
         {page.html ? (
           <ArticleHtml html={page.html} />
         ) : (
           doc && (
-            <article className="article" lang={doc.lang}>
+            <article className="article rise" lang={doc.lang}>
               {doc.lang !== lang && <p className="xlate">{t('notTranslated', lang)}</p>}
               <p className="eyebrow">{doc.md.eyebrow}</p>
               <h1>{doc.title}</h1>
               {doc.md.lede && <p className="lede">{doc.md.lede}</p>}
+              {/* "Who makes this" comes first, before the premise. */}
+              {slug === 'what' && <div lang={lang} className="mb-10"><AuthorIntro lang={lang} /></div>}
+              {slug === 'what' && PHOTOS.about && <Plate photo={PHOTOS.about} lang={lang} className="mb-10" ratio="16 / 9" sizes="(min-width: 1024px) 640px, 100vw" />}
               {doc.md.revised && (
                 <p className="entrydate">
                   {pick({ en: 'Revised', es: 'Revisado', pt: 'Revisado' }, lang)} {doc.md.revised}
                 </p>
               )}
-              <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(doc.md.body, doc.lang) }} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: marginLabels(renderMarkdown(doc.md.body, doc.lang)) }} />
             </article>
           )
         )}

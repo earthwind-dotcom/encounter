@@ -22,11 +22,11 @@ export function PassageReader({ passages, labels, textLang = 'en' }: { passages:
   const multiChapter = p.verses.some((v) => v.chapter !== p.verses[0].chapter);
 
   return (
-    <section className="glass passage !rounded-[24px]" aria-labelledby={`${id}-h`}>
+    <section className="paper passage !rounded-surface" aria-labelledby={`${id}-h`}>
       <header className="flex flex-wrap items-center gap-3 border-b border-[var(--rule)] px-5 py-4 sm:px-7">
         <BookOpen size={16} className="text-[var(--accent)]" />
         <h2 id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</h2>
-        <span className="sans ml-auto text-[.75rem] text-[var(--faint)]">{labels.translation}</span>
+        <span className="sans ml-auto text-micro text-[var(--faint)]">{labels.translation}</span>
       </header>
       {passages.length > 1 && (
         <div role="tablist" aria-label={labels.title} className="scrollbar-none flex gap-1.5 overflow-x-auto px-5 pt-4 sm:px-7">
@@ -41,7 +41,7 @@ export function PassageReader({ passages, labels, textLang = 'en' }: { passages:
                 setTab(i);
                 setOpen(false);
               }}
-              className={`sans shrink-0 rounded-full px-3 py-1.5 text-[.78rem] font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
+              className={`sans shrink-0 rounded-full px-3 py-1.5 text-micro font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
             >
               {x.label}
             </button>
@@ -49,13 +49,13 @@ export function PassageReader({ passages, labels, textLang = 'en' }: { passages:
         </div>
       )}
       <div id={`${id}-panel`} role={passages.length > 1 ? 'tabpanel' : undefined} className="px-5 pb-5 pt-4 sm:px-7 sm:pb-7">
-        <p className="mb-3 text-[1.05rem] font-medium">{p.label}</p>
+        <p className="mb-3 text-ui font-medium">{p.label}</p>
         <div className={`relative ${long && !open ? 'max-h-[260px] overflow-hidden' : ''}`}>
-          <p lang={textLang} className="passage-text m-0 max-w-[var(--measure)] text-[1.08rem] leading-[1.85]">
+          <p lang={textLang} className="passage-text m-0 max-w-[var(--measure)] text-body leading-[1.85]">
             {p.verses.map((v, i) => (
               <span key={`${v.chapter}:${v.verse}`}>
-                {multiChapter && (i === 0 || v.chapter !== p.verses[i - 1].chapter) && <span className="sans mr-1 text-[.8rem] font-semibold text-[var(--accent)]">{v.chapter}</span>}
-                <sup className="sans mr-0.5 text-[.75rem] font-medium text-[var(--faint)]">{v.verse}</sup>
+                {multiChapter && (i === 0 || v.chapter !== p.verses[i - 1].chapter) && <span className="sans mr-1 text-micro font-semibold text-[var(--accent)]">{v.chapter}</span>}
+                <sup className="sans mr-0.5 text-micro font-medium text-[var(--faint)]">{v.verse}</sup>
                 {v.text}{' '}
               </span>
             ))}
@@ -67,7 +67,7 @@ export function PassageReader({ passages, labels, textLang = 'en' }: { passages:
             {open ? labels.fold : `${labels.readAll} (${p.verses.length})`} <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
           </button>
         )}
-        {labels.note && <p className="sans mt-4 text-[.78rem] text-[var(--faint)]">{labels.note}</p>}
+        {labels.note && <p className="sans mt-4 text-micro text-[var(--faint)]">{labels.note}</p>}
       </div>
     </section>
   );

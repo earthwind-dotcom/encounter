@@ -25,14 +25,14 @@ export function StudySwitcher({
   return (
     <ul className="mt-3 list-none space-y-1.5 p-0">
       {studies.map((s) => (
-        <li key={s.id} className={`rounded-xl p-2.5 ${s.id === currentId ? 'bg-[var(--accent-soft)]' : ''}`}>
+        <li key={s.id} className={`rounded-control p-2.5 ${s.id === currentId ? 'bg-[var(--accent-soft)]' : ''}`}>
           <div className="flex items-center gap-2">
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[.98rem] font-medium">{s.passage}</span>
-              <span className="mono block text-[.75rem] text-[var(--faint)]">{s.filled} {s.filled === 1 ? labels.answer : labels.answers}</span>
+              <span className="block truncate text-ui font-medium">{s.passage}</span>
+              <span className="mono block text-micro text-[var(--faint)]">{s.filled} {s.filled === 1 ? labels.answer : labels.answers}</span>
             </span>
             {s.id === currentId ? (
-              <span className="pill pill-accent !text-[.75rem]">{labels.current}</span>
+              <span className="pill pill-accent !text-micro">{labels.current}</span>
             ) : (
               <button
                 type="button"
@@ -48,7 +48,7 @@ export function StudySwitcher({
             </button>
           </div>
           {confirming === s.id && (
-            <div className="sans mt-2 flex flex-wrap items-center gap-2 text-[.82rem]" role="group" aria-label={labels.confirm}>
+            <div className="sans mt-2 flex flex-wrap items-center gap-2 text-small" role="group" aria-label={labels.confirm}>
               <span className="text-[var(--ink-soft)]">{labels.confirm}</span>
               <button
                 type="button"

@@ -21,14 +21,14 @@ export function FilterChips({ options, allLabel, children }: { options: { id: st
       type="button"
       aria-pressed={active === id}
       onClick={() => setActive(id)}
-      className={`sans inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-[.84rem] font-medium transition-all ${
+      className={`sans inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-small font-medium transition-all ${
         active === id
           ? 'border-transparent bg-[var(--ink)] text-[var(--paper)] shadow-[0_6px_18px_-8px_rgb(0_0_0/.4)]'
           : 'border-[var(--glass-border)] bg-[var(--glass)] text-[var(--ink-soft)] shadow-[var(--shadow-glass)] backdrop-blur-md hover:text-[var(--ink)]'
       }`}
     >
       {label}
-      <span className={`text-[.75rem] ${active === id ? 'opacity-70' : 'text-[var(--faint)]'}`}>{count}</span>
+      <span className={`text-micro ${active === id ? 'opacity-70' : 'text-[var(--faint)]'}`}>{count}</span>
     </button>
   );
   return (

@@ -3,7 +3,7 @@ title: "What Encounter is"
 n: "01"
 ref: "the premise"
 eyebrow: "About 01 · The premise"
-lede: "Who makes this, what it's for, and what it's trying not to be."
+lede: "What it's for, what it's trying not to be, and whose work it leans on."
 revised: "28 September 2026"
 ---
 
@@ -46,16 +46,11 @@ keep coming.
   shown (Reflections), word studies (Roots), and where the texts came from (Provenance).
 - **Talk to someone.** A real person reads every message.
 
-## Who makes this
+## Whose work it leans on
 
-Encounter is written by Irwin Ortega. The method it runs on is the inductive exegetical procedure
-taught in the biblical exposition and exegesis practicum sequence at Life Pacific University,
-worked through for every passage before a word of the public piece is written.
-
-That's the whole of the qualification, and it's stated plainly for the same reason everything
-else is: so you can weigh it. The scholarship Encounter leans on isn't ours. It's named on every
-page, and where the people who produced it disagree with each other, the disagreement is printed
-rather than quietly resolved in our favour.
+How each piece is made: every passage is read closely, step by step, before a word of the public
+piece is written. The scholarship it leans on isn't ours, and where the people who produced it
+disagree with each other, the disagreement is printed rather than quietly resolved in our favour.
 
 The tone owes a lot to *The Bible for Normal People* and the research to scholars across the
 spectrum, including the BibleProject and skeptics like Bart Ehrman, whose best arguments are

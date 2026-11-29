@@ -6,7 +6,7 @@ function Points({ points, className = '' }: { points: string[]; className?: stri
   return (
     <ul className={`sans list-none space-y-3 p-0 ${className}`}>
       {points.map((p) => (
-        <li key={p} className="flex items-start gap-3 text-[.95rem] text-[var(--ink-soft)]">
+        <li key={p} className="flex items-start gap-3 text-ui text-[var(--ink-soft)]">
           <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--ok-soft)] text-[var(--ok)]"><Check size={12} strokeWidth={3} /></span>
           {p}
         </li>
@@ -36,7 +36,7 @@ export function AuthShell({
   children: React.ReactNode;
 }) {
   const backLink = back && (
-    <Link href={back.href} className="sans inline-flex items-center gap-1.5 text-[.9rem] font-medium">
+    <Link href={back.href} className="sans inline-flex items-center gap-1.5 text-small font-medium">
       <ArrowLeft size={15} aria-hidden="true" /> {back.label}
     </Link>
   );
@@ -52,12 +52,12 @@ export function AuthShell({
       </div>
       <div className="min-w-0">
         {backLink ? <p className="mb-4 lg:hidden">{backLink}</p> : null}
-        <div className="glass-strong rise rise-1 rounded-[28px] p-6 sm:p-9">
+        <div className="paper rise rise-1 rounded-surface p-6 sm:p-9">
           <div className="lg:hidden">
             <Mark size={40} />
             {context && <p className="kicker kicker-accent mt-5">{context}</p>}
-            <h1 className={`${context ? 'mt-2' : 'mt-5'} text-[2rem] font-medium leading-tight tracking-[-.015em]`}>{title}</h1>
-            {intro && <p className="mt-3 text-[1rem] text-[var(--ink-soft)]">{intro}</p>}
+            <h1 className={`${context ? 'mt-2' : 'mt-5'} text-heading font-medium leading-tight tracking-[-.015em]`}>{title}</h1>
+            {intro && <p className="mt-3 text-ui text-[var(--ink-soft)]">{intro}</p>}
           </div>
           {children}
         </div>

@@ -35,14 +35,14 @@ export function CourseOutline({
     });
 
   return (
-    <nav aria-label={labels.outline} className="glass lms-outline overflow-hidden !rounded-[22px]">
+    <nav aria-label={labels.outline} className="paper lms-outline overflow-hidden !rounded-surface">
       <div className="flex items-center gap-3 border-b border-[var(--rule)] p-4">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]">
           <ListTree size={17} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="kicker">{labels.outline}</p>
-          <p className="sans mt-0.5 text-[.8rem] text-[var(--ink-soft)]">
+          <p className="sans mt-0.5 text-micro text-[var(--ink-soft)]">
             <strong className="font-semibold text-[var(--ink)]">{done}</strong> {labels.of} {all.length} {labels.done}
           </p>
         </div>
@@ -71,13 +71,13 @@ export function CourseOutline({
                 type="button"
                 onClick={() => toggle(m.id)}
                 aria-expanded={isOpen}
-                className="sans flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[var(--glass-inner-hover)]"
+                className="sans flex w-full items-center gap-3 rounded-control px-2.5 py-2 text-left transition-colors hover:bg-[var(--glass-inner-hover)]"
               >
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--gold)] text-[.75rem] font-semibold text-[var(--on-accent)]">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-control bg-gradient-to-br from-[var(--accent)] to-[var(--gold)] text-micro font-semibold text-[var(--on-accent)]">
                   {m.badge}
                 </span>
-                <span className="min-w-0 flex-1 text-[.88rem] font-medium leading-snug text-[var(--ink)]">{m.title}</span>
-                <span className={`mono text-[.75rem] ${mDone === m.lessons.length ? 'text-[var(--ok)]' : 'text-[var(--faint)]'}`}>
+                <span className="min-w-0 flex-1 text-small font-medium leading-snug text-[var(--ink)]">{m.title}</span>
+                <span className={`mono text-micro ${mDone === m.lessons.length ? 'text-[var(--ok)]' : 'text-[var(--faint)]'}`}>
                   {mDone}/{m.lessons.length}
                 </span>
                 <ChevronDown size={14} className={`shrink-0 text-[var(--faint)] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -92,7 +92,7 @@ export function CourseOutline({
                         <Link
                           href={l.href}
                           aria-current={current ? 'page' : undefined}
-                          className={`group relative flex items-start gap-3 rounded-xl py-2 pl-5 pr-2 text-[.86rem] leading-snug transition-colors ${
+                          className={`group relative flex items-start gap-3 rounded-control py-2 pl-5 pr-2 text-small leading-snug transition-colors ${
                             current ? 'bg-[var(--accent-soft)] text-[var(--ink)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
                           }`}
                         >
@@ -110,11 +110,11 @@ export function CourseOutline({
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className={`sans block ${current ? 'font-medium' : ''}`}>
-                              <span className="mono mr-1.5 text-[.75rem] text-[var(--ink-soft)]">{String(l.n).padStart(2, '0')}</span>
+                              <span className="mono mr-1.5 text-micro text-[var(--ink-soft)]">{String(l.n).padStart(2, '0')}</span>
                               {l.title}
                             </span>
                             {(l.minutes || l.media) && (
-                              <span className={`sans mt-0.5 flex items-center gap-1.5 text-[.875rem] ${current ? 'text-[var(--ink-soft)]' : 'text-[var(--faint)]'}`}>
+                              <span className={`sans mt-0.5 flex items-center gap-1.5 text-small ${current ? 'text-[var(--ink-soft)]' : 'text-[var(--faint)]'}`}>
                                 {l.media === 'video' && <PlayCircle size={11} />}
                                 {l.media === 'audio' && <Headphones size={11} />}
                                 {l.minutes ? `${l.minutes} ${labels.minutes}` : null}

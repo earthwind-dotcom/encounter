@@ -33,18 +33,18 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
   ];
   return (
     <footer className="shell mt-28 pb-6">
-      <div className="glass grid gap-10 p-8 sm:p-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="grid gap-10 border-t border-[var(--rule-strong)] pt-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <div className="flex items-center gap-2.5">
             <Mark size={28} />
-            <span className="mono text-[.76rem] font-medium tracking-[.3em] uppercase">Encounter</span>
+            <span className="mono text-micro font-medium tracking-[.3em] uppercase">Encounter</span>
           </div>
-          <p className="mt-4 max-w-sm text-[.98rem] italic leading-relaxed text-[var(--ink-soft)]">{t('footerNote', lang)}</p>
+          <p className="mt-4 max-w-sm text-ui italic leading-relaxed text-[var(--ink-soft)]">{t('footerNote', lang)}</p>
         </div>
         {cols.map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <p className="kicker">{col.title}</p>
-            <ul className="sans mt-3 list-none space-y-2 p-0 text-[.92rem]">
+            <ul className="sans mt-3 list-none space-y-2 p-0 text-ui">
               {col.links.map(([href, label]) => (
                 <li key={href}>
                   <Link href={href} className="text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</Link>
@@ -54,7 +54,7 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
           </nav>
         ))}
       </div>
-      <p className="sans mt-5 px-2 text-center text-[.76rem] text-[var(--faint)]">
+      <p className="sans mt-5 px-2 text-center text-micro text-[var(--faint)]">
         {pick({ en: 'Free, always. No ads, no trackers.', es: 'Gratis, siempre. Sin anuncios ni rastreadores.', pt: 'Grátis, sempre. Sem anúncios nem rastreadores.' }, lang)}
       </p>
     </footer>
