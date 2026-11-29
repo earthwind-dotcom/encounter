@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { Monitor, Moon, Settings2, Sun } from 'lucide-react';
+import { Check, Monitor, Moon, Settings2, Sun } from 'lucide-react';
 import { LangSwitch } from './lang-switch';
 import type { Lang } from '@/lib/i18n';
 
@@ -16,51 +16,94 @@ export interface SettingsLabels {
   system: string;
 }
 
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const deviceTheme = (): 'light' | 'dark' => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+/**
+ * Switches the theme in one step. Panels with their own color transitions would otherwise repaint
+ * one by one (a half-light, half-dark page for a moment), so transitions are off while it switches,
+ * and where the browser can, the whole page cross-fades once (skipped under reduced motion).
+ */
 function applyTheme(next: Mode) {
   const root = document.documentElement;
-  if (next === 'system') delete root.dataset.theme;
-  else root.dataset.theme = next;
-  try {
-    if (next === 'system') localStorage.removeItem('enc-theme');
-    else localStorage.setItem('enc-theme', next);
-  } catch {}
+  const write = () => {
+    if (next === 'system') delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try {
+      if (next === 'system') localStorage.removeItem('enc-theme');
+      else localStorage.setItem('enc-theme', next);
+    } catch {}
+  };
+  root.classList.add('theme-switching');
+  const done = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+  if (doc.startViewTransition && !reduceMotion()) {
+    doc.startViewTransition(write).finished.finally(done);
+  } else {
+    write();
+    void root.offsetHeight;
+    done();
+  }
 }
 
-/** Light / dark / automatic as three plain choices. Lives in this browser only (a per-viewer convenience). */
+/**
+ * Light or dark, starting from the theme you can see, plus "match my device". Lives in this
+ * browser only (a per-viewer convenience).
+ */
 export function ThemeChoice({ labels }: { labels: SettingsLabels }) {
   const [mode, setMode] = useState<Mode>('system');
+  const [device, setDevice] = useState<'light' | 'dark'>('light');
   useEffect(() => {
     const t = document.documentElement.dataset.theme;
+    const mq = matchMedia('(prefers-color-scheme: dark)');
     // Reads the theme the inline head script already applied; there is no server value to match.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMode(t === 'light' || t === 'dark' ? t : 'system');
+    setDevice(deviceTheme());
+    const onChange = () => setDevice(deviceTheme());
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
+  // The theme on screen, so the first press of the other one always changes something.
+  const shown = mode === 'system' ? device : mode;
 
   const choose = (next: Mode) => {
     applyTheme(next);
     setMode(next);
   };
 
-  const options: [Mode, string, React.ReactNode][] = [
+  const options: ['light' | 'dark', string, React.ReactNode][] = [
     ['light', labels.light, <Sun key="l" size={14} aria-hidden="true" />],
     ['dark', labels.dark, <Moon key="d" size={14} aria-hidden="true" />],
-    ['system', labels.system, <Monitor key="s" size={14} aria-hidden="true" />],
   ];
   return (
-    <div className="flex items-center rounded-full border border-[var(--rule)] bg-[var(--glass-inner-2)] p-0.5" role="group" aria-label={labels.theme}>
-      {options.map(([m, label, icon]) => (
-        <button
-          key={m}
-          type="button"
-          aria-pressed={mode === m}
-          onClick={() => choose(m)}
-          className={`sans inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[.76rem] font-semibold transition-colors ${
-            mode === m ? 'bg-[var(--glass-strong)] text-[var(--accent)] shadow-[var(--shadow-glass)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
-          }`}
-        >
-          {icon} {label}
-        </button>
-      ))}
+    <div className="flex flex-col items-start gap-2">
+      <div className="flex items-center rounded-full border border-[var(--rule)] bg-[var(--glass-inner-2)] p-0.5" role="group" aria-label={labels.theme}>
+        {options.map(([m, label, icon]) => (
+          <button
+            key={m}
+            type="button"
+            aria-pressed={shown === m}
+            onClick={() => choose(m)}
+            className={`sans inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[.8rem] font-semibold transition-colors ${
+              shown === m ? 'bg-[var(--glass-strong)] text-[var(--accent-ink)] shadow-[var(--shadow-glass)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
+            }`}
+          >
+            {icon} {label}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        aria-pressed={mode === 'system'}
+        onClick={() => choose(mode === 'system' ? shown : 'system')}
+        className="sans inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-1 text-[.8rem] font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]"
+      >
+        <span aria-hidden="true" className={`grid h-4 w-4 place-items-center rounded-[5px] border ${mode === 'system' ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]' : 'border-[var(--rule-strong)]'}`}>
+          {mode === 'system' && <Check size={11} strokeWidth={3} />}
+        </span>
+        <Monitor size={14} aria-hidden="true" /> {labels.system}
+      </button>
     </div>
   );
 }

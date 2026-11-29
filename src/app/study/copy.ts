@@ -24,7 +24,11 @@ export const STUDY_COPY = {
   autosave: { en: 'Saves as you type. Only you can see it.', es: 'Se guarda mientras escribes. Solo tú lo ves.', pt: 'Salva enquanto você digita. Só você vê.' },
   saving: { en: 'Saving', es: 'Guardando', pt: 'Salvando' },
   saved: { en: 'Saved', es: 'Guardado', pt: 'Salvo' },
-  saveError: { en: 'Not saved. Check your connection.', es: 'No se guardó. Revisa tu conexión.', pt: 'Não foi salvo. Verifique sua conexão.' },
+  saveError: { en: 'Not saved yet. Trying again.', es: 'Aún no se guardó. Intentando de nuevo.', pt: 'Ainda não foi salvo. Tentando de novo.' },
+  saveRetry: { en: 'Save now', es: 'Guardar ahora', pt: 'Salvar agora' },
+  indent: { en: 'Indent', es: 'Aumentar sangría', pt: 'Aumentar recuo' },
+  outdent: { en: 'Outdent', es: 'Disminuir sangría', pt: 'Diminuir recuo' },
+  tabHint: { en: 'Tab indents a line, Shift+Tab outdents. Press Esc, then Tab, to leave the box.', es: 'Tab agrega sangría a una línea y Mayús+Tab la quita. Pulsa Esc y luego Tab para salir del cuadro.', pt: 'Tab recua uma linha e Shift+Tab desfaz. Aperte Esc e depois Tab para sair da caixa.' },
   pickFirst: { en: 'First, choose your passage', es: 'Primero, elige tu pasaje', pt: 'Primeiro, escolha sua passagem' },
   pickWhy: {
     en: 'The lessons work through Mark 2:1–12 as an example. You do the same steps on a passage of your own, so the examples never hand you the answers. By the last lesson your notebook is a full study of it, written by you.',
@@ -50,6 +54,9 @@ export const STUDY_COPY = {
   finished: { en: 'You’ve finished Reading the Bible Well.', es: 'Terminaste Leer bien la Biblia.', pt: 'Você terminou Ler bem a Bíblia.' },
   finishedHint: { en: 'The last lesson. Mark it as done, then read your whole study.', es: 'La última lección. Márcala como hecha y luego lee todo tu estudio.', pt: 'A última lição. Marque como feita e depois leia todo o seu estudo.' },
   next: { en: 'Next', es: 'Siguiente', pt: 'Próxima' },
+  progressError: { en: 'That didn’t save. You may need to sign in again.', es: 'No se guardó. Quizá tengas que entrar de nuevo.', pt: 'Não foi salvo. Talvez você precise entrar de novo.' },
+  retry: { en: 'Try again', es: 'Intentar de nuevo', pt: 'Tentar de novo' },
+  finishLabel: { en: 'Read your whole study', es: 'Lee todo tu estudio', pt: 'Leia todo o seu estudo' },
   prev: { en: 'Previous', es: 'Anterior', pt: 'Anterior' },
   print: { en: 'Print this lesson', es: 'Imprimir esta lección', pt: 'Imprimir esta lição' },
 } as const;

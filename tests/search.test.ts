@@ -29,4 +29,14 @@ describe('search', () => {
     const hrefs = search('threshold', 'en', 200).map((h) => h.href);
     expect(hrefs.some((h) => h.startsWith('/course/pathway/') && h !== '/course/pathway/offer')).toBe(false);
   });
+  it('finds the study tools by what people type for them', () => {
+    expect(search('greek', 'en')[0].href).toBe('/study/words');
+    expect(search('hebrew', 'en')[0].href).toBe('/study/words');
+    expect(search("strong's", 'en')[0].href).toBe('/study/words');
+    expect(search('strongs', 'en')[0].href).toBe('/study/words');
+    expect(search('word study', 'en')[0].href).toBe('/study/words');
+    expect(search('notebook', 'en')[0].href).toBe('/study/notebook');
+    expect(search('cuaderno', 'es')[0].href).toBe('/study/notebook');
+    expect(search('griego', 'es')[0].href).toBe('/study/words');
+  });
 });

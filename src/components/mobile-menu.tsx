@@ -34,13 +34,15 @@ export function MobileMenu({
   const ref = useRef<HTMLDialogElement>(null);
   const path = usePathname();
   useEffect(() => ref.current?.close(), [path]);
+  // Tapping the page you're already on doesn't navigate, so close the menu by hand.
+  const closeIfHere = (href: string) => isCurrent(path, href.split('?')[0]) && ref.current?.close();
 
   const row = (l: { href: string; label: string }, icon?: React.ReactNode) => (
     <Link
       key={l.href}
       href={l.href}
       aria-current={isCurrent(path, l.href) ? 'page' : undefined}
-      onClick={() => isCurrent(path, l.href) && ref.current?.close()}
+      onClick={() => closeIfHere(l.href)}
       className={`sans flex items-center justify-between rounded-2xl px-4 py-3.5 text-[1.05rem] font-medium ${
         isCurrent(path, l.href) ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink)]'
       }`}
@@ -76,11 +78,11 @@ export function MobileMenu({
         <div className="space-y-3 px-5 pb-5">
           {join && (
             <>
-              <Link href={join.href} className="btn w-full">{join.label}</Link>
-              <Link href={account.href} className="btn btn-ghost w-full">{account.label}</Link>
+              <Link href={join.href} onClick={() => closeIfHere(join.href)} className="btn w-full">{join.label}</Link>
+              <Link href={account.href} onClick={() => closeIfHere(account.href)} className="btn btn-ghost w-full">{account.label}</Link>
             </>
           )}
-          <Link href={talk.href} className="btn btn-ghost w-full">
+          <Link href={talk.href} onClick={() => closeIfHere(talk.href)} className="btn btn-ghost w-full">
             <MessageCircle size={16} aria-hidden="true" /> {talk.label}
           </Link>
         </div>

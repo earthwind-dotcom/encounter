@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpen, CornerDownLeft, GraduationCap, HelpCircle, Info, Library, LockKeyhole, MessageCircle, Search, User } from 'lucide-react';
+import { ArrowRight, BookOpen, BookOpenText, CornerDownLeft, GraduationCap, HelpCircle, Info, Languages, Library, Loader2, LockKeyhole, MessageCircle, NotebookPen, Search, User, Users, WifiOff } from 'lucide-react';
+import { canOpen } from '@/lib/access';
 import { pick, type Lang } from '@/lib/i18n';
 
 interface Hit { href: string; section: string; title: string; snippet: string; locked?: boolean }
-interface Item { href: string; title: string; section: string; icon?: React.ReactNode; locked?: boolean }
+interface Item { href: string; title: string; section: string; snippet?: string; icon?: React.ReactNode; locked?: boolean }
 
 const COPY = {
   placeholder: { en: 'Search questions, sessions and the library…', es: 'Busca preguntas, sesiones y la biblioteca…', pt: 'Busque perguntas, sessões e a biblioteca…' },
@@ -19,26 +20,49 @@ const COPY = {
   open: { en: 'to open', es: 'para abrir', pt: 'para abrir' },
   move: { en: 'to move', es: 'para moverte', pt: 'para mover' },
   free: { en: 'free account', es: 'cuenta gratis', pt: 'conta grátis' },
+  searching: { en: 'Searching', es: 'Buscando', pt: 'Buscando' },
+  failed: { en: 'Search isn’t available right now. Try again in a moment.', es: 'La búsqueda no está disponible ahora. Intenta de nuevo en un momento.', pt: 'A busca não está disponível agora. Tente de novo daqui a pouco.' },
 };
+
+/** The term in a snippet, marked; the snippet itself is plain text, never HTML. */
+function Snippet({ text, term }: { text: string; term: string }) {
+  const t = term.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
+  const fold = (x: string) => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const i = t.length > 1 ? fold(text).indexOf(fold(t)) : -1;
+  if (i < 0) return <>{text}</>;
+  // One line only: start a few words before the match so the marked term is always visible.
+  const from = i > 36 ? text.indexOf(' ', i - 36) + 1 || i - 36 : 0;
+  const lead = (from > 0 ? '…' : '') + text.slice(from, i);
+  return <>{lead}<mark>{text.slice(i, i + t.length)}</mark>{text.slice(i + t.length)}</>;
+}
 
 /**
  * Site-wide quick search. Opens with ⌘K / Ctrl+K, "/", or the header button. Uses a native
  * <dialog>, so focus trapping, Escape and the top layer come from the browser.
  */
-export function CommandPalette({ lang, links }: { lang: Lang; links: { href: string; label: string }[] }) {
+export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; links: { href: string; label: string; keywords?: string }[]; signedIn?: boolean }) {
   const c = (k: keyof typeof COPY) => pick(COPY[k], lang);
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState('');
-  const [result, setResult] = useState<{ term: string; hits: Hit[] } | null>(null);
+  const [result, setResult] = useState<{ term: string; hits: Hit[] | null } | null>(null);
   // Results only count for the query that produced them, so stale hits never flash.
-  const hits = result && result.term === q.trim() && q.trim().length >= 2 ? result.hits : null;
+  const term = q.trim();
+  const fresh = result && result.term === term && term.length >= 2 ? result : null;
+  const hits = fresh?.hits ?? null;
+  const failed = !!fresh && fresh.hits === null;
+  const pending = term.length >= 2 && !fresh;
   const [active, setActive] = useState(0);
 
   const open = useCallback(() => {
-    dialog.current?.showModal();
-    requestAnimationFrame(() => input.current?.select());
+    const d = dialog.current;
+    if (!d || d.open) return;
+    d.showModal();
+    // The dialog is in the top layer, so the input can take focus now. Selecting a kept query right
+    // away (not a frame later) means keys typed straight after ⌘K replace it instead of being overwritten.
+    if (input.current?.value) input.current.select();
+    else input.current?.focus();
   }, []);
 
   useEffect(() => {
@@ -61,10 +85,13 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
     const id = setTimeout(async () => {
       try {
         const res = await fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal: ctrl.signal });
+        if (!res.ok) throw new Error(String(res.status));
         const data = (await res.json()) as { hits: Hit[] };
         setResult({ term, hits: data.hits });
         setActive(0);
-      } catch {}
+      } catch (e) {
+        if ((e as Error).name !== 'AbortError') setResult({ term, hits: null });
+      }
     }, 140);
     return () => {
       clearTimeout(id);
@@ -79,12 +106,27 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
     '/about': <Info size={16} />,
     '/talk': <MessageCircle size={16} />,
     '/account': <User size={16} />,
+    '/study': <BookOpenText size={16} />,
+    '/study/words': <Languages size={16} />,
+    '/study/notebook': <NotebookPen size={16} />,
+    '/facilitate': <Users size={16} />,
   };
+  const iconFor = (href: string) => icons[href.split(/[?#]/)[0]] ?? icons[`/${href.split('/')[1]}`];
+  const needle = term.toLowerCase();
   const items: Item[] = hits
-    ? hits.map((h) => ({ href: h.href, title: h.title, section: h.section, icon: icons[`/${h.href.split('/')[1]}`], locked: h.locked }))
-    : links.filter((l) => !q.trim() || l.label.toLowerCase().includes(q.trim().toLowerCase())).map((l) => ({ href: l.href, title: l.label, section: c('page'), icon: icons[l.href] }));
+    ? hits.map((h) => ({ href: h.href, title: h.title, section: h.section, snippet: h.snippet, icon: iconFor(h.href), locked: h.locked }))
+    : failed || pending
+      ? []
+      : links
+          .filter((l) => !needle || l.label.toLowerCase().includes(needle) || (l.keywords ?? '').toLowerCase().includes(needle))
+          .map((l) => ({ href: l.href, title: l.label, section: c('page'), icon: iconFor(l.href), locked: !canOpen(l.href, signedIn) }));
   const showAll = q.trim().length >= 2;
   const count = items.length + (showAll ? 1 : 0);
+
+  // Arrowing down a long list keeps the highlighted row in view.
+  useEffect(() => {
+    document.getElementById(`palette-${active}`)?.scrollIntoView({ block: 'nearest' });
+  }, [active]);
 
   const go = (href: string) => {
     dialog.current?.close();
@@ -116,7 +158,7 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
         className="glass-strong m-0 mx-auto mt-[12vh] w-[min(640px,calc(100vw-24px))] max-w-none overflow-hidden rounded-[22px] p-0"
       >
         <div className="flex items-center gap-3 border-b border-[var(--rule)] px-5">
-          <Search size={18} className="shrink-0 text-[var(--faint)]" />
+          {pending ? <Loader2 size={18} aria-hidden="true" className="shrink-0 animate-spin text-[var(--accent)] motion-reduce:animate-none" /> : <Search size={18} aria-hidden="true" className="shrink-0 text-[var(--faint)]" />}
           <input
             ref={input}
             value={q}
@@ -132,14 +174,21 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
             aria-activedescendant={count ? `palette-${active}` : undefined}
             role="combobox"
             aria-expanded="true"
+            aria-busy={pending || undefined}
             className="sans h-14 w-full bg-transparent text-[1.02rem] text-[var(--ink)] outline-none placeholder:text-[var(--faint)]"
           />
           <kbd className="shrink-0">esc</kbd>
         </div>
 
         <div className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
-          <p className="kicker px-3 pb-1 pt-2">{hits ? c('results') : c('jump')}</p>
-          {hits && hits.length === 0 && <p className="sans px-3 py-3 text-[.92rem] text-[var(--ink-soft)]">{c('none')}</p>}
+          {pending ? (
+            <p className="sans flex items-center gap-2 px-3 pb-1 pt-2 text-[.86rem] text-[var(--ink-soft)]" role="status">{c('searching')}…</p>
+          ) : failed ? (
+            <p className="sans flex items-center gap-2 px-3 py-3 text-[.92rem] text-[var(--ink-soft)]" role="alert"><WifiOff size={15} aria-hidden="true" /> {c('failed')}</p>
+          ) : (
+            <p className="kicker px-3 pb-1 pt-2">{hits ? c('results') : c('jump')}</p>
+          )}
+          {hits && hits.length === 0 && <p className="sans px-3 py-3 text-[.92rem] text-[var(--ink-soft)]" role="status">{c('none')}</p>}
           <ul id="palette-list" role="listbox" className="m-0 list-none p-0">
             {items.map((it, i) => (
               <li
@@ -156,10 +205,11 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[.95rem] font-medium text-[var(--ink)]">{it.title}</span>
-                  <span className="flex items-center gap-1.5 truncate text-[.76rem] text-[var(--faint)]">
+                  <span className="flex items-center gap-1.5 truncate text-[.76rem] text-[var(--ink-soft)]">
                     {it.section}
                     {it.locked && <><span aria-hidden="true">·</span><LockKeyhole size={11} aria-hidden="true" /> {c('free')}</>}
                   </span>
+                  {it.snippet && <span className="palette-snippet mt-0.5 block truncate text-[.8rem] text-[var(--ink-soft)]"><Snippet text={it.snippet} term={term} /></span>}
                 </span>
                 {i === active && <CornerDownLeft size={15} className="text-[var(--accent)]" />}
               </li>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CONFIDENCE, pick, type Confidence, type Lang } from '@/lib/i18n';
+import { confKey, evidenceCounts } from '@/lib/evidence';
 
 /** What each confidence label means, from docs/EDITORIAL.md. */
 export const CONFIDENCE_MEANING: Record<Confidence, Record<Lang, string>> = {
@@ -11,12 +12,7 @@ export const CONFIDENCE_MEANING: Record<Confidence, Record<Lang, string>> = {
   rejected: { en: 'A popular claim the evidence doesn’t support.', es: 'Una idea popular que la evidencia no respalda.', pt: 'Uma ideia popular que a evidência não sustenta.' },
 };
 
-/** A frontmatter label ("my read", "debated: the two views") to its confidence key. */
-export function confKey(label: string): Confidence | null {
-  const k = label.split(':')[0].trim().toLowerCase();
-  const key = k === 'my read' ? 'our read' : k;
-  return key in CONFIDENCE ? (key as Confidence) : null;
-}
+export { confKey } from '@/lib/evidence';
 
 const CONF_VAR: Record<Confidence, string> = {
   consensus: 'var(--c-consensus)',
@@ -36,6 +32,51 @@ export function ConfDots({ labels, lang }: { labels: string[]; lang: Lang }) {
         <span key={i} className="h-2 w-2 rounded-full" style={{ background: CONF_VAR[k] }} />
       ))}
     </span>
+  );
+}
+
+/**
+ * The evidence bar: one segment per labelled claim, in the five labels' fixed colors, with the
+ * counts written out beside it ("3 Consensus · 1 Debated"), so the colors never have to be decoded.
+ */
+export function EvidenceBar({ labels, lang, className = '', caption }: { labels: string[]; lang: Lang; className?: string; caption?: string }) {
+  const counts = evidenceCounts(labels);
+  if (!counts.length) return null;
+  return (
+    <span className={`evidence ${className}`}>
+      {caption && <span className="kicker block">{caption}</span>}
+      <span className="evidence-bar" aria-hidden="true">
+        {counts.map(({ key, n }) => (
+          <span key={key} style={{ flexGrow: n, background: CONF_VAR[key] }} />
+        ))}
+      </span>
+      <span className="evidence-counts">
+        {counts.map(({ key, n }) => (
+          <span key={key} className="evidence-count">
+            <span aria-hidden="true" className="evidence-swatch" style={{ background: CONF_VAR[key] }} />
+            <span className="font-semibold text-[var(--ink)]">{n}</span> {CONFIDENCE[key][lang]}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/** The five labels in one line, each with its color: the key to every evidence bar on the page. */
+export function EvidenceKey({ lang, title }: { lang: Lang; title: string }) {
+  return (
+    <details className="evidence-key well group px-4 py-3">
+      <summary className="sans flex min-h-10 cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 text-[.84rem] text-[var(--ink-soft)]">
+        <span className="font-semibold text-[var(--ink)]">{title}</span>
+        {(Object.keys(CONFIDENCE) as Confidence[]).map((k) => (
+          <span key={k} className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="evidence-swatch" style={{ background: CONF_VAR[k] }} /> {CONFIDENCE[k][lang]}
+          </span>
+        ))}
+        <ArrowRight size={14} aria-hidden="true" className="ml-auto rotate-90 text-[var(--accent)] transition-transform group-open:-rotate-90" />
+      </summary>
+      <ConfidenceLegend lang={lang} className="mt-3" />
+    </details>
   );
 }
 

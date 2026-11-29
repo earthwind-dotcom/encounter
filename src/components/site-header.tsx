@@ -6,6 +6,7 @@ import { SettingsMenu, ThemeChoice, type SettingsLabels } from './settings-menu'
 import { NavLinks } from './nav-links';
 import { CommandPalette } from './command-palette';
 import { MobileMenu } from './mobile-menu';
+import { ScrollChrome } from './scroll-chrome';
 
 /** The brand mark: the favicon's "E", lit like the dawn behind it. */
 export function Mark({ size = 30 }: { size?: number }) {
@@ -47,7 +48,12 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
   const account = user ? { href: '/account', label: t('account', lang) } : { href: '/signin', label: t('signIn', lang) };
   const join = user ? null : { href: '/signup?next=/course/1', label: t('signUp', lang) };
   const search = { href: '/search', label: t('search', lang) };
-  const paletteLinks = [...links, about, talk, account, ...(user && user.role !== 'learner' ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
+  // The tools carry the words people type for them ("greek", "strong's", "journal").
+  const tools = [
+    { href: '/study/words', label: t('wordStudy', lang), keywords: 'word study greek hebrew strongs strong\'s lexicon original griego hebreo grego hebraico palabras palavras' },
+    { href: '/study/notebook', label: t('notebook', lang), keywords: 'notebook notes journal cuaderno notas caderno anotações' },
+  ];
+  const paletteLinks = [...links, ...tools, about, talk, account, ...(user && user.role !== 'learner' ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
   const settings: SettingsLabels = {
     settings: t('settings', lang),
     theme: t('theme', lang),
@@ -58,7 +64,8 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 pt-3">
+    <header className="site-header no-print sticky top-0 z-40 pt-3">
+      <ScrollChrome />
       <div className="shell">
         <div className="glass-strong flex h-14 items-center gap-1.5 rounded-full pl-3 pr-2 sm:gap-2 sm:pl-4">
           <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
@@ -71,7 +78,7 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
           </nav>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
-            <CommandPalette lang={lang} links={paletteLinks} />
+            <CommandPalette lang={lang} links={paletteLinks} signedIn={!!user} />
             <div className="hidden lg:block">
               <SettingsMenu lang={lang} labels={settings} />
             </div>

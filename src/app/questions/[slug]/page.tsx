@@ -7,7 +7,7 @@ import { learnerState } from '@/lib/learner';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
 import { ArrowRight, BookMarked, MessageCircle, Scale, Zap } from 'lucide-react';
-import { IconTile, PageHeader } from '@/components/ui';
+import { EvidenceBar, IconTile, PageHeader } from '@/components/ui';
 import { ReadingProgress, Toc } from '@/components/reading';
 import { LearnerTools } from '@/components/learner-tools';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
@@ -57,15 +57,20 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
             <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[var(--accent)] to-[var(--gold)]" />
             <h2 id="short" className="kicker kicker-accent flex items-center gap-2"><Zap size={13} /> {t('shortAnswer', lang)}</h2>
             <p className="mt-3 max-w-[60ch] text-[1.28rem] leading-relaxed">{q.short}</p>
+            {q.standing.length > 0 && (
+              <a href="#standing" className="mt-5 block max-w-fit rounded-xl text-inherit no-underline hover:opacity-90">
+                <EvidenceBar labels={q.standing.map((s) => s.label)} lang={lang} caption={t('standing', lang)} />
+              </a>
+            )}
           </section>
 
-          <div className="glass rise rise-2 rounded-[24px] p-6 sm:p-10">
+          <div className="glass reading-sheet rise rise-2 rounded-[24px] p-6 sm:p-10">
             <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
 
             {q.standing.length > 0 && (
               <section className="mt-12" aria-labelledby="standing">
                 <div className="well max-w-[var(--measure)] p-5 sm:p-7">
-                  <h3 id="standing" className="kicker flex items-center gap-2"><Scale size={13} /> {t('standing', lang)}</h3>
+                  <h3 id="standing" className="kicker flex scroll-mt-28 items-center gap-2"><Scale size={13} /> {t('standing', lang)}</h3>
                   <ul className="mt-4 list-none space-y-0 p-0">
                     {q.standing.map((s, k) => (
                       <li key={k} className="border-t border-[var(--rule)] py-3.5 text-[.98rem] leading-normal text-[var(--ink-soft)] first:border-t-0 first:pt-0">

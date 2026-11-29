@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { ArrowRight, Languages } from 'lucide-react';
+import { wordStudyHref } from '@/lib/word-links';
 import { notFound } from 'next/navigation';
 import { getLibrary, getLibraryArticle, libraryAudience } from '@/lib/content';
 import { learnerState } from '@/lib/learner';
@@ -36,6 +38,7 @@ export async function LegacyArticle({
   const list = getLibrary()[section].articles.filter((a) => !slugs || slugs.includes(a.slug));
   const showList = list.length > 1;
   const tools = track ? await learnerState(`library:${section}/${slug}`, lang) : null;
+  const lookUp = section === 'roots' || section === 'reflections' ? wordStudyHref(article.ref) : null;
 
   return (
     <div className={`shell grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 lg:gap-10 ${showList ? 'lg:grid-cols-[250px_minmax(0,1fr)]' : 'max-w-[920px]'}`}>
@@ -79,12 +82,24 @@ export async function LegacyArticle({
             <Link href={parent.href} className="kicker kicker-accent">{parent.label}</Link> <span className="text-[var(--rule-strong)]">/</span> {label}
           </p>
         )}
-        <div className="glass rise rounded-[24px] p-6 sm:p-10 lg:p-12">
+        <div className="glass reading-sheet rise rounded-[24px] p-6 sm:p-10 lg:p-12">
           <div className="max-w-[var(--measure)]">
             {libraryAudience(section, lang) && <p className="audience-note mb-6">{libraryAudience(section, lang)}</p>}
             <ArticleHtml html={article.html} />
           </div>
         </div>
+        {lookUp && (
+          <Link href={lookUp} className="glass lift no-print flex items-center gap-4 rounded-[22px] p-5 text-[var(--ink)]">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={19} /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[1.08rem] font-medium leading-snug">{pick({ en: 'Look up the words yourself', es: 'Busca tú mismo las palabras', pt: 'Pesquise você mesmo as palavras' }, lang)}</span>
+              <span className="sans block text-[.86rem] text-[var(--ink-soft)]">
+                {pick({ en: 'Open', es: 'Abre', pt: 'Abra' }, lang)} {article.ref.split(' · ')[0]} {pick({ en: 'in the word study and tap any word for the Hebrew or Greek behind it.', es: 'en el estudio de palabras y toca cualquier palabra para ver el hebreo o el griego detrás.', pt: 'no estudo de palavras e toque em qualquer palavra para ver o hebraico ou o grego por trás dela.' }, lang)}
+              </span>
+            </span>
+            <ArrowRight size={17} className="shrink-0 text-[var(--accent)]" />
+          </Link>
+        )}
         {tools && <LearnerTools {...tools} notes={section === 'reflections' || section === 'roots' || section === 'provenance'} returnTo={`${base}/${slug}`} />}
         <p className="sr-only">{t('navLibrary', lang)}</p>
       </div>

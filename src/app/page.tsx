@@ -121,11 +121,12 @@ export default async function Home() {
               </div>
               <p className="mt-5 text-[1.6rem] font-medium leading-tight tracking-[-.01em]">{featured.title}</p>
               <p className="mt-3 line-clamp-4 text-[1rem] leading-relaxed text-[var(--ink-soft)]">{featured.short}</p>
-              <div className="well mt-6 p-4">
-                <p className="kicker mb-3">{c('evidence')}</p>
+              {/* The card sits over a photo: the list gets a near-opaque well so it holds 4.5:1 in both themes. */}
+              <div className="well hero-evidence mt-6 p-4">
+                <p className="kicker mb-3 !text-[var(--ink-soft)]">{c('evidence')}</p>
                 <ul className="m-0 list-none space-y-2.5 p-0">
                   {featured.standing.slice(0, 3).map((s, i) => (
-                    <li key={i} className="text-[.92rem] leading-snug text-[var(--ink-soft)]">
+                    <li key={i} className="text-[.92rem] leading-snug text-[var(--ink)]">
                       <span dangerouslySetInnerHTML={{ __html: withBadges(`[${s.label}]`, lang) }} /> {s.claim}
                     </li>
                   ))}

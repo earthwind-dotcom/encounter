@@ -12,13 +12,16 @@ import { cohortsForMember } from '@/lib/cohorts';
 import { JoinCohortForm } from '@/components/cohort-forms';
 import { StagePicker } from '@/components/stage-picker';
 import { getLang } from '@/lib/lang';
-import { pick, t, type Lang } from '@/lib/i18n';
+import { countLabel, pick, t, type Lang, type Plural } from '@/lib/i18n';
+
+const ANSWER_WORD: Plural = { en: { one: 'answer', other: 'answers' }, es: { one: 'respuesta', other: 'respuestas' }, pt: { one: 'resposta', other: 'respostas' } };
+const NOTE_WORD: Plural = { en: { one: 'note', other: 'notes' }, es: { one: 'nota', other: 'notas' }, pt: { one: 'nota', other: 'notas' } };
 import { ArrowRight, BookOpenText, Compass, HelpCircle, Sprout, KeyRound, LayoutDashboard, Lock, LogOut, NotebookPen, Play, ShieldCheck, Trash2, Users } from 'lucide-react';
 import { PageHeader, ProgressRing, Stat } from '@/components/ui';
 import { PracticeCalendar } from '@/components/lms/practice';
 import { practiceDays } from '@/lib/practice';
 import { getLessons, lessonKey } from '@/lib/study';
-import { currentStudy } from '@/lib/notebook';
+import { countEntries, currentStudy } from '@/lib/notebook';
 
 const COPY = {
   pickUp: { en: 'Pick up where you left off', es: 'Sigue donde te quedaste', pt: 'Continue de onde parou' },
@@ -50,6 +53,8 @@ const COPY = {
     es: 'Tu facilitador verá qué sesiones marcaste como hechas, para saber cómo vas. Nunca tus notas, y nunca tu respuesta de arriba.',
     pt: 'Seu facilitador verá quais sessões você marcou como feitas, para saber como você está indo. Nunca suas notas, e nunca sua resposta acima.',
   },
+  notesTitle: { en: 'Your notebook: notes on pages', es: 'Tu cuaderno: notas en páginas', pt: 'Seu caderno: notas em páginas' },
+  openStudy: { en: 'Your notebook: the study', es: 'Tu cuaderno: el estudio', pt: 'Seu caderno: o estudo' },
   notesEmpty: {
     en: 'Notes you write on any session, question or article will collect here.',
     es: 'Las notas que escribas en cualquier sesión, pregunta o artículo se juntarán aquí.',
@@ -116,7 +121,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const courseDone = sessions.filter((s) => done.has(`course:${s.n}`)).length;
   const lessons = getLessons(lang);
   const lessonsDone = lessons.filter((l) => done.has(lessonKey(l.n))).length;
-  const study = await currentStudy(db, user.id);
+  const [study, answers] = await Promise.all([currentStudy(db, user.id), countEntries(db, user.id)]);
   const questionsDone = getQuestions('en').filter((q) => done.has(`question:${q.slug}`)).length;
 
   const card = 'glass p-6 sm:p-7';
@@ -144,7 +149,20 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           </span>
         </Link>
         <div className="rise rise-2 [&>div]:h-full"><Stat label={c('questionsRead')} value={questionsDone} hint={<Link href="/questions">{c('browse')}</Link>} icon={<HelpCircle size={19} />} /></div>
-        <div className="rise rise-3 [&>div]:h-full"><Stat label={t('yourNotes', lang)} value={notes.length} hint={pick({ en: 'Private to you', es: 'Solo para ti', pt: 'Só para você' }, lang)} icon={<NotebookPen size={19} />} /></div>
+        <div className="rise rise-3 [&>div]:h-full">
+          {/* One notebook: the study answers and the notes on any page, counted together. */}
+          <Stat
+            label={t('notebook', lang)}
+            value={notes.length + answers}
+            icon={<NotebookPen size={19} />}
+            hint={
+              <span className="flex flex-col gap-0.5">
+                <Link href="/study/notebook">{countLabel(answers, ANSWER_WORD, lang)} · {pick({ en: 'your study', es: 'tu estudio', pt: 'seu estudo' }, lang)}</Link>
+                <Link href="#notes">{countLabel(notes.length, NOTE_WORD, lang)} · {pick({ en: 'on pages', es: 'en páginas', pt: 'em páginas' }, lang)}</Link>
+              </span>
+            }
+          />
+        </div>
       </div>
 
       <Link href={study ? '/study/notebook' : '/study'} className="glass lift rise mt-4 flex flex-wrap items-center gap-4 rounded-[22px] p-5 text-[var(--ink)]">
@@ -220,7 +238,10 @@ export default async function Account({ searchParams }: { searchParams: Promise<
       </div>
 
       <section className={`${card} mt-6`} aria-labelledby="notes">
-        <h2 id="notes" className="flex items-center gap-2.5 text-[1.35rem] font-medium"><NotebookPen size={19} className="text-[var(--accent)]" /> {t('yourNotes', lang)}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="notes" className="flex scroll-mt-28 items-center gap-2.5 text-[1.35rem] font-medium"><NotebookPen size={19} className="text-[var(--accent)]" /> {c('notesTitle')}</h2>
+          <Link href="/study/notebook" className="btn btn-ghost btn-sm">{c('openStudy')} <ArrowRight size={14} /></Link>
+        </div>
         {notes.length === 0 ? (
           <p className="mt-2 text-[var(--ink-soft)]">{c('notesEmpty')}</p>
         ) : (

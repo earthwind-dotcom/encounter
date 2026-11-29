@@ -35,8 +35,30 @@ interface Doc {
   weight: number;
 }
 
+/**
+ * The study tools, so "greek", "strong's" or "notebook" finds them, not only lessons that mention
+ * the words. The keywords are searched but never shown.
+ */
+export const TOOLS = [
+  {
+    href: '/study/words',
+    title: { en: 'Word study', es: 'Estudio de palabras', pt: 'Estudo de palavras' },
+    section: { en: 'Tool · Hebrew and Greek', es: 'Herramienta · hebreo y griego', pt: 'Ferramenta · hebraico e grego' },
+    keywords: 'word study greek hebrew strongs strong\'s lexicon original language interlinear griego hebreo léxico grego hebraico',
+  },
+  {
+    href: '/study/notebook',
+    title: { en: 'Your notebook', es: 'Tu cuaderno', pt: 'Seu caderno' },
+    section: { en: 'Tool · your study and notes', es: 'Herramienta · tu estudio y tus notas', pt: 'Ferramenta · seu estudo e suas notas' },
+    keywords: 'notebook notes journal cuaderno notas diario caderno anotações',
+  },
+] as const;
+
 function corpus(lang: Lang): Doc[] {
   const docs: Doc[] = [];
+  for (const t of TOOLS) {
+    docs.push({ href: t.href, section: pick(t.section, lang), title: pick(t.title, lang), text: t.keywords, weight: 20 });
+  }
   for (const q of getQuestions(lang)) {
     docs.push({ href: `/questions/${q.slug}`, section: pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang), title: q.title, text: strip(labelsAsText(`${q.short} ${q.body} ${q.standing.map((s) => s.claim).join(' ')}`, lang)), weight: 3 });
   }
@@ -84,7 +106,8 @@ export function search(query: string, lang: Lang, limit = 30): Hit[] {
       score += (inTitle ? 10 : 0) + Math.min(count, 5);
     }
     if (!all) continue;
-    hits.push({ href: doc.href, section: doc.section, title: doc.title, snippet: snippet(doc.text, terms[0]), score: score * doc.weight });
+    const tool = TOOLS.some((t) => t.href === doc.href);
+    hits.push({ href: doc.href, section: doc.section, title: doc.title, snippet: tool ? '' : snippet(doc.text, terms[0]), score: score * doc.weight });
   }
   return hits.sort((a, b) => b.score - a.score).slice(0, limit);
 }
