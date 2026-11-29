@@ -14,7 +14,9 @@
     "import:legacy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-legacy.mts",
     "gmail:auth": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gmail-auth.mts",
     "migrate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/migrate.mts",
-    "import:vault": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-vault.mts"
+    "import:vault": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-vault.mts",
+    "bible:fetch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-bible-sources.mts",
+    "bible:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-word-study.mts"
   },
   "engines": {
     "node": ">=20.9"
