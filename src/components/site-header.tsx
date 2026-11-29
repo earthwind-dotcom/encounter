@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
-import { pick, t, type Lang } from '@/lib/i18n';
+import { t, type Lang } from '@/lib/i18n';
 import { LangSwitch } from './lang-switch';
 import { SettingsMenu, ThemeChoice, type SettingsLabels } from './settings-menu';
 import { NavLinks } from './nav-links';
@@ -28,7 +28,7 @@ export function Mark({ size = 30 }: { size?: number }) {
 function Initials({ name }: { name: string }) {
   const letters = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || '·';
   return (
-    <span className="sans grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#e0956a] to-[#9a4a26] text-[.72rem] font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)]">
+    <span className="sans grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#a9532b] to-[#6e3018] text-[.75rem] font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)]">
       {letters}
     </span>
   );
@@ -61,12 +61,12 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
     <header className="no-print sticky top-0 z-40 pt-3">
       <div className="shell">
         <div className="glass-strong flex h-14 items-center gap-1.5 rounded-full pl-3 pr-2 sm:gap-2 sm:pl-4">
-          <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 text-[var(--ink)]" aria-label="Encounter, home">
+          <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
             <Mark />
             <span className="mono hidden text-[.78rem] font-medium tracking-[.3em] uppercase sm:inline lg:hidden xl:inline">Encounter</span>
           </Link>
 
-          <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 lg:flex xl:ml-3">
+          <nav aria-label={t('mainNav', lang)} className="ml-2 hidden items-center gap-0.5 lg:flex xl:ml-3">
             <NavLinks links={links} />
           </nav>
 
@@ -76,8 +76,10 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
               <SettingsMenu lang={lang} labels={settings} />
             </div>
             {user ? (
-              <Link href="/account" className="hidden rounded-full p-0.5 transition-transform hover:scale-105 lg:block" aria-label={t('account', lang)} title={`${user.name} · ${t('account', lang)}`}>
+              <Link href="/account" className="hidden rounded-full p-0.5 transition-transform hover:scale-105 lg:block" title={`${user.name} · ${t('account', lang)}`}>
+                {/* Accessible name "LT, Your account": it starts with the initials you can see. */}
                 <Initials name={user.name} />
+                <span className="sr-only">, {t('account', lang)}</span>
               </Link>
             ) : (
               <>
@@ -99,8 +101,9 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
               account={account}
               join={join}
               search={search}
-              label={pick({ en: 'Menu', es: 'Menú', pt: 'Menu' }, lang)}
-              closeLabel={pick({ en: 'Close', es: 'Cerrar', pt: 'Fechar' }, lang)}
+              label={t('menu', lang)}
+              closeLabel={t('close', lang)}
+              navLabel={t('mainNav', lang)}
             >
               <div className="flex flex-wrap items-center gap-3">
                 <ThemeChoice labels={settings} />

@@ -153,7 +153,7 @@ export function WordReader({
       <div id={`${id}-panel`} role={passages.length > 1 ? 'tabpanel' : undefined} className="px-5 pb-5 pt-4 sm:px-7 sm:pb-7">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="m-0 text-[1.05rem] font-medium">{p.label}</p>
-          <span className="sans text-[.74rem] text-[var(--faint)]">{mode === 'study' ? labels.studyTranslation : labels.readTranslation}</span>
+          <span className="sans text-[.75rem] text-[var(--faint)]">{mode === 'study' ? labels.studyTranslation : labels.readTranslation}</span>
         </div>
         {mode === 'study' && <p className="sans mb-4 mt-0 flex items-center gap-2 text-[.82rem] text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-hint-dot" />{labels.hint}</p>}
 
@@ -163,14 +163,14 @@ export function WordReader({
               ? p.read.map((v, i) => (
                   <span key={`${v.chapter}:${v.verse}`}>
                     {chapterMark(i, v.chapter)}
-                    <sup className="sans mr-0.5 text-[.62rem] font-medium text-[var(--faint)]">{v.verse}</sup>
+                    <sup className="sans mr-0.5 text-[.75rem] font-medium text-[var(--faint)]">{v.verse}</sup>
                     {v.text}{' '}
                   </span>
                 ))
               : p.words.map((v, vi) => (
                   <span key={`${v.chapter}:${v.verse}`}>
                     {chapterMark(vi, v.chapter)}
-                    <sup className="sans mr-0.5 text-[.62rem] font-medium text-[var(--faint)]">{v.verse}</sup>
+                    <sup className="sans mr-0.5 text-[.75rem] font-medium text-[var(--faint)]">{v.verse}</sup>
                     {v.segments.map((s, si) =>
                       s.w && s.w.some((i) => v.words[i].strong) ? (
                         // A span, not a <button>: buttons are always inline-block, so a phrase couldn't
@@ -208,7 +208,7 @@ export function WordReader({
           </button>
         )}
         {mode === 'study' ? (
-          <p className="sans mt-4 text-[.74rem] leading-relaxed text-[var(--faint)]">
+          <p className="sans mt-4 text-[.75rem] leading-relaxed text-[var(--faint)]">
             {labels.credit} <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">{labels.creditStep}</a>.
           </p>
         ) : (
@@ -341,7 +341,7 @@ function WordPanel({
             <p lang={hebrew ? 'he' : 'el'} dir={hebrew ? 'rtl' : 'ltr'} className={`orig m-0 mt-2 text-[2.1rem] leading-tight ${hebrew ? 'text-right' : ''}`}>{word.original}</p>
             <p className="m-0 mt-1 text-[1.05rem] italic text-[var(--ink-soft)]">{word.translit}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="pill pill-accent mono !text-[.72rem]">{word.strong}</span>
+              <span className="pill pill-accent mono !text-[.75rem]">{word.strong}</span>
               {word.parsing && <span className="sans text-[.78rem] text-[var(--faint)]">{word.parsing.replace(/ \| /g, ' + ')}</span>}
             </div>
           </div>
@@ -373,14 +373,17 @@ function WordPanel({
 
               <div className="flex flex-wrap items-center gap-2">
                 {studyId ? (
-                  <button type="button" onClick={save} disabled={saved === 'saving' || saved === 'saved'} className="btn btn-sm">
+                  <button type="button" onClick={() => saved !== 'saving' && saved !== 'saved' && save()} aria-disabled={saved === 'saving' || saved === 'saved' || undefined} className="btn btn-sm">
                     {saved === 'saved' ? <Check size={14} /> : saved === 'saving' ? <Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> : <NotebookPen size={14} />}
                     {saved === 'saved' ? labels.saved : labels.save}
                   </button>
                 ) : (
                   <a href={startHref} className="btn btn-ghost btn-sm"><NotebookPen size={14} /> {labels.startNotebook}</a>
                 )}
-                {saved === 'error' && <span className="sans text-[.8rem] text-[var(--accent)]">{labels.saveFailed}</span>}
+                {/* Focus stays on the button (aria-disabled, not disabled); the result is announced here. */}
+                <span role="status" className={saved === 'error' ? 'sans text-[.8rem] text-[var(--accent)]' : 'sr-only'}>
+                  {saved === 'saved' ? labels.saved : saved === 'error' ? labels.saveFailed : ''}
+                </span>
                 {repeats > 1 && <span className="sans text-[.8rem] text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-same-swatch" /> {fill(labels.inPassage, repeats)}</span>}
               </div>
 
@@ -395,7 +398,7 @@ function WordPanel({
                 <ol className="ws-uses m-0 mt-3 list-none space-y-2 p-0">
                   {uses.map((u) => (
                     <li key={`${u.book}:${u.chapter}:${u.verse}`} className={u.book === passage.book && u.chapter === verse.chapter && u.verse === verse.verse ? 'ws-use-here' : ''}>
-                      <p className="sans m-0 text-[.74rem] font-semibold text-[var(--accent)]">{u.label}</p>
+                      <p className="sans m-0 text-[.75rem] font-semibold text-[var(--accent)]">{u.label}</p>
                       <p className="m-0 mt-0.5 text-[.95rem] leading-snug"><Marked text={u.text} marks={u.marks} /></p>
                     </li>
                   ))}
@@ -409,7 +412,7 @@ function WordPanel({
             </>
           )}
 
-          <p className="sans m-0 border-t border-[var(--rule)] pt-4 text-[.72rem] leading-relaxed text-[var(--faint)]">
+          <p className="sans m-0 border-t border-[var(--rule)] pt-4 text-[.75rem] leading-relaxed text-[var(--faint)]">
             {labels.credit} <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">{labels.creditStep}</a>.
           </p>
         </div>

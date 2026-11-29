@@ -39,7 +39,8 @@ What actually got Jesus executed?
 Honest prayer. Once a day, say one true sentence out loud to God. Even if it's anger. Even if
 it's "I don't know if you're there."
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. What exactly does Jesus do and say in the temple? What does he quote?
 2. Why would a religious act at the temple look like a political threat to Rome?
 3. Mark spends a third of his book on one week. What does that tell you about what he thinks matters?

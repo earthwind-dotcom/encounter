@@ -69,7 +69,7 @@
     --paper-2: #1a1713;
     --ink: #efe8dd;
     --ink-soft: #bfb6a9;
-    --faint: #8e8579;
+    --faint: #a39a8e;
     --rule: rgb(255 240 220 / 0.09);
     --rule-strong: rgb(255 240 220 / 0.16);
     --accent: #ec9f72;
@@ -109,7 +109,7 @@
   --paper-2: #1a1713;
   --ink: #efe8dd;
   --ink-soft: #bfb6a9;
-  --faint: #8e8579;
+  --faint: #a39a8e;
   --rule: rgb(255 240 220 / 0.09);
   --rule-strong: rgb(255 240 220 / 0.16);
   --accent: #ec9f72;
@@ -243,13 +243,13 @@ a:hover { color: var(--ink); }
 .sans { font-family: var(--sans); }
 .kicker {
   font-family: var(--mono);
-  font-size: .7rem;
+  font-size: .75rem;
   font-weight: 500;
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--faint);
 }
-.kicker-accent { color: var(--accent); }
+.kicker-accent { color: var(--accent-ink); }
 .shell { max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
 @media (max-width: 900px) { .shell { padding-left: 16px; padding-right: 16px; } }
 .measure { max-width: var(--measure); }
@@ -308,11 +308,16 @@ a:hover { color: var(--ink); }
 /* Small status chips. */
 .pill {
   display: inline-flex; align-items: center; gap: .35rem;
-  font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .01em; line-height: 1;
+  font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .01em; line-height: 1;
   padding: .32rem .6rem; border-radius: 999px; white-space: nowrap;
   color: var(--ink-soft); background: var(--glass-inner-2); border: 1px solid var(--rule);
 }
-.pill-accent { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.pill-accent { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+.audience-note {
+  display: inline-block; max-width: 60ch;
+  font-family: var(--sans); font-size: .875rem; line-height: 1.5; color: var(--ink-soft);
+  padding: .55rem .9rem; border-radius: var(--radius-sm); border: 1px solid var(--rule); background: var(--glass-inner-2);
+}
 .pill-ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
 
 .field { display: block; margin-bottom: 1.1rem; }
@@ -339,7 +344,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
   --c: var(--c-ours);
   display: inline-flex; align-items: center; gap: .4em;
   font-family: var(--sans);
-  font-size: .68rem;
+  font-size: .75rem;
   font-weight: 650;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -359,7 +364,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .conf[data-conf="debated"] { --c: var(--c-debated); }
 .conf[data-conf="our read"] { --c: var(--c-ours); }
 .conf[data-conf="rejected"] { --c: var(--c-rejected); }
-.conf-note { font-style: italic; color: var(--faint); font-size: .92em; }
+.conf-note { font-style: italic; color: var(--ink-soft); font-size: .92em; }
 
 /* ============================================================
    Article typography. Used by imported Marginalia entries and
@@ -375,7 +380,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
   margin: 0 0 .55em;
 }
 .article .eyebrow {
-  font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase;
   color: var(--faint); margin: 0 0 18px;
 }
 .article .eyebrow b { color: var(--accent); font-weight: 500; }
@@ -397,7 +402,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .article .apphead span.wide { white-space: normal; }
 .article .apphead k { text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin-right: .5rem; }
 .article .entrydate {
-  font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--faint); margin: 0 0 1.6rem;
 }
 .article .body h2 {
@@ -418,24 +423,24 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
   padding: 1.7rem 1.9rem 1.8rem;
 }
 .article .apparatus h3 {
-  font-family: var(--mono); font-size: .68rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+  font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
   color: var(--faint); margin: 0 0 1.1rem;
 }
 .article .apparatus dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 1.4rem; row-gap: .66rem; margin: 0; }
-.article .apparatus dt { font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); padding-top: .32em; }
+.article .apparatus dt { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); padding-top: .32em; }
 .article .apparatus dd { margin: 0; font-size: .98rem; line-height: 1.5; color: var(--ink-soft); }
 .article .apparatus .sources {
   margin: 1.3rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule);
-  font-family: var(--mono); font-size: .74rem; line-height: 1.75; color: var(--faint); text-indent: 0;
+  font-family: var(--mono); font-size: .875rem; line-height: 1.7; color: var(--faint); text-indent: 0;
 }
 .article .apparatus .sources k, .article .apparatus .sources .k { color: var(--ink-soft); text-transform: uppercase; letter-spacing: .1em; margin-right: .4rem; }
 .article .availability, .article .xlate {
   margin: 2rem 0; padding: .85rem 1.1rem; border: 1px dashed var(--rule-strong); border-radius: var(--radius-sm);
-  font-family: var(--mono); font-size: .72rem; line-height: 1.65; color: var(--faint); text-indent: 0;
+  font-family: var(--mono); font-size: .75rem; line-height: 1.65; color: var(--faint); text-indent: 0;
 }
 .article .availability button { font: inherit; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; }
 .article .stage { margin: 0 0 1.3rem; background: var(--glass-inner-2); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 1.3rem 1.5rem 1.4rem; }
-.article .stage .lbl { font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: .45rem; }
+.article .stage .lbl { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: .45rem; }
 .article .stage h3 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; line-height: 1.2; margin: 0 0 .35rem; }
 .article .stage .who { font-style: italic; font-size: .92rem; color: var(--faint); margin: 0 0 .7rem; text-indent: 0; }
 .article .stage p { margin: 0; text-indent: 0; font-size: .98rem; line-height: 1.55; color: var(--ink-soft); }
@@ -456,12 +461,12 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .article .wordcard { margin: 0 0 2rem; background: var(--glass-inner-2); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 1.5rem 1.7rem 1.6rem; }
 .article .wordcard .orig { font-size: 2rem; line-height: 1.25; margin: 0 0 .15rem; text-indent: 0; }
 .article .wordcard .tr { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 .8rem; text-indent: 0; }
-.article .wordcard .ref { font-family: var(--mono); font-size: .72rem; line-height: 1.6; color: var(--faint); margin: 0; text-indent: 0; }
+.article .wordcard .ref { font-family: var(--mono); font-size: .875rem; line-height: 1.6; color: var(--faint); margin: 0; text-indent: 0; }
 .article .xref { margin: 2.8rem 0 0; padding: 1.15rem 1.4rem 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--glass-inner-2); }
-.article .xref h4, .article .nextstep h4 { font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin: 0 0 .85rem; }
+.article .xref h4, .article .nextstep h4 { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin: 0 0 .85rem; }
 .article .xref ul { list-style: none; margin: 0; padding: 0; }
 .article .xref li { padding: .32rem 0; text-indent: 0; line-height: 1.45; }
-.article .xref .sec { font-family: var(--mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); display: inline-block; min-width: 9.2em; }
+.article .xref .sec { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); display: inline-block; min-width: 9.2em; }
 .article .xref .why { margin: .9rem 0 0; font-style: italic; font-size: .9rem; line-height: 1.5; color: var(--faint); text-indent: 0; }
 .article .nextstep { margin: 2.8rem 0 0; padding: 1.5rem 1.7rem 1.6rem; background: var(--accent-soft); border: 1px solid var(--rule); border-radius: var(--radius-sm); }
 .article .nextstep h4 { color: var(--accent); }
@@ -495,6 +500,18 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
   font-style: italic; color: var(--ink-soft);
 }
 .prose a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: .18em; }
+/* Links inside running text are underlined everywhere, so they never rely on colour alone (WCAG 1.4.1).
+   Nav, buttons and cards are blocks or flex items and keep their own styling. */
+p a:not(.btn):not([class*="flex"]):not([class*="block"]):not(.kicker),
+li > p a:not(.btn), label a:not(.btn),
+.article p a, .article li a, .article [data-xsec] a, a[data-xsec],
+.text-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+p a:not(.btn):hover, .article p a:hover, .text-link:hover { text-decoration-color: currentColor; }
 .prose code { font-family: var(--mono); font-size: .85em; }
 /* Worked outlines and line-by-line flows: a scrolling sheet, never wider than the page. */
 .prose pre {
@@ -521,7 +538,7 @@ dialog::backdrop { background: rgb(20 12 6 / .28); -webkit-backdrop-filter: blur
 dialog[open] { animation: pop .22s var(--ease); }
 @keyframes pop { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
 kbd {
-  font-family: var(--sans); font-size: .7rem; font-weight: 600; color: var(--faint);
+  font-family: var(--sans); font-size: .75rem; font-weight: 600; color: var(--faint);
   padding: .12rem .38rem; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--glass-inner);
 }
 
@@ -615,7 +632,7 @@ kbd {
 .ws-switch button:hover { color: var(--ink); }
 .ws-switch button[aria-pressed="true"] { background: var(--glass-strong); color: var(--ink); box-shadow: var(--shadow-glass); }
 .ws-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.ws-switch-sm button { padding: .26rem .65rem; font-size: .74rem; }
+.ws-switch-sm button { padding: .26rem .65rem; font-size: .75rem; }
 .ws-hint-dot { width: .5rem; height: .5rem; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); flex: none; }
 
 /* Words read as text: a hairline underline says "tappable" without turning the passage into links. */

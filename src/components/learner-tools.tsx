@@ -117,12 +117,14 @@ export function LearnerTools({
             type="button"
             className={done ? 'btn btn-ghost !text-[var(--ok)]' : 'btn'}
             aria-pressed={done}
-            disabled={pending}
-            onClick={() => start(async () => setDone(await toggleProgress(itemKey, !done)))}
+            // aria-disabled, not disabled: a disabled button drops keyboard focus to <body>.
+            aria-disabled={pending || undefined}
+            onClick={() => !pending && start(async () => setDone(await toggleProgress(itemKey, !done)))}
           >
             {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
             {done ? labels.done : labels.markDone}
           </button>
+          <span role="status" className="sr-only">{done ? labels.done : ''}</span>
         </div>
       )}
     </section>

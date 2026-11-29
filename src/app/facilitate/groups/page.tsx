@@ -84,9 +84,9 @@ export default async function Groups() {
                   <table className="sans w-full border-collapse text-[.86rem]">
                     <thead>
                       <tr>
-                        <th className="px-3 py-2 text-left text-[.74rem] font-medium text-[var(--faint)]">{pick(COPY.person, lang)}</th>
+                        <th className="px-3 py-2 text-left text-[.75rem] font-medium text-[var(--faint)]">{pick(COPY.person, lang)}</th>
                         {sessions.map((s) => (
-                          <th key={s.n} className="w-9 text-center text-[.72rem] font-medium text-[var(--faint)]" title={s.title}>{s.n}</th>
+                          <th key={s.n} className="w-9 text-center text-[.75rem] font-medium text-[var(--faint)]" title={s.title}>{s.n}</th>
                         ))}
                       </tr>
                     </thead>

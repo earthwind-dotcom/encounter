@@ -30,13 +30,14 @@ Why do Christians say a first-century execution matters for me?
 - No single "theory" of the cross is the New Testament's own. The formal theories came centuries later. *[consensus]*
 - The first Christians read Isaiah 53 in the light of Jesus' death very early. Whether Jesus himself drew on it is debated. *[strong majority on the early church; debated on Jesus]*
 - The images borrow from the temple, the marketplace, the law court and the battlefield: the places where people of that world knew what it meant to be freed, forgiven or put right. *[consensus]*
-- *My read:* all the images point to one offer. What you carry and can't put down, he'll take.
+- All the images point to one offer. What you carry and can't put down, he'll take. *[our read]*
 
 **Try this**
 Name one thing you carry that you can't seem to put down. Write it on a piece of paper. Keep
 the paper.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. In Mark 10:45, who serves whom? What is the "ransom" for?
 2. Which of the pictures (ransom, sacrifice, victory, reconciliation, forgiveness of debt) makes most sense to you? Which makes least?
 3. Why would the New Testament need more than one picture?

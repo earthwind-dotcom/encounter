@@ -47,14 +47,15 @@ source: "Session 09 — The resurrection, the evidence and the claim.md"
 Escribe la carta a Dios que no vas a enviar. ¿Qué le preguntarías de verdad, si supieras que
 la está leyendo? Nadie más la ve.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Qué te parece evidencia más fuerte, la lista tan temprana que cita Pablo o los relatos de la tumba vacía? ¿Por qué?
 2. Si los discípulos estaban sinceramente equivocados, ¿qué crees que vivieron?
 3. ¿Qué haría falta para moverte, en cualquiera de las dos direcciones?
 
 **Un siguiente paso**
-Guarda la carta. Agrégale cosas durante la semana. Si quieres hablar con cualquiera de
-nosotros esta semana sobre algo de esto, con gusto lo hacemos.
+Guarda la carta. Agrégale cosas durante la semana. Si quieres hablar con alguien sobre algo de esto,
+[con gusto lo hacemos](/talk).
 
 <!-- facilitator -->
 
@@ -104,23 +105,23 @@ manuscritos más antiguos no lo tienen. Señala que eso está impreso en su Bibl
 4. *Dónde está en realidad el desacuerdo.* Presenta todo el abanico y sé justo con todo.
    - Algunos historiadores sostienen que la resurrección corporal es la mejor explicación
      disponible, porque la forma de la creencia temprana es tan específica y tan distinta de
-     lo que cualquiera esperaba. N. T. Wright lo argumenta a fondo. *[una de las posturas
-     principales]*
+     lo que cualquiera esperaba. N. T. Wright lo argumenta a fondo. *[debated: una postura
+     destacada]*
    - Algunos sostienen que los discípulos tuvieron experiencias visionarias reales, del tipo
      que a veces tiene la gente en duelo, y que el movimiento creció a partir de ahí. Gerd
      Lüdemann defiende una versión de esto; Bart Ehrman sostiene que, pase lo que haya pasado,
-     un historiador no puede ir detrás de las experiencias hasta llegar a un milagro. *[una de
-     las posturas principales]*
+     un historiador no puede ir detrás de las experiencias hasta llegar a un milagro. *[debated: una postura
+     destacada]*
    - Algunos creen, y son francos sobre lo que la historia no puede hacer. Dale Allison ha
      dedicado décadas a esto. Cree que los discípulos de verdad vieron a Jesús y piensa que
      la tumba probablemente estaba vacía, pero dice con claridad que la historia sola no puede
      probar una resurrección, y encuentra demasiado ordenadas tanto las explicaciones
      escépticas como el caso apologético confiado. Vale la pena nombrarlo en voz alta, porque
      muestra que una persona puede mirarlo todo con cuidado, creer, y seguir siendo honesta
-     sobre los límites de la evidencia. *[una postura real, no una evasiva]*
+     sobre los límites de la evidencia. *[debated: una postura real, no una evasiva]*
    - E. P. Sanders lo dijo con toda la honestidad posible: que los seguidores tuvieron esas
      experiencias es un hecho; cuál era la realidad detrás de ellas, él no pretendió saberlo.
-     *[una de las posturas principales]*
+     *[debated: una postura destacada]*
 
 5. *Lo que la historia puede y no puede hacer.* Un historiador trabaja con lo probable, y un
    hecho único que rompe el patrón es justo aquello en lo que ese método es más débil. Eso no

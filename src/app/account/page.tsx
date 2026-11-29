@@ -232,7 +232,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                   <Link href={d.href} className="well lift block h-full p-4 text-[var(--ink)] hover:!bg-[var(--glass-hover)]">
                     <span className="block font-medium leading-snug">{d.title}</span>
                     <span className="mt-1.5 line-clamp-3 block whitespace-pre-line text-[.93rem] text-[var(--ink-soft)]">{n.body}</span>
-                    <span className="sans mt-3 block text-[.74rem] text-[var(--faint)]">
+                    <span className="sans mt-3 block text-[.75rem] text-[var(--faint)]">
                       {new Date(n.updated_at).toLocaleDateString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium' })}
                     </span>
                   </Link>

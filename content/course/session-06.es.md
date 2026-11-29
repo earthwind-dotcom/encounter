@@ -37,7 +37,8 @@ nadie espera que se viva?
 Nombra una relación en la que ahora mismo esté vivo el impulso de devolver el golpe. No
 actúes. Solo quédate con eso cinco minutos y fíjate qué quiere ese impulso.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. En cada una de las tres escenas, ¿quién tiene el poder, y quién termina con la iniciativa?
 2. ¿Qué habrían significado estas escenas para gente que vivía bajo soldados romanos y tribunales de deudas?
 3. ¿En qué parte de tu vida se vería distinto "ni devolver el golpe ni dejarse aplastar" de lo que sueles hacer?
@@ -77,9 +78,8 @@ a entender de inmediato.
    desnudo en el juicio, lo que en esa cultura avergonzaba más al que miraba que al desnudo, y
    deja al descubierto lo que el sistema de deudas les hace a los pobres. Los soldados podían
    obligar a un civil a cargar equipo por una distancia limitada; caminar una segunda milla
-   recupera la iniciativa y pone al soldado en una situación incómoda. *[el contexto social
-   tiene mayoría amplia; el límite legal exacto de una milla es menos seguro, así que no lo
-   exageres]*
+   recupera la iniciativa y pone al soldado en una situación incómoda. *[strong majority: el contexto social; el límite legal exacto de una milla es menos
+   seguro, así que no lo exageres]*
 
 3. *La "tercera vía" de Wink.* Walter Wink hizo famosa esta lectura: ni pelear ni huir, sino
    una resistencia creativa y no violenta que conserva tu dignidad y deja al descubierto la

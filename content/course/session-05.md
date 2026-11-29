@@ -36,7 +36,8 @@ If you had to sum up what Jesus was on about, in one sentence, what would it be?
 The examen, an old practice from the 1500s. Tonight, walk back through your day slowly. Name
 one moment you're grateful for. Name one you'd do differently. That's it.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. What does Jesus actually announce in Mark 1:15? What does he ask people to do about it?
 2. If you'd lived under an occupying army, how would "the kingdom of God has come near" have sounded?
 3. Read the two Beatitude lists again. Which one lands harder for you, and why?

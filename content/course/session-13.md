@@ -32,21 +32,22 @@ Is following Jesus a solo thing, or not? And if not, why would I trust a church?
 - The earliest Christians met in homes, ate together, and were known for caring for the poor, the sick and the abandoned. *[consensus]*
 - The church has also done great harm: abuse, violence, racism, and cover-ups. That's documented history. *[consensus]*
 - Paul's letters were mostly written to churches that were failing in some way. The mess isn't new. *[consensus]*
-- *My read:* you can't follow Jesus alone for long. Not because the church is impressive, but because he made his people a body.
+- You can't follow Jesus alone for long. Not because the church is impressive, but because he made his people a body. *[our read]*
 
 **Try this**
 Come to one gathering of the wider church, as an observer, with no expectations. Notice what
 you notice.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. What did the first community actually do together, according to Acts 2?
 2. In 1 Corinthians 12, what does Paul say about the parts of the body that seem weaker?
 3. What would a church have to be like for you to trust it?
 4. Someone says: "I can follow Jesus on my own; I don't need organised religion." What's true in that, and what's missing?
 
 **One next step**
-In the coming week, a facilitator will ask you personally: "Where are you with following
-Jesus?" Every honest answer is fine.
+Sometime this week, ask yourself: "Where am I with following Jesus?" Every honest answer is
+fine. If you want to say it out loud to a real person, [we'd be glad to listen](/talk).
 
 <!-- facilitator -->
 

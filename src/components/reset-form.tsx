@@ -27,7 +27,7 @@ export function ResetLinkButton({ userId, lang }: { userId: number; lang: Lang }
     const full = `${window.location.origin}${link}`;
     return (
       <span className="inline-flex items-center gap-2">
-        <input readOnly value={full} className="input mono !w-64 !py-1 !text-[.7rem]" onFocus={(e) => e.target.select()} aria-label={pick({ en: 'Reset link', es: 'Enlace para restablecer', pt: 'Link de redefinição' }, lang)} />
+        <input readOnly value={full} className="input mono !w-64 !py-1 !text-[.75rem]" onFocus={(e) => e.target.select()} aria-label={pick({ en: 'Reset link', es: 'Enlace para restablecer', pt: 'Link de redefinição' }, lang)} />
         <button type="button" className="sans cursor-pointer rounded-full px-2.5 py-1 text-[.76rem] text-[var(--accent)] hover:bg-[var(--accent-soft)]" onClick={() => navigator.clipboard?.writeText(full)}>
           {pick({ en: 'copy', es: 'copiar', pt: 'copiar' }, lang)}
         </button>

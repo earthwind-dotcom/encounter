@@ -28,7 +28,7 @@ export function FilterChips({ options, allLabel, children }: { options: { id: st
       }`}
     >
       {label}
-      <span className={`text-[.72rem] ${active === id ? 'opacity-70' : 'text-[var(--faint)]'}`}>{count}</span>
+      <span className={`text-[.75rem] ${active === id ? 'opacity-70' : 'text-[var(--faint)]'}`}>{count}</span>
     </button>
   );
   return (

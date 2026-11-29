@@ -38,14 +38,15 @@ source: "Session 07 — Why he ate with the wrong people.md"
 Un acto de hospitalidad esta semana hacia alguien fuera de tu círculo de siempre. Un café, una
 comida, una conversación de verdad. Luego fíjate cómo te sentiste.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Quién está a la mesa de Leví, y quién está afuera mirando?
 2. ¿Qué le costó a Jesús, socialmente, sentarse ahí?
 3. ¿Quiénes serían "la gente equivocada" en tu mesa? ¿Quién pensaría que *tú* lo eres?
 4. Alguien dice: "Recibir a todos significa que nada importa." ¿Se sigue una cosa de la otra?
 
 **Un siguiente paso**
-Haz el acto de hospitalidad. Trae lo que notaste la próxima semana.
+Haz el acto de hospitalidad. Escribe lo que notaste. Guárdalo. Vas a volver a ello.
 
 <!-- facilitator -->
 

@@ -29,19 +29,20 @@ Can these accounts be trusted at all?
 - The four Gospels were written roughly 40 to 70 years after Jesus' death, between about 70 and 100 CE. Mark is usually dated first. Paul's letters are earlier, from the 50s. *[consensus]*
 - They circulated at first without author names. The titles "according to Matthew / Mark / Luke / John" appear in the second century; Irenaeus names all four around 180 CE. *[consensus that the titles are later; debated whether the traditional names are accurate]*
 - We have over 5,000 Greek manuscripts, plus translations and quotations. They differ in thousands of small ways (spelling, word order) and a few larger ones (the end of Mark, the woman caught in adultery), all flagged in modern Bibles. No teaching of the church rests on a disputed reading. *[consensus]*
-- "Eyewitness" and "orderly account" in Luke's world meant inherited material, arranged and shaped for a purpose. Looser than a court transcript, tighter than legend. *[one major view]*
+- "Eyewitness" and "orderly account" in Luke's world meant inherited material, arranged and shaped for a purpose. Looser than a court transcript, tighter than legend. *[debated: a leading view]*
 
 **Try this**
 Read Mark chapter 1 tonight as if you had never heard any of it. Write three or four
 sentences of honest first impression. Keep it.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. What does Luke actually claim to be doing in verses 1–4?
 2. Does knowing these were written decades later, by people arranging inherited material, make you trust them more or less? Why?
 3. What would it take for you to consider a document like this reliable?
 
 **One next step**
-Your written first impression of Mark 1. Bring it back next week.
+Your written first impression of Mark 1. Keep it. You'll come back to it.
 
 <!-- facilitator -->
 
@@ -76,7 +77,7 @@ what kind of document opens like this.
 4. *What "reliable" meant then.* Ancient historians, Luke included, arranged material to
    make a point, composed speeches, smoothed chronology. That does not make them liars; it
    makes them ancient writers. The question is not "is every detail a video transcript" but
-   "are they giving us the substance of what happened and what it meant." *[one major view]*
+   "are they giving us the substance of what happened and what it meant." *[debated: a leading view]*
 
 Introduce the three confidence labels here and use them all course.
 

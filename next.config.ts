@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { MOVED } from './src/lib/routes';
 
 // Baseline hardening for every response.
 // Content-Security-Policy: only our own origin. Next.js needs inline scripts/styles for hydration and the
@@ -30,6 +31,10 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['@electric-sql/pglite'],
   poweredByHeader: false,
   devIndicators: { position: 'bottom-right' },
+  // Pages that moved keep their old addresses working (see src/lib/routes.ts).
+  async redirects() {
+    return MOVED;
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

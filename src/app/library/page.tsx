@@ -3,7 +3,7 @@ import { JoinPanel, LockMark } from '@/components/member-gate';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLang } from '@/lib/lang';
-import { getLibrary, LIBRARY_SECTIONS, type LibraryKey } from '@/lib/content';
+import { getLibrary, LIBRARY_SECTIONS, libraryAudience, type LibraryKey } from '@/lib/content';
 import { pick, t } from '@/lib/i18n';
 import { ArrowRight, Feather, ScrollText, Sprout } from 'lucide-react';
 import { IconTile, PageHeader } from '@/components/ui';
@@ -54,6 +54,7 @@ export default async function LibraryPage() {
                   <Link href={`/library/${key}`} className="text-[var(--ink)] hover:text-[var(--accent)]">{LIBRARY_SECTIONS[key].name}</Link>
                 </h2>
                 <p className="mt-1 text-[.93rem] italic leading-snug text-[var(--ink-soft)]">{pick(LIBRARY_SECTIONS[key].blurb, lang)}</p>
+                {libraryAudience(key, lang) && <p className="sans mt-2 text-[.82rem] leading-snug text-[var(--faint)]">{libraryAudience(key, lang)}</p>}
               </div>
             </header>
             <ul className="-mx-2 mt-3 list-none p-0">
@@ -62,7 +63,7 @@ export default async function LibraryPage() {
                   <Link href={`/library/${key}/${a.slug}`} className="group flex items-start gap-3 rounded-xl px-2 py-2.5 text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
                     <span className="min-w-0 flex-1">
                       <span className="block text-[1rem] leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
-                      <span className="mono text-[.66rem] text-[var(--faint)]">{a.ref}</span>
+                      <span className="mono text-[.75rem] text-[var(--faint)]">{a.ref}</span>
                     </span>
                     {!user && <span className="mt-1 shrink-0"><LockMark label={t('freeAccountNeeded', lang)} /></span>}
                     <ArrowRight size={14} className="mt-1 shrink-0 text-[var(--faint)] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-[var(--accent)] group-hover:opacity-100" />

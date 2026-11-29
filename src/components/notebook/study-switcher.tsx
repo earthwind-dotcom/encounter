@@ -29,10 +29,10 @@ export function StudySwitcher({
           <div className="flex items-center gap-2">
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[.98rem] font-medium">{s.passage}</span>
-              <span className="mono block text-[.66rem] text-[var(--faint)]">{s.filled} {s.filled === 1 ? labels.answer : labels.answers}</span>
+              <span className="mono block text-[.75rem] text-[var(--faint)]">{s.filled} {s.filled === 1 ? labels.answer : labels.answers}</span>
             </span>
             {s.id === currentId ? (
-              <span className="pill pill-accent !text-[.66rem]">{labels.current}</span>
+              <span className="pill pill-accent !text-[.75rem]">{labels.current}</span>
             ) : (
               <button
                 type="button"

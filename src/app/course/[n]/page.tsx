@@ -12,7 +12,7 @@ import { courseModules, sessionKey } from '@/lib/course-outline';
 import { pick, t } from '@/lib/i18n';
 import { LearnerTools } from '@/components/learner-tools';
 import { promoteLeadLabels, withToc } from '@/lib/toc';
-import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, MessageCircle, PencilLine, Sprout, Users } from 'lucide-react';
+import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, MessageCircle, NotebookPen, PencilLine, Sprout, Users } from 'lucide-react';
 import { ReadingProgress } from '@/components/reading';
 import { CourseOutline } from '@/components/lms/course-outline';
 import { LessonSteps } from '@/components/lms/lesson-steps';
@@ -28,7 +28,7 @@ import { Marked } from 'marked';
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
 const inline = new Marked();
 const SESSION = { en: 'Session', es: 'Sesión', pt: 'Sessão' };
-const UNIT = { en: 'Unit', es: 'Unidad', pt: 'Unidade' };
+const UNIT = { en: 'Part', es: 'Parte', pt: 'Parte' };
 
 const L = {
   outline: { en: 'The course', es: 'El curso', pt: 'O curso' },
@@ -40,26 +40,28 @@ const L = {
   hide: { en: 'Hide', es: 'Ocultar', pt: 'Ocultar' },
   steps: { en: 'In this session', es: 'En esta sesión', pt: 'Nesta sessão' },
   practice: { en: 'This week’s practice', es: 'La práctica de esta semana', pt: 'A prática desta semana' },
-  nextStep: { en: 'One next step', es: 'Un siguiente paso', pt: 'Um próximo passo' },
+  nextStep: { en: 'Carry it into the week', es: 'Llévalo contigo esta semana', pt: 'Leve isso pela semana' },
   did: { en: 'I did it today', es: 'Lo hice hoy', pt: 'Fiz hoje' },
   didToday: { en: 'Done today', es: 'Hecho hoy', pt: 'Feito hoje' },
   streakDays: { en: 'days running', es: 'días seguidos', pt: 'dias seguidos' },
   thisWeek: { en: 'Last seven days', es: 'Últimos siete días', pt: 'Últimos sete dias' },
-  print: { en: 'Print handout', es: 'Imprimir', pt: 'Imprimir' },
-  complete: { en: 'Mark complete', es: 'Marcar como hecha', pt: 'Marcar como feita' },
-  completeContinue: { en: 'Complete and continue', es: 'Terminar y seguir', pt: 'Concluir e seguir' },
-  completed: { en: 'Completed', es: 'Hecha', pt: 'Feita' },
-  undo: { en: 'Completed', es: 'Hecha', pt: 'Feita' },
+  print: { en: 'Print this session', es: 'Imprimir esta sesión', pt: 'Imprimir esta sessão' },
+  // One set of completion words everywhere: "Mark as done", "Done", "Done, next ...".
+  complete: { en: 'Mark as done', es: 'Marcar como hecha', pt: 'Marcar como feita' },
+  completeContinue: { en: 'Done, next session', es: 'Hecha, siguiente sesión', pt: 'Feita, próxima sessão' },
+  completed: { en: 'Done', es: 'Hecha', pt: 'Feita' },
+  undo: { en: 'Done', es: 'Hecha', pt: 'Feita' },
   signIn: { en: 'Save your progress free', es: 'Guarda tu avance gratis', pt: 'Salve seu progresso grátis' },
   endOf: { en: 'End of session', es: 'Fin de la sesión', pt: 'Fim da sessão' },
   finished: { en: 'You’ve finished the course.', es: 'Terminaste el curso.', pt: 'Você terminou o curso.' },
-  finishedHint: { en: 'The last session. Mark it complete to finish the course.', es: 'La última sesión. Márcala para terminar el curso.', pt: 'A última sessão. Marque para terminar o curso.' },
+  finishedHint: { en: 'The last session. Mark it as done to finish the course.', es: 'La última sesión. Márcala como hecha para terminar el curso.', pt: 'A última sessão. Marque como feita para terminar o curso.' },
   next: { en: 'Next', es: 'Siguiente', pt: 'Próxima' },
   prev: { en: 'Previous', es: 'Anterior', pt: 'Anterior' },
   speed: { en: 'Playback speed', es: 'Velocidad', pt: 'Velocidade' },
   resumed: { en: 'Picked up where you stopped', es: 'Sigues donde te quedaste', pt: 'Continuando de onde parou' },
   captions: { en: 'Captions', es: 'Subtítulos', pt: 'Legendas' },
   listen: { en: 'Listen to this session', es: 'Escucha esta sesión', pt: 'Ouça esta sessão' },
+  studyPassage: { en: 'Study this passage word by word', es: 'Estudia este pasaje palabra por palabra', pt: 'Estude esta passagem palavra por palavra' },
 };
 
 export function generateStaticParams() {
@@ -101,6 +103,11 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   // The primary text, read in place. Refs come from the English frontmatter (book names).
   const passages = parseRefs(getSession(n, 'en')?.passage ?? s.passage).map((r) => ({ label: r.label, verses: getPassage(r) })).filter((p) => p.verses.length);
   const label = (x: typeof s) => `${pick(SESSION, lang)} ${x.n}`;
+  // One next step per session: the guide's own section carries it, so the side card only appears
+  // for a session whose text has none.
+  const nextStep = toc.some((x) => /^(one next step|un siguiente paso|um próximo passo)$/i.test(x.text)) ? '' : s.nextStep;
+  // The session's primary text, ready for the word-study tool.
+  const studyRef = parseRefs(getSession(n, 'en')?.passage ?? s.passage)[0]?.label;
 
   return (
     <article className="shell pb-28 pt-8 lg:pb-10" lang={textLang}>
@@ -126,7 +133,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
               <div className="min-w-0">
                 <h1 className="page-title max-w-[24ch]">{s.title}</h1>
-                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[.84rem] text-[var(--ink-soft)]">
+                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[.875rem] text-[var(--ink-soft)]">
                   <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {s.minutes} {pick(L.minRead, lang)}</span>
                   <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> <span dangerouslySetInnerHTML={{ __html: inline.parseInline(s.passage.replace(/\.$/, '')) as string }} /></span>
                   {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
@@ -181,6 +188,14 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             }}
           />
 
+          {studyRef && (
+            <p className="sans -mt-2 text-[.9rem]">
+              <Link href={`/study/words?ref=${encodeURIComponent(studyRef)}`} className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-ink)]">
+                <Languages size={15} aria-hidden="true" /> {pick(L.studyPassage, lang)}
+              </Link>
+            </p>
+          )}
+
           <LessonSteps steps={toc} label={pick(L.steps, lang)} />
 
           {s.status === 'outline' && (
@@ -196,8 +211,8 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: html }} />
           </div>
 
-          {(s.practice || s.nextStep) && (
-            <section id="practice" className="grid scroll-mt-36 gap-4 sm:grid-cols-2" aria-label={pick(L.practice, lang)}>
+          {(s.practice || nextStep) && (
+            <section id="practice" className={`grid scroll-mt-36 gap-4 ${s.practice && nextStep ? 'sm:grid-cols-2' : ''}`} aria-label={pick(L.practice, lang)}>
               {s.practice && (
                 <div className="glass-strong practice-card relative overflow-hidden !rounded-[22px] p-6">
                   <p className="kicker kicker-accent flex items-center gap-2"><Sprout size={14} /> {pick(L.practice, lang)}</p>
@@ -211,10 +226,10 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                   )}
                 </div>
               )}
-              {s.nextStep && (
+              {nextStep && (
                 <div className="glass !rounded-[22px] p-6">
                   <p className="kicker flex items-center gap-2"><DoorOpen size={14} /> {pick(L.nextStep, lang)}</p>
-                  <p className="mt-3 text-[1.02rem] leading-relaxed text-[var(--ink-soft)]">{s.nextStep}</p>
+                  <p className="mt-3 text-[1.02rem] leading-relaxed text-[var(--ink-soft)]">{nextStep}</p>
                 </div>
               )}
             </section>
@@ -238,6 +253,34 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 <Link href="/course/pathway/offer" className="btn">{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link>
                 <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} /> {t('navTalk', lang)}</Link>
               </div>
+            </section>
+          )}
+
+          {!next && (
+            <section className="glass-strong rise relative overflow-hidden rounded-[24px] p-6 sm:p-9" aria-labelledby="whats-next">
+              <p className="kicker kicker-accent">{pick({ en: 'What’s next', es: 'Lo que sigue', pt: 'O que vem agora' }, lang)}</p>
+              <h2 id="whats-next" className="mt-2 max-w-[30ch] text-[clamp(1.35rem,1.1rem+.9vw,1.8rem)] font-medium leading-tight">
+                {pick({ en: 'That’s the last session. Here are three ways to keep going.', es: 'Esa es la última sesión. Aquí hay tres maneras de seguir.', pt: 'Essa é a última sessão. Aqui estão três jeitos de continuar.' }, lang)}
+              </h2>
+              <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-3">
+                {[
+                  { href: '/study', icon: <NotebookPen size={18} />, title: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang), body: pick({ en: 'Fourteen lessons on reading any passage for yourself, with a notebook that keeps your work.', es: 'Catorce lecciones para leer cualquier pasaje por tu cuenta, con un cuaderno que guarda tu trabajo.', pt: 'Catorze lições para ler qualquer passagem por conta própria, com um caderno que guarda seu trabalho.' }, lang) },
+                  { href: '/talk', icon: <Users size={18} />, title: pick({ en: 'Do it with a group', es: 'Hazlo con un grupo', pt: 'Faça com um grupo' }, lang), body: pick({ en: 'Groups meet weekly, often over a meal. Ask us about one near you.', es: 'Los grupos se reúnen cada semana, muchas veces alrededor de una comida. Pregúntanos por uno cerca de ti.', pt: 'Os grupos se reúnem toda semana, muitas vezes ao redor de uma refeição. Pergunte-nos sobre um perto de você.' }, lang) },
+                  { href: '/talk', icon: <MessageCircle size={18} />, title: t('navTalk', lang), body: pick({ en: 'Questions, doubts, or a decision you want to say out loud. A real person reads every message.', es: 'Preguntas, dudas o una decisión que quieres decir en voz alta. Una persona real lee cada mensaje.', pt: 'Perguntas, dúvidas ou uma decisão que você quer dizer em voz alta. Uma pessoa real lê cada mensagem.' }, lang) },
+                ].map((x) => (
+                  <li key={x.title}>
+                    <Link href={x.href} className="glass lift flex h-full flex-col gap-3 rounded-[20px] p-5 text-[var(--ink)]">
+                      <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">{x.icon}</span>
+                      <span className="text-[1.1rem] font-medium leading-snug">{x.title}</span>
+                      <span className="sans text-[.9rem] leading-relaxed text-[var(--ink-soft)]">{x.body}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="sans mt-5 text-[.92rem] text-[var(--ink-soft)]">
+                {pick({ en: 'Wondering what following Jesus would actually mean?', es: '¿Te preguntas qué significaría de verdad seguir a Jesús?', pt: 'Quer saber o que seguir Jesus significaria de verdade?' }, lang)}{' '}
+                <Link href="/course/pathway/offer">{pick({ en: 'Read it in plain words', es: 'Léelo en palabras sencillas', pt: 'Leia em palavras simples' }, lang)}</Link>.
+              </p>
             </section>
           )}
 

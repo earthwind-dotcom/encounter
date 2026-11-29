@@ -11,9 +11,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: pick({ en: 'The Gospel, Plainly (facilitators)', es: 'El evangelio, en claro (facilitadores)', pt: 'O evangelho, com clareza (facilitadores)' }, lang), robots: { index: false } };
 }
 
-/** The facilitators' presentation. The reader-facing version is /course/pathway/offer. */
+/** The facilitators' presentation. The reader-facing version is /course/pathway/offer (public). */
 export default async function GospelPlainly() {
-  await requireMember('/course/gospel-plainly');
+  await requireMember('/facilitate/gospel-plainly');
   await requireFacilitator();
   const lang = await getLang();
   const doc = getFacilitatorDoc('gospel-plainly', lang);

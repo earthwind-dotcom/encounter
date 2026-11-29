@@ -178,7 +178,7 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
             )}
           </ul>
         </div>
-        <div className="sans flex gap-4 border-t border-[var(--rule)] px-5 py-2.5 text-[.74rem] text-[var(--faint)]">
+        <div className="sans flex gap-4 border-t border-[var(--rule)] px-5 py-2.5 text-[.75rem] text-[var(--faint)]">
           <span><kbd>↵</kbd> {c('open')}</span>
           <span><kbd>↑</kbd> <kbd>↓</kbd> {c('move')}</span>
         </div>

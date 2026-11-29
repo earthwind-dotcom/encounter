@@ -34,9 +34,9 @@ export function PhotoFrame({
       <div aria-hidden="true" className="photo-scrim absolute inset-0" />
       {children}
       {photo && (
-        <figcaption className="sans absolute right-4 top-3 z-[2] rounded-full bg-black/25 px-2 py-0.5 text-[.62rem] text-white/90 backdrop-blur-sm">
+        <figcaption className="sans absolute right-4 top-3 z-[2] max-w-[calc(100%-2rem)] rounded-full bg-black/60 px-2.5 py-0.5 text-[.75rem] leading-snug text-white backdrop-blur-sm">
           {photo.place} ·{' '}
-          {inLink ? photo.credit : <a href={photo.href} className="text-white/90 underline-offset-2 hover:text-white" rel="noopener">{photo.credit}</a>}, {photo.license}
+          {inLink ? photo.credit : <a href={photo.href} className="text-white underline decoration-white/60 underline-offset-2 hover:decoration-white" rel="noopener">{photo.credit}</a>}, {photo.license}
         </figcaption>
       )}
     </figure>

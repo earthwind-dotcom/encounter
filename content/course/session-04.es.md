@@ -6,7 +6,7 @@ title: "El mundo en el que entró"
 question: "¿Qué daban por hecho sus primeros oyentes que a nosotros nos tienen que explicar?"
 passage: "Lucas 15:11–32 (el hijo perdido), leído reconstruyendo la situación."
 practice: "Lee una página de un evangelio y anota cada pregunta que te despierte (el paso de observar)."
-nextStep: "Trae tus tres mejores preguntas a la sesión 5."
+nextStep: "Escribe tus tres mejores preguntas. Guárdalas. Vas a volver a ellas en la sesión 5."
 status: "published"
 source: "Session 04 — The world he walked into.md"
 ---
@@ -27,7 +27,7 @@ source: "Session 04 — The world he walked into.md"
 **Lo que sabemos**
 - Jesús era un judío galileo del siglo I que les hablaba a judíos del siglo I bajo la ocupación romana. Todo lo que dice está dirigido a gente que ya sabía cosas que a nosotros nos tienen que explicar. *[consensus]*
 - Las propiedades de la familia, el honor y la reputación pública no eran asuntos privados. Le pertenecían a todo el pueblo. Un hijo que pedía su parte antes de tiempo hacía algo socialmente violento, fuera cual fuera su situación legal exacta. *[consensus: sobre el mundo social; los detalles legales precisos son menos seguros]*
-- Un hombre mayor y respetado que corría en público tenía que levantarse la túnica para hacerlo. En esa cultura le costaba la dignidad delante de todos los que miraban. *[una de las posturas principales, asociada a Kenneth Bailey]*
+- Un hombre mayor y respetado que corría en público tenía que levantarse la túnica para hacerlo. En esa cultura le costaba la dignidad delante de todos los que miraban. *[debated: una postura destacada, asociada a Kenneth Bailey]*
 - Los fariseos eran un movimiento serio de renovación que buscaba ayudar a la gente común a vivir con fidelidad, no villanos disfrazados. Casi todo lo que los evangelios muestran que Jesús discute con ellos es el tipo de discusión que se da entre gente de la misma casa. *[consensus]*
 
 **Prueba esto**
@@ -35,13 +35,14 @@ Lee una página de cualquiera de los cuatro relatos de la vida de Jesús. Solo u
 Anota cada pregunta que te despierte, incluidas las que te parezcan tontas u hostiles. No
 intentes responder ninguna.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Qué suponías de esta historia antes de esta noche, y de dónde venía esa suposición?
 2. Si el punto es que el padre pierde la dignidad en público, ¿qué está afirmando la historia sobre Dios?
 3. La historia termina sin decirte qué decidió el hermano mayor. ¿Por qué crees que Jesús la dejó ahí?
 
 **Un siguiente paso**
-Trae tus tres mejores preguntas a la sesión 5.
+Escribe tus tres mejores preguntas. Guárdalas. Vas a volver a ellas en la sesión 5.
 
 <!-- facilitator -->
 
@@ -75,7 +76,7 @@ mayor afuera y sin resolución.
    túnica y mostrar las piernas, algo indigno delante de todo el pueblo. Kenneth Bailey sostuvo
    que el padre corre para llegar a su hijo antes que el pueblo, echándose encima la
    humillación. Es una lectura hermosa, y es la reconstrucción de un especialista, no un hecho
-   establecido. Di cuál de las dos cosas es. *[una de las posturas principales]*
+   establecido. Di cuál de las dos cosas es. *[debated: una postura destacada]*
 
 3. *Una advertencia que vale la pena decir en voz alta.* Bailey basó buena parte de su lectura
    en la vida de los pueblos del Medio Oriente moderno, y otros especialistas han cuestionado

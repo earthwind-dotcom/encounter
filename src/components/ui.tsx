@@ -139,7 +139,7 @@ export function ProgressRing({ value, total, size = 92, label }: { value: number
       <span className="sans absolute inset-0 grid place-items-center text-center leading-none">
         <span>
           <span className="block text-[1.35rem] font-semibold text-[var(--ink)]">{value}</span>
-          <span className="block text-[.68rem] text-[var(--faint)]">/ {total}</span>
+          <span className="block text-[.75rem] text-[var(--faint)]">/ {total}</span>
         </span>
       </span>
     </div>

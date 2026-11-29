@@ -46,14 +46,15 @@ What exactly are we being asked to believe, and on what basis?
 Write the letter to God you will not send. What would you actually ask, if you knew he was
 reading it? Nobody else sees this.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. Which is stronger evidence to you, the very early list Paul quotes, or the empty tomb accounts? Why?
 2. If the disciples were sincerely mistaken, what do you think they experienced?
 3. What would it take to move you, in either direction?
 
 **One next step**
-Keep the letter. Add to it during the week. If you want to talk to any of us this week
-about any of it, we would be glad to.
+Keep the letter. Add to it during the week. If you want to talk to someone about any of it,
+[we'd be glad to](/talk).
 
 <!-- facilitator -->
 
@@ -101,21 +102,21 @@ manuscripts lack it. Point out that this is printed in their Bible, not hidden f
 4. *Where the disagreement actually is.* Lay out the range and be fair to all of it.
    - Some historians argue that bodily resurrection is the best available explanation,
      because the shape of the early belief is so specific and so unlike what anyone
-     expected. N. T. Wright argues this at length. *[one major view]*
+     expected. N. T. Wright argues this at length. *[debated: a leading view]*
    - Some argue the disciples had genuine visionary experiences, of a kind that grieving
      people do sometimes have, and that the movement grew from there. Gerd Lüdemann argues
      a version of this; Bart Ehrman argues that whatever happened, a historian cannot get
-     behind the experiences to a miracle. *[one major view]*
+     behind the experiences to a miracle. *[debated: a leading view]*
    - Some believe, and are blunt about what history can't do. Dale Allison has spent
      decades on this. He believes the disciples really saw Jesus and thinks the tomb was
      probably empty, but he says plainly that history alone can't prove a resurrection, and
      he finds both the tidy skeptical explanations and the confident apologetic case too
      neat. He is worth naming out loud, because he shows a person can look at all of it
      carefully, believe, and still be honest about the limits of the evidence.
-     *[a real position, not a fudge]*
+     *[debated: a real position, not a fudge]*
    - E. P. Sanders put it about as honestly as it can be put: that the followers had these
      experiences is a fact; what the reality was behind them, he did not claim to know.
-     *[one major view]*
+     *[debated: a leading view]*
 
 5. *What history can and cannot do.* A historian works with what is probable, and a
    one-time event that breaks the pattern is exactly what that method is worst at. That is

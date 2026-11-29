@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { Check, LockKeyhole } from 'lucide-react';
 import type { OutlineModule } from './types';
+import { t as tr, type Lang } from '@/lib/i18n';
 
 /**
  * The whole course as one path: a node per lesson, grouped by module, filled as you go, with
  * the next lesson glowing. One row on wide screens; one row per module on phones.
  */
-export function JourneyTrack({ modules, nextId, label, lockedLabel }: { modules: OutlineModule[]; nextId?: string; label: string; lockedLabel?: string }) {
+export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' }: { modules: OutlineModule[]; nextId?: string; label: string; lockedLabel?: string; lang?: Lang }) {
   return (
     <nav aria-label={label} className="journey">
       <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-5 p-0 md:flex md:gap-0">
@@ -15,10 +16,10 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel }: { modules:
           return (
             <li key={m.id} className="journey-module min-w-0 md:flex-[var(--n)]" // A one-lesson module still gets room for its name.
             style={{ ['--n' as string]: Math.max(m.lessons.length, 1.75) }}>
-              <p className="sans mb-3 flex items-baseline gap-2 pr-4 text-[.74rem] font-medium uppercase tracking-[.12em] text-[var(--faint)]">
+              <p className="sans mb-3 flex items-baseline gap-2 pr-4 text-[.75rem] font-medium uppercase tracking-[.12em] text-[var(--faint)]">
                 <span className="text-[var(--accent)]">{m.badge}</span>
                 <span className="truncate normal-case tracking-normal text-[.86rem] text-[var(--ink-soft)]">{m.title}</span>
-                <span className="mono ml-auto text-[.66rem] md:hidden">{doneCount}/{m.lessons.length}</span>
+                <span className="mono ml-auto text-[.75rem] md:hidden">{doneCount}/{m.lessons.length}</span>
               </p>
               <ol className="relative m-0 flex list-none items-center p-0">
                 {m.lessons.map((l, i) => {
@@ -28,9 +29,11 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel }: { modules:
                     <li key={l.id} className="relative flex flex-1 items-center">
                       <Link
                         href={l.href}
-                        aria-label={`${String(l.n).padStart(2, '0')} ${l.title}${l.locked && lockedLabel ? ` · ${lockedLabel}` : ''}`}
+                        // Status in words, not only colour: "01 Title, done" / ", up next".
+                        aria-label={`${String(l.n).padStart(2, '0')} ${l.title}${l.done ? `, ${tr('statusDone', lang)}` : isNext ? `, ${tr('statusNext', lang)}` : ''}${l.locked && lockedLabel ? ` · ${lockedLabel}` : ''}`}
+                        aria-current={isNext ? 'step' : undefined}
                         title={l.title}
-                        className={`journey-node group relative z-[1] grid h-7 w-7 shrink-0 text-[.7rem] min-[360px]:h-9 min-[360px]:w-9 min-[360px]:text-[.8rem] sm:h-11 sm:w-11 place-items-center rounded-full border-2 font-semibold transition-transform duration-300 hover:scale-110 focus-visible:scale-110 ${
+                        className={`journey-node group relative z-[1] grid h-7 w-7 shrink-0 text-[.75rem] min-[360px]:h-9 min-[360px]:w-9 min-[360px]:text-[.8rem] sm:h-11 sm:w-11 place-items-center rounded-full border-2 font-semibold transition-transform duration-300 hover:scale-110 focus-visible:scale-110 ${
                           l.done
                             ? 'border-transparent bg-[var(--ok)] text-[var(--paper)]'
                             : isNext
@@ -46,7 +49,7 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel }: { modules:
                         )}
                         <span role="tooltip" className="journey-tip sans pointer-events-none invisible absolute max-md:hidden group-hover:visible group-focus-visible:visible bottom-[calc(100%+10px)] left-1/2 w-max max-w-[220px] -translate-x-1/2 rounded-xl bg-[var(--ink)] px-3 py-2 text-center text-[.76rem] font-medium leading-snug text-[var(--paper)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                           {l.title}
-                          {l.locked && lockedLabel && <span className="block text-[.7rem] font-normal opacity-75">{lockedLabel}</span>}
+                          {l.locked && lockedLabel && <span className="block text-[.75rem] font-normal opacity-75">{lockedLabel}</span>}
                         </span>
                       </Link>
                       {!lastOverall && (

@@ -32,21 +32,23 @@ source: "Session 13 — The church, why bother given the record.md"
 - Los primeros cristianos se reunían en casas, comían juntos, y eran conocidos por cuidar a los pobres, a los enfermos y a los abandonados. *[consensus]*
 - La iglesia también ha hecho mucho daño: abuso, violencia, racismo y encubrimientos. Es historia documentada. *[consensus]*
 - Las cartas de Pablo se escribieron, en su mayoría, a iglesias que estaban fallando en algo. El desorden no es nuevo. *[consensus]*
-- *Nuestra lectura:* no puedes seguir a Jesús solo por mucho tiempo. No porque la iglesia sea impresionante, sino porque él hizo de su pueblo un cuerpo.
+- No puedes seguir a Jesús solo por mucho tiempo. No porque la iglesia sea impresionante, sino porque él hizo de su pueblo un cuerpo. *[our read]*
 
 **Prueba esto**
 Ve a una reunión de la iglesia más amplia, como observador, sin expectativas. Fíjate en lo que
 notas.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. Según Hechos 2, ¿qué hacía de verdad la primera comunidad junta?
 2. En 1 Corintios 12, ¿qué dice Pablo de las partes del cuerpo que parecen más débiles?
 3. ¿Cómo tendría que ser una iglesia para que confiaras en ella?
 4. Alguien dice: "Puedo seguir a Jesús por mi cuenta; no necesito religión organizada." ¿Qué hay de cierto en eso, y qué falta?
 
 **Un siguiente paso**
-En la próxima semana, un facilitador te va a preguntar en persona: "¿Dónde estás en cuanto a
-seguir a Jesús?" Toda respuesta honesta está bien.
+En algún momento de esta semana, pregúntate: "¿Dónde estoy en cuanto a seguir a Jesús?" Toda
+respuesta honesta está bien. Si quieres decirlo en voz alta a una persona real, [con gusto te
+escuchamos](/talk).
 
 <!-- facilitator -->
 

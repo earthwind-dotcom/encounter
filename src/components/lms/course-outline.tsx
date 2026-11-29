@@ -73,11 +73,11 @@ export function CourseOutline({
                 aria-expanded={isOpen}
                 className="sans flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[var(--glass-inner-hover)]"
               >
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--gold)] text-[.74rem] font-semibold text-[var(--on-accent)]">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--gold)] text-[.75rem] font-semibold text-[var(--on-accent)]">
                   {m.badge}
                 </span>
                 <span className="min-w-0 flex-1 text-[.88rem] font-medium leading-snug text-[var(--ink)]">{m.title}</span>
-                <span className={`mono text-[.68rem] ${mDone === m.lessons.length ? 'text-[var(--ok)]' : 'text-[var(--faint)]'}`}>
+                <span className={`mono text-[.75rem] ${mDone === m.lessons.length ? 'text-[var(--ok)]' : 'text-[var(--faint)]'}`}>
                   {mDone}/{m.lessons.length}
                 </span>
                 <ChevronDown size={14} className={`shrink-0 text-[var(--faint)] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -110,11 +110,11 @@ export function CourseOutline({
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className={`sans block ${current ? 'font-medium' : ''}`}>
-                              <span className="mono mr-1.5 text-[.7rem] text-[var(--faint)]">{String(l.n).padStart(2, '0')}</span>
+                              <span className="mono mr-1.5 text-[.75rem] text-[var(--ink-soft)]">{String(l.n).padStart(2, '0')}</span>
                               {l.title}
                             </span>
                             {(l.minutes || l.media) && (
-                              <span className={`mono mt-0.5 flex items-center gap-1.5 text-[.66rem] ${current ? 'text-[var(--ink-soft)]' : 'text-[var(--faint)]'}`}>
+                              <span className={`sans mt-0.5 flex items-center gap-1.5 text-[.875rem] ${current ? 'text-[var(--ink-soft)]' : 'text-[var(--faint)]'}`}>
                                 {l.media === 'video' && <PlayCircle size={11} />}
                                 {l.media === 'audio' && <Headphones size={11} />}
                                 {l.minutes ? `${l.minutes} ${labels.minutes}` : null}

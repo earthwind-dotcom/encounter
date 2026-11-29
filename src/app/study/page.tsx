@@ -21,17 +21,17 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: pick(C.course, lang),
     description: pick(
-      { en: 'Fourteen lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: 'Catorce lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.' },
+      { en: 'Fourteen lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: 'Catorce lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.', pt: 'Catorze lições para ler com cuidado qualquer passagem da Bíblia: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança.' },
       lang,
     ),
   };
 }
 
-const MOVES: { part: StudyPart; icon: React.ReactNode; line: Record<'en' | 'es', string> }[] = [
-  { part: 'observe', icon: <Eye size={18} />, line: { en: 'See what is actually on the page before deciding what it means.', es: 'Ver lo que de verdad está en la página antes de decidir qué significa.' } },
-  { part: 'investigate', icon: <Search size={18} />, line: { en: 'Kind of writing, structure, words, world: what the first readers knew.', es: 'Tipo de escrito, estructura, palabras, mundo: lo que sabían los primeros lectores.' } },
-  { part: 'interpret', icon: <Compass size={18} />, line: { en: 'Say the passage’s point in your own words, and show your reasons.', es: 'Decir el punto del pasaje con tus palabras, y mostrar tus razones.' } },
-  { part: 'reflect', icon: <HeartHandshake size={18} />, line: { en: 'Let it ask its questions of you: about God, and about your life.', es: 'Dejar que te haga sus preguntas: sobre Dios y sobre tu vida.' } },
+const MOVES: { part: StudyPart; icon: React.ReactNode; line: Record<'en' | 'es' | 'pt', string> }[] = [
+  { part: 'observe', icon: <Eye size={18} />, line: { en: 'See what is actually on the page before deciding what it means.', es: 'Ver lo que de verdad está en la página antes de decidir qué significa.', pt: 'Ver o que está de fato na página antes de decidir o que significa.' } },
+  { part: 'investigate', icon: <Search size={18} />, line: { en: 'Kind of writing, structure, words, world: what the first readers knew.', es: 'Tipo de escrito, estructura, palabras, mundo: lo que sabían los primeros lectores.', pt: 'Tipo de texto, estrutura, palavras, mundo: o que os primeiros leitores sabiam.' } },
+  { part: 'interpret', icon: <Compass size={18} />, line: { en: 'Say the passage’s point in your own words, and show your reasons.', es: 'Decir el punto del pasaje con tus palabras, y mostrar tus razones.', pt: 'Dizer o ponto da passagem com suas palavras, e mostrar suas razões.' } },
+  { part: 'reflect', icon: <HeartHandshake size={18} />, line: { en: 'Let it ask its questions of you: about God, and about your life.', es: 'Dejar que te haga sus preguntas: sobre Dios y sobre tu vida.', pt: 'Deixar que ela faça perguntas a você: sobre Deus e sobre sua vida.' } },
 ];
 
 export default async function StudyPage() {
@@ -50,12 +50,13 @@ export default async function StudyPage() {
     <div className="shell pb-16">
       <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
         <PageHeader
-          kicker={pick({ en: 'A second course · Reading the Bible Well', es: 'Un segundo curso · Leer bien la Biblia' }, lang)}
-          title={pick({ en: 'Read it slowly. Read it whole. Let it read you.', es: 'Léela despacio. Léela entera. Deja que te lea.' }, lang)}
+          kicker={pick({ en: 'A 14-lesson course · Reading the Bible Well', es: 'Un curso de 14 lecciones · Leer bien la Biblia', pt: 'Um curso de 14 lições · Ler bem a Bíblia' }, lang)}
+          title={pick({ en: 'Read it slowly. Read it whole. Let it read you.', es: 'Léela despacio. Léela entera. Deja que te lea.', pt: 'Leia devagar. Leia inteira. Deixe que ela leia você.' }, lang)}
           dek={pick(
             {
-              en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. Fourteen lessons in four movements. Every lesson walks through ${EXAMPLE_PASSAGE} as a worked example, and you do the same step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
-              es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. Catorce lecciones en cuatro movimientos. Cada lección recorre Marcos 2:1–12 como ejemplo, y tú haces el mismo paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
+              en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. Fourteen lessons in four steps. Every lesson walks through ${EXAMPLE_PASSAGE} as a worked example, and you do the same step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
+              es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. Catorce lecciones en cuatro pasos. Cada lección recorre Marcos 2:1–12 como ejemplo, y tú haces el mismo paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
+              pt: `Como ler qualquer passagem da Bíblia nos termos dela, como leitores cuidadosos fazem há séculos. Catorze lições em quatro passos. Cada lição percorre Marcos 2:1–12 como exemplo, e você faz o mesmo passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
             },
             lang,
           )}
@@ -64,25 +65,33 @@ export default async function StudyPage() {
           <Link href={`/study/${next.n}`} className="glass-strong lift rise rise-2 flex items-center gap-5 rounded-[24px] p-5 text-[var(--ink)] lg:w-[360px]">
             {user ? <ProgressRing value={completed} total={total} size={84} /> : <IconTile className="!h-14 !w-14 !rounded-2xl"><Play size={22} /></IconTile>}
             <span className="min-w-0">
-              <span className="kicker kicker-accent">{user && completed > 0 ? pick({ en: 'Continue', es: 'Continúa' }, lang) : pick({ en: 'Begin', es: 'Empieza' }, lang)}</span>
+              <span className="kicker kicker-accent">{user && completed > 0 ? pick({ en: 'Continue', es: 'Continúa', pt: 'Continue' }, lang) : pick({ en: 'Begin', es: 'Empieza', pt: 'Comece' }, lang)}</span>
               <span className="mt-1 block text-[1.08rem] font-medium leading-snug">{pick(C.lesson, lang)} {next.n}: {next.title}</span>
             </span>
           </Link>
         )}
       </div>
 
+      {!lessons.every((l) => l.translated) && (
+        <p className="article rise mt-6 max-w-[var(--measure)]">
+          <span className="xlate block">
+            {pick({ en: '', es: 'Este curso aún no está traducido. Las lecciones siguen en inglés; los títulos y la interfaz están en español.', pt: 'Este curso ainda não foi traduzido. As lições estão em inglês; os títulos e a interface estão em português.' }, lang)}
+          </span>
+        </p>
+      )}
+
       <PhotoFrame photo={PHOTOS.study} position="50% 70%" className="rise rise-3 mt-12 h-[220px] !rounded-[32px] sm:h-[320px]" sizes="(min-width: 1280px) 1200px, 100vw" />
       <section className="glass-strong rise rise-3 relative z-[3] mx-2 -mt-24 !rounded-[28px] p-6 sm:mx-8 sm:-mt-28 sm:p-8" aria-labelledby="moves-h">
-        <p className="kicker kicker-accent">{pick({ en: 'The method', es: 'El método' }, lang)}</p>
+        <p className="kicker kicker-accent">{pick({ en: 'The method', es: 'El método', pt: 'O método' }, lang)}</p>
         <h2 id="moves-h" className="mt-1.5 max-w-[36ch] text-[1.45rem] font-medium leading-tight">
-          {pick({ en: 'Four movements, always in this order. Each one keeps the next one honest.', es: 'Cuatro movimientos, siempre en este orden. Cada uno mantiene honesto al siguiente.' }, lang)}
+          {pick({ en: 'Four steps, always in this order. Each one keeps the next one honest.', es: 'Cuatro pasos, siempre en este orden. Cada uno mantiene honesto al siguiente.', pt: 'Quatro passos, sempre nesta ordem. Cada um mantém o seguinte honesto.' }, lang)}
         </h2>
         <ol className="mt-6 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {MOVES.map((m, i) => (
             <li key={m.part} className="move-card relative rounded-[20px] border border-[var(--rule)] bg-[var(--glass-inner)] p-5">
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">{m.icon}</span>
-                <span className="mono text-[.7rem] text-[var(--faint)]">0{i + 1}</span>
+                <span className="mono text-[.75rem] text-[var(--faint)]">0{i + 1}</span>
               </div>
               <h3 className="mt-4 text-[1.2rem] font-medium">{pick(STUDY_PARTS[m.part], lang)}</h3>
               <p className="mt-1 text-[.95rem] leading-snug text-[var(--ink-soft)]">{pick(m.line, lang)}</p>
@@ -104,13 +113,13 @@ export default async function StudyPage() {
       <section className="glass rise mt-8 p-6 sm:p-8" aria-labelledby="map-h">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="kicker kicker-accent">{pick({ en: 'The path', es: 'El camino' }, lang)}</p>
+            <p className="kicker kicker-accent">{pick({ en: 'The lessons', es: 'Las lecciones', pt: 'As lições' }, lang)}</p>
             <h2 id="map-h" className="mt-1.5 text-[1.45rem] font-medium leading-tight">
               {user ? `${completed} ${pick(C.of, lang)} ${total} ${pick(C.lessons, lang)} ${pick(C.done, lang)}` : `${total} ${pick(C.lessons, lang)}`}
             </h2>
           </div>
         </div>
-        <JourneyTrack modules={withLocks(studyModules(lang, done, lessons), !!user)} nextId={next ? lessonKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso' }, lang)} lockedLabel={t('freeAccount', lang)} />
+        <JourneyTrack modules={withLocks(studyModules(lang, done, lessons), !!user)} nextId={next ? lessonKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso', pt: 'Mapa do curso' }, lang)} lockedLabel={t('freeAccount', lang)} lang={lang} />
       </section>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -143,7 +152,7 @@ export default async function StudyPage() {
                           <span className="min-w-0">
                             <span className="block text-[1.1rem] font-medium leading-snug group-hover:text-[var(--accent)]">{l.title}</span>
                             <span className="mt-0.5 block text-[.92rem] italic leading-snug text-[var(--ink-soft)]">{l.question}</span>
-                            <span className="mono mt-1 block text-[.68rem] text-[var(--faint)]">{l.step} · {l.minutes} min{l.doTime ? ` + ${l.doTime}` : ''}</span>
+                            <span className="sans mt-1 block text-[.875rem] text-[var(--faint)]">{l.step} · {l.minutes} {pick(C.minRead, lang)}{l.doTime ? ` · ${l.doTime} ${pick({ en: 'to do', es: 'para hacerla', pt: 'para fazer' }, lang)}` : ''}</span>
                           </span>
                           <span className="pt-1">{!canOpen(`/study/${l.n}`, !!user) ? <LockMark label={t('freeAccountNeeded', lang)} /> : !user && <span className="pill pill-accent">{pick({ en: 'Open', es: 'Abierta', pt: 'Aberta' }, lang)}</span>}</span>
                         </Link>
@@ -159,40 +168,42 @@ export default async function StudyPage() {
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <Link href={user ? '/study/notebook' : '/signup?next=/study/notebook'} className="glass-strong lift block rounded-[22px] p-5 text-[var(--ink)]">
             <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} /> {pick(C.yourNotebook, lang)}</p>
-            <p className="mt-2 text-[1.15rem] font-medium leading-snug">{study ? study.passage : pick({ en: 'One passage, every step, in your words.', es: 'Un pasaje, cada paso, con tus palabras.' }, lang)}</p>
+            <p className="mt-2 text-[1.15rem] font-medium leading-snug">{study ? study.passage : pick({ en: 'One passage, every step, in your words.', es: 'Un pasaje, cada paso, con tus palabras.', pt: 'Uma passagem, cada passo, com suas palavras.' }, lang)}</p>
             <p className="sans mt-1 text-[.84rem] text-[var(--ink-soft)]">
               {study
-                ? `${study.filled} ${study.filled === 1 ? pick({ en: 'answer so far', es: 'respuesta hasta ahora' }, lang) : pick({ en: 'answers so far', es: 'respuestas hasta ahora' }, lang)}`
-                : pick({ en: 'By the end you have a full study you wrote yourself. Private to you.', es: 'Al final tienes un estudio completo escrito por ti. Privado.' }, lang)}
+                ? `${study.filled} ${study.filled === 1 ? pick({ en: 'answer so far', es: 'respuesta hasta ahora', pt: 'resposta até agora' }, lang) : pick({ en: 'answers so far', es: 'respuestas hasta ahora', pt: 'respostas até agora' }, lang)}`
+                : pick({ en: 'By the end you have a full study you wrote yourself. Private to you.', es: 'Al final tienes un estudio completo escrito por ti. Privado.', pt: 'No fim você tem um estudo completo escrito por você. Só você vê.' }, lang)}
             </p>
           </Link>
           <Link href={user ? '/study/words' : '/signup?next=/study/words'} className="glass lift flex items-start gap-3 rounded-[22px] p-5 text-[var(--ink)]">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={18} /></span>
             <span className="min-w-0">
-              <span className="kicker kicker-accent block">{pick({ en: 'Word study', es: 'Estudio de palabras' }, lang)}</span>
-              <span className="mt-1 block text-[1.02rem] font-medium leading-snug">{pick({ en: 'Tap any word to see the Hebrew or Greek behind it.', es: 'Toca una palabra para ver el hebreo o el griego detrás.' }, lang)}</span>
+              <span className="kicker kicker-accent block">{pick({ en: 'Word study', es: 'Estudio de palabras', pt: 'Estudo de palavras' }, lang)}</span>
+              <span className="mt-1 block text-[1.02rem] font-medium leading-snug">{pick({ en: 'Tap any word to see the Hebrew or Greek behind it.', es: 'Toca una palabra para ver el hebreo o el griego detrás.', pt: 'Toque numa palavra para ver o hebraico ou o grego por trás dela.' }, lang)}</span>
             </span>
           </Link>
           <section className="glass p-5" aria-labelledby="who-h">
-            <h2 id="who-h" className="kicker">{pick({ en: 'Who it’s for', es: 'Para quién es' }, lang)}</h2>
+            <h2 id="who-h" className="kicker">{pick({ en: 'Who it’s for', es: 'Para quién es', pt: 'Para quem é' }, lang)}</h2>
             <p className="mt-2 text-[.96rem] leading-relaxed text-[var(--ink-soft)]">
               {pick(
                 {
                   en: 'Anyone who has read a verse and wondered what it really meant. It fits well after The Course, and it works for someone who has never opened a Bible. Do it alone, or with a friend comparing notebooks.',
                   es: 'Cualquiera que haya leído un versículo y se haya preguntado qué significaba de verdad. Encaja bien después de El curso, y sirve para quien nunca ha abierto una Biblia. Hazlo solo o con un amigo, comparando cuadernos.',
+                  pt: 'Qualquer pessoa que já leu um versículo e se perguntou o que ele queria dizer de verdade. Encaixa bem depois de O curso, e serve para quem nunca abriu uma Bíblia. Faça sozinho ou com um amigo, comparando cadernos.',
                 },
                 lang,
               )}
             </p>
-            <Link href="/course" className="sans mt-3 inline-block text-[.86rem] font-medium">{pick({ en: 'The Course', es: 'El curso' }, lang)} →</Link>
+            <Link href="/course" className="sans mt-3 inline-block text-[.86rem] font-medium">{pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)} →</Link>
           </section>
           <section className="glass p-5" aria-labelledby="src-h">
-            <h2 id="src-h" className="kicker flex items-center gap-2"><GraduationCap size={13} /> {pick({ en: 'Where the method comes from', es: 'De dónde viene el método' }, lang)}</h2>
+            <h2 id="src-h" className="kicker flex items-center gap-2"><GraduationCap size={13} /> {pick({ en: 'Where the method comes from', es: 'De dónde viene el método', pt: 'De onde vem o método' }, lang)}</h2>
             <p className="mt-2 text-[.9rem] leading-relaxed text-[var(--ink-soft)]">
               {pick(
                 {
-                  en: 'The steps follow the inductive method as taught in Introduction to Biblical Languages and Exegesis at Life Pacific College (fall 2017). The lessons are written fresh, in plain words, for Encounter.',
-                  es: 'Los pasos siguen el método inductivo tal como se enseñó en Introducción a los idiomas bíblicos y la exégesis en Life Pacific College (otoño de 2017). Las lecciones están escritas de nuevo, en palabras sencillas, para Encounter.',
+                  en: 'The steps follow a well-tested way of studying a passage, often called the inductive method, as taught at Life Pacific College. The lessons are written fresh, in plain words, for Encounter.',
+                  es: 'Los pasos siguen una manera probada de estudiar un pasaje, a menudo llamada método inductivo, tal como se enseña en Life Pacific College. Las lecciones están escritas de nuevo, en palabras sencillas, para Encounter.',
+                  pt: 'Os passos seguem uma forma testada de estudar uma passagem, muitas vezes chamada de método indutivo, como é ensinada na Life Pacific College. As lições foram escritas do zero, em palavras simples, para o Encounter.',
                 },
                 lang,
               )}

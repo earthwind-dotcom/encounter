@@ -37,7 +37,8 @@ is expected to live?
 Name one relationship where the urge to hit back is live right now. Don't act. Just sit with
 it for five minutes and notice what the urge wants.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. In each of the three scenes, who has the power, and who ends up holding the initiative?
 2. What would these scenes have meant to people living under Roman soldiers and debt courts?
 3. Where in your life would "neither hit back nor roll over" look different from what you usually do?
@@ -75,9 +76,8 @@ right hand): it can only be a backhand. The room will get it immediately.
    nothing else; handing over the outer one too leaves you naked in court, which in that culture
    shamed the onlooker more than the naked person, and exposes what the debt system is doing to
    the poor. Soldiers could compel a civilian to carry gear for a limited distance; going a
-   second mile takes the initiative back and puts the soldier in an awkward spot. *[the social
-   setting is strong majority; the specific one-mile legal limit is less certain, so don't
-   overstate it]*
+   second mile takes the initiative back and puts the soldier in an awkward spot. *[strong majority: the social setting; the specific one-mile legal limit is less
+   certain, so don't overstate it]*
 
 3. *Wink's "third way".* Walter Wink made this reading famous: neither fight nor flight but
    creative, nonviolent resistance that keeps your dignity and exposes the injustice. It has

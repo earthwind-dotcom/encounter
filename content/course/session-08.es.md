@@ -39,7 +39,8 @@ source: "Session 08 — Why he was killed.md"
 Oración honesta. Una vez al día, dile a Dios en voz alta una frase verdadera. Aunque sea enojo.
 Aunque sea "no sé si estás ahí".
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Qué hace y qué dice exactamente Jesús en el templo? ¿A quién cita?
 2. ¿Por qué un acto religioso en el templo parecería una amenaza política para Roma?
 3. Marcos dedica un tercio de su libro a una sola semana. ¿Qué te dice eso de lo que él cree que importa?

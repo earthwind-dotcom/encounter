@@ -47,13 +47,14 @@ serious people, not a believer-versus-skeptic split.
 Five minutes of silence this week. Not praying at anything in particular. Sit, set a timer,
 and notice what your mind does with the quiet.
 
-**For the table**
+**Questions to sit with**
+*Alone, or talk them over with someone.*
 1. Does it change anything for you that a hostile Roman source mentions the execution?
 2. The list above is shorter than the Gospels. Is a short, secure list more useful to you than a long, contested one?
 3. Which item on the "genuinely open" list would you most want answered?
 
 **One next step**
-Two more five-minute sittings before we meet again.
+Two more five-minute sittings before the next session.
 
 <!-- facilitator -->
 
@@ -96,7 +97,7 @@ decades softening.
    material attested in independent sources, material embarrassing to the people
    transmitting it, material that fits a first-century Galilean setting. The baptism and
    the crucifixion are the textbook cases of embarrassment. Both are things the early
-   church had to explain rather than things it would invent. *[the criteria were standard;
+   church had to explain rather than things it would invent. *[strong majority: the criteria were standard;
    see the caution below]*
 
 4. *An honest caution about the method.* Over the last fifteen years the criteria approach

@@ -103,7 +103,7 @@ export function LessonSteps({ steps, label }: { steps: LessonStep[]; label: stri
             >
               <span
                 aria-hidden="true"
-                className={`mono grid h-[18px] w-[18px] place-items-center rounded-full text-[.6rem] ${
+                className={`mono grid h-[18px] w-[18px] place-items-center rounded-full text-[.75rem] ${
                   i === active ? 'bg-[var(--on-accent)]/20' : i < active ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--glass-inner-2)]'
                 }`}
               >

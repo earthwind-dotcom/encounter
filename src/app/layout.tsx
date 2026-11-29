@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { Newsreader, IBM_Plex_Mono, Geist } from 'next/font/google';
 import './globals.css';
 import { getLang } from '@/lib/lang';
+import { t } from '@/lib/i18n';
 import { getCurrentUser } from '@/lib/session';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
@@ -40,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* The dawn backdrop: decorative, fixed, and outside every glass panel. */}
         <div className="dawn" aria-hidden="true"><i /><i /><i /><i /></div>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn">
-          Skip to content
+          {t('skipToContent', lang)}
         </a>
         <SiteHeader lang={lang} user={user ? { name: user.name, role: user.role } : null} />
         <main id="main" className="min-h-[60vh]">{children}</main>

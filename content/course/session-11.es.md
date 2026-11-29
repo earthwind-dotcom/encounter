@@ -32,20 +32,21 @@ source: "Session 11 — Can you follow him and still doubt.md"
 - La palabra griega que suele traducirse como "fe", *pistis*, significa confianza, fidelidad y lealtad, no solo creer datos. *[strong majority]*
 - En Mateo 28:17, a los que dudan se les da la misma misión que a todos los demás en los versículos siguientes. *[consensus: sobre el texto]*
 - La duda y la confianza conviven a lo largo de los Salmos, que Jesús oraba. *[consensus]*
-- *Nuestra lectura:* la certeza no es el requisito de entrada. La confianza sí lo es, y la confianza puede ser pequeña.
+- La certeza no es el requisito de entrada. La confianza sí lo es, y la confianza puede ser pequeña. *[our read]*
 
 **Prueba esto**
 Escribe tus dudas vivas, con claridad y en concreto. No para resolverlas. Para verlas. Luego
 toma el papel de la semana pasada (lo que cargas) y léelo junto a ellas.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. ¿Qué hace Jesús con cada persona que duda en estas tres escenas?
 2. ¿Por qué los evangelistas conservarían "pero algunos dudaron" en su historia?
 3. Si fe significa más confianza y lealtad que certeza, ¿qué cambia para ti?
 4. Alguien dice: "Si todavía tienes dudas, no eres un verdadero creyente." ¿Es cierto?
 
 **Un siguiente paso**
-Trae una duda a la mesa la próxima semana, si quieres.
+Escribe una duda, si quieres. Guárdala. Vas a volver a ella.
 
 <!-- facilitator -->
 

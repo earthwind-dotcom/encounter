@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { canOpen, gateFor, isPublic, safeNext, signupHref, unlockCopy } from '@/lib/access';
+import { GROUP_PATHWAY_SLUGS, MOVED, movedTo, pathwayHref } from '@/lib/routes';
 
 describe('the account gate', () => {
   it('opens the front door to anyone', () => {
@@ -20,6 +21,9 @@ describe('the account gate', () => {
     expect(gateFor('/study/notebook')).toEqual({ kind: 'notebook' });
     expect(gateFor('/study/words')).toEqual({ kind: 'words' });
     expect(gateFor('/course/gospel-plainly')?.kind).toBe('members');
+    expect(gateFor('/facilitate/pathway/stage0')).toEqual({ kind: 'pathway', slug: 'stage0' });
+    expect(gateFor('/facilitate/pathway/overview')?.kind).toBe('pathway');
+    expect(gateFor('/facilitate/gospel-plainly')?.kind).toBe('members');
   });
 
   it('lets members open everything', () => {
@@ -55,3 +59,22 @@ describe('what sign-up names', () => {
     expect(unlockCopy('/account', 'en')).toBeNull();
   });
 });
+
+describe('how the group version works (the pathway, moved)', () => {
+  it('sends every old pathway address to /facilitate/pathway, permanently', () => {
+    for (const slug of GROUP_PATHWAY_SLUGS) expect(movedTo(`/course/pathway/${slug}`)).toBe(`/facilitate/pathway/${slug}`);
+    expect(movedTo('/course/pathway/stage2/')).toBe('/facilitate/pathway/stage2');
+    expect(movedTo('/course/gospel-plainly')).toBe('/facilitate/gospel-plainly');
+    expect(MOVED.every((r) => r.permanent)).toBe(true);
+  });
+  it('keeps "In plain words" public where it was', () => {
+    expect(movedTo('/course/pathway/offer')).toBeNull();
+    expect(pathwayHref('offer')).toBe('/course/pathway/offer');
+    expect(isPublic(pathwayHref('offer'))).toBe(true);
+    expect(pathwayHref('stage3')).toBe('/facilitate/pathway/stage3');
+  });
+  it('names the group version on the sign-up page', () => {
+    expect(unlockCopy('/facilitate/pathway/stage1', 'en')?.heading).toBe('How the group version works: free with an account');
+  });
+});
+

@@ -27,16 +27,17 @@ leerla de forma plana para tomarla en serio?
 *Tipos de escrito: Juan 1 es un prólogo poético; 2 Timoteo es una carta pastoral; Lucas 24 es narración.*
 
 **Lo que de verdad dicen los cristianos**
-- La "Palabra de Dios", en Juan 1, es una persona: "la Palabra se hizo carne". El sentido primero y más profundo de la frase es Jesús, no un libro. La Biblia es el testigo confiable de la iglesia que apunta hacia él. *[la lectura sencilla de Juan 1; ampliamente sostenida en toda la iglesia]*
-- Una manera de sostener todo junto: revelada (Jesús), escrita (la Escritura), proclamada (un sermón). Las tres se llaman "palabra" porque las dos últimas apuntan a la primera. *[el modelo de Barth; una de las posturas principales]*
-- Sobre cómo se escribió la Biblia hay dos posturas principales: (a) Dios obró por medio de personas reales que escribieron como gente de su tiempo, con sus propias expresiones y límites, así como Dios obró por medio de una vida humana real en Jesús; (b) el texto, bien interpretado, no contiene error en nada de lo que afirma. *[dos posturas principales; las dos las sostienen personas serias]*
-- "Tómala en serio, no al pie de la letra." Leer cada parte como el tipo de escrito que es (el poema como poema, la parábola como parábola) es como leen casi todos los especialistas en la Biblia, y muchas veces es la lectura *más* fiel. *[casi consenso como método]*
+- La "Palabra de Dios", en Juan 1, es una persona: "la Palabra se hizo carne". El sentido primero y más profundo de la frase es Jesús, no un libro. La Biblia es el testigo confiable de la iglesia que apunta hacia él. *[strong majority: la lectura sencilla de Juan 1; ampliamente sostenida en toda la iglesia]*
+- Una manera de sostener todo junto: revelada (Jesús), escrita (la Escritura), proclamada (un sermón). Las tres se llaman "palabra" porque las dos últimas apuntan a la primera. *[debated: el modelo de Barth; una postura destacada]*
+- Sobre cómo se escribió la Biblia hay dos posturas principales: (a) Dios obró por medio de personas reales que escribieron como gente de su tiempo, con sus propias expresiones y límites, así como Dios obró por medio de una vida humana real en Jesús; (b) el texto, bien interpretado, no contiene error en nada de lo que afirma. *[debated: dos posturas principales; las dos las sostienen personas serias]*
+- "Tómala en serio, no al pie de la letra." Leer cada parte como el tipo de escrito que es (el poema como poema, la parábola como parábola) es como leen casi todos los especialistas en la Biblia, y muchas veces es la lectura *más* fiel. *[strong majority: casi consenso como método]*
 
 **Prueba esto**
 Esta semana lee el Salmo 23 de tres maneras: una vez buscando información, una vez despacio,
 como poesía, y una vez en voz alta. Fíjate qué te da cada lectura y qué se pierde.
 
-**Para la mesa**
+**Preguntas para quedarte con ellas**
+*A solas, o conversándolas con alguien.*
 1. Si la "Palabra de Dios" es primero una persona y no un libro, ¿qué cambia en la presión que sientes alrededor de la Biblia?
 2. Génesis 1 como poema frente a Génesis 1 como informe científico: ¿qué te deja ver cada lectura, y qué te cuesta cada una?
 3. ¿Dónde has visto que la Biblia se lea mal por leerla de forma plana?
@@ -70,23 +71,23 @@ Escritura es apuntar a Jesús.
    vida humana. Los cristianos que hablan de "la Palabra de Dios" están hablando, en el nivel
    más profundo, de Jesús. La Biblia es el testigo confiable de la iglesia acerca de él. La
    imagen de Lutero: la Escritura es "el pesebre" y "los pañales" que sostienen a Cristo; vas
-   a ella para encontrarlo a él. *[lectura sencilla de Juan 1; Lutero, Prefacios al Antiguo
+   a ella para encontrarlo a él. *[strong majority: lectura sencilla de Juan 1; Lutero, Prefacios al Antiguo
    Testamento, 1523]*
 2. *Una manera de sostener todo junto.* Karl Barth describió una "forma triple de la Palabra de
    Dios": revelada (Jesús, la Palabra misma), escrita (la Escritura, que da testimonio de él) y
    proclamada (la predicación, cuando apunta fielmente hacia allá). Una sola realidad, tres
    formas, con Jesús en el centro. Mantiene a la Biblia como algo esencial sin convertirla en
-   una cuarta persona de la Trinidad. *[Barth, Dogmática eclesial I/1 §4; una de las posturas
-   principales]*
+   una cuarta persona de la Trinidad. *[debated: Barth, Dogmática eclesial I/1 §4; una postura
+   destacada]*
 3. *Cómo se escribió: dos modelos.*
    - **Encarnacional / acomodación.** Dios habló por medio de personas reales que escribieron
      como gente de su tiempo, con sus propias expresiones y sus propias ideas sobre el cosmos.
      Lo humano es el medio, no un defecto que haya que justificar, como la humanidad de Jesús.
-     Calvino dijo que Dios nos "balbucea" como una nodriza le habla a un bebé. *[Enns,
-     Inspiration and Incarnation; una de las posturas principales, común en las iglesias
+     Calvino dijo que Dios nos "balbucea" como una nodriza le habla a un bebé. *[debated: Enns,
+     Inspiration and Incarnation; una postura destacada, común en las iglesias
      históricas y en una corriente evangélica que crece]*
    - **Inerrancia.** La Escritura, bien interpretada, no enseña error en nada de lo que
-     afirma, incluidas la historia y la ciencia. *[la otra postura principal, dominante en el
+     afirma, incluidas la historia y la ciencia. *[debated: la otra postura principal, dominante en el
      evangelicalismo conservador; la Declaración de Chicago, 1978]*
    Presenta las dos con justicia. Di cuál es la tuya como "nuestra lectura", brevemente, y sigue.
 4. *En serio, no al pie de la letra.* Tomar en serio un texto es leerlo como lo que es.
@@ -97,7 +98,7 @@ Escritura es apuntar a Jesús.
    parábolas (verdaderas, no factuales), lo apocalíptico (escritura de resistencia en clave, no
    un calendario), Job (un drama filosófico). "Literal" muchas veces se vuelve "plano", y lo
    plano con frecuencia es la lectura menos fiel. Esto no es una evasiva liberal; es como el
-   texto pide ser leído, y es el paso de género que sostiene todo este curso. *[Borg, Reading
+   texto pide ser leído, y es el paso de género que sostiene todo este curso. *[strong majority: Borg, Reading
    the Bible Again for the First Time; Walton, The Lost World of Genesis One; casi consenso
    como método académico]*
 

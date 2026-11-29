@@ -15,23 +15,25 @@ import { readerLabels, readerPassage } from '../word-reader-data';
 export const metadata: Metadata = { title: 'Word study · Reading the Bible Well', robots: { index: false } };
 
 const W = {
-  kicker: { en: 'Word study', es: 'Estudio de palabras' },
-  title: { en: 'Under the English.', es: 'Debajo del inglés.' },
+  kicker: { en: 'Word study', es: 'Estudio de palabras', pt: 'Estudo de palavras' },
+  title: { en: 'Under the English.', es: 'Debajo del inglés.', pt: 'Por baixo do inglês.' },
   dek: {
     en: 'Open any passage and tap a word. You’ll see the Hebrew or Greek word behind it, its range of meaning, and every verse that uses it, so you can see the range for yourself before anyone tells you what it means.',
     es: 'Abre cualquier pasaje y toca una palabra. Verás la palabra hebrea o griega detrás, su rango de significado y cada versículo que la usa, para que veas el rango por ti mismo antes de que alguien te diga qué significa.',
+    pt: 'Abra qualquer passagem e toque numa palavra. Você vai ver a palavra hebraica ou grega por trás dela, sua faixa de significado e cada versículo que a usa, para ver essa faixa por conta própria antes que alguém diga o que ela significa.',
   },
-  label: { en: 'Passage', es: 'Pasaje' },
-  go: { en: 'Open', es: 'Abrir' },
-  notFound: { en: 'We couldn’t find that passage. Write it like “John 1:1–14”, up to 80 verses.', es: 'No encontramos ese pasaje. Escríbelo como “John 1:1–14”, hasta 80 versículos.' },
-  try: { en: 'Try', es: 'Prueba' },
-  method: { en: 'How to use it well', es: 'Cómo usarlo bien' },
+  label: { en: 'Passage', es: 'Pasaje', pt: 'Passagem' },
+  go: { en: 'Open', es: 'Abrir', pt: 'Abrir' },
+  notFound: { en: 'We couldn’t find that passage. Write it like “John 1:1–14”, up to 80 verses.', es: 'No encontramos ese pasaje. Escríbelo como “John 1:1–14”, hasta 80 versículos.', pt: 'Não encontramos essa passagem. Escreva como “John 1:1–14”, até 80 versículos.' },
+  try: { en: 'Try', es: 'Prueba', pt: 'Experimente' },
+  method: { en: 'How to use it well', es: 'Cómo usarlo bien', pt: 'Como usar bem' },
   methodBody: {
     en: 'Lesson 8 walks through a word study step by step: find the word, see its range, read it in use, then decide what it means here. The tool does the looking up; the deciding is yours.',
     es: 'La lección 8 recorre un estudio de palabra paso a paso: encuentra la palabra, ve su rango, léela en uso y luego decide qué significa aquí. La herramienta busca; decidir te toca a ti.',
+    pt: 'A lição 8 percorre um estudo de palavra passo a passo: encontre a palavra, veja sua faixa, leia-a em uso e depois decida o que ela significa aqui. A ferramenta busca; decidir cabe a você.',
   },
-  lesson: { en: 'Lesson 8: Study one word properly', es: 'Lección 8: Estudia bien una palabra' },
-  notebook: { en: 'Saved words go into your notebook’s word study, for', es: 'Las palabras guardadas van al estudio de palabra de tu cuaderno, para' },
+  lesson: { en: 'Lesson 8: Study one word properly', es: 'Lección 8: Estudia bien una palabra', pt: 'Lição 8: Estude bem uma palavra' },
+  notebook: { en: 'Saved words go into your notebook’s word study, for', es: 'Las palabras guardadas van al estudio de palabra de tu cuaderno, para', pt: 'As palavras salvas vão para o estudo de palavras do seu caderno, para' },
 };
 
 const TRY = ['John 1:1–14', 'Psalm 23', 'Genesis 1:1–5', 'Mark 2:1–12'];

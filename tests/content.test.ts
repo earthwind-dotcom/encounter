@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import matter from 'gray-matter';
 import { getAboutMd, getAboutPages, getLibrary, getQuestions, getSessions, renderMarkdown, tagLegacyBadges, withBadges } from '@/lib/content';
 import { CONFIDENCE } from '@/lib/i18n';
+import { pathwayHref } from '@/lib/routes';
 
 /**
  * The editorial rules from Marginalia, now machine-checked for everything Encounter publishes.
@@ -20,7 +21,8 @@ const routes = new Set<string>([
   '/', '/questions', '/course', '/library', '/talk', '/privacy', '/about', '/account', '/signin', '/signup', '/search',
   ...questions.map((q) => `/questions/${q.slug}`),
   ...sessions.map((s) => `/course/${s.n}`),
-  ...lib.encounter.articles.map((a) => `/course/pathway/${a.slug}`),
+  ...lib.encounter.articles.map((a) => pathwayHref(a.slug)),
+  '/facilitate', '/facilitate/gospel-plainly', '/study', '/study/words',
   ...['reflections', 'roots', 'provenance', 'wonder'].flatMap((s) => [`/library/${s}`, ...lib[s].articles.map((a) => `/library/${s}/${a.slug}`)]),
   ...lib.colophon.articles.map((a) => `/about/${a.slug}`),
 ]);
@@ -59,6 +61,41 @@ describe('confidence labels', () => {
   const allowed = new Set(Object.keys(CONFIDENCE));
   it('uses only the five labels in question frontmatter', () => {
     for (const q of questions) for (const s of q.standing) expect(allowed.has(s.label), `${q.slug}: ${s.label}`).toBe(true);
+  });
+  // A label is an italic bracket (`*[consensus]*`, `*[debated: two views]*`) in Markdown, or a
+  // bracketed lowercase token (`claim [strong majority]`) in the imported Library. Each must open
+  // with one of the five (or the vault's "my read"); "[one major view]" and friends fail here.
+  const CANON = /^(consensus|strong majority|debated|my read|our read|rejected)\b/i;
+  const mdDirs = ['content/course', 'content/study', 'content/questions', 'content/about'];
+  it('uses only the five labels in course, study, question and About Markdown', () => {
+    for (const dir of mdDirs) {
+      for (const f of readdirSync(path.join(ROOT, dir)).filter((x) => x.endsWith('.md'))) {
+        const text = readFileSync(path.join(ROOT, dir, f), 'utf8');
+        for (const m of text.matchAll(/\*\[([^\]]*)\]\*(?!\()/g)) expect(m[1].trim(), `${dir}/${f}: [${m[1]}]`).toMatch(CANON);
+        expect(text, `${dir}/${f}`).not.toMatch(/one\s+major\s+view|una\s+de\s+las\s+posturas\s+principales/);
+      }
+    }
+  });
+  it('uses only the five labels in the imported Library', () => {
+    for (const [key, s] of Object.entries(lib)) {
+      for (const a of s.articles) {
+        for (const field of [a.html, a.text]) {
+          for (const m of field.matchAll(/\[([a-z][a-z ]{2,40})\](?!\()/g)) expect(m[1], `${key}/${a.slug}: [${m[1]}]`).toMatch(CANON);
+        }
+      }
+    }
+  });
+  it('writes "our read" as a label, never as plain italic text', () => {
+    for (const f of readdirSync(path.join(ROOT, 'content/course')).filter((x) => x.endsWith('.md'))) {
+      expect(readFileSync(path.join(ROOT, 'content/course', f), 'utf8'), f).not.toMatch(/\*(My read|Our read|Nuestra lectura):\*/);
+    }
+  });
+  it('keeps every label keyword on the same line as its bracket, so it renders as a badge', () => {
+    for (const f of readdirSync(path.join(ROOT, 'content/course')).filter((x) => x.endsWith('.md'))) {
+      const text = readFileSync(path.join(ROOT, 'content/course', f), 'utf8');
+      expect(text, f).not.toMatch(/\*\[\s*\n/);
+      expect(text, f).not.toMatch(/\*\[(strong|my|our)\s*\n/);
+    }
   });
   it('renders "my read" as Our read and leaves links alone', () => {
     expect(withBadges('*[my read]*')).toContain('>Our read<');
@@ -216,3 +253,40 @@ describe('library badges', () => {
     }
   });
 });
+
+describe('voice for someone reading alone', () => {
+  it('never assumes a table or a group meeting next week in the participant guide', () => {
+    for (const lang of ['en', 'es'] as const) {
+      for (const s of getSessions(lang)) {
+        expect(s.participant, `session ${s.n} ${lang}`).not.toMatch(/For the table|Para la mesa|Bring it back next week|Tráela la próxima semana/);
+      }
+    }
+  });
+  it('asks the questions to sit with in every session', () => {
+    for (const s of getSessions('en')) expect(s.participant, `session ${s.n}`).toMatch(/\*\*Questions to sit with\*\*/);
+    for (const s of getSessions('es')) expect(s.participant, `sesión ${s.n}`).toMatch(/\*\*Preguntas para quedarte con ellas\*\*/);
+  });
+  it('says "the Bible", not "Scripture", in session titles', () => {
+    for (const s of getSessions('en')) expect(s.title, `session ${s.n}`).not.toMatch(/Scripture/);
+  });
+});
+
+describe('the Reflections, for an outsider', () => {
+  it('replace the sermon worksheet labels with plain ones', () => {
+    for (const a of lib.reflections.articles) {
+      expect(a.html, a.slug).not.toMatch(/Hook (&amp;|&|\+) Big Idea|Take-home|<h3>Apparatus<\/h3>|Exegetical idea|same worksheet/);
+    }
+    expect(lib.reflections.articles.some((a) => a.html.includes('The working, shown'))).toBe(true);
+  });
+  it('list Provenance and Roots before other Reflections under "Also on this passage"', () => {
+    for (const s of Object.values(lib)) {
+      for (const a of s.articles) {
+        const xref = a.html.match(/<aside class="xref">[\s\S]*?<\/ul>/)?.[0];
+        if (!xref) continue;
+        const order = [...xref.matchAll(/data-xsec="([a-z]+)"/g)].map((m) => ['provenance', 'roots', 'reflections', 'wonder'].indexOf(m[1]));
+        expect(order, a.slug).toEqual([...order].sort((x, y) => x - y));
+      }
+    }
+  });
+});
+

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getCurrentUser } from '@/lib/session';
 import { getLang } from '@/lib/lang';
@@ -42,6 +43,10 @@ export default async function Talk() {
             </li>
           ))}
         </ul>
+        <p className="sans mt-8 max-w-[46ch] text-[.95rem] leading-relaxed text-[var(--ink-soft)]">
+          {pick({ en: 'Not ready to write yet? That’s fine.', es: '¿Todavía no quieres escribir? Está bien.', pt: 'Ainda não quer escrever? Tudo bem.' }, lang)}{' '}
+          <Link href="/course/pathway/offer">{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
+        </p>
       </PageHeader>
       <div className="glass-strong rise rise-1 rounded-[28px] p-6 sm:p-9 lg:mt-16">
         <TalkForm defaultName={user?.name} defaultContact={user?.email} lang={lang} />

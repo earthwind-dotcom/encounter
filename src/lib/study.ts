@@ -8,7 +8,7 @@ import { pick, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
 
 /**
- * Reading the Bible Well: the second course. It teaches the inductive method (observe,
+ * Reading the Bible Well: the course on reading the Bible for yourself. It teaches the inductive method (observe,
  * investigate, interpret, reflect) in plain words, with one worked example carried through every
  * lesson (Mark 2:1–12) while the reader works their own passage in the notebook.
  *
@@ -29,13 +29,36 @@ export interface NotebookField {
 }
 
 export const STUDY_PARTS = {
-  start: { badge: '0', en: 'Before you start', es: 'Antes de empezar', q: { en: 'Why read slowly at all?', es: '¿Por qué leer despacio?' } },
-  observe: { badge: '1', en: 'Observe', es: 'Observar', q: { en: 'What does it actually say?', es: '¿Qué dice en realidad?' } },
-  investigate: { badge: '2', en: 'Investigate', es: 'Investigar', q: { en: 'What would the first readers have heard?', es: '¿Qué habrían oído los primeros lectores?' } },
-  interpret: { badge: '3', en: 'Interpret', es: 'Interpretar', q: { en: 'What is it saying, as a whole?', es: '¿Qué está diciendo, en conjunto?' } },
-  reflect: { badge: '4', en: 'Reflect', es: 'Reflexionar', q: { en: 'What does it ask of me?', es: '¿Qué me pide a mí?' } },
+  start: { badge: '0', en: 'Before you start', es: 'Antes de empezar', pt: 'Antes de começar', q: { en: 'Why read slowly at all?', es: '¿Por qué leer despacio?', pt: 'Por que ler devagar?' } },
+  observe: { badge: '1', en: 'Observe', es: 'Observar', pt: 'Observar', q: { en: 'What does it actually say?', es: '¿Qué dice en realidad?', pt: 'O que ela diz de fato?' } },
+  investigate: { badge: '2', en: 'Investigate', es: 'Investigar', pt: 'Investigar', q: { en: 'What would the first readers have heard?', es: '¿Qué habrían oído los primeros lectores?', pt: 'O que os primeiros leitores teriam ouvido?' } },
+  interpret: { badge: '3', en: 'Interpret', es: 'Interpretar', pt: 'Interpretar', q: { en: 'What is it saying, as a whole?', es: '¿Qué está diciendo, en conjunto?', pt: 'O que ela está dizendo, como um todo?' } },
+  reflect: { badge: '4', en: 'Reflect', es: 'Reflexionar', pt: 'Refletir', q: { en: 'What does it ask of me?', es: '¿Qué me pide a mí?', pt: 'O que ela pede de mim?' } },
 } as const;
 export type StudyPart = keyof typeof STUDY_PARTS;
+
+type Meta = { title: string; question: string; step: string; doTime: string };
+/**
+ * Lesson titles, questions and step names for languages whose lesson text isn't translated yet,
+ * so an index never mixes a Spanish label with an English title. The lesson body stays English,
+ * under the "not translated yet" notice. Portuguese has not been reviewed by a native speaker.
+ */
+const LESSON_META: Record<number, Partial<Record<Lang, Meta>>> = {
+  1: { es: { title: '¿Por qué leer despacio?', question: 'Todo el mundo ya sabe lo que dice la Biblia. ¿O no?', step: 'Prepararse', doTime: '10 min' }, pt: { title: 'Por que ler devagar?', question: 'Todo mundo já sabe o que a Bíblia diz. Ou não?', step: 'Preparar-se', doTime: '10 min' } },
+  2: { es: { title: 'Lee primero el libro entero', question: '¿Puedes entender una página si te saltas el resto del libro?', step: 'Observaciones del libro', doTime: '60 a 90 min' }, pt: { title: 'Leia primeiro o livro inteiro', question: 'Dá para entender uma página pulando o resto do livro?', step: 'Observações do livro', doTime: '60 a 90 min' } },
+  3: { es: { title: 'Mira de cerca el pasaje', question: '¿Qué hay de verdad en la página, antes de decidir qué significa?', step: 'Observaciones del pasaje', doTime: '60 a 90 min' }, pt: { title: 'Olhe de perto a passagem', question: 'O que está de fato na página, antes de você decidir o que significa?', step: 'Observações da passagem', doTime: '60 a 90 min' } },
+  4: { es: { title: '¿Qué necesitas averiguar?', question: 'De todas tus preguntas, ¿cuáles se interponen de verdad entre tú y el punto?', step: 'Preguntas clave', doTime: '20 a 30 min' }, pt: { title: 'O que você precisa descobrir?', question: 'De todas as suas perguntas, quais ficam mesmo entre você e o ponto?', step: 'Perguntas-chave', doTime: '20 a 30 min' } },
+  5: { es: { title: '¿Qué tipo de escrito es?', question: '¿Leerías un poema como lees una noticia?', step: 'Tipo de escrito', doTime: '45 a 60 min' }, pt: { title: 'Que tipo de texto é este?', question: 'Você leria um poema como lê uma notícia?', step: 'Tipo de texto', doTime: '45 a 60 min' } },
+  6: { es: { title: 'Haz el mapa del pasaje', question: '¿Cómo está construido, y qué te dice esa construcción?', step: 'Esquema de la estructura', doTime: '60 min' }, pt: { title: 'Faça o mapa da passagem', question: 'Como ela é construída, e o que essa construção diz?', step: 'Esboço da estrutura', doTime: '60 min' } },
+  7: { es: { title: 'Palabras clave, imágenes y el versículo clave', question: '¿Qué palabras llevan el peso, y cuáles no son literales?', step: 'Palabras clave y versículo clave', doTime: '45 min' }, pt: { title: 'Palavras-chave, imagens e o versículo-chave', question: 'Quais palavras carregam o peso, e quais não são literais?', step: 'Palavras-chave e versículo-chave', doTime: '45 min' } },
+  8: { es: { title: 'Estudia bien una palabra', question: '¿Qué significaba esta palabra para la gente que la usó primero?', step: 'Estudio de palabras', doTime: '45 min, o 2 horas en la versión larga' }, pt: { title: 'Estude bem uma palavra', question: 'O que esta palavra significava para quem a usou primeiro?', step: 'Estudo de palavras', doTime: '45 min, ou 2 horas na versão longa' } },
+  9: { es: { title: 'El mundo detrás del texto', question: '¿Qué sabían los primeros lectores sin que nadie se lo dijera?', step: 'Trasfondo y contexto', doTime: '60 a 120 min' }, pt: { title: 'O mundo por trás do texto', question: 'O que os primeiros leitores sabiam sem que ninguém dissesse?', step: 'Pano de fundo e contexto', doTime: '60 a 120 min' } },
+  10: { es: { title: 'Sigue la lógica', question: '¿Cómo se apoya cada frase en la anterior?', step: 'Hilo del pensamiento', doTime: '30 a 60 min' }, pt: { title: 'Siga a lógica', question: 'Como cada frase se apoia na anterior?', step: 'Fio do pensamento', doTime: '30 a 60 min' } },
+  11: { es: { title: 'Compara tu trabajo con el de los expertos', question: 'Ahora que hiciste tu propia lectura, ¿qué ven los especialistas?', step: 'Lo que dicen los expertos (comentarios)', doTime: '60 a 90 min' }, pt: { title: 'Compare seu trabalho com o dos especialistas', question: 'Agora que você fez sua própria leitura, o que os especialistas veem?', step: 'O que dizem os especialistas (comentários)', doTime: '60 a 90 min' } },
+  12: { es: { title: '¿Qué está diciendo?', question: '¿Puedes decir el punto del pasaje en una frase y mostrar tus pruebas?', step: 'El punto del pasaje', doTime: '60 a 120 min' }, pt: { title: 'O que ela está dizendo?', question: 'Você consegue dizer o ponto da passagem numa frase e mostrar suas evidências?', step: 'O ponto da passagem', doTime: '60 a 120 min' } },
+  13: { es: { title: 'Lo que muestra sobre Dios y sobre la gente', question: 'Debajo de la historia concreta, ¿qué afirma este pasaje que es verdad?', step: 'Lo que afirma', doTime: '45 min' }, pt: { title: 'O que ela mostra sobre Deus e sobre as pessoas', question: 'Por baixo da história concreta, o que esta passagem afirma ser verdade?', step: 'O que ela afirma', doTime: '45 min' } },
+  14: { es: { title: 'Deja que te lea', question: 'Ya leíste el pasaje. ¿Qué pasa si dejas que te haga sus preguntas?', step: 'Vivirlo', doTime: '45 min' }, pt: { title: 'Deixe que ela leia você', question: 'Você leu a passagem. O que acontece se deixar que ela faça perguntas a você?', step: 'Vivê-la', doTime: '45 min' } },
+};
 
 export interface Lesson {
   n: number;
@@ -77,7 +100,10 @@ export const getLessons = cache((lang: Lang = 'en'): Lesson[] => {
     .filter((f) => /^lesson-\d+\.md$/.test(f))
     .map((f) => {
       const localized = path.join(DIR, f.replace(/\.md$/, `.${lang}.md`));
-      return lang !== 'en' && existsSync(localized) ? readLesson(localized, true) : readLesson(path.join(DIR, f), lang === 'en');
+      if (lang !== 'en' && existsSync(localized)) return readLesson(localized, true);
+      const lesson = readLesson(path.join(DIR, f), lang === 'en');
+      const meta = lang === 'en' ? undefined : LESSON_META[lesson.n]?.[lang];
+      return meta ? { ...lesson, ...meta } : lesson;
     })
     .sort((a, b) => a.n - b.n);
 });

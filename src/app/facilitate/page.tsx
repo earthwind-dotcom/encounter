@@ -6,7 +6,8 @@ import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { BookHeart, Footprints, Inbox, ShieldCheck, Sunrise, Users, UsersRound } from 'lucide-react';
+import { BookHeart, Footprints, Inbox, Route, ShieldCheck, Sunrise, Users, UsersRound } from 'lucide-react';
+import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
 
 const COPY = {
@@ -35,6 +36,7 @@ const COPY = {
   name: { en: 'Name', es: 'Nombre', pt: 'Nome' },
   email: { en: 'Email', es: 'Correo', pt: 'E-mail' },
   role: { en: 'Role', es: 'Rol', pt: 'Papel' },
+  actions: { en: 'Change role', es: 'Cambiar rol', pt: 'Mudar papel' },
 } satisfies Record<string, Record<Lang, string>>;
 
 const STATUS = {
@@ -92,14 +94,18 @@ export default async function Facilitate() {
         <Stat label={c('sayReady')} value={counts.ready} icon={<Sunrise size={19} />} />
         <Stat label={c('sayFollowing')} value={counts.following} icon={<Footprints size={19} />} />
       </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link href="/facilitate/groups" className="glass lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><Users size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('course')}</span><span className="block font-medium">{c('groups')}</span></span>
         </Link>
-        <Link href="/course/gospel-plainly" className="glass lift flex items-center gap-4 p-5 text-[var(--ink)]">
+        <Link href="/facilitate/gospel-plainly" className="glass lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><BookHeart size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{c('gospel')}</span></span>
+        </Link>
+        <Link href="/facilitate/pathway/overview" className="glass lift flex items-center gap-4 p-5 text-[var(--ink)] sm:col-span-2 lg:col-span-1">
+          <IconTile><Route size={19} /></IconTile>
+          <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{pick(GROUP_VERSION, lang)} →</span></span>
         </Link>
       </div>
 
@@ -151,7 +157,7 @@ export default async function Facilitate() {
                   <th className="px-3 py-2 font-medium">{c('name')}</th>
                   <th className="px-3 py-2 font-medium">{c('email')}</th>
                   <th className="px-3 py-2 font-medium">{c('role')}</th>
-                  <th />
+                  <th className="px-3 py-2"><span className="sr-only">{c('actions')}</span></th>
                 </tr>
               </thead>
               <tbody>
