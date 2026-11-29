@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { Mark } from './site-header';
 
-export function SiteFooter({ lang }: { lang: Lang }) {
+export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }) {
   const cols: { title: string; links: [string, string][] }[] = [
     {
       title: pick({ en: 'Explore', es: 'Explora', pt: 'Explore' }, lang),
@@ -26,7 +26,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       title: pick({ en: 'People', es: 'Personas', pt: 'Pessoas' }, lang),
       links: [
         ['/talk', t('navTalk', lang)],
-        ['/account', t('account', lang)],
+        signedIn ? ['/account', t('account', lang)] : ['/signup?next=/course/1', t('signUp', lang)],
         ['/privacy', pick({ en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }, lang)],
       ],
     },

@@ -1,4 +1,3 @@
-import { requireMember } from '@/lib/session';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -11,6 +10,8 @@ import { ArrowRight, BookMarked, MessageCircle, Scale, Zap } from 'lucide-react'
 import { IconTile, PageHeader } from '@/components/ui';
 import { ReadingProgress, Toc } from '@/components/reading';
 import { LearnerTools } from '@/components/learner-tools';
+import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
+import { canOpen } from '@/lib/access';
 import { Marked } from 'marked';
 
 const inline = new Marked();
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {
-  await requireMember(`/questions/${(await params).slug}`);
+  // Every answer is open to anyone: this is the page an Instagram link lands on.
   const { slug } = await params;
   const lang = await getLang();
   const q = getQuestion(slug, lang);
@@ -87,7 +88,16 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
             )}
           </div>
 
-          <LearnerTools {...tools} returnTo={`/questions/${slug}`} />
+          {tools.signedIn ? (
+            <LearnerTools {...tools} returnTo={`/questions/${slug}`} />
+          ) : (
+            <JoinPanel
+              lang={lang}
+              next={`/questions/${slug}`}
+              title={pick({ en: 'Want to keep notes as you read? It’s free.', es: '¿Quieres tomar notas mientras lees? Es gratis.', pt: 'Quer fazer anotações enquanto lê? É grátis.' }, lang)}
+              body={pick({ en: 'A free account saves your place and private notes nobody else can read, and opens all thirteen sessions and the full Library. No mailing list.', es: 'Una cuenta gratis guarda dónde vas y notas privadas que nadie más puede leer, y abre las trece sesiones y la biblioteca completa. Sin listas de correo.', pt: 'Uma conta grátis guarda onde você está e notas privadas que ninguém mais pode ler, e abre as treze sessões e a biblioteca completa. Sem lista de e-mails.' }, lang)}
+            />
+          )}
         </div>
 
         <aside className="no-print space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -99,7 +109,11 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
                 {q.related.map((r) => (
                   <li key={r.href}>
                     <Link href={r.href} className="sans group flex items-start gap-2 rounded-lg py-1.5 text-[.88rem] leading-snug">
-                      <ArrowRight size={14} className="mt-0.5 shrink-0 text-[var(--faint)] group-hover:text-[var(--accent)]" /> {r.label}
+                      <ArrowRight size={14} className="mt-0.5 shrink-0 text-[var(--faint)] group-hover:text-[var(--accent)]" />
+                      <span>
+                        {r.label}
+                        {!canOpen(r.href, tools.signedIn) && <> <FreeAccountTag lang={lang} /></>}
+                      </span>
                     </Link>
                   </li>
                 ))}

@@ -1,4 +1,5 @@
-import { requireMember } from '@/lib/session';
+import { getCurrentUser } from '@/lib/session';
+import { JoinPanel, LockMark } from '@/components/member-gate';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLang } from '@/lib/lang';
@@ -16,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LibraryPage() {
-  await requireMember('/library');
-  const lang = await getLang();
+  // The index is open to anyone; the articles themselves need a free account.
+  const [user, lang] = await Promise.all([getCurrentUser(), getLang()]);
   const lib = getLibrary();
   const icons: Record<LibraryKey, React.ReactNode> = { reflections: <Feather size={20} />, roots: <Sprout size={20} />, provenance: <ScrollText size={20} /> };
   return (
@@ -34,7 +35,16 @@ export default async function LibraryPage() {
           lang,
         )}
       />
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
+      {!user && (
+        <JoinPanel
+          lang={lang}
+          next="/library"
+          className="mt-10"
+          title={pick({ en: 'The Library is free. You just need an account.', es: 'La biblioteca es gratis. Solo necesitas una cuenta.', pt: 'A biblioteca é grátis. Você só precisa de uma conta.' }, lang)}
+          body={pick({ en: 'Browse everything here. A free account opens each article, keeps your place and holds private notes. No mailing list.', es: 'Mira todo lo que hay. Una cuenta gratis abre cada artículo, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'Veja tudo o que há. Uma conta grátis abre cada artigo, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
+        />
+      )}
+      <div className={`${user ? 'mt-12' : 'mt-8'} grid gap-5 lg:grid-cols-3`}>
         {(Object.keys(LIBRARY_SECTIONS) as LibraryKey[]).map((key, i) => (
           <section key={key} className={`glass rise rise-${i + 1} flex flex-col p-6`} aria-labelledby={`lib-${key}`}>
             <header className="flex items-start gap-4 border-b border-[var(--rule)] pb-5">
@@ -54,6 +64,7 @@ export default async function LibraryPage() {
                       <span className="block text-[1rem] leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
                       <span className="mono text-[.66rem] text-[var(--faint)]">{a.ref}</span>
                     </span>
+                    {!user && <span className="mt-1 shrink-0"><LockMark label={t('freeAccountNeeded', lang)} /></span>}
                     <ArrowRight size={14} className="mt-1 shrink-0 text-[var(--faint)] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-[var(--accent)] group-hover:opacity-100" />
                   </Link>
                 </li>

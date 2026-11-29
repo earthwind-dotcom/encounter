@@ -1,15 +1,14 @@
 import type { NextRequest } from 'next/server';
-import { getCurrentUser } from '@/lib/session';
 import { BOOK_CODES } from '@/lib/bible-books';
 import { getLexiconEntry, getWordUses } from '@/lib/word-study';
 
 /**
  * The tap-a-word panel: a word's lexicon entry and a page of the verses that use it, each with the
  * English that renders it marked. `book` narrows to one book ("how does Mark use it?").
- * Members only, like the course it serves. The data is open, so responses cache for a day.
+ * Open to anyone: Lesson 1 is public and taps words in place (see `src/lib/access.ts`); the
+ * /study/words tool page stays a member page. The data is open, so responses cache for a day.
  */
 export async function GET(req: NextRequest) {
-  if (!(await getCurrentUser())) return Response.json({ error: 'sign in' }, { status: 401 });
   const q = req.nextUrl.searchParams;
   const strong = (q.get('strong') ?? '').slice(0, 8);
   const book = q.get('book') ?? undefined;
@@ -18,5 +17,5 @@ export async function GET(req: NextRequest) {
   const entry = getLexiconEntry(strong);
   if (!entry) return Response.json({ error: 'unknown word' }, { status: 404 });
   const uses = getWordUses(entry.strong, { book, offset, limit: 20 });
-  return Response.json({ entry, ...uses, offset }, { headers: { 'Cache-Control': 'private, max-age=86400' } });
+  return Response.json({ entry, ...uses, offset }, { headers: { 'Cache-Control': 'public, max-age=86400' } });
 }

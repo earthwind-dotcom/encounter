@@ -1,4 +1,6 @@
-import { requireMember } from '@/lib/session';
+import { getCurrentUser } from '@/lib/session';
+import { canOpen } from '@/lib/access';
+import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLang } from '@/lib/lang';
@@ -27,9 +29,9 @@ function Highlight({ text, term }: { text: string; term: string }) {
 }
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  await requireMember('/search');
+  // Open to anyone. Results a visitor can't open yet are marked, never hidden.
   const q = ((await searchParams).q ?? '').slice(0, 120);
-  const lang = await getLang();
+  const [user, lang] = await Promise.all([getCurrentUser(), getLang()]);
   const hits = q ? search(q, lang) : [];
   const first = fold(q).split(/\s+/).find((x) => x.length > 1) ?? '';
 
@@ -50,11 +52,23 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           {hits.length} {pick({ en: hits.length === 1 ? 'result' : 'results', es: hits.length === 1 ? 'resultado' : 'resultados', pt: hits.length === 1 ? 'resultado' : 'resultados' }, lang)}
         </p>
       )}
+      {!user && hits.some((h) => !canOpen(h.href, false)) && (
+        <JoinPanel
+          lang={lang}
+          next={`/search?q=${encodeURIComponent(q)}`}
+          className="mt-4"
+          title={pick({ en: 'Some of these need a free account.', es: 'Algunos de estos necesitan una cuenta gratis.', pt: 'Alguns destes precisam de uma conta grátis.' }, lang)}
+          body={pick({ en: 'Every hard question, Session 1 and Lesson 1 are open to anyone. A free account opens the rest of both courses and the full Library. No mailing list.', es: 'Cada pregunta difícil, la sesión 1 y la lección 1 están abiertas para todos. Una cuenta gratis abre el resto de los dos cursos y la biblioteca completa. Sin listas de correo.', pt: 'Cada pergunta difícil, a sessão 1 e a lição 1 são abertas a todos. Uma conta grátis abre o resto dos dois cursos e a biblioteca completa. Sem lista de e-mails.' }, lang)}
+        />
+      )}
       <ul className="mt-4 list-none space-y-3 p-0">
         {hits.map((h) => (
           <li key={h.href}>
             <Link href={h.href} className="glass lift group block p-5 text-[var(--ink)]">
-              <span className="pill pill-accent">{h.section}</span>
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="pill pill-accent">{h.section}</span>
+                {!canOpen(h.href, !!user) && <FreeAccountTag lang={lang} />}
+              </span>
               <span className="mt-2.5 block text-[1.18rem] font-medium leading-snug">{h.title}</span>
               <span className="mt-1 block text-[.93rem] leading-normal text-[var(--ink-soft)]"><Highlight text={h.snippet} term={first} /></span>
             </Link>

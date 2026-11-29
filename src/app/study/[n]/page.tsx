@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation';
 import { BookOpen, Clock, HelpCircle, NotebookPen, Timer } from 'lucide-react';
 import { getLang } from '@/lib/lang';
 import { renderMarkdown } from '@/lib/content';
-import { getCurrentUser, requireMember } from '@/lib/session';
+import { pageAccess } from '@/lib/session';
+import { withLocks } from '@/lib/access';
+import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { completedKeys } from '@/lib/learner';
 import { getDb } from '@/lib/db';
 import { EXAMPLE_PASSAGE, getLesson, getLessons, lessonKey, STUDY_PARTS, studyModules } from '@/lib/study';
@@ -37,7 +39,6 @@ const WORD_LESSONS = new Set([7, 8]);
 
 export default async function LessonPage({ params }: { params: Promise<{ n: string }> }) {
   const n = Number((await params).n);
-  await requireMember(`/study/${n}`);
   const lang = await getLang();
   const l = getLesson(n, lang);
   if (!l) notFound();
@@ -45,7 +46,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   const textLang = l.translated ? lang : 'en';
   const prev = all.find((x) => x.n === n - 1);
   const next = all.find((x) => x.n === n + 1);
-  const user = await getCurrentUser();
+  // Lesson 1 is open to anyone; the rest show their title, question and outline above the gate.
+  const { user, locked } = await pageAccess(`/study/${n}`);
   const db = await getDb();
   const [done, study] = await Promise.all([
     user ? completedKeys(user.id) : Promise.resolve(new Set<string>()),
@@ -71,9 +73,9 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
         <aside className="no-print space-y-4 lg:sticky lg:top-24 lg:self-start">
           <CourseOutline
             key={key}
-            modules={studyModules(lang, done, all)}
+            modules={withLocks(studyModules(lang, done, all), !!user)}
             currentId={key}
-            labels={{ outline: pick(C.course, lang), done: pick(C.done, lang), of: pick(C.of, lang), minutes: 'min', show: pick(C.show, lang), hide: pick(C.hide, lang) }}
+            labels={{ outline: pick(C.course, lang), done: pick(C.done, lang), of: pick(C.of, lang), minutes: 'min', show: pick(C.show, lang), hide: pick(C.hide, lang), locked: t('freeAccountNeeded', lang) }}
           />
           {study && (
             <Link href="/study/notebook" className="glass lift hidden items-center gap-3 rounded-[20px] p-4 text-[var(--ink)] lg:flex">
@@ -114,6 +116,21 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             <p className="relative mt-3 max-w-[30ch] text-[clamp(1.4rem,1.1rem+1.2vw,2rem)] italic leading-[1.2] tracking-[-.01em]">{l.question}</p>
           </div>
 
+          {locked ? (
+            <>
+              <StepsPreview steps={toc} label={pick(C.inThisLesson, lang)} />
+              <JoinPanel
+                lang={lang}
+                next={`/study/${n}`}
+                title={`${pick(C.lesson, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
+                body={pick({ en: 'Lesson 1 is open to anyone. A free account opens the other thirteen and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre las otras trece y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre as outras treze e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
+              />
+              <p className="sans text-center text-[.9rem] text-[var(--ink-soft)]">
+                <Link href="/study/1">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
+              </p>
+            </>
+          ) : (
+          <>
           <WordReader
             passages={passages}
             labels={readerLabels(lang, { title: pick(C.readText, lang), readAll: pick(C.readAll, lang), fold: pick(C.fold, lang) })}
@@ -129,7 +146,18 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: html }} />
           </div>
 
-          {l.notebook.length > 0 && (
+          {l.notebook.length > 0 && !user && (
+            <JoinPanel
+              id="notebook"
+              lang={lang}
+              next={`/study/${n}`}
+              className="scroll-mt-36"
+              title={pick({ en: 'Your notebook is free. You just need an account.', es: 'Tu cuaderno es gratis. Solo necesitas una cuenta.', pt: 'Seu caderno é grátis. Você só precisa de uma conta.' }, lang)}
+              body={pick({ en: 'Each lesson ends with a step to try on a passage you choose, in a notebook that saves as you go. Only you can see it. No mailing list.', es: 'Cada lección termina con un paso para probar en un pasaje que eliges, en un cuaderno que se guarda solo. Solo tú puedes verlo. Sin listas de correo.', pt: 'Cada lição termina com um passo para testar numa passagem que você escolhe, num caderno que salva sozinho. Só você vê. Sem lista de e-mails.' }, lang)}
+            />
+          )}
+
+          {l.notebook.length > 0 && user && (
             <section id="notebook" className="glass-strong notebook-sheet scroll-mt-36 relative overflow-hidden !rounded-[24px] p-6 pl-12 sm:p-9 sm:pl-14" aria-labelledby="notebook-h">
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                 <div>
@@ -187,6 +215,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           <p className="no-print text-center">
             <PrintButton label={pick(C.print, lang)} />
           </p>
+          </>
+          )}
         </div>
       </div>
     </article>

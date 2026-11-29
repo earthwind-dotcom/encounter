@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { safeNext } from '@/lib/access';
 import { getCurrentUser } from '@/lib/session';
 import { SignInForm } from '@/components/forms';
 import { getLang } from '@/lib/lang';
@@ -17,9 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SignIn({ searchParams }: { searchParams: Promise<{ next?: string; google?: string }> }) {
   const params = await searchParams;
-  const next = params.next ?? '/account';
+  const next = safeNext(params.next);
   const notice = isGoogleError(params.google) ? params.google : null;
-  if (await getCurrentUser()) redirect(next.startsWith('/') ? next : '/account');
+  if (await getCurrentUser()) redirect(next);
   const lang = await getLang();
   return (
     <AuthShell

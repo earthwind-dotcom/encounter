@@ -3,38 +3,71 @@ import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/session';
 import { SignUpForm } from '@/components/forms';
 import { getLang } from '@/lib/lang';
-import { pick } from '@/lib/i18n';
+import { pick, t } from '@/lib/i18n';
 import { AuthShell } from '@/components/auth-shell';
 import { GoogleChoice, GoogleNotice } from '@/components/google-button';
 import { googleEnabled, isGoogleError } from '@/lib/google';
+import { gateFor, safeNext, unlockCopy } from '@/lib/access';
+import { getLibraryArticle, getSession } from '@/lib/content';
+import { getLesson } from '@/lib/study';
+import type { Lang } from '@/lib/i18n';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   return {
-    title: pick({ en: 'Create an account', es: 'Crear una cuenta', pt: 'Criar uma conta' }, lang), robots: { index: false },
+    title: t('signUp', lang), robots: { index: false },
   };
+}
+
+/** The title of the page `next` points at, so sign-up can name it. */
+function titleFor(next: string, lang: Lang): { context?: string; title?: string } {
+  const gate = gateFor(next);
+  if (!gate) return {};
+  if (gate.kind === 'session') {
+    const s = getSession(gate.n, lang);
+    return s ? { context: `${pick({ en: 'Session', es: 'Sesión', pt: 'Sessão' }, lang)} ${s.n}: ${s.title}`, title: s.title } : {};
+  }
+  if (gate.kind === 'lesson') {
+    const l = getLesson(gate.n, lang);
+    return l ? { context: `${pick({ en: 'Lesson', es: 'Lección', pt: 'Lição' }, lang)} ${l.n}: ${l.title}`, title: l.title } : {};
+  }
+  if (gate.kind === 'library') {
+    const a = getLibraryArticle(gate.section, gate.slug);
+    return a ? { context: `${pick(a.title, lang)} · ${a.ref}`, title: pick(a.title, lang) } : {};
+  }
+  if (gate.kind === 'pathway') {
+    const a = getLibraryArticle('encounter', gate.slug);
+    return a ? { title: pick(a.title, lang) } : {};
+  }
+  return {};
 }
 
 export default async function SignUp({ searchParams }: { searchParams: Promise<{ next?: string; google?: string }> }) {
   const params = await searchParams;
-  const next = params.next ?? '/account';
+  const asked = params.next ? safeNext(params.next, '') || null : null;
+  const next = asked ?? '/account';
   const notice = isGoogleError(params.google) ? params.google : null;
-  if (await getCurrentUser()) redirect(next.startsWith('/') && !next.startsWith('//') ? next : '/account');
+  if (await getCurrentUser()) redirect(next);
   const lang = await getLang();
+  // Coming from a locked page, the headline names what the account opens and a link goes back.
+  const { context, title } = asked ? titleFor(asked, lang) : {};
+  const unlock = unlockCopy(asked, lang, title);
   return (
     <AuthShell
-      title={pick({ en: 'Come on in.', es: 'Adelante.', pt: 'Pode entrar.' }, lang)}
+      title={unlock ? `${unlock.heading}.` : pick({ en: 'Come on in.', es: 'Adelante.', pt: 'Pode entrar.' }, lang)}
+      context={context}
+      back={unlock?.back}
       intro={pick(
         {
-          en: 'A free account opens the whole course, every full answer and the research library, and keeps your place and private notes as you go. It takes a minute.',
-          es: 'Una cuenta gratis abre todo el curso, cada respuesta completa y la biblioteca de investigación, y guarda dónde vas y tus notas privadas. Toma un minuto.',
-          pt: 'Uma conta grátis abre todo o curso, cada resposta completa e a biblioteca de pesquisa, e guarda onde você está e suas notas privadas. Leva um minuto.',
+          en: 'A free account opens both courses in full and the research library, and keeps your place and private notes as you go. It takes a minute.',
+          es: 'Una cuenta gratis abre los dos cursos completos y la biblioteca de investigación, y guarda dónde vas y tus notas privadas. Toma un minuto.',
+          pt: 'Uma conta grátis abre os dois cursos completos e a biblioteca de pesquisa, e guarda onde você está e suas notas privadas. Leva um minuto.',
         },
         lang,
       )}
       points={[
         pick({ en: 'All thirteen sessions, with your progress saved', es: 'Las trece sesiones, con tu avance guardado', pt: 'As treze sessões, com seu progresso salvo' }, lang),
-        pick({ en: 'Every hard question, answered in full, and the library', es: 'Cada pregunta difícil, respondida completa, y la biblioteca', pt: 'Cada pergunta difícil, respondida por inteiro, e a biblioteca' }, lang),
+        pick({ en: 'The full research library, sources shown', es: 'La biblioteca de investigación completa, con sus fuentes', pt: 'A biblioteca de pesquisa completa, com as fontes' }, lang),
         pick({ en: 'Private notes nobody else can read', es: 'Notas privadas que nadie más puede leer', pt: 'Notas privadas que ninguém mais pode ler' }, lang),
         pick({ en: 'Join a group with a code from your facilitator', es: 'Únete a un grupo con el código de tu facilitador', pt: 'Entre em um grupo com o código do seu facilitador' }, lang),
         pick({ en: 'No mailing list. Delete everything any time.', es: 'Sin listas de correo. Borra todo cuando quieras.', pt: 'Sem lista de e-mails. Apague tudo quando quiser.' }, lang),

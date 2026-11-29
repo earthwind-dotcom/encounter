@@ -8,6 +8,8 @@ import { JourneyTrack } from '@/components/lms/journey-track';
 import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
 import { courseModules, sessionKey } from '@/lib/course-outline';
+import { canOpen, withLocks } from '@/lib/access';
+import { FreeAccountTag } from '@/components/member-gate';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 
@@ -201,12 +203,13 @@ export default async function Home() {
             <Link href="/course" className="btn mt-7">{c('startHere')} <ArrowRight size={16} /></Link>
           </div>
           <div className="min-w-0 self-center">
-            <JourneyTrack modules={courseModules(lang, done, sessions)} nextId={user ? sessionKey(nextSession.n) : undefined} label={c('courseTitle')} />
+            <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={user ? sessionKey(nextSession.n) : undefined} label={c('courseTitle')} lockedLabel={t('freeAccount', lang)} />
             <Link href={`/course/${nextSession.n}`} className="well lift group mt-7 flex items-center gap-4 p-4 text-[var(--ink)] hover:!bg-[var(--glass-hover)]">
               <span className="lesson-numeral !text-[2.4rem]">{String(nextSession.n).padStart(2, '0')}</span>
               <span className="min-w-0 flex-1">
                 <span className="kicker">{user && done.size ? pick({ en: 'Up next for you', es: 'Lo que sigue para ti', pt: 'O próximo para você' }, lang) : pick({ en: 'Session one', es: 'Sesión uno', pt: 'Sessão um' }, lang)}</span>
                 <span className="mt-1 block text-[1.08rem] font-medium leading-snug">{nextSession.title}</span>
+                {!canOpen(`/course/${nextSession.n}`, !!user) && <FreeAccountTag lang={lang} className="mt-1" />}
               </span>
               <ArrowRight size={18} className="text-[var(--accent)] transition-transform group-hover:translate-x-1" />
             </Link>

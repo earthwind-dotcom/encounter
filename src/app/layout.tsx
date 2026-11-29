@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <SiteHeader lang={lang} user={user ? { name: user.name, role: user.role } : null} />
         <main id="main" className="min-h-[60vh]">{children}</main>
-        <SiteFooter lang={lang} />
+        <SiteFooter lang={lang} signedIn={!!user} />
       </body>
     </html>
   );

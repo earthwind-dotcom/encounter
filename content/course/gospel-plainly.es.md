@@ -4,7 +4,7 @@ audience: facilitator
 ---
 
 La presentación en lenguaje sencillo que usan los facilitadores, más cómo invitar a una
-respuesta y cómo orar con alguien. Sin lenguaje de iglesia (ve el Puente de lenguaje).
+respuesta y cómo orar con alguien. Sin lenguaje de iglesia.
 Honesta, sin miedo, sin presión. La meta es una vida que sigue a Jesús, no una oración dicha
 una vez.
 
@@ -70,5 +70,6 @@ Luego detente. Deja que se asiente. No llenes el silencio.
 
 ## Relacionado
 
-- _Resumen del currículo · Etapa 1: El curso (13 sesiones) · Etapa 3: El umbral y lo que sigue
-- Puente de lenguaje · _Léeme: Cómo funciona esto
+- [Las trece sesiones](/course)
+- [Tus grupos](/facilitate/groups)
+- [En palabras sencillas](/course/pathway/offer), la misma invitación escrita para quien lee a solas

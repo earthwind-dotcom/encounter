@@ -59,6 +59,35 @@ export const LIBRARY_SECTIONS = {
   provenance: { name: 'Provenance', blurb: { en: 'Where the texts came from, and how they reached us.', es: 'De dónde vienen los textos y cómo nos llegaron.', pt: 'De onde vieram os textos e como chegaram até nós.' } },
 } as const;
 export type LibraryKey = keyof typeof LIBRARY_SECTIONS;
+
+const ENTITIES: Record<string, string> = {
+  amp: '&', nbsp: ' ', hellip: '…', middot: '·', ndash: '–', ldquo: '“', rdquo: '”', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»', iquest: '¿',
+  aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', Eacute: 'É', agrave: 'à', acirc: 'â', ecirc: 'ê', ocirc: 'ô',
+  atilde: 'ã', otilde: 'õ', ntilde: 'ñ', ccedil: 'ç', iuml: 'ï',
+};
+const plain = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&([a-zA-Z]+);/g, (m, k: string) => ENTITIES[k] ?? m)
+    .replace(/\s+/g, ' ')
+    .trim();
+const clip = (s: string, max: number) => (s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max)) + '…');
+
+/**
+ * The opening of an imported article for a preview: its first real paragraph, in the reader's
+ * language when the article has one, without the eyebrow, title and research summary above it.
+ */
+export function libraryExcerpt(a: LibraryArticle, lang: Lang, max = 170): string {
+  const from = (l: Lang) => {
+    const i = a.html.indexOf(`<div class="l-${l}">`);
+    return i < 0 ? null : a.html.slice(i).split(/<div class="l-(?:en|es|pt)">/)[1];
+  };
+  const html = from(lang) ?? from('en') ?? a.html;
+  const body = html.split('<div class="body">')[1] ?? html;
+  const first = body.match(/<p>([\s\S]*?)<\/p>/);
+  return clip(first ? plain(first[1]) : plain(a.text), max);
+}
 export const isLibraryKey = (v: string): v is LibraryKey => v in LIBRARY_SECTIONS;
 
 /** Folds a label for matching: no accents (or their HTML entities), lower case. */

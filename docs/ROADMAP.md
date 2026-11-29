@@ -69,7 +69,7 @@ voices (Bart Ehrman) presented fairly. Every source is listed on the page that u
   views; 8 honest outlines from the spec.
 - **Hard Questions**, a new flagship section: 14 answers, each with a short answer, a long
   answer, confidence-labelled claims, further reading, related research, and an open door.
-- Accounts (optional; everything is readable without one), progress, private notes, a private
+- Accounts (free; the front door is readable without one, see the gate below), progress, private notes, a private
   "where are you with following Jesus" answer.
 - "Talk to someone": a real person reads every message; a facilitator desk to reply and track.
 - Roles: learner, facilitator (sees facilitator guides and messages), admin.
@@ -203,6 +203,11 @@ We count people, not scalps. Track what shows real engagement, and never inflate
   `src/lib/google.ts`, no library or hosted service. Google only for now; Apple and Facebook were
   weighed and left out. Accounts match on Google's `sub`; an existing email links only when Google
   is authoritative for it (Gmail or Workspace). Setup: `docs/GOOGLE-SIGNIN.md`.
-- **A public front door, a free account to enter.** *Changed 2026-11-27 (Irwin):* the home, About,
-  course overview and short answers are public; the sessions, full answers, library and search need
-  a free account (`requireMember`). Sign-up is instant; email verification can follow once email is on.
+- **Open the front door, gate the depth.** *Changed 2026-11-29 (Irwin, UX decision A2):* public:
+  every Hard Question in full, the course overview and Session 1, Reading the Bible Well and Lesson 1,
+  the Library index and section pages, "In plain words", and search. A free account opens Sessions
+  2-13, Lessons 2-14, the full Library articles, the notebook, word study, groups, and everything that
+  saves. Locked pages show their title, question or opening lines above a free-account card, and
+  sign-up names what it unlocks. The rule lives in one place, `src/lib/access.ts` (tested in
+  `tests/access.test.ts`). *Was (2026-11-27):* the sessions, full answers, library and search all
+  needed an account. Sign-up is instant; email verification can follow once email is on.

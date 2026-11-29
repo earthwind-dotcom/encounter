@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Check, ChevronDown, Headphones, ListTree, PlayCircle } from 'lucide-react';
+import { Check, ChevronDown, Headphones, ListTree, LockKeyhole, PlayCircle } from 'lucide-react';
 import type { OutlineModule } from './types';
 
 /**
@@ -17,7 +17,7 @@ export function CourseOutline({
 }: {
   modules: OutlineModule[];
   currentId: string;
-  labels: { outline: string; done: string; of: string; minutes: string; show: string; hide: string };
+  labels: { outline: string; done: string; of: string; minutes: string; show: string; hide: string; locked?: string };
 }) {
   const all = modules.flatMap((m) => m.lessons);
   const done = all.filter((l) => l.done).length;
@@ -121,6 +121,12 @@ export function CourseOutline({
                               </span>
                             )}
                           </span>
+                          {l.locked && (
+                            <span className="mt-0.5 shrink-0 text-[var(--faint)]" title={labels.locked}>
+                              <LockKeyhole size={12} aria-hidden="true" />
+                              <span className="sr-only">({labels.locked})</span>
+                            </span>
+                          )}
                           {l.done && <span className="sr-only">({labels.done})</span>}
                         </Link>
                       </li>

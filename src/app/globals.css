@@ -301,6 +301,10 @@ a:hover { color: var(--ink); }
 }
 .icon-btn:hover { background: var(--glass-inner-hover); color: var(--ink); }
 
+/* The header settings popover (theme + language): a short drop from its button. */
+.settings-pop:not([hidden]) { animation: settings-pop .16s var(--ease) both; transform-origin: top right; }
+@keyframes settings-pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+
 /* Small status chips. */
 .pill {
   display: inline-flex; align-items: center; gap: .35rem;

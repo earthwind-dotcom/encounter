@@ -53,7 +53,8 @@ export function LessonComplete({
   const [done, setDone] = useState(initialDone);
   const [pending, start] = useTransition();
   const router = useRouter();
-  const signInHref = `/signin?next=${encodeURIComponent(returnTo)}`;
+  // A signed-out reader has no account yet, so the quiet invitation goes to sign-up (which links to sign-in).
+  const signInHref = `/signup?next=${encodeURIComponent(returnTo)}`;
 
   const completeAndGo = () =>
     start(async () => {
