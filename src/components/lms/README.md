@@ -48,4 +48,4 @@ home; only `src` changes.
 2. Replace `content/` and write an adapter like `course-outline.ts`.
 3. Redefine the color tokens and fonts for the new brand.
 4. Keep the rules that make it trustworthy: a public front door that shows what's inside, a free
-   account to enter (`requireMember` in `src/lib/session.ts`), no third-party scripts.
+   account for the depth (the rule is in `src/lib/access.ts`), no third-party scripts.

@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLang } from '@/lib/lang';
 import { getSession, getSessions, renderMarkdown, UNITS } from '@/lib/content';
-import { getCurrentUser, requireMember } from '@/lib/session';
+import { pageAccess } from '@/lib/session';
+import { withLocks } from '@/lib/access';
+import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { canFacilitate } from '@/lib/auth';
 import { completedKeys, learnerState } from '@/lib/learner';
 import { courseModules, sessionKey } from '@/lib/course-outline';
@@ -48,7 +50,7 @@ const L = {
   completeContinue: { en: 'Complete and continue', es: 'Terminar y seguir', pt: 'Concluir e seguir' },
   completed: { en: 'Completed', es: 'Hecha', pt: 'Feita' },
   undo: { en: 'Completed', es: 'Hecha', pt: 'Feita' },
-  signIn: { en: 'Sign in to track', es: 'Entra para guardar tu avance', pt: 'Entre para salvar seu progresso' },
+  signIn: { en: 'Save your progress free', es: 'Guarda tu avance gratis', pt: 'Salve seu progresso grátis' },
   endOf: { en: 'End of session', es: 'Fin de la sesión', pt: 'Fim da sessão' },
   finished: { en: 'You’ve finished the course.', es: 'Terminaste el curso.', pt: 'Você terminou o curso.' },
   finishedHint: { en: 'The last session. Mark it complete to finish the course.', es: 'La última sesión. Márcala para terminar el curso.', pt: 'A última sessão. Marque para terminar o curso.' },
@@ -72,7 +74,6 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
 
 export default async function SessionPage({ params }: { params: Promise<{ n: string }> }) {
   const n = Number((await params).n);
-  await requireMember(`/course/${n}`);
   const lang = await getLang();
   const s = getSession(n, lang);
   if (!s) notFound();
@@ -81,15 +82,16 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const textLang = s.translated ? lang : 'en';
   const prev = all.find((x) => x.n === n - 1);
   const next = all.find((x) => x.n === n + 1);
-  const user = await getCurrentUser();
+  // Session 1 is open to anyone; the rest show their title, question and outline above the gate.
+  const { user, locked } = await pageAccess(`/course/${n}`);
   const facilitator = canFacilitate(user);
   const key = sessionKey(n);
   const [tools, done, pdays] = await Promise.all([
-    learnerState(key, lang),
+    locked ? Promise.resolve(null) : learnerState(key, lang),
     user ? completedKeys(user.id) : Promise.resolve(new Set<string>()),
     user ? practiceDays(user.id) : Promise.resolve([] as string[]),
   ]);
-  const modules = courseModules(lang, done, all);
+  const modules = withLocks(courseModules(lang, done, all), !!user);
 
   // The question leads the page in its own card, so drop the guide's opening copy of it.
   const body = promoteLeadLabels(renderMarkdown(s.participant, textLang)).replace(/^\s*<h2>([^<]*)<\/h2>\s*<p>[\s\S]*?<\/p>/, (whole, h: string) =>
@@ -109,7 +111,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             key={key}
             modules={modules}
             currentId={key}
-            labels={{ outline: pick(L.outline, lang), done: pick(L.done, lang), of: pick(L.of, lang), minutes: pick(L.min, lang), show: pick(L.show, lang), hide: pick(L.hide, lang) }}
+            labels={{ outline: pick(L.outline, lang), done: pick(L.done, lang), of: pick(L.of, lang), minutes: pick(L.min, lang), show: pick(L.show, lang), hide: pick(L.hide, lang), locked: t('freeAccountNeeded', lang) }}
           />
         </aside>
 
@@ -141,6 +143,21 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             <p className="relative mt-3 max-w-[30ch] text-[clamp(1.4rem,1.1rem+1.2vw,2rem)] italic leading-[1.2] tracking-[-.01em]">{s.question}</p>
           </div>
 
+          {locked ? (
+            <>
+              <StepsPreview steps={toc} label={pick(L.steps, lang)} />
+              <JoinPanel
+                lang={lang}
+                next={`/course/${n}`}
+                title={`${pick(SESSION, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
+                body={pick({ en: 'Session 1 is open to anyone. A free account opens the other twelve, keeps your place, and holds private notes nobody else can read. No mailing list.', es: 'La sesión 1 está abierta para todos. Una cuenta gratis abre las otras doce, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'A sessão 1 é aberta a todos. Uma conta grátis abre as outras doze, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
+              />
+              <p className="sans text-center text-[.9rem] text-[var(--ink-soft)]">
+                <Link href="/course/1">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
+              </p>
+            </>
+          ) : (
+          <>
           {s.media && (
             <LessonMedia
               kind={s.media.kind}
@@ -224,7 +241,16 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             </section>
           )}
 
-          <LearnerTools {...tools} returnTo={`/course/${n}`} progress={false} />
+          {tools && tools.signedIn ? (
+            <LearnerTools {...tools} returnTo={`/course/${n}`} progress={false} />
+          ) : (
+            <JoinPanel
+              lang={lang}
+              next={`/course/${n}`}
+              title={pick({ en: 'The course is free. You just need an account.', es: 'El curso es gratis. Solo necesitas una cuenta.', pt: 'O curso é grátis. Você só precisa de uma conta.' }, lang)}
+              body={pick({ en: 'It opens the other twelve sessions and the full Library, and keeps your place and private notes. No mailing list.', es: 'Abre las otras doce sesiones y la biblioteca completa, y guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'Abre as outras doze sessões e a biblioteca completa, e guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
+            />
+          )}
 
           {facilitator && s.facilitator && (
             <details className="glass group p-5 sm:p-7">
@@ -262,6 +288,8 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           <p className="no-print text-center">
             <PrintButton label={pick(L.print, lang)} />
           </p>
+          </>
+          )}
         </div>
       </div>
     </article>

@@ -39,7 +39,7 @@ export const STUDY_COPY = {
   markComplete: { en: 'Mark complete', es: 'Marcar como hecha' },
   completeContinue: { en: 'Complete and continue', es: 'Terminar y seguir' },
   completed: { en: 'Completed', es: 'Hecha' },
-  signIn: { en: 'Sign in to track', es: 'Entra para guardar tu avance' },
+  signIn: { en: 'Save your progress free', es: 'Guarda tu avance gratis', pt: 'Salve seu progresso grátis' },
   endOf: { en: 'End of lesson', es: 'Fin de la lección' },
   finished: { en: 'You’ve finished Reading the Bible Well.', es: 'Terminaste Leer bien la Biblia.' },
   finishedHint: { en: 'The last lesson. Mark it complete, then read your whole study.', es: 'La última lección. Márcala y luego lee todo tu estudio.' },

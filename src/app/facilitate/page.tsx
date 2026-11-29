@@ -12,9 +12,9 @@ import { IconTile, PageHeader, Stat } from '@/components/ui';
 const COPY = {
   conversations: { en: 'Conversations', es: 'Conversaciones', pt: 'Conversas' },
   intro: {
-    en: 'People who asked to talk. Reply personally, from your own address, and mark each one when you have. Count people, not scalps: these numbers are for noticing who needs a reply, not for reporting decisions.',
-    es: 'Personas que pidieron hablar. Responde en persona, desde tu propio correo, y marca cada una cuando lo hayas hecho. Contamos personas, no trofeos: estos números sirven para ver quién necesita respuesta, no para reportar decisiones.',
-    pt: 'Pessoas que pediram para conversar. Responda pessoalmente, do seu próprio endereço, e marque cada uma quando tiver respondido. Contamos pessoas, não troféus: estes números servem para ver quem precisa de resposta, não para relatar decisões.',
+    en: 'People who asked to talk. Reply personally, from your own address, and mark each one when you have. These numbers are here so nobody waits too long for a reply. They aren’t a tally of decisions.',
+    es: 'Personas que pidieron hablar. Responde en persona, desde tu propio correo, y marca cada una cuando lo hayas hecho. Estos números están aquí para que nadie espere demasiado una respuesta. No son un conteo de decisiones.',
+    pt: 'Pessoas que pediram para conversar. Responda pessoalmente, do seu próprio endereço, e marque cada uma quando tiver respondido. Estes números estão aqui para que ninguém espere demais por uma resposta. Não são uma contagem de decisões.',
   },
   accounts: { en: 'Accounts', es: 'Cuentas', pt: 'Contas' },
   waiting: { en: 'Waiting for a reply', es: 'Esperan respuesta', pt: 'Aguardando resposta' },

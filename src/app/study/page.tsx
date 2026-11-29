@@ -7,7 +7,8 @@ import { completedKeys } from '@/lib/learner';
 import { getDb } from '@/lib/db';
 import { EXAMPLE_PASSAGE, getLessons, lessonKey, STUDY_PARTS, studyModules, type StudyPart } from '@/lib/study';
 import { currentStudy } from '@/lib/notebook';
-import { pick } from '@/lib/i18n';
+import { pick, t } from '@/lib/i18n';
+import { canOpen, withLocks } from '@/lib/access';
 import { IconTile, PageHeader, ProgressRing } from '@/components/ui';
 import { JourneyTrack } from '@/components/lms/journey-track';
 import { JoinPanel, LockMark } from '@/components/member-gate';
@@ -93,10 +94,10 @@ export default async function StudyPage() {
       {!user && (
         <JoinPanel
           lang={lang}
-          next="/study/1"
+          next="/study/2"
           className="mt-8"
-          title={pick({ en: 'Free, like the rest of Encounter. You just need an account.', es: 'Gratis, como todo Encounter. Solo necesitas una cuenta.' }, lang)}
-          body={pick({ en: 'The account keeps your place and your notebook, which only you can see. No mailing list.', es: 'La cuenta guarda dónde vas y tu cuaderno, que solo tú puedes ver. Sin listas de correo.' }, lang)}
+          title={pick({ en: 'Free, like the rest of Encounter. You just need an account.', es: 'Gratis, como todo Encounter. Solo necesitas una cuenta.', pt: 'Grátis, como todo o Encounter. Você só precisa de uma conta.' }, lang)}
+          body={pick({ en: 'Lesson 1 is open to anyone, so start there. The account opens the other thirteen and keeps your place and your notebook, which only you can see. No mailing list.', es: 'La lección 1 está abierta para todos, así que empieza ahí. La cuenta abre las otras trece y guarda dónde vas y tu cuaderno, que solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos, então comece por ela. A conta abre as outras treze e guarda onde você está e seu caderno, que só você vê. Sem lista de e-mails.' }, lang)}
         />
       )}
 
@@ -109,7 +110,7 @@ export default async function StudyPage() {
             </h2>
           </div>
         </div>
-        <JourneyTrack modules={studyModules(lang, done, lessons)} nextId={next ? lessonKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso' }, lang)} />
+        <JourneyTrack modules={withLocks(studyModules(lang, done, lessons), !!user)} nextId={next ? lessonKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso' }, lang)} lockedLabel={t('freeAccount', lang)} />
       </section>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -144,7 +145,7 @@ export default async function StudyPage() {
                             <span className="mt-0.5 block text-[.92rem] italic leading-snug text-[var(--ink-soft)]">{l.question}</span>
                             <span className="mono mt-1 block text-[.68rem] text-[var(--faint)]">{l.step} · {l.minutes} min{l.doTime ? ` + ${l.doTime}` : ''}</span>
                           </span>
-                          <span className="pt-1">{!user && <LockMark label={pick({ en: 'Free account needed', es: 'Requiere cuenta gratis' }, lang)} />}</span>
+                          <span className="pt-1">{!canOpen(`/study/${l.n}`, !!user) ? <LockMark label={t('freeAccountNeeded', lang)} /> : !user && <span className="pill pill-accent">{pick({ en: 'Open', es: 'Abierta', pt: 'Aberta' }, lang)}</span>}</span>
                         </Link>
                       </li>
                     );

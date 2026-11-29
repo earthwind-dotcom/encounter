@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getDb } from './db';
 import { SESSION_COOKIE, canFacilitate, getSessionUser, type User } from './auth';
+import { canOpen } from './access';
 
 /** Server Components' view of the session. Cached per request. */
 export const getCurrentUser = cache(async (): Promise<User | null> => {
@@ -19,13 +20,20 @@ export async function requireUser(next = '/account'): Promise<User> {
 }
 
 /**
- * The course, the full answers and the library are for members. A visitor without an account is
- * sent to sign up (with a link to sign in), and comes back to the page they asked for.
+ * For member-only tools with nothing to preview (the notebook, word study). A visitor without an
+ * account is sent to sign up, and comes back to the page they asked for. Which pages are open is
+ * decided in `./access`; content pages behind the gate render a preview instead (see `pageAccess`).
  */
 export async function requireMember(next: string): Promise<User> {
   const user = await getCurrentUser();
   if (!user) redirect(`/signup?next=${encodeURIComponent(next)}`);
   return user;
+}
+
+/** The viewer and whether this page is locked for them (a preview plus the free-account card). */
+export async function pageAccess(path: string): Promise<{ user: User | null; locked: boolean }> {
+  const user = await getCurrentUser();
+  return { user, locked: !canOpen(path, !!user) };
 }
 
 export async function requireFacilitator(): Promise<User> {

@@ -1,17 +1,69 @@
-import { requireMember } from '@/lib/session';
-import { notFound, redirect } from 'next/navigation';
-import { getLibrary, isLibraryKey } from '@/lib/content';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowRight } from 'lucide-react';
+import { getCurrentUser } from '@/lib/session';
+import { getLang } from '@/lib/lang';
+import { getLibrary, isLibraryKey, LIBRARY_SECTIONS, libraryExcerpt } from '@/lib/content';
+import { pick, t } from '@/lib/i18n';
+import { PageHeader } from '@/components/ui';
+import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
+
+const SECTIONS = ['reflections', 'roots', 'provenance', 'wonder'] as const;
 
 export function generateStaticParams() {
-  return ['reflections', 'roots', 'provenance', 'wonder'].map((section) => ({ section }));
+  return SECTIONS.map((section) => ({ section }));
 }
 
-/** A section's landing is its first entry, as it was on Marginalia. */
-export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
-  await requireMember(`/library/${(await params).section}`);
+export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
   const { section } = await params;
-  if (!isLibraryKey(section) && section !== 'wonder') notFound();
-  const first = getLibrary()[section]?.articles[0];
-  if (!first) notFound();
-  redirect(`/library/${section}/${first.slug}`);
+  const lang = await getLang();
+  if (!isLibraryKey(section)) return { title: 'Wonder' };
+  return { title: `${LIBRARY_SECTIONS[section].name} · ${t('navLibrary', lang)}`, description: pick(LIBRARY_SECTIONS[section].blurb, lang) };
+}
+
+/** A section's contents: open to anyone, with each article marked when it needs a free account. */
+export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
+  const { section } = await params;
+  if (!(SECTIONS as readonly string[]).includes(section)) notFound();
+  const [user, lang] = await Promise.all([getCurrentUser(), getLang()]);
+  const articles = getLibrary()[section]?.articles ?? [];
+  if (!articles.length) notFound();
+  const name = isLibraryKey(section) ? LIBRARY_SECTIONS[section].name : 'Wonder';
+  const blurb = isLibraryKey(section) ? pick(LIBRARY_SECTIONS[section].blurb, lang) : undefined;
+
+  return (
+    <div className="shell max-w-4xl">
+      <PageHeader crumb={{ href: '/library', label: t('navLibrary', lang) }} kicker={`${articles.length} ${pick({ en: 'entries', es: 'entradas', pt: 'entradas' }, lang)}`} title={name} dek={blurb} />
+
+      {!user && (
+        <JoinPanel
+          lang={lang}
+          next={`/library/${section}`}
+          className="mt-10"
+          title={pick({ en: 'The Library is free. You just need an account.', es: 'La biblioteca es gratis. Solo necesitas una cuenta.', pt: 'A biblioteca é grátis. Você só precisa de uma conta.' }, lang)}
+          body={pick({ en: 'A free account opens every article, keeps your place and holds private notes. No mailing list.', es: 'Una cuenta gratis abre cada artículo, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'Uma conta grátis abre cada artigo, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
+        />
+      )}
+
+      <ol className="glass rise rise-2 mt-8 list-none divide-y divide-[var(--rule)] overflow-hidden !rounded-[24px] p-0">
+        {articles.map((a) => (
+          <li key={a.slug}>
+            <Link href={`/library/${section}/${a.slug}`} className="group grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-start gap-3 px-5 py-5 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)] sm:px-7">
+              <span className="mono pt-1 text-[.74rem] text-[var(--accent)]">{a.n}</span>
+              <span className="min-w-0">
+                <span className="block text-[1.12rem] font-medium leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[var(--faint)]">
+                  <span className="mono text-[.74rem]">{a.ref}</span>
+                  {!user && <><span aria-hidden="true">·</span><FreeAccountTag lang={lang} /></>}
+                </span>
+                <span className="mt-1.5 line-clamp-2 block text-[.95rem] leading-normal text-[var(--ink-soft)]">{libraryExcerpt(a, lang)}</span>
+              </span>
+              <ArrowRight size={16} className="mt-1 text-[var(--faint)] transition-all group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }

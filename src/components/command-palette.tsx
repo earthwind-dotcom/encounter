@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpen, CornerDownLeft, GraduationCap, HelpCircle, Info, Library, MessageCircle, Search, User } from 'lucide-react';
+import { ArrowRight, BookOpen, CornerDownLeft, GraduationCap, HelpCircle, Info, Library, LockKeyhole, MessageCircle, Search, User } from 'lucide-react';
 import { pick, type Lang } from '@/lib/i18n';
 
-interface Hit { href: string; section: string; title: string; snippet: string }
-interface Item { href: string; title: string; section: string; icon?: React.ReactNode }
+interface Hit { href: string; section: string; title: string; snippet: string; locked?: boolean }
+interface Item { href: string; title: string; section: string; icon?: React.ReactNode; locked?: boolean }
 
 const COPY = {
   placeholder: { en: 'Search questions, sessions and the library…', es: 'Busca preguntas, sesiones y la biblioteca…', pt: 'Busque perguntas, sessões e a biblioteca…' },
@@ -18,6 +18,7 @@ const COPY = {
   page: { en: 'Page', es: 'Página', pt: 'Página' },
   open: { en: 'to open', es: 'para abrir', pt: 'para abrir' },
   move: { en: 'to move', es: 'para moverte', pt: 'para mover' },
+  free: { en: 'free account', es: 'cuenta gratis', pt: 'conta grátis' },
 };
 
 /**
@@ -80,7 +81,7 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
     '/account': <User size={16} />,
   };
   const items: Item[] = hits
-    ? hits.map((h) => ({ href: h.href, title: h.title, section: h.section, icon: icons[`/${h.href.split('/')[1]}`] }))
+    ? hits.map((h) => ({ href: h.href, title: h.title, section: h.section, icon: icons[`/${h.href.split('/')[1]}`], locked: h.locked }))
     : links.filter((l) => !q.trim() || l.label.toLowerCase().includes(q.trim().toLowerCase())).map((l) => ({ href: l.href, title: l.label, section: c('page'), icon: icons[l.href] }));
   const showAll = q.trim().length >= 2;
   const count = items.length + (showAll ? 1 : 0);
@@ -94,16 +95,17 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
 
   return (
     <>
-      <button type="button" onClick={open} className="icon-btn lg:hidden" aria-label={c('search')}>
+      {/* On phones search lives in the menu, so the header keeps room for the sign-up button. */}
+      <button type="button" onClick={open} className="icon-btn !hidden sm:!inline-grid lg:!hidden" aria-label={c('search')}>
         <Search size={18} />
       </button>
       <button
         type="button"
         onClick={open}
-        className="sans hidden h-9 items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--glass-inner)] pl-3 pr-1.5 text-[.84rem] text-[var(--faint)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] lg:inline-flex xl:w-40"
+        aria-label={c('search')}
+        className="sans hidden h-9 items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--glass-inner)] pl-3 pr-1.5 text-[.84rem] text-[var(--faint)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] lg:inline-flex"
       >
-        <Search size={15} />
-        <span className="hidden flex-1 text-left xl:inline">{c('search')}</span>
+        <Search size={15} aria-hidden="true" />
         <kbd>⌘K</kbd>
       </button>
 
@@ -154,7 +156,10 @@ export function CommandPalette({ lang, links }: { lang: Lang; links: { href: str
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[.95rem] font-medium text-[var(--ink)]">{it.title}</span>
-                  <span className="block truncate text-[.76rem] text-[var(--faint)]">{it.section}</span>
+                  <span className="flex items-center gap-1.5 truncate text-[.76rem] text-[var(--faint)]">
+                    {it.section}
+                    {it.locked && <><span aria-hidden="true">·</span><LockKeyhole size={11} aria-hidden="true" /> {c('free')}</>}
+                  </span>
                 </span>
                 {i === active && <CornerDownLeft size={15} className="text-[var(--accent)]" />}
               </li>

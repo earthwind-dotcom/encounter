@@ -10,6 +10,7 @@ import { IconTile, PageHeader, ProgressRing } from '@/components/ui';
 import { JourneyTrack } from '@/components/lms/journey-track';
 import { JoinPanel, LockMark } from '@/components/member-gate';
 import { courseModules, sessionKey } from '@/lib/course-outline';
+import { canOpen, withLocks } from '@/lib/access';
 import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
 
@@ -84,16 +85,16 @@ export default async function CoursePage() {
             <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" /> {pick({ en: 'Up next', es: 'Sigue', pt: 'A seguir' }, lang)}</span>
           </p>
         </div>
-        <JourneyTrack modules={courseModules(lang, done, sessions)} nextId={next ? sessionKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso', pt: 'Mapa do curso' }, lang)} />
+        <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={next ? sessionKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso', pt: 'Mapa do curso' }, lang)} lockedLabel={t('freeAccount', lang)} />
       </section>
 
       {!user && (
         <JoinPanel
           lang={lang}
-          next="/course/1"
+          next="/course/2"
           className="mt-8"
           title={pick({ en: 'The course is free. You just need an account.', es: 'El curso es gratis. Solo necesitas una cuenta.', pt: 'O curso é grátis. Você só precisa de uma conta.' }, lang)}
-          body={pick({ en: 'It opens all thirteen sessions, the full answers and the library, and keeps your place and private notes. No mailing list.', es: 'Abre las trece sesiones, las respuestas completas y la biblioteca, y guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'Abre as treze sessões, as respostas completas e a biblioteca, e guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
+          body={pick({ en: 'Session 1 is open to anyone, so start there. A free account opens the other twelve and the full Library, and keeps your place and private notes. No mailing list.', es: 'La sesión 1 está abierta para todos, así que empieza ahí. Una cuenta gratis abre las otras doce y la biblioteca completa, y guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'A sessão 1 é aberta a todos, então comece por ela. Uma conta grátis abre as outras doze e a biblioteca completa, e guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
         />
       )}
 
@@ -130,7 +131,7 @@ export default async function CoursePage() {
                           </span>
                           <span className="flex items-center gap-2 pt-1">
                             {STATUS[s.status]?.[lang] && !isDone ? <span className="pill">{STATUS[s.status][lang]}</span> : null}
-                            {!user && <LockMark label={pick({ en: 'Free account needed', es: 'Requiere cuenta gratis', pt: 'Requer conta grátis' }, lang)} />}
+                            {!canOpen(`/course/${s.n}`, !!user) ? <LockMark label={t('freeAccountNeeded', lang)} /> : !user && <span className="pill pill-accent">{pick({ en: 'Open', es: 'Abierta', pt: 'Aberta' }, lang)}</span>}
                           </span>
                         </Link>
                       </li>
@@ -151,7 +152,7 @@ export default async function CoursePage() {
                   <Link href={`/course/pathway/${a.slug}`} className="group flex gap-3 rounded-xl p-2 text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
                     <span className="sans mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-[.7rem] font-semibold text-[var(--accent)]">{i + 1}</span>
                     <span className="min-w-0">
-                      <span className="block text-[.95rem] leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
+                      <span className="flex items-center gap-2 text-[.95rem] leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}{!canOpen(`/course/pathway/${a.slug}`, !!user) && <LockMark label={t('freeAccountNeeded', lang)} />}</span>
                       <span className="mono block text-[.66rem] text-[var(--faint)]">{a.ref}</span>
                     </span>
                   </Link>

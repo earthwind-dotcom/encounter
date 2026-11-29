@@ -4,7 +4,7 @@ audience: facilitator
 ---
 
 The plain-language presentation facilitators use, plus how to invite a response and how to
-pray with someone. No jargon (see Language Bridge). Honest, not fear-based, not
+pray with someone. No jargon. Honest, not fear-based, not
 pressured. The goal is a followed life, not a prayer said once.
 
 ## The message, in five plain moves
@@ -66,5 +66,6 @@ Then stop. Let it sit. Don't fill the silence.
 
 ## Related
 
-- _Curriculum Overview · Stage 1: The Course (13 sessions) · Stage 3: Threshold & Continuing
-- Language Bridge · _Read Me: How This Works
+- [The thirteen sessions](/course)
+- [Your groups](/facilitate/groups)
+- [In plain words](/course/pathway/offer), the same invitation written for someone reading alone

@@ -14,6 +14,8 @@ export interface OutlineLesson {
   minutes?: number;
   /** The lesson has a video or audio talk. */
   media?: 'video' | 'audio';
+  /** The viewer needs an account to open it (shown with a lock). */
+  locked?: boolean;
 }
 
 export interface OutlineModule {
