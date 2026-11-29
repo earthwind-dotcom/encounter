@@ -19,6 +19,7 @@ const dict = {
   },
   navQuestions: { en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' },
   navCourse: { en: 'The Course', es: 'El curso', pt: 'O curso' },
+  navStudy: { en: 'Read Well', es: 'Leer bien', pt: 'Ler bem' },
   navLibrary: { en: 'Library', es: 'Biblioteca', pt: 'Biblioteca' },
   navAbout: { en: 'About', es: 'Acerca de', pt: 'Sobre' },
   navTalk: { en: 'Talk to someone', es: 'Habla con alguien', pt: 'Fale com alguém' },

@@ -13,7 +13,8 @@ export function JourneyTrack({ modules, nextId, label }: { modules: OutlineModul
         {modules.map((m, mi) => {
           const doneCount = m.lessons.filter((l) => l.done).length;
           return (
-            <li key={m.id} className="journey-module min-w-0 md:flex-[var(--n)]" style={{ ['--n' as string]: m.lessons.length }}>
+            <li key={m.id} className="journey-module min-w-0 md:flex-[var(--n)]" // A one-lesson module still gets room for its name.
+            style={{ ['--n' as string]: Math.max(m.lessons.length, 1.75) }}>
               <p className="sans mb-3 flex items-baseline gap-2 pr-4 text-[.74rem] font-medium uppercase tracking-[.12em] text-[var(--faint)]">
                 <span className="text-[var(--accent)]">{m.badge}</span>
                 <span className="truncate normal-case tracking-normal text-[.86rem] text-[var(--ink-soft)]">{m.title}</span>

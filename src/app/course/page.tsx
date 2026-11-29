@@ -5,7 +5,7 @@ import { getLibrary, getSessions, UNITS } from '@/lib/content';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { Check, Play, Route } from 'lucide-react';
+import { Check, NotebookPen, Play, Route } from 'lucide-react';
 import { IconTile, PageHeader, ProgressRing } from '@/components/ui';
 import { JourneyTrack } from '@/components/lms/journey-track';
 import { JoinPanel, LockMark } from '@/components/member-gate';
@@ -159,6 +159,11 @@ export default async function CoursePage() {
               ))}
             </ol>
           </nav>
+          <Link href="/study" className="glass-strong lift block rounded-[22px] p-5 text-[var(--ink)]">
+            <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} /> {pick({ en: 'A second course', es: 'Un segundo curso', pt: 'Um segundo curso' }, lang)}</p>
+            <p className="mt-2 text-[1.12rem] font-medium leading-snug">{pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)}</p>
+            <p className="sans mt-1 text-[.86rem] leading-snug text-[var(--ink-soft)]">{pick({ en: 'Fourteen lessons on reading any passage carefully, with a notebook for your own study.', es: 'Catorce lecciones para leer con cuidado cualquier pasaje, con un cuaderno para tu propio estudio.', pt: 'Catorze lições para ler com cuidado qualquer passagem, com um caderno para seu estudo.' }, lang)}</p>
+          </Link>
         </aside>
       </div>
     </div>

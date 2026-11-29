@@ -9,6 +9,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       links: [
         ['/questions', t('navQuestions', lang)],
         ['/course', t('navCourse', lang)],
+        ['/study', pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)],
         ['/library', t('navLibrary', lang)],
         ['/search', t('search', lang)],
       ],

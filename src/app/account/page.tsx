@@ -11,10 +11,12 @@ import { JoinCohortForm } from '@/components/cohort-forms';
 import { StagePicker } from '@/components/stage-picker';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, Compass, HelpCircle, Sprout, LayoutDashboard, Lock, LogOut, NotebookPen, Play, ShieldCheck, Trash2, Users } from 'lucide-react';
+import { ArrowRight, BookOpenText, Compass, HelpCircle, Sprout, LayoutDashboard, Lock, LogOut, NotebookPen, Play, ShieldCheck, Trash2, Users } from 'lucide-react';
 import { PageHeader, ProgressRing, Stat } from '@/components/ui';
 import { PracticeCalendar } from '@/components/lms/practice';
 import { practiceDays } from '@/lib/practice';
+import { getLessons, lessonKey } from '@/lib/study';
+import { currentStudy } from '@/lib/notebook';
 
 const COPY = {
   pickUp: { en: 'Pick up where you left off', es: 'Sigue donde te quedaste', pt: 'Continue de onde parou' },
@@ -99,6 +101,9 @@ export default async function Account() {
   const sessions = getSessions(lang);
   const nextSession = sessions.find((s) => !done.has(`course:${s.n}`));
   const courseDone = sessions.filter((s) => done.has(`course:${s.n}`)).length;
+  const lessons = getLessons(lang);
+  const lessonsDone = lessons.filter((l) => done.has(lessonKey(l.n))).length;
+  const study = await currentStudy(db, user.id);
   const questionsDone = getQuestions('en').filter((q) => done.has(`question:${q.slug}`)).length;
 
   const card = 'glass p-6 sm:p-7';
@@ -127,6 +132,18 @@ export default async function Account() {
         <div className="rise rise-2 [&>div]:h-full"><Stat label={c('questionsRead')} value={questionsDone} hint={<Link href="/questions">{c('browse')}</Link>} icon={<HelpCircle size={19} />} /></div>
         <div className="rise rise-3 [&>div]:h-full"><Stat label={t('yourNotes', lang)} value={notes.length} hint={pick({ en: 'Private to you', es: 'Solo para ti', pt: 'Só para você' }, lang)} icon={<NotebookPen size={19} />} /></div>
       </div>
+
+      <Link href={study ? '/study/notebook' : '/study'} className="glass lift rise mt-4 flex flex-wrap items-center gap-4 rounded-[22px] p-5 text-[var(--ink)]">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><BookOpenText size={19} /></span>
+        <span className="min-w-0 flex-1">
+          <span className="kicker">{pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)}</span>
+          <span className="mt-0.5 block text-[1.05rem] font-medium leading-snug">
+            {lessonsDone} {c('of')} {lessons.length} {pick({ en: 'lessons', es: 'lecciones', pt: 'lições' }, lang)}
+            {study ? ` · ${pick({ en: 'notebook', es: 'cuaderno', pt: 'caderno' }, lang)}: ${study.passage}` : ''}
+          </span>
+        </span>
+        <ArrowRight size={16} className="text-[var(--accent)]" />
+      </Link>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <section className={`${card} lg:col-span-2 grid gap-6 md:grid-cols-[minmax(0,1fr)_280px] md:items-center`} aria-labelledby="practice">

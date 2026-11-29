@@ -20,6 +20,8 @@ import {
 import { getCurrentUser } from '@/lib/session';
 import { LANG_COOKIE, isLang } from '@/lib/i18n';
 import { getLang } from '@/lib/lang';
+import { deleteStudy, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
+import { getPassage, parseRefs } from '@/lib/bible';
 
 export type FormState = { error?: string; ok?: boolean } | undefined;
 
@@ -139,7 +141,7 @@ export async function deleteAccount() {
 
 // ---------- progress, notes, stage ----------
 
-const ITEM_KEY = /^(course|question|library):[a-z0-9/-]{1,80}$/;
+const ITEM_KEY = /^(course|study|question|library):[a-z0-9/-]{1,80}$/;
 
 export async function toggleProgress(itemKey: string, done: boolean): Promise<boolean> {
   const user = await getCurrentUser();
@@ -192,6 +194,44 @@ export async function saveNote(itemKey: string, body: string): Promise<boolean> 
     );
   }
   return true;
+}
+
+// ---------- study notebook (Reading the Bible Well) ----------
+
+/** Starts a notebook on a passage. Unknown or empty references are refused, so the reader can show it. */
+export async function startStudyAction(passage: string): Promise<number | null> {
+  const user = await getCurrentUser();
+  if (!user) return null;
+  const ref = normalizePassage(passage);
+  const refs = parseRefs(ref);
+  if (refs.length !== 1 || !refs[0].book) return null;
+  const verses = getPassage(refs[0], 200);
+  if (verses.length === 0 || verses.length > 60) return null;
+  const study = await startStudy(await getDb(), user.id, refs[0].label);
+  revalidatePath('/study', 'layout');
+  return study?.id ?? null;
+}
+
+export async function resumeStudyAction(studyId: number): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (!user) return false;
+  const ok = await resumeStudy(await getDb(), user.id, studyId);
+  revalidatePath('/study', 'layout');
+  return ok;
+}
+
+export async function deleteStudyAction(studyId: number): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (!user) return false;
+  const ok = await deleteStudy(await getDb(), user.id, studyId);
+  revalidatePath('/study', 'layout');
+  return ok;
+}
+
+export async function saveNotebookEntry(studyId: number, field: string, body: string): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (!user) return false;
+  return saveEntry(await getDb(), user.id, studyId, field, body);
 }
 
 const STAGES = ['curious', 'exploring', 'ready', 'following'] as const;
