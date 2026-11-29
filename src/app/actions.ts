@@ -20,7 +20,7 @@ import {
 import { getCurrentUser } from '@/lib/session';
 import { LANG_COOKIE, isLang } from '@/lib/i18n';
 import { getLang } from '@/lib/lang';
-import { deleteStudy, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
+import { appendLine, deleteStudy, getEntries, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
 import { getPassage, parseRefs } from '@/lib/bible';
 
 export type FormState = { error?: string; ok?: boolean } | undefined;
@@ -232,6 +232,15 @@ export async function saveNotebookEntry(studyId: number, field: string, body: st
   const user = await getCurrentUser();
   if (!user) return false;
   return saveEntry(await getDb(), user.id, studyId, field, body);
+}
+
+/** Adds a line to the end of a notebook answer (the word study's "save to notebook"). */
+export async function appendNotebookEntry(studyId: number, field: string, text: string): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (!user || typeof text !== 'string' || !text.trim()) return false;
+  const db = await getDb();
+  const existing = (await getEntries(db, user.id, studyId))[field] ?? '';
+  return saveEntry(db, user.id, studyId, field, appendLine(existing, text));
 }
 
 const STAGES = ['curious', 'exploring', 'ready', 'following'] as const;

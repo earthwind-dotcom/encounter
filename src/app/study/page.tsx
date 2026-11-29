@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Check, Compass, Eye, GraduationCap, HeartHandshake, NotebookPen, Play, Search } from 'lucide-react';
+import { Check, Compass, Eye, GraduationCap, HeartHandshake, Languages, NotebookPen, Play, Search } from 'lucide-react';
 import { getLang } from '@/lib/lang';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
@@ -164,6 +164,13 @@ export default async function StudyPage() {
                 ? `${study.filled} ${study.filled === 1 ? pick({ en: 'answer so far', es: 'respuesta hasta ahora' }, lang) : pick({ en: 'answers so far', es: 'respuestas hasta ahora' }, lang)}`
                 : pick({ en: 'By the end you have a full study you wrote yourself. Private to you.', es: 'Al final tienes un estudio completo escrito por ti. Privado.' }, lang)}
             </p>
+          </Link>
+          <Link href={user ? '/study/words' : '/signup?next=/study/words'} className="glass lift flex items-start gap-3 rounded-[22px] p-5 text-[var(--ink)]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={18} /></span>
+            <span className="min-w-0">
+              <span className="kicker kicker-accent block">{pick({ en: 'Word study', es: 'Estudio de palabras' }, lang)}</span>
+              <span className="mt-1 block text-[1.02rem] font-medium leading-snug">{pick({ en: 'Tap any word to see the Hebrew or Greek behind it.', es: 'Toca una palabra para ver el hebreo o el griego detrás.' }, lang)}</span>
+            </span>
           </Link>
           <section className="glass p-5" aria-labelledby="who-h">
             <h2 id="who-h" className="kicker">{pick({ en: 'Who it’s for', es: 'Para quién es' }, lang)}</h2>

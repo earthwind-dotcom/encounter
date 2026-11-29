@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, CloudOff, Loader2 } from 'lucide-react';
 import { saveNotebookEntry } from '@/app/actions';
+import { appendLine } from '@/lib/notebook';
+
+/** Window event other parts of a page send to add text to a notebook answer. */
+export const NOTEBOOK_APPEND = 'notebook:append';
+export interface NotebookAppend { studyId: number; field: string; text: string; handled?: boolean }
 
 export interface FieldSpec {
   id: string;
@@ -63,6 +68,21 @@ function Field({ studyId, spec, initial, labels }: { studyId: number; spec: Fiel
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(flush, 900);
   }
+
+  // The word study's "save to notebook" adds to this box when it's on the page, so the box and the
+  // saved answer never disagree. It marks the event handled; otherwise it saves on the server.
+  useEffect(() => {
+    const onAppend = (e: Event) => {
+      const d = (e as CustomEvent<NotebookAppend>).detail;
+      if (d.studyId !== studyId || d.field !== spec.id) return;
+      d.handled = true;
+      change(appendLine(latest.current, d.text));
+      void flush();
+    };
+    window.addEventListener(NOTEBOOK_APPEND, onAppend);
+    return () => window.removeEventListener(NOTEBOOK_APPEND, onAppend);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [studyId, spec.id]);
 
   // Leaving the page with an unsaved answer: send it.
   useEffect(() => {

@@ -27,6 +27,9 @@ export const SUGGESTED_PASSAGES = [
 ] as const;
 
 export const MAX_ENTRY = 20_000;
+
+/** An answer with one more paragraph at the end, the way "save to notebook" adds to it. */
+export const appendLine = (existing: string, add: string) => (existing.trim() ? `${existing.replace(/\s+$/, '')}\n\n${add.trim()}` : add.trim());
 export const MAX_STUDIES = 20;
 const FIELD_RE = /^[a-z][a-z0-9-]{0,40}$/;
 export const isFieldId = (v: unknown): v is string => typeof v === 'string' && FIELD_RE.test(v);

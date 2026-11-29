@@ -1,0 +1,464 @@
+'use client';
+
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { BookOpen, Check, ChevronDown, Languages, Loader2, NotebookPen, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { appendNotebookEntry } from '@/app/actions';
+import { NOTEBOOK_APPEND, type NotebookAppend } from '@/components/notebook/notebook-fields';
+import type { ReaderVerse, ReaderWord } from '@/lib/word-study';
+import { formatGloss } from '@/lib/word-segments';
+
+export interface WordReaderPassage {
+  label: string;
+  /** USFM book code of the passage, for "how does this book use it?". */
+  book: string;
+  bookName: string;
+  /** The plain reading text (World English Bible). */
+  read: { chapter: number; verse: number; text: string }[];
+  /** The same passage in the BSB, cut into tappable words. */
+  words: ReaderVerse[];
+}
+
+export interface WordReaderLabels {
+  title: string;
+  read: string;
+  study: string;
+  readTranslation: string;
+  studyTranslation: string;
+  hint: string;
+  readAll: string;
+  fold: string;
+  close: string;
+  original: string;
+  meaning: string;
+  fullEntry: string;
+  shorter: string;
+  /** Templates: {n} is replaced with the count, {book} with the book's name. */
+  inPassage: string;
+  usedIn: string;
+  all: string;
+  inBook: string;
+  more: string;
+  save: string;
+  saved: string;
+  saveFailed: string;
+  startNotebook: string;
+  loading: string;
+  failed: string;
+  credit: string;
+  creditStep: string;
+  basicMeaning: string;
+  note?: string;
+}
+
+interface Entry { strong: string; lang: 'greek' | 'hebrew'; lemma: string; translit: string; gloss: string; senses?: string[]; def: string; verses: number }
+interface Use { label: string; book: string; chapter: number; verse: number; text: string; marks: [number, number][] }
+interface Lookup { entry: Entry; total: number; all: number; uses: Use[]; offset: number }
+
+interface Pick { verse: number; seg: number }
+
+/**
+ * The passage, two ways. "Read" is the plain text. "Word study" shows the Berean Standard Bible with
+ * every word tappable: the panel gives the Hebrew or Greek word behind it, its range of meaning,
+ * and every verse that uses it, with the English that renders it marked. Repeats of the word in
+ * the passage light up, so "bed" and "mat" turn out to be one word.
+ */
+export function WordReader({
+  passages,
+  labels,
+  defaultMode = 'read',
+  studyId = null,
+  startHref = '/study',
+  textLang = 'en',
+}: {
+  passages: WordReaderPassage[];
+  labels: WordReaderLabels;
+  defaultMode?: 'read' | 'study';
+  studyId?: number | null;
+  startHref?: string;
+  textLang?: string;
+}) {
+  const [tab, setTab] = useState(0);
+  const [mode, setMode] = useState(defaultMode);
+  const [open, setOpen] = useState(false);
+  const [pick, setPick] = useState<Pick | null>(null);
+  const [wordIx, setWordIx] = useState(0);
+  const id = useId();
+  const lastButton = useRef<HTMLElement | null>(null);
+  const p = passages[Math.min(tab, passages.length - 1)];
+
+  const selected = pick && p ? p.words[pick.verse] : null;
+  const run = selected && pick ? selected.segments[pick.seg] : null;
+  const runWords = useMemo(() => (run?.w ?? []).map((i) => selected!.words[i]).filter((w) => w.strong), [run, selected]);
+  const word: ReaderWord | undefined = runWords[Math.min(wordIx, runWords.length - 1)];
+
+  // Every run in the passage that renders the selected word.
+  const same = useMemo(() => {
+    const hits = new Set<string>();
+    if (!word?.strong || !p) return hits;
+    p.words.forEach((v, vi) => v.segments.forEach((s, si) => s.w?.some((i) => v.words[i].strong === word.strong) && hits.add(`${vi}:${si}`)));
+    return hits;
+  }, [word, p]);
+
+  const close = useCallback(() => {
+    setPick(null);
+    requestAnimationFrame(() => lastButton.current?.focus());
+  }, []);
+
+  const choose = (el: HTMLElement, vi: number, si: number) => {
+    lastButton.current = el;
+    setOpen(true);
+    setWordIx(0);
+    setPick(pick?.verse === vi && pick.seg === si ? null : { verse: vi, seg: si });
+  };
+
+  if (!p) return null;
+  const verses = mode === 'study' ? p.words : p.read;
+  const long = verses.length > 8;
+  const multiChapter = verses.some((v) => v.chapter !== verses[0].chapter);
+  const chapterMark = (i: number, ch: number) =>
+    multiChapter && (i === 0 || ch !== verses[i - 1].chapter) ? <span className="sans mr-1 text-[.8rem] font-semibold text-[var(--accent)]">{ch}</span> : null;
+
+  return (
+    <section className="glass passage !rounded-[24px]" aria-labelledby={`${id}-h`}>
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-3 border-b border-[var(--rule)] px-5 py-4 sm:px-7">
+        <BookOpen size={16} className="text-[var(--accent)]" />
+        <h2 id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</h2>
+        <div role="group" aria-label={labels.title} className="ws-switch ml-auto">
+          <button type="button" aria-pressed={mode === 'read'} onClick={() => { setMode('read'); setPick(null); }}>{labels.read}</button>
+          <button type="button" aria-pressed={mode === 'study'} onClick={() => setMode('study')}>
+            <Languages size={13} aria-hidden="true" /> {labels.study}
+          </button>
+        </div>
+      </header>
+
+      {passages.length > 1 && (
+        <div role="tablist" aria-label={labels.title} className="scrollbar-none flex gap-1.5 overflow-x-auto px-5 pt-4 sm:px-7">
+          {passages.map((x, i) => (
+            <button
+              key={x.label}
+              role="tab"
+              type="button"
+              aria-selected={i === tab}
+              aria-controls={`${id}-panel`}
+              onClick={() => { setTab(i); setOpen(false); setPick(null); }}
+              className={`sans shrink-0 rounded-full px-3 py-1.5 text-[.78rem] font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div id={`${id}-panel`} role={passages.length > 1 ? 'tabpanel' : undefined} className="px-5 pb-5 pt-4 sm:px-7 sm:pb-7">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p className="m-0 text-[1.05rem] font-medium">{p.label}</p>
+          <span className="sans text-[.74rem] text-[var(--faint)]">{mode === 'study' ? labels.studyTranslation : labels.readTranslation}</span>
+        </div>
+        {mode === 'study' && <p className="sans mb-4 mt-0 flex items-center gap-2 text-[.82rem] text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-hint-dot" />{labels.hint}</p>}
+
+        <div className={`relative ${long && !open ? 'max-h-[260px] overflow-hidden' : ''}`}>
+          <p lang={mode === 'study' ? 'en' : textLang} className={`passage-text m-0 max-w-[var(--measure)] text-[1.08rem] leading-[1.85] ${mode === 'study' ? 'ws-text' : ''}`}>
+            {mode === 'read'
+              ? p.read.map((v, i) => (
+                  <span key={`${v.chapter}:${v.verse}`}>
+                    {chapterMark(i, v.chapter)}
+                    <sup className="sans mr-0.5 text-[.62rem] font-medium text-[var(--faint)]">{v.verse}</sup>
+                    {v.text}{' '}
+                  </span>
+                ))
+              : p.words.map((v, vi) => (
+                  <span key={`${v.chapter}:${v.verse}`}>
+                    {chapterMark(vi, v.chapter)}
+                    <sup className="sans mr-0.5 text-[.62rem] font-medium text-[var(--faint)]">{v.verse}</sup>
+                    {v.segments.map((s, si) =>
+                      s.w && s.w.some((i) => v.words[i].strong) ? (
+                        // A span, not a <button>: buttons are always inline-block, so a phrase couldn't
+                        // wrap and a comma after it could fall to the next line on its own.
+                        <span
+                          key={si}
+                          role="button"
+                          tabIndex={0}
+                          className="ws-word"
+                          data-on={pick?.verse === vi && pick.seg === si ? '' : undefined}
+                          data-same={!(pick?.verse === vi && pick.seg === si) && same.has(`${vi}:${si}`) ? '' : undefined}
+                          aria-haspopup="dialog"
+                          aria-expanded={pick?.verse === vi && pick.seg === si}
+                          onClick={(e) => choose(e.currentTarget, vi, si)}
+                          onKeyDown={(e) => {
+                            if (e.key !== 'Enter' && e.key !== ' ') return;
+                            e.preventDefault();
+                            choose(e.currentTarget, vi, si);
+                          }}
+                        >
+                          {s.t}
+                        </span>
+                      ) : (
+                        <Fragment key={si}>{s.t}</Fragment>
+                      ),
+                    )}{' '}
+                  </span>
+                ))}
+          </p>
+          {long && !open && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />}
+        </div>
+        {long && (
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="btn btn-ghost btn-sm mt-4">
+            {open ? labels.fold : `${labels.readAll} (${verses.length})`} <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+          </button>
+        )}
+        {mode === 'study' ? (
+          <p className="sans mt-4 text-[.74rem] leading-relaxed text-[var(--faint)]">
+            {labels.credit} <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">{labels.creditStep}</a>.
+          </p>
+        ) : (
+          labels.note && <p className="sans mt-4 text-[.78rem] text-[var(--faint)]">{labels.note}</p>
+        )}
+      </div>
+
+      {pick && selected && run && word && (
+        <WordPanel
+          key={`${tab}:${pick.verse}:${pick.seg}:${word.strong}`}
+          passage={p}
+          verse={selected}
+          english={run.t}
+          words={runWords}
+          wordIx={Math.min(wordIx, runWords.length - 1)}
+          setWordIx={setWordIx}
+          repeats={same.size}
+          studyId={studyId}
+          startHref={startHref}
+          labels={labels}
+          onClose={close}
+        />
+      )}
+    </section>
+  );
+}
+
+function WordPanel({
+  passage, verse, english, words, wordIx, setWordIx, repeats, studyId, startHref, labels, onClose,
+}: {
+  passage: WordReaderPassage;
+  verse: ReaderVerse;
+  english: string;
+  words: ReaderWord[];
+  wordIx: number;
+  setWordIx: (i: number) => void;
+  repeats: number;
+  studyId: number | null;
+  startHref: string;
+  labels: WordReaderLabels;
+  onClose: () => void;
+}) {
+  const word = words[wordIx];
+  const headingId = useId();
+  const panel = useRef<HTMLDivElement>(null);
+  const [scope, setScope] = useState<'all' | 'book'>('all');
+  // Results are kept with the request they answer, so loading is simply "no answer for this one yet".
+  const reqKey = `${word.strong}|${scope}`;
+  const [result, setResult] = useState<{ key: string; data: Lookup | null; extra: Use[] } | null>(null);
+  const current = result?.key === reqKey ? result : null;
+  const data = current?.data ?? null;
+  const extra = current?.extra ?? [];
+  const state: 'loading' | 'ok' | 'error' = !current ? 'loading' : data ? 'ok' : 'error';
+  const [more, setMore] = useState(false);
+  const [full, setFull] = useState(false);
+  const [saved, setSaved] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const ref = `${passage.bookName} ${verse.chapter}:${verse.verse}`;
+  const hebrew = word.strong?.startsWith('H');
+
+  useEffect(() => {
+    panel.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!word.strong) return;
+    // Requests are shared and cached, so a stale one is ignored rather than cancelled.
+    let live = true;
+    const key = `${word.strong}|${scope}`;
+    fetchLookup(word.strong, scope === 'book' ? passage.book : undefined, 0)
+      .then((d) => live && setResult({ key, data: d, extra: [] }))
+      .catch(() => live && setResult({ key, data: null, extra: [] }));
+    return () => {
+      live = false;
+    };
+  }, [word.strong, scope, passage.book]);
+
+  async function loadMore() {
+    if (!data || !word.strong) return;
+    setMore(true);
+    const d = await fetchLookup(word.strong, scope === 'book' ? passage.book : undefined, data.uses.length + extra.length).catch(() => null);
+    if (d) setResult((r) => (r && r.key === reqKey ? { ...r, extra: [...r.extra, ...d.uses] } : r));
+    setMore(false);
+  }
+
+  async function save() {
+    if (!studyId || !data) return;
+    const e = data.entry;
+    const text = `${ref}, “${english}”: ${e.lemma} (${e.translit}, ${e.strong}), here ${word.original}. ${labels.basicMeaning}: ${formatGloss(e.gloss, e.senses)}.`;
+    const detail: NotebookAppend = { studyId, field: 'word-short', text };
+    window.dispatchEvent(new CustomEvent(NOTEBOOK_APPEND, { detail }));
+    if (detail.handled) return setSaved('saved');
+    setSaved('saving');
+    setSaved((await appendNotebookEntry(studyId, 'word-short', text).catch(() => false)) ? 'saved' : 'error');
+  }
+
+  const uses = data ? [...data.uses, ...extra] : [];
+  const def = data?.entry.def ?? '';
+  const shortDef = def.length > 520 && !full;
+
+  // Portaled to <body>: the passage card's backdrop blur would otherwise trap position: fixed.
+  return createPortal(
+    <>
+      <button type="button" aria-label={labels.close} onClick={onClose} className="ws-backdrop" tabIndex={-1} />
+      <div ref={panel} role="dialog" aria-modal="false" aria-labelledby={headingId} tabIndex={-1} className="ws-panel glass-strong">
+        <div aria-hidden="true" className="ws-handle" />
+        <div className="flex items-start gap-3 border-b border-[var(--rule)] px-5 pb-4 pt-4 sm:px-6">
+          <div className="min-w-0 flex-1">
+            <p className="kicker kicker-accent m-0">{ref}</p>
+            <h3 id={headingId} className="m-0 mt-1 text-[1.5rem] font-medium leading-tight">“{english}”</h3>
+          </div>
+          <button type="button" onClick={onClose} className="ws-icon-btn" aria-label={labels.close}><X size={18} /></button>
+        </div>
+
+        <div className="ws-panel-body space-y-6 px-5 py-5 sm:px-6">
+          {words.length > 1 && (
+            <div role="tablist" aria-label={labels.original} className="flex flex-wrap gap-1.5">
+              {words.map((w, i) => (
+                <button key={`${w.strong}:${i}`} role="tab" type="button" aria-selected={i === wordIx} onClick={() => setWordIx(i)} className={`ws-chip ${i === wordIx ? 'ws-chip-on' : ''}`}>
+                  <span lang={w.strong?.startsWith('H') ? 'he' : 'el'} className="orig">{w.original}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="ws-word-card">
+            <p className="kicker m-0">{labels.original}</p>
+            <p lang={hebrew ? 'he' : 'el'} dir={hebrew ? 'rtl' : 'ltr'} className={`orig m-0 mt-2 text-[2.1rem] leading-tight ${hebrew ? 'text-right' : ''}`}>{word.original}</p>
+            <p className="m-0 mt-1 text-[1.05rem] italic text-[var(--ink-soft)]">{word.translit}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="pill pill-accent mono !text-[.72rem]">{word.strong}</span>
+              {word.parsing && <span className="sans text-[.78rem] text-[var(--faint)]">{word.parsing.replace(/ \| /g, ' + ')}</span>}
+            </div>
+          </div>
+
+          {state === 'loading' && <p className="sans flex items-center gap-2 text-[.86rem] text-[var(--ink-soft)]"><Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> {labels.loading}</p>}
+          {state === 'error' && <p className="sans text-[.86rem] text-[var(--accent)]">{labels.failed}</p>}
+
+          {state === 'ok' && data && (
+            <>
+              <section aria-label={labels.meaning}>
+                <p className="kicker m-0">{labels.meaning}</p>
+                <p className="m-0 mt-2 text-[1.12rem]">
+                  <span lang={hebrew ? 'he' : 'el'} className="orig">{data.entry.lemma}</span>{' '}
+                  <span className="italic text-[var(--ink-soft)]">{data.entry.translit}</span>
+                  <span className="text-[var(--faint)]"> · </span>
+                  <strong className="font-semibold">{formatGloss(data.entry.gloss, data.entry.senses)}</strong>
+                </p>
+                {def && (
+                  <div className="ws-def mt-3">
+                    <RichText text={shortDef ? `${def.slice(0, 520).replace(/\s+\S*$/, '')}…` : def} />
+                    {def.length > 520 && (
+                      <button type="button" onClick={() => setFull((f) => !f)} className="sans mt-2 text-[.8rem] font-medium text-[var(--accent)] hover:underline">
+                        {full ? labels.shorter : labels.fullEntry}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </section>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {studyId ? (
+                  <button type="button" onClick={save} disabled={saved === 'saving' || saved === 'saved'} className="btn btn-sm">
+                    {saved === 'saved' ? <Check size={14} /> : saved === 'saving' ? <Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> : <NotebookPen size={14} />}
+                    {saved === 'saved' ? labels.saved : labels.save}
+                  </button>
+                ) : (
+                  <a href={startHref} className="btn btn-ghost btn-sm"><NotebookPen size={14} /> {labels.startNotebook}</a>
+                )}
+                {saved === 'error' && <span className="sans text-[.8rem] text-[var(--accent)]">{labels.saveFailed}</span>}
+                {repeats > 1 && <span className="sans text-[.8rem] text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-same-swatch" /> {fill(labels.inPassage, repeats)}</span>}
+              </div>
+
+              <section aria-label={fill(labels.usedIn, data.all)}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="kicker m-0">{fill(labels.usedIn, data.all)}</p>
+                  <div role="group" className="ws-switch ws-switch-sm">
+                    <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')}>{labels.all}</button>
+                    <button type="button" aria-pressed={scope === 'book'} onClick={() => setScope('book')}>{labels.inBook.replace('{book}', passage.bookName)}</button>
+                  </div>
+                </div>
+                <ol className="ws-uses m-0 mt-3 list-none space-y-2 p-0">
+                  {uses.map((u) => (
+                    <li key={`${u.book}:${u.chapter}:${u.verse}`} className={u.book === passage.book && u.chapter === verse.chapter && u.verse === verse.verse ? 'ws-use-here' : ''}>
+                      <p className="sans m-0 text-[.74rem] font-semibold text-[var(--accent)]">{u.label}</p>
+                      <p className="m-0 mt-0.5 text-[.95rem] leading-snug"><Marked text={u.text} marks={u.marks} /></p>
+                    </li>
+                  ))}
+                </ol>
+                {uses.length < data.total && (
+                  <button type="button" onClick={loadMore} disabled={more} className="btn btn-ghost btn-sm mt-3">
+                    {more && <Loader2 size={14} className="animate-spin motion-reduce:animate-none" />} {labels.more} ({data.total - uses.length})
+                  </button>
+                )}
+              </section>
+            </>
+          )}
+
+          <p className="sans m-0 border-t border-[var(--rule)] pt-4 text-[.72rem] leading-relaxed text-[var(--faint)]">
+            {labels.credit} <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">{labels.creditStep}</a>.
+          </p>
+        </div>
+      </div>
+    </>,
+    document.body,
+  );
+}
+
+const fill = (tpl: string, n: number) => tpl.replace('{n}', n.toLocaleString());
+
+const lookups = new Map<string, Promise<Lookup>>();
+function fetchLookup(strong: string, book: string | undefined, offset: number): Promise<Lookup> {
+  const key = `${strong}|${book ?? ''}|${offset}`;
+  if (!lookups.has(key)) {
+    const q = new URLSearchParams({ strong, offset: String(offset), ...(book ? { book } : {}) });
+    const req = fetch(`/api/words?${q}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+    req.catch(() => lookups.delete(key));
+    lookups.set(key, req);
+  }
+  return lookups.get(key)!;
+}
+
+function Marked({ text, marks }: { text: string; marks: [number, number][] }) {
+  const sorted = [...marks].sort((a, b) => a[0] - b[0]);
+  const out: React.ReactNode[] = [];
+  let at = 0;
+  sorted.forEach(([s, e], i) => {
+    if (s < at) return;
+    out.push(text.slice(at, s), <mark key={i}>{text.slice(s, e)}</mark>);
+    at = e;
+  });
+  out.push(text.slice(at));
+  return <>{out}</>;
+}
+
+/** Lexicon text: line breaks, **bold** and *italic*, nothing else. Never injected as HTML. */
+function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('\n').map((line, i) => (
+        <p key={i} className="m-0 mt-1.5 first:mt-0">
+          {line.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g).map((part, j) =>
+            part.startsWith('**') && part.endsWith('**') && part.length > 4 ? <strong key={j}>{part.slice(2, -2)}</strong>
+            : part.startsWith('*') && part.endsWith('*') && part.length > 2 ? <em key={j}>{part.slice(1, -1)}</em>
+            : part,
+          )}
+        </p>
+      ))}
+    </>
+  );
+}

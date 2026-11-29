@@ -1,0 +1,69 @@
+{
+  "_about": "Every outside dataset behind the word study, pinned by checksum. scripts/fetch-bible-sources.mts downloads every source marked for fetching into .dev/bible-sources and refuses a file whose checksum has changed; update the checksum here on purpose, rebuild, and review the diff. Nothing is ever taken from blueletterbible.org.",
+  "sources": [
+    {
+      "id": "web",
+      "name": "World English Bible (USFM)",
+      "url": "https://ebible.org/Scriptures/engwebp_usfm.zip",
+      "fetch": false,
+      "license": "Public domain",
+      "licenseUrl": "https://ebible.org/find/details.php?id=engwebp",
+      "attribution": "World English Bible, public domain.",
+      "usedFor": "The passage reader's verse text (built by scripts/build-bible.mts, not by the word-study pipeline). Its embedded Strong's tags are machine-aligned and too unreliable for word study, so they are not used.",
+      "outputs": [
+        "web/"
+      ]
+    },
+    {
+      "id": "bsb-tables",
+      "name": "Berean Standard Bible interlinear tables",
+      "file": "bsb_tables.tsv",
+      "url": "https://bereanbible.com/bsb_tables.tsv",
+      "sha256": "aa2a9a0f004d015738cd1839c7c56c3be2549e0d4f4537090c2017268c223c60",
+      "retrieved": "2026-11-29",
+      "license": "Public domain (CC0 1.0), dedicated April 30, 2023",
+      "licenseUrl": "https://berean.bible/terms.htm",
+      "attribution": "The Holy Bible, Berean Standard Bible, BSB. Produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. Dedicated to the public domain.",
+      "usedFor": "BSB verse text, the English-to-Hebrew/Greek word alignment, transliteration, parsing, and manuscript notes",
+      "outputs": [
+        "bsb/",
+        "bsb-words/",
+        "bsb-notes.json",
+        "parsing.json",
+        "concordance/"
+      ]
+    },
+    {
+      "id": "tbesg",
+      "name": "STEPBible TBESG: Translators Brief lexicon of Extended Strongs for Greek",
+      "file": "TBESG.txt",
+      "url": "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt",
+      "sha256": "734a5b64a1152f67604bf09d32f15c0ba537151961752fcf168087b41b4d93ea",
+      "retrieved": "2026-11-29",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Greek lexicon data from STEP Bible (www.STEPBible.org), Tyndale House, Cambridge, CC BY 4.0. Definitions from Abbott-Smith's Manual Greek Lexicon of the New Testament, with gaps filled from Middle LSJ.",
+      "attributionUrl": "https://www.stepbible.org",
+      "usedFor": "Greek lemma, transliteration, gloss and definition for each Strong's number",
+      "outputs": [
+        "lexicon/greek.json"
+      ]
+    },
+    {
+      "id": "tbesh",
+      "name": "STEPBible TBESH: Translators Brief lexicon of Extended Strongs for Hebrew",
+      "file": "TBESH.txt",
+      "url": "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons/TBESH%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Hebrew%20-%20STEPBible.org%20CC%20BY.txt",
+      "sha256": "848eef2ac16753a43694897dbb9e8f266725e7cc9da4809f367ee5b990f05dbb",
+      "retrieved": "2026-11-29",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hebrew lexicon data from STEP Bible (www.STEPBible.org), Tyndale House, Cambridge, CC BY 4.0.",
+      "attributionUrl": "https://www.stepbible.org",
+      "usedFor": "Hebrew and Aramaic lemma, transliteration, gloss and definition for each Strong's number",
+      "outputs": [
+        "lexicon/hebrew.json"
+      ]
+    }
+  ]
+}
