@@ -287,6 +287,11 @@ a:hover { color: var(--ink); }
 .btn-ghost:hover { background: var(--glass-hover); color: var(--accent); box-shadow: var(--shadow-glass); }
 .btn-sm { padding: .42rem .85rem; font-size: .8rem; }
 .btn[disabled] { opacity: .55; cursor: default; transform: none; }
+/* Sign in with Google: Google's mark keeps its own colors; the label stays in ink, not accent. */
+.google-btn { gap: .7rem; padding-block: .8rem; }
+.google-btn:hover { color: var(--ink); }
+.google-btn svg { flex: none; }
+.notice-ok { background: var(--ok-soft); color: var(--ok); }
 
 /* Round icon buttons in the header and toolbars. */
 .icon-btn {

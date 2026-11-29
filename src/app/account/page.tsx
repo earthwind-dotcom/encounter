@@ -2,16 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { requireUser } from '@/lib/session';
 import { getDb } from '@/lib/db';
-import { canFacilitate } from '@/lib/auth';
+import { canFacilitate, signInMethods } from '@/lib/auth';
+import { googleEnabled, isGoogleError } from '@/lib/google';
+import { GoogleButton, GoogleNotice } from '@/components/google-button';
 import { getLibrary, getQuestions, getSessions } from '@/lib/content';
 import { completedKeys } from '@/lib/learner';
-import { deleteAccount, leaveCohortAction, signOut } from '@/app/actions';
+import { deleteAccount, leaveCohortAction, signOut, unlinkGoogleAction } from '@/app/actions';
 import { cohortsForMember } from '@/lib/cohorts';
 import { JoinCohortForm } from '@/components/cohort-forms';
 import { StagePicker } from '@/components/stage-picker';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, BookOpenText, Compass, HelpCircle, Sprout, LayoutDashboard, Lock, LogOut, NotebookPen, Play, ShieldCheck, Trash2, Users } from 'lucide-react';
+import { ArrowRight, BookOpenText, Compass, HelpCircle, Sprout, KeyRound, LayoutDashboard, Lock, LogOut, NotebookPen, Play, ShieldCheck, Trash2, Users } from 'lucide-react';
 import { PageHeader, ProgressRing, Stat } from '@/components/ui';
 import { PracticeCalendar } from '@/components/lms/practice';
 import { practiceDays } from '@/lib/practice';
@@ -60,6 +62,14 @@ const COPY = {
     pt: 'Isto exclui para sempre sua conta, seu progresso, suas notas e sua etapa. Não pode ser desfeito.',
   },
   deleteAll: { en: 'Delete everything', es: 'Borrar todo', pt: 'Excluir tudo' },
+  howSignIn: { en: 'How you sign in', es: 'Cómo entras', pt: 'Como você entra' },
+  withEmail: { en: 'Email and password', es: 'Correo y contraseña', pt: 'E-mail e senha' },
+  noPassword: { en: 'No password yet', es: 'Aún sin contraseña', pt: 'Ainda sem senha' },
+  setPassword: { en: 'Set one by email', es: 'Crea una por correo', pt: 'Crie uma por e-mail' },
+  googleOn: { en: 'Connected', es: 'Conectado', pt: 'Conectado' },
+  googleOff: { en: 'Use your Google account to sign in with one tap.', es: 'Usa tu cuenta de Google para entrar con un toque.', pt: 'Use sua conta do Google para entrar com um toque.' },
+  disconnect: { en: 'Disconnect', es: 'Desconectar', pt: 'Desconectar' },
+  keepOne: { en: 'Set a password before disconnecting, so you can still get in.', es: 'Crea una contraseña antes de desconectar, para que puedas seguir entrando.', pt: 'Crie uma senha antes de desconectar, para continuar conseguindo entrar.' },
 } satisfies Record<string, Record<Lang, string>>;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -83,12 +93,14 @@ function describe(key: string, lang: Lang): { title: string; href: string } {
   return { title: a ? pick(a.title, lang) : key, href: `/library/${id}` };
 }
 
-export default async function Account() {
+export default async function Account({ searchParams }: { searchParams: Promise<{ google?: string }> }) {
   const user = await requireUser('/account');
+  const googleParam = (await searchParams).google;
+  const notice = googleParam === 'connected' || isGoogleError(googleParam) ? googleParam : null;
   const lang = await getLang();
   const c = (k: keyof typeof COPY) => pick(COPY[k], lang);
   const db = await getDb();
-  const [done, stageRows, notes, groups, pdays] = await Promise.all([
+  const [done, stageRows, notes, groups, pdays, methods] = await Promise.all([
     completedKeys(user.id),
     db.query<{ stage: string }>('SELECT stage FROM journey_stage WHERE user_id = $1', [user.id]),
     db.query<{ item_key: string; body: string; updated_at: Date }>(
@@ -97,6 +109,7 @@ export default async function Account() {
     ),
     cohortsForMember(db, user.id),
     practiceDays(user.id),
+    signInMethods(db, user.id),
   ]);
   const sessions = getSessions(lang);
   const nextSession = sessions.find((s) => !done.has(`course:${s.n}`));
@@ -113,6 +126,7 @@ export default async function Account() {
         kicker={t('account', lang)}
         title={pick({ en: `Good to see you, ${user.name}.`, es: `Qué bueno verte, ${user.name}.`, pt: `Que bom ver você, ${user.name}.` }, lang)}
       />
+      {notice && <div className="mt-6 max-w-2xl"><GoogleNotice code={notice} lang={lang} /></div>}
 
       <div className="mt-10 grid gap-4 lg:grid-cols-4">
         <Link href={nextSession ? `/course/${nextSession.n}` : '/course'} className="glass-strong lift rise rise-1 group flex flex-wrap items-center gap-6 rounded-[24px] p-6 text-[var(--ink)] sm:flex-nowrap lg:col-span-2">
@@ -228,6 +242,38 @@ export default async function Account() {
           </ul>
         )}
       </section>
+
+      {(googleEnabled() || methods.googleEmail) && (
+        <section className={`${card} mt-6`} aria-labelledby="signin-methods">
+          <h2 id="signin-methods" className="flex items-center gap-2.5 text-[1.35rem] font-medium"><KeyRound size={19} className="text-[var(--accent)]" /> {c('howSignIn')}</h2>
+          <ul className="sans mt-5 grid list-none gap-3 p-0 md:grid-cols-2">
+            <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--rule)] px-4 py-3.5">
+              <span className="min-w-0">
+                <span className="block text-[.95rem] font-medium">{c('withEmail')}</span>
+                <span className="block truncate text-[.85rem] text-[var(--ink-soft)]">{methods.hasPassword ? user.email : c('noPassword')}</span>
+              </span>
+              {!methods.hasPassword && <Link href="/forgot" className="btn btn-ghost btn-sm">{c('setPassword')}</Link>}
+            </li>
+            <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--rule)] px-4 py-3.5">
+              <span className="min-w-0 flex-1">
+                <span className="block text-[.95rem] font-medium">Google</span>
+                <span className={`block text-[.85rem] text-[var(--ink-soft)] ${methods.googleEmail ? 'truncate' : 'text-pretty'}`}>
+                  {methods.googleEmail ? <><span className="text-[var(--ok)]">{c('googleOn')}</span> · {methods.googleEmail}</> : c('googleOff')}
+                </span>
+              </span>
+              {methods.googleEmail ? (
+                methods.hasPassword ? (
+                  <form action={unlinkGoogleAction}><button className="btn btn-ghost btn-sm">{c('disconnect')}</button></form>
+                ) : (
+                  <span className="w-full text-[.8rem] text-[var(--faint)]">{c('keepOne')}</span>
+                )
+              ) : (
+                googleEnabled() && <span className="w-full sm:w-auto"><GoogleButton lang={lang} connect /></span>
+              )}
+            </li>
+          </ul>
+        </section>
+      )}
 
       <section className="mt-6 flex flex-wrap items-center gap-3">
         {canFacilitate(user) && <Link href="/facilitate" className="btn btn-ghost"><LayoutDashboard size={15} /> {t('desk', lang)}</Link>}

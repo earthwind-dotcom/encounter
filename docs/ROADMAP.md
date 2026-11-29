@@ -198,8 +198,11 @@ We count people, not scalps. Track what shows real engagement, and never inflate
   from `main`. PGlite (embedded Postgres) locally so no one needs a database installed.
 - **Content in the repo as Markdown and JSON**, not a CMS, for now. Editors are few and
   technical; git gives review and history. Revisit when non-technical writers join.
-- **No auth vendor.** scrypt passwords, hashed session tokens, rate-limited sign-in. Revisit if
-  social login or passwordless email is wanted.
+- **No auth vendor.** scrypt passwords, hashed session tokens, rate-limited sign-in.
+  *Added 2026-11-29 (Irwin):* Sign in with Google, as plain OpenID Connect (code flow + PKCE) in
+  `src/lib/google.ts`, no library or hosted service. Google only for now; Apple and Facebook were
+  weighed and left out. Accounts match on Google's `sub`; an existing email links only when Google
+  is authoritative for it (Gmail or Workspace). Setup: `docs/GOOGLE-SIGNIN.md`.
 - **A public front door, a free account to enter.** *Changed 2026-11-27 (Irwin):* the home, About,
   course overview and short answers are public; the sessions, full answers, library and search need
   a free account (`requireMember`). Sign-up is instant; email verification can follow once email is on.
