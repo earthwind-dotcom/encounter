@@ -666,3 +666,11 @@ kbd {
 .ws-uses li.ws-use-here { box-shadow: 0 0 0 1px var(--accent) inset; }
 .ws-uses mark { background: color-mix(in srgb, var(--gold) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 .1em; }
 @media print { .ws-panel, .ws-backdrop { display: none !important; } .ws-word { text-decoration: none; } }
+
+/* iOS zooms into any text field under 16px; keep every field at 16px on phones and tablets.
+   In the base layer so its !important outranks utility !text-[] sizes (earlier layers win for important). */
+@layer base {
+  @media (max-width: 1023px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select { font-size: 16px !important; }
+  }
+}

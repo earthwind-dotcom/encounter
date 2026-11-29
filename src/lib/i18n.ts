@@ -49,6 +49,8 @@ const dict = {
   },
   save: { en: 'Save', es: 'Guardar', pt: 'Salvar' },
   saved: { en: 'Saved', es: 'Guardado', pt: 'Salvo' },
+  saving: { en: 'Saving', es: 'Guardando', pt: 'Salvando' },
+  saveError: { en: 'Not saved. Check your connection.', es: 'No se guardó. Revisa tu conexión.', pt: 'Não foi salvo. Verifique sua conexão.' },
   shortAnswer: { en: 'The short answer', es: 'La respuesta corta', pt: 'A resposta curta' },
   standing: { en: 'Where the evidence stands', es: 'Dónde está la evidencia', pt: 'Onde está a evidência' },
   furtherReading: { en: 'Further reading', es: 'Para leer más', pt: 'Para ler mais' },

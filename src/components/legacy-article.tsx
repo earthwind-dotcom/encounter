@@ -34,7 +34,7 @@ export async function LegacyArticle({
   const tools = track ? await learnerState(`library:${section}/${slug}`, lang) : null;
 
   return (
-    <div className="shell grid gap-8 pt-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
+    <div className="shell grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
       <ReadingProgress />
       <nav aria-label={label} className="no-print lg:sticky lg:top-24 lg:self-start">
         <div className="glass p-4 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
