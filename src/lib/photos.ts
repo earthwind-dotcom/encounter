@@ -19,7 +19,7 @@ const BYSA3 = 'CC BY-SA 3.0';
 const BYSA4 = 'CC BY-SA 4.0';
 
 /** All from Wikimedia Commons; resized only (no other edits). Checked by eye 2026-11-27: no faces, no watermarks. */
-export const PHOTOS: Partial<Record<'hero' | 'course' | 'questions' | 'questionsPage' | 'about' | 'invite', Photo>> = {
+export const PHOTOS: Partial<Record<'hero' | 'course' | 'study' | 'questions' | 'questionsPage' | 'about' | 'invite', Photo>> = {
   hero: {
     src: '/photos/galilee-dawn.jpg',
     alt: 'The sun rising over the Sea of Galilee, a lone fishing boat on the water',
@@ -67,6 +67,16 @@ export const PHOTOS: Partial<Record<'hero' | 'course' | 'questions' | 'questions
     credit: 'Hardscarf',
     license: BYSA4,
     href: 'https://commons.wikimedia.org/wiki/File:Wadi_Qelt_-_canyon.jpg',
+    width: 2000,
+    height: 1333,
+  },
+  study: {
+    src: '/photos/capernaum-houses.jpg',
+    alt: 'Basalt walls of the ancient houses at Capernaum, the Sea of Galilee beyond',
+    place: 'Capernaum, Sea of Galilee',
+    credit: 'Eduard Marmet',
+    license: 'CC BY-SA 2.0',
+    href: 'https://commons.wikimedia.org/wiki/File:Ruins_of_the_Byzantine_Village_in_Capernaum_(33840691954).jpg',
     width: 2000,
     height: 1333,
   },

@@ -1,0 +1,102 @@
+import type { Db } from './db';
+
+/**
+ * The study notebook for Reading the Bible Well. A person picks one passage and works it through
+ * every step of the course; each lesson's worksheet fields save here. A finished notebook is a
+ * full study of that passage, written by them. Private: no facilitator or group ever sees it.
+ */
+export interface Study {
+  id: number;
+  passage: string;
+  created_at: string;
+  updated_at: string;
+  /** How many fields have an answer. */
+  filled: number;
+}
+
+/** Suggested passages: whole scenes from Mark, short enough to work closely. */
+export const SUGGESTED_PASSAGES = [
+  { ref: 'Mark 4:35–41', title: { en: 'The storm on the lake', es: 'La tormenta en el lago' } },
+  { ref: 'Mark 10:46–52', title: { en: 'Bartimaeus by the road', es: 'Bartimeo junto al camino' } },
+  { ref: 'Mark 5:25–34', title: { en: 'The woman in the crowd', es: 'La mujer entre la multitud' } },
+  { ref: 'Mark 7:24–30', title: { en: 'The woman from Tyre', es: 'La mujer de Tiro' } },
+  { ref: 'Mark 8:27–38', title: { en: '"Who do you say I am?"', es: '«¿Quién dicen ustedes que soy?»' } },
+  { ref: 'Mark 10:17–31', title: { en: 'The man with many possessions', es: 'El hombre con muchas posesiones' } },
+  { ref: 'Mark 12:28–34', title: { en: 'The most important command', es: 'El mandamiento más importante' } },
+  { ref: 'Mark 16:1–8', title: { en: 'The empty tomb', es: 'La tumba vacía' } },
+] as const;
+
+export const MAX_ENTRY = 20_000;
+export const MAX_STUDIES = 20;
+const FIELD_RE = /^[a-z][a-z0-9-]{0,40}$/;
+export const isFieldId = (v: unknown): v is string => typeof v === 'string' && FIELD_RE.test(v);
+
+/** A passage reference as typed: trimmed, hyphens turned into the en dash the site prints. */
+export const normalizePassage = (v: unknown) =>
+  typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').replace(/(\d)\s*[-–]\s*(\d)/g, '$1–$2').slice(0, 60) : '';
+
+const SELECT = `SELECT s.id, s.passage, s.created_at::text, s.updated_at::text,
+  (SELECT count(*)::int FROM notebook_entries e WHERE e.study_id = s.id) AS filled
+  FROM notebook_studies s`;
+
+export async function listStudies(db: Db, userId: number): Promise<Study[]> {
+  return db.query<Study>(`${SELECT} WHERE s.user_id = $1 ORDER BY s.updated_at DESC, s.id DESC`, [userId]);
+}
+
+/** A study, only if it belongs to this person. */
+export async function getStudy(db: Db, userId: number, studyId: number): Promise<Study | null> {
+  if (!Number.isInteger(studyId)) return null;
+  return (await db.query<Study>(`${SELECT} WHERE s.id = $1 AND s.user_id = $2`, [studyId, userId]))[0] ?? null;
+}
+
+/** The one being worked on: the most recently touched. */
+export async function currentStudy(db: Db, userId: number): Promise<Study | null> {
+  return (await listStudies(db, userId))[0] ?? null;
+}
+
+export async function startStudy(db: Db, userId: number, passage: string): Promise<Study | null> {
+  const p = normalizePassage(passage);
+  if (!p) return null;
+  const count = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM notebook_studies WHERE user_id = $1', [userId]))[0].n;
+  if (count >= MAX_STUDIES) return null;
+  const [row] = await db.query<{ id: number }>('INSERT INTO notebook_studies (user_id, passage) VALUES ($1, $2) RETURNING id', [userId, p]);
+  return getStudy(db, userId, row.id);
+}
+
+/** Brings a study back to the front, so the lessons write into it. */
+export async function resumeStudy(db: Db, userId: number, studyId: number): Promise<boolean> {
+  const rows = await db.query('UPDATE notebook_studies SET updated_at = now() WHERE id = $1 AND user_id = $2 RETURNING id', [studyId, userId]);
+  return rows.length > 0;
+}
+
+export async function deleteStudy(db: Db, userId: number, studyId: number): Promise<boolean> {
+  const rows = await db.query('DELETE FROM notebook_studies WHERE id = $1 AND user_id = $2 RETURNING id', [studyId, userId]);
+  return rows.length > 0;
+}
+
+export async function getEntries(db: Db, userId: number, studyId: number): Promise<Record<string, string>> {
+  const rows = await db.query<{ field: string; body: string }>(
+    `SELECT e.field, e.body FROM notebook_entries e JOIN notebook_studies s ON s.id = e.study_id
+     WHERE e.study_id = $1 AND s.user_id = $2`,
+    [studyId, userId],
+  );
+  return Object.fromEntries(rows.map((r) => [r.field, r.body]));
+}
+
+/** Saves one answer. An empty answer removes the row. Refuses a study that isn't theirs. */
+export async function saveEntry(db: Db, userId: number, studyId: number, field: string, body: string): Promise<boolean> {
+  if (!isFieldId(field) || typeof body !== 'string') return false;
+  if (!(await getStudy(db, userId, studyId))) return false;
+  const text = body.slice(0, MAX_ENTRY);
+  if (text.trim() === '') {
+    await db.query('DELETE FROM notebook_entries WHERE study_id = $1 AND field = $2', [studyId, field]);
+  } else {
+    await db.query(
+      `INSERT INTO notebook_entries (study_id, field, body) VALUES ($1, $2, $3)
+       ON CONFLICT (study_id, field) DO UPDATE SET body = EXCLUDED.body, updated_at = now()`,
+      [studyId, field, text],
+    );
+  }
+  await db.query('UPDATE notebook_studies SET updated_at = now() WHERE id = $1', [studyId]);
+  return true;
+}

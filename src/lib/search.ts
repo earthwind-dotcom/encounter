@@ -1,5 +1,6 @@
 import 'server-only';
 import { getLibrary, getQuestions, getSessions, LIBRARY_SECTIONS, type LibraryKey } from './content';
+import { getLessons } from './study';
 import { pick, type Lang } from './i18n';
 
 /**
@@ -39,6 +40,9 @@ function corpus(lang: Lang): Doc[] {
   }
   for (const s of getSessions(lang)) {
     docs.push({ href: `/course/${s.n}`, section: `${pick({ en: 'Session', es: 'Sesión', pt: 'Sessão' }, lang)} ${s.n}`, title: s.title, text: strip(`${s.question} ${s.passage} ${s.participant}`), weight: 2 });
+  }
+  for (const l of getLessons(lang)) {
+    docs.push({ href: `/study/${l.n}`, section: `${pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)} ${l.n}`, title: l.title, text: strip(`${l.question} ${l.step} ${l.body}`), weight: 2 });
   }
   const lib = getLibrary();
   for (const key of Object.keys(LIBRARY_SECTIONS) as LibraryKey[]) {

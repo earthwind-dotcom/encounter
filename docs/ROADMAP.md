@@ -150,6 +150,15 @@ photographs of the Gospel places now carry the home, course, questions and About
 (`src/lib/photos.ts`, credited on the page). A citation audit of all 13 sessions is in
 `docs/reviews/2026-11-content-audit.md`.
 
+**Reading the Bible Well (2026-11-29, branch `irwin/reading-course`).** A second course at `/study`:
+fourteen lessons teaching the inductive method (observe, investigate, interpret, reflect), built on the
+method taught in Introduction to Biblical Languages and Exegesis at Life Pacific College (2017) and
+written fresh in Encounter's voice (no text from that course reproduced). Every lesson works Mark 2:1–12
+as the example; the reader works a passage of their own in a private **study notebook** (migration 7,
+`src/lib/notebook.ts`) that autosaves per field and compiles into one printable study at
+`/study/notebook`. Content in `content/study/lesson-NN.md`, fields in frontmatter, checked by
+`tests/study.test.ts`. English only until reviewed; Spanish (`lesson-NN.es.md`) after.
+
 ### Phase 4: Guided conversation (AI, carefully)
 
 A "pastor AI" was raised in the vault. The honest version:

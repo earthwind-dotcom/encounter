@@ -121,4 +121,27 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       );
     `,
   },
+  {
+    id: 7,
+    name: 'study notebook: a reader working one passage through every step of Reading the Bible Well',
+    sql: `
+      -- One row per passage a person studies. Private to them; never shared with a group.
+      CREATE TABLE IF NOT EXISTS notebook_studies (
+        id         serial PRIMARY KEY,
+        user_id    integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        passage    text NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS notebook_studies_user_idx ON notebook_studies(user_id, updated_at DESC);
+      -- One answer per worksheet field ("obs-who", "outline", ...), named in the lesson's frontmatter.
+      CREATE TABLE IF NOT EXISTS notebook_entries (
+        study_id   integer NOT NULL REFERENCES notebook_studies(id) ON DELETE CASCADE,
+        field      text NOT NULL,
+        body       text NOT NULL,
+        updated_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (study_id, field)
+      );
+    `,
+  },
 ];

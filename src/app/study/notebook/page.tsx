@@ -1,0 +1,146 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, Lock, NotebookPen, PenLine } from 'lucide-react';
+import { getLang } from '@/lib/lang';
+import { requireMember } from '@/lib/session';
+import { getDb } from '@/lib/db';
+import { allFields, getLessons, STUDY_PARTS, type StudyPart } from '@/lib/study';
+import { getEntries, getStudy, listStudies, SUGGESTED_PASSAGES } from '@/lib/notebook';
+import { getPassage, parseRefs } from '@/lib/bible';
+import { pick } from '@/lib/i18n';
+import { PageHeader, ProgressRing } from '@/components/ui';
+import { PassageReader } from '@/components/lms/passage-reader';
+import { PrintButton } from '@/components/lms/print-button';
+import { PassagePicker } from '@/components/notebook/passage-picker';
+import { StudySwitcher } from '@/components/notebook/study-switcher';
+import { STUDY_COPY as C } from '../copy';
+
+export const metadata: Metadata = { title: 'Your notebook · Reading the Bible Well', robots: { index: false } };
+
+const N = {
+  title: { en: 'Your study, in one place.', es: 'Tu estudio, en un solo lugar.' },
+  dek: {
+    en: 'Everything you’ve written in the lessons, in order. When every step is filled in, this is a full study of your passage, by you. Print it, or bring it to someone and talk it through.',
+    es: 'Todo lo que escribiste en las lecciones, en orden. Cuando cada paso esté lleno, esto es un estudio completo de tu pasaje, hecho por ti. Imprímelo o llévalo a alguien para conversarlo.',
+  },
+  empty: { en: 'Not written yet.', es: 'Todavía sin escribir.' },
+  write: { en: 'Write it', es: 'Escribirlo' },
+  edit: { en: 'Edit', es: 'Editar' },
+  steps: { en: 'steps written', es: 'pasos escritos' },
+  print: { en: 'Print my study', es: 'Imprimir mi estudio' },
+  others: { en: 'Your studies', es: 'Tus estudios' },
+  newStudy: { en: 'Start another passage', es: 'Empezar otro pasaje' },
+  newHint: {
+    en: 'Finished one? The steps work on any passage. A new notebook starts empty; your other studies stay here.',
+    es: '¿Terminaste uno? Los pasos sirven para cualquier pasaje. Un cuaderno nuevo empieza vacío; tus otros estudios se quedan aquí.',
+  },
+  private: { en: 'Private to you. Facilitators and groups never see your notebook.', es: 'Privado. Ni facilitadores ni grupos ven tu cuaderno.' },
+  begin: { en: 'Begin with lesson 1', es: 'Empieza con la lección 1' },
+  passage: { en: 'Your passage', es: 'Tu pasaje' },
+};
+
+export default async function NotebookPage({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
+  const user = await requireMember('/study/notebook');
+  const lang = await getLang();
+  const db = await getDb();
+  const studies = await listStudies(db, user.id);
+  const asked = Number((await searchParams).s);
+  const study = (asked && (await getStudy(db, user.id, asked))) || studies[0] || null;
+  const entries = study ? await getEntries(db, user.id, study.id) : {};
+  const lessons = getLessons(lang);
+  const fields = allFields(lang);
+  const filledSteps = lessons.filter((l) => l.notebook.length && l.notebook.some((f) => entries[f.id]?.trim())).length;
+  const totalSteps = lessons.filter((l) => l.notebook.length).length;
+  const ref = study ? parseRefs(study.passage)[0] : null;
+  const verses = ref ? getPassage(ref, 80) : [];
+  const picker = (
+    <PassagePicker
+      suggestions={SUGGESTED_PASSAGES.map((p) => ({ ref: p.ref, title: pick(p.title, lang) }))}
+      labels={{ suggested: pick(C.suggested, lang), other: pick(C.other, lang), placeholder: pick(C.placeholder, lang), start: pick(C.start, lang), invalid: pick(C.invalid, lang), recommended: pick(C.recommended, lang) }}
+    />
+  );
+
+  return (
+    <div className="shell pb-16">
+      <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+        <PageHeader kicker={`${pick(C.course, lang)} · ${pick(C.yourNotebook, lang)}`} title={study ? study.passage : pick(N.title, lang)} dek={pick(N.dek, lang)} />
+        {study && (
+          <div className="glass-strong rise rise-2 no-print flex items-center gap-5 rounded-[24px] p-5 lg:w-[340px]">
+            <ProgressRing value={filledSteps} total={totalSteps} size={84} />
+            <div className="min-w-0">
+              <p className="kicker kicker-accent">{filledSteps} {pick(C.of, lang)} {totalSteps} {pick(N.steps, lang)}</p>
+              <p className="mt-2"><PrintButton label={pick(N.print, lang)} /></p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <p className="sans no-print mt-6 inline-flex items-center gap-2 text-[.82rem] text-[var(--faint)]"><Lock size={13} /> {pick(N.private, lang)}</p>
+
+      {!study ? (
+        <section className="glass-strong mt-8 !rounded-[26px] p-6 sm:p-8">
+          <h2 className="text-[1.4rem] font-medium">{pick(C.pickFirst, lang)}</h2>
+          <p className="mb-6 mt-2 max-w-[62ch] leading-relaxed text-[var(--ink-soft)]">{pick(C.pickWhy, lang)}</p>
+          {picker}
+          <p className="mt-6"><Link href="/study/1" className="sans inline-flex items-center gap-1.5 text-[.9rem] font-medium">{pick(N.begin, lang)} <ArrowRight size={14} /></Link></p>
+        </section>
+      ) : (
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0 space-y-6">
+            {verses.length > 0 && (
+              <PassageReader passages={[{ label: study.passage, verses }]} labels={{ title: pick(N.passage, lang), translation: 'World English Bible', readAll: pick(C.readAll, lang), fold: pick(C.fold, lang) }} />
+            )}
+            {(Object.keys(STUDY_PARTS) as StudyPart[]).map((part) => {
+              const inPart = lessons.filter((l) => l.part === part && l.notebook.length);
+              if (!inPart.length) return null;
+              return (
+                <section key={part} className="glass notebook-sheet !rounded-[24px] p-6 pl-12 sm:p-8 sm:pl-14" aria-labelledby={`nb-${part}`}>
+                  <p className="kicker kicker-accent">{STUDY_PARTS[part].badge} · {pick(STUDY_PARTS[part], lang)}</p>
+                  <h2 id={`nb-${part}`} className="sr-only">{pick(STUDY_PARTS[part], lang)}</h2>
+                  <div className="mt-4 space-y-8">
+                    {inPart.map((l) => (
+                      <div key={l.n} className="notebook-entry">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-2">
+                          <h3 className="text-[1.2rem] font-medium leading-snug">{l.step}</h3>
+                          <Link href={`/study/${l.n}#notebook`} className="sans no-print inline-flex items-center gap-1 text-[.8rem] font-medium">
+                            <PenLine size={13} /> {l.notebook.some((f) => entries[f.id]?.trim()) ? pick(N.edit, lang) : pick(N.write, lang)}
+                          </Link>
+                        </div>
+                        <dl className="mt-3 space-y-4">
+                          {fields.filter((f) => f.lesson.n === l.n).map((f) => (
+                            <div key={f.id}>
+                              <dt className="sans text-[.8rem] font-semibold text-[var(--ink-soft)]">{f.label}</dt>
+                              <dd className={`m-0 mt-1 text-[1rem] leading-relaxed ${entries[f.id]?.trim() ? `notebook-answer ${f.kind === 'outline' ? 'is-outline' : ''}` : 'italic text-[var(--faint)]'}`}>
+                                {entries[f.id]?.trim() || pick(N.empty, lang)}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+
+          <aside className="no-print space-y-4 lg:sticky lg:top-24 lg:self-start">
+            <section className="glass p-5" aria-labelledby="studies-h">
+              <h2 id="studies-h" className="kicker flex items-center gap-2"><NotebookPen size={13} /> {pick(N.others, lang)}</h2>
+              <StudySwitcher
+                currentId={study.id}
+                studies={studies.map((s) => ({ id: s.id, passage: s.passage, filled: s.filled }))}
+                labels={{ open: pick({ en: 'Open', es: 'Abrir' }, lang), current: pick({ en: 'Open now', es: 'Abierto' }, lang), remove: pick({ en: 'Delete', es: 'Borrar' }, lang), confirm: pick({ en: 'Delete this study for good?', es: '¿Borrar este estudio para siempre?' }, lang), yes: pick({ en: 'Delete', es: 'Borrar' }, lang), no: pick({ en: 'Keep', es: 'Conservar' }, lang), answer: pick({ en: 'answer', es: 'respuesta' }, lang), answers: pick({ en: 'answers', es: 'respuestas' }, lang) }}
+              />
+            </section>
+            <details className="glass group p-5">
+              <summary className="sans cursor-pointer list-none font-medium text-[var(--accent)]">{pick(N.newStudy, lang)}</summary>
+              <p className="sans mt-3 text-[.84rem] leading-snug text-[var(--ink-soft)]">{pick(N.newHint, lang)}</p>
+              <div className="mt-4">{picker}</div>
+            </details>
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}

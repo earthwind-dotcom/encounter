@@ -38,6 +38,7 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; r
   const links = [
     { href: '/questions', label: t('navQuestions', lang) },
     { href: '/course', label: t('navCourse', lang) },
+    { href: '/study', label: t('navStudy', lang) },
     { href: '/library', label: t('navLibrary', lang) },
     { href: '/about', label: t('navAbout', lang) },
   ];

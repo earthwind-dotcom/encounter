@@ -1,0 +1,197 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Check, Compass, Eye, GraduationCap, HeartHandshake, NotebookPen, Play, Search } from 'lucide-react';
+import { getLang } from '@/lib/lang';
+import { getCurrentUser } from '@/lib/session';
+import { completedKeys } from '@/lib/learner';
+import { getDb } from '@/lib/db';
+import { EXAMPLE_PASSAGE, getLessons, lessonKey, STUDY_PARTS, studyModules, type StudyPart } from '@/lib/study';
+import { currentStudy } from '@/lib/notebook';
+import { pick } from '@/lib/i18n';
+import { IconTile, PageHeader, ProgressRing } from '@/components/ui';
+import { JourneyTrack } from '@/components/lms/journey-track';
+import { JoinPanel, LockMark } from '@/components/member-gate';
+import { PhotoFrame } from '@/components/photo';
+import { PHOTOS } from '@/lib/photos';
+import { STUDY_COPY as C } from './copy';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return {
+    title: pick(C.course, lang),
+    description: pick(
+      { en: 'Fourteen lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: 'Catorce lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.' },
+      lang,
+    ),
+  };
+}
+
+const MOVES: { part: StudyPart; icon: React.ReactNode; line: Record<'en' | 'es', string> }[] = [
+  { part: 'observe', icon: <Eye size={18} />, line: { en: 'See what is actually on the page before deciding what it means.', es: 'Ver lo que de verdad está en la página antes de decidir qué significa.' } },
+  { part: 'investigate', icon: <Search size={18} />, line: { en: 'Kind of writing, structure, words, world: what the first readers knew.', es: 'Tipo de escrito, estructura, palabras, mundo: lo que sabían los primeros lectores.' } },
+  { part: 'interpret', icon: <Compass size={18} />, line: { en: 'Say the passage’s point in your own words, and show your reasons.', es: 'Decir el punto del pasaje con tus palabras, y mostrar tus razones.' } },
+  { part: 'reflect', icon: <HeartHandshake size={18} />, line: { en: 'Let it ask its questions of you: about God, and about your life.', es: 'Dejar que te haga sus preguntas: sobre Dios y sobre tu vida.' } },
+];
+
+export default async function StudyPage() {
+  const lang = await getLang();
+  const lessons = getLessons(lang);
+  const user = await getCurrentUser();
+  const [done, study] = await Promise.all([
+    user ? completedKeys(user.id) : Promise.resolve(new Set<string>()),
+    user ? currentStudy(await getDb(), user.id) : Promise.resolve(null),
+  ]);
+  const completed = lessons.filter((l) => done.has(lessonKey(l.n))).length;
+  const next = lessons.find((l) => !done.has(lessonKey(l.n))) ?? lessons[0];
+  const total = lessons.length;
+
+  return (
+    <div className="shell pb-16">
+      <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+        <PageHeader
+          kicker={pick({ en: 'A second course · Reading the Bible Well', es: 'Un segundo curso · Leer bien la Biblia' }, lang)}
+          title={pick({ en: 'Read it slowly. Read it whole. Let it read you.', es: 'Léela despacio. Léela entera. Deja que te lea.' }, lang)}
+          dek={pick(
+            {
+              en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. Fourteen lessons in four movements. Every lesson walks through ${EXAMPLE_PASSAGE} as a worked example, and you do the same step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
+              es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. Catorce lecciones en cuatro movimientos. Cada lección recorre Marcos 2:1–12 como ejemplo, y tú haces el mismo paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
+            },
+            lang,
+          )}
+        />
+        {next && (
+          <Link href={`/study/${next.n}`} className="glass-strong lift rise rise-2 flex items-center gap-5 rounded-[24px] p-5 text-[var(--ink)] lg:w-[360px]">
+            {user ? <ProgressRing value={completed} total={total} size={84} /> : <IconTile className="!h-14 !w-14 !rounded-2xl"><Play size={22} /></IconTile>}
+            <span className="min-w-0">
+              <span className="kicker kicker-accent">{user && completed > 0 ? pick({ en: 'Continue', es: 'Continúa' }, lang) : pick({ en: 'Begin', es: 'Empieza' }, lang)}</span>
+              <span className="mt-1 block text-[1.08rem] font-medium leading-snug">{pick(C.lesson, lang)} {next.n}: {next.title}</span>
+            </span>
+          </Link>
+        )}
+      </div>
+
+      <PhotoFrame photo={PHOTOS.study} position="50% 70%" className="rise rise-3 mt-12 h-[220px] !rounded-[32px] sm:h-[320px]" sizes="(min-width: 1280px) 1200px, 100vw" />
+      <section className="glass-strong rise rise-3 relative z-[3] mx-2 -mt-24 !rounded-[28px] p-6 sm:mx-8 sm:-mt-28 sm:p-8" aria-labelledby="moves-h">
+        <p className="kicker kicker-accent">{pick({ en: 'The method', es: 'El método' }, lang)}</p>
+        <h2 id="moves-h" className="mt-1.5 max-w-[36ch] text-[1.45rem] font-medium leading-tight">
+          {pick({ en: 'Four movements, always in this order. Each one keeps the next one honest.', es: 'Cuatro movimientos, siempre en este orden. Cada uno mantiene honesto al siguiente.' }, lang)}
+        </h2>
+        <ol className="mt-6 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {MOVES.map((m, i) => (
+            <li key={m.part} className="move-card relative rounded-[20px] border border-[var(--rule)] bg-[var(--glass-inner)] p-5">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">{m.icon}</span>
+                <span className="mono text-[.7rem] text-[var(--faint)]">0{i + 1}</span>
+              </div>
+              <h3 className="mt-4 text-[1.2rem] font-medium">{pick(STUDY_PARTS[m.part], lang)}</h3>
+              <p className="mt-1 text-[.95rem] leading-snug text-[var(--ink-soft)]">{pick(m.line, lang)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {!user && (
+        <JoinPanel
+          lang={lang}
+          next="/study/1"
+          className="mt-8"
+          title={pick({ en: 'Free, like the rest of Encounter. You just need an account.', es: 'Gratis, como todo Encounter. Solo necesitas una cuenta.' }, lang)}
+          body={pick({ en: 'The account keeps your place and your notebook, which only you can see. No mailing list.', es: 'La cuenta guarda dónde vas y tu cuaderno, que solo tú puedes ver. Sin listas de correo.' }, lang)}
+        />
+      )}
+
+      <section className="glass rise mt-8 p-6 sm:p-8" aria-labelledby="map-h">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="kicker kicker-accent">{pick({ en: 'The path', es: 'El camino' }, lang)}</p>
+            <h2 id="map-h" className="mt-1.5 text-[1.45rem] font-medium leading-tight">
+              {user ? `${completed} ${pick(C.of, lang)} ${total} ${pick(C.lessons, lang)} ${pick(C.done, lang)}` : `${total} ${pick(C.lessons, lang)}`}
+            </h2>
+          </div>
+        </div>
+        <JourneyTrack modules={studyModules(lang, done, lessons)} nextId={next ? lessonKey(next.n) : undefined} label={pick({ en: 'Course map', es: 'Mapa del curso' }, lang)} />
+      </section>
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="space-y-6">
+          {(Object.keys(STUDY_PARTS) as StudyPart[]).map((p) => {
+            const list = lessons.filter((l) => l.part === p);
+            if (!list.length) return null;
+            const partDone = list.filter((l) => done.has(lessonKey(l.n))).length;
+            return (
+              <section key={p} className="glass p-5 sm:p-7" aria-labelledby={`part-${p}`}>
+                <header className="flex flex-wrap items-start gap-4">
+                  <span className="sans grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[var(--gold)] text-[1.1rem] font-semibold text-[var(--on-accent)] shadow-[0_8px_20px_-8px_var(--accent-glow)]">{STUDY_PARTS[p].badge}</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="sans text-[.78rem] font-medium text-[var(--faint)]">{list.length} {list.length === 1 ? pick(C.lesson, lang).toLowerCase() : pick(C.lessons, lang)}</p>
+                    <h2 id={`part-${p}`} className="mt-0.5 text-[1.5rem] font-medium leading-tight">{pick(STUDY_PARTS[p], lang)}</h2>
+                    <p className="text-[.96rem] italic text-[var(--ink-soft)]">{pick(STUDY_PARTS[p].q, lang)}</p>
+                  </div>
+                  {user && <span className={`pill ${partDone === list.length ? 'pill-ok' : ''}`}>{partDone} / {list.length}</span>}
+                </header>
+                <ol className="relative mt-5 list-none p-0">
+                  {list.map((l, i) => {
+                    const isDone = done.has(lessonKey(l.n));
+                    return (
+                      <li key={l.n} className="relative">
+                        {i < list.length - 1 && <span aria-hidden="true" className="absolute bottom-[-6px] left-[27px] top-12 w-px bg-[var(--rule-strong)]" />}
+                        <Link href={`/study/${l.n}`} className="group grid grid-cols-[56px_1fr_auto] items-start gap-3 rounded-2xl py-3 pr-3 text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)]">
+                          <span className={`sans relative z-[1] mx-auto mt-0.5 grid h-9 w-9 place-items-center rounded-full border text-[.8rem] font-semibold ${isDone ? 'border-transparent bg-[var(--ok)] text-[var(--paper)]' : 'border-[var(--rule-strong)] bg-[var(--glass-strong)] text-[var(--accent)] group-hover:border-[var(--accent)]'}`}>
+                            {isDone ? <Check size={16} /> : String(l.n).padStart(2, '0')}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-[1.1rem] font-medium leading-snug group-hover:text-[var(--accent)]">{l.title}</span>
+                            <span className="mt-0.5 block text-[.92rem] italic leading-snug text-[var(--ink-soft)]">{l.question}</span>
+                            <span className="mono mt-1 block text-[.68rem] text-[var(--faint)]">{l.step} · {l.minutes} min{l.doTime ? ` + ${l.doTime}` : ''}</span>
+                          </span>
+                          <span className="pt-1">{!user && <LockMark label={pick({ en: 'Free account needed', es: 'Requiere cuenta gratis' }, lang)} />}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            );
+          })}
+        </div>
+
+        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <Link href={user ? '/study/notebook' : '/signup?next=/study/notebook'} className="glass-strong lift block rounded-[22px] p-5 text-[var(--ink)]">
+            <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} /> {pick(C.yourNotebook, lang)}</p>
+            <p className="mt-2 text-[1.15rem] font-medium leading-snug">{study ? study.passage : pick({ en: 'One passage, every step, in your words.', es: 'Un pasaje, cada paso, con tus palabras.' }, lang)}</p>
+            <p className="sans mt-1 text-[.84rem] text-[var(--ink-soft)]">
+              {study
+                ? `${study.filled} ${study.filled === 1 ? pick({ en: 'answer so far', es: 'respuesta hasta ahora' }, lang) : pick({ en: 'answers so far', es: 'respuestas hasta ahora' }, lang)}`
+                : pick({ en: 'By the end you have a full study you wrote yourself. Private to you.', es: 'Al final tienes un estudio completo escrito por ti. Privado.' }, lang)}
+            </p>
+          </Link>
+          <section className="glass p-5" aria-labelledby="who-h">
+            <h2 id="who-h" className="kicker">{pick({ en: 'Who it’s for', es: 'Para quién es' }, lang)}</h2>
+            <p className="mt-2 text-[.96rem] leading-relaxed text-[var(--ink-soft)]">
+              {pick(
+                {
+                  en: 'Anyone who has read a verse and wondered what it really meant. It fits well after The Course, and it works for someone who has never opened a Bible. Do it alone, or with a friend comparing notebooks.',
+                  es: 'Cualquiera que haya leído un versículo y se haya preguntado qué significaba de verdad. Encaja bien después de El curso, y sirve para quien nunca ha abierto una Biblia. Hazlo solo o con un amigo, comparando cuadernos.',
+                },
+                lang,
+              )}
+            </p>
+            <Link href="/course" className="sans mt-3 inline-block text-[.86rem] font-medium">{pick({ en: 'The Course', es: 'El curso' }, lang)} →</Link>
+          </section>
+          <section className="glass p-5" aria-labelledby="src-h">
+            <h2 id="src-h" className="kicker flex items-center gap-2"><GraduationCap size={13} /> {pick({ en: 'Where the method comes from', es: 'De dónde viene el método' }, lang)}</h2>
+            <p className="mt-2 text-[.9rem] leading-relaxed text-[var(--ink-soft)]">
+              {pick(
+                {
+                  en: 'The steps follow the inductive method as taught in Introduction to Biblical Languages and Exegesis at Life Pacific College (fall 2017). The lessons are written fresh, in plain words, for Encounter.',
+                  es: 'Los pasos siguen el método inductivo tal como se enseñó en Introducción a los idiomas bíblicos y la exégesis en Life Pacific College (otoño de 2017). Las lecciones están escritas de nuevo, en palabras sencillas, para Encounter.',
+                },
+                lang,
+              )}
+            </p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  );
+}
