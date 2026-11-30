@@ -8,7 +8,7 @@ import { PUBLIC_PATHWAY_SLUG } from './routes';
  * the course overview and Session 1, the Reading the Bible Well overview and Lesson 1, the
  * Library index and its section pages, "In plain words" (the pathway offer), and search.
  *
- * A free account opens the depth: Sessions 2 to 13, Lessons 2 to 14, the full Library articles,
+ * A free account opens the depth: Sessions 2 to 13, Lessons 2 to 19, the full Library articles,
  * "How the group version works" (the pathway pages, now under /facilitate/pathway), the study
  * notebook and the word-study tool, plus everything that saves (progress, notes, groups).
  * /account and the facilitator desk need a signed-in user as before; the desk and the

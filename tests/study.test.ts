@@ -27,8 +27,8 @@ const files = readdirSync(DIR).filter((f) => f.endsWith('.md'));
 const lessons = getLessons('en');
 
 describe('Reading the Bible Well: content', () => {
-  it('has fourteen lessons numbered in order, each in a known part', () => {
-    expect(lessons.map((l) => l.n)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
+  it('has nineteen lessons numbered in order, each in a known part', () => {
+    expect(lessons.map((l) => l.n)).toEqual(Array.from({ length: 19 }, (_, i) => i + 1));
     for (const l of lessons) expect(Object.keys(STUDY_PARTS), `lesson ${l.n}`).toContain(l.part);
   });
   it('keeps the four movements in order', () => {
@@ -75,8 +75,18 @@ describe('Reading the Bible Well: content', () => {
       for (const m of readFileSync(path.join(DIR, f), 'utf8').matchAll(/\]\((\/[^)\s#]*)/g)) expect(routes.has(m[1]), `${f} -> ${m[1]}`).toBe(true);
     }
   });
-  it('can show every suggested passage, and the worked example, from the WEB', () => {
-    for (const ref of ['Mark 2:1–12', ...SUGGESTED_PASSAGES.map((p) => p.ref)]) {
+  it('puts lessons 15 to 19 in Kinds of writing, each with its own worked passage', () => {
+    const kinds = lessons.filter((l) => l.part === 'kinds');
+    expect(kinds.map((l) => l.n)).toEqual([15, 16, 17, 18, 19]);
+    for (const l of kinds) {
+      expect(l.example, `lesson ${l.n}`).not.toBe('Mark 2:1–12');
+      expect(l.body, `lesson ${l.n}`).toMatch(/^## Worked example: /m);
+      expect(l.body, `lesson ${l.n}`).toMatch(/To go further:/);
+    }
+    for (const l of lessons.filter((x) => x.part !== 'kinds')) expect(l.example).toBe('Mark 2:1–12');
+  });
+  it('can show every suggested passage, and every worked example, from the WEB', () => {
+    for (const ref of [...new Set(lessons.map((l) => l.example)), ...SUGGESTED_PASSAGES.map((p) => p.ref)]) {
       const [r] = parseRefs(ref);
       expect(r, ref).toBeTruthy();
       expect(getPassage(r).length, ref).toBeGreaterThan(3);
