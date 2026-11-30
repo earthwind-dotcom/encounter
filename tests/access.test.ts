@@ -24,6 +24,7 @@ describe('the account gate', () => {
     expect(gateFor('/facilitate/pathway/stage0')).toEqual({ kind: 'pathway', slug: 'stage0' });
     expect(gateFor('/facilitate/pathway/overview')?.kind).toBe('pathway');
     expect(gateFor('/facilitate/gospel-plainly')?.kind).toBe('members');
+    expect(gateFor('/facilitate/group-kit')?.kind).toBe('members');
   });
 
   it('lets members open everything', () => {

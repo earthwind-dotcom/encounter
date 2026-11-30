@@ -6,7 +6,7 @@ import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { BookHeart, Footprints, Inbox, Route, ShieldCheck, Sunrise, Users, UsersRound } from 'lucide-react';
+import { BookHeart, Footprints, Inbox, Route, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
 
@@ -24,6 +24,7 @@ const COPY = {
   course: { en: 'Course', es: 'Curso', pt: 'Curso' },
   groups: { en: 'Groups →', es: 'Grupos →', pt: 'Grupos →' },
   guide: { en: 'Guide', es: 'Guía', pt: 'Guia' },
+  kit: { en: 'The group night kit →', es: 'Kit para la noche de grupo →', pt: 'Kit da noite de grupo →' },
   gospel: { en: 'The Gospel, Plainly →', es: 'El evangelio, en claro →', pt: 'O evangelho, com clareza →' },
   noMessages: { en: 'No messages yet.', es: 'Todavía no hay mensajes.', pt: 'Ainda não há mensagens.' },
   general: { en: 'general', es: 'general', pt: 'geral' },
@@ -94,7 +95,7 @@ export default async function Facilitate() {
         <Stat label={c('sayReady')} value={counts.ready} icon={<Sunrise size={19} />} />
         <Stat label={c('sayFollowing')} value={counts.following} icon={<Footprints size={19} />} />
       </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Link href="/facilitate/groups" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><Users size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('course')}</span><span className="block font-medium">{c('groups')}</span></span>
@@ -103,7 +104,11 @@ export default async function Facilitate() {
           <IconTile><BookHeart size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{c('gospel')}</span></span>
         </Link>
-        <Link href="/facilitate/pathway/overview" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)] sm:col-span-2 lg:col-span-1">
+        <Link href="/facilitate/group-kit" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
+          <IconTile><Sofa size={19} /></IconTile>
+          <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{c('kit')}</span></span>
+        </Link>
+        <Link href="/facilitate/pathway/overview" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><Route size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{pick(GROUP_VERSION, lang)} →</span></span>
         </Link>
