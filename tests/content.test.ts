@@ -22,7 +22,7 @@ const routes = new Set<string>([
   ...questions.map((q) => `/questions/${q.slug}`),
   ...sessions.map((s) => `/course/${s.n}`),
   ...lib.encounter.articles.map((a) => pathwayHref(a.slug)),
-  '/facilitate', '/facilitate/gospel-plainly', '/study', '/study/words',
+  '/facilitate', '/facilitate/gospel-plainly', '/facilitate/group-kit', '/practices/lament', '/practices/read-mark', '/study', '/study/words',
   ...['reflections', 'roots', 'provenance', 'wonder'].flatMap((s) => [`/library/${s}`, ...lib[s].articles.map((a) => `/library/${s}/${a.slug}`)]),
   ...lib.colophon.articles.map((a) => `/about/${a.slug}`),
 ]);
