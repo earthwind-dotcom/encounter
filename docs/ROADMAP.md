@@ -127,7 +127,8 @@ The platform's worth is its content.
   provider; see Phase 5) and a weekly practice card.
 - **Practices tracker**: the course's weekly practices (silence, examen, lectio) as a simple
   daily check-in, the habit loop YouVersion does well, pointed at Jesus. *Done 2026-11-27: "I did it
-  today" on each session, a four-week calendar and streak on Your path.*
+  today" on each session, a four-week calendar and streak on Your path. 2026-11-30: a standalone
+  practices library at `/practices` uses the same check-in.*
 - **Passage reader**: open the session's primary text inline. *Done 2026-11-27 with the World
   English Bible (public domain), `content/bible/web`. Spanish still reads the English text.*
 - **Search** across questions, sessions and library. *Done 2026-09-28 (`/search`).*
@@ -158,6 +159,33 @@ as the example; the reader works a passage of their own in a private **study not
 `src/lib/notebook.ts`) that autosaves per field and compiles into one printable study at
 `/study/notebook`. Content in `content/study/lesson-NN.md`, fields in frontmatter, checked by
 `tests/study.test.ts`. English only until reviewed; Spanish (`lesson-NN.es.md`) after.
+
+### From Life Pacific: the coursework plan (2026-11-30)
+
+Irwin's B.A. (Worship Arts and Media, Biblical Studies minor, Life Pacific, 2017 to 2021) was read
+course by course: 58 folders, 127 ideas raised. The plan page is
+https://claude.ai/artifact/2YdGdRbLpZiEsP8Tj7s7LE; the ideas log is `docs/LPU-IDEAS.md`. Ranked builds:
+
+1. **Practices library** (`/practices`): eight practices to try before believing anything, with
+   check-ins. From the formation, worship design and creative arts courses. *Started 2026-11-30, PR #22.*
+2. **Reading the Bible Well, part two: kinds of writing**: five lessons worked on the passages Irwin
+   was graded on (Exodus 20, 2 Samuel 11, Luke 15, Jonah 2, Romans 6). From BIBL 230B and Romans.
+3. **Group-night kit** for facilitators: gather, word, table, sending; roles and timings; a leader's
+   honesty briefing; a room-and-sound checklist; a lament night. From Worship Theology and Design,
+   the internship and Worship Tech.
+4. **Word families** inside word study: *dikaios* (righteous, just, justified), *sarx* (flesh),
+   *splanchnizomai* (compassion). From the DIKAIOSYNE project, the Galatians 5 paper, the Luke 15 study.
+5. **Hard Questions, wave one**: Can I be angry at God? What if I pray and nothing happens? Is the
+   Trinity just Greek philosophy? Does God sort people into us and them?
+6. **Honor and shame primer**, a companion to Sessions 4 and 7.
+7. **Session talks and audio**: a media standard and a first recording.
+8. **Waiting on Irwin's call** (his papers and the theology above differ; he picks): a Holy Spirit
+   session, a pastoral companion to the suffering answer, "Why would a loving God need a sacrifice?",
+   "Isn't Christianity anti-women?", and his own story.
+
+Kept out: personal and family disclosures in the coursework, the abortion paper (weak sources), the
+claim that sin causes most mental illness, gendered-roles material, and the church-history paper
+(date errors).
 
 ### Phase 4: Guided conversation (AI, carefully)
 
