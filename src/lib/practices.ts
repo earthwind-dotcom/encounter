@@ -1,0 +1,78 @@
+import 'server-only';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { cache } from 'react';
+import matter from 'gray-matter';
+import type { Lang } from './i18n';
+
+/**
+ * Practices: small things to try before believing anything, the "Try This" series from the
+ * editorial backlog. Each card says what the practice is, why people do it, how, what usually
+ * goes wrong, and ends on an open door. Drawn from the spiritual-formation, worship-design and
+ * creative-arts courses Irwin took at Life Pacific (2017 to 2021), written fresh for Encounter.
+ *
+ * content/practices/<slug>.md, with <slug>.<lang>.md beside it once translated. Public: no
+ * account needed to read; "I did it today" needs one and writes to practice_log as practice:<slug>.
+ */
+const DIR = path.join(process.cwd(), 'content', 'practices');
+
+export const PRACTICE_KINDS = {
+  words: { en: 'With words', es: 'Con palabras', pt: 'Com palavras' },
+  body: { en: 'With your breath', es: 'Con la respiración', pt: 'Com a respiração' },
+  quiet: { en: 'In quiet', es: 'En silencio', pt: 'Em silêncio' },
+  rest: { en: 'By resting', es: 'Descansando', pt: 'Descansando' },
+  hands: { en: 'With your hands', es: 'Con las manos', pt: 'Com as mãos' },
+  people: { en: 'With someone', es: 'Con alguien', pt: 'Com alguém' },
+  reading: { en: 'By reading', es: 'Leyendo', pt: 'Lendo' },
+} as const;
+export type PracticeKind = keyof typeof PRACTICE_KINDS;
+
+export interface Practice {
+  slug: string;
+  order: number;
+  kind: PracticeKind;
+  title: string;
+  short: string;
+  time: string;
+  passage: string;
+  sources: string[];
+  related: { href: string; label: string }[];
+  body: string;
+  lang: Lang;
+  translated: boolean;
+}
+
+export const practiceKey = (slug: string) => `practice:${slug}`;
+
+function read(file: string, slug: string, lang: Lang, translated: boolean): Practice {
+  const { data, content } = matter(readFileSync(file, 'utf8'));
+  return {
+    slug,
+    order: Number(data.order ?? 99),
+    kind: (data.kind in PRACTICE_KINDS ? data.kind : 'quiet') as PracticeKind,
+    title: String(data.title),
+    short: String(data.short ?? '').trim(),
+    time: String(data.time ?? ''),
+    passage: String(data.passage ?? ''),
+    sources: (data.sources ?? []) as string[],
+    related: (data.related ?? []) as { href: string; label: string }[],
+    body: content.trim(),
+    lang,
+    translated,
+  };
+}
+
+/** Practices in the reader's language where a translation exists, English otherwise. */
+export const getPractices = cache((lang: Lang = 'en'): Practice[] => {
+  if (!existsSync(DIR)) return [];
+  return readdirSync(DIR)
+    .filter((f) => /^[a-z0-9-]+\.md$/.test(f))
+    .map((f) => {
+      const slug = f.replace(/\.md$/, '');
+      const localized = path.join(DIR, `${slug}.${lang}.md`);
+      return lang !== 'en' && existsSync(localized) ? read(localized, slug, lang, true) : read(path.join(DIR, f), slug, 'en', lang === 'en');
+    })
+    .sort((a, b) => a.order - b.order);
+});
+
+export const getPractice = (slug: string, lang: Lang = 'en') => getPractices(lang).find((p) => p.slug === slug) ?? null;

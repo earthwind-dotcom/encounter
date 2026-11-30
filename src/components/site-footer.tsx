@@ -10,6 +10,7 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
         ['/questions', t('navQuestions', lang)],
         ['/course', t('navCourse', lang)],
         ['/study', pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)],
+        ['/practices', pick({ en: 'Practices', es: 'Prácticas', pt: 'Práticas' }, lang)],
         ['/library', t('navLibrary', lang)],
         ['/search', t('search', lang)],
       ],
