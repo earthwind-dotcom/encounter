@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { requireFacilitator, requireMember } from '@/lib/session';
+import { getFacilitatorDoc } from '@/lib/content';
+import { getLang } from '@/lib/lang';
+import { pick, t } from '@/lib/i18n';
+import { PageHeader } from '@/components/ui';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return { title: pick({ en: 'The group night kit (facilitators)', es: 'Kit para la noche de grupo (facilitadores)', pt: 'Kit da noite de grupo (facilitadores)' }, lang), robots: { index: false } };
+}
+
+/** How a small team runs one Encounter group night: shape, roles, room, honesty briefing, other nights. */
+export default async function GroupKit() {
+  await requireMember('/facilitate/group-kit');
+  await requireFacilitator();
+  const lang = await getLang();
+  const doc = getFacilitatorDoc('group-kit', lang);
+  if (!doc) notFound();
+  return (
+    <div className="shell" lang={doc.lang}>
+      <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={pick({ en: 'Guide', es: 'Guía', pt: 'Guia' }, lang)} title={doc.title} />
+      <div className="paper rise rise-1 mt-10 rounded-surface p-6 sm:p-10">
+        <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} />
+      </div>
+    </div>
+  );
+}
