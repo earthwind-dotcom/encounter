@@ -4,6 +4,7 @@ import { GROUP_VERSION } from './access';
 import { pathwayHref, PUBLIC_PATHWAY_SLUG } from './routes';
 import { getLessons } from './study';
 import { getPractices } from './practices';
+import { getFamilies } from './word-families';
 import { pick, type Lang } from './i18n';
 
 /**
@@ -71,6 +72,9 @@ function corpus(lang: Lang): Doc[] {
   }
   for (const p of getPractices(lang)) {
     docs.push({ href: `/practices/${p.slug}`, section: pick({ en: 'Practices', es: 'Prácticas', pt: 'Práticas' }, lang), title: p.title, text: strip(labelsAsText(`${p.short} ${p.passage} ${p.body}`, p.lang)), weight: 2 });
+  }
+  for (const f of getFamilies(lang)) {
+    docs.push({ href: `/study/families/${f.slug}`, section: pick({ en: 'Word families', es: 'Familias de palabras', pt: 'Famílias de palavras' }, lang), title: f.title, text: strip(labelsAsText(`${f.short} ${f.body}`, f.lang)), weight: 2 });
   }
   const lib = getLibrary();
   for (const key of Object.keys(LIBRARY_SECTIONS) as LibraryKey[]) {

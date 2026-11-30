@@ -1,0 +1,148 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowRight, BookMarked, GraduationCap, Languages, MessageCircle } from 'lucide-react';
+import { Marked } from 'marked';
+import { getLang } from '@/lib/lang';
+import { renderMarkdown } from '@/lib/content';
+import { pick, t } from '@/lib/i18n';
+import { withToc } from '@/lib/toc';
+import { marginLabels } from '@/lib/annotate';
+import { canOpen } from '@/lib/access';
+import { getCurrentUser } from '@/lib/session';
+import { familyWords, getFamilies, getFamily, markedVerse } from '@/lib/word-families';
+import { IconTile, PageHeader } from '@/components/ui';
+import { ReadingProgress } from '@/components/reading';
+import { FreeAccountTag } from '@/components/member-gate';
+import { F } from '../copy';
+
+const inline = new Marked();
+
+export function generateStaticParams() {
+  return getFamilies('en').map((f) => ({ slug: f.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const f = getFamily((await params).slug);
+  return f ? { title: f.title, description: f.short, openGraph: { title: f.title, description: f.short, type: 'article' } } : {};
+}
+
+/** Split a verse into plain and marked runs. */
+function runs(text: string, marks: [number, number][]) {
+  const out: { s: string; on: boolean }[] = [];
+  let at = 0;
+  for (const [a, b] of marks) {
+    if (a < at) continue;
+    if (a > at) out.push({ s: text.slice(at, a), on: false });
+    out.push({ s: text.slice(a, b), on: true });
+    at = b;
+  }
+  if (at < text.length) out.push({ s: text.slice(at), on: false });
+  return out;
+}
+
+export default async function FamilyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const lang = await getLang();
+  const f = getFamily(slug, lang);
+  if (!f) notFound();
+  const all = getFamilies(lang);
+  const next = all[(all.findIndex((x) => x.slug === slug) + 1) % all.length];
+  const user = await getCurrentUser();
+  const words = familyWords(f);
+  const verses = f.verses.map(markedVerse).filter((v) => v !== null);
+  const { html } = withToc(renderMarkdown(f.body, lang));
+  const count = (n: number) => pick(F.usedIn, lang).replace('{n}', String(n));
+
+  return (
+    <article className="shell pt-8" lang={f.lang}>
+      <ReadingProgress />
+      <PageHeader crumb={{ href: '/study/families', label: pick(F.name, lang) }} kicker={words.slice(0, 3).map((w) => w.entry.translit).join(' · ')} title={f.title} className="!pt-6 [&_h1]:max-w-[24ch]">
+        {!f.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+      </PageHeader>
+
+      <div className="annotated mt-10">
+        <div className="annot-main">
+          <p className="lede-answer rise rise-1">{f.short}</p>
+
+          <section className="rise rise-2 mt-10" aria-labelledby="words">
+            <h2 id="words" className="margin-kicker flex items-center gap-2"><Languages size={13} aria-hidden="true" /> {pick(F.words, lang)}</h2>
+            <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+              {words.map((w) => (
+                <li key={w.strong} className="paper !rounded-control p-4">
+                  <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="text-heading leading-tight text-[var(--accent-ink)]" lang={w.entry.lang === 'hebrew' ? 'he' : 'grc'} dir={w.entry.lang === 'hebrew' ? 'rtl' : undefined}>{w.entry.lemma}</span>
+                    <span className="italic text-[var(--ink-soft)]">{w.entry.translit}</span>
+                  </p>
+                  <p className="sans m-0 mt-2 text-small leading-snug text-[var(--ink)]">{w.note}</p>
+                  <p className="mono m-0 mt-2 text-micro text-[var(--faint)]">{w.strong} · {count(w.entry.verses)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {verses.length > 0 && (
+            <section className="mt-12" aria-labelledby="verses">
+              <h2 id="verses" className="margin-kicker flex items-center gap-2"><BookMarked size={13} aria-hidden="true" /> {pick(F.verses, lang)}</h2>
+              <p className="sans -mt-1 mb-3 text-micro text-[var(--faint)]">{pick(F.bsb, lang)}</p>
+              <ul className="ruled m-0 list-none p-0" lang="en">
+                {verses.map((v) => (
+                  <li key={v.ref} className="ruled-row grid gap-x-5 gap-y-1 py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+                    <span className="sans pt-1 text-small font-medium text-[var(--ink)]">{v.ref}</span>
+                    <span className="min-w-0">
+                      <span className="block text-ui leading-relaxed">
+                        {runs(v.text, v.marks).map((r, k) => (r.on ? <mark key={k} className="family-mark">{r.s}</mark> : <span key={k}>{r.s}</span>))}
+                      </span>
+                      <Link href={v.studyHref} className="sans mt-1.5 inline-flex items-center gap-1.5 text-small text-[var(--accent-ink)]">
+                        {pick(F.open, lang)} <ArrowRight size={13} aria-hidden="true" />
+                        {!canOpen(v.studyHref, !!user) && <> <FreeAccountTag lang={lang} /></>}
+                      </Link>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <div className="reading-sheet mt-12">
+            <div className="prose" dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+          </div>
+
+          {f.sources.length > 0 && (
+            <section className="mt-14" aria-labelledby="sources">
+              <h2 id="sources" className="margin-kicker flex items-center gap-2"><BookMarked size={13} aria-hidden="true" /> {pick(F.sources, lang)}</h2>
+              <ul className="sources-list">
+                {f.sources.map((r, k) => <li key={k} dangerouslySetInnerHTML={{ __html: inline.parseInline(r) as string }} />)}
+              </ul>
+              <p className="sans mt-4 text-micro text-[var(--faint)]">
+                {pick(F.credit, lang)} <a href="https://www.STEPBible.org" rel="noopener">STEP Bible</a>.
+              </p>
+            </section>
+          )}
+
+          <nav aria-label={pick({ en: 'Keep going', es: 'Sigue', pt: 'Continue' }, lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
+            <div className="space-y-5">
+              {next && next.slug !== slug && (
+                <Link href={`/study/families/${next.slug}`} className="group block text-[var(--ink)]">
+                  <span className="margin-kicker block">{pick(F.next, lang)}</span>
+                  <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{next.title}</span>
+                  <ArrowRight size={16} aria-hidden="true" className="mt-2 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
+                </Link>
+              )}
+            </div>
+            <div className="space-y-4">
+              <Link href="/study/8" className="sans group flex items-center gap-3 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+                <IconTile className="!h-9 !w-9"><GraduationCap size={16} /></IconTile>
+                <span>{pick(F.lesson, lang)}{!canOpen('/study/8', !!user) && <> <FreeAccountTag lang={lang} /></>}</span>
+              </Link>
+              <Link href="/talk" className="sans group flex items-center gap-3 border-t border-[var(--rule)] pt-4 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+                <IconTile className="!h-9 !w-9"><MessageCircle size={16} /></IconTile>
+                {t('navTalk', lang)}
+              </Link>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </article>
+  );
+}

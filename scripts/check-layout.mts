@@ -13,7 +13,7 @@ import { chromium, type Page } from 'playwright';
 const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:layout runs against a local server only, not ${BASE}`);
 
-const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/pathway/offer', '/study', '/practices', '/practices/lament', '/library', '/about', '/about/what', '/talk', '/signup', '/signin', '/forgot', '/privacy', '/does-not-exist'];
+const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/pathway/offer', '/study', '/practices', '/practices/lament', '/study/families', '/study/families/compassion', '/study/families/righteous', '/library', '/about', '/about/what', '/talk', '/signup', '/signin', '/forgot', '/privacy', '/does-not-exist'];
 const MEMBER = ['/', '/account', '/questions/bible-changed', '/course/1', '/facilitate/gospel-plainly', '/facilitate/group-kit', '/facilitate/pathway/overview', '/study', '/study/3', '/study/8', '/practices/read-mark', '/study/notebook', '/study/words?ref=Psalm%2023', '/library/reflections', '/library/reflections/meek', '/library/roots', '/facilitate', '/search?q=forgive'];
 const WIDTHS = [320, 390];
 

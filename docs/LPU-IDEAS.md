@@ -13,15 +13,15 @@ appears. Personal and family material in the coursework stays out unless Irwin s
 Status: `idea` → `planned` → `building` → `shipped` · `waits` means it waits on one of Irwin's
 decisions · `parked` has a reason.
 
-## Decisions that are Irwin's (open)
+## Decisions that are Irwin's (D1 to D4 decided 2026-11-30, D5 open)
 
 | | Topic | His papers | House line now | Recommendation |
 |---|---|---|---|---|
-| D1 | Holy Spirit | Theology III (2020): Spirit baptism usually a separate later event; tongues common but not the only sign; gifts continue. 2021 final: being drawn into the Acts 2 story, no tongues language. | Silent | Describe the views with labels; one house line: the Spirit is God present with you now |
-| D2 | Suffering | Theo 1 (2019): God allows evil; "all calamities and good things come from the Lord" | The Bible protests suffering more than it explains it; God walks into the pain | Keep the house line; the paper's honesty as one Debated strand |
-| D3 | Why Jesus died | 2017 to 2020: perfect sacrifice, Day of Atonement, wrath as holiness | Session 10: many pictures, one event | Keep many pictures; give sacrifice its full weight inside them |
-| D4 | Women in ministry | 1 Timothy 2 project (2018): Paul's limit was local and situational | Silent | Both readings as Debated; his as Our read only if he chooses |
-| D5 | His story | Conversion story in three courses; spoken word "Hope" (with Jessica) | Stories only with permission | Library piece he edits; Hope as audio if Jessica agrees |
+| D1 | Holy Spirit | Theology III (2020): Spirit baptism usually a separate later event; tongues common but not the only sign; gifts continue. 2021 final: being drawn into the Acts 2 story, no tongues language. | Silent | **Decided:** describe the views with labels; one house line: the Spirit is God present with you now |
+| D2 | Suffering | Theo 1 (2019): God allows evil; "all calamities and good things come from the Lord" | The Bible protests suffering more than it explains it; God walks into the pain | **Decided:** keep the house line; the paper's view named as one Christians hold |
+| D3 | Why Jesus died | 2017 to 2020: perfect sacrifice, Day of Atonement, wrath as holiness | Session 10: many pictures, one event | **Decided:** keep many pictures; give sacrifice its full weight inside them |
+| D4 | Women in ministry | 1 Timothy 2 project (2018): Paul's limit was local and situational | Silent | **Decided:** his situational reading as *our read*, the other reading described fairly |
+| D5 | His story | Conversion story in three courses; spoken word "Hope" (with Jessica) | Stories only with permission | Open. Library piece he edits; Hope as audio if Jessica agrees |
 
 ## Log
 
@@ -38,9 +38,21 @@ decisions · `parked` has a reason.
     prayer, silence and walk-back).
   - `idea` A printable practice card (one side, phone-photo friendly), the "saveable image" the
     content-types note asks for.
-- **planned** Reading the Bible Well part two (kinds of writing), from BIBL 230B and Romans.
-  Romans 6 replaces 1 Timothy 2 as the letter example so nothing waits on D4.
-- **planned** Group-night kit, word families, Hard Questions wave one, honor and shame primer.
+- **shipped (PR #24)** Reading the Bible Well part two (kinds of writing), lessons 15 to 19, from
+  BIBL 230B and Romans. Romans 6 replaces 1 Timothy 2 as the letter example so nothing waits on D4.
+  Jonah 2 corrected from his paper's "lament" to a thanksgiving song that remembers a lament.
+  - `idea` Spanish and Portuguese bodies for lessons 15 to 19 (titles are done).
+  - `idea` A sixth kind: prophecy (Amos 5 or Isaiah 40), and a seventh: apocalyptic (Revelation 4-5).
+  - `idea` Link lesson 17 to the compassion word family once both are live.
+- **building (PR #25)** Group-night kit at /facilitate/group-kit. The lament night and read-Mark
+  night from the practices log went in.
+  - `idea` A printable one-page run sheet for the night (timings and roles), print stylesheet only.
+  - `idea` Open the kit to members, not just facilitators, so a host can read it before asking.
+- **building (PR #26)** Word families: compassion, flesh, righteous and justified, at /study/families.
+  - `idea` In the tap-a-word panel, a "word family" link when the tapped word has a page.
+  - `idea` More families: *agapē*/*phileō* (with care: the usual sermon contrast is weak),
+    *hesed* (loving kindness), *shalom*, *pistis* (faith, trust, allegiance).
+- **planned** Hard Questions wave one, honor and shame primer, session talks and audio.
 - **waits** Holy Spirit session (D1), suffering companion (D2), sacrifice question (D3),
   anti-women question (D4), Irwin's story and "Hope" (D5).
 

@@ -55,6 +55,19 @@ The goal is faith that lasts, which means faith grounded in the right center.
 - **Community is part of it.** A decision without people, practice and follow-up leads nowhere.
   Stage 3 exists for that.
 
+Decided by Irwin on 2026-11-30, where his Life Pacific papers and this section could differ
+(`docs/LPU-IDEAS.md`, D1 to D4):
+
+- **The Holy Spirit:** describe the Pentecostal, charismatic and cessationist readings fairly,
+  labelled Debated. The one house line is that the Spirit is God present with you now.
+- **Suffering:** the Bible protests suffering more than it explains it, and God walks into the
+  pain. "God allows it for a reason" is named as a view many Christians hold, not as ours.
+- **Why Jesus died:** many pictures, one event (Session 10). Sacrifice gets its full weight
+  among them; no picture is ranked above the others.
+- **Women in ministry:** our read is that Paul's limit in 1 Timothy 2 addressed a local situation
+  in Ephesus and is not a universal ban. Stated as *our read*, with the other reading described
+  fairly and its strongest case given.
+
 Research base, used and cited: N. T. Wright, Dale Allison, E. P. Sanders, John Meier, Richard
 Bauckham, Craig Keener, Larry Hurtado, Peter Enns, the BibleProject, and the strongest skeptical
 voices (Bart Ehrman) presented fairly. Every source is listed on the page that uses it.
@@ -167,14 +180,16 @@ course by course: 58 folders, 127 ideas raised. The plan page is
 https://claude.ai/artifact/2YdGdRbLpZiEsP8Tj7s7LE; the ideas log is `docs/LPU-IDEAS.md`. Ranked builds:
 
 1. **Practices library** (`/practices`): eight practices to try before believing anything, with
-   check-ins. From the formation, worship design and creative arts courses. *Started 2026-11-30, PR #22.*
+   check-ins. From the formation, worship design and creative arts courses. *Shipped 2026-11-30, PR #22.*
 2. **Reading the Bible Well, part two: kinds of writing**: five lessons worked on the passages Irwin
    was graded on (Exodus 20, 2 Samuel 11, Luke 15, Jonah 2, Romans 6). From BIBL 230B and Romans.
+   *Shipped 2026-11-30, PR #24.*
 3. **Group-night kit** for facilitators: gather, word, table, sending; roles and timings; a leader's
    honesty briefing; a room-and-sound checklist; a lament night. From Worship Theology and Design,
-   the internship and Worship Tech.
+   the internship and Worship Tech. *PR #25.*
 4. **Word families** inside word study: *dikaios* (righteous, just, justified), *sarx* (flesh),
    *splanchnizomai* (compassion). From the DIKAIOSYNE project, the Galatians 5 paper, the Luke 15 study.
+   *PR #26, at /study/families.*
 5. **Hard Questions, wave one**: Can I be angry at God? What if I pray and nothing happens? Is the
    Trinity just Greek philosophy? Does God sort people into us and them?
 6. **Honor and shame primer**, a companion to Sessions 4 and 7.

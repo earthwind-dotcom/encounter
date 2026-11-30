@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getLibrary, getQuestions, LIBRARY_SECTIONS } from '@/lib/content';
 import { getPractices } from '@/lib/practices';
+import { getFamilies } from '@/lib/word-families';
 
 const BASE = process.env.SITE_URL ?? (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : 'http://localhost:3000');
 
@@ -11,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/', '/questions', '/course', '/course/1', '/study', '/study/1', '/library', '/talk', '/privacy', '/course/pathway/offer',
     '/practices',
     ...getPractices('en').map((p) => `/practices/${p.slug}`),
+    '/study/families',
+    ...getFamilies('en').map((f) => `/study/families/${f.slug}`),
     ...getQuestions('en').map((q) => `/questions/${q.slug}`),
     ...Object.keys(LIBRARY_SECTIONS).map((k) => `/library/${k}`),
     ...lib.colophon.articles.map((a) => `/about/${a.slug}`),
