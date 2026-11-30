@@ -13,15 +13,15 @@ appears. Personal and family material in the coursework stays out unless Irwin s
 Status: `idea` → `planned` → `building` → `shipped` · `waits` means it waits on one of Irwin's
 decisions · `parked` has a reason.
 
-## Decisions that are Irwin's (open)
+## Decisions that are Irwin's (D1 to D4 decided 2026-11-30, D5 open)
 
 | | Topic | His papers | House line now | Recommendation |
 |---|---|---|---|---|
-| D1 | Holy Spirit | Theology III (2020): Spirit baptism usually a separate later event; tongues common but not the only sign; gifts continue. 2021 final: being drawn into the Acts 2 story, no tongues language. | Silent | Describe the views with labels; one house line: the Spirit is God present with you now |
-| D2 | Suffering | Theo 1 (2019): God allows evil; "all calamities and good things come from the Lord" | The Bible protests suffering more than it explains it; God walks into the pain | Keep the house line; the paper's honesty as one Debated strand |
-| D3 | Why Jesus died | 2017 to 2020: perfect sacrifice, Day of Atonement, wrath as holiness | Session 10: many pictures, one event | Keep many pictures; give sacrifice its full weight inside them |
-| D4 | Women in ministry | 1 Timothy 2 project (2018): Paul's limit was local and situational | Silent | Both readings as Debated; his as Our read only if he chooses |
-| D5 | His story | Conversion story in three courses; spoken word "Hope" (with Jessica) | Stories only with permission | Library piece he edits; Hope as audio if Jessica agrees |
+| D1 | Holy Spirit | Theology III (2020): Spirit baptism usually a separate later event; tongues common but not the only sign; gifts continue. 2021 final: being drawn into the Acts 2 story, no tongues language. | Silent | **Decided:** describe the views with labels; one house line: the Spirit is God present with you now |
+| D2 | Suffering | Theo 1 (2019): God allows evil; "all calamities and good things come from the Lord" | The Bible protests suffering more than it explains it; God walks into the pain | **Decided:** keep the house line; the paper's view named as one Christians hold |
+| D3 | Why Jesus died | 2017 to 2020: perfect sacrifice, Day of Atonement, wrath as holiness | Session 10: many pictures, one event | **Decided:** keep many pictures; give sacrifice its full weight inside them |
+| D4 | Women in ministry | 1 Timothy 2 project (2018): Paul's limit was local and situational | Silent | **Decided:** his situational reading as *our read*, the other reading described fairly |
+| D5 | His story | Conversion story in three courses; spoken word "Hope" (with Jessica) | Stories only with permission | Open. Library piece he edits; Hope as audio if Jessica agrees |
 
 ## Log
 

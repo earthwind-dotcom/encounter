@@ -55,6 +55,19 @@ The goal is faith that lasts, which means faith grounded in the right center.
 - **Community is part of it.** A decision without people, practice and follow-up leads nowhere.
   Stage 3 exists for that.
 
+Decided by Irwin on 2026-11-30, where his Life Pacific papers and this section could differ
+(`docs/LPU-IDEAS.md`, D1 to D4):
+
+- **The Holy Spirit:** describe the Pentecostal, charismatic and cessationist readings fairly,
+  labelled Debated. The one house line is that the Spirit is God present with you now.
+- **Suffering:** the Bible protests suffering more than it explains it, and God walks into the
+  pain. "God allows it for a reason" is named as a view many Christians hold, not as ours.
+- **Why Jesus died:** many pictures, one event (Session 10). Sacrifice gets its full weight
+  among them; no picture is ranked above the others.
+- **Women in ministry:** our read is that Paul's limit in 1 Timothy 2 addressed a local situation
+  in Ephesus and is not a universal ban. Stated as *our read*, with the other reading described
+  fairly and its strongest case given.
+
 Research base, used and cited: N. T. Wright, Dale Allison, E. P. Sanders, John Meier, Richard
 Bauckham, Craig Keener, Larry Hurtado, Peter Enns, the BibleProject, and the strongest skeptical
 voices (Bart Ehrman) presented fairly. Every source is listed on the page that uses it.
