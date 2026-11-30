@@ -21,7 +21,7 @@ decisions · `parked` has a reason.
 | D2 | Suffering | Theo 1 (2019): God allows evil; "all calamities and good things come from the Lord" | The Bible protests suffering more than it explains it; God walks into the pain | **Decided:** keep the house line; the paper's view named as one Christians hold |
 | D3 | Why Jesus died | 2017 to 2020: perfect sacrifice, Day of Atonement, wrath as holiness | Session 10: many pictures, one event | **Decided:** keep many pictures; give sacrifice its full weight inside them |
 | D4 | Women in ministry | 1 Timothy 2 project (2018): Paul's limit was local and situational | Silent | **Decided:** his situational reading as *our read*, the other reading described fairly |
-| D5 | His story | Conversion story in three courses; spoken word "Hope" (with Jessica) | Stories only with permission | Open. Library piece he edits; Hope as audio if Jessica agrees |
+| D5 | His story | Conversion story in three courses; spoken word "Hope" (with Jessica) | Stories only with permission | "Hope" is out (Irwin, 2026-11-30). His own story: asked, open. |
 
 ## Log
 
@@ -54,7 +54,7 @@ decisions · `parked` has a reason.
     *hesed* (loving kindness), *shalom*, *pistis* (faith, trust, allegiance).
 - **planned** Hard Questions wave one, honor and shame primer, session talks and audio.
 - **waits** Holy Spirit session (D1), suffering companion (D2), sacrifice question (D3),
-  anti-women question (D4), Irwin's story and "Hope" (D5).
+  anti-women question (D4), Irwin's story (D5; "Hope" is out).
 
 ## Every idea raised, by source (from the four year reports)
 
@@ -126,7 +126,8 @@ decisions · `parked` has a reason.
 - `parked` Listening night across the centuries. Public-domain recordings only; later.
 - `idea` Irwin's photography as authentic imagery (check people in frames). Digital Media Tools.
 - `idea` Audience segments and channels for Encounter. Music Business.
-- `waits` Irwin's story and "Hope". D5.
+- `waits` Irwin's story. D5.
+- `out` The "Hope" spoken word (Irwin, 2026-11-30).
 
 ### Kept out
 - Personal and family disclosures (Marriage and Family, Discipleship, Interpersonal Communication).
