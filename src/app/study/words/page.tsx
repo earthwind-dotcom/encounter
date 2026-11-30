@@ -34,6 +34,9 @@ const W = {
     es: 'La lección 8 recorre un estudio de palabra paso a paso: encuentra la palabra, ve su rango, léela en uso y luego decide qué significa aquí. La herramienta busca; decidir te toca a ti.',
     pt: 'A lição 8 percorre um estudo de palavra passo a passo: encontre a palavra, veja sua faixa, leia-a em uso e depois decida o que ela significa aqui. A ferramenta busca; decidir cabe a você.',
   },
+  families: { en: 'Word families', es: 'Familias de palabras', pt: 'Famílias de palavras' },
+  familiesBody: { en: 'Three short pages on words English splits up or flattens: compassion, flesh, and righteous and justified.', es: 'Tres páginas breves sobre palabras que el inglés separa o aplana: compasión, carne, y justo y justificado.', pt: 'Três páginas curtas sobre palavras que o inglês separa ou achata: compaixão, carne, e justo e justificado.' },
+  familiesLink: { en: 'Read the word families', es: 'Leer las familias de palabras', pt: 'Ler as famílias de palavras' },
   lesson: { en: 'Lesson 8: Study one word properly', es: 'Lección 8: Estudia bien una palabra', pt: 'Lição 8: Estude bem uma palavra' },
   notebook: { en: 'Saved words go into your notebook’s word study, for', es: 'Las palabras guardadas van al estudio de palabra de tu cuaderno, para', pt: 'As palavras salvas vão para o estudo de palavras do seu caderno, para' },
 };
@@ -90,6 +93,11 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
             <p className="kicker">{pick(W.method, lang)}</p>
             <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.methodBody, lang)}</p>
             <Link href="/study/8" className="sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
+          </section>
+          <section className="paper p-5">
+            <p className="kicker">{pick(W.families, lang)}</p>
+            <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.familiesBody, lang)}</p>
+            <Link href="/study/families" className="sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.familiesLink, lang)} <ArrowRight size={14} /></Link>
           </section>
           {study && (
             <Link href="/study/notebook" className="paper lift flex items-center gap-3 rounded-surface p-4 text-[var(--ink)]">

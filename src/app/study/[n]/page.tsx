@@ -9,7 +9,7 @@ import { withLocks } from '@/lib/access';
 import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { completedKeys, noteVisit } from '@/lib/learner';
 import { getDb } from '@/lib/db';
-import { EXAMPLE_PASSAGE, getLesson, getLessons, lessonKey, STUDY_PARTS, studyModules } from '@/lib/study';
+import { getLesson, getLessons, lessonKey, STUDY_PARTS, studyModules } from '@/lib/study';
 import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';

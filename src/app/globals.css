@@ -701,6 +701,7 @@ kbd {
 .ws-uses li { padding: .6rem .75rem; border-radius: var(--radius-sm); background: var(--glass-inner-2); }
 .ws-uses li.ws-use-here { box-shadow: 0 0 0 1px var(--accent) inset; }
 .ws-uses mark { background: color-mix(in srgb, var(--gold) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 .1em; }
+.family-mark { background: color-mix(in srgb, var(--gold) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 .1em; font-weight: 500; }
 @media print { .ws-panel { display: none !important; } .ws-word { text-decoration: none; } }
 
 /* iOS zooms into any text field under 16px; keep every field at 16px on phones and tablets.
