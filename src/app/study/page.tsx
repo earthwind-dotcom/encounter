@@ -50,13 +50,13 @@ export default async function StudyPage() {
     <div className="shell pb-16">
       <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
         <PageHeader
-          kicker={pick({ en: 'A 14-lesson course · Reading the Bible Well', es: 'Un curso de 14 lecciones · Leer bien la Biblia', pt: 'Um curso de 14 lições · Ler bem a Bíblia' }, lang)}
+          kicker={pick({ en: `A ${total}-lesson course · Reading the Bible Well`, es: `Un curso de ${total} lecciones · Leer bien la Biblia`, pt: `Um curso de ${total} lições · Ler bem a Bíblia` }, lang)}
           title={pick({ en: 'Read it slowly. Read it whole. Let it read you.', es: 'Léela despacio. Léela entera. Deja que te lea.', pt: 'Leia devagar. Leia inteira. Deixe que ela leia você.' }, lang)}
           dek={pick(
             {
-              en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. Fourteen lessons in four steps. Every lesson walks through ${EXAMPLE_PASSAGE} as a worked example, and you do the same step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
-              es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. Catorce lecciones en cuatro pasos. Cada lección recorre Marcos 2:1–12 como ejemplo, y tú haces el mismo paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
-              pt: `Como ler qualquer passagem da Bíblia nos termos dela, como leitores cuidadosos fazem há séculos. Catorze lições em quatro passos. Cada lição percorre Marcos 2:1–12 como exemplo, e você faz o mesmo passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
+              en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. Fourteen lessons in four steps walk through ${EXAMPLE_PASSAGE} as a worked example, then five more read a law, a story, a parable, a poem and a letter, and you do each step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
+              es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. Catorce lecciones en cuatro pasos recorren Marcos 2:1–12 como ejemplo, y cinco más leen una ley, una historia, una parábola, un poema y una carta, y tú haces cada paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
+              pt: `Como ler qualquer passagem da Bíblia nos termos dela, como leitores cuidadosos fazem há séculos. Catorze lições em quatro passos percorrem Marcos 2:1–12 como exemplo, e mais cinco leem uma lei, uma história, uma parábola, um poema e uma carta, e você faz cada passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
             },
             lang,
           )}
@@ -106,7 +106,7 @@ export default async function StudyPage() {
           next="/study/2"
           className="mt-8"
           title={pick({ en: 'Free, like the rest of Encounter. You just need an account.', es: 'Gratis, como todo Encounter. Solo necesitas una cuenta.', pt: 'Grátis, como todo o Encounter. Você só precisa de uma conta.' }, lang)}
-          body={pick({ en: 'Lesson 1 is open to anyone, so start there. The account opens the other thirteen and keeps your place and your notebook, which only you can see. No mailing list.', es: 'La lección 1 está abierta para todos, así que empieza ahí. La cuenta abre las otras trece y guarda dónde vas y tu cuaderno, que solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos, então comece por ela. A conta abre as outras treze e guarda onde você está e seu caderno, que só você vê. Sem lista de e-mails.' }, lang)}
+          body={pick({ en: 'Lesson 1 is open to anyone, so start there. The account opens every other lesson and keeps your place and your notebook, which only you can see. No mailing list.', es: 'La lección 1 está abierta para todos, así que empieza ahí. La cuenta abre todas las demás y guarda dónde vas y tu cuaderno, que solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos, então comece por ela. A conta abre todas as outras e guarda onde você está e seu caderno, que só você vê. Sem lista de e-mails.' }, lang)}
         />
       )}
 

@@ -8,12 +8,14 @@ import { pick, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
 
 /**
- * Reading the Bible Well: the course on reading the Bible for yourself. It teaches the inductive method (observe,
+ * Reading the Bible Well: the course on reading the Bible for yourself. Part one (lessons 1 to 14) teaches the inductive method (observe,
  * investigate, interpret, reflect) in plain words, with one worked example carried through every
  * lesson (Mark 2:1–12) while the reader works their own passage in the notebook.
  *
  * Built on the method taught in Introduction to Biblical Languages and Exegesis at Life Pacific
- * College (fall 2017). The lessons are written fresh for Encounter; none of that course's text
+ * College (fall 2017). Part two (lessons 15 to 19, "Kinds of writing") carries the method into law, story,
+ * parable, poetry and letters, worked on the passages of Irwin's BIBL 230B and Romans projects (2018, 2020).
+ * The lessons are written fresh for Encounter; none of those courses' text
  * is reproduced.
  *
  * content/study/lesson-NN.md, with <lang> beside it (lesson-NN.es.md) once translated.
@@ -34,6 +36,8 @@ export const STUDY_PARTS = {
   investigate: { badge: '2', en: 'Investigate', es: 'Investigar', pt: 'Investigar', q: { en: 'What would the first readers have heard?', es: '¿Qué habrían oído los primeros lectores?', pt: 'O que os primeiros leitores teriam ouvido?' } },
   interpret: { badge: '3', en: 'Interpret', es: 'Interpretar', pt: 'Interpretar', q: { en: 'What is it saying, as a whole?', es: '¿Qué está diciendo, en conjunto?', pt: 'O que ela está dizendo, como um todo?' } },
   reflect: { badge: '4', en: 'Reflect', es: 'Reflexionar', pt: 'Refletir', q: { en: 'What does it ask of me?', es: '¿Qué me pide a mí?', pt: 'O que ela pede de mim?' } },
+  // Part two (2026-11-30): the method carried into five kinds of writing, from the BIBL 230B and Romans projects.
+  kinds: { badge: '5', en: 'Kinds of writing', es: 'Tipos de escrito', pt: 'Tipos de texto', q: { en: 'How do you read a law, a story, a parable, a poem, a letter?', es: '¿Cómo se lee una ley, una historia, una parábola, un poema, una carta?', pt: 'Como se lê uma lei, uma história, uma parábola, um poema, uma carta?' } },
 } as const;
 export type StudyPart = keyof typeof STUDY_PARTS;
 
@@ -57,6 +61,11 @@ const LESSON_META: Record<number, Partial<Record<Lang, Meta>>> = {
   11: { es: { title: 'Compara tu trabajo con el de los expertos', question: 'Ahora que hiciste tu propia lectura, ¿qué ven los especialistas?', step: 'Lo que dicen los expertos (comentarios)', doTime: '60 a 90 min' }, pt: { title: 'Compare seu trabalho com o dos especialistas', question: 'Agora que você fez sua própria leitura, o que os especialistas veem?', step: 'O que dizem os especialistas (comentários)', doTime: '60 a 90 min' } },
   12: { es: { title: '¿Qué está diciendo?', question: '¿Puedes decir el punto del pasaje en una frase y mostrar tus pruebas?', step: 'El punto del pasaje', doTime: '60 a 120 min' }, pt: { title: 'O que ela está dizendo?', question: 'Você consegue dizer o ponto da passagem numa frase e mostrar suas evidências?', step: 'O ponto da passagem', doTime: '60 a 120 min' } },
   13: { es: { title: 'Lo que muestra sobre Dios y sobre la gente', question: 'Debajo de la historia concreta, ¿qué afirma este pasaje que es verdad?', step: 'Lo que afirma', doTime: '45 min' }, pt: { title: 'O que ela mostra sobre Deus e sobre as pessoas', question: 'Por baixo da história concreta, o que esta passagem afirma ser verdade?', step: 'O que ela afirma', doTime: '45 min' } },
+  15: { es: { title: 'Leer una ley: primero el rescate, después las reglas', question: '¿Por qué alguien leería reglas antiguas como una buena noticia?', step: 'Leer la ley', doTime: '45 min' }, pt: { title: 'Ler uma lei: primeiro o resgate, depois as regras', question: 'Por que alguém leria regras antigas como uma boa notícia?', step: 'Ler a lei', doTime: '45 min' } },
+  16: { es: { title: 'Leer una historia: el narrador casi nunca lo dice en voz alta', question: 'Si el autor no te dice qué pensar, ¿cómo lo sabes?', step: 'Leer una historia', doTime: '60 min' }, pt: { title: 'Ler uma história: o narrador quase nunca diz em voz alta', question: 'Se o autor não diz o que pensar, como você sabe?', step: 'Ler uma história', doTime: '60 min' } },
+  17: { es: { title: 'Leer una parábola: averigua a quién se la contó', question: '¿A quién le hablaba Jesús cuando contó esta historia?', step: 'Leer una parábola', doTime: '45 min' }, pt: { title: 'Ler uma parábola: descubra para quem foi contada', question: 'Com quem Jesus estava falando quando contou esta história?', step: 'Ler uma parábola', doTime: '45 min' } },
+  18: { es: { title: 'Leer un poema: versos que hacen eco', question: '¿Qué pasa si lees una oración tan despacio que la puedes oír?', step: 'Leer poesía', doTime: '45 min' }, pt: { title: 'Ler um poema: versos que ecoam', question: 'O que acontece se você ler uma oração devagar o bastante para ouvi-la?', step: 'Ler poesia', doTime: '45 min' } },
+  19: { es: { title: 'Leer una carta: ¿qué pregunta está respondiendo?', question: 'Estás leyendo el correo de otra persona. ¿Qué preguntaban?', step: 'Leer una carta', doTime: '60 min' }, pt: { title: 'Ler uma carta: que pergunta ela está respondendo?', question: 'Você está lendo a correspondência de outra pessoa. O que eles perguntavam?', step: 'Ler uma carta', doTime: '60 min' } },
   14: { es: { title: 'Deja que te lea', question: 'Ya leíste el pasaje. ¿Qué pasa si dejas que te haga sus preguntas?', step: 'Vivirlo', doTime: '45 min' }, pt: { title: 'Deixe que ela leia você', question: 'Você leu a passagem. O que acontece se deixar que ela faça perguntas a você?', step: 'Vivê-la', doTime: '45 min' } },
 };
 
@@ -70,6 +79,8 @@ export interface Lesson {
   /** Rough time to do the notebook step on your own passage. */
   doTime: string;
   notebook: NotebookField[];
+  /** The worked example's passage when it isn't Mark 2:1–12 (part two works a new passage per lesson). */
+  example: string;
   body: string;
   minutes: number;
   translated: boolean;
@@ -88,6 +99,7 @@ function readLesson(file: string, translated: boolean): Lesson {
     step: String(data.step ?? ''),
     doTime: String(data.doTime ?? ''),
     notebook: ((data.notebook ?? []) as NotebookField[]).map((f) => ({ ...f, kind: (f.kind ?? 'long') as FieldKind })),
+    example: String(data.example ?? EXAMPLE_PASSAGE),
     body: content.trim(),
     minutes: readingMinutes(content),
     translated,

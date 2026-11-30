@@ -64,8 +64,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   if (l.notebook.length) toc.push({ id: 'notebook', text: pick(C.yourNotebook, lang) });
 
   const passages = [
-    readerPassage(EXAMPLE_PASSAGE, `${EXAMPLE_PASSAGE} · ${pick(C.example, lang)}`),
-    study && study.passage !== EXAMPLE_PASSAGE ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`) : null,
+    readerPassage(l.example, `${l.example} · ${pick(C.example, lang)}`),
+    study && study.passage !== l.example ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`) : null,
   ].filter((p) => p !== null);
 
   return (
@@ -124,7 +124,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
                 lang={lang}
                 next={`/study/${n}`}
                 title={`${pick(C.lesson, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
-                body={pick({ en: 'Lesson 1 is open to anyone. A free account opens the other thirteen and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre las otras trece y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre as outras treze e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
+                body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
               />
               <p className="sans text-center text-small text-[var(--ink-soft)]">
                 <Link href="/study/1">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
