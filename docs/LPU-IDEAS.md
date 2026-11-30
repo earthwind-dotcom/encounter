@@ -38,9 +38,21 @@ decisions · `parked` has a reason.
     prayer, silence and walk-back).
   - `idea` A printable practice card (one side, phone-photo friendly), the "saveable image" the
     content-types note asks for.
-- **planned** Reading the Bible Well part two (kinds of writing), from BIBL 230B and Romans.
-  Romans 6 replaces 1 Timothy 2 as the letter example so nothing waits on D4.
-- **planned** Group-night kit, word families, Hard Questions wave one, honor and shame primer.
+- **shipped (PR #24)** Reading the Bible Well part two (kinds of writing), lessons 15 to 19, from
+  BIBL 230B and Romans. Romans 6 replaces 1 Timothy 2 as the letter example so nothing waits on D4.
+  Jonah 2 corrected from his paper's "lament" to a thanksgiving song that remembers a lament.
+  - `idea` Spanish and Portuguese bodies for lessons 15 to 19 (titles are done).
+  - `idea` A sixth kind: prophecy (Amos 5 or Isaiah 40), and a seventh: apocalyptic (Revelation 4-5).
+  - `idea` Link lesson 17 to the compassion word family once both are live.
+- **building (PR #25)** Group-night kit at /facilitate/group-kit. The lament night and read-Mark
+  night from the practices log went in.
+  - `idea` A printable one-page run sheet for the night (timings and roles), print stylesheet only.
+  - `idea` Open the kit to members, not just facilitators, so a host can read it before asking.
+- **building (PR #26)** Word families: compassion, flesh, righteous and justified, at /study/families.
+  - `idea` In the tap-a-word panel, a "word family" link when the tapped word has a page.
+  - `idea` More families: *agapē*/*phileō* (with care: the usual sermon contrast is weak),
+    *hesed* (loving kindness), *shalom*, *pistis* (faith, trust, allegiance).
+- **planned** Hard Questions wave one, honor and shame primer, session talks and audio.
 - **waits** Holy Spirit session (D1), suffering companion (D2), sacrifice question (D3),
   anti-women question (D4), Irwin's story and "Hope" (D5).
 
