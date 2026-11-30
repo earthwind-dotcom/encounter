@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
-import { t, type Lang } from '@/lib/i18n';
+import { pick, t, type Lang } from '@/lib/i18n';
 import { LangSwitch } from './lang-switch';
 import { SettingsMenu, ThemeChoice, type SettingsLabels } from './settings-menu';
 import { NavLinks } from './nav-links';
@@ -53,7 +53,8 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; e
     { href: '/study/words', label: t('wordStudy', lang), keywords: 'word study greek hebrew strongs strong\'s lexicon original griego hebreo grego hebraico palabras palavras' },
     { href: '/study/notebook', label: t('notebook', lang), keywords: 'notebook notes journal cuaderno notas caderno anotações' },
   ];
-  const paletteLinks = [...links, ...tools, about, talk, account, ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
+  const practices = { href: '/practices', label: pick({ en: 'Practices', es: 'Prácticas', pt: 'Práticas' }, lang) };
+  const paletteLinks = [...links, practices, ...tools, about, talk, account, ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
   const settings: SettingsLabels = {
     settings: t('settings', lang),
     theme: t('theme', lang),

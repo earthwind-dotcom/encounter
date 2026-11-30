@@ -66,7 +66,7 @@ describe('confidence labels', () => {
   // bracketed lowercase token (`claim [strong majority]`) in the imported Library. Each must open
   // with one of the five (or the vault's "my read"); "[one major view]" and friends fail here.
   const CANON = /^(consensus|strong majority|debated|my read|our read|rejected)\b/i;
-  const mdDirs = ['content/course', 'content/study', 'content/questions', 'content/about'];
+  const mdDirs = ['content/course', 'content/study', 'content/questions', 'content/about', 'content/practices'];
   it('uses only the five labels in course, study, question and About Markdown', () => {
     for (const dir of mdDirs) {
       for (const f of readdirSync(path.join(ROOT, dir)).filter((x) => x.endsWith('.md'))) {
