@@ -83,8 +83,8 @@ decisions · `parked` has a reason.
 - `idea` Same events, different tellings: Sermon on the Mount and Sermon on the Plain as a worked
   example for the "contradictions" answer. Synoptics.
 - `parked` Gospel parallels reader. Needs open parallel data (Aland's synopsis is copyrighted).
-- `planned` "Is the Trinity just Greek philosophy?" Theo 1.
-- `planned` "Does God sort people into us and them?" (image of God). Theo 1.
+- `shipped` "Is the Trinity just Greek philosophy?" Theo 1.
+- `shipped` "Does God sort people into us and them?" (image of God). Theo 1.
 - `idea` "Does God change? Do my prayers matter?" Theo 1.
 - `idea` How Christians came to say "one essence, three persons". Theo 1, HIST 105A.
 - `idea` The Kalam argument in three plain steps, honest that it gets you a creator, not yet Jesus. Christian Worldview.
@@ -103,7 +103,7 @@ decisions · `parked` has a reason.
 - `idea` "What the mall teaches you to love" (after James K. A. Smith). Discipleship.
 - `idea` A rule of life worksheet for groups. Discipleship.
 - `idea` "I tried religion and my habits didn't change." Discipleship.
-- `planned` "What if I pray and nothing happens?" Spiritual Gifts.
+- `shipped` "What if I pray and nothing happens?" Spiritual Gifts.
 - `idea` What marriage was for: three eras. Marriage and Family (verify the source article first).
 - `idea` Head, heart and hands self-check for group members. MIN 130B.
 - `idea` Trust before conversation: how to invite a friend. ICST 115C.
@@ -117,7 +117,7 @@ decisions · `parked` has a reason.
 - `shipped` Lament and silence practices. Creative Arts, Worship Theology and Design.
 - `shipped` Praying with your hands (visual prayer). Creative Arts.
 - `idea` "Prophetic art" encouragement exchange in a group. Creative Arts.
-- `planned` "Can I be angry at God?" Creative Arts, BIBL 113B.
+- `shipped` "Can I be angry at God?" Creative Arts, BIBL 113B.
 - `idea` "Is it okay to enjoy art that curses or is dark?" Ethics and Aesthetics.
 - `idea` Case-study discussion format for groups. Ethics and Aesthetics.
 - `idea` Why worship songs say strange things (poetry, not literal). Worship Theology and Design.

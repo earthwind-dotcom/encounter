@@ -97,7 +97,12 @@ export function search(query: string, lang: Lang, limit = 30): Hit[] {
   if (terms.length === 0) return [];
   let docs = cache.get(lang);
   if (!docs) {
-    docs = corpus(lang).map((doc) => ({ doc, ftitle: fold(doc.title), ftext: fold(doc.text) }));
+    // A tool's keywords are what people call it, so they count as its title: "greek" should
+    // find the word-study tool before a Hard Question that happens to say Greek in its title.
+    docs = corpus(lang).map((doc) => {
+      const tool = TOOLS.some((t) => t.href === doc.href);
+      return { doc, ftitle: fold(tool ? `${doc.title} ${doc.text}` : doc.title), ftext: fold(doc.text) };
+    });
     cache.set(lang, docs);
   }
   const hits: Hit[] = [];
