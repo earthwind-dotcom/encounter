@@ -51,7 +51,7 @@ export function gateFor(href: string): Locked | null {
   if ((m = path.match(/^\/course\/pathway\/([^/]+)$/))) return PUBLIC_PATHWAY.has(m[1]) ? null : { kind: 'pathway', slug: m[1] };
   // How the group version works: member reading, with the facilitators.
   if ((m = path.match(/^\/facilitate\/pathway\/([^/]+)$/))) return { kind: 'pathway', slug: m[1] };
-  if (path === '/course/gospel-plainly' || path === '/facilitate/gospel-plainly' || path === '/facilitate/group-kit') return { kind: 'members', path };
+  if (path === '/course/gospel-plainly' || path === '/facilitate/gospel-plainly' || path === '/facilitate/group-kit' || path === '/facilitate/group-kit/run-sheet') return { kind: 'members', path };
   return null;
 }
 

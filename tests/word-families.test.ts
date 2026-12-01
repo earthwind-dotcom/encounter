@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { familyWords, getFamilies, markedVerse } from '@/lib/word-families';
+import { familyOf, familyWords, getFamilies, markedVerse } from '@/lib/word-families';
 import { gateFor } from '@/lib/access';
 import { getLessons } from '@/lib/study';
 
@@ -50,5 +50,12 @@ describe('word families', () => {
   it('is open to anyone', () => {
     expect(gateFor('/study/families')).toBeNull();
     for (const f of families) expect(gateFor(`/study/families/${f.slug}`)).toBeNull();
+  });
+});
+
+describe('word families: tap-a-word link', () => {
+  it('finds the family a word belongs to, and nothing for a word outside every family', () => {
+    expect(familyOf('G4697')).toBe('compassion');
+    expect(familyOf('G2316')).toBeNull();
   });
 });

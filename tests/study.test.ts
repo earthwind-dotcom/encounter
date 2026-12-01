@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createTestDb, type Db } from '@/lib/db';
 import { createUser } from '@/lib/auth';
 import { getLessons, STUDY_PARTS } from '@/lib/study';
+import { getFamilies } from '@/lib/word-families';
 import { getPassage, parseRefs } from '@/lib/bible';
 import {
   currentStudy,
@@ -70,7 +71,7 @@ describe('Reading the Bible Well: content', () => {
     expect(lessons.at(-1)!.body).toMatch(/## Where this leaves you/);
   });
   it('links only to pages that exist', () => {
-    const routes = new Set(['/course', '/talk', '/study', '/study/words', '/questions', '/library', ...lessons.map((l) => `/study/${l.n}`)]);
+    const routes = new Set(['/course', '/talk', '/study', '/study/words', '/questions', '/library', '/study/families', ...getFamilies().map((f) => `/study/families/${f.slug}`), ...lessons.map((l) => `/study/${l.n}`)]);
     for (const f of files) {
       for (const m of readFileSync(path.join(DIR, f), 'utf8').matchAll(/\]\((\/[^)\s#]*)/g)) expect(routes.has(m[1]), `${f} -> ${m[1]}`).toBe(true);
     }

@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { BookOpen, Check, ChevronDown, Languages, Loader2, NotebookPen, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronDown, Languages, Loader2, NotebookPen, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { appendNotebookEntry } from '@/app/actions';
 import { NOTEBOOK_APPEND, type NotebookAppend } from '@/components/notebook/notebook-fields';
@@ -32,6 +32,7 @@ export interface WordReaderLabels {
   original: string;
   meaning: string;
   fullEntry: string;
+  family: string;
   shorter: string;
   /** Templates: {n} is replaced with the count, {book} with the book's name. */
   inPassage: string;
@@ -59,7 +60,7 @@ const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(pr
 
 interface Entry { strong: string; lang: 'greek' | 'hebrew'; lemma: string; translit: string; gloss: string; senses?: string[]; def: string; verses: number }
 interface Use { label: string; book: string; chapter: number; verse: number; text: string; marks: [number, number][] }
-interface Lookup { entry: Entry; total: number; all: number; uses: Use[]; offset: number }
+interface Lookup { entry: Entry; total: number; all: number; uses: Use[]; offset: number; family?: string | null }
 
 interface Pick { verse: number; seg: number }
 
@@ -513,6 +514,12 @@ function WordBody({
               <strong className="font-semibold">{formatGloss(data.entry.gloss, data.entry.senses)}</strong>
             </p>
           </section>
+
+          {data.family && (
+            <a href={`/study/families/${data.family}`} className="sans inline-flex min-h-10 items-center gap-1.5 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
+              {labels.family} <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          )}
 
           {/* 3. Save, and how often it comes up here. */}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
