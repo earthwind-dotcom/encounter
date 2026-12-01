@@ -71,9 +71,9 @@ describe('practices', () => {
     for (const p of practices) expect(gateFor(`/practices/${p.slug}`), p.slug).toBeNull();
   });
 
-  it('checks in under its own key, and falls back to English', () => {
+  it('checks in under its own key, and has every practice in Spanish and Portuguese', () => {
     expect(practiceKey('lament')).toBe('practice:lament');
-    expect(getPractice('lament', 'es')?.translated).toBe(false);
+    for (const lang of ['es', 'pt'] as const) for (const p of practices) expect(getPractice(p.slug, lang)?.translated, `${lang} ${p.slug}`).toBe(true);
     expect(getPractice('nope')).toBeNull();
   });
 });

@@ -112,7 +112,7 @@ decisions · `parked` has a reason.
 
 ### Worship, arts and media courses
 - `planned` Group-night kit (four-part night, roles, runsheet, transparency briefing). Worship Theology and Design, Internship.
-- `planned` Room-and-sound checklist; media standard for talks. Worship Tech, Internship.
+- `shipped` Room-and-sound checklist (group kit); media standard for talks (docs/MEDIA.md, Session 1 script ready to record). Worship Tech, Internship.
 - `idea` Every inspiring clip ends with a next step. Worship Tech.
 - `shipped` Lament and silence practices. Creative Arts, Worship Theology and Design.
 - `shipped` Praying with your hands (visual prayer). Creative Arts.
