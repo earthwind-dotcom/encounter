@@ -74,7 +74,7 @@ decisions · `parked` has a reason.
 - `idea` Seven Hebrew words for doing wrong, as a Roots piece. Pentateuch (cite, don't copy, the dictionary article).
 - `idea` Exodus as a treaty (Late Bronze Age treaty form). Pentateuch.
 - `idea` Hammurabi and Exodus: law as a king's order or a rescuer's gift. ICST 131C.
-- `planned` Honor and shame primer. ICST 131C, Synoptics.
+- `shipped` Honor and shame primer (Hard Question, linked from Sessions 4 and 7). ICST 131C, Synoptics.
 - `idea` "Jesus is Lord, Caesar is not": the imperial cult. ICST 131C.
 - `idea` Counterfeit wonders in the Roman world (careful: keep the source's actual claim). ICST 131C.
 - `idea` Peter rebukes Jesus (Mark 8): the follower who got it wrong. Synoptics.
