@@ -168,7 +168,7 @@ describe('Reading the Bible Well in Spanish and Portuguese', () => {
         expect(l.title, `${lang} ${l.n}`).not.toBe(e.title);
         expect(l.question, `${lang} ${l.n}`).not.toBe(e.question);
         expect(l.step, `${lang} ${l.n}`).not.toBe(e.step);
-        expect(l.translated, `${lang} ${l.n}`).toBe(false);
+        expect(l.translated, `${lang} ${l.n}`).toBe(l.n >= 15); // part two is translated; part one not yet
       }
     }
   });
