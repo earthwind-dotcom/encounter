@@ -192,7 +192,7 @@ https://claude.ai/artifact/2YdGdRbLpZiEsP8Tj7s7LE; the ideas log is `docs/LPU-ID
    *PR #26, at /study/families.*
 5. **Hard Questions, wave one**: Can I be angry at God? What if I pray and nothing happens? Is the
    Trinity just Greek philosophy? Does God sort people into us and them?
-6. **Honor and shame primer**, a companion to Sessions 4 and 7.
+6. **Honor and shame primer**, a companion to Sessions 4 and 7. *Shipped 2026-11-30 as a Hard Question.*
 7. **Session talks and audio**: a media standard and a first recording.
 8. **Waiting on Irwin's call** (his papers and the theology above differ; he picks): a Holy Spirit
    session, a pastoral companion to the suffering answer, "Why would a loving God need a sacrifice?",
