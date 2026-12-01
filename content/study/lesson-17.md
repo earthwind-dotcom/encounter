@@ -76,7 +76,8 @@ elders and stoned (Deuteronomy 21:18-21). This father runs to him instead. *[our
 older man running in public would have been shocking in itself. *[debated]*
 
 The word for "moved with compassion" is *splanchnizomai*: literally, felt in the gut. Luke uses it for
-Jesus seeing a widow at her son's funeral (7:13) and for the Samaritan seeing the beaten man (10:33).
+Jesus seeing a widow at her son's funeral (7:13) and for the Samaritan seeing the beaten man (10:33). All
+twelve uses are gathered in one place: [Moved in the gut](/study/families/compassion).
 
 **The real ending.** Then there's a third character. The older brother, who never left, hears the
 party and "was angry and would not go in" (15:28). He has a speech too: "these many years I have

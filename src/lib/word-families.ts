@@ -61,6 +61,9 @@ export const getFamilies = cache((lang: Lang = 'en'): WordFamily[] => {
 
 export const getFamily = (slug: string, lang: Lang = 'en') => getFamilies(lang).find((f) => f.slug === slug) ?? null;
 
+/** The family a word belongs to (by Strong's number), so the tap-a-word panel can point to it. */
+export const familyOf = (strong: string): string | null => getFamilies('en').find((f) => f.words.some((w) => w.strong === strong))?.slug ?? null;
+
 /** A family word with its dictionary entry (lemma, transliteration, how many verses use it). */
 export const familyWords = (f: WordFamily): (FamilyWord & { entry: LexiconEntry })[] =>
   f.words.flatMap((w) => {

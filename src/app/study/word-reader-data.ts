@@ -24,6 +24,7 @@ const L = {
   close: { en: 'Close', es: 'Cerrar', pt: 'Fechar' },
   original: { en: 'The original word', es: 'La palabra original', pt: 'A palavra original' },
   meaning: { en: 'Range of meaning', es: 'Rango de significado', pt: 'Faixa de significado' },
+  family: { en: 'See its word family', es: 'Ver su familia de palabras', pt: 'Ver sua família de palavras' },
   fullEntry: { en: 'Full dictionary entry', es: 'Entrada completa del diccionario', pt: 'Verbete completo do dicionário' },
   shorter: { en: 'Show less', es: 'Mostrar menos', pt: 'Mostrar menos' },
   inPassage: { en: '{n} times in this passage', es: '{n} veces en este pasaje', pt: '{n} vezes nesta passagem' },

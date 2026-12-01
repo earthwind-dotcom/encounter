@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { BOOK_CODES } from '@/lib/bible-books';
+import { familyOf } from '@/lib/word-families';
 import { getLexiconEntry, getWordUses } from '@/lib/word-study';
 
 /**
@@ -17,5 +18,5 @@ export async function GET(req: NextRequest) {
   const entry = getLexiconEntry(strong);
   if (!entry) return Response.json({ error: 'unknown word' }, { status: 404 });
   const uses = getWordUses(entry.strong, { book, offset, limit: 20 });
-  return Response.json({ entry, ...uses, offset }, { headers: { 'Cache-Control': 'public, max-age=86400' } });
+  return Response.json({ entry, ...uses, offset, family: familyOf(entry.strong) }, { headers: { 'Cache-Control': 'public, max-age=86400' } });
 }

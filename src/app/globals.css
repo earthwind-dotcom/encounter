@@ -985,3 +985,21 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .annotated .margin-label { float: none; width: auto; margin: 0; display: inline; }
 }
 }
+
+/* ---------- group night run sheet ---------- */
+.sheet-line {
+  width: 100%; min-height: 2rem; border: 0; border-bottom: 1px solid var(--rule-strong); background: transparent;
+  color: var(--ink); font: inherit; padding: .2rem .1rem;
+}
+.sheet-line:focus-visible { outline: none; border-bottom-color: var(--accent); box-shadow: 0 1px 0 0 var(--accent); }
+.sheet-table { border-collapse: collapse; }
+.sheet-table th, .sheet-table td { border-top: 1px solid var(--rule); padding: .85rem .75rem .85rem 0; text-align: left; }
+.sheet-table th { width: 8.5rem; font-weight: inherit; }
+.sheet-box { min-height: 6rem; border: 1px dashed var(--rule-strong); border-radius: var(--radius-sm); }
+@media print {
+  .run-sheet .paper { padding: 0 !important; border: none !important; outline: none !important; box-shadow: none !important; margin: 0 !important; }
+  .sheet-line { border-bottom-color: #999; color: #000; }
+  .sheet-table th, .sheet-table td { border-top-color: #ccc; padding-top: .5rem; padding-bottom: .5rem; }
+  .sheet-box { border-color: #999; }
+  .run-sheet { font-size: 10pt; }
+}
