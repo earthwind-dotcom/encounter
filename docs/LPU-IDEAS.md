@@ -89,7 +89,7 @@ decisions · `parked` has a reason.
 - `idea` How Christians came to say "one essence, three persons". Theo 1, HIST 105A.
 - `idea` The Kalam argument in three plain steps, honest that it gets you a creator, not yet Jesus. Christian Worldview.
 - `idea` Worldviews your neighbour might hold (after Sire). Christian Worldview.
-- `waits` "What is the Holy Spirit?" Theology III, Spiritual Gifts. D1.
+- `shipped` "What is the Holy Spirit?" Theology III, Spiritual Gifts. D1.
 - `idea` Sacraments: what "sacrament" first meant (an oath of allegiance). Theology III.
 - `idea` Revelation as its first readers heard it. Theology III, ICST 131C.
 - `idea` Polycarp: allegiance under pressure. HIST 105A, Discipleship.
