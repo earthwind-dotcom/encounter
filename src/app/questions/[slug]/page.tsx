@@ -23,7 +23,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const q = getQuestion((await params).slug);
-  return q ? { title: q.title, description: q.short, openGraph: { title: q.title, description: q.short, type: 'article' } } : {};
+  return q ? { title: q.title, description: q.short, openGraph: { siteName: 'Encounter', title: q.title, description: q.short, type: 'article' } } : {};
 }
 
 export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {

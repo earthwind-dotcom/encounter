@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   title: { default: 'Encounter', template: '%s · Encounter' },
   description:
     'An honest, research-grounded look at Jesus and the Bible, in plain language. Hard questions welcome. A real invitation, and real freedom to say no.',
-  openGraph: { siteName: 'Encounter', type: 'website' },
+  openGraph: { siteName: 'Encounter', type: 'website', locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
