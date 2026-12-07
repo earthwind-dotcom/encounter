@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ section: string; slug: string }> }): Promise<Metadata> {
   const { section, slug } = await params;
   const a = getLibraryArticle(section, slug);
-  return a ? { title: a.title.en, description: a.text.slice(0, 160), openGraph: { type: 'article', title: a.title.en } } : {};
+  return a ? { title: a.title.en, description: a.text.slice(0, 160), openGraph: { siteName: 'Encounter', type: 'article', title: a.title.en } } : {};
 }
 
 export default async function LibraryArticlePage({ params }: { params: Promise<{ section: string; slug: string }> }) {

@@ -24,7 +24,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = getFamily((await params).slug);
-  return f ? { title: f.title, description: f.short, openGraph: { title: f.title, description: f.short, type: 'article' } } : {};
+  return f ? { title: f.title, description: f.short, openGraph: { siteName: 'Encounter', title: f.title, description: f.short, type: 'article' } } : {};
 }
 
 /** Split a verse into plain and marked runs. */

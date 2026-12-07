@@ -28,7 +28,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPractice((await params).slug);
-  return p ? { title: p.title, description: p.short, openGraph: { title: p.title, description: p.short, type: 'article' } } : {};
+  return p ? { title: p.title, description: p.short, openGraph: { siteName: 'Encounter', title: p.title, description: p.short, type: 'article' } } : {};
 }
 
 export default async function PracticePage({ params }: { params: Promise<{ slug: string }> }) {
