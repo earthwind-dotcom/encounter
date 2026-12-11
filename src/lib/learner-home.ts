@@ -42,10 +42,27 @@ export type NodeState = 'done' | 'here' | 'ahead';
  * Each session's state on the journey map. "Here" is the session the Continue card points at when
  * it points into the course; otherwise the first one not done. Done wins over here.
  */
-export function journeyStates(sessions: number[], done: Set<string>, current: number | null): Record<number, NodeState> {
-  const firstOpen = sessions.find((n) => !done.has(`course:${n}`)) ?? null;
-  const here = current !== null && !done.has(`course:${current}`) ? current : firstOpen;
-  return Object.fromEntries(sessions.map((n) => [n, done.has(`course:${n}`) ? 'done' : n === here ? 'here' : 'ahead'])) as Record<number, NodeState>;
+export function journeyStates(sessions: number[], done: Set<string>, current: number | null, track: 'course' | 'study' = 'course'): Record<number, NodeState> {
+  const firstOpen = sessions.find((n) => !done.has(`${track}:${n}`)) ?? null;
+  const here = current !== null && sessions.includes(current) && !done.has(`${track}:${current}`) ? current : firstOpen;
+  return Object.fromEntries(sessions.map((n) => [n, done.has(`${track}:${n}`) ? 'done' : n === here ? 'here' : 'ahead'])) as Record<number, NodeState>;
+}
+
+export type PathState = NodeState | 'next';
+
+/**
+ * The course path's stop states (/course and /study): the journey map's done / here / ahead, plus
+ * "next" for the first stop after "here" that isn't done, so the path can say what follows. With
+ * every stop done there is no here and no next.
+ */
+export function pathStates(items: number[], done: Set<string>, current: number | null, track: 'course' | 'study'): Record<number, PathState> {
+  const states: Record<number, PathState> = journeyStates(items, done, current, track);
+  const at = items.findIndex((n) => states[n] === 'here');
+  if (at >= 0) {
+    const after = items.slice(at + 1).find((n) => states[n] === 'ahead');
+    if (after !== undefined) states[after] = 'next';
+  }
+  return states;
 }
 
 /** Date-only arithmetic on YYYY-MM-DD strings, in UTC so the server's zone never shifts a day. */
@@ -103,4 +120,9 @@ export function stepWindow(steps: { id: string; text: string }[], at: { id: stri
     return { id: s.id, text: s.text, index, state: (cur < 0 ? 'todo' : index < cur ? 'done' : index === cur ? 'here' : 'todo') as StepState };
   });
   return { rows, total: steps.length };
+}
+
+/** The item the pick-up card points at in one track, or null when it points elsewhere (or nowhere). */
+export function currentIn(target: { mode: string; track?: string; n?: number }, track: 'course' | 'study'): number | null {
+  return (target.mode === 'resume' || target.mode === 'next') && target.track === track && typeof target.n === 'number' ? target.n : null;
 }
