@@ -15,7 +15,7 @@ export const FIRST_NIGHT_TRACK = 'first-night';
 export const FIRST_NIGHT_HREF = '/facilitate/first-night';
 export const FIRST_NIGHT_SUMMARY_HREF = `${FIRST_NIGHT_HREF}/summary`;
 export const firstNightHref = (slug: string) => `${FIRST_NIGHT_HREF}/${slug}`;
-/** The progress key for "I've done this" (accepted by toggleProgress's ITEM_KEY). */
+/** The progress key for "I've done this" (accepted by ITEM_KEY in src/lib/courses.ts). */
 export const firstNightKey = (slug: string) => `leader:${FIRST_NIGHT_TRACK}/${slug}`;
 
 export const FIRST_NIGHT_PARTS = {

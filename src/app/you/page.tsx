@@ -29,6 +29,8 @@ import { getLessons, STUDY_PARTS, type StudyPart } from '@/lib/study';
 import { getPractices } from '@/lib/practices';
 import { completedKeys } from '@/lib/learner';
 import { lastVisits, pickUp } from '@/lib/last-visited';
+import { stageOf } from '@/lib/repo';
+import { courseKey } from '@/lib/courses';
 import { cohortsForMember } from '@/lib/cohorts';
 import { currentIn, homeProgress, pathStates } from '@/lib/learner-home';
 import { loadWritings } from '@/lib/you-server';
@@ -188,12 +190,12 @@ export default async function YouPage() {
   const lang = await getLang();
   const c = (k: keyof typeof Y) => pick(Y[k], lang);
   const db = await getDb();
-  const [done, visits, writings, groups, stageRows, joined, practiceRows] = await Promise.all([
+  const [done, visits, writings, groups, stage, joined, practiceRows] = await Promise.all([
     completedKeys(user.id),
     lastVisits(db, user.id),
     loadWritings(db, user.id, lang),
     cohortsForMember(db, user.id),
-    db.query<{ stage: string }>('SELECT stage FROM journey_stage WHERE user_id = $1', [user.id]),
+    stageOf(db, user.id),
     db.query<{ created_at: string }>('SELECT created_at::text FROM users WHERE id = $1', [user.id]),
     db.query<{ item_key: string; last: string }>(
       `SELECT item_key, max(day)::text AS last FROM practice_log WHERE user_id = $1 AND item_key LIKE 'practice:%' GROUP BY item_key ORDER BY max(day) DESC`,
@@ -231,7 +233,7 @@ export default async function YouPage() {
     .filter((x): x is { p: (typeof practices)[number]; last: string } => !!x.p);
 
   const group = groups.find((g) => !g.archived) ?? groups[0] ?? null;
-  const showStage = stageRows.length > 0 || done.has('course:1');
+  const showStage = stage !== null || done.has(courseKey('course', 1));
   const since = joined[0]?.created_at ? pgDate(joined[0].created_at).toLocaleDateString(LOCALE[lang], { month: 'long', year: 'numeric', timeZone: 'UTC' }) : null;
   const facilitator = canFacilitate(user);
   const themeLabels = { settings: t('settings', lang), theme: t('theme', lang), language: t('language', lang), light: t('themeLight', lang), dark: t('themeDark', lang), system: t('themeSystem', lang) };
@@ -453,14 +455,14 @@ export default async function YouPage() {
                 <span className="kicker block">{c('stageKicker')}</span>
                 <span id="you-stage-h" className="mt-1 block text-body font-medium leading-snug">{c('stageTitle')}</span>
               </span>
-              <span className="sans hidden shrink-0 text-small text-[var(--ink-soft)] sm:inline">{stageRows.length ? c('stageAnswered') : c('stageNot')}</span>
+              <span className="sans hidden shrink-0 text-small text-[var(--ink-soft)] sm:inline">{stage ? c('stageAnswered') : c('stageNot')}</span>
               <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-[var(--faint)] transition-transform group-open:rotate-90 motion-reduce:transition-none" />
             </summary>
             <div className="px-5 pb-6 sm:px-6">
               <p className="sans max-w-[62ch] text-small leading-relaxed text-[var(--ink-soft)]">
                 {c('stageBody')} <Link href={lhref(lang, OFFER_HREF)}>{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link> · <Link href={lhref(lang, '/talk')}>{t('navTalk', lang)}</Link>
               </p>
-              <StagePicker initial={stageRows[0]?.stage ?? null} lang={lang} />
+              <StagePicker initial={stage} lang={lang} />
             </div>
           </details>
         </section>

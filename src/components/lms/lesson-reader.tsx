@@ -4,15 +4,13 @@ import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowLeft, ArrowRight, BookMarked, BookOpen, Check, ChevronDown, Flag, Gauge, HelpCircle, ListOrdered, LogIn, NotebookPen, PanelRightClose, PenLine, ScrollText, Sprout, Undo2 } from 'lucide-react';
-import { saveNote, saveStep } from '@/app/actions';
-import type { Lang } from '@/lib/i18n';
 import type { AutosaveLabels } from '@/lib/autosave-copy';
 import { AutosaveChip, AutosaveNotice } from '../autosave-status';
 import { useAutosave } from '../use-autosave';
 import { openSheet, Sheet } from '../app-shell';
 import { onStepRequest, publishStep } from './step-signal';
 import { onLessonState } from './lesson-state';
-import type { OutlineLesson, ReaderEntry } from './types';
+import type { Lang, OutlineLesson, ReaderEntry, SaveNote, SaveStep } from './types';
 import { lhref, localizeLinks } from '@/lib/lang-url';
 
 export type { ReaderEntry };
@@ -117,6 +115,7 @@ export function LessonReader({
   returnTo,
   textLang,
   states,
+  actions,
   children,
 }: {
   entries: ReaderEntry[];
@@ -138,6 +137,8 @@ export function LessonReader({
   textLang?: Lang;
   /** For a member: whether the reading is done and the practice tried, shown on the rail. */
   states?: LessonStates;
+  /** The host's persistence: the docked note and the step the reader is on ("pick up where you left off"). */
+  actions: { saveNote: SaveNote; saveStep: SaveStep };
   children: React.ReactNode;
 }) {
   const signedIn = userId !== null;
@@ -161,7 +162,7 @@ export function LessonReader({
     userId,
     target: { kind: 'note', itemKey },
     initial: initialNote,
-    save: (text) => saveNote(itemKey, text),
+    save: (text) => actions.saveNote(itemKey, text),
     labels: labels.autosave,
   });
 
@@ -247,6 +248,7 @@ export function LessonReader({
   const settled = useRef<number | null>(null);
   const current = entries[active];
   const stepIndex = entries.slice(0, active + 1).reverse().find((e) => e.step !== undefined);
+  const { saveStep } = actions;
   useEffect(() => {
     if (!signedIn || !stepIndex || stepIndex.step === undefined) return;
     if (settled.current === null) {
@@ -260,7 +262,7 @@ export function LessonReader({
       saveStep(itemKey, { id: s.id, index: s.step!, label: s.text, lang }).catch(() => {});
     }, 1200);
     return () => clearTimeout(id);
-  }, [stepIndex, signedIn, itemKey, lang]);
+  }, [stepIndex, signedIn, itemKey, lang, saveStep]);
 
   // The phone bar offers "Next step" until the last section, then "Finish".
   const walkIndex = Math.min(active, walk.length - 1);

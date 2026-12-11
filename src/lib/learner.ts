@@ -2,6 +2,7 @@ import 'server-only';
 import { getDb, type Db } from './db';
 import { getCurrentUser } from './session';
 import { t, type Lang } from './i18n';
+import { stageOf } from './repo';
 import { recordVisit } from './last-visited';
 import { autosaveLabels } from './autosave-copy';
 
@@ -55,8 +56,7 @@ export async function noteVisit(userId: number, itemKey: string): Promise<void> 
 
 /** Whether a member has answered the optional faith-status question (journey_stage). */
 export async function stageAnswered(db: Db, userId: number): Promise<boolean> {
-  const rows = await db.query<{ stage: string }>('SELECT stage FROM journey_stage WHERE user_id = $1', [userId]);
-  return rows.length > 0;
+  return (await stageOf(db, userId)) !== null;
 }
 
 /** The same, on the app's database; a failed read never blocks the page (it just doesn't ask). */

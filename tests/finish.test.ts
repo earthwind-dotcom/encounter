@@ -6,6 +6,7 @@ import { atLastStep } from '@/components/lms/step-signal';
 import { DONE_STATE_MS } from '@/lib/completion';
 import { describeItem } from '@/lib/describe-item';
 import { LANGS } from '@/lib/i18n';
+import { COURSES } from '@/lib/courses';
 
 const root = path.resolve(__dirname, '..');
 const read = (f: string) => readFileSync(path.join(root, f), 'utf8');
@@ -36,8 +37,10 @@ describe('finishing a course (F108, F52)', () => {
   });
 
   it('lands the last session and the last lesson on their finish pages', () => {
-    expect(read('src/app/course/[n]/page.tsx')).toContain('finishHref="/course/complete"');
-    expect(read('src/app/study/[n]/page.tsx')).toContain('finishHref="/study/complete"');
+    expect(COURSES.course.finishHref).toBe('/course/complete');
+    expect(COURSES.study.finishHref).toBe('/study/complete');
+    expect(read('src/app/course/[n]/page.tsx')).toContain('finishHref: COURSES.course.finishHref');
+    expect(read('src/app/study/[n]/page.tsx')).toContain('finishHref: COURSES.study.finishHref');
   });
 });
 

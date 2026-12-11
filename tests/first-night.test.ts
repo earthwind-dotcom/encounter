@@ -8,6 +8,7 @@ import { gateFor } from '@/lib/access';
 import { isYouRoute } from '@/lib/shell-routes';
 import { getSessions } from '@/lib/content';
 import { LEADER_PART_KEYS, LeaderMeta } from '@/lib/schemas';
+import { isItemKey } from '@/lib/courses';
 
 /**
  * Before your first night (critic panel F125): a short leader track under the facilitator desk.
@@ -106,9 +107,9 @@ describe('the pieces (content/leaders)', () => {
 
 describe('progress: "I\'ve done this"', () => {
   it('stores marks under a key toggleProgress accepts', () => {
-    const actions = read('src/app/actions.ts');
-    const re = new RegExp(actions.match(/const ITEM_KEY = \/(.+)\/;/)![1]);
-    for (const p of getFirstNight('en')) expect(re.test(firstNightKey(p.slug)), p.slug).toBe(true);
+    // toggleProgress checks isItemKey (src/lib/courses.ts), the one list of keys it accepts.
+    expect(read('src/app/actions.ts')).toMatch(/!isItemKey\(itemKey\)/);
+    for (const p of getFirstNight('en')) expect(isItemKey(firstNightKey(p.slug)), p.slug).toBe(true);
     // Never mixes with the learner's course and study progress.
     expect(firstNightKey('the-night')).toBe('leader:first-night/the-night');
   });

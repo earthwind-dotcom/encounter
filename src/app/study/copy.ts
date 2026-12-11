@@ -1,3 +1,8 @@
+import { pick, type Lang } from '@/lib/i18n';
+import { STEP_WORD } from '@/lib/annotate';
+import { BAR } from '@/lib/finish';
+import type { LessonPageLabels } from '@/components/lms/lesson-page';
+
 /**
  * Interface strings for Reading the Bible Well, in all three languages. The lessons themselves
  * are English until a translation is reviewed; the index and each lesson say so.
@@ -58,4 +63,34 @@ export const STUDY_COPY = {
   completeLast: { en: 'Done, finish the course', es: 'Hecha, terminar el curso', pt: 'Feita, terminar o curso' },
   prev: { en: 'Previous', es: 'Anterior', pt: 'Anterior' },
   print: { en: 'Print this lesson', es: 'Imprimir esta lección', pt: 'Imprimir esta lição' },
+  startFree: { en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' },
 } as const;
+
+/** The lesson shell's words for a Reading the Bible Well lesson (src/components/lms/lesson-page.tsx). */
+export function studyLessonLabels(lang: Lang, last: boolean): LessonPageLabels {
+  const C = STUDY_COPY;
+  return {
+    question: pick(C.question, lang),
+    steps: pick(C.inThisLesson, lang),
+    start: pick(C.startFree, lang),
+    print: pick(C.print, lang),
+    stepWord: STEP_WORD[lang],
+    complete: {
+      complete: pick(last ? C.completeLast : C.markComplete, lang),
+      completeContinue: pick(C.completeContinue, lang),
+      completed: pick(C.completed, lang),
+      undo: pick(C.completed, lang),
+      signInToTrack: pick(C.signIn, lang),
+      endOf: pick(C.endOf, lang),
+      finished: pick(C.finished, lang),
+      finishedHint: pick(C.finishedHint, lang),
+      next: pick(C.next, lang),
+      prev: pick(C.prev, lang),
+      saveError: pick(C.progressError, lang),
+      retry: pick(C.retry, lang),
+      finishLabel: pick(C.finishLabel, lang),
+      nextStep: pick(BAR.nextStep, lang),
+      finish: pick(BAR.finish, lang),
+    },
+  };
+}

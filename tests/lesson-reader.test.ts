@@ -61,12 +61,15 @@ describe('the lesson reader rail (L4)', () => {
   });
 
   it('wraps both lesson pages in the reader, and drops the old step row and outline', () => {
+    // Both routes are adapters over one lesson shell (F187), which wraps the lesson in the reader.
     for (const f of ['src/app/course/[n]/page.tsx', 'src/app/study/[n]/page.tsx']) {
       const src = read(f);
-      expect(src, f).toContain('<LessonReader');
-      expect(src, f).not.toMatch(/LessonSteps|CourseOutline|ReadingProgress/);
-      expect(src, f).toContain('id="passage"');
+      expect(src, f).toContain('<LessonPage');
+      expect(src, f).not.toMatch(/<LessonReader|LessonSteps|CourseOutline|ReadingProgress/);
     }
+    const shell = read('src/components/lms/lesson-page.tsx');
+    expect(shell).toContain('<LessonReader');
+    expect(shell).toContain('id="passage"');
     // The top bar keeps an empty row for the reader to fill on phones.
     expect(read('src/components/site-header.tsx')).toContain('<div id="reader-band" />');
   });

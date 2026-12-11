@@ -9,6 +9,8 @@ import { PHOTOS } from '@/lib/photos';
 import { COURSE_CHANGED_KEY, COURSE_FINISH as F, FINISH, firstImpression } from '@/lib/finish';
 import { withCounts } from '@/lib/counts';
 import { FinishPage } from '@/components/finish-page';
+import { courseHref, courseKey, coursePrefix } from '@/lib/courses';
+import { notesWithPrefix, practiceDayCount } from '@/lib/repo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -24,14 +26,11 @@ export default async function CourseCompletePage() {
   const lang = await getLang();
   const db = await getDb();
   const sessions = getSessions(lang);
-  const [done, notes, practice] = await Promise.all([
-    completedKeys(user.id),
-    db.query<{ item_key: string; body: string }>(`SELECT item_key, body FROM notes WHERE user_id = $1 AND item_key LIKE 'course:%'`, [user.id]),
-    db.query<{ n: number }>(`SELECT count(DISTINCT day)::int AS n FROM practice_log WHERE user_id = $1 AND item_key LIKE 'course:%'`, [user.id]),
-  ]);
+  const prefix = coursePrefix('course');
+  const [done, notes, practiceDays] = await Promise.all([completedKeys(user.id), notesWithPrefix(db, user.id, prefix), practiceDayCount(db, user.id, prefix)]);
   const byKey = Object.fromEntries(notes.map((n) => [n.item_key, n.body]));
-  const walked = sessions.filter((s) => done.has(`course:${s.n}`));
-  const open = sessions.filter((s) => !done.has(`course:${s.n}`));
+  const walked = sessions.filter((s) => done.has(courseKey('course', s.n)));
+  const open = sessions.filter((s) => !done.has(courseKey('course', s.n)));
   // The reflection on this page isn't one of "the notes you wrote" along the way.
   const written = notes.filter((n) => n.item_key !== COURSE_CHANGED_KEY && n.body.trim()).length;
   const then = firstImpression(byKey);
@@ -48,9 +47,9 @@ export default async function CourseCompletePage() {
       stats={[
         { label: pick(F.walked, lang), value: walked.length, total: sessions.length },
         { label: pick(F.notes, lang), value: written },
-        { label: pick(F.practice, lang), value: practice[0]?.n ?? 0 },
+        { label: pick(F.practice, lang), value: practiceDays },
       ]}
-      open={open.map((s) => ({ href: `/course/${s.n}`, label: `${session} ${s.n}` }))}
+      open={open.map((s) => ({ href: courseHref('course', s.n), label: `${session} ${s.n}` }))}
       userId={user.id}
       reflection={{ itemKey: COURSE_CHANGED_KEY, initial: byKey[COURSE_CHANGED_KEY] ?? '', hint: pick(F.changedHint, lang), placeholder: pick(F.placeholder, lang) }}
       then={then ? { kicker: pick(F.firstKicker, lang), text: then } : undefined}

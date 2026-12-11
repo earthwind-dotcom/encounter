@@ -8,12 +8,13 @@ import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { BarChart3, BookHeart, LayoutList, Footprints, Inbox, PencilLine, Route, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
+import { BarChart3, BookHeart, LayoutList, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
 import { SUGGEST } from '@/lib/suggest-copy';
 import { DESK } from '@/lib/desk-copy';
 import { lhref } from '@/lib/lang-url';
+import { cleanCursor, cleanPeopleQuery, listUsers, stageCounts, type UserRow } from '@/lib/repo';
 
 const COPY = {
   conversations: { en: 'Conversations', es: 'Conversaciones', pt: 'Conversas' },
@@ -53,6 +54,12 @@ const COPY = {
   email: { en: 'Email', es: 'Correo', pt: 'E-mail' },
   role: { en: 'Role', es: 'Rol', pt: 'Papel' },
   actions: { en: 'Change role', es: 'Cambiar rol', pt: 'Mudar papel' },
+  find: { en: 'Find a person by name or email', es: 'Busca a una persona por nombre o correo', pt: 'Encontre uma pessoa por nome ou e-mail' },
+  search: { en: 'Search', es: 'Buscar', pt: 'Buscar' },
+  everyone: { en: 'Show everyone', es: 'Ver a todos', pt: 'Ver todos' },
+  noMatch: { en: 'Nobody matches that.', es: 'Nadie coincide con eso.', pt: 'Ninguém corresponde a isso.' },
+  older: { en: 'Older accounts', es: 'Cuentas más antiguas', pt: 'Contas mais antigas' },
+  newest: { en: 'Back to the newest', es: 'Volver a las más nuevas', pt: 'Voltar às mais novas' },
 } satisfies Record<string, Record<Lang, string>>;
 
 const STATUS = {
@@ -82,27 +89,26 @@ interface Req { id: number; name: string; contact: string; topic: string; messag
 /** Hours a message has waited without a reply. */
 const hoursWaiting = (d: Date, now = Date.now()) => Math.max(0, Math.floor((now - new Date(d).getTime()) / 3_600_000));
 const PINNED = new Set(['hurt', 'follow']);
-interface U { id: number; name: string; email: string; role: string; created_at: Date }
 
-export default async function Facilitate() {
+export default async function Facilitate({ searchParams }: { searchParams: Promise<{ q?: string; after?: string }> }) {
   const me = await requireFacilitator();
   const lang = await getLang();
   const c = (k: keyof typeof COPY) => pick(COPY[k], lang);
   const db = await getDb();
   const admin = canReadTalk(me);
+  const params = await searchParams;
+  const q = cleanPeopleQuery(params.q);
+  const after = cleanCursor(params.after);
   // Talk messages and the stage counts are for admins only: a table leader might know, or be,
   // the person a message is about.
-  const [requests, users, [counts]] = await Promise.all([
+  const [requests, people, counts] = await Promise.all([
     admin
       ? db.query<Req>(`SELECT id, name, contact, topic, message, lang, status, created_at, replied_at FROM conversation_requests
                    ORDER BY (status = 'new') DESC, (status = 'new' AND topic IN ('hurt', 'follow')) DESC, created_at DESC LIMIT 100`)
       : Promise.resolve([] as Req[]),
-    me.role === 'admin' ? db.query<U>('SELECT id, name, email, role, created_at FROM users ORDER BY created_at DESC LIMIT 200') : Promise.resolve([] as U[]),
+    me.role === 'admin' ? listUsers(db, { q, cursor: after }) : Promise.resolve({ users: [] as UserRow[], next: null }),
     // Aggregate only. Individual stages are private to each person.
-    admin ? db.query<{ users: number; ready: number; following: number }>(`SELECT
-        (SELECT count(*)::int FROM users) AS users,
-        (SELECT count(*)::int FROM journey_stage WHERE stage = 'ready') AS ready,
-        (SELECT count(*)::int FROM journey_stage WHERE stage = 'following') AS following`) : Promise.resolve([{ users: 0, ready: 0, following: 0 }]),
+    admin ? stageCounts(db) : Promise.resolve({ users: 0, ready: 0, following: 0 }),
   ]);
   const fmt = (d: Date) => new Date(d).toLocaleString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -204,6 +210,15 @@ export default async function Facilitate() {
         <section className="paper mt-12 p-5 sm:p-7" aria-labelledby="people">
           <h2 id="people" className="flex items-center gap-2.5 text-title font-medium"><ShieldCheck size={19} className="text-[var(--accent)]" /> {c('people')}</h2>
           <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('rolesNote')}</p>
+          <form action={`${lhref(lang, '/facilitate')}#people`} method="get" role="search" className="mt-5 flex flex-wrap items-end gap-3">
+            <label className="field !mb-0 min-w-0 flex-1 basis-60">
+              <span>{c('find')}</span>
+              <input className="input" type="search" name="q" defaultValue={q} maxLength={120} autoComplete="off" />
+            </label>
+            <button className="btn btn-ghost" type="submit"><Search size={16} aria-hidden="true" /> {c('search')}</button>
+            {(q || after) && <Link href={`${lhref(lang, '/facilitate')}#people`} className="inline-flex min-h-11 items-center text-small font-medium">{c('everyone')}</Link>}
+          </form>
+          {people.users.length === 0 && <p className="sans mt-4 text-small text-[var(--ink-soft)]" role="status">{c('noMatch')}</p>}
           <div className="mt-5 overflow-x-auto">
             <table className="sans w-full border-collapse text-small">
               <thead>
@@ -215,7 +230,7 @@ export default async function Facilitate() {
                 </tr>
               </thead>
               <tbody>
-                {users.map((u) => (
+                {people.users.map((u) => (
                   <tr key={u.id} className="border-t border-[var(--rule)] hover:bg-[var(--glass-inner-hover)]">
                     <td className="px-3 py-2.5 font-medium">{u.name}</td>
                     <td className="mono px-3 text-micro text-[var(--ink-soft)]">{u.email}</td>
@@ -236,6 +251,12 @@ export default async function Facilitate() {
               </tbody>
             </table>
           </div>
+          {(people.next || after) && (
+            <p className="sans mt-4 flex flex-wrap gap-x-5 gap-y-2 text-small">
+              {after && <Link href={`${lhref(lang, '/facilitate')}${q ? `?q=${encodeURIComponent(q)}` : ''}#people`} className="inline-flex min-h-11 items-center font-medium">{c('newest')}</Link>}
+              {people.next && <Link href={`${lhref(lang, '/facilitate')}?${new URLSearchParams({ ...(q ? { q } : {}), after: String(people.next) })}#people`} className="inline-flex min-h-11 items-center font-medium" data-people-next>{c('older')} →</Link>}
+            </p>
+          )}
         </section>
       )}
     </div>

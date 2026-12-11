@@ -2,10 +2,13 @@
 
 The course experience, written so it can run a course other than Encounter's. The first planned
 reuse is a video course of about 50 lessons. Nothing in this folder imports Encounter content,
-languages or copy: a page maps its own content into the shapes in `types.ts` and passes labels in.
+copy or server actions: a page maps its own content into the shapes in `types.ts`, passes labels
+in, and passes the actions that save progress in as props. An eslint rule (`eslint.config.mjs`)
+fails the build if a file here imports `@/app/*` or `@/lib/i18n`; `Lang` lives in `types.ts`.
 
 | Component | What it does |
 |---|---|
+| `LessonPage` | One lesson page for any course (server component): header, the question, the locked preview and join card, or the reader with `before` / `passage` / `aside` / `sheet` / `after` slots, the end card and print. `/course/[n]` and `/study/[n]` are adapters over it; labels are one `LessonPageLabels` object built in each route's `copy.ts`. |
 | `CourseOutline` | Rail beside a lesson: modules, lessons, ticks, progress bar. Collapses to a panel on phones. Pass `key={currentId}`. |
 | `LessonReader` | The lesson reader's frame (L4): a step rail (sticky on desktop; a row in the top bar plus a sheet on phones) lit by scroll-spy, docked autosaving notes, and j/k between steps. Feed it `readerEntries()` (src/lib/reader-entries.ts). |
 | `LessonMedia` | Video or audio talk: native controls, captions track, resume where you stopped (localStorage), speed, `onMostlyDone` at 90%. |
@@ -17,13 +20,14 @@ languages or copy: a page maps its own content into the shapes in `types.ts` and
 
 ## What a host app provides
 
-- **Progress**: the `toggleProgress(itemKey, done)` and `logPractice(itemKey, day, on)` server actions
-  (`src/app/actions.ts`), and the `progress` and `practice_log` tables (`src/lib/migrations.ts`).
+- **Progress**, passed in as props (types in `types.ts`): `toggle` on `LessonComplete`
+  (`toggleProgress(itemKey, done)`), `log` on `PracticeCheckin` (`logPractice(itemKey, day, on)`),
+  and `actions: { saveNote, saveStep }` on `LessonReader`. Encounter's are the server actions in
+  `src/app/actions.ts`, over the `progress`, `notes`, `practice_log` and `last_visited` tables.
 - **Tokens**: the CSS variables at the top of `globals.css` (`--accent`, `--gold`, `--ok`, `--glass*`,
   `--rule*`, `--ink*`) and the `.glass`, `.glass-strong`, `.btn`, `.pill`, `.kicker` classes. Re-skin a
   course by redefining the tokens; the components only use the variables.
-- **An adapter** from content to `OutlineModule[]`. Encounter's is `src/lib/course-outline.ts` (units
-  become modules, sessions become lessons).
+- **A course registry entry** (below): the adapter from content to `OutlineModule[]` lives there.
 
 ## Lesson media
 
@@ -43,10 +47,31 @@ Host the files yourself (or on a storage bucket / CDN you control), as H.264 MP4
 with a WebVTT captions file. For a course of ~50 videos, Cloudflare R2 or Stream is the likely
 home; only `src` changes.
 
-## Starting a new course from this
+## Adding a course: the one place it plugs in
 
-1. Copy the app, keep `src/components/lms`, `src/lib/{auth,db,migrations,session,email,practice}.ts`.
-2. Replace `content/` and write an adapter like `course-outline.ts`.
+Every course is one entry in the course registry, `src/lib/courses.ts`, plus its content adapter
+in `src/lib/courses-content.ts` (TypeScript won't build until both exist):
+
+1. **`src/lib/courses.ts`**: `{ keyPrefix, basePath, finishHref, practice, tone, labels }`. The prefix
+   becomes its progress keys (`video:12`); never change it once people have progress.
+2. **`src/lib/courses-content.ts`**: `units(lang)` (its lessons in course order, one week each) and
+   `outline(lang, done)` (the `OutlineModule[]` the outline and journey track draw).
+3. **A route** at `basePath/[n]` that reads a lesson and renders `<LessonPage>`, with a `copy.ts`
+   building its `LessonPageLabels`, and a milestone page at `finishHref`. Add both routes to
+   `src/lib/authz-matrix.ts`.
+
+From the registry alone, with no other change: the progress, practice and note actions accept the
+new keys (`ITEM_KEY`), "Pick up where you left off" keeps a place in it, the member home shows its
+progress ring, and a group can pick it and see its own grid (`src/lib/group-course.ts`,
+`cohorts.course`).
+
+## Running it for another ministry
+
+Fork-free reuse (one app, several courses) is the registry above. A separate deployment for
+another organization still starts from this repo:
+
+1. Keep `src/components/lms`, `src/lib/{courses,courses-content,auth,db,migrations,session,email,practice,repo}.ts`.
+2. Replace `content/` and the registry entries.
 3. Redefine the color tokens and fonts for the new brand.
 4. Keep the rules that make it trustworthy: a public front door that shows what's inside, a free
    account for the depth (the rule is in `src/lib/access.ts`), no third-party scripts.
