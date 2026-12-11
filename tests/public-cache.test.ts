@@ -220,9 +220,9 @@ describe('the build never opens the database', () => {
   // On Railway, `next build` can't reach Postgres (private network) and the cached pages are
   // prerendered then. Proven end to end by building with an unreachable DATABASE_URL (PR #105).
   it('getDb() refuses during next build, and only then', () => {
-    expect(() => assertNotBuilding({ NEXT_PHASE: 'phase-production-build' } as NodeJS.ProcessEnv)).toThrow(/during `next build`/);
-    expect(() => assertNotBuilding({ NEXT_PHASE: 'phase-production-server' } as NodeJS.ProcessEnv)).not.toThrow();
-    expect(() => assertNotBuilding({} as NodeJS.ProcessEnv)).not.toThrow();
+    expect(() => assertNotBuilding({ NEXT_PHASE: 'phase-production-build' } as unknown as NodeJS.ProcessEnv)).toThrow(/during `next build`/);
+    expect(() => assertNotBuilding({ NEXT_PHASE: 'phase-production-server' } as unknown as NodeJS.ProcessEnv)).not.toThrow();
+    expect(() => assertNotBuilding({} as unknown as NodeJS.ProcessEnv)).not.toThrow();
   });
 
   it('a lesson page opens the database only for a member', () => {
