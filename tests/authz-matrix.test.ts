@@ -44,12 +44,16 @@ vi.mock('next/cache', async (orig) => ({ ...(await orig<typeof import('next/cach
 vi.mock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), after: () => {} }));
 vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>()), getDb: async () => db }));
 
-const actions = { ...(await import('@/app/actions')), ...(await import('@/app/measure-actions')) };
+const actions = {
+  ...(await import('@/app/actions')),
+  ...(await import('@/app/measure-actions')),
+  ...(await import('@/app/suggest-actions')),
+};
 type Actions = typeof actions;
 const { beaconThrottle } = await import('@/lib/measures-server');
 
 /** The files that declare server actions: every one must be imported above. */
-const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts'];
+const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts', 'src/app/suggest-actions.ts'];
 
 /** Runs a call and swallows Next's redirect / not-found throws: they are outcomes, not errors. */
 async function settle<T>(p: Promise<T> | T): Promise<{ value?: T; redirect?: string; notFound?: boolean }> {
@@ -153,6 +157,19 @@ const inWorld = (w: World) => `(${w.all.join(',')})`;
 type Scenario = (w: World, role: AuthzRole) => Promise<boolean>;
 
 const SCENARIOS: Record<keyof Actions, Scenario> = {
+  suggestEditAction: async (w, role) => {
+    const wrong = `Typo ${w.n} ${role}`;
+    await settle(actions.suggestEditAction(undefined, form({ page: '/course/3', wrong, suggested: 'Fixed' })));
+    return (await count('SELECT count(*)::int AS n FROM edit_suggestions WHERE wrong = $1', [wrong])) === 1;
+  },
+  reviewSuggestionAction: async (w) => {
+    const [{ id }] = await db.query<{ id: number }>(
+      `INSERT INTO edit_suggestions (user_id, page, kind, lang, wrong) VALUES ($1, '/course/3', 'session', 'en', 'a typo') RETURNING id`,
+      [w.ids.other],
+    );
+    await settle(actions.reviewSuggestionAction(form({ id: String(id), intent: 'accepted', note: 'thanks' })));
+    return (await count(`SELECT count(*)::int AS n FROM edit_suggestions WHERE id = $1 AND status = 'accepted'`, [id])) === 1;
+  },
   countBeacon: async () => {
     const total = () => count(`SELECT coalesce(sum(count), 0)::int AS n FROM measure_counts WHERE name = 'session_started' AND item_key = 'course:2'`);
     const before = await total();
