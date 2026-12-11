@@ -33,6 +33,13 @@ leerla de forma plana para tomarla en serio?
 - Sobre cómo se escribió la Biblia hay dos posturas principales: (a) Dios obró por medio de personas reales que escribieron como gente de su tiempo, con sus propias expresiones y límites, así como Dios obró por medio de una vida humana real en Jesús; (b) el texto, bien interpretado, no contiene error en nada de lo que afirma. *[debated: dos posturas principales; las dos las sostienen personas serias]*
 - "Tómala en serio, no al pie de la letra." Leer cada parte como el tipo de escrito que es (el poema como poema, la parábola como parábola) es como leen casi todos los especialistas en la Biblia, y muchas veces es la lectura *más* fiel. *[strong majority: la mayoría de los especialistas en la Biblia, creyentes o no, lee así]*
 
+:::check
+En Juan 1, "la Palabra de Dios" nombra a una persona, no a un libro. | strong majority | Es la lectura sencilla de "la Palabra se hizo carne", y es ampliamente sostenida en toda la iglesia.
+La imagen de Karl Barth (la palabra revelada, escrita y proclamada) es la manera correcta de sostener todo junto. | debated | Muchos teólogos la usan; otros la ven demasiado ordenada.
+La Biblia, bien interpretada, no contiene error en nada de lo que afirma. | debated | Es una de las dos posturas principales sobre cómo se escribió la Biblia, y personas serias sostienen las dos.
+Leer cada parte como el tipo de escrito que es (el poema como poema, la parábola como parábola) es como lee la mayoría de los especialistas en la Biblia. | strong majority | La mayoría de los especialistas, creyentes o no, lee así.
+:::
+
 **Prueba esto**
 Esta semana lee el Salmo 23 de tres maneras: una vez buscando información, una vez despacio,
 como poesía, y una vez en voz alta. Fíjate qué te da cada lectura y qué se pierde.
@@ -42,6 +49,14 @@ como poesía, y una vez en voz alta. Fíjate qué te da cada lectura y qué se p
 1. Si la "Palabra de Dios" es primero una persona y no un libro, ¿qué cambia en la presión que sientes alrededor de la Biblia?
 2. Génesis 1 como un relato antiguo de quién hizo el mundo y por qué, frente a Génesis 1 como informe científico: ¿qué te deja ver cada lectura, y qué te cuesta cada una?
 3. ¿Dónde has visto que la Biblia se lea mal por leerla de forma plana?
+
+:::reflect word-person
+Si la "Palabra de Dios" es primero una persona y no un libro, ¿qué cambia en la presión que sientes alrededor de la Biblia?
+:::
+
+:::deeper Peter Enns, *The Bible Tells Me So: Why Defending Scripture Has Made Us Unable to Read It* (HarperOne, 2014)
+Enns escribe para lectores a quienes les enseñaron a tratar la Biblia como un reglamento y descubrieron que no aguantaba ese peso. Fíjate cómo lee las tensiones y las distintas voces de la Biblia como parte de lo que es, y no como problemas que hay que esconder. Defiende un lado de un debate real: para la otra postura principal, en sus propias palabras, las fuentes de esta sesión también incluyen la Declaración de Chicago sobre la Inerrancia Bíblica (1978). La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 Cuando leas esta semana, pregunta "¿qué tipo de escrito es este?" antes de "¿qué me dice que

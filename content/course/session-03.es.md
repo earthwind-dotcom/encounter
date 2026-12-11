@@ -45,6 +45,13 @@ Qué pensaba él que era. Si esperaba que el mundo se acabara pronto. Qué pasó
 juicio. Qué hacer con las tradiciones de milagros. Son discusiones reales entre gente seria,
 no una división entre creyentes y escépticos.
 
+:::check
+Jesús fue crucificado en Jerusalén bajo Poncio Pilato. | consensus | Lo dice Tácito, un senador romano hostil, y también todas las fuentes cristianas tempranas. Lo aceptan especialistas de todo el espectro.
+El pasaje largo sobre Jesús en Josefo nos llegó tal como Josefo lo escribió. | rejected | Tal como lo tenemos, trae añadidos cristianos evidentes, y todos los especialistas lo dicen abiertamente.
+Josefo escribió algo sobre Jesús en los dos lugares donde lo nombra. | strong majority | La mayoría de los historiadores lo piensa. Una minoría pequeña piensa que el pasaje largo se añadió completo.
+Jesús esperaba que el mundo se acabara pronto. | debated | Está en la lista de "lo que de verdad está abierto": gente seria lo discute en los dos sentidos, y no es una división entre creyentes y escépticos.
+:::
+
 **Prueba esto**
 Cinco minutos de silencio esta semana. Sin orar por nada en particular. Siéntate, pon un
 temporizador y fíjate qué hace tu mente con la quietud.
@@ -54,6 +61,14 @@ temporizador y fíjate qué hace tu mente con la quietud.
 1. ¿Te cambia algo que una fuente romana hostil mencione la ejecución?
 2. La lista de arriba es más corta que los evangelios. ¿Te sirve más una lista corta y segura que una larga y discutida?
 3. ¿Qué punto de la lista de "lo que de verdad está abierto" te gustaría más ver resuelto?
+
+:::reflect short-list
+La lista de lo que los historiadores aceptan es más corta que los evangelios. ¿Te sirve más una lista corta y segura que una larga y discutida? ¿Por qué?
+:::
+
+:::deeper Bart D. Ehrman, *Did Jesus Exist? The Historical Argument for Jesus of Nazareth* (HarperOne, 2012)
+Ehrman no es cristiano, y escribió este libro contra la idea de que Jesús nunca existió. Fíjate cómo pesa las fuentes de fuera que acabas de conocer, Tácito y Josefo, y qué pruebas cree que resuelven la pregunta. Después fíjate dónde se detiene: qué dice que la historia puede decirte sobre Jesús, y qué no. La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 Dos ratos más de cinco minutos antes de la próxima sesión.

@@ -36,6 +36,13 @@ Can these accounts be trusted at all?
 - No core Christian belief depends only on a disputed verse. Bart Ehrman, a skeptical textual critic, argues that some changes did affect how passages were read. The best-known theological addition, a line about the Trinity in 1 John 5:7, is in no early Greek manuscript and modern Bibles leave it out. *[strong majority: most textual critics, believing or not]*
 - "Eyewitness" and "orderly account" in Luke's world meant inherited material, arranged and shaped for a purpose. Looser than a court transcript, tighter than legend. *[strong majority: most scholars read Luke as an ancient historian; some think he took more freedom, others less]*
 
+:::check
+The four Gospels were written roughly 35 to 70 years after Jesus' death. | consensus | Scholars date each one a little differently, but believing and skeptical specialists share this range.
+The names Matthew, Mark, Luke and John are the real authors. | debated | The titles were added in the second century. Whether they keep a real memory of who was behind each Gospel genuinely splits scholars, believing and skeptical.
+The copies differ so much that nobody can know what the Gospels first said. | rejected | There are hundreds of thousands of differences, but nearly all are spelling and word order, and the few larger ones are flagged in modern Bibles.
+No core Christian belief depends only on a disputed verse. | strong majority | Most textual critics, believing or not, agree. Bart Ehrman, a skeptical critic, argues that some changes did shape how passages were read.
+:::
+
 **Try this**
 Read Mark chapter 1 tonight as if you had never heard any of it. Write three or four
 sentences of honest first impression. Keep it.
@@ -45,6 +52,16 @@ sentences of honest first impression. Keep it.
 1. What does Luke actually claim to be doing in verses 1–4?
 2. Does knowing these were written decades later, by people arranging inherited material, make you trust them more or less? Why?
 3. What would it take for you to consider a document like this reliable?
+
+:::reflect trust
+Does knowing these were written decades later, by people arranging what they'd been handed, make you trust them more or less? Why?
+
+There's no right answer. You'll see what you wrote again at the end of Part A.
+:::
+
+:::deeper Bart D. Ehrman, *The New Testament: A Historical Introduction to the Early Christian Writings*, 7th ed. (Oxford University Press, 2019)
+A standard university textbook by a scholar who is openly not a Christian, which is why it's a good test of this session. Read what it says about when the Gospels were written, who wrote them, and how the stories were passed on before that. Notice how much of it matches what you just read, and mark the places where Ehrman draws a more skeptical conclusion than this session does.
+:::
 
 **One next step**
 Your written first impression of Mark 1. Keep it. You'll come back to it.

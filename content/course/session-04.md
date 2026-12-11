@@ -35,6 +35,12 @@ What did his first hearers assume that we have to be told?
 
 :::timeline
 
+:::check
+Jesus was a first-century Galilean Jew, speaking to Jews under Roman occupation. | consensus | Specialists of every kind agree, and it's why his first hearers knew things we have to be told.
+The father running in public cost him his dignity, and that shock is the point of the story. | debated | Kenneth Bailey made this reading famous. Many readers follow him; others doubt that modern village life is a safe guide to the first century.
+The Pharisees were a serious renewal movement, not villains in a costume. | strong majority | That they weren't villains is near-universal. How large and popular the movement was is still argued, so it stays a strong majority.
+:::
+
 **Try this**
 Read one page of any of the four accounts of Jesus' life. Just one page. Write down every
 question it raises for you, including the ones that feel stupid or hostile. Do not try to
@@ -45,6 +51,25 @@ answer any of them.
 1. What did you assume about this story before tonight, and where did that assumption come from?
 2. If the father losing dignity in public is the point, what is the story actually claiming about God?
 3. The story stops without telling you what the older brother decided. Why do you think Jesus left it there?
+
+:::reflect assumptions
+What did you assume about this story before, and where did that assumption come from?
+:::
+
+:::deeper Amy-Jill Levine, *Short Stories by Jesus: The Enigmatic Parables of a Controversial Rabbi* (HarperOne, 2014)
+Levine is a Jewish New Testament scholar, and she reads the parables the way a first-century Jewish listener might have heard them. Read what she says about the lost sheep, the lost coin and the two sons alongside this session. Look for the readings she thinks Christians have added over the centuries, especially ones that turn Jesus' own people into the villains, and ask whether her reading changes what you think the story claims about God.
+:::
+
+:::lookback A
+Four sessions on what you're reading and how to read it.
+
+- **The accounts.** The Gospels were written roughly 35 to 70 years after Jesus' death, by people arranging what they'd been handed, and thousands of manuscripts let scholars check the text closely. *[consensus]*
+- **The Bible.** For the church it's a witness that points to a person. Each part asks to be read as the kind of writing it is.
+- **The history.** A Galilean Jew, baptized by John, crucified under Pontius Pilate, whose followers soon claimed they had seen him alive. *[consensus]*
+- **The world.** His first hearers knew things we have to be told, and that changes how his stories land.
+
+Before Part B, read back over what you wrote. Has anything moved?
+:::
 
 **One next step**
 Write down your three best questions. Keep them. You'll come back to them in session 5.

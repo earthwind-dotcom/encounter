@@ -45,6 +45,13 @@ export interface ReaderEntry {
   kind: 'read' | 'step' | 'write' | 'practice' | 'questions' | 'end';
   /** For the guide's own steps: their index among the lesson's steps (what "pick up where you left off" saves). */
   step?: number;
-  /** Boxes inside this step ("Behind this"), listed under it. */
-  subs?: { id: string; text: string }[];
+  /** Boxes inside this step ("Behind this", and the depth blocks), listed under it. */
+  subs?: ReaderSub[];
+}
+
+/** A box inside a step. `kind` is set for the depth blocks (no kind: a "Behind this" box). */
+export interface ReaderSub {
+  id: string;
+  text: string;
+  kind?: 'check' | 'reflect' | 'deeper' | 'lookback';
 }

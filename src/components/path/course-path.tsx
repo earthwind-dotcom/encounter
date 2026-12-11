@@ -33,6 +33,8 @@ export interface PathStop {
   inEnglish?: string;
   /** Shown on the open stop only: how long it takes, when known. */
   time?: string;
+  /** A member has tried this session's practice at least once (read vs practised, F104). */
+  practised?: boolean;
   /** Shown on the open stop only: this week's practice (course) or the notebook step (study). */
   practice?: { label: string; text: string; href?: string; linkLabel?: string; icon?: 'sprout' | 'notebook' };
 }
@@ -68,6 +70,7 @@ const L = {
   freeAccountSr: { en: 'opens with a free account', es: 'se abre con una cuenta gratis', pt: 'abre com uma conta grátis' },
   finishKicker: { en: 'The end of the path', es: 'El final del camino', pt: 'O fim do caminho' },
   finished: { en: 'You walked the whole path', es: 'Recorriste todo el camino', pt: 'Você percorreu todo o caminho' },
+  practised: { en: 'Practice tried', es: 'Práctica probada', pt: 'Prática experimentada' },
 } satisfies Record<string, Record<Lang, string>>;
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -94,7 +97,27 @@ function Node({ stop, member, size = 'sm' }: { stop: PathStop; member: boolean; 
   );
 }
 
+function Practised({ stop, member, lang }: { stop: PathStop; member: boolean; lang: Lang }) {
+  if (!member || !stop.practised) return null;
+  return (
+    <span className="pill pill-practised shrink-0" data-practised="">
+      <Sprout size={12} aria-hidden="true" /> {pick(L.practised, lang)}
+    </span>
+  );
+}
+
 function StateMark({ stop, member, lang, quiet }: { stop: PathStop; member: boolean; lang: Lang; quiet?: boolean }) {
+  const mark = <StateOnly stop={stop} member={member} lang={lang} quiet={quiet} />;
+  if (!member || !stop.practised) return mark;
+  return (
+    <span className="flex flex-wrap items-center gap-1.5 sm:justify-end">
+      {mark}
+      <Practised stop={stop} member={member} lang={lang} />
+    </span>
+  );
+}
+
+function StateOnly({ stop, member, lang, quiet }: { stop: PathStop; member: boolean; lang: Lang; quiet?: boolean }) {
   if (!member) {
     if (!stop.locked) return null;
     return (
@@ -158,6 +181,7 @@ function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind:
                 </span>
               )}
               {!member && !stop.locked && <span className="sans text-small text-[var(--ink-soft)]">{pick(L.openToAll, lang)}</span>}
+              <Practised stop={stop} member={member} lang={lang} />
             </div>
           </div>
           {stop.practice && (

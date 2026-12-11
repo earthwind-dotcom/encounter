@@ -33,6 +33,12 @@ source: "Session 04 — The world he walked into.md"
 
 :::timeline
 
+:::check
+Jesús era un judío galileo del siglo I que les hablaba a judíos bajo la ocupación romana. | consensus | Especialistas de todo tipo están de acuerdo, y por eso sus primeros oyentes sabían cosas que a nosotros nos tienen que explicar.
+Correr en público le costó la dignidad al padre, y ese escándalo es el punto de la historia. | debated | Kenneth Bailey hizo famosa esta lectura. Muchos lectores lo siguen; otros dudan que la vida de los pueblos de hoy sea una guía segura para el siglo I.
+Los fariseos eran un movimiento serio de renovación, no villanos disfrazados. | strong majority | Que no eran villanos lo acepta casi todo el mundo. Qué tan grande y popular era el movimiento todavía se discute, así que se queda en mayoría amplia.
+:::
+
 **Prueba esto**
 Lee una página de cualquiera de los cuatro relatos de la vida de Jesús. Solo una página.
 Anota cada pregunta que te despierte, incluidas las que te parezcan tontas u hostiles. No
@@ -43,6 +49,25 @@ intentes responder ninguna.
 1. ¿Qué suponías de esta historia antes de esta noche, y de dónde venía esa suposición?
 2. Si el punto es que el padre pierde la dignidad en público, ¿qué está afirmando la historia sobre Dios?
 3. La historia termina sin decirte qué decidió el hermano mayor. ¿Por qué crees que Jesús la dejó ahí?
+
+:::reflect assumptions
+¿Qué suponías de esta historia antes, y de dónde venía esa suposición?
+:::
+
+:::deeper Amy-Jill Levine, *Short Stories by Jesus: The Enigmatic Parables of a Controversial Rabbi* (HarperOne, 2014)
+Levine es una especialista judía en el Nuevo Testamento, y lee las parábolas como podría haberlas oído un oyente judío del siglo I. Lee lo que dice sobre la oveja perdida, la moneda perdida y los dos hijos junto a esta sesión. Fíjate en las lecturas que según ella los cristianos han añadido con los siglos, sobre todo las que convierten al propio pueblo de Jesús en los villanos, y pregúntate si su lectura cambia lo que crees que la historia afirma sobre Dios. La edición citada está en inglés.
+:::
+
+:::lookback A
+Cuatro sesiones sobre qué estás leyendo y cómo leerlo.
+
+- **Los relatos.** Los evangelios se escribieron más o menos entre 35 y 70 años después de la muerte de Jesús, por personas que organizaban lo que habían recibido, y miles de manuscritos permiten revisar el texto de cerca. *[consensus]*
+- **La Biblia.** Para la iglesia es un testigo que apunta a una persona. Cada parte pide que se lea como el tipo de escrito que es.
+- **La historia.** Un judío galileo, bautizado por Juan, crucificado bajo Poncio Pilato, cuyos seguidores pronto afirmaron que lo habían visto vivo. *[consensus]*
+- **El mundo.** Sus primeros oyentes sabían cosas que a nosotros nos tienen que explicar, y eso cambia cómo caen sus historias.
+
+Antes de la Parte B, vuelve a leer lo que escribiste. ¿Se ha movido algo?
+:::
 
 **Un siguiente paso**
 Escribe tus tres mejores preguntas. Guárdalas. Vas a volver a ellas en la sesión 5.

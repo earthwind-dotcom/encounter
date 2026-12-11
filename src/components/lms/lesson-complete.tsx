@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, CheckCircle2, Circle, Loader2, LogIn, PartyPopper, RotateCcw } from 'lucide-react';
 import { toggleProgress } from '@/app/actions';
+import { publishLessonState } from './lesson-state';
 import { completionAction, DONE_STATE_MS, progressSaved } from '@/lib/completion';
 import { atLastStep, requestStep, subscribeStep, type StepPosition } from './step-signal';
 
@@ -118,6 +119,7 @@ export function LessonComplete({
       if (!ok) throw new Error('not saved');
       setFailed(false);
       setDone(value);
+      publishLessonState({ itemKey, read: value });
       setAnnounce(value ? `${lessonLabel}: ${labels.completed}` : '');
       return true;
     } catch {
