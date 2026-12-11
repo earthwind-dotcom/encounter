@@ -20,7 +20,9 @@ sources:
 ## Why a church at all
 
 From the beginning, following Jesus was something people did together: they met, ate, prayed,
-read and looked after each other (Acts 2:42-47). *[consensus]* The things that keep a person going,
+read and looked after each other (Acts 2:42-47). *[consensus]*
+
+The things that keep a person going,
 being known, being challenged, being cared for when life falls apart, need other people.
 
 ## Signs of a healthy church
@@ -31,8 +33,8 @@ being known, being challenged, being cared for when life falls apart, need other
 - **It lets you say no,** to a role, a request, or the church itself, without punishment.
 - **It points you to Jesus,** more than to its leader, its brand or its building.
 
-*[our read]* These aren't the only signs, but a church that can't do these five is a hard place to
-grow.
+These aren't the only signs, but a church that can't do these five is a hard place to
+grow. *[our read]*
 
 ## Warning signs
 

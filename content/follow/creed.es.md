@@ -39,8 +39,11 @@ una traducción de trabajo del texto común en inglés:
 ## De dónde viene
 
 No lo escribieron los apóstoles, una línea cada uno, como dice una leyenda antigua. *[rejected]*
+
 Creció a partir de las preguntas que se les hacían a los nuevos creyentes de Roma en su bautismo, y
-llegó a la forma de arriba a lo largo de varios siglos. *[consensus]* Muchas iglesias, sobre todo en
+llegó a la forma de arriba a lo largo de varios siglos. *[consensus]*
+
+Muchas iglesias, sobre todo en
 Oriente, usan un primo más largo, el Credo de Nicea, y es el credo que más comparten las iglesias
 católicas, ortodoxas y protestantes. *[consensus]*
 

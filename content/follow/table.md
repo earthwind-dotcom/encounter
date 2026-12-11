@@ -26,13 +26,17 @@ by people who follow Jesus, in memory of him.
 ## What nearly all churches agree on
 
 The earliest written account comes from Paul, in a letter from the 50s AD, only about twenty years
-after Jesus' death. *[consensus]* He passes on what he was taught: on the night he was handed over,
+after Jesus' death. *[consensus]*
+
+He passes on what he was taught: on the night he was handed over,
 Jesus took bread, gave thanks, broke it and said, "This is my body, which is for you. Do this in
 remembrance of me." Then the cup: "This cup is the new covenant in my blood"
 (1 Corinthians 11:23-26).
 
 From the start, his followers met to "break bread" together, in homes, alongside prayer and
-teaching (Acts 2:42, 46). *[consensus]* The meal looks back to his death, looks around at the people
+teaching (Acts 2:42, 46). *[consensus]*
+
+The meal looks back to his death, looks around at the people
 sharing it, and looks forward to a day when he comes back.
 
 ## Where churches sincerely differ
@@ -42,7 +46,9 @@ Some churches believe the bread and wine truly become his body and blood; others
 present with them in a spiritual way; others that the meal is mainly a remembering. *[debated: how Jesus is present in the meal]*
 
 Churches also differ on who may take it, and how often: every week, every month, or a few times a
-year. *[debated: who takes it and how often]* Encounter doesn't decide this for you. The church you
+year. *[debated: who takes it and how often]*
+
+Encounter doesn't decide this for you. The church you
 join will have its own practice. It's fine to ask before you take it, and fine to wait.
 
 ## A meal you may already know

@@ -21,6 +21,7 @@ sources: []
 
 Doubt shows up in the Bible among Jesus' closest friends, even after the resurrection: "but some
 doubted" (Matthew 28:17), and Thomas, who wanted to see for himself (John 20:24-29). *[consensus]*
+
 A father asking Jesus for help blurts out, "I believe; help my unbelief!" (Mark 9:24), and Jesus
 helps him anyway.
 
@@ -44,7 +45,9 @@ first glow has faded. Those need different things: an answer, rest, or simply ti
 ## What doubt isn't
 
 It isn't the opposite of faith, and it isn't a sign you've failed. Trust that has never been
-tested hasn't had the chance to grow. *[our read]* You can follow Jesus with open questions; many
+tested hasn't had the chance to grow. *[our read]*
+
+You can follow Jesus with open questions; many
 people do for their whole lives.
 
 ## Where this leaves you
