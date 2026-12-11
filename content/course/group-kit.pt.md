@@ -103,9 +103,26 @@ Se alguém disser que está pensando em se machucar, que está sendo machucado o
 outra pessoa, o guia da conversa leva o grupo com delicadeza para outro assunto, e alguém da equipe
 conversa com essa pessoa em particular, na mesma hora. Primeiro, indiquem ajuda de verdade: a página
 [Converse com alguém](/talk) traz essa ajuda, e nos Estados Unidos a pessoa pode ligar ou mandar
-mensagem para o 988. Se a sua igreja tem uma política de proteção, sigam-na; se alguém estiver em
-perigo, liguem para os serviços de emergência. Não prometam guardar um segredo que mantém alguém em
-perigo.
+mensagem para o 988. Se alguém estiver em perigo, liguem para os serviços de emergência.
+
+Quando alguém contar a vocês sobre um dano, agora ou no passado:
+
+1. **Escutem.** Agradeçam por ter contado. Não investiguem, nem decidam quem está dizendo a verdade.
+2. **Não prometam segredo.** Mantenham em sigilo, mas não prometam guardar um segredo que mantém
+   alguém em perigo. Digam isso com gentileza, se possível antes que a pessoa conte mais.
+3. **Anotem as palavras da pessoa,** com a data, assim que puderem. As palavras dela, não a opinião
+   de vocês. Guardem em sigilo.
+4. **Avisem naquela mesma noite a sua pessoa de cuidado e o responsável pela proteção na igreja.** Se
+   a preocupação é sobre alguém da equipe da igreja, procurem alguém a quem essa pessoa não preste
+   contas.
+5. **Sigam a lei de onde vocês vivem e a política da sua igreja sobre denúncias.** Em muitos lugares
+   algumas pessoas, muitas vezes incluindo pastores, têm a obrigação de denunciar o abuso de uma
+   criança ou de um adulto vulnerável.
+
+Antes da primeira noite, a sua igreja verifica cada pessoa que conduz segundo a política dela, e a
+equipe escolhe uma **pessoa de cuidado** que não seja quem conduz. Os grupos são para adultos: se
+alguém com menos de 18 anos quiser vir, vale a política da sua igreja para jovens. A página completa,
+para todos, é [Como cuidamos das pessoas](/safeguarding).
 
 ## Outras noites
 

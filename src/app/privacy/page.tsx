@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GROUP_PRIVACY } from '@/lib/join';
+import { SAFE_LINK, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
@@ -52,6 +53,12 @@ const COPY = {
     es: 'Guardamos tu nombre, cómo contactarte y lo que escribiste, para que alguien pueda responderte. Solo las personas que responden los mensajes pueden verlos.',
     pt: 'Guardamos seu nome, como falar com você e o que você escreveu, para que alguém possa responder. Só as pessoas que respondem às mensagens podem vê-las.',
   },
+  safety: { en: 'If someone tells us about harm', es: 'Si alguien nos cuenta de un daño', pt: 'Se alguém nos contar sobre um dano' },
+  safetyP: {
+    en: 'What you share stays private, with one exception: if someone is in danger, or the law requires it, we can’t keep it to ourselves. Who can read what, and what we do, is set out on',
+    es: 'Lo que compartes se queda en privado, con una excepción: si alguien está en peligro, o la ley lo exige, no podemos guardárnoslo. Quién puede leer qué, y lo que hacemos, está explicado en',
+    pt: 'O que você compartilha fica em sigilo, com uma exceção: se alguém está em perigo, ou a lei exige, não podemos guardar só para nós. Quem pode ler o quê, e o que fazemos, está explicado em',
+  },
   cookies: { en: 'Cookies', es: 'Cookies', pt: 'Cookies' },
   cookiesP: {
     en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started. Your light or dark choice stays in your own browser.',
@@ -90,6 +97,10 @@ export default async function Privacy() {
           <p>{c('groupP')}</p>
           <h2>{c('message')}</h2>
           <p>{c('messageP')}</p>
+          <h2>{c('safety')}</h2>
+          <p>
+            {c('safetyP')} <Link href={SAFEGUARDING_PATH}>{pick(SAFE_LINK, lang)}</Link>.
+          </p>
           <h2>{c('cookies')}</h2>
           <p>{c('cookiesP')}</p>
           <h2>{c('deleting')}</h2>
