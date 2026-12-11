@@ -5,7 +5,7 @@ import { BookOpen, Clock, HelpCircle, NotebookPen, Timer } from 'lucide-react';
 import { getLang } from '@/lib/lang';
 import { renderMarkdown } from '@/lib/content';
 import { pageAccess } from '@/lib/session';
-import { withLocks } from '@/lib/access';
+import { gateFor, withLocks } from '@/lib/access';
 import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { completedKeys, noteVisit } from '@/lib/learner';
 import { getDb } from '@/lib/db';
@@ -26,7 +26,9 @@ import { PassagePicker } from '@/components/notebook/passage-picker';
 import { STUDY_COPY as C } from '../copy';
 import { localizeRef } from '@/lib/bible';
 import { readerLabels, readerPassage } from '../word-reader-data';
-import { seo } from '@/lib/seo';
+import { breadcrumbLd, ldGraph, learningResourceLd, seo } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { Byline } from '@/components/byline';
 import { BAR } from '@/lib/finish';
 import { isGatedView } from '@/lib/seo-server';
 import { ReviewLedger } from '@/components/review-ledger';
@@ -91,6 +93,11 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
     study && localizeRef(study.passage, 'en') !== localizeRef(l.example, 'en') ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`, lang) : null,
   ].filter((p) => p !== null);
 
+  const courseName = pick(C.course, lang);
+  const ld = ldGraph(
+    learningResourceLd({ path: `/study/${n}`, name: `${label(l)}: ${l.title}`, description: l.question, lang: textLang, minutes: l.minutes, position: l.pos, course: { name: courseName, path: '/study' }, free: !gateFor(`/study/${n}`) }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/study' }, { name: `${label(l)}: ${l.title}`, path: `/study/${n}` }]),
+  );
   const headBlock = (
     <header className="rise">
       <p className="kicker lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
@@ -121,6 +128,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> {l.step}</span>
             {done.has(key) && <span className="pill pill-ok">{pick(C.completed, lang)}</span>}
           </p>
+          <Byline reviews={l.reviews} lang={lang} className="mt-3" />
         </div>
       </div>
       {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
@@ -137,6 +145,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   if (locked) {
     return (
       <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
+        <JsonLd data={ld} />
         <div className="mx-auto max-w-[52rem] space-y-6">
           {headBlock}
           {askBlock}
@@ -165,6 +174,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
 
   return (
     <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
+        <JsonLd data={ld} />
       <LessonReader
         entries={readerEntriesList}
         head={`${label(l)} ${pick(C.of, lang)} ${all.length}`}

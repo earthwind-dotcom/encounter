@@ -359,7 +359,7 @@ export function PathHero({
         <p className="dek mt-4 !text-ui max-sm:hidden">{dek}</p>
         <div className="mt-5">{summary}</div>
       </div>
-      <PhotoFrame photo={photo} lang={lang} position={position} priority className="rise rise-2 h-[120px] !rounded-surface sm:h-[200px] md:h-full md:min-h-[260px] lg:min-h-[300px]" sizes="(min-width: 1024px) 460px, (min-width: 768px) 280px, 100vw" />
+      <PhotoFrame photo={photo} lang={lang} position={position} priority quality={60} className="rise rise-2 h-[120px] !rounded-surface sm:h-[200px] md:h-full md:min-h-[260px] lg:min-h-[300px]" sizes="(min-width: 1024px) 460px, (min-width: 768px) 280px, 100vw" />
     </header>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Newsreader, IBM_Plex_Mono, Geist } from 'next/font/google';
+import { preload } from 'react-dom';
+import './fonts.css';
 import './globals.css';
 import './a11y.css';
 import { getLang } from '@/lib/lang';
@@ -13,9 +14,12 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { PageViewBeacon } from '@/components/measure-beacon';
 
-const serif = Newsreader({ subsets: ['latin'], variable: '--font-serif', style: ['normal', 'italic'], weight: ['400', '500', '600'] });
-const sans = Geist({ subsets: ['latin'], variable: '--font-sans' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500'] });
+/**
+ * The fonts are self-hosted (src/app/fonts.css, F204). Only the two faces of the first screen are
+ * preloaded: Newsreader upright (headlines) and Geist (navigation, buttons). Italic and Plex Mono
+ * load when a page uses them, so they no longer compete with the hero photo.
+ */
+const FONT_PRELOADS = ['/fonts/newsreader-latin.woff2', '/fonts/geist-latin.woff2'] as const;
 
 /**
  * The site-wide defaults, in the reader's language. Pages add their own title, canonical URL and
@@ -46,8 +50,9 @@ const themeScript = `try{var t=localStorage.getItem('enc-theme');if(t==='light'|
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [lang, user] = await Promise.all([getLang(), getCurrentUser()]);
+  for (const href of FONT_PRELOADS) preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   return (
-    <html lang={HTML_LANG[lang]} data-elang={lang} className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={HTML_LANG[lang]} data-elang={lang} suppressHydrationWarning>
       <body>
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
         {/* The dawn backdrop: decorative, fixed, and outside every glass panel. */}

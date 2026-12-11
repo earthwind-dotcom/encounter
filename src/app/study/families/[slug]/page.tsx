@@ -23,6 +23,10 @@ import '@/app/orig-fonts.css';
 import { seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
+import { JsonLd } from '@/components/json-ld';
+import { Byline } from '@/components/byline';
+import { getRegister } from '@/lib/reviews';
+import { articleLd, breadcrumbLd, ldGraph } from '@/lib/seo';
 import { KNOWN } from '@/lib/known-paths';
 
 const inline = new Marked();
@@ -73,10 +77,27 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
   const lead = words[0];
   const books = lead ? getBookCounts(lead.strong) : [];
 
+  const hub = pick(F.name, lang);
+  const people = getRegister().people;
+  const ld = ldGraph(
+    articleLd({
+      path: `/study/families/${slug}`,
+      headline: f.title,
+      description: f.short,
+      lang: f.lang,
+      citations: f.works,
+      hub: { name: hub, path: '/study/families' },
+      reviews: f.reviews.map((r) => ({ name: people.find((p) => p.id === r.who)?.name ?? r.who, date: r.date })),
+    }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/study/families' }, { name: f.title, path: `/study/families/${slug}` }]),
+  );
+
   return (
     <article className="shell pt-8" lang={f.lang}>
+      <JsonLd data={ld} />
       <ReadingProgress />
       <PageHeader crumb={{ href: '/study/families', label: pick(F.name, lang) }} kicker={words.slice(0, 3).map((w) => w.entry.translit).join(' · ')} title={f.title} className="!pt-6 [&_h1]:max-w-[24ch]">
+        <Byline reviews={f.reviews} lang={lang} className="mt-5" />
         {!f.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
         {f.stale && <StaleNote lang={lang} />}
       </PageHeader>

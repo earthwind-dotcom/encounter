@@ -12,9 +12,17 @@ import { ImageResponse } from 'next/og';
  * Fonts and the photo are vendored in /assets/og (Newsreader and Geist are OFL; WOFF because
  * the renderer can't read WOFF2) so a build never depends on a font CDN being up.
  * Cards are rendered once at build time and cached.
+ *
+ * The renderer draws a PNG, about 820 KB for a photo card: over WhatsApp's preview limit (about
+ * 300 KB), so the thumbnail was often dropped. Each card is re-encoded as a JPEG (F199), around a
+ * sixth of the size with the same look; tests/og-cards.test.ts keeps every card under 150 KB.
  */
 export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_TYPE = 'image/png';
+export const OG_TYPE = 'image/jpeg';
+/** JPEG quality for the cards: high enough that the headline edges stay clean. */
+export const OG_QUALITY = 85;
+/** Unfurlers refetch cards often; the URL carries a content hash, so a day is safe (next.config.ts sets the same). */
+export const OG_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
 
 const ASSETS = path.join(process.cwd(), 'assets/og');
 const load = (f: string) => readFile(path.join(ASSETS, f));
@@ -73,7 +81,16 @@ function headline(title: string, size: number) {
 /** Typographer's quotes: the site prints ’ and “ ”, so the card does too. */
 const curly = (s: string) => s.replace(/(\w)'/g, '$1\u2019').replace(/'/g, '\u2018').replace(/"(\S)/g, '\u201c$1').replace(/"/g, '\u201d');
 
-export async function shareCard({ kicker, title: rawTitle, line: rawLine }: CardText) {
+/** The card as a JPEG response. */
+export async function shareCard(text: CardText): Promise<Response> {
+  const png = Buffer.from(await (await renderCard(text)).arrayBuffer());
+  const { default: sharp } = await import('sharp');
+  const jpeg = await sharp(png).jpeg({ quality: OG_QUALITY, mozjpeg: true, chromaSubsampling: '4:4:4' }).toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': OG_TYPE, 'Cache-Control': OG_CACHE } });
+}
+
+/** The card as the renderer draws it (PNG). */
+export async function renderCard({ kicker, title: rawTitle, line: rawLine }: CardText) {
   const title = curly(rawTitle);
   const line = rawLine ? curly(rawLine) : undefined;
   const [photo, serif, serifItalic, sans, sansBold] = await Promise.all([

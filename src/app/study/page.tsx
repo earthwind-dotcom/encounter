@@ -10,20 +10,23 @@ import { getSessions } from '@/lib/content';
 import { lastVisits, pickUp } from '@/lib/last-visited';
 import { currentIn, pathStates } from '@/lib/learner-home';
 import { currentStudy } from '@/lib/notebook';
-import { numberWord, pick, studyCoverage, t } from '@/lib/i18n';
+import { numberWord, pick, studyCoverage, t, type Lang } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
 import { canOpen } from '@/lib/access';
 import { JoinPanel } from '@/components/member-gate';
 import { CoursePath, PathHero, PathSummary, type PathPart } from '@/components/path/course-path';
 import { PHOTOS } from '@/lib/photos';
 import { STUDY_COPY as C } from './copy';
-import { seo } from '@/lib/seo';
+import { breadcrumbLd, courseLd, ldGraph, seo } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+
+const DESCRIPTION: Record<Lang, string> = { en: '{Lessons} lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: '{Lessons} lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.', pt: '{Lessons} lições para ler com cuidado qualquer passagem da Bíblia: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança.' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const title = pick(C.course, lang);
   const description = withCounts(pick(
-      { en: '{Lessons} lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: '{Lessons} lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.', pt: '{Lessons} lições para ler com cuidado qualquer passagem da Bíblia: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança.' },
+      DESCRIPTION,
       lang,
     ), lang);
   return { title, description, ...seo('/study', lang, { title, description }) };
@@ -93,8 +96,20 @@ export default async function StudyPage() {
 
   const progressLabel = `${completed} ${pick(C.of, lang)} ${total} ${pick(C.lessons, lang)} ${pick(C.done, lang)}`;
 
+  const ld = ldGraph(
+    courseLd({
+      path: '/study',
+      name: `Encounter: ${pick(C.course, lang)}`,
+      description: withCounts(pick(DESCRIPTION, lang), lang),
+      lang,
+      parts: lessons.map((l) => ({ name: `${pick(C.lesson, lang)} ${l.pos}: ${l.title}`, path: `/study/${l.n}`, minutes: l.minutes })),
+    }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: pick(C.course, lang), path: '/study' }]),
+  );
+
   return (
     <div className="shell pb-16">
+      <JsonLd data={ld} />
       <PathHero
         kicker={pick({ en: `A ${total}-lesson course · Reading the Bible Well`, es: `Un curso de ${total} lecciones · Leer bien la Biblia`, pt: `Um curso de ${total} lições · Ler bem a Bíblia` }, lang)}
         title={pick({ en: 'Read it slowly. Read it whole. Let it read you.', es: 'Léela despacio. Léela entera. Deja que te lea.', pt: 'Leia devagar. Leia inteira. Deixe que ela leia você.' }, lang)}

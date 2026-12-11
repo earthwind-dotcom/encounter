@@ -7,7 +7,7 @@ import { getSession, getSessions, questionsForSession, renderMarkdown, UNITS } f
 import { getPractice } from '@/lib/practices';
 import { PracticeGuideLink, SessionQuestions } from '@/components/cross-links';
 import { pageAccess } from '@/lib/session';
-import { withLocks } from '@/lib/access';
+import { gateFor, withLocks } from '@/lib/access';
 import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { canFacilitate } from '@/lib/auth';
 import { completedKeys, learnerState, noteVisit } from '@/lib/learner';
@@ -34,7 +34,9 @@ import { practiceDays } from '@/lib/practice';
 import { hasStage } from '@/lib/learner';
 import { StageAsk } from '@/components/stage-ask';
 import { Marked } from 'marked';
-import { seo } from '@/lib/seo';
+import { breadcrumbLd, ldGraph, learningResourceLd, seo } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { Byline } from '@/components/byline';
 import { OFFER_HREF } from '@/lib/routes';
 import { FOLLOW, FOLLOW_HREF, RHYTHM_HREF, STAGE_NAMES } from '@/lib/follow-copy';
 import { getDb } from '@/lib/db';
@@ -175,6 +177,11 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const raises = questionsForSession(n, lang);
   const guide = s.practiceSlug ? getPractice(s.practiceSlug, lang) : null;
 
+  const courseName = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
+  const ld = ldGraph(
+    learningResourceLd({ path: `/course/${n}`, name: `${label(s)}: ${s.title}`, description: s.question, lang: textLang, minutes: s.minutes, position: n, course: { name: courseName, path: '/course' }, free: !gateFor(`/course/${n}`) }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/course' }, { name: `${label(s)}: ${s.title}`, path: `/course/${n}` }]),
+  );
   const headBlock = (
     <header className="rise">
       <p className="kicker lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
@@ -193,6 +200,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
             {s.status === 'outline' && <span className="pill">{pick({ en: 'Outline', es: 'Esquema', pt: 'Esboço' }, lang)}</span>}
           </p>
+          <Byline reviews={s.reviews} lang={lang} className="mt-3" />
         </div>
       </div>
       {!s.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
@@ -209,6 +217,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   if (locked) {
     return (
       <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
+        <JsonLd data={ld} />
         <div className="mx-auto max-w-[52rem] space-y-6">
           {headBlock}
           {askBlock}
@@ -247,6 +256,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
 
   return (
     <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
+        <JsonLd data={ld} />
       <LessonReader
         entries={entries}
         head={`${label(s)} ${pick(L.of, lang)} ${all.length}`}

@@ -18,10 +18,13 @@ import { LearnerTools } from '@/components/learner-tools';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { canOpen } from '@/lib/access';
 import { Marked } from 'marked';
-import { seo } from '@/lib/seo';
+import { articleLd, breadcrumbLd, ldGraph, seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
+import { JsonLd } from '@/components/json-ld';
+import { Byline } from '@/components/byline';
+import { getRegister } from '@/lib/reviews';
 
 const inline = new Marked();
 
@@ -53,9 +56,25 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
   const tools = await learnerState(`question:${slug}`, lang);
 
   const { html } = withToc(renderMarkdown(q.body, lang));
+  const hub = pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang);
+  const people = getRegister().people;
+  const ld = ldGraph(
+    articleLd({
+      path: `/questions/${slug}`,
+      headline: q.title,
+      description: q.short,
+      lang: q.lang,
+      citations: q.works,
+      hub: { name: hub, path: '/questions' },
+      reviews: q.reviews.map((r) => ({ name: people.find((p) => p.id === r.who)?.name ?? r.who, date: r.date })),
+      image: `/questions/${slug}/opengraph-image`,
+    }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/questions' }, { name: q.title, path: `/questions/${slug}` }]),
+  );
 
   return (
     <article className="shell pt-8">
+      <JsonLd data={ld} />
       <ReadingProgress />
       <PageHeader
         crumb={{ href: '/questions', label: t('navQuestions', lang) }}
@@ -63,6 +82,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         title={<span lang={q.lang}>{q.title}</span>}
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
+        <Byline reviews={q.reviews} lang={lang} className="mt-5" />
         {!q.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
         {q.stale && <StaleNote lang={lang} />}
       </PageHeader>

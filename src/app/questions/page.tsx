@@ -13,12 +13,15 @@ import { catalogLabels, IX } from '@/components/indexes/copy';
 import { FeatureQuestion, FeatureSmall, QuestionRow, type QuestionEntry } from '@/components/indexes/entries';
 import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
-import { seo } from '@/lib/seo';
+import { breadcrumbLd, collectionLd, ldGraph, seo } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+
+const DESCRIPTION: Record<Lang, string> = { en: 'Honest, research-grounded answers to the questions that stop people from taking Jesus seriously.', es: 'Respuestas honestas y basadas en investigación a las preguntas que impiden tomar en serio a Jesús.', pt: 'Respostas honestas e baseadas em pesquisa às perguntas que impedem as pessoas de levar Jesus a sério.' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const title = pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang);
-  const description = pick({ en: 'Honest, research-grounded answers to the questions that stop people from taking Jesus seriously.', es: 'Respuestas honestas y basadas en investigación a las preguntas que impiden tomar en serio a Jesús.', pt: 'Respostas honestas e baseadas em pesquisa às perguntas que impedem as pessoas de levar Jesus a sério.' }, lang);
+  const description = pick(DESCRIPTION, lang);
   return { title, description, ...seo('/questions', lang, { title, description }) };
 }
 
@@ -118,11 +121,18 @@ export default async function QuestionsPage() {
     noun: { en: 'questions', es: 'preguntas', pt: 'perguntas' },
   });
 
+  const hub = pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang);
+  const ld = ldGraph(
+    collectionLd({ path: '/questions', name: hub, description: pick(DESCRIPTION, lang), lang, items: [...questions].sort((a, b) => a.order - b.order).map((q) => ({ name: q.title, path: `/questions/${q.slug}` })) }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/questions' }]),
+  );
+
   return (
     <div className="shell pb-6">
+      <JsonLd data={ld} />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-start lg:gap-12">
         <PageHeader kicker={t('navQuestions', lang)} title={pick({ en: 'Ask the hard ones.', es: 'Pregunta lo difícil.', pt: 'Pergunte o difícil.' }, lang)} dek={pick(intro, lang)} />
-        <PhotoFrame photo={PHOTOS.questionsPage} className="rise rise-2 h-[180px] !rounded-surface sm:h-[240px] lg:mt-16 lg:h-[300px]" sizes="(min-width: 1024px) 520px, 100vw">
+        <PhotoFrame photo={PHOTOS.questionsPage} priority quality={60} className="rise rise-2 h-[180px] !rounded-surface sm:h-[240px] lg:mt-16 lg:h-[300px]" sizes="(min-width: 1024px) 520px, 100vw">
           <span aria-hidden="true" className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgb(0_0_0/.62),rgb(0_0_0/.2)_60%,transparent)]" />
           <p className="absolute bottom-5 left-6 right-6 z-[2] m-0 max-w-[30ch] text-balance text-title italic leading-snug text-white [text-shadow:0_2px_14px_rgb(0_0_0/.5)]">
             {pick({ en: 'Doubt was never a disqualifier. Bring all of it.', es: 'La duda nunca descalificó a nadie. Trae todo.', pt: 'A dúvida nunca desqualificou ninguém. Traga tudo.' }, lang)}

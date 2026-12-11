@@ -133,6 +133,12 @@ export function citeLine(item: CiteItem, lang: Lang): string {
 
 export const citeLines = (items: unknown, lang: Lang): string[] => (Array.isArray(items) ? (items as CiteItem[]).map((i) => citeLine(i, lang)) : []);
 
+/** The registered works a reading list cites, in order (plain-string credits are skipped). For structured data. */
+export const citedWorks = (items: unknown): BibEntry[] =>
+  Array.isArray(items)
+    ? (items as CiteItem[]).flatMap((i) => (typeof i === 'object' && i && bibEntry(i.ref) ? [bibEntry(i.ref)!] : []))
+    : [];
+
 /** Every title a page may italicize for this work: its title, volume title, aliases and translated titles. */
 export function titlesOf(e: BibEntry): string[] {
   const out = [e.title, e.volumeTitle, e.journal, ...(e.aliases ?? []), ...Object.values(e.localized ?? {}).map((l) => l?.title)];

@@ -17,7 +17,8 @@ import { FreeAccountTag } from '@/components/member-gate';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { MemberHome } from '@/components/home/member-home';
-import { HOME_TITLE, SITE_DESCRIPTION, seo } from '@/lib/seo';
+import { authorLd, HOME_TITLE, ldGraph, organizationLd, SITE_DESCRIPTION, seo, websiteLd } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -100,6 +101,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={ldGraph(organizationLd(), websiteLd(lang), authorLd())} />
       <section className="shell grid items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
         <div className="rise">
           <span className="pill pill-accent"><Sparkles size={13} aria-hidden="true" /> {c('badge')}</span>
