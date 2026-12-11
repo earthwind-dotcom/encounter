@@ -39,10 +39,10 @@ export function QuestionRow({ q, member, current, lang, showUnread = true }: { q
     <li data-item="" data-href={href} data-group={q.theme} data-mine={q.mine ? '1' : undefined} data-done={q.done ? '1' : undefined} className="entry ruled-row grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-5 sm:grid-cols-[2.4rem_minmax(0,1fr)_auto] sm:px-2 sm:py-6">
       <span className="mono hidden pt-1 text-micro text-[var(--accent-ink)] sm:block" aria-hidden="true">{String(q.number).padStart(2, '0')}</span>
       <div className="min-w-0">
-        <h3 className="m-0 text-body font-medium leading-snug">
+        <h3 className="m-0 text-body font-medium leading-snug" lang={q.inEnglish ? 'en' : undefined}>
           <Link href={href} className="entry-link entry-title text-[var(--ink)]">{q.title}</Link>
         </h3>
-        <p className="entry-clamp mt-1.5 max-w-[68ch] text-ui leading-normal text-[var(--ink-soft)]">{q.short}</p>
+        <p lang={q.inEnglish ? 'en' : undefined} className="entry-clamp mt-1.5 max-w-[68ch] text-ui leading-normal text-[var(--ink-soft)]">{q.short}</p>
         <EvidenceBar labels={q.labels} lang={lang} className="mt-3" />
         <div className="sans mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-[var(--faint)]">
           <span className="inline-flex items-center gap-1.5"><Clock size={13} aria-hidden="true" /> {q.minutes} {pick(IX.minRead, lang)}</span>
@@ -91,7 +91,7 @@ export function FeatureSmall({ q, lang, member }: { q: QuestionEntry; lang: Lang
   const href = `/questions/${q.slug}`;
   return (
     <article className="entry paper lift flex h-full flex-col p-5">
-      <h3 className="m-0 text-body font-medium leading-snug">
+      <h3 className="m-0 text-body font-medium leading-snug" lang={q.inEnglish ? 'en' : undefined}>
         <Link href={href} className="entry-link entry-title text-[var(--ink)]">{q.title}</Link>
       </h3>
       <p className="entry-clamp mt-1.5 hidden text-ui leading-normal text-[var(--ink-soft)] sm:block">{q.short}</p>

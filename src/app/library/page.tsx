@@ -35,14 +35,15 @@ const ICONS: Record<LibraryKey, React.ReactNode> = { reflections: <Feather size=
 
 function Spine({ a, shelf, lang, signedIn, last }: { a: LibraryArticle; shelf: LibraryKey; lang: Lang; signedIn: boolean; last: boolean }) {
   const href = `/library/${shelf}/${a.slug}`;
+  const own = lang === 'en' || a.langs.includes(lang) ? undefined : 'en';
   return (
     <li data-item="" data-href={href} data-group={shelf} className="entry">
       <div className="spine">
         <p className="mono m-0 text-micro font-medium tracking-[.02em] text-[var(--shelf)]">{a.ref}</p>
-        <h3 className="mt-2 text-body font-medium leading-snug">
+        <h3 className="mt-2 text-body font-medium leading-snug" lang={own}>
           <Link href={href} className="entry-link entry-title text-[var(--ink)]">{pick(a.title, lang)}</Link>
         </h3>
-        <p className="entry-clamp mt-2 text-small leading-relaxed text-[var(--ink-soft)]">{libraryExcerpt(a, lang, 150)}</p>
+        <p className="entry-clamp mt-2 text-small leading-relaxed text-[var(--ink-soft)]" lang={own}>{libraryExcerpt(a, lang, 150)}</p>
         <div className="sans mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4 text-small text-[var(--faint)]">
           <span className="inline-flex items-center gap-1.5"><Clock size={13} aria-hidden="true" /> {libraryMinutes(a, lang)} {pick(IX.minRead, lang)}</span>
           {lang !== 'en' && !a.langs.includes(lang) && <span className="pill !px-2 !py-[.2rem]">{t('inEnglish', lang)}</span>}
@@ -72,10 +73,11 @@ export default async function LibraryPage() {
   const lastShelf = lastKey && keys.includes(lastKey[1] as LibraryKey) ? (lastKey[1] as LibraryKey) : null;
   const lastBook = lastShelf ? shelves.find((s) => s.key === lastShelf)?.books.find((a) => a.slug === lastKey![2]) : undefined;
   const feature = lastBook && lastShelf ? { shelf: lastShelf, a: lastBook, resume: true } : { shelf: shelves[0].key, a: shelves[0].books[0], resume: false };
+  const featureLang = !feature.a || lang === 'en' || feature.a.langs.includes(lang) ? undefined : 'en';
 
   const labels = catalogLabels(lang, {
     where: { en: 'the Library', es: 'la biblioteca', pt: 'a biblioteca' },
-    placeholder: { en: 'Search the Library: a word, a passage', es: 'Busca en la biblioteca: una palabra, un pasaje', pt: 'Busque na biblioteca: uma palavra, uma passagem' },
+    placeholder: { en: 'Search the Library', es: 'Busca en la biblioteca', pt: 'Busque na biblioteca' },
     noun: { en: 'entries', es: 'entradas', pt: 'entradas' },
   });
 
@@ -126,14 +128,15 @@ export default async function LibraryPage() {
               <div className="min-w-0">
                 <p id="lib-featured" className="kicker kicker-accent">{feature.resume ? pick(C.pickUp, lang) : `${pick(C.startWith, lang)} · ${LIBRARY_SECTIONS[feature.shelf].name}`}</p>
                 <p className="mono mt-4 text-small text-[var(--shelf)]">{feature.a.ref}</p>
-                <h2 className="mt-1 text-heading font-medium leading-[1.12] tracking-[-.012em]">
+                <h2 className="mt-1 text-heading font-medium leading-[1.12] tracking-[-.012em]" lang={featureLang}>
                   <Link href={`/library/${feature.shelf}/${feature.a.slug}`} className="entry-link entry-title text-[var(--ink)]">{pick(feature.a.title, lang)}</Link>
                 </h2>
-                <p className="mt-3 max-w-[62ch] text-body leading-relaxed text-[var(--ink-soft)]">{libraryExcerpt(feature.a, lang, 260)}</p>
+                <p className="mt-3 max-w-[62ch] text-body leading-relaxed text-[var(--ink-soft)]" lang={featureLang}>{libraryExcerpt(feature.a, lang, 260)}</p>
               </div>
               <div className="sans flex flex-wrap items-center gap-3 text-small text-[var(--faint)] md:flex-col md:items-end">
                 <span className="btn btn-sm" aria-hidden="true">{feature.resume ? pick(C.continue, lang) : pick(C.open, lang)} <ArrowRight size={14} /></span>
                 <span className="inline-flex items-center gap-1.5"><Clock size={13} aria-hidden="true" /> {libraryMinutes(feature.a, lang)} {pick(IX.minRead, lang)}</span>
+                {featureLang && <span className="pill !px-2 !py-[.2rem]">{t('inEnglish', lang)}</span>}
               </div>
             </article>
           </section>

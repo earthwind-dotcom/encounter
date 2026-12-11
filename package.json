@@ -22,6 +22,7 @@
     "e2e:home": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-learner-home.mts",
     "e2e:path": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-course-path.mts",
     "e2e:reader": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-lesson-reader.mts",
+    "e2e:indexes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-indexes.mts",
     "check:shell": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-shell.mts",
     "check:join": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-join.mts"
   },
