@@ -7,9 +7,10 @@ import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { BarChart3, BookHeart, Footprints, Inbox, Route, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
+import { BarChart3, BookHeart, Footprints, Inbox, PencilLine, Route, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
+import { SUGGEST } from '@/lib/suggest-copy';
 
 const COPY = {
   conversations: { en: 'Conversations', es: 'Conversaciones', pt: 'Conversas' },
@@ -119,6 +120,12 @@ export default async function Facilitate() {
           <Link href="/facilitate/measures" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
             <IconTile><BarChart3 size={19} /></IconTile>
             <span className="flex-1"><span className="kicker">{c('measuresKicker')}</span><span className="block font-medium">{c('measures')}</span></span>
+          </Link>
+        )}
+        {me.role === 'admin' && (
+          <Link href="/facilitate/suggestions" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-suggestions-link>
+            <IconTile><PencilLine size={19} /></IconTile>
+            <span className="flex-1"><span className="kicker">{pick(SUGGEST.deskKicker, lang)}</span><span className="block font-medium">{pick(SUGGEST.deskLink, lang)}</span></span>
           </Link>
         )}
       </div>

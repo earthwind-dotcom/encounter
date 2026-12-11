@@ -20,6 +20,7 @@ import { canOpen } from '@/lib/access';
 import { Marked } from 'marked';
 import { seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
+import { SuggestEdit } from '@/components/suggest-edit';
 
 const inline = new Marked();
 
@@ -113,6 +114,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
 
           <ReviewLedger reviews={q.reviews} lang={lang} textLang={q.lang} className="mt-10" />
           <ReadToEnd item={`question:${slug}`} />
+          <SuggestEdit page={`/questions/${slug}`} lang={lang} />
 
           <QuestionSessions sessions={q.sessions.map((n) => getSession(n, lang)).filter((x) => x !== null)} lang={lang} signedIn={tools.signedIn} />
 

@@ -1883,3 +1883,34 @@ html:has(.annotated) .dawn i { opacity: .38; }
 /* The in-app nudge on the member home: a quiet line, dismissible, private to the reader. */
 @keyframes nudge-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: no-preference) { .home-nudge { animation: nudge-in .45s var(--ease) both; } }
+
+/* "Suggest an edit" (src/components/suggest-edit.tsx, F243): a quiet line under the review ledger. */
+.suggest-edit {
+  display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .9rem; align-items: start;
+  margin-top: 1rem; padding: 1rem 0 .25rem; border-top: 1px solid var(--rule);
+  font-family: var(--sans); font-size: var(--text-small); line-height: 1.6; color: var(--ink-soft);
+}
+.suggest-edit-icon {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px;
+  color: var(--accent-ink); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.suggest-edit > div > p:first-child:last-child { padding-top: .45rem; }
+.suggest-edit-summary {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: -.2rem; cursor: pointer; list-style: none;
+  color: var(--accent-ink); font-weight: 550; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px;
+}
+.suggest-edit-summary::-webkit-details-marker { display: none; }
+.suggest-edit-summary:hover { text-decoration-color: currentColor; }
+.suggest-edit-summary:focus-visible, .suggest-edit-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.suggest-edit-chev { transition: transform .2s var(--ease); }
+.suggest-edit-details[open] .suggest-edit-chev { transform: rotate(180deg); }
+.suggest-edit-details form { max-width: 36rem; }
+.suggest-edit-details .field span { font-size: var(--text-micro); }
+.suggest-edit-hint { display: block; margin-top: .35rem; font-size: var(--text-micro); color: var(--faint); }
+.suggest-edit-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer;
+  color: var(--accent-ink); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px;
+}
+.suggest-edit-link:hover { text-decoration-color: currentColor; }
+.suggest-edit-done { display: flex; gap: .6rem; align-items: flex-start; padding-top: .45rem; outline: none; }
+@media (prefers-reduced-motion: reduce) { .suggest-edit-chev { transition: none; } }

@@ -47,6 +47,7 @@ import { partLookback, practisedSessions, reflectKey, type Lookback } from '@/li
 import { DEPTH } from '@/lib/depth-copy';
 import { GoDeeper, LookingBack, SessionCheck, SessionReflect } from '@/components/session-depth';
 import { StaleNote } from '@/components/stale-note';
+import { SuggestEdit } from '@/components/suggest-edit';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
 const inline = new Marked();
@@ -339,6 +340,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               )}
               <ReviewLedger reviews={s.reviews} lang={lang} textLang={textLang} className="mt-12" />
               <ReadToEnd item={key} />
+              <SuggestEdit page={`/course/${n}`} lang={lang} />
             </div>
           </div>
 

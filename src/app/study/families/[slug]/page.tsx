@@ -20,6 +20,7 @@ import { origAttrs } from '@/lib/word-segments';
 import '@/app/orig-fonts.css';
 import { seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
+import { SuggestEdit } from '@/components/suggest-edit';
 
 const inline = new Marked();
 
@@ -134,6 +135,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
           )}
 
           <ReviewLedger reviews={f.reviews} lang={lang} textLang={f.lang} className="mt-10" />
+          <SuggestEdit page={`/study/families/${slug}`} lang={lang} />
 
           <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
             <div className="space-y-5">

@@ -8,6 +8,7 @@ import { pick, t, type Lang } from '@/lib/i18n';
 import { ArticleHtml } from './article-html';
 import { LearnerTools } from './learner-tools';
 import { ReadingProgress } from './reading';
+import { SuggestEdit } from '@/components/suggest-edit';
 
 /**
  * One imported Marginalia article with its section's contents alongside, the same
@@ -90,6 +91,7 @@ export async function LegacyArticle({
           <div className="annot-main">
             {libraryAudience(section, lang) && <p className="audience-note mb-8">{libraryAudience(section, lang)}</p>}
             <ArticleHtml html={article.html} />
+            <SuggestEdit page={`${base}/${slug}`} lang={lang} className="mt-10" />
           </div>
         </div>
         {children && (
