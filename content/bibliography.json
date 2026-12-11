@@ -225,6 +225,16 @@
   {"id": "bernstein-1993-hell", "author": "Bernstein", "title": "The Formation of Hell", "year": "1993", "notes": "Cited in the Library in short form only; the repo gives no publisher or year."},
   {"id": "johnston-2002-sheol", "author": "Johnston", "title": "Shades of Sheol", "year": "2002", "notes": "Cited in the Library in short form only; the repo gives no publisher or year."},
   {"id": "barr-garden-of-eden", "author": "Barr", "title": "The Garden of Eden and the Hope of Immortality", "notes": "Cited in the Library in short form only; the repo gives no publisher or year."},
+  {"id": "strawn-2017-ot-dying", "author": "Brent A. Strawn", "title": "The Old Testament Is Dying: A Diagnosis and Recommended Treatment", "year": "2017", "publisher": "Baker Academic", "aliases": ["The Old Testament Is Dying"]},
+  {"id": "brueggemann-1997-ot-theology", "author": "Walter Brueggemann", "title": "Theology of the Old Testament: Testimony, Dispute, Advocacy", "year": "1997", "publisher": "Fortress", "aliases": ["Theology of the Old Testament"]},
+  {"id": "noll-2006-civil-war", "author": "Mark A. Noll", "title": "The Civil War as a Theological Crisis", "year": "2006", "publisher": "University of North Carolina Press"},
+  {"id": "glancy-2002-slavery", "author": "Jennifer A. Glancy", "title": "Slavery in Early Christianity", "year": "2002", "publisher": "Oxford University Press"},
+  {"id": "douglass-1845-narrative", "author": "Frederick Douglass", "title": "Narrative of the Life of Frederick Douglass, an American Slave", "year": "1845", "publisher": "Anti-Slavery Office", "aliases": ["Narrative of the Life of Frederick Douglass"], "notes": "Quoted from the Appendix."},
+  {"id": "hume-1748-enquiry", "author": "David Hume", "title": "An Enquiry Concerning Human Understanding", "year": "1748", "notes": "First published in 1748 as Philosophical Essays Concerning Human Understanding and retitled in 1758; section 10 is \"Of Miracles\". Publisher left out because readers will use any modern edition."},
+  {"id": "lewis-1947-miracles", "author": "C. S. Lewis", "title": "Miracles", "year": "1947", "publisher": "Geoffrey Bles", "notes": "Chapter 8, \"Miracle and the Laws of Nature\"."},
+  {"id": "earman-2000-abject-failure", "author": "John Earman", "title": "Hume's Abject Failure: The Argument Against Miracles", "year": "2000", "publisher": "Oxford University Press", "aliases": ["Hume's Abject Failure"]},
+  {"id": "hartley-1992-leviticus", "author": "John E. Hartley", "title": "Leviticus", "year": "1992", "publisher": "Word", "series": "Word Biblical Commentary", "volume": "4"},
+  {"id": "george-1999-gilgamesh", "author": "Andrew George", "title": "The Epic of Gilgamesh: A New Translation", "year": "1999", "publisher": "Penguin", "notes": "Tablet XI, the flood story."},
   {"id": "sandeen-roots", "author": "Sandeen", "title": "The Roots of Fundamentalism", "notes": "Cited in the Library in short form only; the repo gives no publisher or year."},
   {"id": "weber-second-coming", "author": "Weber", "title": "Living in the Shadow of the Second Coming", "notes": "Cited in the Library in short form only; the repo gives no publisher or year."}
 ]
