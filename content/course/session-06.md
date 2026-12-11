@@ -14,11 +14,11 @@ source: "Session 06 — The hard teachings, did he mean it.md"
 
 <!-- participant -->
 
-*A note before you start: this session touches on how "turn the other cheek" has been used against people being abused. If that's you, or it's close to home, you can skip it, and [real help is here](/talk).*
-
 **The question**
 Love your enemies. Turn the other cheek. Is that a literal instruction, or a nice ideal nobody
 is expected to live?
+
+*A note before you start: this session touches on how "turn the other cheek" has been used against people being abused. If that's you, or it's close to home, you can skip it, and [real help is here](/talk).*
 
 **The text: Matthew 5:38–41, 44**
 > You have heard that it was said, "An eye for an eye and a tooth for a tooth." But I tell you,

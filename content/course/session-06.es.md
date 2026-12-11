@@ -13,11 +13,11 @@ source: "Session 06 — The hard teachings, did he mean it.md"
 
 <!-- participant -->
 
-*Una nota antes de empezar: esta sesión toca cómo se ha usado "pon la otra mejilla" contra personas que sufren abuso. Si eres tú, o te toca de cerca, puedes saltártela, y [aquí hay ayuda real](/talk).*
-
 **La pregunta**
 Ama a tus enemigos. Pon la otra mejilla. ¿Es una instrucción literal, o un ideal bonito que
 nadie espera que se viva?
+
+*Una nota antes de empezar: esta sesión toca cómo se ha usado "pon la otra mejilla" contra personas que sufren abuso. Si eres tú, o te toca de cerca, puedes saltártela, y [aquí hay ayuda real](/talk).*
 
 **El texto: Mateo 5:38–41, 44**
 > Ustedes han oído que se dijo: "Ojo por ojo y diente por diente." Pero yo les digo: no le

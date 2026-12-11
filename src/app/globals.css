@@ -1224,10 +1224,12 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .glance, .glance tbody, .glance tr, .glance th, .glance td { display: block; width: auto; }
   .glance tbody tr { padding: .85rem 0; border-bottom: 1px solid var(--rule); }
   .glance tbody tr:last-child { border-bottom: 0; }
-  .glance tbody th, .glance td { padding: 0; border: 0; }
+  .glance tbody th, .glance td { width: auto; padding: 0; border: 0; }
   .glance td { margin-top: .35rem; }
   .glance td::before { content: attr(data-label); display: block; font-size: var(--text-micro); font-weight: 600; letter-spacing: .04em; color: var(--faint); }
 }
+/* Room at the end of the page so the fixed Leave quickly button never covers the last lines. */
+body:has(.leave-quickly) { padding-bottom: 4.5rem; }
 /* Above the phone tab bar (app shell, #49) while it shows; back down when it hides for typing. */
 @media (max-width: 1023px) {
   html:has(.tabbar) { --bottom-chrome: 76px; }
