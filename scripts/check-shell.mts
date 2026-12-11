@@ -170,10 +170,20 @@ async function headerFits(page: Page, who: string) {
 async function palette(page: Page, who: string) {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(BASE + '/questions', { waitUntil: 'load' });
-  await page.keyboard.press('/');
-  expect(!(await page.locator('dialog[aria-label] input[role=combobox]').isVisible()), `${who}: a bare "/" should not open search (WCAG 2.1.4)`);
-  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+k' : 'Control+k');
   const input = page.locator('input[role=combobox]');
+  const cmdK = process.platform === 'darwin' ? 'Meta+k' : 'Control+k';
+  // ⌘K until it opens: proves the page is hydrated (the key listener is attached) before testing "/".
+  for (let i = 0; i < 40 && !(await input.isVisible()); i++) {
+    await page.keyboard.press(cmdK);
+    await page.waitForTimeout(250);
+  }
+  expect(await input.isVisible(), `${who}: ⌘K should open search`);
+  await page.keyboard.press('Escape');
+  await page.locator('main').first().click({ position: { x: 5, y: 5 } }).catch(() => {});
+  await page.keyboard.press('/');
+  await page.waitForTimeout(200);
+  expect(!(await input.isVisible()), `${who}: a bare "/" should not open search (WCAG 2.1.4)`);
+  await page.keyboard.press(cmdK);
   await input.waitFor({ state: 'visible' });
   const list = page.locator('[data-palette-list]');
   await input.pressSequentially('forg', { delay: 30 });

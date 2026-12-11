@@ -7,6 +7,7 @@ import { getLessons } from './study';
 import { getPractices } from './practices';
 import { getFamilies } from './word-families';
 import { pick, type Lang } from './i18n';
+import { smartQuotes } from './typography';
 
 /**
  * Plain in-memory search over everything published. The corpus is small (a few hundred
@@ -121,7 +122,7 @@ export function search(query: string, lang: Lang, limit = 30): Hit[] {
     }
     if (!all) continue;
     const tool = TOOLS.some((t) => t.href === doc.href);
-    hits.push({ href: doc.href, section: doc.section, title: doc.title, snippet: tool ? '' : snippet(doc.text, terms[0]), score: score * doc.weight });
+    hits.push({ href: doc.href, section: doc.section, title: doc.title, snippet: tool ? '' : smartQuotes(snippet(doc.text, terms[0])), score: score * doc.weight });
   }
   return hits.sort((a, b) => b.score - a.score).slice(0, limit);
 }
