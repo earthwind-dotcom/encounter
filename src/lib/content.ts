@@ -214,6 +214,8 @@ export interface Session {
   media?: LessonMedia;
   /** Estimated minutes to read the participant guide (about 200 words a minute). */
   minutes: number;
+  /** The whole session's time from its `minutes:` frontmatter, when the session sets one. */
+  sessionMinutes?: number;
   participant: string;
   facilitator: string;
   /** False when the reader asked for another language and this is the English fallback. */
@@ -241,6 +243,7 @@ function readSession(file: string, translated: boolean): Session {
     participant: participant.trim(),
     facilitator: facilitator.trim(),
     minutes: readingMinutes(participant),
+    sessionMinutes: typeof data.minutes === 'number' && data.minutes > 0 ? data.minutes : undefined,
     translated,
   };
 }
