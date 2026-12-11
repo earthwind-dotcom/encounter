@@ -21,6 +21,8 @@ hearing, eat and talk, go home with something to try.
 | **Table** | 25 min | Smaller groups of three or four, or the whole group if it's small. The session's harder questions, or the practice for the week. |
 | **Sending** | 10 min | The week's practice, in one sentence. One small next step. Thank people and finish on time. |
 
+Each session's leader's guide also has its own run of show, with the meal, the brief and the invitation timed in, and it runs longer: 105 to 115 minutes. If you follow the guide, plan for that. The [run sheet](/facilitate/group-kit/run-sheet) uses each session's own timings, so print it for the night you're running.
+
 Finish when you said you would. People come back to groups that respect their evening.
 
 ### The easy question

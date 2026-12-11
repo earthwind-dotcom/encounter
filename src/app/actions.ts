@@ -51,6 +51,12 @@ const ERRORS: Record<string, { es: string; pt: string }> = {
   'Give the group a name.': { es: 'Ponle un nombre al grupo.', pt: 'Dê um nome ao grupo.' },
   'Sign in first.': { es: 'Primero entra a tu cuenta.', pt: 'Entre na sua conta primeiro.' },
   'That code doesn’t match a group. Check it with your facilitator.': { es: 'Ese código no corresponde a ningún grupo. Revísalo con tu facilitador.', pt: 'Esse código não corresponde a nenhum grupo. Confira com seu facilitador.' },
+  'Only this group’s leaders can do that.': { es: 'Solo quienes dirigen este grupo pueden hacer eso.', pt: 'Só quem conduz este grupo pode fazer isso.' },
+  'Only the group’s leader can change its co-leaders.': { es: 'Solo quien dirige el grupo puede cambiar a sus colíderes.', pt: 'Só quem conduz o grupo pode mudar os colíderes.' },
+  'Pick a start date.': { es: 'Elige una fecha de inicio.', pt: 'Escolha uma data de início.' },
+  'Pick a session.': { es: 'Elige una sesión.', pt: 'Escolha uma sessão.' },
+  'No account uses that email yet. Ask them to make a free account first.': { es: 'Ninguna cuenta usa ese correo todavía. Pídele que primero cree una cuenta gratis.', pt: 'Nenhuma conta usa esse e-mail ainda. Peça que primeiro crie uma conta grátis.' },
+  'They already lead this group.': { es: 'Esa persona ya dirige este grupo.', pt: 'Essa pessoa já conduz este grupo.' },
   'This link has expired or was already used. Ask for a new one.': { es: 'Este enlace venció o ya se usó. Pide uno nuevo.', pt: 'Este link expirou ou já foi usado. Peça um novo.' },
 };
 
@@ -402,6 +408,83 @@ export async function archiveCohortAction(cohortId: number, archived: boolean) {
   if (!(await canManageCohort(db, user, cohortId))) return;
   await db.query('UPDATE cohorts SET archived = $1 WHERE id = $2', [archived, cohortId]);
   revalidatePath('/facilitate/groups');
+}
+
+// ---------- group leaders' tools (schedule, register, co-leaders, members, code) ----------
+// Every check of who may do what lives in src/lib/cohorts.ts (groupRole), tested in tests/groups.test.ts.
+
+async function groupDone(cohortId: number, r: import('@/lib/cohorts').GroupResult): Promise<FormState> {
+  if ('error' in r) return fail(r.error);
+  revalidatePath('/facilitate/groups');
+  revalidatePath(`/facilitate/groups/${cohortId}`);
+  return { ok: true };
+}
+
+async function leaderContext() {
+  const user = await getCurrentUser();
+  return user ? { user, db: await getDb(), lib: await import('@/lib/cohorts') } : null;
+}
+
+export async function scheduleAction(cohortId: number, _: FormState, form: FormData): Promise<FormState> {
+  const c = await leaderContext();
+  if (!c) return fail('Sign in first.');
+  const startsOn = String(form.get('starts_on') ?? '').trim();
+  const wd = String(form.get('weekday') ?? '');
+  return groupDone(
+    cohortId,
+    await c.lib.setSchedule(c.db, c.user, cohortId, {
+      startsOn: startsOn || null,
+      weekday: /^[0-6]$/.test(wd) ? Number(wd) : null,
+      meetsAt: String(form.get('meets_at') ?? '').trim() || null,
+      place: String(form.get('place') ?? ''),
+    }),
+  );
+}
+
+export async function skipWeekAction(cohortId: number, date: string, skip: boolean): Promise<FormState> {
+  const c = await leaderContext();
+  if (!c) return fail('Sign in first.');
+  return groupDone(cohortId, await c.lib.setSkip(c.db, c.user, cohortId, date, skip));
+}
+
+export async function attendanceAction(cohortId: number, _: FormState, form: FormData): Promise<FormState> {
+  const c = await leaderContext();
+  if (!c) return fail('Sign in first.');
+  const { getSessions } = await import('@/lib/content');
+  const present = form.getAll('present').map(Number).filter(Number.isInteger);
+  return groupDone(cohortId, await c.lib.recordAttendance(c.db, c.user, cohortId, Number(form.get('session_n')), present, getSessions('en').length));
+}
+
+export async function removeMemberAction(cohortId: number, userId: number): Promise<FormState> {
+  const c = await leaderContext();
+  if (!c) return fail('Sign in first.');
+  return groupDone(cohortId, await c.lib.removeMember(c.db, c.user, cohortId, userId));
+}
+
+export async function newCodeAction(cohortId: number): Promise<FormState> {
+  const c = await leaderContext();
+  if (!c) return fail('Sign in first.');
+  return groupDone(cohortId, await c.lib.regenerateCode(c.db, c.user, cohortId));
+}
+
+export async function addCoLeaderAction(cohortId: number, _: FormState, form: FormData): Promise<FormState> {
+  const c = await leaderContext();
+  if (!c) return fail('Sign in first.');
+  // The answer says whether an account exists, so the same brake as sign-in applies.
+  const ip = await clientIp();
+  if (throttle.isBlocked(ip, 'coleader')) return fail('Too many attempts. Please wait a few minutes.');
+  const r = await c.lib.addCoLeader(c.db, c.user, cohortId, String(form.get('email') ?? ''));
+  if ('error' in r && r.error.startsWith('No account')) throttle.fail(ip, 'coleader');
+  return groupDone(cohortId, r);
+}
+
+export async function removeCoLeaderAction(cohortId: number, userId: number): Promise<FormState> {
+  const c = await leaderContext();
+  if (!c) return fail('Sign in first.');
+  const r = await c.lib.removeCoLeader(c.db, c.user, cohortId, userId);
+  // A co-leader who steps down can no longer see the group: send them back to their page.
+  if ('ok' in r && userId === c.user.id && !(await c.lib.groupRole(c.db, c.user, cohortId))) redirect('/');
+  return groupDone(cohortId, r);
 }
 
 // ---------- password reset ----------

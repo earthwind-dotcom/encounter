@@ -21,6 +21,8 @@ vale la pena, comer y conversar, volver a casa con algo para probar.
 | **Mesa** | 25 min | Grupos más pequeños de tres o cuatro, o el grupo completo si es pequeño. Las preguntas más difíciles de la sesión, o la práctica de la semana. |
 | **Envío** | 10 min | La práctica de la semana, en una frase. Un pequeño paso siguiente. Dar las gracias a todos y terminar a tiempo. |
 
+Además, la guía para facilitar de cada sesión tiene su propio orden, con la comida, la explicación y la invitación con tiempo asignado, y dura más: de 105 a 115 minutos. Si siguen la guía, cuenten con eso. La [hoja de la noche](/facilitate/group-kit/run-sheet) usa los tiempos de cada sesión, así que imprímanla para la noche que van a tener.
+
 Terminen cuando dijeron que lo harían. La gente vuelve a los grupos que respetan su noche.
 
 ### La pregunta fácil

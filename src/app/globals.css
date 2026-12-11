@@ -1640,3 +1640,64 @@ html:has(.annotated) .dawn i { opacity: .38; }
 .you-chip { transition: background-color .18s var(--ease), color .18s var(--ease); }
 .you-private[open] { border-color: var(--rule-strong); }
 @media (prefers-reduced-motion: reduce) { .you-track .you-seg { animation: none; } .you-note, .you-note:hover { transition: none; transform: none; } }
+/* ---------- a group's own page (/facilitate/groups/ID): Tonight, the register, the schedule ---------- */
+.btn-danger { background: var(--danger); color: #fff; box-shadow: none; }
+.btn-danger:hover { color: #fff; }
+.tonight {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--rule-strong));
+  background-color: color-mix(in srgb, var(--paper) 82%, transparent);
+}
+.tonight::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 4px; z-index: -1;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+.tonight-glow {
+  position: absolute; inset: -30% -25% auto auto; width: 60%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 18%, transparent), transparent);
+}
+.tonight-n {
+  font-family: var(--serif); font-size: clamp(3rem, 2.2rem + 3vw, 4.5rem); line-height: .85; font-weight: 400; letter-spacing: -.04em;
+  font-variant-numeric: lining-nums;
+  background: linear-gradient(160deg, var(--accent), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tonight-q { font-family: var(--serif); font-size: var(--text-title); line-height: 1.35; font-style: italic; border-left: 2px solid var(--accent); padding-left: 1rem; text-wrap: pretty; }
+.tonight-list { counter-reset: q; }
+.tonight-list li { counter-increment: q; position: relative; padding-left: 2rem; }
+.tonight-list li::before {
+  content: counter(q); position: absolute; left: 0; top: .1rem; width: 1.4rem; height: 1.4rem; border-radius: 999px;
+  display: grid; place-items: center; font-family: var(--sans); font-size: var(--text-micro); font-weight: 600;
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+.roster-chip {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .3rem .8rem .3rem .35rem; border-radius: 999px;
+  background: var(--glass-inner-2); box-shadow: 0 0 0 1px var(--rule) inset; font-family: var(--sans); font-size: var(--text-small);
+}
+.roster-chip.is-care { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent) inset; background: color-mix(in srgb, var(--gold) 9%, transparent); }
+.avatar {
+  display: inline-grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 999px;
+  font-family: var(--sans); font-size: var(--text-micro); font-weight: 600; color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+}
+.register-row {
+  display: flex; align-items: center; gap: .75rem; min-height: 3rem; padding: .35rem .75rem; border-radius: var(--radius-control);
+  cursor: pointer; transition: background-color .15s var(--ease);
+}
+.register-row:hover { background: var(--glass-inner-hover); }
+.register-row:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.register-row input { width: 1.25rem; height: 1.25rem; accent-color: var(--ok); flex: none; }
+.register-row:has(input:checked) { background: var(--ok-soft); }
+.sched-row { display: grid; grid-template-columns: 4.75rem 1fr auto; align-items: center; gap: .75rem; min-height: 3rem; padding: .3rem 0; }
+.sched-row.is-next { margin-inline: -.6rem; padding-inline: .6rem; border-radius: var(--radius-control); background: var(--accent-soft); }
+.sched-row.is-past { color: var(--faint); }
+.sched-row.is-skip { color: var(--faint); font-style: italic; }
+.sched-n { font-family: var(--serif); font-size: var(--text-body); font-variant-numeric: lining-nums tabular-nums; }
+.confirm-pop { animation: confirm-in .18s var(--ease); }
+@keyframes confirm-in { from { opacity: 0; transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .confirm-pop { animation: none; } }
+.code-big { font-family: var(--mono); font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); letter-spacing: .28em; color: var(--accent); font-weight: 500; }
+/* The run sheet's table questions and the leader-only footnote. */
+.sheet-questions li + li { margin-top: .35rem; }
+@media print {
+  .tonight::before, .tonight-glow { display: none; }
+}

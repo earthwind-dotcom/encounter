@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
-import { requireFacilitator } from '@/lib/session';
+import { requireGroupLeader } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { cohortInvite, cohortsForFacilitator } from '@/lib/cohorts';
 import { GROUP_PRIVACY, joinUrl, shortJoinUrl } from '@/lib/join';
@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TableCard({ params }: { params: Promise<{ id: string }> }) {
-  const me = await requireFacilitator();
+  const me = await requireGroupLeader();
   const { id } = await params;
   const db = await getDb();
   // Only a group this facilitator leads (or any, for an admin), and only while it is open.

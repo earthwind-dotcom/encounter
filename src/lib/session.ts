@@ -41,3 +41,14 @@ export async function requireFacilitator(): Promise<User> {
   if (!canFacilitate(user)) redirect('/');
   return user;
 }
+
+/**
+ * The groups pages: facilitators and admins, and anyone a leader has added as a co-leader (any
+ * role). Which group they may open is checked per group with `groupRole`.
+ */
+export async function requireGroupLeader(next = '/facilitate/groups'): Promise<User> {
+  const user = await requireUser(next);
+  const { leadsAnyGroup } = await import('./cohorts');
+  if (!(await leadsAnyGroup(await getDb(), user))) redirect('/');
+  return user;
+}

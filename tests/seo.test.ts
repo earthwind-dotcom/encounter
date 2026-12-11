@@ -63,8 +63,10 @@ describe('routes, for crawlers', () => {
   it('has no top-level loading boundary, so <main> carries the page and notFound() can send a 404', () => {
     expect(existsSync(path.join(APP, 'loading.tsx'))).toBe(false);
     // Only member segments stream a skeleton.
-    for (const d of ['account', 'facilitate/groups', 'study/notebook', 'study/words']) expect(existsSync(path.join(APP, d, 'loading.tsx')), d).toBe(true);
-    for (const d of ['questions', 'practices', 'course', 'study', 'library', 'about', 'facilitate']) expect(existsSync(path.join(APP, d, 'loading.tsx')), d).toBe(false);
+    for (const d of ['account', 'study/notebook', 'study/words']) expect(existsSync(path.join(APP, d, 'loading.tsx')), d).toBe(true);
+    // Not the groups pages: under a loading boundary a leader's saved change never came back in a
+    // production build (Next 16.2), and the button stayed busy (see src/components/page-loading.tsx).
+    for (const d of ['questions', 'practices', 'course', 'study', 'library', 'about', 'facilitate', 'facilitate/groups']) expect(existsSync(path.join(APP, d, 'loading.tsx')), d).toBe(false);
   });
 
   it('returns a real 404 for unknown slugs on every content route', () => {
