@@ -106,8 +106,8 @@ export function NotebookPanel({ items, labels }: { items: PanelItem[]; labels: P
                     {w.kind === 'study' ? <BookOpenText size={14} /> : <PenLine size={14} />}
                   </span>
                   <span className="sr-only">{w.kind === 'study' ? labels.kindStudy : labels.kindPage}: </span>
-                  <span className="sans min-w-0 flex-1 truncate text-micro font-semibold uppercase tracking-[.08em] text-[var(--accent-ink)]">{w.context}</span>
-                  <span className="mono shrink-0 text-micro text-[var(--faint)]">{w.date}</span>
+                  <span className="sans line-clamp-2 min-w-0 flex-1 text-micro font-semibold uppercase leading-snug tracking-[.08em] text-[var(--accent-ink)]">{w.context}</span>
+                  <span className="mono shrink-0 self-start pt-0.5 text-micro text-[var(--faint)]">{w.date}</span>
                 </span>
                 <span className="mt-2.5 line-clamp-3 block whitespace-pre-line text-ui leading-relaxed text-[var(--ink-soft)] group-hover:text-[var(--ink)]">{w.body}</span>
               </Link>

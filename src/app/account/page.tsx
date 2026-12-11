@@ -215,7 +215,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </Row>
 
         <Row id="data" icon={<Download size={18} />} title={c('data')} hint={c('dataHint')}>
-          <a href="/api/notebook/export" download className="btn btn-ghost" data-export-notes=""><Download size={15} aria-hidden="true" /> {c('download')}</a>
+          <a href="/api/notebook/export" download className="btn btn-ghost max-w-full !whitespace-normal text-left" data-export-notes=""><Download size={15} aria-hidden="true" /> {c('download')}</a>
           <p className="sans mt-3 max-w-[52ch] text-micro leading-relaxed text-[var(--faint)]">{c('downloadNote')}</p>
         </Row>
 

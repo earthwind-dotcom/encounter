@@ -318,7 +318,7 @@ export default async function YouPage() {
             finished={rings.study.done === rings.study.total ? { href: '/study/complete', label: c('finishedStudy') } : null}
           />
         </div>
-        <ul className="sans m-0 mt-5 grid list-none grid-cols-2 gap-px overflow-hidden rounded-control border border-[var(--rule)] bg-[var(--rule)] p-0 lg:grid-cols-4" data-you-stats="">
+        <ul className="sans m-0 mt-5 grid list-none grid-cols-2 gap-px overflow-hidden rounded-control border border-[var(--rule)] bg-[var(--rule)] p-0 md:grid-cols-4" data-you-stats="">
           {stats.map((s) => (
             <li key={s.label} className="flex flex-col gap-1 bg-[var(--paper)] px-4 py-4 sm:px-5">
               <span className="you-figure">{s.n}</span>
