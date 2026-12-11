@@ -9,7 +9,7 @@ import { getQuestions, getSessions } from '@/lib/content';
  * wording it replaced, so a fixed label or claim can't quietly come back.
  */
 const ROOT = path.resolve(__dirname, '..');
-const DIRS = ['content/course', 'content/questions', 'content/study', 'content/about', 'content/practices', 'content/follow'];
+const DIRS = ['content/course', 'content/questions', 'content/study', 'content/about', 'content/practices', 'content/follow', 'content/leaders'];
 const files = DIRS.flatMap((dir) =>
   readdirSync(path.join(ROOT, dir))
     .filter((f) => f.endsWith('.md'))

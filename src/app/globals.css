@@ -1822,3 +1822,53 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .check-opts, .check-help, .lookback-glow { display: none !important; }
   .deeper-spine { display: none; } .deeper-card { grid-template-columns: 1fr; }
 }
+
+/* ---------- Before your first night: the one-page summary (F125) ---------- */
+/* Light paper and dark ink whatever the site theme, like the table card: it is made to print. */
+.leader-sheet {
+  --ink: #1d1b19; --ink-soft: #4a4540; --faint: #675f57; --accent: #9a4a26; --accent-ink: #7c3a1d; --ok: #2f6b47;
+  --rule: rgb(70 50 30 / 0.16); --rule-strong: rgb(70 50 30 / 0.28);
+  max-width: 60rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 2.75rem);
+  background: #fffdf9; color: var(--ink); border-radius: var(--radius-surface);
+  box-shadow: 0 0 0 1px var(--rule), 0 28px 56px -32px rgb(90 45 20 / .45);
+}
+.leader-sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; border-bottom: 2px solid var(--ink); padding-bottom: .75rem; }
+.leader-sheet-title { margin: 0; font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.1; letter-spacing: -.015em; }
+.leader-sheet-h { margin: 1.5rem 0 .55rem; font-family: var(--sans); font-size: var(--text-ui); font-weight: 650; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+.leader-sheet-h .mono { color: var(--accent-ink); font-size: var(--text-micro); margin-right: .35rem; }
+.leader-shape { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--radius-control); overflow: hidden; }
+.leader-shape li { display: flex; flex-direction: column; gap: .25rem; padding: .75rem .85rem; font-family: var(--sans); }
+.leader-shape li + li { border-left: 1px solid var(--rule); }
+.leader-shape-name { font-weight: 650; font-size: var(--text-small); }
+.leader-shape-name .mono { font-weight: 400; color: var(--accent-ink); font-size: var(--text-micro); margin-left: .25rem; }
+.leader-shape-what { font-size: var(--text-micro); line-height: 1.45; color: var(--ink-soft); }
+.leader-sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.25rem; }
+.leader-sheet-piece ul { margin: 0; padding: 0; list-style: none; font-family: var(--sans); font-size: var(--text-small); line-height: 1.45; }
+.leader-sheet-piece li { position: relative; padding-left: 1.5rem; margin-top: .35rem; }
+.leader-sheet-piece li::before { content: ""; position: absolute; left: 0; top: .2em; width: .85em; height: .85em; border: 1.5px solid var(--accent); border-radius: 3px; }
+.leader-sheet-safe { margin-top: 1.75rem; padding: 1rem 1.15rem; border-left: 3px solid var(--accent); background: rgb(154 74 38 / .06); border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+.leader-sheet-safe .leader-sheet-h { margin-top: 0; }
+.leader-sheet-safe p { margin: 0; font-family: var(--sans); font-size: var(--text-small); line-height: 1.5; }
+@media (max-width: 47.99rem) {
+  .leader-shape { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .leader-shape li:nth-child(3) { border-left: 0; }
+  .leader-shape li:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .leader-sheet-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .leader-sheet { max-width: none; padding: 0; box-shadow: none; border-radius: 0; font-size: 9.5pt; }
+  .leader-sheet-title { font-size: 17pt; }
+  .leader-sheet-head { padding-bottom: .4rem; }
+  .leader-sheet-h { margin: .7rem 0 .3rem; font-size: 9.5pt; }
+  .leader-shape li { padding: .4rem .55rem; gap: .1rem; }
+  .leader-sheet-piece li { margin-top: .12rem; line-height: 1.35; }
+  .leader-sheet-safe { margin-top: .9rem; padding: .55rem .8rem; }
+  .leader-shape { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .leader-shape li + li { border-left: 1px solid var(--rule); border-top: 0; }
+  .leader-sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leader-sheet-piece li, .leader-shape-what, .leader-sheet-safe p { font-size: 8.5pt; }
+  .leader-sheet-piece, .leader-sheet-safe { break-inside: avoid; }
+  .leader-sheet { margin-top: 0 !important; }
+  .shell:has(> .leader-sheet) { padding-top: 0 !important; padding-bottom: 0 !important; }
+  main:has(.leader-sheet) { min-height: 0 !important; }
+}

@@ -25,6 +25,8 @@ export const STUDY_PART_KEYS = ['start', 'observe', 'investigate', 'interpret', 
 export const MOVE_KEYS = ['observe', 'investigate', 'interpret', 'reflect'] as const;
 export const FIELD_KINDS = ['line', 'long', 'outline'] as const;
 export const PRACTICE_KIND_KEYS = ['words', 'body', 'quiet', 'rest', 'hands', 'people', 'reading'] as const;
+/** The two parts of Before your first night (src/lib/first-night-copy.ts FIRST_NIGHT_PARTS). */
+export const LEADER_PART_KEYS = ['ready', 'care'] as const;
 export const LIBRARY_SECTION_KEYS = ['reflections', 'roots', 'provenance', 'wonder', 'encounter', 'colophon'] as const;
 
 /** A string with something in it. Not trimmed: the loaders get the text exactly as the file has it. */
@@ -158,6 +160,23 @@ export const FollowMeta = z.looseObject({
   practice: z.strictObject({ title: text, body: text }).optional(),
   prompt: z.strictObject({ label: text, hint: z.string().optional(), placeholder: z.string().optional() }).optional(),
   sources: z.array(CiteItem).optional(),
+  reviews: Reviews,
+});
+
+/** A leader piece (content/leaders), such as Before your first night (F125). */
+export const LeaderMeta = z.strictObject({
+  title: text,
+  /** 'first-night' so far. */
+  track: text,
+  part: z.enum(LEADER_PART_KEYS),
+  order: posInt,
+  minutes: posInt,
+  /** One line under the title on the path. */
+  question: text,
+  short: text,
+  checklist: z.array(text).min(3).max(5),
+  try: z.strictObject({ title: text, body: text, href: Href, link: text }),
+  from: z.array(Related).min(1),
   reviews: Reviews,
 });
 
