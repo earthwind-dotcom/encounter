@@ -301,6 +301,12 @@ export interface Question {
   lang: Lang;
   translated: boolean;
   reviewed: boolean;
+  /**
+   * `status: draft` in frontmatter: written, not yet checked by a scholar and a pastor. A draft
+   * never appears in a list, search, the sitemap or at its address, except to an admin
+   * previewing it (questionForViewer).
+   */
+  draft: boolean;
 }
 
 function readQuestion(file: string, slug: string, lang: Lang, translated: boolean): Question {
@@ -320,11 +326,12 @@ function readQuestion(file: string, slug: string, lang: Lang, translated: boolea
     lang,
     translated,
     reviewed: Boolean(data.reviewed),
+    draft: data.status === 'draft',
   };
 }
 
-/** Questions in the reader's language where a translation exists, English otherwise. */
-export const getQuestions = cache((lang: Lang = 'en'): Question[] => {
+/** Every question file, drafts included. Only for the helpers below and the content tests. */
+export const getAllQuestions = cache((lang: Lang = 'en'): Question[] => {
   const dir = path.join(CONTENT, 'questions');
   return readdirSync(dir)
     .filter((f) => /^[a-z0-9-]+\.md$/.test(f))
@@ -338,7 +345,17 @@ export const getQuestions = cache((lang: Lang = 'en'): Question[] => {
     .sort((a, b) => a.order - b.order);
 });
 
+/** Published questions in the reader's language where a translation exists, English otherwise. Never drafts. */
+export const getQuestions = cache((lang: Lang = 'en'): Question[] => getAllQuestions(lang).filter((q) => !q.draft));
+
 export const getQuestion = (slug: string, lang: Lang = 'en') => getQuestions(lang).find((q) => q.slug === slug) ?? null;
+
+/** Drafts awaiting review, for the admin preview and the content tests. */
+export const getDraftQuestions = (lang: Lang = 'en') => getAllQuestions(lang).filter((q) => q.draft);
+
+/** The question at /questions/<slug> for this viewer: a published one for anyone, a draft only for an admin. */
+export const questionForViewer = (slug: string, lang: Lang, isAdmin: boolean) =>
+  getQuestion(slug, lang) ?? (isAdmin ? (getDraftQuestions(lang).find((q) => q.slug === slug) ?? null) : null);
 
 /** The inverse of `sessions:`: the Hard Questions a session raises, in question order. */
 export const questionsForSession = (n: number, lang: Lang = 'en') => getQuestions(lang).filter((q) => q.sessions.includes(n));
