@@ -73,7 +73,7 @@ mentions both: "sitting in an idol's temple" (8:10) and "whatever is sold in the
 meal in a temple.
 
 **The readers' own words.** "We know that we all have knowledge" (8:1) and "no idol is anything in the
-world" (8:4) sound like the Corinthians' own lines, which Paul quotes and then corrects. *[strong majority: many translations put them in quotation marks; where each quote ends is debated]* They knew
+world" (8:4) sound like the Corinthians' own lines, which Paul quotes and then corrects. *[strong majority: many translations put them in quotation marks; scholars differ on where each quote ends]* They knew
 the idols were nothing, so they felt free to eat anywhere. Paul agrees, then says knowledge isn't the
 point: "Knowledge puffs up, but love builds up" (8:1).
 
