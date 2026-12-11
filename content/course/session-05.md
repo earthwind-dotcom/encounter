@@ -28,7 +28,7 @@ If you had to sum up what Jesus was on about, in one sentence, what would it be?
 **Then read side by side:** Matthew 5:3–10 and Luke 6:20–26 (the Beatitudes, in two versions).
 
 **What we know**
-- "Kingdom of God" was Jesus' main theme. It appears far more often in his sayings than any other phrase. *[consensus]*
+- "Kingdom of God" was Jesus' main theme. It is the theme he returns to most. *[consensus]*
 - It doesn't mean a place you go when you die. It means God's rule: God putting the world right, and doing it here. The prayer he taught says "your kingdom come... on earth as in heaven." *[consensus]*
 - To people living under Roman occupation, "kingdom" was political language. There was already a kingdom running their lives. *[consensus]*
 - Jesus talked about the kingdom as both arriving now (in what he did) and still to come in full. Scholars call this "already and not yet." *[strong majority]*
@@ -89,8 +89,8 @@ and "hunger and thirst for righteousness."
 4. *Already and not yet.* Jesus speaks of the kingdom as arriving in his healings and meals
    ("if I cast out demons by the finger of God, then the kingdom of God has come upon you,"
    Luke 11:20) and also as still to come (the prayer, "your kingdom come"). Most scholars
-   accept both strands go back to Jesus; what he expected about timing is genuinely debated,
-   and you can say so. *[strong majority on both strands; debated on timing]*
+   accept both strands go back to Jesus. *[strong majority]* What he expected about timing is
+   genuinely debated, and you can say so. *[debated: some think he expected the end within a generation; others read him differently]*
 
 5. *Two Beatitude lists, one tradition.* Matthew and Luke each draw on a shared source and
    shape it. Luke's blunt "you who are poor" and his woes fit his concern for the economically
@@ -98,7 +98,7 @@ and "hunger and thirst for righteousness."
    his concern with the kind of person a disciple becomes. Whether Jesus said one or both, or
    something behind both, is debated. What's worth drawing out: the Gospels show their shaping
    openly, and it doesn't erase the edge. Both lists turn the world's rankings upside down.
-   *[consensus that both edited a shared tradition; debated which is closer]*
+   *[strong majority: most scholars think both drew on a shared source; some think Luke used Matthew]*
 
 6. *One word on "meek".* Matthew 5:5 quotes Psalm 37:11, and *praus* doesn't mean weak. Point
    to the Roots entry on the site if people want more.
@@ -113,8 +113,9 @@ spot it." Walk them through it once in the room, with a minute of silence for ea
   that (and session 6 is about exactly this). But his message had public consequences, and the
   Romans treated him as a threat. "Spiritual versus political" is a modern split he wouldn't
   have recognised.
-- *"If Matthew changed Luke's words, how can I trust either?"* Careful: neither copied the
-  other here; both shaped a common source. Ancient biographers were expected to arrange and
+- *"If Matthew changed Luke's words, how can I trust either?"* Careful: most scholars think
+  neither copied the other here and both shaped a common source (a minority think Luke used
+  Matthew). Ancient biographers were expected to arrange and
   frame. And the substance survives the shaping: blessing on the poor, reversal of status.
 - *"Didn't Jesus expect the world to end right away, and get it wrong?"* A serious scholarly
   position (Albert Schweitzer made it famous, and Dale Allison has argued a version of it). It

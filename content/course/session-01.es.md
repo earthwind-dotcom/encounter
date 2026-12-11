@@ -27,10 +27,12 @@ source: "Session 01 — Where did these documents come from.md"
 *Tipo de escrito: la apertura formal de una obra de historia antigua, dedicada a un patrocinador.*
 
 **Lo que sabemos**
-- Los cuatro evangelios se escribieron más o menos entre 40 y 70 años después de la muerte de Jesús, entre el año 70 y el 100 d. C., aproximadamente. Por lo general se fecha primero a Marcos. Las cartas de Pablo son anteriores, de los años 50. *[consensus]*
-- Al principio circularon sin nombre de autor. Los títulos "según Mateo / Marcos / Lucas / Juan" aparecen en el siglo II; Ireneo nombra a los cuatro hacia el año 180. *[consensus: que los títulos son posteriores; en debate si los nombres tradicionales son exactos]*
-- Tenemos más de 5.000 manuscritos griegos, además de traducciones y citas. Difieren en miles de detalles pequeños (ortografía, orden de las palabras) y en unos pocos más grandes (el final de Marcos, la mujer sorprendida en adulterio), todos señalados en las Biblias modernas. Ninguna enseñanza de la iglesia depende de una lectura en disputa. *[consensus]*
-- En el mundo de Lucas, "testigo ocular" y "relato ordenado" significaban material heredado, organizado y moldeado con un propósito. Más flexible que el acta de un juicio, más firme que una leyenda. *[debated: una postura destacada]*
+- Los cuatro evangelios se escribieron más o menos entre 35 y 70 años después de la muerte de Jesús, entre el año 65 y el 100 d. C., aproximadamente. Por lo general se fecha primero a Marcos. Las cartas de Pablo son anteriores, de los años 50. *[consensus]*
+- Al principio circularon sin nombre de autor. Los títulos "según Mateo / Marcos / Lucas / Juan" aparecen en el siglo II; Ireneo nombra a los cuatro hacia el año 180. *[consensus]*
+- Si los nombres tradicionales son los autores reales, o al menos conservan un recuerdo real de quién estuvo detrás de cada evangelio, es otra pregunta. *[debated: los especialistas, creyentes y escépticos, están de verdad divididos]*
+- Tenemos más de 5.000 manuscritos griegos, además de traducciones y citas. Las diferencias entre ellos suman cientos de miles, casi todas triviales (ortografía, orden de las palabras), más unas pocas más grandes (el final de Marcos, la mujer sorprendida en adulterio), todas señaladas en las Biblias modernas. *[consensus]*
+- Ninguna creencia central del cristianismo depende solo de un versículo en disputa. Bart Ehrman, un especialista escéptico en crítica textual, sostiene que algunos cambios sí afectaron cómo se leían ciertos pasajes. La añadidura teológica más conocida, una línea sobre la Trinidad en 1 Juan 5:7, no está en ningún manuscrito griego antiguo y las Biblias modernas la dejan fuera. *[strong majority: la mayoría de los especialistas en crítica textual, creyentes o no]*
+- En el mundo de Lucas, "testigo ocular" y "relato ordenado" significaban material heredado, organizado y moldeado con un propósito. Más flexible que el acta de un juicio, más firme que una leyenda. *[strong majority: la mayoría de los especialistas lee a Lucas como un historiador antiguo; algunos piensan que se tomó más libertad, otros menos]*
 
 **Prueba esto**
 Esta noche lee el capítulo 1 de Marcos como si nunca hubieras oído nada de eso. Escribe tres o
@@ -64,25 +66,29 @@ patrocinador). Pregúntale al grupo qué clase de documento empieza así.
 **La explicación, di más o menos esto.**
 
 1. *Las fechas.* A Jesús lo ejecutaron hacia el año 30 d. C. Los evangelios se escribieron
-   entre el 70 y el 100, aproximadamente, Marcos primero. Eso cae dentro de la memoria viva,
+   entre el 65 y el 100, aproximadamente, Marcos primero. Eso cae dentro de la memoria viva,
    pero después de que la primera generación empezó a morir, y esa es parte de la razón por la
    que se pusieron por escrito. *[consensus]*
 2. *Los nombres.* Los evangelios no nombran a sus autores en el texto. Los títulos conocidos
    aparecen en el siglo II; Ireneo, hacia el 180, es el primero que nombra a los cuatro y
-   sostiene que tienen que ser exactamente cuatro. Si los nombres tradicionales son los
-   autores reales está en debate. Que los títulos son posteriores, no. *[consensus / en debate]*
+   sostiene que tienen que ser exactamente cuatro. Que los títulos son posteriores no está en
+   duda. *[consensus]* Si los nombres tradicionales son los autores reales es otra pregunta, y
+   sigue abierta. *[debated: los especialistas, creyentes y escépticos, están de verdad divididos]*
 3. *Las copias.* Más de 5.000 manuscritos griegos, además de traducciones y citas en
-   escritores antiguos. No coinciden en miles de lugares, casi todos triviales. Un puñado de
+   escritores antiguos. Las diferencias suman cientos de miles, casi todas triviales. Un puñado de
    pasajes más largos están en disputa y se marcan en toda Biblia moderna (Marcos 16:9–20;
    Juan 7:53–8:11). La disciplina que ordena todo esto es la crítica textual, y sus resultados
-   son públicos. Ninguna doctrina depende de un versículo en disputa. *[consensus]*
+   son públicos. *[consensus]* Ninguna creencia central del cristianismo depende solo de un
+   versículo en disputa, aunque Ehrman sostiene que algunos cambios sí afectaron cómo se leían
+   ciertos pasajes (la línea tardía sobre la Trinidad en 1 Juan 5:7 es la añadidura famosa, y
+   las Biblias modernas la quitan). *[strong majority: la mayoría de los especialistas en crítica textual, creyentes o no]*
 4. *Qué significaba "confiable" entonces.* Los historiadores antiguos, Lucas incluido,
    organizaban el material para decir algo, componían discursos, suavizaban la cronología. Eso
    no los hace mentirosos; los hace escritores antiguos. La pregunta no es "¿cada detalle es la
    transcripción de un video?" sino "¿nos están dando lo esencial de lo que pasó y de lo que
-   significó?". *[debated: una postura destacada]*
+   significó?". *[strong majority: la mayoría de los especialistas en la historiografía antigua; algunos le dan a Lucas más libertad, otros menos]*
 
-Presenta aquí las etiquetas de confianza y úsalas durante todo el curso.
+Presenta aquí las cinco etiquetas de confianza y úsalas durante todo el curso.
 
 **La práctica, cómo presentarla.** "Antes de estudiar Marcos a fondo, léanlo una vez como
 extraños. El capítulo 1, esta noche, sin comentarios. Escriban su reacción de entrada, sea

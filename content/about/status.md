@@ -4,12 +4,12 @@ n: "03"
 ref: "honest status"
 eyebrow: "About 03 · Honest status"
 lede: "It seems only right to say which parts are real."
-revised: "28 September 2026"
+revised: "10 December 2026"
 ---
 
 ## Finished
 
-- **Hard Questions.** Eighteen answers, in English and Spanish.
+- **Hard Questions.** Twenty-five answers, in English and Spanish.
 - **The Library.** Fifteen sermons (Reflections), five word studies (Roots) and ten studies of
   where texts came from (Provenance), carried over from Marginalia.
 - **The Course.** All thirteen sessions have a participant guide and a facilitator guide.
@@ -39,6 +39,24 @@ revised: "28 September 2026"
 
 ## Corrections made
 
+- **10 December 2026.** Session 6 called the text of Jesus' prayer "Father, forgive them" (Luke
+  23:34) Consensus. It's missing from some of the earliest manuscripts, so it's now Debated, and
+  session 8 notes it too.
+- **10 December 2026.** Four pages described Genesis 1 as poetry. It's a tightly built, rhythmic
+  text, not poetry in the Hebrew sense, and the pages now say so.
+- **10 December 2026.** Session 1 said the manuscripts differ in "thousands" of places. It's
+  hundreds of thousands, nearly all trivial. "No teaching rests on a disputed reading" was
+  labelled Consensus; it's now Strong majority, with Bart Ehrman's objection stated.
+- **10 December 2026.** Some labels were stronger than the field: the answer on whether Jesus
+  claimed to be God (on Philippians 2 and 1 Corinthians 8), the answer on hell (on Jesus'
+  warnings), and several course points. Each now carries the label the evidence supports. Labels that mixed two standings were split in two, and notes like
+  "a leading view" now say plainly who holds the view.
+- **10 December 2026.** Session 10 now lists John Stott's *The Cross of Christ*, the strongest case
+  that substitution is the center of the cross, and says that whether Jesus spoke the ransom
+  saying (Mark 10:45) himself is debated.
+- **27 November 2026.** A check of every citation in the course fixed four errors: Dale Allison's
+  view of the resurrection (session 9), the label on "kingdom of heaven" (session 5), the date of
+  Aulén's *Christus Victor* and a wrong session reference (session 10).
 - **28 September 2026.** Marginalia became Encounter. Every article kept its text, translations
   and sources; links to the old single page now go to real addresses.
 - **7 September 2026.** The confidence labels were being used with eight different names against a

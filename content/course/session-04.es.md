@@ -27,8 +27,8 @@ source: "Session 04 — The world he walked into.md"
 **Lo que sabemos**
 - Jesús era un judío galileo del siglo I que les hablaba a judíos del siglo I bajo la ocupación romana. Todo lo que dice está dirigido a gente que ya sabía cosas que a nosotros nos tienen que explicar. *[consensus]*
 - Las propiedades de la familia, el honor y la reputación pública no eran asuntos privados. Le pertenecían a todo el pueblo. Un hijo que pedía su parte antes de tiempo hacía algo socialmente violento, fuera cual fuera su situación legal exacta. *[consensus: sobre el mundo social; los detalles legales precisos son menos seguros]*
-- Un hombre mayor y respetado que corría en público tenía que levantarse la túnica para hacerlo. En esa cultura le costaba la dignidad delante de todos los que miraban. *[debated: una postura destacada, asociada a Kenneth Bailey]*
-- Los fariseos eran un movimiento serio de renovación que buscaba ayudar a la gente común a vivir con fidelidad, no villanos disfrazados. Casi todo lo que los evangelios muestran que Jesús discute con ellos es el tipo de discusión que se da entre gente de la misma casa. *[consensus]*
+- Un hombre mayor y respetado que corría en público tenía que levantarse la túnica para hacerlo. En esa cultura le costaba la dignidad delante de todos los que miraban. Kenneth Bailey, que enseñó durante décadas en el Medio Oriente, hizo famosa esta lectura. *[debated: muchos lectores siguen a Bailey; otros dudan que la vida de los pueblos de hoy sea una guía segura para el siglo I]*
+- Los fariseos eran un movimiento serio de renovación que buscaba ayudar a la gente común a vivir con fidelidad, no villanos disfrazados. Casi todo lo que los evangelios muestran que Jesús discute con ellos es el tipo de discusión que se da entre gente de la misma casa. *[strong majority: que no eran villanos lo acepta casi todo el mundo; qué tan grande y popular era el movimiento todavía se discute]*
 
 **Prueba esto**
 Lee una página de cualquiera de los cuatro relatos de la vida de Jesús. Solo una página.
@@ -69,14 +69,14 @@ mayor afuera y sin resolución.
 1. *Aquí todo es público.* En un pueblo, los asuntos de la familia eran asuntos de la
    comunidad. La vergüenza y el honor no eran sentimientos, eran moneda. La petición del hijo
    menor insulta al padre delante de todos, y la respuesta del padre, dos veces, es cargar con
-   un costo público en lugar de defender su posición. *[consensus: el honor y la vergüenza
-   como el sistema social que operaba]*
+   un costo público en lugar de defender su posición. *[strong majority: la mayoría de los
+   especialistas usa el modelo de honor y vergüenza; algunos piensan que explica menos de Judea de lo que se dice]*
 
 2. *La carrera.* Un hombre mayor con posición no corría. Hacerlo significaba levantarse la
    túnica y mostrar las piernas, algo indigno delante de todo el pueblo. Kenneth Bailey sostuvo
    que el padre corre para llegar a su hijo antes que el pueblo, echándose encima la
    humillación. Es una lectura hermosa, y es la reconstrucción de un especialista, no un hecho
-   establecido. Di cuál de las dos cosas es. *[debated: una postura destacada]*
+   establecido. Di cuál de las dos cosas es. *[debated: muchos siguen a Bailey; otros dudan que la vida de los pueblos de hoy sea una guía segura]*
 
 3. *Una advertencia que vale la pena decir en voz alta.* Bailey basó buena parte de su lectura
    en la vida de los pueblos del Medio Oriente moderno, y otros especialistas han cuestionado
@@ -121,8 +121,8 @@ hace todo lector serio antes de interpretar.
 - Kenneth E. Bailey, *Jacob and the Prodigal* (InterVarsity Press, 2003).
 - Amy-Jill Levine, *Short Stories by Jesus: The Enigmatic Parables of a Controversial Rabbi* (HarperOne, 2014).
 - Klyne R. Snodgrass, *Stories with Intent: A Comprehensive Guide to the Parables of Jesus* (Eerdmans, 2008).
-- Bruce J. Malina, *The New Testament World: Insights from Cultural Anthropology* (Westminster John Knox Press).
-- Amy-Jill Levine y Marc Zvi Brettler, eds., *The Jewish Annotated New Testament* (Oxford University Press).
+- Bruce J. Malina, *The New Testament World: Insights from Cultural Anthropology*, 3.ª ed. (Westminster John Knox Press, 2001).
+- Amy-Jill Levine y Marc Zvi Brettler, eds., *The Jewish Annotated New Testament*, 2.ª ed. (Oxford University Press, 2017).
 
 Las reconstrucciones culturales de Bailey se repiten mucho en sermones sin sus
 advertencias; preséntalas como su lectura, no como un hecho de fondo.

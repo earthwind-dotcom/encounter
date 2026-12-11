@@ -68,17 +68,16 @@ médico: Jesús no niega que los invitados estén enfermos. Dice que justo por e
 1. *Quiénes eran los cobradores de impuestos.* En Galilea trabajaban para la administración de
    Herodes Antipas, cobrando peajes e impuestos, muchas veces como contratistas que se quedaban
    con lo que pudieran exprimir por encima de la cuota. Se les veía como colaboradores del
-   orden de ocupación y como deshonestos. Leví habría sido rico y resentido por los demás.
-   *[strong majority; los detalles del sistema de impuestos están en debate, así que mantenlo
-   general]*
+   orden de ocupación y como deshonestos. A Leví lo habrían resentido, y quizá le iba bien con eso.
+   *[strong majority: el panorama general; los detalles de los impuestos son inciertos, así que
+   mantenlo general]*
 
 2. *Las comidas como declaraciones.* Compartir la mesa significaba aceptar a alguien. Muchos
    grupos en tiempos de Jesús, los fariseos entre ellos, se preocupaban mucho por la pureza en
    las comidas como una manera de vivir la santidad en la vida ordinaria. Era una meta seria y
-   admirable. La práctica de Jesús le dio la vuelta a la lógica: la santidad no se protegía
-   manteniendo lejos a lo impuro; se contagiaba en la otra dirección. *[consensus: sobre las
-   comidas como marcadores de frontera; "santidad contagiosa" es la frase de Craig Blomberg y
-   un resumen justo de una lectura de mayoría amplia]*
+   admirable. *[consensus]* La práctica de Jesús le dio la vuelta a la lógica: la santidad no se
+   protegía manteniendo lejos a lo impuro; se contagiaba en la otra dirección. "Santidad
+   contagiosa", el título del estudio de Craig Blomberg, es un resumen justo. *[strong majority]*
 
 3. *La fama es histórica.* "Un glotón y un borracho, amigo de cobradores de impuestos y
    pecadores" (Mateo 11:19; Lucas 7:34) es un insulto. La iglesia primitiva no lo inventaría.
@@ -88,8 +87,8 @@ médico: Jesús no niega que los invitados estén enfermos. Dice que justo por e
    movimiento laico popular que intentaba mantener fiel a Israel. Jesús discutía con ellos
    porque estaba cerca de ellos, no lejos. Las caricaturas cristianas de los fariseos han
    alimentado siglos de desprecio hacia los judíos; no las repitas. Amy-Jill Levine, una
-   especialista judía en el Nuevo Testamento, es excelente en esto. *[consensus entre
-   especialistas; un error popular común]*
+   especialista judía en el Nuevo Testamento, es excelente en esto. *[strong majority: que no eran
+   villanos lo acepta casi todo el mundo; qué tan populares y qué tan laicos eran se discute]*
 
 5. *Primero la bienvenida, luego el cambio.* E. P. Sanders sostuvo que lo que escandalizaba no
    era que Jesús llamara a los pecadores al arrepentimiento (eso lo hacían todos) sino que

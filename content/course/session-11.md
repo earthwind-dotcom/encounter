@@ -65,14 +65,15 @@ and offers exactly what Thomas asked for. Nobody is sent away for doubting.
 
 1. *The texts keep the doubt.* Matthew's "but some doubted" (28:17) is a striking thing to
    write at the climax of your Gospel. The Greek word (*distazō*) means hesitating, being in
-   two minds. It may include some of the Eleven. Scholars debate exactly who; the text doesn't
-   smooth it. *[consensus that the text includes doubt among the disciples; debated who]*
+   two minds. The text keeps doubt among the disciples and doesn't smooth it. *[consensus]* It
+   may include some of the Eleven; scholars argue over exactly who. *[debated: the Greek can be read either way]*
 
 2. *Pistis is trust and allegiance.* In the Greco-Roman world, *pistis* was the word for
    loyalty to a patron or a king, reliability, faithfulness in a relationship. Christian "faith"
    is closer to "I'm putting my weight on you and I'm with you" than "I'm certain these
    propositions are true." Matthew Bates has argued this at length; Teresa Morgan's scholarly
-   work on *pistis* in the Roman world supports the broad point. *[strong majority]*
+   work on *pistis* in the Roman world supports the broad point. *[strong majority]* Bates's
+   stronger claim, that saving faith is above all allegiance, is debated. *[debated: some scholars welcome it; others think it narrows faith too far]*
 
 3. *Certainty is not the opposite of doubt; refusal is the opposite of trust.* Peter Enns
    argues that the need for certainty can actually block trust. The Psalms model the other way:

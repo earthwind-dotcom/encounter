@@ -27,7 +27,7 @@ Si tuvieras que resumir en una frase de qué se trataba lo de Jesús, ¿qué dir
 **Luego lee lado a lado:** Mateo 5:3–10 y Lucas 6:20–26 (las bienaventuranzas, en dos versiones).
 
 **Lo que sabemos**
-- "Reino de Dios" era el tema principal de Jesús. Aparece en sus dichos mucho más que cualquier otra frase. *[consensus]*
+- "Reino de Dios" era el tema principal de Jesús. Es el tema al que más vuelve. *[consensus]*
 - No significa un lugar al que vas cuando te mueres. Significa el reinado de Dios: Dios poniendo el mundo en orden, y haciéndolo aquí. La oración que enseñó dice "venga tu reino... en la tierra como en el cielo". *[consensus]*
 - Para gente que vivía bajo la ocupación romana, "reino" era lenguaje político. Ya había un reino gobernando su vida. *[consensus]*
 - Jesús hablaba del reino como algo que llega ahora (en lo que él hacía) y que todavía está por venir en plenitud. Los especialistas lo llaman "ya, pero todavía no". *[strong majority]*
@@ -91,8 +91,8 @@ corresponden a las bendiciones; Mateo tiene "en espíritu" y "hambre y sed de ju
 4. *Ya, pero todavía no.* Jesús habla del reino como algo que llega en sus sanaciones y en sus
    comidas ("si yo expulso demonios con el dedo de Dios, entonces el reino de Dios ha llegado a
    ustedes", Lucas 11:20) y también como algo que está por venir (la oración, "venga tu
-   reino"). La mayoría de los especialistas acepta que las dos líneas vienen de Jesús; qué
-   esperaba él sobre los tiempos está de verdad en debate, y lo puedes decir. *[strong majority: sobre las dos líneas; en debate sobre los tiempos]*
+   reino"). La mayoría de los especialistas acepta que las dos líneas vienen de Jesús. *[strong majority]*
+   Qué esperaba él sobre los tiempos está de verdad en debate, y lo puedes decir. *[debated: algunos piensan que esperaba el fin en una generación; otros lo leen de otra manera]*
 
 5. *Dos listas de bienaventuranzas, una tradición.* Mateo y Lucas toman cada uno de una fuente
    compartida y le dan forma. El directo "ustedes los pobres" de Lucas y sus ayes encajan con
@@ -101,7 +101,7 @@ corresponden a las bendiciones; Mateo tiene "en espíritu" y "hambre y sed de ju
    en que se convierte un discípulo. Si Jesús dijo una, las dos, o algo detrás de ambas, está en
    debate. Lo que vale la pena sacar: los evangelios muestran abiertamente cómo le dieron forma,
    y eso no borra el filo. Las dos listas ponen de cabeza las jerarquías del mundo.
-   *[consensus: que los dos editaron una tradición compartida; en debate cuál está más cerca]*
+   *[strong majority: la mayoría piensa que los dos tomaron de una fuente compartida; algunos piensan que Lucas usó a Mateo]*
 
 6. *Una palabra sobre "mansos".* Mateo 5:5 cita el Salmo 37:11, y *praus* no significa
    débil. Señala la entrada de Roots en el sitio si la gente quiere más.
@@ -117,7 +117,8 @@ verlo." Hazlo una vez con ellos en el cuarto, con un minuto de silencio para cad
   y los romanos lo trataron como una amenaza. "Espiritual contra político" es una división
   moderna que él no habría reconocido.
 - *"Si Mateo cambió las palabras de Lucas, ¿cómo puedo confiar en cualquiera de los dos?"* Con
-  cuidado: aquí ninguno copió al otro; los dos le dieron forma a una fuente común. De los
+  cuidado: la mayoría de los especialistas piensa que aquí ninguno copió al otro y que los dos
+  le dieron forma a una fuente común (una minoría piensa que Lucas usó a Mateo). De los
   biógrafos antiguos se esperaba que ordenaran y enmarcaran. Y lo esencial sobrevive a esa
   forma: bendición para los pobres, inversión de posiciones.
 - *"¿Jesús no esperaba que el mundo se acabara enseguida, y se equivocó?"* Es una postura

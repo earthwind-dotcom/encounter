@@ -13,8 +13,8 @@ standing:
     claim: "En Marcos, Mateo y Lucas, Jesús nunca dice abiertamente 'Yo soy Dios'. El Evangelio de Juan tiene las afirmaciones más explícitas (por ejemplo Juan 8:58; 10:30; 20:28)."
   - label: strong majority
     claim: "La devoción a Jesús junto a Dios (orarle, cantarle himnos, llamarlo 'Señor') empezó muy pronto, entre creyentes judíos, en las primeras dos décadas."
-  - label: consensus
-    claim: "Filipenses 2:6–11 y 1 Corintios 8:6, escritos en los años 50, ya sitúan a Jesús dentro de la identidad del único Dios de Israel."
+  - label: strong majority
+    claim: "Filipenses 2:6–11 y 1 Corintios 8:6, escritos en los años 50, ya hablan de Jesús con el lenguaje que las Escrituras de Israel usaban para Dios. Los especialistas no coinciden en cómo describirlo: Richard Bauckham dice que sitúan a Jesús dentro de la identidad del único Dios; James Dunn y James McGrath los leen como el honor dado al agente exaltado de Dios."
   - label: debated
     claim: "Si Jesús se entendía a sí mismo como divino, y cuánto del retrato de Juan viene de sus propias palabras."
   - label: our read

@@ -71,14 +71,13 @@ innate. Everyone starts as a beginner.
 
 1. *Two versions, one prayer.* Luke's is shorter; Matthew's fuller and more liturgical, with
    lines that fit communal worship. Many scholars think Luke preserves the original length and
-   Matthew some original wording. Either way, the early church prayed it, and it shaped their
-   lives. *[debated on which is closer; consensus that both reflect use]*
+   Matthew some original wording. *[debated: which is closer to Jesus]* Either way, the early
+   church prayed it, and it shaped their lives. *[consensus]*
 
 2. *"Father."* Joachim Jeremias argued that Jesus' use of *abba* was unique and intimate
    ("daddy"). That's been overstated: *abba* was also used by adults to their fathers, and
-   it's not baby talk. But Jesus' direct, family address to God is characteristic of him, and
-   he invited his followers into it. *[strong majority on the directness; the "daddy" claim
-   is rejected by most scholars now]*
+   it's not baby talk. *[rejected: "abba means daddy"]* But Jesus' direct, family address to
+   God is characteristic of him, and he invited his followers into it. *[strong majority]*
 
 3. *God's concerns first.* The first half is about God's name, kingdom and will (session 5 in
    one line). Then bread for today, forgiveness, and protection. Prayer starts by being
@@ -117,5 +116,5 @@ up to share.
 - James Barr, "'Abbā Isn't 'Daddy'," *Journal of Theological Studies* 39 (1988): 28–47.
 - Guigo II, *The Ladder of Monks* (c. 1150).
 - Richard J. Foster, *Celebration of Discipline* (Harper & Row, 1978).
-- Dallas Willard, *The Spirit of the Disciplines* (HarperSanFrancisco, 1988).
+- Dallas Willard, *The Spirit of the Disciplines* (Harper & Row, 1988).
 - W. D. Davies and Dale C. Allison, *Matthew*, vol. 1, ICC (T&T Clark, 1988), on 6:9–13.

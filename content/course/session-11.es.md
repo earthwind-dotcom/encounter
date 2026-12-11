@@ -67,16 +67,17 @@ y le ofrece exactamente lo que Tomás pidió. A nadie lo mandan lejos por dudar.
 
 1. *Los textos conservan la duda.* El "pero algunos dudaron" de Mateo (28:17) es algo
    llamativo para escribir en el clímax de tu evangelio. La palabra griega (*distazō*)
-   significa vacilar, estar dividido. Puede incluir a algunos de los Once. Los especialistas
-   debaten quiénes exactamente; el texto no lo suaviza. *[consensus: que el texto incluye duda
-   entre los discípulos; en debate quiénes]*
+   significa vacilar, estar dividido. El texto conserva la duda entre los discípulos y no la
+   suaviza. *[consensus]* Puede incluir a algunos de los Once; los especialistas discuten
+   quiénes exactamente. *[debated: el griego se puede leer de las dos maneras]*
 
 2. *Pistis es confianza y lealtad.* En el mundo grecorromano, *pistis* era la palabra para la
    lealtad a un patrón o a un rey, la confiabilidad, la fidelidad en una relación. La "fe"
    cristiana está más cerca de "estoy recargando mi peso en ti y estoy contigo" que de "estoy
    seguro de que estas proposiciones son verdaderas". Matthew Bates lo ha argumentado a fondo;
    el trabajo académico de Teresa Morgan sobre *pistis* en el mundo romano respalda la idea
-   general. *[strong majority]*
+   general. *[strong majority]* La versión más fuerte de Bates, que la fe que salva es ante todo
+   lealtad, está en debate. *[debated: algunos especialistas la reciben bien; otros piensan que estrecha demasiado la fe]*
 
 3. *Lo opuesto a la duda no es la certeza; lo opuesto a la confianza es negarse.* Peter Enns
    sostiene que la necesidad de certeza puede de hecho bloquear la confianza. Los Salmos

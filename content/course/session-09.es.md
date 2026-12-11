@@ -106,23 +106,23 @@ manuscritos más antiguos no lo tienen. Señala que eso está impreso en su Bibl
 4. *Dónde está en realidad el desacuerdo.* Presenta todo el abanico y sé justo con todo.
    - Algunos historiadores sostienen que la resurrección corporal es la mejor explicación
      disponible, porque la forma de la creencia temprana es tan específica y tan distinta de
-     lo que cualquiera esperaba. N. T. Wright lo argumenta a fondo. *[debated: una postura
-     destacada]*
+     lo que cualquiera esperaba. N. T. Wright lo argumenta a fondo. *[debated: la sostienen
+     muchos historiadores cristianos; la mayoría de los escépticos no]*
    - Algunos sostienen que los discípulos tuvieron experiencias visionarias reales, del tipo
      que a veces tiene la gente en duelo, y que el movimiento creció a partir de ahí. Gerd
      Lüdemann defiende una versión de esto; Bart Ehrman sostiene que, pase lo que haya pasado,
-     un historiador no puede ir detrás de las experiencias hasta llegar a un milagro. *[debated: una postura
-     destacada]*
+     un historiador no puede ir detrás de las experiencias hasta llegar a un milagro. *[debated: la sostienen muchos
+     historiadores escépticos; la mayoría de los cristianos no]*
    - Algunos creen, y son francos sobre lo que la historia no puede hacer. Dale Allison ha
      dedicado décadas a esto. Cree que los discípulos de verdad vieron a Jesús y piensa que
      la tumba probablemente estaba vacía, pero dice con claridad que la historia sola no puede
      probar una resurrección, y encuentra demasiado ordenadas tanto las explicaciones
      escépticas como el caso apologético confiado. Vale la pena nombrarlo en voz alta, porque
      muestra que una persona puede mirarlo todo con cuidado, creer, y seguir siendo honesta
-     sobre los límites de la evidencia. *[debated: una postura real, no una evasiva]*
+     sobre los límites de la evidencia. *[our read: una postura real, no una evasiva]*
    - E. P. Sanders lo dijo con toda la honestidad posible: que los seguidores tuvieron esas
      experiencias es un hecho; cuál era la realidad detrás de ellas, él no pretendió saberlo.
-     *[debated: una postura destacada]*
+     *[debated: la comparten historiadores, creyentes o no, que se detienen donde se detiene la evidencia]*
 
 5. *Lo que la historia puede y no puede hacer.* Un historiador trabaja con lo probable, y un
    hecho único que rompe el patrón es justo aquello en lo que ese método es más débil. Eso no

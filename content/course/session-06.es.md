@@ -28,7 +28,8 @@ nadie espera que se viva?
 
 **Lo que sabemos**
 - "Ojo por ojo" en el Antiguo Testamento era un *límite* a la venganza: no más que el daño recibido. *[consensus]*
-- Una bofetada en la mejilla *derecha*, de alguien diestro, es un revés: un insulto de un superior, hecho para humillar, no para lastimar. *[strong majority]*
+- Una bofetada en la mejilla *derecha* es un insulto, hecho para humillar, no para lastimar. *[strong majority]*
+- De alguien diestro sería un revés, la manera en que un superior golpeaba a un inferior. Esa lectura de rango viene sobre todo de Walter Wink. *[debated: muchos lectores la aceptan; otros piensan que le hace decir demasiado al versículo]*
 - La "camisa y el manto" son la prenda de dentro y la de fuera. El manto estaba protegido por la ley; no se le podía quitar a un pobre durante la noche (Éxodo 22:26–27). *[consensus]*
 - "Te obliga a caminar una milla" usa una palabra técnica para cuando un soldado requisaba trabajo. A Simón de Cirene lo "obligan", con la misma palabra, a cargar la cruz de Jesús (Mateo 27:32). *[consensus]*
 - Walter Wink leyó estas escenas como maneras creativas y no violentas de negarse a la humillación: ni devolver el golpe ni dejarse aplastar. Muchos especialistas aceptan el contexto y debaten qué tan táctico quiso ser Jesús. *[debated]*
@@ -75,7 +76,7 @@ a entender de inmediato.
    la forma en que un superior insultaba a un inferior. Poner la mejilla izquierda dice, sin
    una palabra: si me vas a pegar, pégame como a un igual. Que te demanden por la prenda de
    dentro significa que eres un deudor sin nada más; entregar también la de fuera te deja
-   desnudo en el juicio, lo que en esa cultura avergonzaba más al que miraba que al desnudo, y
+   desnudo en el juicio, lo que, según Walter Wink, en esa cultura avergonzaba más al que miraba que al desnudo, y
    deja al descubierto lo que el sistema de deudas les hace a los pobres. Los soldados podían
    obligar a un civil a cargar equipo por una distancia limitada; caminar una segunda milla
    recupera la iniciativa y pone al soldado en una situación incómoda. *[strong majority: el contexto social; el límite legal exacto de una milla es menos
@@ -84,7 +85,7 @@ a entender de inmediato.
 3. *La "tercera vía" de Wink.* Walter Wink hizo famosa esta lectura: ni pelear ni huir, sino
    una resistencia creativa y no violenta que conserva tu dignidad y deja al descubierto la
    injusticia. Ha tenido muchísima influencia. *[debated]* La réplica: algunos especialistas
-   (Luz, por ejemplo) piensan que Wink hace las escenas más tácticas de lo que Mateo quiso, y
+   piensan que Wink hace las escenas más tácticas de lo que Mateo quiso, y
    que "no le hagan frente al que les hace mal" es en el fondo una renuncia a la represalia y a
    la reivindicación personal. Las dos lecturas coinciden en lo central: sin venganza, sin
    imitar la violencia. Difieren en qué tan ingeniosas pretenden ser las ilustraciones.
@@ -97,7 +98,7 @@ a entender de inmediato.
 5. *El punto es amar al enemigo, y tiene su raíz en Dios.* La razón que se da es el carácter
    de Dios, que es generoso con buenos y malos (5:45). Esto no es estrategia; es parecido de
    familia. Y Jesús lo vivió: no tomó represalias cuando lo arrestaron y oró por quienes lo
-   ejecutaban (Lucas 23:34). *[consensus: sobre el texto]*
+   ejecutaban (Lucas 23:34). *[debated: la oración falta en algunos de los manuscritos más antiguos; muchos especialistas igual piensan que es temprana]*
 
 **La práctica, cómo presentarla.** "Esta noche no vamos a hacer nada con el enojo. Solo lo
 vamos a mirar. Escoge a una persona. Cinco minutos. Fíjate qué quiere el impulso de devolver

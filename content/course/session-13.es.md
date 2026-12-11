@@ -77,20 +77,20 @@ Corintios muestra la realidad. Las dos están en la Biblia.
    enfermos durante las epidemias de los siglos II y III, cuando otros huían, fue una de las
    razones por las que el movimiento creció. Larry Hurtado describe lo extrañas que les
    parecían a los romanos las primeras iglesias: clases sociales mezcladas, etnias mezcladas,
-   sin estatuas, cuidado de los que nadie quería. *[strong majority: sobre el cuidado; las cifras de crecimiento
-   de Stark están en debate]*
+   sin estatuas, cuidado de los que nadie quería. *[strong majority]* Las cifras de crecimiento
+   de Stark son otra cosa. *[debated: sus números son estimaciones que muchos historiadores cuestionan]*
 
 3. *El historial, con honestidad.* La iglesia también ha bendecido guerras, encubierto abusos
    y defendido la esclavitud y el racismo, a veces con la Biblia en la mano. También hubo
-   cristianos que encabezaron movimientos contra esas mismas cosas. *Dominion* de Tom Holland
-   rastrea qué tan hondo las ideas cristianas (como la dignidad del débil) le dieron forma a
-   Occidente, incluidas sus críticas a la iglesia. Di todo esto sin defender lo indefendible.
-   *[consensus]*
+   cristianos que encabezaron movimientos contra esas mismas cosas. Di todo esto sin defender
+   lo indefendible. *[consensus]* *Dominion* de Tom Holland va más allá y sostiene que las ideas
+   cristianas (como la dignidad del débil) le dieron forma profunda a Occidente, incluidas sus
+   críticas a la iglesia. *[debated: muy leído; los historiadores no coinciden en hasta dónde llega]*
 
 4. *¿Por qué no solo?* El Nuevo Testamento nunca imagina a un seguidor de Jesús sin otros. La
    imagen de Pablo es un cuerpo: no puedes ser una mano por tu cuenta. En lo práctico, lo que
    mantiene a la gente en el camino (ser conocido, ser desafiado, ser cuidado en una crisis,
-   servir a otros) necesita personas. Aplica el principio del propio proyecto: una decisión
+   servir a otros) necesita personas. Un principio que este curso sostiene: una decisión
    sin comunidad no lleva a ninguna parte. *[my read, con todo el Nuevo Testamento detrás]*
 
 5. *Cómo se ve una iglesia sana.* Dice la verdad, incluso sobre sí misma. Recibe las

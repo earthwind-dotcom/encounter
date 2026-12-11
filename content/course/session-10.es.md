@@ -23,12 +23,15 @@ source: "Session 10 — What his death was meant to mean.md"
 
 **Lee también:** Isaías 52:13–53:12 (el siervo que sufre) y Romanos 3:21–26.
 
-*Tipo de escrito: Marcos 10:45 es un dicho de Jesús. Isaías 53 es un poema, escrito siglos antes. Romanos 3 es una carta, densa y argumentada. Cada uno dice algo distinto sobre la misma muerte.*
+*Tipo de escrito: Marcos 10:45 se presenta como un dicho de Jesús. Isaías 53 es un poema, escrito siglos antes. Romanos 3 es una carta, densa y argumentada. Cada uno dice algo distinto sobre la misma muerte.*
+
+Si Jesús mismo pronunció la frase del rescate está en debate. *[debated: muchos especialistas piensan que viene de él; otros piensan que la iglesia primitiva la puso en estas palabras]*
 
 **Lo que sabemos**
 - El Nuevo Testamento usa varias imágenes para lo que hizo la muerte de Jesús: un rescate pagado, un sacrificio ofrecido, una victoria sobre el mal, un ejemplo de amor, una deuda cancelada, enemigos reconciliados. *[consensus]*
-- Ninguna "teoría" única de la cruz es la del propio Nuevo Testamento. Las teorías formales llegaron siglos después. *[consensus]*
-- Los primeros cristianos leyeron Isaías 53 a la luz de la muerte de Jesús desde muy temprano. Si Jesús mismo se basó en ese texto está en debate. *[strong majority: sobre la iglesia primitiva; en debate sobre Jesús]*
+- El Nuevo Testamento mismo no desarrolla una sola "teoría" de la cruz; las teorías formales llegaron siglos después. Algunas tradiciones, entre ellas muchas iglesias reformadas, sostienen que una imagen, Jesús cargando nuestro castigo en nuestro lugar, es el centro. *[strong majority]*
+- Los primeros cristianos leyeron Isaías 53 a la luz de la muerte de Jesús desde muy temprano. *[strong majority]*
+- Si Jesús mismo se basó en ese texto es otra cuestión. *[debated: algunos especialistas piensan que sí; otros piensan que sus seguidores hicieron la conexión]*
 - Las imágenes vienen del templo, del mercado, del tribunal y del campo de batalla: los lugares donde la gente de ese mundo sabía lo que era quedar libre, perdonado o puesto en orden. *[consensus]*
 - Todas las imágenes apuntan a una sola oferta. Lo que cargas y no puedes soltar, él lo toma. *[our read]*
 
@@ -73,9 +76,9 @@ en las palabras "regalo", "redención" y "poner en orden".
 2. *Las teorías llegaron después.* A lo largo de los siglos, los cristianos convirtieron estas
    imágenes en teorías formales: "Christus Victor" (la cruz vence al mal), la satisfacción
    (Anselmo, siglo XI), la sustitución penal (muy desarrollada en la Reforma), la influencia
-   moral (Abelardo). Las distintas tradiciones les dan distinto peso. Ninguna es la única
-   palabra del Nuevo Testamento. *[consensus: sobre la historia; en debate cuál debería ser
-   central]*
+   moral (Abelardo). *[consensus]* Las distintas tradiciones les dan distinto peso, y ninguna
+   es la única palabra del Nuevo Testamento. Algunas tradiciones sostienen que la sustitución
+   penal es el centro; Stott, en las fuentes, presenta ese caso en su forma más fuerte. *[debated: cuál imagen, si alguna, debería ser central]*
 
 3. *Las imágenes vienen de la vida real.* El rescate era lo que pagabas para liberar a un
    esclavo o a un prisionero. El sacrificio era la manera en que la gente de ese mundo sabía
@@ -85,16 +88,16 @@ en las palabras "regalo", "redención" y "poner en orden".
 
 4. *Isaías 53.* Un siervo que carga el dolor y el mal de otros, es aplastado, y es
    reivindicado. Los primeros cristianos vieron ahí a Jesús desde muy temprano (Hechos
-   8:32–35). A quién se refería originalmente el poema (¿Israel? ¿un profeta?) está en debate
-   entre especialistas; los lectores judíos tienen su propia larga tradición de lectura. Dilo
-   con honestidad. *[debated: sobre la referencia original; consenso en que los
-   primeros cristianos lo aplicaron a Jesús]*
+   8:32–35). *[consensus]* A quién se refería originalmente el poema (¿Israel? ¿un profeta?)
+   está en debate entre especialistas; los lectores judíos tienen su propia larga tradición de
+   lectura. Dilo con honestidad. *[debated: Israel, el profeta u otra figura]*
 
 5. *No es que Dios esté enojado y Jesús sea amable.* Una imagen común y dañina es la de un
    Padre enojado que castiga a un Hijo manso. El Nuevo Testamento dice lo contrario: "Dios
    estaba en Cristo, reconciliando al mundo consigo mismo" (2 Corintios 5:19). El que sufre es
-   Dios mismo, que vino en persona, recibiendo el daño en lugar de repartirlo. *[my read, pero
-   es la corriente principal de la tradición]*
+   Dios mismo, que vino en persona, recibiendo el daño en lugar de repartirlo. *[my read]* No es
+   una idea nueva: en las iglesias históricas, incluidos quienes defienden la sustitución penal,
+   la tradición insiste en que el Padre y el Hijo actúan juntos. *[strong majority]*
 
 6. *La oferta de fondo.* Todas las imágenes terminan en el mismo lugar: algo hecho por
    nosotros que no podíamos hacer, dado gratis. La palabra antigua es gracia. *[my read]*
@@ -138,6 +141,7 @@ Tráela en tu bolsillo o en tu cartera esta semana. Fíjate cuándo sientes su p
 - Joel B. Green y Mark D. Baker, *Recovering the Scandal of the Cross*, 2.ª ed. (IVP Academic, 2011).
 - Fleming Rutledge, *The Crucifixion: Understanding the Death of Jesus Christ* (Eerdmans, 2015).
 - Scot McKnight, *A Community Called Atonement* (Abingdon, 2007).
+- John R. W. Stott, *The Cross of Christ* (InterVarsity Press, 1986). El caso más fuerte de que Jesús cargando nuestro castigo en nuestro lugar es el centro de la cruz.
 - Gustaf Aulén, *Christus Victor* (sueco 1930; traducción al inglés de A. G. Hebert, SPCK, 1931).
 - N. T. Wright, *The Day the Revolution Began* (HarperOne, 2016).
 - Anselmo de Canterbury, *Cur Deus Homo* (c. 1098).

@@ -76,19 +76,19 @@ Bible.
 2. *What they were known for.* The sociologist Rodney Stark argued that Christian care for the
    sick during the epidemics of the 2nd and 3rd centuries, when others fled, was one reason
    the movement grew. Larry Hurtado describes how strange the early churches were to Romans:
-   mixed classes, mixed ethnicities, no statues, care for the unwanted. *[strong majority on
-   the care; Stark's growth figures are debated]*
+   mixed classes, mixed ethnicities, no statues, care for the unwanted. *[strong majority]*
+   Stark's growth figures are another matter. *[debated: his numbers are estimates many historians question]*
 
 3. *The record, honestly.* The church has also blessed wars, covered up abuse, and defended
    slavery and racism, sometimes with the Bible in hand. Christians also led movements against
-   the same things. Tom Holland's *Dominion* traces how deeply Christian ideas (like the dignity
-   of the weak) shaped the West, including its critiques of the church. Say all of this
-   without defending the indefensible. *[consensus]*
+   the same things. Say all of this without defending the indefensible. *[consensus]* Tom
+   Holland's *Dominion* goes further and argues that Christian ideas (like the dignity of the
+   weak) shaped the West deeply, including its critiques of the church. *[debated: widely read; historians disagree on how far it goes]*
 
 4. *Why not solo?* The New Testament never imagines a follower of Jesus without others. Paul's
    picture is a body: you can't be a hand on your own. Practically, the things that keep people
    going (being known, being challenged, being cared for in a crisis, serving others) need
-   people. The vault's own principle applies: a decision with no community leads nowhere.
+   people. A principle this course holds: a decision with no community leads nowhere.
    *[my read, with the whole New Testament behind it]*
 
 5. *What a healthy church looks like.* It tells the truth, including about itself. It welcomes

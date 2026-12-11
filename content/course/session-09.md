@@ -104,21 +104,21 @@ manuscripts lack it. Point out that this is printed in their Bible, not hidden f
 4. *Where the disagreement actually is.* Lay out the range and be fair to all of it.
    - Some historians argue that bodily resurrection is the best available explanation,
      because the shape of the early belief is so specific and so unlike what anyone
-     expected. N. T. Wright argues this at length. *[debated: a leading view]*
+     expected. N. T. Wright argues this at length. *[debated: held by many Christian historians; most skeptical ones disagree]*
    - Some argue the disciples had genuine visionary experiences, of a kind that grieving
      people do sometimes have, and that the movement grew from there. Gerd Lüdemann argues
      a version of this; Bart Ehrman argues that whatever happened, a historian cannot get
-     behind the experiences to a miracle. *[debated: a leading view]*
+     behind the experiences to a miracle. *[debated: held by many skeptical historians; most Christian ones disagree]*
    - Some believe, and are blunt about what history can't do. Dale Allison has spent
      decades on this. He believes the disciples really saw Jesus and thinks the tomb was
      probably empty, but he says plainly that history alone can't prove a resurrection, and
      he finds both the tidy skeptical explanations and the confident apologetic case too
      neat. He is worth naming out loud, because he shows a person can look at all of it
      carefully, believe, and still be honest about the limits of the evidence.
-     *[debated: a real position, not a fudge]*
+     *[our read: a real position, not a fudge]*
    - E. P. Sanders put it about as honestly as it can be put: that the followers had these
      experiences is a fact; what the reality was behind them, he did not claim to know.
-     *[debated: a leading view]*
+     *[debated: shared by historians, believing or not, who stop where the evidence stops]*
 
 5. *What history can and cannot do.* A historian works with what is probable, and a
    one-time event that breaks the pattern is exactly what that method is worst at. That is

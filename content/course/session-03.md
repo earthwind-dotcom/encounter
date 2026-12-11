@@ -28,7 +28,7 @@ Strip the church away. What can a historian actually say?
 
 **Two outsiders mention him**
 - **Tacitus**, a Roman senator and historian, writing around 116 CE about Nero blaming Christians for the fire of Rome in 64: "Christus, from whom the name had its origin, suffered the extreme penalty during the reign of Tiberius at the hands of one of our procurators, Pontius Pilatus." He is hostile. He calls the movement "a most mischievous superstition." *[consensus that the passage is authentic]*
-- **Josephus**, a Jewish historian writing in the 90s, mentions Jesus twice. The longer passage as we have it contains obvious Christian additions. The shorter one, referring to "the brother of Jesus who was called Christ, whose name was James," is the more secure of the two. *[consensus that Josephus wrote something; debated exactly what]*
+- **Josephus**, a Jewish historian writing in the 90s, mentions Jesus twice. The longer passage as we have it contains obvious Christian additions. The shorter one, referring to "the brother of Jesus who was called Christ, whose name was James," is the more secure of the two. *[strong majority: most historians think Josephus wrote something in both places; a small minority think the longer passage was added whole]*
 
 **What nearly every historian grants** *[consensus]*
 Jesus was a Galilean Jew. He was baptized by John. He taught in parables and short sayings.
@@ -69,8 +69,8 @@ less than the creed." Both halves matter.
 Invitation 2 · Close 3.
 
 **The text, how to read it.** Read Mark 1:9–11 aloud, then say what is strange about it.
-Mark opens his book by having Jesus baptized by somebody else, in a baptism the other
-Gospels describe as being about repentance. That is an awkward way to start a book arguing
+Mark opens his book by having Jesus baptized by somebody else, in a baptism Mark himself
+calls "a baptism of repentance" (1:4). That is an awkward way to start a book arguing
 this man is God's Son.
 
 Then show them the discomfort spreading through the tradition. Matthew keeps the baptism
@@ -127,6 +127,7 @@ them it is more uncomfortable than it sounds, and that being bad at it is not fa
 - *"So the Gospels are unreliable."* Careful here. "Shaped for a purpose" is not "unreliable." Every history ever written is shaped for a purpose.
 
 **Facilitation notes.**
+- Tacitus calls Pilate a procurator, the title used in Tacitus's own day. Pilate's own inscription (the Pilate Stone, found at Caesarea) calls him prefect. If a sharp participant raises it, that is the answer.
 - Two opposite people are in the room. One wants the historical case to be airtight and will be unsettled that it is not. One expects it to be empty and will be unsettled that it is not. Speak to both.
 - Resist apologetics reflexes. The measured version is more convincing than the maximal one, and the group can tell the difference.
 - If someone asks what you personally think, answer, and label it as **my read**.

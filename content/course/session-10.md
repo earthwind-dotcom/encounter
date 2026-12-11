@@ -24,12 +24,15 @@ Why do Christians say a first-century execution matters for me?
 
 **Also read:** Isaiah 52:13–53:12 (the servant who suffers), and Romans 3:21–26.
 
-*Kind of writing: Mark 10:45 is a saying of Jesus. Isaiah 53 is a poem, written centuries earlier. Romans 3 is a letter, dense and argued. Each says something different about the same death.*
+*Kind of writing: Mark 10:45 is presented as a saying of Jesus. Isaiah 53 is a poem, written centuries earlier. Romans 3 is a letter, dense and argued. Each says something different about the same death.*
+
+Whether Jesus spoke the ransom line himself is debated. *[debated: many scholars think it goes back to him; others think the early church put it in these words]*
 
 **What we know**
 - The New Testament uses several pictures for what Jesus' death did: a ransom paid, a sacrifice offered, a victory won over evil, an example of love, a debt cancelled, enemies reconciled. *[consensus]*
-- No single "theory" of the cross is the New Testament's own. The formal theories came centuries later. *[consensus]*
-- The first Christians read Isaiah 53 in the light of Jesus' death very early. Whether Jesus himself drew on it is debated. *[strong majority on the early church; debated on Jesus]*
+- No single "theory" of the cross is spelled out in the New Testament itself; the formal theories came centuries later. Some traditions, many Reformed churches among them, hold that one picture, Jesus bearing our penalty in our place, is the center. *[strong majority]*
+- The first Christians read Isaiah 53 in the light of Jesus' death very early. *[strong majority]*
+- Whether Jesus himself drew on it is another matter. *[debated: some scholars think he did; others think his followers made the link]*
 - The images borrow from the temple, the marketplace, the law court and the battlefield: the places where people of that world knew what it meant to be freed, forgiven or put right. *[consensus]*
 - All the images point to one offer. What you carry and can't put down, he'll take. *[our read]*
 
@@ -75,8 +78,9 @@ words "gift," "redemption" and "put right."
 2. *The theories came later.* Christians over the centuries built these pictures into formal
    theories: "Christus Victor" (the cross defeats evil), satisfaction (Anselm, 11th century),
    penal substitution (strongly developed in the Reformation), moral influence (Abelard).
-   Different traditions weight them differently. None is the New Testament's only word.
-   *[consensus on the history; debated which should be central]*
+   *[consensus]* Different traditions weight them differently, and none is the New Testament's
+   only word. Some traditions hold penal substitution to be the center; Stott, in the sources,
+   makes that case at its strongest. *[debated: which picture, if any, should be central]*
 
 3. *The images come from real life.* Ransom was what you paid to free a slave or a prisoner.
    Sacrifice was how people in that world knew that wrongs could be dealt with and
@@ -85,16 +89,16 @@ words "gift," "redemption" and "put right."
    this is that. *[consensus]*
 
 4. *Isaiah 53.* A servant who carries others' pain and wrongs, is crushed, and is vindicated.
-   The first Christians saw Jesus there very early (Acts 8:32–35). The original poem's
-   reference (Israel? a prophet?) is debated among scholars; Jewish readers have their own
-   long tradition of reading it. Say that honestly. *[debated on the original reference;
-   consensus that early Christians applied it to Jesus]*
+   The first Christians saw Jesus there very early (Acts 8:32–35). *[consensus]* The original
+   poem's reference (Israel? a prophet?) is debated among scholars; Jewish readers have their
+   own long tradition of reading it. Say that honestly. *[debated: Israel, the prophet, or another figure]*
 
 5. *God isn't angry and Jesus kind.* A common and damaging picture is an angry Father
    punishing a gentle Son. The New Testament says the opposite: "God was in Christ,
    reconciling the world to himself" (2 Corinthians 5:19). The one who suffers is God himself,
-   come in person, taking the damage rather than handing it out. *[my read, but it's the
-   mainstream of the tradition]*
+   come in person, taking the damage rather than handing it out. *[my read]* This isn't a new
+   idea: across the historic churches, defenders of penal substitution included, the
+   tradition insists the Father and the Son act together. *[strong majority]*
 
 6. *The offer underneath.* Every image ends in the same place: something done for us that we
    couldn't do, freely given. The old word is grace. *[my read]*
@@ -136,6 +140,7 @@ Fold it. Keep it in your pocket or your wallet this week. Notice when you feel i
 - Joel B. Green and Mark D. Baker, *Recovering the Scandal of the Cross*, 2nd ed. (IVP Academic, 2011).
 - Fleming Rutledge, *The Crucifixion: Understanding the Death of Jesus Christ* (Eerdmans, 2015).
 - Scot McKnight, *A Community Called Atonement* (Abingdon, 2007).
+- John R. W. Stott, *The Cross of Christ* (InterVarsity Press, 1986). The strongest case that Jesus bearing our penalty in our place is the center of the cross.
 - Gustaf Aulén, *Christus Victor* (Swedish 1930; English translation by A. G. Hebert, SPCK, 1931).
 - N. T. Wright, *The Day the Revolution Began* (HarperOne, 2016).
 - Anselm of Canterbury, *Cur Deus Homo* (c. 1098).

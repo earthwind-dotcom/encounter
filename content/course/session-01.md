@@ -28,10 +28,12 @@ Can these accounts be trusted at all?
 *Kind of writing: the formal opening of an ancient historical work, addressed to a patron.*
 
 **What we know**
-- The four Gospels were written roughly 40 to 70 years after Jesus' death, between about 70 and 100 CE. Mark is usually dated first. Paul's letters are earlier, from the 50s. *[consensus]*
-- They circulated at first without author names. The titles "according to Matthew / Mark / Luke / John" appear in the second century; Irenaeus names all four around 180 CE. *[consensus that the titles are later; debated whether the traditional names are accurate]*
-- We have over 5,000 Greek manuscripts, plus translations and quotations. They differ in thousands of small ways (spelling, word order) and a few larger ones (the end of Mark, the woman caught in adultery), all flagged in modern Bibles. No teaching of the church rests on a disputed reading. *[consensus]*
-- "Eyewitness" and "orderly account" in Luke's world meant inherited material, arranged and shaped for a purpose. Looser than a court transcript, tighter than legend. *[debated: a leading view]*
+- The four Gospels were written roughly 35 to 70 years after Jesus' death, between about 65 and 100 CE. Mark is usually dated first. Paul's letters are earlier, from the 50s. *[consensus]*
+- They circulated at first without author names. The titles "according to Matthew / Mark / Luke / John" appear in the second century; Irenaeus names all four around 180 CE. *[consensus]*
+- Whether the traditional names are the real authors, or at least preserve a real memory of who was behind each Gospel, is another question. *[debated: scholars, believing and skeptical, are genuinely split]*
+- We have over 5,000 Greek manuscripts, plus translations and quotations. The differences between them run to hundreds of thousands, nearly all trivial (spelling, word order), plus a few larger ones (the end of Mark, the woman caught in adultery), all flagged in modern Bibles. *[consensus]*
+- No core Christian belief depends only on a disputed verse. Bart Ehrman, a skeptical textual critic, argues that some changes did affect how passages were read. The best-known theological addition, a line about the Trinity in 1 John 5:7, is in no early Greek manuscript and modern Bibles leave it out. *[strong majority: most textual critics, believing or not]*
+- "Eyewitness" and "orderly account" in Luke's world meant inherited material, arranged and shaped for a purpose. Looser than a court transcript, tighter than legend. *[strong majority: most scholars read Luke as an ancient historian; some think he took more freedom, others less]*
 
 **Try this**
 Read Mark chapter 1 tonight as if you had never heard any of it. Write three or four
@@ -65,23 +67,26 @@ what kind of document opens like this.
 **The brief, say roughly this.**
 
 1. *Timing.* Jesus was executed around 30 CE. The Gospels were written down between about
-   70 and 100 CE, Mark first. That's within living memory, but after the first generation
+   65 and 100 CE, Mark first. That's within living memory, but after the first generation
    began to die, which is part of why they got written. *[consensus]*
 2. *The names.* The Gospels do not name their authors in the text. The familiar titles turn
    up in the second century; Irenaeus, around 180, is the first to name all four and argue
-   there must be exactly four. Whether the traditional names are the real authors is
-   debated. That the titles are later is not. *[consensus / debated]*
+   there must be exactly four. That the titles are later is not in doubt. *[consensus]*
+   Whether the traditional names are the real authors is a separate question, and an open
+   one. *[debated: scholars, believing and skeptical, are genuinely split]*
 3. *The copies.* Over 5,000 Greek manuscripts, plus translations and quotations in early
-   writers. They disagree in thousands of places, nearly all trivial. A handful of larger
+   writers. The differences run to hundreds of thousands, nearly all trivial. A handful of larger
    passages are disputed and marked in every modern Bible (Mark 16:9–20; John 7:53–8:11).
-   The discipline that sorts this is textual criticism, and its results are public. No
-   doctrine hangs on a contested verse. *[consensus]*
+   The discipline that sorts this is textual criticism, and its results are public. *[consensus]*
+   No core Christian belief depends only on a contested verse, though Ehrman argues some
+   changes did affect how passages were read (the late Trinity line in 1 John 5:7 is the
+   famous addition, and modern Bibles drop it). *[strong majority: most textual critics, believing or not]*
 4. *What "reliable" meant then.* Ancient historians, Luke included, arranged material to
    make a point, composed speeches, smoothed chronology. That does not make them liars; it
    makes them ancient writers. The question is not "is every detail a video transcript" but
-   "are they giving us the substance of what happened and what it meant." *[debated: a leading view]*
+   "are they giving us the substance of what happened and what it meant." *[strong majority: most scholars of ancient history-writing; some allow Luke more freedom, others less]*
 
-Introduce the three confidence labels here and use them all course.
+Introduce the five confidence labels here and use them all course.
 
 **The practice, how to introduce it.** "Before we study Mark to death, read it once like a
 stranger. Chapter 1, tonight, no commentary. Write down your gut reaction, whatever it is.
@@ -89,7 +94,7 @@ We come back to it at the end of the course and see if it moved." The point is a
 recorded baseline.
 
 **Likely objections.**
-- *"Written that late, it's all Chinese whispers."* Concede the gap is real. Then: this is oral transmission in a culture built for it, with named people still alive to correct it, and Paul's letters from the 50s already carry the core claims. Not a game of telephone; a community's shared memory getting written down before the witnesses were gone.
+- *"Written that late, it's all a game of telephone."* Concede the gap is real. Then: this is oral transmission in a culture built for it, with named people still alive to correct it, and Paul's letters from the 50s already carry the core claims. Not a garbled rumor; a community's shared memory getting written down before the witnesses were gone.
 - *"The church chose the books, so it's rigged."* The four Gospels were functioning as authoritative well before any council voted; the early lists mostly ratify what was already in use. Flag it for a fuller session later.
 - *"Scholars just want to tear it down."* The people quoted here range from devout to atheist and agree on most of this. Disagreement starts later, on interpretation.
 

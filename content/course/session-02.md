@@ -20,16 +20,16 @@ flat to take it seriously?
 
 **The texts**
 - **John 1:1, 14**: "In the beginning was the Word, and the Word was with God, and the Word was God… And the Word became flesh and lived among us."
-- **2 Timothy 3:16–17**: "All scripture is inspired by God (*God-breathed*) and is useful for teaching, for reproof, for correction, and for training in righteousness."
+- **2 Timothy 3:16**: "All scripture is inspired by God (*God-breathed*) and is useful for teaching, for reproof, for correction, and for training in righteousness."
 - **Luke 24:27**: "Beginning with Moses and all the prophets, he interpreted to them the things about himself in all the scriptures."
 
 *Kinds of writing: John 1 is a poetic prologue; 2 Timothy is a pastoral letter; Luke 24 is narrative.*
 
 **What Christians actually say**
 - The "Word of God," in John 1, is a person: "the Word became flesh." The first and deepest meaning of the phrase is Jesus, not a book. The Bible is the church's trusted witness that points to him. *[strong majority: the plain reading of John 1; widely held across the church]*
-- One way to hold it together: revealed (Jesus), written (Scripture), proclaimed (a sermon): all called "word" because the last two point to the first. *[debated: Barth's model; a leading view]*
+- One way to hold it together, from Karl Barth, a 20th-century Swiss theologian: revealed (Jesus), written (Scripture), proclaimed (a sermon), all called "word" because the last two point to the first. *[debated: many theologians use this picture; others think it is too neat]*
 - On how the Bible was written, two main views: (a) God worked through real people writing as people of their time, with their own idioms and limits, the way God worked through a real human life in Jesus; (b) the text, rightly interpreted, contains no error in anything it affirms. *[debated: two major views; both are held by thoughtful people]*
-- "Take it seriously, not literally." Reading each part as the kind of writing it is (poem as poem, parable as parable) is how nearly all biblical scholars read, and it is often the *more* faithful reading. *[strong majority: near consensus as a method]*
+- "Take it seriously, not literally." Reading each part as the kind of writing it is (poem as poem, parable as parable) is how nearly all biblical scholars read, and it is often the *more* faithful reading. *[strong majority: most biblical scholars, believing or not, read this way]*
 
 **Try this**
 Read Psalm 23 three ways this week: once for information, once slowly as poetry, once out
@@ -38,7 +38,7 @@ loud. Notice what each reading gives you, and what it misses.
 **Questions to sit with**
 *Alone, or talk them over with someone.*
 1. If the "Word of God" is first a person and not a book, what changes about any pressure you feel around the Bible?
-2. Genesis 1 as a poem versus Genesis 1 as a science report: what does each reading let you see, and what does each cost?
+2. Genesis 1 as an ancient account of who made the world and why, versus Genesis 1 as a science report: what does each reading let you see, and what does each cost?
 3. Where have you seen the Bible read badly by being read flat?
 
 **One next step**
@@ -74,28 +74,26 @@ point to Jesus.
    revealed (Jesus, the Word himself), written (Scripture, which testifies to him), and
    proclaimed (preaching, when it faithfully points there). One reality, three forms, Jesus
    at the centre. It keeps the Bible essential without making it a fourth person of the
-   Trinity. *[debated: Barth, Church Dogmatics I/1 §4; a leading view]*
+   Trinity. *[debated: Barth, Church Dogmatics I/1 §4; widely used, not universal]*
 3. *How it got written, two models.*
    - **Incarnational / accommodation.** God spoke through real people who wrote as people
      of their time, with their own idioms and their own assumptions about the cosmos. The
      humanness is the medium, not a flaw to explain away, like the humanity of Jesus.
      Calvin said God "lisps" to us the way a nurse talks to an infant. *[debated: Enns, Inspiration
-     and Incarnation; a leading view, common in the mainline and a growing evangelical
-     stream]*
+     and Incarnation; common in the mainline and a growing evangelical stream]*
    - **Inerrancy.** Scripture, rightly interpreted, teaches no error in anything it
      affirms, including history and science. *[debated: the other major view, dominant in
      conservative evangelicalism; the Chicago Statement, 1978]*
    Present both fairly. Say which is yours as "my read," briefly, then move on.
 4. *Serious, not literal.* To take a text seriously is to read it as what it is. Genesis 1
-   is a tightly built poem (seven days, forming then filling, a refrain) making a claim
-   about who made the world and why, using the cosmology everyone in that world assumed.
+   is a tightly built, rhythmic text (seven days, forming then filling, a repeated refrain),
+   written in the cosmology of its world, making a claim about who made the world and why.
    Reading it as a lab report asks it a question it never set out to answer, and you miss
    the actual claim. Same with parables (true, not factual), apocalyptic (coded resistance
    writing, not a timetable), Job (a philosophical drama). "Literal" often collapses into
    "flat," and flat is frequently the least faithful reading. This is not a liberal dodge;
    it is how the text asks to be read, and it is the genre step behind this whole course.
-   *[strong majority: Borg, Reading the Bible Again for the First Time; Walton, The Lost World of Genesis
-   One; near consensus as scholarly method]*
+   Borg and Walton, both in the sources below, make this case in different ways. *[strong majority]*
 
 **The practice, how to introduce it.** "You already do this. You don't read a text from a
 friend the way you read an instruction manual. The Bible has both kinds of writing in it,
@@ -129,7 +127,8 @@ and more. This week, catch yourself choosing a reading."
 - Peter Enns, *Inspiration and Incarnation: Evangelicals and the Problem of the Old Testament*, 2nd ed. (Baker Academic, 2015).
 - Peter Enns, *The Bible Tells Me So: Why Defending Scripture Has Made Us Unable to Read It* (HarperOne, 2014).
 - Karl Barth, *Church Dogmatics* I/1, §4, "The Word of God in Its Threefold Form," trans. G. W. Bromiley and T. F. Torrance (T&T Clark, 1975).
-- Martin Luther, "Prefaces to the Old Testament" (1523), in *Luther's Works*, vol. 35 (Fortress Press).
+- Martin Luther, "Prefaces to the Old Testament" (1523), in *Luther's Works*, vol. 35 (Muhlenberg Press, 1960).
+- John Calvin, *Institutes of the Christian Religion* 1.13.1, ed. John T. McNeill, trans. Ford Lewis Battles (Westminster Press, 1960). The "lisping" image.
 - N. T. Wright, *Scripture and the Authority of God*, rev. ed. (HarperOne, 2011).
 - Marcus J. Borg, *Reading the Bible Again for the First Time: Taking the Bible Seriously but Not Literally* (HarperSanFrancisco, 2001).
 - John H. Walton, *The Lost World of Genesis One: Ancient Cosmology and the Origins Debate* (IVP Academic, 2009).
