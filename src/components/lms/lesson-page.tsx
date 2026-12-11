@@ -104,6 +104,9 @@ export function LessonPage({
   sheet: ReactNode;
   after?: ReactNode;
 }) {
+  // On phones the byline moves out of the header: under the passage when reading, straight under the
+  // header on a locked preview (where there's no passage to keep in the first screen).
+  const phoneByline = header.byline && <div className="sm:hidden [&>.byline]:mt-0" data-byline-phone="">{header.byline}</div>;
   const head = (
     <header className="rise">
       <p className="kicker lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
@@ -116,8 +119,9 @@ export function LessonPage({
         <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(header.numeral).padStart(2, '0')}</span>
         <div className="min-w-0">
           <h1 className="page-title max-w-[24ch]" lang={header.titleLang}>{header.title}</h1>
-          <p className="sans mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-[var(--ink-soft)] sm:mt-4">{header.meta}</p>
-          {header.byline}
+          <div className="sans mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-[var(--ink-soft)] sm:mt-4">{header.meta}</div>
+          {/* Phones show the byline under the passage instead (below), so the scripture starts in the first screen. */}
+          {header.byline && <div className="hidden sm:block">{header.byline}</div>}
         </div>
       </div>
       {header.notes}
@@ -136,6 +140,7 @@ export function LessonPage({
         {ld}
         <div className="mx-auto max-w-[52rem] space-y-6">
           {head}
+          {phoneByline}
           {ask}
           <StepsPreview steps={steps} label={labels.steps} textLang={textLang} />
           {gate.join}
@@ -153,11 +158,13 @@ export function LessonPage({
       {ld}
       <LessonReader {...reader} itemKey={itemKey} lang={lang} textLang={textLang} returnTo={returnTo}>
         {beacon}
-        <div className="space-y-5 sm:space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {head}
           {ask}
           {before}
           <div id="passage" className="scroll-mt-36">{passage}</div>
+          {/* The byline on phones: who wrote the guide and who has checked it, just above that guide. */}
+          {phoneByline}
           {aside}
           {/* The guide on paper; step markers, evidence labels and glosses sit in its margin when there's room. */}
           <div className="annotated">

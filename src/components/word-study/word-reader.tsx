@@ -200,10 +200,12 @@ export function WordReader({
 
   return (
     <section className="paper passage !rounded-surface" aria-labelledby={`${id}-h`}>
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-3 border-b border-[var(--rule)] px-5 py-3 sm:px-7 sm:py-4">
-        <BookOpen size={16} className="text-[var(--accent)]" />
+      {/* On phones the Read / Word study switch shares the title's row (the icon steps aside to make
+          room), so the switch no longer takes a row of its own above the text. */}
+      <header className="flex flex-wrap items-center gap-x-2 gap-y-3 border-b border-[var(--rule)] px-5 py-2 sm:gap-x-3 sm:px-7 sm:py-4">
+        <BookOpen size={16} aria-hidden="true" className="hidden text-[var(--accent)] sm:block" />
         <h2 id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</h2>
-        <div role="group" aria-label={labels.title} className="ws-switch ml-auto">
+        <div role="group" aria-label={labels.title} className="ws-switch ws-switch-head ml-auto">
           <button type="button" aria-pressed={mode === 'read'} onClick={() => { setMode('read'); setPick(null); }}>{labels.read}</button>
           <button type="button" aria-pressed={mode === 'study'} onClick={() => setMode('study')}>
             <Languages size={13} aria-hidden="true" /> {labels.study}

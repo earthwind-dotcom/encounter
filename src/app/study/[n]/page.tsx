@@ -11,7 +11,7 @@ import { completedKeys, noteVisit } from '@/lib/learner';
 import { getDb } from '@/lib/db';
 import { getLesson, getLessons, isWholeStepPart, lessonKey, MOVES, STUDY_PARTS, studyModules } from '@/lib/study';
 import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
-import { pick, t } from '@/lib/i18n';
+import { pick } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
 import { marginLabels } from '@/lib/annotate';
 import { LessonPage } from '@/components/lms/lesson-page';
@@ -31,6 +31,7 @@ import { isGatedView } from '@/lib/seo-server';
 import { ReviewLedger } from '@/components/review-ledger';
 import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
 import { StaleNote } from '@/components/stale-note';
+import { UntranslatedNote } from '@/components/untranslated-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
@@ -147,12 +148,13 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
             {l.doTime && <span className="inline-flex items-center gap-1.5"><Timer size={14} aria-hidden="true" /> {l.doTime}</span>}
             <span className="inline-flex items-center gap-1.5"><BookOpen size={14} aria-hidden="true" /> {l.step}</span>
             {done.has(key) && <span className="pill pill-ok">{pick(C.completed, lang)}</span>}
+            {!l.translated && <UntranslatedNote lang={lang} variant="chip" />}
           </>
         ),
         byline: <Byline reviews={l.reviews} lang={lang} className="mt-3" />,
         notes: (
           <>
-            {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+            {!l.translated && <UntranslatedNote lang={lang} variant="full" />}
             {l.stale && <StaleNote lang={lang} className="article mt-4" />}
           </>
         ),

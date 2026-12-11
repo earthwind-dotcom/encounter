@@ -478,6 +478,24 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .article .xlate .stale-en:hover { text-decoration-thickness: 2px; }
 .article .xlate .stale-en:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .article .xlate .stale-en[aria-busy] { opacity: .6; cursor: progress; }
+/* The same note as a one-line chip in a lesson's meta line on phones (src/components/untranslated-note.tsx). */
+.xlate-chip > summary {
+  position: relative; display: inline-flex; align-items: center; gap: .35rem; list-style: none; cursor: pointer;
+  padding: .28rem .6rem; border: 1px dashed var(--rule-strong); border-radius: 999px;
+  font-family: var(--mono); font-size: var(--text-micro); line-height: 1.2; color: var(--ink-soft); white-space: nowrap;
+  transition: color .2s var(--ease), border-color .2s var(--ease);
+}
+.xlate-chip > summary::-webkit-details-marker { display: none; }
+/* A 44px tap area around the small chip. */
+.xlate-chip > summary::after { content: ''; position: absolute; top: -10px; right: -4px; bottom: -10px; left: -4px; }
+.xlate-chip > summary:hover { color: var(--ink); border-color: var(--accent); }
+.xlate-chip > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.xlate-chip[open] { flex-basis: 100%; }
+.xlate-chip[open] > summary { color: var(--ink); }
+.xlate-chip > p {
+  margin: .5rem 0 0; padding: .7rem .9rem; border: 1px dashed var(--rule-strong); border-radius: var(--radius-sm);
+  font-family: var(--mono); font-size: var(--text-micro); line-height: 1.65; color: var(--faint);
+}
 .article .stage { margin: 0 0 1.3rem; background: var(--glass-inner-2); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 1.3rem 1.5rem 1.4rem; }
 .article .stage .lbl { font-family: var(--mono); font-size: var(--text-micro); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: .45rem; }
 .article .stage h3 { font-family: var(--serif); font-weight: 500; font-size: var(--text-body); line-height: 1.2; margin: 0 0 .35rem; }
@@ -738,6 +756,8 @@ kbd {
   .ws-switch button { min-height: 2.5rem; padding-inline: .95rem; font-size: var(--text-small); }
   .ws-switch-sm button { min-height: 2.25rem; }
 }
+/* The reading card's own switch on phones: a little narrower so it fits beside "Read the text". */
+@media (max-width: 639px) { .ws-switch-head button { padding-inline: .7rem; } }
 .ws-hint-dot { width: .5rem; height: .5rem; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); flex: none; }
 
 /* Words read as text: a dotted underline (3:1 against the page) says "tappable" without turning the
@@ -1214,8 +1234,8 @@ html:has(.annotated) .dawn i { opacity: .38; }
 /* Phone: a tighter frame, so the reading card's first line of text still lands in the first screen
    under the byline (e2e:reader checks it at 390x844, EN and ES). */
 @media (max-width: 639.98px) {
-  .ask { padding: 1.15rem 0 1.2rem 1.15rem; }
-  .ask::before { top: 1.15rem; bottom: 1.2rem; }
+  .ask { padding: 1rem 0 1.05rem 1.15rem; }
+  .ask::before { top: 1rem; bottom: 1.05rem; }
 }
 
 /* ---------- museum plates: a photograph of a place or an object, captioned like a label ---------- */
