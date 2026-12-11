@@ -57,6 +57,12 @@ const COPY = {
     es: 'Guardamos tu nombre, cómo contactarte y lo que escribiste, para que alguien pueda responderte. Solo las personas que responden los mensajes pueden verlos.',
     pt: 'Guardamos seu nome, como falar com você e o que você escreveu, para que alguém possa responder. Só as pessoas que respondem às mensagens podem vê-las.',
   },
+  suggest: { en: 'If you suggest an edit', es: 'Si sugieres una corrección', pt: 'Se você sugerir uma correção' },
+  suggestP: {
+    en: 'We keep what you wrote, the page it was about and your account’s name, so a person can check it. Only Encounter’s admins can see suggestions. They aren’t published or emailed anywhere, and deleting your account deletes them.',
+    es: 'Guardamos lo que escribiste, la página a la que se refiere y el nombre de tu cuenta, para que una persona lo revise. Solo los administradores de Encounter pueden ver las sugerencias. No se publican ni se envían por correo, y al borrar tu cuenta se borran.',
+    pt: 'Guardamos o que você escreveu, a página a que se refere e o nome da sua conta, para que uma pessoa possa conferir. Só os administradores do Encounter podem ver as sugestões. Elas não são publicadas nem enviadas por e-mail, e excluir sua conta as exclui.',
+  },
   cookies: { en: 'Cookies', es: 'Cookies', pt: 'Cookies' },
   cookiesP: {
     en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started. Your light or dark choice stays in your own browser.',
@@ -96,6 +102,8 @@ export default async function Privacy() {
           <p>{c('groupP')}</p>
           <h2>{c('message')}</h2>
           <p>{c('messageP')}</p>
+          <h2>{c('suggest')}</h2>
+          <p>{c('suggestP')}</p>
           <h2>{c('cookies')}</h2>
           <p>{c('cookiesP')}</p>
           <h2>{c('deleting')}</h2>

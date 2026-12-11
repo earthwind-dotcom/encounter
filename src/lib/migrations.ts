@@ -214,4 +214,28 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       CREATE INDEX IF NOT EXISTS measure_counts_name_day_idx ON measure_counts(name, day);
     `,
   },
+  {
+    id: 14,
+    name: 'edit suggestions: members flag a mistake on a content page; admins review (F243)',
+    sql: `
+      -- (Id 12 is reserved by another branch.) One row per suggestion, from a signed-in member.
+      -- Deleting an account deletes its suggestions. Accepting one marks it; it never edits content.
+      CREATE TABLE IF NOT EXISTS edit_suggestions (
+        id          serial PRIMARY KEY,
+        user_id     integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        page        text NOT NULL,
+        kind        text NOT NULL CHECK (kind IN ('session', 'lesson', 'question', 'practice', 'word', 'library')),
+        lang        text NOT NULL DEFAULT 'en',
+        wrong       text NOT NULL,
+        suggested   text NOT NULL DEFAULT '',
+        source      text NOT NULL DEFAULT '',
+        status      text NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'accepted', 'declined')),
+        note        text NOT NULL DEFAULT '',
+        reviewed_by integer REFERENCES users(id) ON DELETE SET NULL,
+        reviewed_at timestamptz,
+        created_at  timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS edit_suggestions_status ON edit_suggestions (status, created_at DESC);
+    `,
+  },
 ];

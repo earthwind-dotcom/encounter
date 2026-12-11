@@ -32,6 +32,7 @@ import { isGatedView } from '@/lib/seo-server';
 import { ReviewLedger } from '@/components/review-ledger';
 import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
 import { StaleNote } from '@/components/stale-note';
+import { SuggestEdit } from '@/components/suggest-edit';
 
 export function generateStaticParams() {
   return getLessons().map((l) => ({ n: String(l.n) }));
@@ -195,6 +196,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
               <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
               <ReviewLedger reviews={l.reviews} lang={lang} textLang={textLang} className="mt-12" />
               <ReadToEnd item={key} />
+              <SuggestEdit page={`/study/${n}`} lang={lang} />
             </div>
           </div>
 
