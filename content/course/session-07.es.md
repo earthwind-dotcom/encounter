@@ -35,6 +35,13 @@ source: "Session 07 — Why he ate with the wrong people.md"
 - Los maestros religiosos que se quejaban no eran villanos de caricatura. Muchos eran personas sinceras que intentaban mantener viva la fe bajo presión. *[consensus]*
 - Si Jesús les pedía a los "pecadores" que cambiaran antes o después de comer con ellos está en debate. Las historias sugieren que primero venía la bienvenida. *[debated]*
 
+:::check
+Jesús de verdad tuvo fama de ser "amigo de cobradores de impuestos y pecadores". | consensus | Es el tipo de insulto que nadie inventaría para su héroe, así que los historiadores toman la fama como real.
+En Galilea, la gente veía a los cobradores de impuestos como colaboradores y tramposos. | strong majority | La mayoría de los historiadores lee así la evidencia, aunque no todos.
+Los maestros religiosos que se quejaban eran hipócritas a quienes no les importaba la fe. | rejected | No eran villanos de caricatura. Muchos eran personas sinceras que intentaban mantener viva la fe bajo presión.
+Jesús primero recibía a los "pecadores" y después les pedía que cambiaran. | debated | Las historias sugieren que primero venía la bienvenida, pero el orden se discute.
+:::
+
 **Prueba esto**
 Un acto de hospitalidad esta semana hacia alguien fuera de tu círculo de siempre. Un café, una
 comida, una conversación de verdad. Luego fíjate cómo te sentiste.
@@ -45,6 +52,14 @@ comida, una conversación de verdad. Luego fíjate cómo te sentiste.
 2. ¿Qué le costó a Jesús, socialmente, sentarse ahí?
 3. ¿Quiénes serían "la gente equivocada" en tu mesa? ¿Quién pensaría que *tú* lo eres?
 4. Alguien dice: "Recibir a todos significa que nada importa." ¿Se sigue una cosa de la otra?
+
+:::reflect wrong-people
+¿Quiénes serían "la gente equivocada" en tu mesa? ¿Quién pensaría que tú lo eres?
+:::
+
+:::deeper Craig L. Blomberg, *Contagious Holiness: Jesus' Meals with Sinners* (Apollos / IVP, 2005)
+Un libro entero sobre la escena que acabas de leer: Jesús a la mesa con la gente equivocada, frente a las costumbres de las comidas de su mundo. Fíjate en la idea del título, que en esas comidas la influencia iba de Jesús hacia sus invitados y no al revés, y pregúntate si las historias la respaldan. Fíjate también en lo que según Blomberg significaba y no significaba esa bienvenida. La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 Haz el acto de hospitalidad. Escribe lo que notaste. Guárdalo. Vas a volver a ello.

@@ -93,7 +93,7 @@ describe('depth markers', () => {
 });
 
 // Sessions with their depth written so far. Every session gets them; the list grows per PR.
-const COVERED = [1, 2, 3, 4];
+const COVERED = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const PART_ENDS: Record<string, number> = { A: 4, B: 8, C: 11, D: 13 };
 const LABELS = new Set(['consensus', 'strong majority', 'debated', 'our read', 'rejected']);
 

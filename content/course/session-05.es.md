@@ -42,6 +42,13 @@ Si tuvieras que resumir en una frase de qué se trataba lo de Jesús, ¿qué dir
 Daniel 7 ve surgir y caer imperios como bestias, y luego "uno como un hijo de hombre" recibe un reino que nunca será destruido. La manera favorita de Jesús de nombrarse a sí mismo, "el Hijo del Hombre", y su respuesta en el juicio (Marcos 14:62) se apoyan en esta escena. Cuánto de esa conexión viene del propio Jesús se discute. *[debated: muchos especialistas piensan que Jesús usó la frase pensando en Daniel 7; otros piensan que la conexión la hicieron sus seguidores]*
 :::
 
+:::check
+"El reino de Dios" era el tema principal de Jesús. | consensus | Es el tema al que más vuelve, y especialistas de todo tipo están de acuerdo.
+"El reino de Dios" significa el cielo, el lugar al que vas cuando te mueres. | rejected | Significa el reinado de Dios: Dios poniendo el mundo en orden, y haciéndolo aquí. Su propia oración dice "venga tu reino... en la tierra como en el cielo".
+Jesús hablaba del reino como algo que llega ahora y que todavía está por venir en plenitud. | strong majority | La mayoría de los especialistas lo lee así y lo llama "ya, pero todavía no".
+El "Dichosos ustedes los pobres" de Lucas está más cerca de las palabras de Jesús que el "pobres en espíritu" de Mateo. | debated | Los dos evangelistas dieron forma a una tradición compartida para sus lectores, y cuál redacción está más cerca se discute.
+:::
+
 **Prueba esto**
 El examen, una práctica antigua del siglo XVI. Esta noche recorre tu día hacia atrás, despacio.
 Nombra un momento por el que estás agradecido. Nombra uno que harías distinto. Eso es todo.
@@ -52,6 +59,14 @@ Nombra un momento por el que estás agradecido. Nombra uno que harías distinto.
 2. Si hubieras vivido bajo un ejército de ocupación, ¿cómo habría sonado "el reino de Dios se ha acercado"?
 3. Vuelve a leer las dos listas de bienaventuranzas. ¿Cuál te pega más fuerte, y por qué?
 4. Alguien dice: "Jesús era un maestro espiritual; lo político se agregó después." ¿Qué le dirías?
+
+:::reflect beatitudes
+Vuelve a leer las dos listas de bienaventuranzas. ¿Cuál te pega más fuerte, y por qué?
+:::
+
+:::deeper N. T. Wright, *Jesus and the Victory of God* (Fortress, 1996)
+Un libro largo, y uno de los más influyentes sobre lo que "el reino de Dios" significaba para los primeros oyentes de Jesús. Empieza por la parte sobre el anuncio del reino. Fíjate cómo Wright lo lee a la luz de la esperanza de Israel de que Dios volviera como rey y pusiera las cosas en orden, y ten presente que es una lectura fuerte entre varias: otros especialistas de las fuentes de esta sesión, como Sanders y Allison, pesan la evidencia de otra manera. La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 El examen, cada noche de esta semana. Dos minutos bastan.

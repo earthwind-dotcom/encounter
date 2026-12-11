@@ -36,6 +36,13 @@ Who was Jesus actually for?
 - The religious teachers who objected weren't cartoon villains. Many were sincere people trying to keep faith alive under pressure. *[consensus]*
 - Whether Jesus asked "sinners" to change before or after he ate with them is debated. The stories suggest the welcome came first. *[debated]*
 
+:::check
+Jesus really had a reputation as "a friend of tax collectors and sinners." | consensus | It's the kind of insult nobody would invent for their hero, so historians take the reputation as real.
+Tax collectors in Galilee were widely seen as collaborators and cheats. | strong majority | Most historians read the evidence this way, though not all.
+The religious teachers who objected were hypocrites who didn't care about faith. | rejected | They weren't cartoon villains. Many were sincere people trying to keep faith alive under pressure.
+Jesus welcomed "sinners" first and asked for change afterwards. | debated | The stories suggest the welcome came first, but the order is argued.
+:::
+
 **Try this**
 One act of hospitality this week toward someone outside your usual circle. A coffee, a
 meal, a real conversation. Then notice how it felt.
@@ -46,6 +53,14 @@ meal, a real conversation. Then notice how it felt.
 2. What did it cost Jesus, socially, to sit there?
 3. Who would be "the wrong people" at your table? Who would think *you* were?
 4. Someone says: "Welcoming everyone means nothing matters." Does that follow?
+
+:::reflect wrong-people
+Who would be "the wrong people" at your table? Who would think you were?
+:::
+
+:::deeper Craig L. Blomberg, *Contagious Holiness: Jesus' Meals with Sinners* (Apollos / IVP, 2005)
+A whole book on the scene you just read: Jesus at the table with the wrong people, set against the meal customs of his world. Look for the idea in the title, that at these meals the influence ran from Jesus to his guests rather than the other way round, and ask whether the stories bear it out. Notice too what Blomberg says the welcome did and didn't mean.
+:::
 
 **One next step**
 Do the act of hospitality. Write down what you noticed. Keep it. You'll come back to it.

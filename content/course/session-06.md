@@ -36,6 +36,13 @@ is expected to live?
 - "Forces you to go a mile" uses a technical word for a soldier requisitioning labour. Simon of Cyrene is "forced" with the same word to carry Jesus' cross (Matthew 27:32). *[consensus]*
 - Walter Wink read these as creative, nonviolent ways of refusing humiliation: neither hitting back nor rolling over. Many scholars accept the setting and debate how tactical Jesus meant it to be. *[debated]*
 
+:::check
+"Eye for an eye" was a limit on revenge: no more than the harm done. | consensus | Specialists agree on what the Old Testament law was doing.
+A slap on the right cheek was an insult, meant to humiliate rather than injure. | strong majority | Most readers agree; a minority read the scene differently.
+The slap was a backhand, the way a superior struck an inferior. | debated | That reading of rank comes mainly from Walter Wink. Many accept it; others think it reads too much into the verse.
+"Forces you to go a mile" uses the word for a soldier requisitioning labour. | consensus | The same word is used when Simon of Cyrene is forced to carry Jesus' cross.
+:::
+
 **Try this**
 Name one relationship where the urge to hit back is live right now. Don't act. Just sit with
 it for five minutes and notice what the urge wants.
@@ -46,6 +53,14 @@ it for five minutes and notice what the urge wants.
 2. What would these scenes have meant to people living under Roman soldiers and debt courts?
 3. Where in your life would "neither hit back nor roll over" look different from what you usually do?
 4. Someone says: "This is a recipe for being walked on, and it's dangerous advice for abuse victims." How do you respond?
+
+:::reflect neither
+Where in your life would "neither hit back nor roll over" look different from what you usually do?
+:::
+
+:::deeper Walter Wink, *Engaging the Powers* (Fortress, 1992)
+This is where Wink sets out the reading of the cheek, the coat and the mile that this session draws on: Jesus' "third way," neither violent nor passive. Read it for the argument, then weigh it, because the session marks parts of it as debated. For a second voice, Richard Hays's *The Moral Vision of the New Testament*, also in this session's sources, weighs what the whole New Testament says about violence.
+:::
 
 **One next step**
 For one week, don't send the sentence that would win and also wound.

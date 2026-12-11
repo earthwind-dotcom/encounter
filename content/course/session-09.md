@@ -54,6 +54,13 @@ Ezekiel's valley of dry bones is first about a people, not individuals. The bone
 By Jesus' day many Jews, the Pharisees among them though not the Sadducees, expected God to raise the dead bodily at the end of history. That is the hope the first Christians said had already begun, early, in one man. *[consensus]*
 :::
 
+:::check
+Jesus' disciples sincerely believed they had seen him alive. | consensus | That the disciples believed it, fast and hard enough to reorganise their lives around it, isn't seriously disputed.
+The list Paul quotes in 1 Corinthians 15 goes back to within a few years of the execution. | strong majority | Most scholars date it that early, which is remarkably early for an ancient claim.
+In the Jewish thought of the time, "resurrection" meant a body raised, not a ghost or a memory. | strong majority | Most specialists read the sources this way.
+The disciples' belief was caused by Jesus really rising from the dead. | debated | History can show the belief. What caused it is where serious people separate.
+:::
+
 **Try this**
 Write the letter to God you will not send. What would you actually ask, if you knew he was
 reading it? Nobody else sees this.
@@ -63,6 +70,16 @@ reading it? Nobody else sees this.
 1. Which is stronger evidence to you, the very early list Paul quotes, or the empty tomb accounts? Why?
 2. If the disciples were sincerely mistaken, what do you think they experienced?
 3. What would it take to move you, in either direction?
+
+:::reflect what-would-move
+What would it take to move you, in either direction?
+
+You can change this answer any time. Nobody else sees it.
+:::
+
+:::deeper Dale C. Allison Jr., *The Resurrection of Jesus: Apologetics, Polemics, History* (T&T Clark, 2021)
+Allison is a careful historian of early Christianity, and this book takes the arguments of believers and skeptics one at a time. Look for which pieces of evidence he thinks history can weigh and which it can't, and notice how plainly he says what he is unsure of. It's a good companion to the question in this session, because it won't do your deciding for you.
+:::
 
 **One next step**
 Keep the letter. Add to it during the week. If you want to talk to someone about any of it,
