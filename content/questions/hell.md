@@ -26,7 +26,7 @@ related:
   - { href: "/library/roots/sheol", label: "Roots: Hell (Sheol)" }
   - { href: "/library/roots/aionios", label: "Roots: Eternal (aionios)" }
   - { href: "/library/reflections/life-age", label: "Reflection: The Life of the Age" }
-sessions: []
+sessions: [7, 10]
 ---
 
 For a lot of people, this is where Christianity lost them. Maybe you were told as a kid that

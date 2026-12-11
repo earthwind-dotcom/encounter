@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLang } from '@/lib/lang';
-import { getSession, getSessions, renderMarkdown, UNITS } from '@/lib/content';
+import { getSession, getSessions, questionsForSession, renderMarkdown, UNITS } from '@/lib/content';
+import { getPractice } from '@/lib/practices';
+import { PracticeGuideLink, SessionQuestions } from '@/components/cross-links';
 import { pageAccess } from '@/lib/session';
 import { withLocks } from '@/lib/access';
 import { JoinPanel, StepsPreview } from '@/components/member-gate';
@@ -117,6 +119,10 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const nextStep = toc.some((x) => /^(one next step|un siguiente paso|um próximo passo)$/i.test(x.text)) ? '' : s.nextStep;
   // The session's primary text, ready for the word-study tool.
   const studyRef = parseRefs(getSession(n, 'en')?.passage ?? s.passage)[0]?.label;
+  // The Hard Questions this session raises (their `sessions:` frontmatter), and the full guide
+  // for its practice when there is one. Both are public pages, so they show on a locked session too.
+  const raises = questionsForSession(n, lang);
+  const guide = s.practiceSlug ? getPractice(s.practiceSlug, lang) : null;
 
   return (
     <article className="shell pb-28 pt-8 lg:pb-10" lang={textLang}>
@@ -167,6 +173,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 title={`${pick(SESSION, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
                 body={pick({ en: 'Session 1 is open to anyone. A free account opens the other twelve, keeps your place, and holds private notes nobody else can read. No mailing list.', es: 'La sesión 1 está abierta para todos. Una cuenta gratis abre las otras doce, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'A sessão 1 é aberta a todos. Uma conta grátis abre as outras doze, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
               />
+              <SessionQuestions questions={raises} lang={lang} />
               <p className="sans text-center text-small text-[var(--ink-soft)]">
                 <Link href="/course/1">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
               </p>
@@ -235,6 +242,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                       labels={{ did: pick(L.did, lang), didToday: pick(L.didToday, lang), streak: pick(L.streakDays, lang), week: pick(L.thisWeek, lang) }}
                     />
                   )}
+                  {guide && <PracticeGuideLink practice={guide} lang={lang} />}
                 </div>
               )}
               {nextStep && (
@@ -245,6 +253,8 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               )}
             </section>
           )}
+
+          <SessionQuestions questions={raises} lang={lang} />
 
           {s.invitation && (
             <section className="paper relative overflow-hidden rounded-surface p-6 sm:p-9" aria-labelledby="invite">

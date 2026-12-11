@@ -22,7 +22,7 @@ related:
   - { href: "/library/reflections/psalm88", label: "Reflection: The Psalm That Ends in the Dark" }
   - { href: "/library/reflections/rule-breaks", label: "Reflection: When the Rule Breaks (Job 21)" }
   - { href: "/library/provenance/wisdom", label: "Provenance: When the rule breaks" }
-sessions: []
+sessions: [8, 12]
 ---
 
 If you're asking this because something terrible has happened to you or someone you love,

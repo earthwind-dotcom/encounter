@@ -25,6 +25,7 @@ const dict = {
   navCourse: { en: 'The Course', es: 'El curso', pt: 'O curso' },
   navStudy: { en: 'Read the Bible', es: 'Leer la Biblia', pt: 'Ler a Bíblia' },
   navLibrary: { en: 'Library', es: 'Biblioteca', pt: 'Biblioteca' },
+  navPractices: { en: 'Practices', es: 'Prácticas', pt: 'Práticas' },
   navAbout: { en: 'About', es: 'Acerca de', pt: 'Sobre' },
   navTalk: { en: 'Talk to someone', es: 'Habla con alguien', pt: 'Fale com alguém' },
   signIn: { en: 'Sign in', es: 'Entrar', pt: 'Entrar' },
@@ -52,6 +53,8 @@ const dict = {
   skipToContent: { en: 'Skip to content', es: 'Saltar al contenido', pt: 'Pular para o conteúdo' },
   homeLabel: { en: 'Encounter, home', es: 'Encounter, inicio', pt: 'Encounter, início' },
   mainNav: { en: 'Main', es: 'Principal', pt: 'Principal' },
+  // The phone menu's list of sections: its own landmark name, so it isn't a second "Main".
+  menuNav: { en: 'Site sections', es: 'Secciones del sitio', pt: 'Seções do site' },
   close: { en: 'Close', es: 'Cerrar', pt: 'Fechar' },
   menu: { en: 'Menu', es: 'Menú', pt: 'Menu' },
   signInToTrack: {

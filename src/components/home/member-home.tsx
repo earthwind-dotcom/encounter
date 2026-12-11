@@ -14,6 +14,9 @@ import { pick, t, type Lang } from '@/lib/i18n';
 import { PHOTOS } from '@/lib/photos';
 import { PhotoFrame } from '@/components/photo';
 import { PracticeCheckin } from '@/components/lms/practice';
+import { PracticeGuideLink } from '@/components/cross-links';
+import { getPractice, getPractices } from '@/lib/practices';
+import { P as PRACTICE_COPY } from '@/app/practices/copy';
 import { StageAsk } from '@/components/stage-ask';
 
 const H = {
@@ -81,6 +84,11 @@ const H = {
   progress: { en: 'How far you’ve come', es: 'Cuánto has avanzado', pt: 'Quanto você avançou' },
   explore: { en: 'Explore', es: 'Explora', pt: 'Explore' },
   hqBody: { en: 'Straight answers on suffering, hell, science and the church.', es: 'Respuestas directas sobre el sufrimiento, el infierno, la ciencia y la iglesia.', pt: 'Respostas diretas sobre sofrimento, inferno, ciência e a igreja.' },
+  practicesBody: {
+    en: 'Small private experiments, ten minutes to an evening. No belief required.',
+    es: 'Pequeños experimentos privados, de diez minutos a una tarde. No hace falta creer nada.',
+    pt: 'Pequenos experimentos particulares, de dez minutos a uma noite. Não é preciso acreditar em nada.',
+  },
   libBody: { en: 'Where the texts came from, and what the original words carried.', es: 'De dónde vienen los textos y lo que cargaban las palabras originales.', pt: 'De onde vieram os textos e o que as palavras originais carregavam.' },
   keepReading: { en: 'Keep reading', es: 'Sigue leyendo', pt: 'Continue lendo' },
   courseName: { en: 'The Course', es: 'El curso', pt: 'O curso' },
@@ -151,6 +159,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
 
   // This week's practice: from the latest session they've finished that has one.
   const practiced = [...sessions].reverse().find((s) => done.has(`course:${s.n}`) && s.practice);
+  const practicedGuide = practiced?.practiceSlug ? getPractice(practiced.practiceSlug, lang) : null;
+  const practiceCount = getPractices(lang).length;
   const askStage = done.has('course:1') && !stageRows[0];
   const isNew = target.mode === 'start' && jottings.length === 0;
   const library = visits.library ? describeItem(visits.library.itemKey, lang) : null;
@@ -245,6 +255,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
                 {c('fromSession')} <Link href={`/course/${practiced.n}#practice`}>{t('session', lang).toLowerCase()} {practiced.n}</Link>
               </p>
               <PracticeCheckin itemKey={`course:${practiced.n}`} days={pdays} labels={{ did: c('did'), didToday: c('didToday'), streak: c('streak'), week: c('week') }} />
+              {practicedGuide && <PracticeGuideLink practice={practicedGuide} lang={lang} />}
             </section>
           )}
           <div className="flex flex-col gap-8">
@@ -298,8 +309,9 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
 
       <section className="mt-16" aria-labelledby="explore-h">
         <h2 id="explore-h" className="kicker">{c('explore')}</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          <Link href="/questions" className="group relative block min-h-[220px] overflow-hidden rounded-surface text-white">
+        {/* Three doors: the questions on a photograph, Practices and the Library stacked beside it. */}
+        <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:grid-rows-[auto_auto]">
+          <Link href="/questions" className="group relative block min-h-[220px] overflow-hidden rounded-surface text-white md:row-span-2">
             <PhotoFrame photo={PHOTOS.questionsPage} inLink position="50% 55%" className="!absolute inset-0 !rounded-surface" sizes="(min-width: 768px) 640px, 100vw" />
             <span aria-hidden="true" className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgb(0_0_0/.78),rgb(0_0_0/.35)_60%,rgb(0_0_0/.1))]" />
             <span className="relative z-[2] flex h-full min-h-[220px] flex-col justify-end p-6 sm:p-7">
@@ -308,15 +320,22 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
               <span className="sans mt-1 block max-w-[40ch] text-ui text-white/90">{c('hqBody')}</span>
             </span>
           </Link>
-          <Link href={library?.href ?? '/library'} className="paper lift group flex min-h-[220px] flex-col justify-between !rounded-surface p-6 text-[var(--ink)] sm:p-7">
-            <span className="flex items-center justify-between">
-              <span className="grid h-11 w-11 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true"><Library size={20} /></span>
-              <ArrowRight size={18} className="text-[var(--accent)] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          <Link href="/practices" className="paper practice-card lift group relative flex items-start gap-4 overflow-hidden !rounded-surface p-5 text-[var(--ink)] sm:p-6">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-control bg-[var(--ok-soft)] text-[var(--ok)]" aria-hidden="true"><Sprout size={20} /></span>
+            <span className="relative min-w-0 flex-1">
+              <span className="kicker block">{t('navPractices', lang)} · {practiceCount}</span>
+              <span className="mt-1.5 block text-body font-medium leading-snug group-hover:text-[var(--accent)]">{pick(PRACTICE_COPY.title, lang)}</span>
+              <span className="sans mt-1 block text-small leading-relaxed text-[var(--ink-soft)]">{c('practicesBody')}</span>
             </span>
-            <span>
-              <span className="kicker">{library ? `${t('navLibrary', lang)} · ${c('keepReading')}` : t('navLibrary', lang)}</span>
-              <span className="mt-2 block text-title font-medium leading-snug group-hover:text-[var(--accent)]">{library ? library.title : c('libBody')}</span>
+            <ArrowRight size={18} className="relative mt-1 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+          </Link>
+          <Link href={library?.href ?? '/library'} className="paper lift group flex items-start gap-4 !rounded-surface p-5 text-[var(--ink)] sm:p-6">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true"><Library size={20} /></span>
+            <span className="min-w-0 flex-1">
+              <span className="kicker block">{library ? `${t('navLibrary', lang)} · ${c('keepReading')}` : t('navLibrary', lang)}</span>
+              <span className="mt-1.5 block text-body font-medium leading-snug group-hover:text-[var(--accent)]">{library ? library.title : c('libBody')}</span>
             </span>
+            <ArrowRight size={18} className="mt-1 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
           </Link>
         </div>
       </section>

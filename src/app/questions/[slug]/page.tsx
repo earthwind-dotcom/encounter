@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLang } from '@/lib/lang';
-import { getQuestion, getQuestions, renderMarkdown, withBadges } from '@/lib/content';
+import { getQuestion, getQuestions, getSession, renderMarkdown, withBadges } from '@/lib/content';
+import { QuestionSessions } from '@/components/cross-links';
 import { learnerState } from '@/lib/learner';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
@@ -96,6 +97,8 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
               </ul>
             </section>
           )}
+
+          <QuestionSessions sessions={q.sessions.map((n) => getSession(n, lang)).filter((x) => x !== null)} lang={lang} signedIn={tools.signedIn} />
 
           {/* Where to go from here: hairline columns, not a stack of cards. */}
           <nav aria-label={pick({ en: 'Keep going', es: 'Sigue', pt: 'Continue' }, lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">

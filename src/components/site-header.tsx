@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
-import { pick, t, type Lang } from '@/lib/i18n';
+import { t, type Lang } from '@/lib/i18n';
 import { LangSwitch } from './lang-switch';
 import { SettingsMenu, ThemeChoice, type SettingsLabels } from './settings-menu';
 import { NavLinks } from './nav-links';
@@ -32,9 +32,13 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; e
   const course = { href: '/course', label: t('navCourse', lang) };
   const study = { href: '/study', label: t('navStudy', lang) };
   const library = { href: '/library', label: t('navLibrary', lang) };
+  const practices = { href: '/practices', label: t('navPractices', lang) };
   // Members start from their own home and the courses they are in; visitors from the questions.
   const home = { href: '/', label: t('navHome', lang) };
-  const links = user ? [home, course, study, questions, library] : [questions, course, study, library];
+  // Practices sits in both: things to try before believing anything, for visitors and members alike.
+  // A visitor's bar also carries Sign in and Create account, so on a laptop-width screen their
+  // Library link waits for xl (it's mostly for members anyway; the phone menu always lists it).
+  const links = user ? [home, course, study, questions, practices, library] : [questions, course, study, practices, { ...library, wideOnly: true }];
   const facilitator = !!user && (user.role === 'facilitator' || user.role === 'admin');
   const yours: AccountMenuItem[] = [
     { href: '/study/notebook', label: t('notebook', lang), icon: 'notebook' },
@@ -53,8 +57,7 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; e
     { href: '/study/words', label: t('wordStudy', lang), keywords: 'word study greek hebrew strongs strong\'s lexicon original griego hebreo grego hebraico palabras palavras' },
     { href: '/study/notebook', label: t('notebook', lang), keywords: 'notebook notes journal cuaderno notas caderno anotações' },
   ];
-  const practices = { href: '/practices', label: pick({ en: 'Practices', es: 'Prácticas', pt: 'Práticas' }, lang) };
-  const paletteLinks = [...links, practices, ...tools, about, talk, account, ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
+  const paletteLinks = [...links, ...tools, about, talk, account, ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
   const settings: SettingsLabels = {
     settings: t('settings', lang),
     theme: t('theme', lang),
@@ -110,7 +113,7 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; e
               search={search}
               label={t('menu', lang)}
               closeLabel={t('close', lang)}
-              navLabel={t('mainNav', lang)}
+              navLabel={t('menuNav', lang)}
             >
               <div className="flex flex-wrap items-center gap-3">
                 <ThemeChoice labels={settings} />
