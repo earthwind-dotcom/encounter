@@ -58,7 +58,7 @@ En tiempos de Jesús, muchos judíos, entre ellos los fariseos pero no los saduc
 Los discípulos de Jesús creyeron sinceramente que lo habían visto vivo. | consensus | Que lo creyeron, tan rápido y con tanta fuerza que reorganizaron su vida alrededor de eso, no se discute en serio.
 La lista que cita Pablo en 1 Corintios 15 se remonta a pocos años después de la ejecución. | strong majority | La mayoría de los especialistas la fecha así de temprano, algo notable para una afirmación antigua.
 En el pensamiento judío de esa época, "resurrección" significaba un cuerpo levantado, no un fantasma ni un recuerdo. | strong majority | La mayoría de los especialistas lee así las fuentes.
-La creencia de los discípulos la causó que Jesús de verdad resucitó. | debated | La historia puede mostrar la creencia. Qué la causó es donde gente seria se separa.
+Lo que causó la creencia de los discípulos fue que Jesús de verdad resucitó. | debated | La historia puede mostrar la creencia. Qué la causó es donde gente seria se separa.
 :::
 
 **Prueba esto**

@@ -219,6 +219,24 @@ for (const [lang, dark] of [['en', true], ['es', false], ['es', true]] as const)
   await ctx.close();
 }
 
+// ---------------------------------------------------------------- every session, phone
+// Sessions with their depth written so far (tests/depth.test.ts COVERED); each one has the check, a
+// reflection and Go deeper, the part ends have Looking back, and nothing scrolls sideways.
+const WRITTEN = 9;
+const PART_ENDS = new Set([4, 8, 11, 13]);
+{
+  const ctx = await context(browser, state, true);
+  const page = await ctx.newPage();
+  for (let n = 1; n <= WRITTEN; n++) {
+    await open(page, `/course/${n}`);
+    const has = async (sel: string) => (await page.locator(sel).count()) > 0;
+    expect((await has('[data-check]')) && (await has('[data-reflect-card]')) && (await has('[data-deeper]')), `390 /course/${n}: check, reflection and Go deeper`);
+    expect((await has('[data-lookback]')) === PART_ENDS.has(n), `390 /course/${n}: Looking back only at a part's end`);
+    expect((await overflow(page)) <= 0, `390 /course/${n}: no sideways scroll`);
+  }
+  await ctx.close();
+}
+
 // ---------------------------------------------------------------- signed out
 {
   const ctx = await context(browser, undefined, true);
