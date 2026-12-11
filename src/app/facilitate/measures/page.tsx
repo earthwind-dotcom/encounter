@@ -165,7 +165,8 @@ export default async function Measures() {
       <section className="mt-12" aria-labelledby="funnel-h">
         <h2 id="funnel-h" className="text-title font-medium leading-tight">{c('funnel')}</h2>
         <p className="sans mt-1.5 max-w-[70ch] text-small leading-relaxed text-[var(--ink-soft)]">{c('funnelP')}</p>
-        <div className="paper mt-4 overflow-x-auto p-2 sm:p-4">
+        {/* Scrolls sideways on a narrow phone, so it takes keyboard focus (axe scrollable-region-focusable). */}
+        <div className="paper mt-4 overflow-x-auto p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:p-4" tabIndex={0} role="region" aria-labelledby="funnel-h">
           <table className="sans w-full border-collapse text-small" data-measure-funnel>
             <thead>
               <tr className="text-left text-micro text-[var(--faint)]">
@@ -204,7 +205,7 @@ export default async function Measures() {
         <section aria-labelledby="hq-h" className="min-w-0">
           <h2 id="hq-h" className="text-title font-medium leading-tight">{c('hq')}</h2>
           <p className="sans mt-1.5 text-small leading-relaxed text-[var(--ink-soft)]">{c('hqP').replace('{n}', String(SMALL_CELL))}</p>
-          <div className="paper mt-4 overflow-x-auto p-2 sm:p-4">
+          <div className="paper mt-4 overflow-x-auto p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:p-4" tabIndex={0} role="region" aria-labelledby="hq-h">
             <table className="sans w-full border-collapse text-small" data-measure-hq>
               <thead>
                 <tr className="text-left text-micro text-[var(--faint)]">

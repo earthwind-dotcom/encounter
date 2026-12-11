@@ -273,6 +273,12 @@ We count people, not scalps. Track what shows real engagement, and never inflate
 - People who say "ready to start" or "following" (aggregate only; individual answers are private).
 - Cohorts run, and people who move into Stage 2 and Stage 3.
 
+*How they are counted (2026-12-11, F226 F227 F232):* a home-grown table of anonymous daily counts
+(`measure_counts`, migration 13: day, event, page or lesson, language, count), not Plausible, so no
+third party sees a reader and the CSP stays self-only. The events are a closed list in
+`src/lib/measures.ts` and the database CHECK; stage answers, the offer, yes/no and Talk are never
+counted, and `tests/measures.test.ts` fails if they ever are. Admins read it at /facilitate/measures.
+
 ## Architecture decisions (why it's built this way)
 
 - **Next.js 16 + Postgres on Railway**: same stack as the other projects, one deploy, auto-deploy
