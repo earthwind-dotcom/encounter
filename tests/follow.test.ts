@@ -42,7 +42,8 @@ describe('the Threshold piece (content/follow)', () => {
 
   it('has English, Spanish and Portuguese, with the same frontmatter keys', () => {
     for (const l of ['es', 'pt']) expect(existsSync(path.join(DIR, `threshold.${l}.md`)), l).toBe(true);
-    const keys = (f: string) => Object.keys(matter(read(`content/follow/${f}`)).data).sort();
+    // source_hash is a translation's own bookkeeping (F240), not a field the English has.
+    const keys = (f: string) => Object.keys(matter(read(`content/follow/${f}`)).data).filter((k) => k !== 'source_hash').sort();
     for (const f of files) expect(keys(f), f).toEqual(keys(f.replace(/\.(es|pt)\.md$/, '.md')));
   });
 

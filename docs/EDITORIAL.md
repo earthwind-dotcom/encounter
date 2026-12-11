@@ -85,5 +85,5 @@ Naming a reviewer, and whether names are public, is Irwin's call.
 
 English, Spanish, Portuguese. Brand and section names (Encounter, Reflections, Roots,
 Provenance) stay in English. Translate a Hard Question by adding `content/questions/<slug>.es.md`
-(or `.pt.md`) with the same frontmatter keys. Untranslated pages show an honest notice. Portuguese
+(or `.pt.md`) with the same frontmatter keys. Untranslated pages show an honest notice. A translation whose English changed after it was stamped (`source_hash:`, see CONTRIBUTING) shows a quiet "the English was updated" note. Portuguese
 has not been reviewed by a native speaker.
