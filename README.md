@@ -54,6 +54,8 @@ path). Collaborators without the vault edit `content/course/*.md` directly and s
 Railway, project **encounter**: a `web` service built from this repo's `main` branch, plus a
 Postgres database. Every push to `main` deploys. Migrations run on first request. Health check:
 `/api/health`. Environment: `DATABASE_URL` (from the Postgres service), `SITE_URL` (the public URL),
-`ADMIN_EMAILS` (comma-separated).
+`ADMIN_EMAILS` (comma-separated), optionally `ALERT_EMAILS` (who gets server error alerts;
+defaults to `ADMIN_EMAILS`). Backups, the restore drill, error alerts and the uptime check are in
+[docs/OPS.md](docs/OPS.md).
 
 Live: https://web-production-40b70.up.railway.app
