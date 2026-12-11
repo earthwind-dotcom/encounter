@@ -15,6 +15,8 @@ import { IconTile, PageHeader } from '@/components/ui';
 import { ReadingProgress } from '@/components/reading';
 import { FreeAccountTag } from '@/components/member-gate';
 import { F } from '../copy';
+import { origAttrs } from '@/lib/word-segments';
+import '@/app/orig-fonts.css';
 import { seo } from '@/lib/seo';
 
 const inline = new Marked();
@@ -79,7 +81,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
               {words.map((w) => (
                 <li key={w.strong} className="paper !rounded-control p-4">
                   <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-heading leading-tight text-[var(--accent-ink)]" lang={w.entry.lang === 'hebrew' ? 'he' : 'grc'} dir={w.entry.lang === 'hebrew' ? 'rtl' : undefined}>{w.entry.lemma}</span>
+                    <span className="orig text-heading leading-tight text-[var(--accent-ink)]" {...origAttrs(w.entry.lang)}>{w.entry.lemma}</span>
                     <span className="italic text-[var(--ink-soft)]">{w.entry.translit}</span>
                   </p>
                   <p className="sans m-0 mt-2 text-small leading-snug text-[var(--ink)]">{w.note}</p>

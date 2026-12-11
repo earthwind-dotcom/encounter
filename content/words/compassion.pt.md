@@ -4,7 +4,7 @@ order: 1
 short: "Um verbo grego para compaixão aparece só doze vezes na Bíblia, todas nos três primeiros Evangelhos. Toda vez, é Jesus, alguém pedindo algo a Jesus ou um personagem de uma das histórias dele."
 words:
   - strong: G4697
-    note: "ser movido de compaixão; literalmente, ser mexido por dentro, nas entranhas"
+    note: "ser movido de compaixão; formada a partir da palavra para as entranhas"
   - strong: G4698
     note: "as entranhas; depois, os sentimentos profundos que as pessoas sentiam ali"
   - strong: H7355
@@ -56,6 +56,10 @@ ele descreve:
   conseguiria pagar (Mateus 18:27). Um samaritano, um estrangeiro, que para por um homem espancado
   depois que um sacerdote e um levita passaram direto (Lucas 10:33). E o pai de um filho que desperdiçou
   tudo, que o vê chegando "e, cheio de compaixão, correu" (Lucas 15:20).
+
+Um dos oito de Jesus é discutido. Em Marcos 1:41 alguns manuscritos antigos dizem "movido de ira", e o
+Novo Testamento grego da SBL imprime essa leitura; a maioria das edições e traduções mantém "movido de
+compaixão". *[debated]* As contagens aqui seguem o texto grego por trás da Berean Standard Bible.
 
 Então, nos Evangelhos, essa palavra pertence a Jesus, e aos personagens das histórias dele que agem do
 jeito que ele diz que Deus age. *[our read: o padrão está nos dados; o que ele significa é interpretação]*

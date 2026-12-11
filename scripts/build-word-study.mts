@@ -3,19 +3,22 @@
  * content/bible/sources.json). Writes, all under content/bible:
  *
  *   bsb/<BOOK>.json            { "<ch>": { "<v>": "verse text" } }  (same shape as web/)
- *   bsb-words/<BOOK>.json      { "forms": [[original word, transliteration, parsing], ...],
+ *   bsb-words/<BOOK>.json      { "forms": [[original word, transliteration, parsing, aramaic?], ...],
  *                                "verses": { "<ch>": { "<v>": [[start, end, strong, form, order], ...] } } }
  *                              start/end: the English span in the verse text (-1 when the word is
  *                              not rendered in English); strong: Strong's number (0 when none);
  *                              form: index into this book's forms; parsing: index into parsing.json;
- *                              order: position in the Hebrew/Greek word order of the verse.
+ *                              order: position in the Hebrew/Greek word order of the verse;
+ *                              aramaic: a trailing 1 on a form the BSB marks as Aramaic (Daniel 2:4b-7:28,
+ *                              Ezra 4:8-6:18 and 7:12-26, Jeremiah 10:11).
  *   bsb-notes.json             { "MRK 1:1": ["note", ...] }  the BSB's translation and manuscript notes
  *   parsing.json               ["Noun - feminine singular", ...]
- *   lexicon/{hebrew,greek}.json { "<strong>": { lemma, translit, gloss, senses?, def } }
+ *   lexicon/{hebrew,greek}.json { "<strong>": { lemma, translit, gloss, senses?, def, homonyms? } }
  *   concordance/{hebrew,greek}.json { "<strong>": [verseKey, ...] }  verseKey = book*1e6 + ch*1e3 + v,
  *                              book being the 1-based canonical index in BOOK_CODES
  *
- * Old Testament words are Hebrew Strong's numbers (Aramaic included), New Testament words Greek.
+ * Old Testament words are Hebrew Strong's numbers (Aramaic included, and flagged per form), New
+ * Testament words Greek.
  * Notes and definitions keep only *italic*, **bold** and line breaks.
  *
  * Run: npm run bible:build
@@ -23,6 +26,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { BOOK_CODES, BOOK_NAMES } from '../src/lib/bible-books.ts';
+import { buildEntry, stems, type LexEntry, type LexRow } from '../src/lib/lexicon-senses.ts';
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, '.dev/bible-sources');
@@ -64,6 +68,8 @@ const tidy = (s: string) =>
     .trim();
 
 type Word = [number, number, number, number, number];
+/** [original, transliteration, parsing index] plus a trailing 1 when the word is Aramaic. */
+type Form = [string, string, number] | [string, string, number, 1];
 type Book<T> = Record<string, Record<string, T>>;
 
 // ---------------------------------------------------------------- BSB tables
@@ -88,10 +94,11 @@ const nameToCode = new Map<string, string>(BOOK_NAMES.map((n, i) => [n, BOOK_COD
 const texts: Record<string, Book<string>> = {};
 const words: Record<string, Book<Word[]>> = {};
 const notes: Record<string, string[]> = {};
-const forms: Record<string, [string, string, number][]> = {};
+const forms: Record<string, Form[]> = {};
 const formIndex: Record<string, Map<string, number>> = {};
 const parsing: string[] = [];
 const parsingIndex = new Map<string, number>();
+const renderings: Record<number, Map<string, number>> = {};
 const concordance = { hebrew: new Map<number, Set<number>>(), greek: new Map<number, Set<number>>() };
 
 let cur: { code: string; ch: string; v: string; key: number; text: string; words: Word[]; sort: number[]; lastSpan: [number, number]; pending: number[] } | null = null;
@@ -168,7 +175,7 @@ for (let r = 1; r < rows.length; r++) {
     pi = parsing.push(parse) - 1;
     parsingIndex.set(parse, pi);
   }
-  const form: [string, string, number] = [original, f[C.translit]?.trim() ?? '', pi];
+  const form: Form = lang === 'Aramaic' ? [original, f[C.translit]?.trim() ?? '', pi, 1] : [original, f[C.translit]?.trim() ?? '', pi];
   const fk = form.join('\t');
   const bookForms = (forms[cur.code] ??= []);
   const bookIndex = (formIndex[cur.code] ??= new Map());
@@ -180,6 +187,11 @@ for (let r = 1; r < rows.length; r++) {
   if (forward) cur.pending.push(cur.words.length);
   cur.words.push([span[0], span[1], strong, fi, 0]);
   cur.sort.push(Number(language === 'greek' ? f[C.grk] : f[C.heb]) || cur.sort.length);
+  if (strong && language === 'hebrew' && span[0] >= 0) {
+    // How the BSB renders each number, by word stem: evidence for which homonym is the common word.
+    const counts = (renderings[strong] ??= new Map());
+    for (const st of new Set(stems(eng))) counts.set(st, (counts.get(st) ?? 0) + 1);
+  }
   if (strong) {
     const set = concordance[language].get(strong) ?? new Set<number>();
     set.add(cur.key);
@@ -189,30 +201,21 @@ for (let r = 1; r < rows.length; r++) {
 flush();
 
 // ---------------------------------------------------------------- STEPBible lexicons
-interface Entry { lemma: string; translit: string; gloss: string; senses?: string[]; def: string }
-// Extended Strong's splits one classic number into variants (H7462 is a place name, "to pasture",
-// "to accompany"...). The BSB tags the classic number, so the entry leads with the best plain
-// sense: a direct entry ("H7462B =") before "a Name of" / "a Part of" rows, and a common word
-// before a proper name (morph "N:..."). Other common-word variants become senses.
-interface Row { lemma: string; translit: string; gloss: string; def: string; rank: number; name: boolean }
+// Extended Strong's splits one classic number into homonyms, senses and names. The BSB tags the
+// classic number, so src/lib/lexicon-senses.ts folds the rows into one entry: the best plain sense
+// leads, other senses of the same word follow, names are dropped, homonyms are kept apart.
 function lexicon(file: string, prefix: 'G' | 'H') {
-  const rows: Record<string, Row[]> = {};
+  const rows: Record<string, LexRow[]> = {};
   for (const line of readFileSync(path.join(SRC, file), 'utf8').normalize('NFC').split(/\r?\n/)) {
     const f = line.split('\t');
-    const m = f[0]?.match(new RegExp(`^${prefix}(\\d{4,5})[a-zA-Z]?$`));
+    const m = f[0]?.match(new RegExp(`^${prefix}(\\d{4,5})([a-zA-Z]?)$`));
     if (!m || f.length < 7) continue;
     const n = String(Number(m[1]));
     const relation = (f[1] ?? '').replace(/^\S+\s*=\s*/, '').trim();
-    const name = /^N:/.test(f[5]?.trim() ?? '');
-    const rank = (relation === '' || relation.startsWith('a Meaning of') || relation.startsWith('a Spelling of') ? 0 : 2) + (name ? 1 : 0);
-    (rows[n] ??= []).push({ lemma: f[3].trim(), translit: f[4].trim(), gloss: f[6].trim(), def: sanitize(f[7] ?? ''), rank, name });
+    (rows[n] ??= []).push({ hom: m[2].toLowerCase(), relation, lemma: f[3].trim(), translit: f[4].trim(), morph: f[5]?.trim() ?? '', gloss: f[6].trim(), def: sanitize(f[7] ?? '') });
   }
-  const out: Record<string, Entry> = {};
-  for (const [n, list] of Object.entries(rows)) {
-    const best = [...list].sort((a, b) => a.rank - b.rank)[0];
-    const senses = [...new Set(list.filter((r) => r !== best && r.rank === 0 && r.gloss && r.gloss !== best.gloss).map((r) => r.gloss))];
-    out[n] = { lemma: best.lemma, translit: best.translit, gloss: best.gloss, def: best.def || list.find((r) => r.def)?.def || '', ...(senses.length ? { senses } : {}) };
-  }
+  const out: Record<string, LexEntry> = {};
+  for (const [n, list] of Object.entries(rows)) out[n] = buildEntry(list, prefix === 'H' ? (st) => renderings[+n]?.get(st) ?? 0 : undefined);
   return out;
 }
 const lex = { greek: lexicon('TBESG.txt', 'G'), hebrew: lexicon('TBESH.txt', 'H') };

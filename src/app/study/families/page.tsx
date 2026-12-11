@@ -6,6 +6,8 @@ import { pick } from '@/lib/i18n';
 import { familyWords, getFamilies } from '@/lib/word-families';
 import { PageHeader } from '@/components/ui';
 import { F } from './copy';
+import { origAttrs } from '@/lib/word-segments';
+import '@/app/orig-fonts.css';
 import { seo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,7 +30,7 @@ export default async function FamiliesPage() {
           return (
             <li key={f.slug}>
               <Link href={`/study/families/${f.slug}`} className="ruled-row group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 py-6 text-[var(--ink)] sm:grid-cols-[11.5rem_minmax(0,1fr)_auto] sm:px-2">
-                <span className="hidden min-w-0 pt-0.5 text-title leading-tight break-words text-[var(--accent-ink)] sm:block" lang={words[0]?.entry.lang === 'hebrew' ? 'he' : 'grc'}>{words[0]?.entry.lemma}</span>
+                <span className="orig hidden min-w-0 pt-0.5 text-title leading-tight break-words text-[var(--accent-ink)] sm:block" {...origAttrs(words[0]?.entry.lang ?? 'greek')}>{words[0]?.entry.lemma}</span>
                 <span className="min-w-0">
                   <span className="sans block text-micro font-medium text-[var(--faint)]">{[...new Set(words.map((w) => w.entry.translit))].join(' · ')}</span>
                   <span className="mt-1 block text-body font-medium leading-snug group-hover:text-[var(--accent)]">{f.title}</span>

@@ -65,13 +65,13 @@ Use this for the one word your passage turns on. About two hours.
 1. **The word.** In 2:5 "forgiven" translates the Greek *aphiēmi* (Strong's G863).
 2. **The range.** Its basic sense is to *let go* or *release*. From there: to leave something or someone behind, to let someone do something (allow), to send away, and to cancel a debt or wrong (forgive).
 3. **In Mark.** Mark uses it many times, and most are not about sin at all. The first disciples "left their nets" (1:18) and "left their father" (1:20). The fever "left" Simon's mother-in-law (1:31). Jesus "didn't allow" the demons to speak (1:34) and tells his friends to "allow" the children to come (10:14). Peter says, "we have left all" (10:28). At the cross, Jesus "cried out" a loud cry (15:37), literally *let go* of his voice.
-4. **Here.** In 2:5 it means to forgive, to cancel what the man owes God. But the wider range adds something: forgiveness is a *release*. Something is let go. That sits well with a scene where a man is released from his mat too.
+4. **Here.** In 2:5 it means to forgive: to cancel what the man owes God. Mark's other uses (leaving nets, allowing children) don't flow into this one; context picks.
 
 ## Worked example, long: "Son of Man" in Mark 2:10
 
 *Son of Man* is a phrase, not a single word, but the method is the same.
 
-**How it was used.** In Hebrew and Aramaic, "son of man" can simply mean a human being. Psalm 8:4 uses it that way ("What is the son of man, that you care for him?"), and God calls the prophet Ezekiel "son of man" again and again (Ezekiel 2:1). *[consensus]* But in Daniel's vision, "one like a son of man" comes "with the clouds of the sky" to God and is given "dominion, and glory, and a kingdom" (Daniel 7:13–14). There the human-looking figure is given a power over the nations.
+**How it was used.** In Hebrew and Aramaic, "son of man" can simply mean a human being. Psalm 8:4 uses it that way ("What is the son of man, that you care for him?"), and God calls the prophet Ezekiel "son of man" again and again (Ezekiel 2:1). *[consensus]* But in Daniel's vision, "one like a son of man" comes "with the clouds of the sky" to God and is given "dominion, and glory, and a kingdom" (Daniel 7:13–14). Daniel 7 is written in Aramaic, the everyday language of Jesus' world, not in Hebrew. There the human-looking figure is given a power over the nations.
 
 **How Mark uses it.** Jesus uses the phrase for himself about a dozen times in Mark, and never does anyone else call him that. The uses fall into three groups:
 - His **authority now:** to forgive sins (2:10), as lord of the Sabbath (2:28).
@@ -83,7 +83,7 @@ Use this for the one word your passage turns on. About two hours.
 ## Watch out for
 
 - **One meaning for every use.** A word's range isn't a menu where every meaning applies at once. Context picks.
-- **The root fallacy.** What a word's parts meant long ago isn't necessarily what it means now. "Butterfly" has nothing to do with butter.
+- **The root fallacy.** What a word's parts meant long ago isn't necessarily what it means now. "Silly" once meant "blessed" (Old English *sælig*), and nobody hears that in it today.
 - **Reading the dictionary first.** Your own look at the uses comes before the experts' summary, so you can weigh what they say.
 - **Showing off.** "The Greek really means..." is often followed by something the Greek doesn't really mean. Be the person who checks.
 

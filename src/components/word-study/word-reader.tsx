@@ -1,12 +1,13 @@
 'use client';
 
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Check, ChevronDown, Languages, Loader2, NotebookPen, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Languages, Loader2, NotebookPen, ScrollText, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { appendNotebookEntry } from '@/app/actions';
 import { NOTEBOOK_APPEND, type NotebookAppend } from '@/components/notebook/notebook-fields';
 import type { ReaderVerse, ReaderWord } from '@/lib/word-study';
-import { formatGloss } from '@/lib/word-segments';
+import { formatGloss, origAttrs } from '@/lib/word-segments';
+import '@/app/orig-fonts.css';
 import { bookName } from '@/lib/bible-books';
 
 export interface WordReaderPassage {
@@ -55,13 +56,35 @@ export interface WordReaderLabels {
   /** For keyboard and screen-reader users: how to move between the words. */
   keysHint?: string;
   note?: string;
+  /** The BSB's notes on the verse: heading, where they come from, and the abbreviation key. */
+  noteTitle: string;
+  noteFrom: string;
+  noteKey: string;
+  /** Abbreviation → what it stands for, in the reader's language. */
+  abbr: Record<string, string>;
+  aramaic: string;
+  aramaicNote: string;
+  /** Templates: {head}, {gloss}, {tense}, {n}. */
+  formOf: string;
+  forms: string;
+  tenses: { aorist: string; future: string };
+  lookUp: string;
+  backTo: string;
+  /** Template: {index}, {lemma}. */
+  indexLemma: string;
+  homonym: string;
+  homonymNote: string;
 }
 
 /** Below this width the panel is a modal bottom sheet; at and above it, a side panel beside the text. */
 const SHEET_QUERY = '(max-width: 1023.98px)';
 const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-interface Entry { strong: string; lang: 'greek' | 'hebrew'; lemma: string; translit: string; gloss: string; senses?: string[]; def: string; verses: number }
+interface VerbForm { strong: string; lemma: string; gloss: string; tense: 'aorist' | 'future' }
+interface Entry {
+  strong: string; lang: 'greek' | 'hebrew'; lemma: string; translit: string; gloss: string; senses?: string[]; def: string; verses: number;
+  homonyms?: { gloss: string; senses?: string[] }[]; indexLemma?: string; formOf?: VerbForm; forms?: VerbForm[]; combined?: number;
+}
 interface Use { label: string; book: string; chapter: number; verse: number; text: string; marks: [number, number][] }
 interface Lookup { entry: Entry; total: number; all: number; uses: Use[]; offset: number; family?: string | null }
 
@@ -431,8 +454,12 @@ function WordBody({
 }) {
   const word = words[wordIx];
   const [scope, setScope] = useState<'all' | 'book'>('all');
+  const hebrew = !!word.strong?.startsWith('H');
+  // "Look up λέγω" swaps the entry in place; the tapped word stays on the card above.
+  const [alt, setAlt] = useState<{ strong: string; from: string } | null>(null);
+  const strong = alt?.strong ?? word.strong;
   // Results are kept with the request they answer, so loading is simply "no answer for this one yet".
-  const reqKey = `${word.strong}|${scope}`;
+  const reqKey = `${strong}|${scope}`;
   const [result, setResult] = useState<{ key: string; data: Lookup | null; extra: Use[] } | null>(null);
   const current = result?.key === reqKey ? result : null;
   const data = current?.data ?? null;
@@ -440,25 +467,24 @@ function WordBody({
   const state: 'loading' | 'ok' | 'error' = !current ? 'loading' : data ? 'ok' : 'error';
   const [more, setMore] = useState(false);
   const [saved, setSaved] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  const hebrew = word.strong?.startsWith('H');
 
   useEffect(() => {
-    if (!word.strong) return;
+    if (!strong) return;
     // Requests are shared and cached, so a stale one is ignored rather than cancelled.
     let live = true;
-    const key = `${word.strong}|${scope}`;
-    fetchLookup(word.strong, scope === 'book' ? passage.book : undefined, 0)
+    const key = `${strong}|${scope}`;
+    fetchLookup(strong, scope === 'book' ? passage.book : undefined, 0)
       .then((d) => live && setResult({ key, data: d, extra: [] }))
       .catch(() => live && setResult({ key, data: null, extra: [] }));
     return () => {
       live = false;
     };
-  }, [word.strong, scope, passage.book]);
+  }, [strong, scope, passage.book]);
 
   async function loadMore() {
-    if (!data || !word.strong) return;
+    if (!data || !strong) return;
     setMore(true);
-    const d = await fetchLookup(word.strong, scope === 'book' ? passage.book : undefined, data.uses.length + extra.length).catch(() => null);
+    const d = await fetchLookup(strong, scope === 'book' ? passage.book : undefined, data.uses.length + extra.length).catch(() => null);
     if (d) setResult((r) => (r && r.key === reqKey ? { ...r, extra: [...r.extra, ...d.uses] } : r));
     setMore(false);
   }
@@ -483,7 +509,7 @@ function WordBody({
         <div role="tablist" aria-label={labels.original} className="flex flex-wrap gap-1.5">
           {words.map((w, i) => (
             <button key={`${w.strong}:${i}`} role="tab" type="button" aria-selected={i === wordIx} onClick={() => setWordIx(i)} className={`ws-chip ${i === wordIx ? 'ws-chip-on' : ''}`}>
-              <span lang={w.strong?.startsWith('H') ? 'he' : 'el'} className="orig">{w.original}</span>
+              <span {...origAttrs(!!w.strong?.startsWith('H'))} className="orig">{w.original}</span>
             </button>
           ))}
         </div>
@@ -493,14 +519,19 @@ function WordBody({
       <div className="ws-word-card">
         <p className="kicker m-0">{labels.original}</p>
         <div className={`mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 ${hebrew ? 'flex-row-reverse justify-end' : ''}`}>
-          <p lang={hebrew ? 'he' : 'el'} dir={hebrew ? 'rtl' : 'ltr'} className="orig m-0 text-heading leading-tight lg:text-heading">{word.original}</p>
+          <p {...origAttrs(hebrew)} className="orig m-0 text-heading leading-tight lg:text-heading">{word.original}</p>
           <p className="m-0 text-ui italic text-[var(--ink-soft)]">{word.translit}</p>
         </div>
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
           <span className="pill pill-accent mono !text-micro">{word.strong}</span>
-          {word.parsing && <span className="sans text-micro text-[var(--ink-soft)]">{word.parsing.replace(/ \| /g, ' + ')}</span>}
+          {word.aramaic && <span className="pill !text-micro">{labels.aramaic}</span>}
+          {word.parsing && <span className="sans text-micro text-[var(--ink-soft)]">{parsingText(word)}</span>}
         </div>
+        {word.aramaic && <p className="sans m-0 mt-2.5 text-micro leading-relaxed text-[var(--ink-soft)]">{labels.aramaicNote}</p>}
       </div>
+
+      {/* The BSB's own note on this verse: where translations or manuscripts differ. */}
+      {verse.notes && verse.notes.length > 0 && <VerseNotes notes={verse.notes} labels={labels} />}
 
       {state === 'loading' && <p className="sans flex items-center gap-2 text-small text-[var(--ink-soft)]"><Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> {labels.loading}</p>}
       {state === 'error' && <p className="sans text-small text-[var(--danger)]">{labels.failed}</p>}
@@ -509,13 +540,51 @@ function WordBody({
         <>
           {/* 2. The plain gloss. */}
           <section aria-label={labels.basicMeaning}>
-            <p className="kicker m-0">{labels.basicMeaning}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="kicker m-0">{labels.basicMeaning}</p>
+              {alt && (
+                <button type="button" onClick={() => setAlt(null)} className="sans inline-flex min-h-10 items-center gap-1 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
+                  <ArrowLeft size={14} aria-hidden="true" /> {labels.backTo.replace('{lemma}', '')}<span {...origAttrs(hebrew)} className="orig">{alt.from}</span>
+                </button>
+              )}
+            </div>
             <p className="m-0 mt-1.5 text-body leading-snug">
-              <span lang={hebrew ? 'he' : 'el'} className="orig">{data.entry.lemma}</span>{' '}
+              <span {...origAttrs(data.entry.lang)} className="orig">{data.entry.lemma}</span>{' '}
               <span className="italic text-[var(--ink-soft)]">{data.entry.translit}</span>
               <span className="text-[var(--faint)]"> · </span>
               <strong className="font-semibold">{formatGloss(data.entry.gloss, data.entry.senses)}</strong>
             </p>
+            {data.entry.indexLemma && (
+              <p className="sans m-0 mt-2 text-small leading-relaxed text-[var(--ink-soft)]">
+                <Template text={labels.indexLemma} parts={{ index: <span lang="grc" className="orig">{data.entry.indexLemma}</span>, lemma: <span lang="grc" className="orig">{data.entry.lemma}</span> }} />
+              </p>
+            )}
+            {data.entry.formOf && (
+              <p className="sans m-0 mt-2 text-small leading-relaxed text-[var(--ink-soft)]">
+                <Template
+                  text={labels.formOf}
+                  parts={{
+                    head: <span lang="grc" className="orig text-[var(--ink)]">{data.entry.formOf.lemma}</span>,
+                    gloss: data.entry.formOf.gloss,
+                    tense: labels.tenses[data.entry.formOf.tense],
+                    n: (data.entry.combined ?? 0).toLocaleString(),
+                  }}
+                />{' '}
+                <LookUp form={data.entry.formOf} label={labels.lookUp} onPick={() => setAlt({ strong: data.entry.formOf!.strong, from: data.entry.lemma })} />
+              </p>
+            )}
+            {data.entry.forms && data.entry.forms.length > 0 && (
+              <div className="sans m-0 mt-2 text-small leading-relaxed text-[var(--ink-soft)]">
+                <p className="m-0">{labels.forms.replace('{n}', (data.entry.combined ?? 0).toLocaleString())}</p>
+                <ul className="m-0 mt-1 flex list-none flex-wrap gap-x-4 gap-y-0 p-0">
+                  {data.entry.forms.map((f) => (
+                    <li key={f.strong}>
+                      <LookUp form={f} label={`${labels.tenses[f.tense]}:`} onPick={() => setAlt({ strong: f.strong, from: data.entry.lemma })} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
 
           {data.family && (
@@ -566,12 +635,19 @@ function WordBody({
           </section>
 
           {/* 5. The raw dictionary entry, folded away. */}
-          {def && (
+          {(def || data.entry.homonyms) && (
             <details className="ws-entry group">
               <summary className="sans flex min-h-10 cursor-pointer list-none items-center gap-2 text-small font-medium text-[var(--accent-ink)]">
                 <ChevronDown size={15} aria-hidden="true" className="transition-transform group-open:rotate-180" /> {labels.fullEntry}
               </summary>
               <div className="ws-def mt-2"><RichText text={def} /></div>
+              {data.entry.homonyms && data.entry.homonyms.length > 0 && (
+                <div className="mt-4 border-t border-[var(--rule)] pt-3">
+                  <p className="kicker m-0">{labels.homonym}</p>
+                  <p className="m-0 mt-1.5 text-ui leading-snug">{data.entry.homonyms.map((h) => formatGloss(h.gloss, h.senses)).join('; ')}</p>
+                  <p className="sans m-0 mt-1 text-micro leading-relaxed text-[var(--ink-soft)]">{labels.homonymNote}</p>
+                </div>
+              )}
             </details>
           )}
         </>
@@ -585,6 +661,51 @@ function WordBody({
 }
 
 const fill = (tpl: string, n: number) => tpl.replace('{n}', n.toLocaleString());
+
+/** Aramaic parsing: the BSB's "determinate" is what grammars call the emphatic state, Aramaic's "the". */
+const parsingText = (w: ReaderWord) => {
+  const p = w.parsing.replace(/ \| /g, ' + ');
+  return w.aramaic ? p.replace(/\bdeterminate\b/g, 'emphatic state (“the”)') : p;
+};
+
+/** Fills {name} slots in a translated sentence with text or elements. */
+function Template({ text, parts }: { text: string; parts: Record<string, React.ReactNode> }) {
+  return <>{text.split(/(\{\w+\})/g).map((bit, i) => { const k = /^\{(\w+)\}$/.exec(bit)?.[1]; return <Fragment key={i}>{k && k in parts ? parts[k] : bit}</Fragment>; })}</>;
+}
+
+function LookUp({ form, label, onPick }: { form: { lemma: string; strong: string }; label: string; onPick: () => void }) {
+  return (
+    <button type="button" onClick={onPick} className="sans inline-flex min-h-10 items-center gap-1 align-middle font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
+      {label.replace('{lemma}', '')}<span lang="grc" className="orig">{form.lemma}</span> <span className="mono text-micro text-[var(--faint)]">{form.strong}</span>
+    </button>
+  );
+}
+
+/** The abbreviations in the key that these notes actually use (SBL, MT, LXX...), as whole words. */
+const abbrIn = (notes: string[], abbr: Record<string, string>) => Object.keys(abbr).filter((a) => notes.some((n) => new RegExp(`\\b${a}\\b`).test(n)));
+
+function VerseNotes({ notes, labels }: { notes: string[]; labels: WordReaderLabels }) {
+  const used = abbrIn(notes, labels.abbr);
+  return (
+    <section aria-label={labels.noteTitle} className="ws-note">
+      <p className="kicker m-0 flex items-center gap-1.5"><ScrollText size={13} aria-hidden="true" /> {labels.noteTitle}</p>
+      <ul className="m-0 mt-1.5 list-none space-y-1 p-0" lang="en">
+        {notes.map((n, i) => <li key={i} className="text-small leading-snug"><RichText text={n} /></li>)}
+      </ul>
+      <p className="sans m-0 mt-2 text-micro leading-relaxed text-[var(--ink-soft)]">{labels.noteFrom}</p>
+      {used.length > 0 && (
+        <dl className="sans m-0 mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 text-micro leading-snug text-[var(--ink-soft)]" aria-label={labels.noteKey}>
+          {used.map((a) => (
+            <Fragment key={a}>
+              <dt className="mono font-medium text-[var(--ink)]">{a}</dt>
+              <dd className="m-0">{labels.abbr[a]}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      )}
+    </section>
+  );
+}
 
 const lookups = new Map<string, Promise<Lookup>>();
 function fetchLookup(strong: string, book: string | undefined, offset: number): Promise<Lookup> {

@@ -15,8 +15,8 @@ export const F = {
   next: { en: 'Next word family', es: 'Siguiente familia', pt: 'Próxima família' },
   lesson: { en: 'How to do a word study yourself: Lesson 8', es: 'Cómo hacer tú un estudio de palabra: lección 8', pt: 'Como fazer você mesmo um estudo de palavra: lição 8' },
   credit: {
-    en: 'Verses: Berean Standard Bible (public domain). Words and counts: STEPBible lexicons, CC BY 4.0, from',
-    es: 'Versículos: Berean Standard Bible (dominio público, en inglés). Palabras y conteos: léxicos de STEPBible, CC BY 4.0, de',
-    pt: 'Versículos: Berean Standard Bible (domínio público, em inglês). Palavras e contagens: léxicos do STEPBible, CC BY 4.0, de',
+    en: 'Verses and counts: Berean Standard Bible tables (public domain). Definitions: STEPBible lexicons (Greek from Abbott-Smith’s Manual Greek Lexicon, 1922), CC BY 4.0, from',
+    es: 'Versículos y conteos: tablas de la Berean Standard Bible (dominio público, en inglés). Definiciones: léxicos de STEPBible (el griego, del Manual Greek Lexicon de Abbott-Smith, 1922), CC BY 4.0, de',
+    pt: 'Versículos e contagens: tabelas da Berean Standard Bible (domínio público, em inglês). Definições: léxicos do STEPBible (o grego, do Manual Greek Lexicon de Abbott-Smith, 1922), CC BY 4.0, de',
   },
 } as const;
