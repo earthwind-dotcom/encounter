@@ -21,7 +21,7 @@ reading:
 related:
   - { href: "/questions/hell", label: "¿Mandará Dios a la gente al infierno por no creer?" }
   - { href: "/questions/being-a-good-person", label: "¿No se trata el cristianismo de ser buena persona?" }
-sessions: []
+sessions: [5, 9]
 ---
 
 Hay una historia conocida sobre unos ciegos que tocan un elefante. Uno toca la trompa y dice que es

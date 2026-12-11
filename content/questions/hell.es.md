@@ -26,7 +26,7 @@ related:
   - { href: "/library/roots/sheol", label: "Roots: Infierno (Seol)" }
   - { href: "/library/roots/aionios", label: "Roots: Eterno (aionios)" }
   - { href: "/library/reflections/life-age", label: "Reflection: La vida de la era" }
-sessions: []
+sessions: [7, 10]
 ---
 
 Para mucha gente, aquí es donde el cristianismo la perdió. Quizá de niño te dijeron que si no

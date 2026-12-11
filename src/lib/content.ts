@@ -203,6 +203,8 @@ export interface Session {
   question: string;
   passage: string;
   practice: string;
+  /** The full guided practice in content/practices this session's practice comes from, if any. */
+  practiceSlug?: string;
   nextStep: string;
   invitation?: string;
   status: 'outline' | 'draft' | 'reviewed' | 'published';
@@ -287,7 +289,10 @@ export interface Question {
   standing: Standing[];
   reading: string[];
   related: { href: string; label: string }[];
+  /** Course sessions where this question comes up. Empty only with `sessionsOptOut`. */
   sessions: number[];
+  /** Why a question deliberately maps to no session (checked by tests/cross-links.test.ts). */
+  sessionsOptOut?: string;
   lang: Lang;
   translated: boolean;
   reviewed: boolean;
@@ -306,6 +311,7 @@ function readQuestion(file: string, slug: string, lang: Lang, translated: boolea
     reading: (data.reading ?? []) as string[],
     related: (data.related ?? []) as { href: string; label: string }[],
     sessions: (data.sessions ?? []) as number[],
+    sessionsOptOut: data.sessionsOptOut ? String(data.sessionsOptOut) : undefined,
     lang,
     translated,
     reviewed: Boolean(data.reviewed),
@@ -328,6 +334,9 @@ export const getQuestions = cache((lang: Lang = 'en'): Question[] => {
 });
 
 export const getQuestion = (slug: string, lang: Lang = 'en') => getQuestions(lang).find((q) => q.slug === slug) ?? null;
+
+/** The inverse of `sessions:`: the Hard Questions a session raises, in question order. */
+export const questionsForSession = (n: number, lang: Lang = 'en') => getQuestions(lang).filter((q) => q.sessions.includes(n));
 
 // ---------- about ----------
 

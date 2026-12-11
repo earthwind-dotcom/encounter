@@ -25,7 +25,7 @@ related:
   - { href: "/questions/trinity", label: "Is the Trinity just Greek philosophy?" }
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }
   - { href: "/questions/unanswered-prayer", label: "What if I pray and nothing happens?" }
-sessions: []
+sessions: [12, 13]
 ---
 
 "Holy Spirit" can sound like the strangest part of Christianity. For some people it brings to

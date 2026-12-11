@@ -25,7 +25,7 @@ related:
   - { href: "/questions/trinity", label: "¿La Trinidad es solo filosofía griega?" }
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }
   - { href: "/questions/unanswered-prayer", label: "¿Y si oro y no pasa nada?" }
-sessions: []
+sessions: [12, 13]
 ---
 
 "Espíritu Santo" puede sonar como la parte más extraña del cristianismo. A algunos les trae a la
