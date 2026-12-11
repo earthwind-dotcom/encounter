@@ -3,7 +3,9 @@ import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createTestDb, type Db } from '@/lib/db';
 import { createUser } from '@/lib/auth';
-import { getLessons, STUDY_PARTS } from '@/lib/study';
+import { courseOrder, getLessons, isKindPart, KIND_PARTS, MOVES, STUDY_PARTS } from '@/lib/study';
+import { pickUp } from '@/lib/last-visited';
+import { homeProgress } from '@/lib/learner-home';
 import { getFamilies } from '@/lib/word-families';
 import { getPassage, parseRefs } from '@/lib/bible';
 import {
@@ -29,11 +31,12 @@ const files = readdirSync(DIR).filter((f) => f.endsWith('.md'));
 const lessons = getLessons('en');
 
 describe('Reading the Bible Well: content', () => {
-  it('has nineteen lessons numbered in order, each in a known part', () => {
-    expect(lessons.map((l) => l.n)).toEqual(Array.from({ length: 19 }, (_, i) => i + 1));
+  it('numbers every lesson once, 1 to N with no gaps, each in a known part, placed 1 to N in course order', () => {
+    expect([...lessons.map((l) => l.n)].sort((a, b) => a - b)).toEqual(Array.from({ length: lessons.length }, (_, i) => i + 1));
+    expect(lessons.map((l) => l.pos)).toEqual(Array.from({ length: lessons.length }, (_, i) => i + 1));
     for (const l of lessons) expect(Object.keys(STUDY_PARTS), `lesson ${l.n}`).toContain(l.part);
   });
-  it('keeps the four movements in order', () => {
+  it('keeps the parts in order', () => {
     const order = Object.keys(STUDY_PARTS);
     const parts = lessons.map((l) => order.indexOf(l.part));
     expect([...parts].sort((a, b) => a - b)).toEqual(parts);
@@ -77,15 +80,41 @@ describe('Reading the Bible Well: content', () => {
       for (const m of readFileSync(path.join(DIR, f), 'utf8').matchAll(/\]\((\/[^)\s#]*)/g)) expect(routes.has(m[1]), `${f} -> ${m[1]}`).toBe(true);
     }
   });
-  it('puts lessons 15 to 19 in Kinds of writing, each with its own worked passage', () => {
-    const kinds = lessons.filter((l) => l.part === 'kinds');
-    expect(kinds.map((l) => l.n)).toEqual([15, 16, 17, 18, 19]);
-    for (const l of kinds) {
-      expect(l.example, `lesson ${l.n}`).not.toBe('Mark 2:1–12');
-      expect(l.body, `lesson ${l.n}`).toMatch(/^## Worked example: /m);
-      expect(l.body, `lesson ${l.n}`).toMatch(/To go further:/);
+  it('makes each kind of writing a part that walks the four steps in order, starting from its old lesson', () => {
+    const first = { law: 15, story: 16, parable: 17, poetry: 18, letter: 19 } as const;
+    for (const k of KIND_PARTS) {
+      const inPart = lessons.filter((l) => l.part === k);
+      // Its old lesson stays its first, Observe, so links and saved progress keep working.
+      expect(inPart[0]?.n, k).toBe(first[k]);
+      expect(inPart.map((l) => l.move), k).toEqual(MOVES.slice(0, inPart.length));
+      // New steps take new numbers, never an old one.
+      for (const l of inPart.slice(1)) expect(l.n, `${k} ${l.move}`).toBeGreaterThanOrEqual(20);
+      for (const l of inPart) {
+        expect(l.example, `lesson ${l.n}`).not.toBe('Mark 2:1–12');
+        expect(l.body, `lesson ${l.n}`).toMatch(/^## Worked example: /m);
+        expect(l.body, `lesson ${l.n}`).toMatch(/^## Watch out for/m);
+      }
+      expect(inPart[0].body, `lesson ${inPart[0].n}`).toMatch(/To go further:/);
     }
-    for (const l of lessons.filter((x) => x.part !== 'kinds')) expect(l.example).toBe('Mark 2:1–12');
+    for (const l of lessons.filter((x) => !isKindPart(x.part))) {
+      expect(l.example).toBe('Mark 2:1–12');
+      expect(l.move, `lesson ${l.n}`).toBeUndefined();
+    }
+  });
+  it('walks Law in four lessons: 15, 20, 21, 22', () => {
+    expect(lessons.filter((l) => l.part === 'law').map((l) => [l.n, l.move])).toEqual([
+      [15, 'observe'],
+      [20, 'investigate'],
+      [21, 'interpret'],
+      [22, 'reflect'],
+    ]);
+  });
+  it('keeps every notebook field a reader could have saved before the split, so no answer is lost', () => {
+    // The field ids of lessons 15 to 19 as published (2026-11-30). An answer is stored by field id,
+    // so a field may move to another step of its kind but must never disappear.
+    const before = 'law-passage law-before law-value law-now story-passage story-repeat story-narrator story-point parable-passage parable-audience parable-twist parable-you poem-passage poem-pairs poem-images poem-shape letter-passage letter-situation letter-question letter-flow'.split(' ');
+    const ids = new Set(lessons.flatMap((l) => l.notebook.map((f) => f.id)));
+    for (const id of before) expect(ids.has(id), id).toBe(true);
   });
   it('can show every suggested passage, and every worked example, from the WEB', () => {
     for (const ref of [...new Set(lessons.map((l) => l.example)), ...SUGGESTED_PASSAGES.map((p) => p.ref)]) {
@@ -178,6 +207,55 @@ describe('Reading the Bible Well in Spanish and Portuguese', () => {
         expect(l.question, `${lang} ${l.n}`).not.toBe(e.question);
         expect(l.step, `${lang} ${l.n}`).not.toBe(e.step);
         expect(l.translated, `${lang} ${l.n}`).toBe(l.n >= 15); // part two is translated; part one not yet
+        expect([l.part, l.move, l.pos], `${lang} ${l.n}`).toEqual([e.part, e.move, e.pos]);
+        expect(l.notebook.map((f) => f.id), `${lang} ${l.n}`).toEqual(e.notebook.map((f) => f.id));
+      }
+    }
+  });
+});
+
+describe('course order and progress (kinds of writing as mini-courses)', () => {
+  const order = lessons.map((l) => l.n);
+  it('sorts by part, then step, then number, whatever order the files come in', () => {
+    const shuffled = [
+      { n: 21, part: 'law' as const, move: 'interpret' as const },
+      { n: 16, part: 'story' as const, move: 'observe' as const },
+      { n: 15, part: 'law' as const, move: 'observe' as const },
+      { n: 14, part: 'reflect' as const },
+      { n: 20, part: 'law' as const, move: 'investigate' as const },
+    ];
+    expect(courseOrder(shuffled).map((l) => [l.n, l.pos])).toEqual([[14, 1], [15, 2], [20, 3], [21, 4], [16, 5]]);
+  });
+  it('shows lesson 20 as the sixteenth lesson, right after 15', () => {
+    const l20 = lessons.find((l) => l.n === 20)!;
+    expect(l20.pos).toBe(16);
+    expect(order[order.indexOf(15) + 1]).toBe(20);
+  });
+  it('sends a reader who finished lesson 15 on to 20, not 16', () => {
+    const done = new Set(Array.from({ length: 15 }, (_, i) => `study:${i + 1}`));
+    const last = { itemKey: 'study:15', step: null, updatedAt: '2026-12-11' };
+    expect(pickUp(last, done, { course: 13, study: order })).toMatchObject({ mode: 'next', itemKey: 'study:20', href: '/study/20' });
+    // No visit recorded: the first open lesson in course order.
+    expect(pickUp(undefined, done, { course: 13, study: order })).toMatchObject({ mode: 'next', itemKey: 'study:20' });
+  });
+  it('keeps old progress valid: study:15 to study:19 still count, and so do the new lessons', () => {
+    const p = homeProgress(['study:15', 'study:19', 'study:20', 'study:99'], { course: 13, study: order });
+    expect(p.study.done).toBe(3);
+    expect(p.study.total).toBe(lessons.length);
+  });
+  it('resumes a lesson that is open, and walks on from the last one when a visit points past the course', () => {
+    expect(pickUp({ itemKey: 'study:21', step: null, updatedAt: '' }, new Set(), { course: 13, study: order })).toMatchObject({ mode: 'resume', href: '/study/21' });
+    expect(pickUp({ itemKey: 'study:99', step: null, updatedAt: '' }, new Set(['study:1']), { course: 13, study: order })).toMatchObject({ mode: 'next', itemKey: 'study:2' });
+  });
+});
+
+describe('worked passages in every language', () => {
+  it('can open each lesson’s worked passage from its Spanish or Portuguese name', () => {
+    for (const lang of ['es', 'pt'] as const) {
+      for (const l of getLessons(lang)) {
+        const [r] = parseRefs(l.example);
+        expect(r, `${lang} ${l.n}: ${l.example}`).toBeTruthy();
+        expect(getPassage(r).length, `${lang} ${l.n}`).toBeGreaterThan(3);
       }
     }
   });

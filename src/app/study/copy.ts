@@ -8,6 +8,7 @@ export const STUDY_COPY = {
   lessons: { en: 'lessons', es: 'lecciones', pt: 'lições' },
   done: { en: 'done', es: 'hechas', pt: 'feitas' },
   of: { en: 'of', es: 'de', pt: 'de' },
+  step: { en: 'Step', es: 'Paso', pt: 'Passo' },
   show: { en: 'Show', es: 'Ver', pt: 'Ver' },
   hide: { en: 'Hide', es: 'Ocultar', pt: 'Ocultar' },
   minRead: { en: 'min read', es: 'min de lectura', pt: 'min de leitura' },

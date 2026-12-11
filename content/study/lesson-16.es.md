@@ -1,6 +1,7 @@
 ---
 n: 16
-part: kinds
+part: story
+move: observe
 title: "Leer una historia: el narrador casi nunca lo dice en voz alta"
 question: "Si el autor no te dice qué pensar, ¿cómo lo sabes?"
 step: "Leer una historia"

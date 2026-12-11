@@ -70,7 +70,7 @@ function corpus(lang: Lang): Doc[] {
     docs.push({ href: `/course/${s.n}`, section: `${pick({ en: 'Session', es: 'Sesión', pt: 'Sessão' }, lang)} ${s.n}`, title: s.title, text: strip(labelsAsText(`${s.question} ${s.passage} ${directivesAsText(s.participant)}`, s.translated ? lang : 'en')), weight: 2 });
   }
   for (const l of getLessons(lang)) {
-    docs.push({ href: `/study/${l.n}`, section: `${pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)} ${l.n}`, title: l.title, text: strip(labelsAsText(`${l.question} ${l.step} ${l.body}`, lang)), weight: 2 });
+    docs.push({ href: `/study/${l.n}`, section: `${pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)} ${l.pos}`, title: l.title, text: strip(labelsAsText(`${l.question} ${l.step} ${l.body}`, lang)), weight: 2 });
   }
   for (const p of getPractices(lang)) {
     docs.push({ href: `/practices/${p.slug}`, section: pick({ en: 'Practices', es: 'Prácticas', pt: 'Práticas' }, lang), title: p.title, text: strip(labelsAsText(`${p.short} ${p.passage} ${p.body}`, p.lang)), weight: 2 });

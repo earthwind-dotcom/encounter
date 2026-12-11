@@ -9,7 +9,7 @@ import { withLocks } from '@/lib/access';
 import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { completedKeys, noteVisit } from '@/lib/learner';
 import { getDb } from '@/lib/db';
-import { getLesson, getLessons, lessonKey, STUDY_PARTS, studyModules } from '@/lib/study';
+import { getLesson, getLessons, lessonKey, MOVES, STUDY_PARTS, studyModules } from '@/lib/study';
 import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
   const l = getLesson(Number((await params).n), lang);
   if (!l) return {};
   const path = `/study/${l.n}`;
-  const title = `${pick(C.lesson, lang)} ${l.n}: ${l.title} · ${pick(C.course, lang)}`;
+  const title = `${pick(C.lesson, lang)} ${l.pos}: ${l.title} · ${pick(C.course, lang)}`;
   return { title, description: l.question, ...seo(path, lang, { title, description: l.question, type: 'article', gated: await isGatedView(path) }) };
 }
 
@@ -58,8 +58,10 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   if (!l) notFound();
   const all = getLessons(lang);
   const textLang = l.translated ? lang : 'en';
-  const prev = all.find((x) => x.n === n - 1);
-  const next = all.find((x) => x.n === n + 1);
+  // Neighbours in course order, not by number: Law's second step (20) follows lesson 15.
+  const at = all.findIndex((x) => x.n === n);
+  const prev = at > 0 ? all[at - 1] : undefined;
+  const next = at >= 0 ? all[at + 1] : undefined;
   // Lesson 1 is open to anyone; the rest show their title, question and outline above the gate.
   const { user, locked } = await pageAccess(`/study/${n}`);
   const db = await getDb();
@@ -71,7 +73,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   const note = user && !locked ? ((await db.query<{ body: string }>('SELECT body FROM notes WHERE user_id = $1 AND item_key = $2', [user.id, lessonKey(n)]))[0]?.body ?? '') : '';
   const key = lessonKey(n);
   if (user && !locked) await noteVisit(user.id, key);
-  const label = (x: { n: number }) => `${pick(C.lesson, lang)} ${x.n}`;
+  // Readers see a lesson's place in the course; its number (n) is only its id.
+  const label = (x: { pos: number }) => `${pick(C.lesson, lang)} ${x.pos}`;
 
   // Code blocks (worked outlines) scroll sideways on phones, so they take keyboard focus too.
   const { html, toc } = withToc(renderMarkdown(l.body, textLang).replace(/<pre>/g, '<pre tabindex="0">'));
@@ -89,9 +92,15 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
         <span aria-hidden="true" className="hidden text-[var(--rule-strong)] lg:inline">/</span>
         <span className="kicker-accent sm:hidden">{label(l)} · </span>
         <span>{pick(STUDY_PARTS[l.part], lang)}</span>
+        {l.move && (
+          <>
+            <span aria-hidden="true" className="text-[var(--rule-strong)]"> · </span>
+            <span>{`${pick(C.step, lang)} ${MOVES.indexOf(l.move) + 1} ${pick(C.of, lang)} ${MOVES.length}: ${pick(STUDY_PARTS[l.move], lang)}`}</span>
+          </>
+        )}
       </p>
       <div className="mt-3 flex items-start gap-5 sm:mt-5">
-        <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
+        <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(l.pos).padStart(2, '0')}</span>
         <div className="min-w-0">
           <h1 lang={lang} className="page-title max-w-[24ch]">{l.title}</h1>
           <p className="sans mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:mt-4 text-small text-[var(--ink-soft)]">
@@ -122,7 +131,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           <JoinPanel
             lang={lang}
             next={`/study/${n}`}
-            title={`${pick(C.lesson, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
+            title={`${pick(C.lesson, lang)} ${l.pos} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
             body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
           />
           <p className="sans text-center text-small text-[var(--ink-soft)]">

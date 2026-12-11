@@ -1,6 +1,7 @@
 ---
 n: 16
-part: kinds
+part: story
+move: observe
 title: "Reading a story: the narrator rarely says it out loud"
 question: "If the writer won't tell you what to think, how do you know?"
 step: "Reading a story"

@@ -51,10 +51,8 @@ describe('counts come from the content (F56, F59, F103)', () => {
         // Comments may describe the content; only copy counts.
         const line = raw.replace(/^\s*(\*|\/\/|\/\*).*$/, '').replace(/\s\/\/ .*$/, '');
         for (const m of line.matchAll(re)) {
-          // The one canonical sentence: "Fourteen lessons in four steps ..., then five more" (part one of two, accurate).
           // A rate, not a count ("one session a week").
           if (/^(one|una|uma) (session|sesión|sessão) (a|por) (week|semana)/i.test(line.slice(m.index ?? 0))) continue;
-          if (rel === path.join('src', 'app', 'study', 'page.tsx') && /(Fourteen|Catorce|Catorze) (lessons|lecciones|lições) (in|en|em) (four|cuatro|quatro)/i.test(line)) continue;
           offenders.push(`${rel}:${i + 1} ${m[0]}`);
         }
       }

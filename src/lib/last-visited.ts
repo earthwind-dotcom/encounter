@@ -122,10 +122,22 @@ export type PickUp =
   | { mode: 'start' }
   | { mode: 'finished' };
 
-export function pickUp(last: LastVisit | undefined, done: Set<string>, totals: Record<Track, number>): PickUp {
-  const firstOpen = (track: Track, after = 0) => {
-    for (let n = after + 1; n <= totals[track]; n++) if (!done.has(`${track}:${n}`)) return n;
-    for (let n = 1; n <= after; n++) if (!done.has(`${track}:${n}`)) return n;
+/**
+ * A track's items: a count means 1 to N in order (the course's sessions); a list is the item numbers
+ * in course order (the study, whose kinds-of-writing lessons are numbered 20 and up but sit between
+ * 15 and 19, see src/lib/study.ts).
+ */
+export type TrackItems = number | readonly number[];
+export const trackOrder = (items: TrackItems): readonly number[] =>
+  typeof items === 'number' ? Array.from({ length: items }, (_, i) => i + 1) : items;
+
+export function pickUp(last: LastVisit | undefined, done: Set<string>, totals: Record<Track, TrackItems>): PickUp {
+  const items = { course: trackOrder(totals.course), study: trackOrder(totals.study) };
+  // The first item not done, walking on from `after` (an item number) in course order, then wrapping round.
+  const firstOpen = (track: Track, after?: number) => {
+    const list = items[track];
+    const from = after === undefined ? 0 : list.indexOf(after) + 1;
+    for (const n of [...list.slice(from), ...list.slice(0, from)]) if (!done.has(`${track}:${n}`)) return n;
     return null;
   };
   const next = (track: Track, n: number): PickUp => ({ mode: 'next', itemKey: `${track}:${n}`, track, n, href: `/${track}/${n}` });
@@ -133,11 +145,13 @@ export function pickUp(last: LastVisit | undefined, done: Set<string>, totals: R
   if (last && m) {
     const track = m[1] as Track;
     const n = Number(m[2]);
-    if (n <= totals[track] && !done.has(last.itemKey)) {
+    const known = items[track].includes(n);
+    if (known && !done.has(last.itemKey)) {
       const href = `/${track}/${n}${last.step ? `#${last.step.id}` : ''}`;
       return { mode: 'resume', itemKey: last.itemKey, track, n, step: last.step, href };
     }
-    const same = firstOpen(track, Math.min(n, totals[track]));
+    // A visit to an item that no longer exists walks on from the last one.
+    const same = firstOpen(track, known ? n : items[track].at(-1));
     if (same) return next(track, same);
     const other: Track = track === 'course' ? 'study' : 'course';
     const o = firstOpen(other);

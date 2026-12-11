@@ -1,6 +1,7 @@
 ---
 n: 19
-part: kinds
+part: letter
+move: observe
 title: "Ler uma carta: que pergunta ela está respondendo?"
 question: "Você está lendo a correspondência de outra pessoa. O que eles perguntavam?"
 step: "Ler uma carta"

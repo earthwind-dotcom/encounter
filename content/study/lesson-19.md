@@ -1,6 +1,7 @@
 ---
 n: 19
-part: kinds
+part: letter
+move: observe
 title: "Reading a letter: what question is it answering?"
 question: "You're reading someone else's mail. What were they asking?"
 step: "Reading a letter"

@@ -71,7 +71,7 @@ async function memberPlace(user: HeaderUser, lang: Lang) {
   const lessons = getLessons(lang);
   try {
     const [done, visits] = await Promise.all([completedKeys(user.id), lastVisits(await getDb(), user.id)]);
-    const target = pickUp(visits.lesson, done, { course: sessions.length, study: lessons.length });
+    const target = pickUp(visits.lesson, done, { course: sessions.length, study: lessons.map((l) => l.n) });
     let resume: ContinueTarget | null = null;
     if (target.mode === 'start') {
       resume = { href: '/course/1', label: pick(S.start, lang), detail: `${pick(S.session, lang)} 1: ${sessions[0]?.title ?? ''}` };
@@ -81,7 +81,8 @@ async function memberPlace(user: HeaderUser, lang: Lang) {
       resume = {
         href: target.href,
         label: pick(S.continue, lang),
-        detail: `${kind} ${target.n}${item ? `: ${item.title}` : ''}`,
+        // A study lesson's number is its id; readers see its place in the course.
+        detail: `${kind} ${item && 'pos' in item ? item.pos : target.n}${item ? `: ${item.title}` : ''}`,
       };
     }
     return {

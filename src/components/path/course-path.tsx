@@ -17,7 +17,12 @@ import { ProgressRing } from '@/components/ui';
  */
 
 export interface PathStop {
+  /** The item's id (anchors, data-stop). */
   n: number;
+  /** The number readers see, when it isn't `n` (a study lesson's place in the course). */
+  num?: number;
+  /** A short marker before the title: the step a kind-of-writing lesson walks ("Step 2 · Investigate"). */
+  tag?: string;
   href: string;
   title: string;
   question: string;
@@ -66,6 +71,7 @@ const L = {
 } satisfies Record<string, Record<Lang, string>>;
 
 const pad = (n: number) => String(n).padStart(2, '0');
+const shown = (s: PathStop) => s.num ?? s.n;
 
 /** "2 of 4 done": the visible count on each part band. */
 export const partCount = (done: number, total: number, lang: Lang) => `${done} ${pick(L.of, lang)} ${total} ${pick(L.doneCount, lang)}`;
@@ -83,7 +89,7 @@ function Node({ stop, member, size = 'sm' }: { stop: PathStop; member: boolean; 
   const dim = size === 'lg' ? 'h-11 w-11 text-small' : 'h-9 w-9 text-micro';
   return (
     <span aria-hidden="true" className={`path-node sans relative z-[1] mx-auto grid shrink-0 place-items-center rounded-full border-2 font-semibold transition-[transform,border-color,color] duration-300 group-hover:scale-105 ${dim} ${tone}`}>
-      {s === 'done' ? <Check size={size === 'lg' ? 18 : 15} strokeWidth={3} /> : pad(stop.n)}
+      {s === 'done' ? <Check size={size === 'lg' ? 18 : 15} strokeWidth={3} /> : pad(shown(stop))}
     </span>
   );
 }
@@ -127,8 +133,9 @@ function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind:
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] xl:gap-8">
           <div className="min-w-0">
             <p className="kicker kicker-accent">
-              {member && started ? pick(L.here, lang) : pick(L.startHere, lang)} <span className="text-[var(--faint)]">·</span> {unit} {stop.n}
+              {member && started ? pick(L.here, lang) : pick(L.startHere, lang)} <span className="text-[var(--faint)]">·</span> {unit} {shown(stop)}
             </p>
+            {stop.tag && <p className="path-tag sans mt-2 text-micro font-semibold uppercase tracking-[.1em] text-[var(--ink-soft)]">{stop.tag}</p>}
             <h3 id={`stop-${stop.n}-h`} className="mt-2 text-heading font-medium leading-[1.12] tracking-[-.012em] text-balance">
               {stop.title}
               {stop.inEnglish && (
@@ -142,7 +149,7 @@ function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind:
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link href={stop.href} className="btn" aria-current={member ? 'step' : undefined}>
                 {cta}
-                <span className="sr-only">: {unit} {stop.n}</span>
+                <span className="sr-only">: {unit} {shown(stop)}</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               {stop.time && (
@@ -181,7 +188,8 @@ function Stop({ stop, kind, member, lang, quiet }: { stop: PathStop; kind: PathK
         <Node stop={stop} member={member} />
         <span className="flex min-w-0 flex-col items-start gap-1.5 pt-0.5 sm:flex-row sm:gap-3">
           <span className="min-w-0 flex-1">
-            <span className="sr-only">{unit} {stop.n}: </span>
+            <span className="sr-only">{unit} {shown(stop)}: </span>
+            {stop.tag && <span className="path-tag sans mb-0.5 block text-micro font-semibold uppercase tracking-[.1em] text-[var(--ink-soft)]">{stop.tag}</span>}
             <span className={`block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)] ${member && stop.state === 'done' ? 'text-[var(--ink-soft)]' : ''}`}>
               {stop.title}
               {stop.inEnglish && (

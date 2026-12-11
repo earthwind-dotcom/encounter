@@ -1,6 +1,7 @@
 ---
 n: 18
-part: kinds
+part: poetry
+move: observe
 title: "Leer un poema: versos que hacen eco"
 question: "¿Qué pasa si lees una oración tan despacio que la puedes oír?"
 step: "Leer poesía"

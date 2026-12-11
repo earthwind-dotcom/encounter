@@ -1,3 +1,5 @@
+import { trackOrder, type TrackItems } from './last-visited';
+
 /**
  * The numbers behind the member home: progress rings, the journey map's node states, and the
  * "this week" strip's dates. Pure functions over the completion set and plain dates, so they can be
@@ -33,16 +35,17 @@ export function isFirstVisit(done: { size: number }, written: number): boolean {
  * Both tracks' progress. Only keys for items that exist count (a stale `course:99` doesn't), and
  * only the two lesson tracks (practices and questions marked done don't inflate the rings).
  */
-export function homeProgress(done: Iterable<string>, totals: { course: number; study: number }): { course: Ring; study: Ring } {
+export function homeProgress(done: Iterable<string>, totals: { course: TrackItems; study: TrackItems }): { course: Ring; study: Ring } {
+  const items = { course: new Set(trackOrder(totals.course)), study: new Set(trackOrder(totals.study)) };
   const count = (track: 'course' | 'study') => {
     let n = 0;
     for (const k of done) {
       const m = k.match(/^(course|study):(\d+)$/);
-      if (m && m[1] === track && Number(m[2]) >= 1 && Number(m[2]) <= totals[track]) n++;
+      if (m && m[1] === track && items[track].has(Number(m[2]))) n++;
     }
     return n;
   };
-  return { course: ring(count('course'), totals.course), study: ring(count('study'), totals.study) };
+  return { course: ring(count('course'), items.course.size), study: ring(count('study'), items.study.size) };
 }
 
 export type NodeState = 'done' | 'here' | 'ahead';

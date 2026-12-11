@@ -18,7 +18,12 @@
  * Signs up a throwaway account on whatever database the server uses, so run it against a local
  * server only (BASE defaults to http://localhost:3417 and anything else is refused).
  */
+import { readdirSync } from 'node:fs';
 import { chromium, type Page } from 'playwright';
+
+// The Learn menu's totals come from the content, so the check counts the same files.
+const SESSIONS = readdirSync('content/course').filter((f) => /^session-\d+\.md$/.test(f)).length;
+const LESSONS = readdirSync('content/study').filter((f) => /^lesson-\d+\.md$/.test(f)).length;
 
 const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:shell runs against a local server only, not ${BASE}`);
@@ -120,7 +125,7 @@ async function desktop(page: Page, who: string) {
   expect((await learn.getAttribute('aria-expanded')) === 'true' && (await panel.isVisible()), `${who} 1280: Enter should open Learn`);
   const links = await panel.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
   expect(['/course', '/study', '/practices'].every((h) => links.includes(h)), `${who} 1280: Learn should list the course, Reading the Bible Well and Practices (got ${links.join(', ')})`);
-  if (who === 'signed in') expect(/\d+ of 13/.test((await panel.innerText()) ?? '') && /\d+ of 19/.test(await panel.innerText()), 'signed in 1280: Learn should show "x of 13" and "x of 19"');
+  if (who === 'signed in') expect(new RegExp(`\\d+ of ${SESSIONS}\\b`).test((await panel.innerText()) ?? '') && new RegExp(`\\d+ of ${LESSONS}\\b`).test(await panel.innerText()), `signed in 1280: Learn should show "x of ${SESSIONS}" and "x of ${LESSONS}"`);
   await page.keyboard.press('Tab');
   expect(await panel.evaluate((p) => p.contains(document.activeElement)), `${who} 1280: Tab should move into the Learn panel`);
   await page.keyboard.press('Escape');

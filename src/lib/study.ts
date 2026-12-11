@@ -15,8 +15,9 @@ import { englishChip } from './course-outline';
  * lesson (Mark 2:1–12) while the reader works their own passage in the notebook.
  *
  * Built on the method taught in Introduction to Biblical Languages and Exegesis at Life Pacific
- * College (fall 2017). Part two (lessons 15 to 19, "Kinds of writing") carries the method into law, story,
- * parable, poetry and letters, worked on the passages of Irwin's BIBL 230B and Romans projects (2018, 2020).
+ * College (fall 2017). Parts 5 to 9 carry the method into five kinds of writing (law, story, parable,
+ * poetry, letters), each a short course of its own that walks the same four steps on that kind, starting
+ * from the passages of Irwin's BIBL 230B and Romans projects (2018, 2020).
  * The lessons are written fresh for Encounter; none of those courses' text
  * is reproduced.
  *
@@ -38,10 +39,22 @@ export const STUDY_PARTS = {
   investigate: { badge: '2', en: 'Investigate', es: 'Investigar', pt: 'Investigar', q: { en: 'What would the first readers have heard?', es: '¿Qué habrían oído los primeros lectores?', pt: 'O que os primeiros leitores teriam ouvido?' } },
   interpret: { badge: '3', en: 'Interpret', es: 'Interpretar', pt: 'Interpretar', q: { en: 'What is it saying, as a whole?', es: '¿Qué está diciendo, en conjunto?', pt: 'O que ela está dizendo, como um todo?' } },
   reflect: { badge: '4', en: 'Reflect', es: 'Reflexionar', pt: 'Refletir', q: { en: 'What does it ask of me?', es: '¿Qué me pide a mí?', pt: 'O que ela pede de mim?' } },
-  // Part two (2026-11-30): the method carried into five kinds of writing, from the BIBL 230B and Romans projects.
-  kinds: { badge: '5', en: 'Kinds of writing', es: 'Tipos de escrito', pt: 'Tipos de texto', q: { en: 'How do you read a law, a story, a parable, a poem, a letter?', es: '¿Cómo se lee una ley, una historia, una parábola, un poema, una carta?', pt: 'Como se lê uma lei, uma história, uma parábola, um poema, uma carta?' } },
+  // Part two (2026-11-30), split 2026-12-11: each kind of writing is its own part, a mini-course
+  // that walks the same four steps (observe, investigate, interpret, reflect) on that kind.
+  law: { badge: '5', en: 'Law', es: 'La ley', pt: 'A lei', q: { en: 'How do you read ancient rules as good news?', es: '¿Cómo se leen unas reglas antiguas como buena noticia?', pt: 'Como ler regras antigas como boa notícia?' } },
+  story: { badge: '6', en: 'Story', es: 'La historia', pt: 'A história', q: { en: 'How does a story teach without telling you what to think?', es: '¿Cómo enseña una historia sin decirte qué pensar?', pt: 'Como uma história ensina sem dizer o que pensar?' } },
+  parable: { badge: '7', en: 'Parable', es: 'La parábola', pt: 'A parábola', q: { en: 'What does a short story of Jesus do to the people who hear it?', es: '¿Qué le hace una historia corta de Jesús a quien la oye?', pt: 'O que uma história curta de Jesus faz com quem a ouve?' } },
+  poetry: { badge: '8', en: 'Poetry', es: 'La poesía', pt: 'A poesia', q: { en: 'How do you read a prayer slowly enough to hear it?', es: '¿Cómo se lee una oración tan despacio que la puedas oír?', pt: 'Como ler uma oração devagar o bastante para ouvi-la?' } },
+  letter: { badge: '9', en: 'Letter', es: 'La carta', pt: 'A carta', q: { en: 'How do you read someone else’s mail?', es: '¿Cómo se lee el correo de otra persona?', pt: 'Como ler a correspondência de outra pessoa?' } },
 } as const;
 export type StudyPart = keyof typeof STUDY_PARTS;
+
+/** The four steps, in order. Parts 1 to 4 teach one each; every kind of writing walks all four. */
+export const MOVES = ['observe', 'investigate', 'interpret', 'reflect'] as const;
+export type Move = (typeof MOVES)[number];
+/** The parts that are a kind of writing (Parts 5 to 9). */
+export const KIND_PARTS = ['law', 'story', 'parable', 'poetry', 'letter'] as const satisfies readonly StudyPart[];
+export const isKindPart = (p: StudyPart) => (KIND_PARTS as readonly string[]).includes(p);
 
 type Meta = { title: string; question: string; step: string; doTime: string };
 /**
@@ -72,8 +85,16 @@ const LESSON_META: Record<number, Partial<Record<Lang, Meta>>> = {
 };
 
 export interface Lesson {
+  /**
+   * The lesson's id: its file (lesson-NN.md), URL (/study/NN) and progress key (study:NN). It never
+   * changes once published, so saved progress and links stay valid. It is NOT the course order.
+   */
   n: number;
+  /** Its place in the course (1, 2, 3...): what readers see as "Lesson 16". See getLessons. */
+  pos: number;
   part: StudyPart;
+  /** In a kind-of-writing part, which of the four steps this lesson walks. */
+  move?: Move;
   title: string;
   question: string;
   /** The step's name in the method ("Passage observations"). */
@@ -95,7 +116,9 @@ function readLesson(file: string, translated: boolean): Lesson {
   const { data, content } = matter(readFileSync(file, 'utf8'));
   return {
     n: Number(data.n),
+    pos: 0,
     part: data.part as StudyPart,
+    move: data.move ? (data.move as Move) : undefined,
     title: smartQuotes(String(data.title)),
     question: smartQuotes(String(data.question ?? '')),
     step: String(data.step ?? ''),
@@ -108,19 +131,38 @@ function readLesson(file: string, translated: boolean): Lesson {
   };
 }
 
+/**
+ * Course order: by part (STUDY_PARTS order), then by step inside a kind of writing (MOVES order),
+ * then by number. Lessons 1 to 19 keep their numbers; each kind's first lesson (Observe) is its old
+ * lesson (15 law, 16 story, 17 parable, 18 poetry, 19 letter), and the other three steps take new
+ * numbers from 20 up (law 20 to 22, story 23 to 25, parable 26 to 28, poetry 29 to 31, letter 32 to
+ * 34). So a lesson's number is its id, and `pos` is where it sits in the course.
+ */
+export function courseOrder<T extends { n: number; part: StudyPart; move?: Move }>(lessons: T[]): (T & { pos: number })[] {
+  const parts = Object.keys(STUDY_PARTS);
+  const step = (m?: Move) => (m ? MOVES.indexOf(m) : 0);
+  return [...lessons]
+    .sort((a, b) => parts.indexOf(a.part) - parts.indexOf(b.part) || step(a.move) - step(b.move) || a.n - b.n)
+    .map((l, i) => ({ ...l, pos: i + 1 }));
+}
+
 export const getLessons = cache((lang: Lang = 'en'): Lesson[] => {
   if (!existsSync(DIR)) return [];
-  return readdirSync(DIR)
-    .filter((f) => /^lesson-\d+\.md$/.test(f))
-    .map((f) => {
-      const localized = path.join(DIR, f.replace(/\.md$/, `.${lang}.md`));
-      if (lang !== 'en' && existsSync(localized)) return readLesson(localized, true);
-      const lesson = readLesson(path.join(DIR, f), lang === 'en');
-      const meta = lang === 'en' ? undefined : LESSON_META[lesson.n]?.[lang];
-      return meta ? { ...lesson, ...meta } : lesson;
-    })
-    .sort((a, b) => a.n - b.n);
+  return courseOrder(
+    readdirSync(DIR)
+      .filter((f) => /^lesson-\d+\.md$/.test(f))
+      .map((f) => {
+        const localized = path.join(DIR, f.replace(/\.md$/, `.${lang}.md`));
+        if (lang !== 'en' && existsSync(localized)) return readLesson(localized, true);
+        const lesson = readLesson(path.join(DIR, f), lang === 'en');
+        const meta = lang === 'en' ? undefined : LESSON_META[lesson.n]?.[lang];
+        return meta ? { ...lesson, ...meta } : lesson;
+      }),
+  );
 });
+
+/** The lesson numbers in course order: the order "what's next" walks (pickUp, the path). */
+export const studyOrder = (lang: Lang = 'en') => getLessons(lang).map((l) => l.n);
 
 export const getLesson = (n: number, lang: Lang = 'en') => getLessons(lang).find((l) => l.n === n) ?? null;
 
@@ -138,7 +180,7 @@ export function studyModules(lang: Lang, done: Set<string>, lessons: Lesson[] = 
       title: pick(STUDY_PARTS[p], lang),
       lessons: lessons
         .filter((l) => l.part === p)
-        .map((l) => ({ id: lessonKey(l.n), href: `/study/${l.n}`, n: l.n, title: l.title, done: done.has(lessonKey(l.n)), minutes: l.minutes, ...englishChip(lang, l.translated) })),
+        .map((l) => ({ id: lessonKey(l.n), href: `/study/${l.n}`, n: l.pos, title: l.title, done: done.has(lessonKey(l.n)), minutes: l.minutes, ...englishChip(lang, l.translated) })),
     }))
     .filter((m) => m.lessons.length);
 }

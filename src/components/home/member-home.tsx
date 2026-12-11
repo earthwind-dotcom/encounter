@@ -184,8 +184,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
 
   const sessions = getSessions(lang);
   const lessons = getLessons(lang);
-  const target = pickUp(visits.lesson, done, { course: sessions.length, study: lessons.length });
-  const rings = homeProgress(done, { course: sessions.length, study: lessons.length });
+  const target = pickUp(visits.lesson, done, { course: sessions.length, study: lessons.map((l) => l.n) });
+  const rings = homeProgress(done, { course: sessions.length, study: lessons.map((l) => l.n) });
 
   // The journey map: "here" follows the Continue card when it points into the course.
   const current = target.mode === 'resume' || target.mode === 'next' ? (target.track === 'course' ? target.n : null) : null;
@@ -496,24 +496,26 @@ function ContinueCard({
   const stepBase = `/${target.track}/${target.n}`;
   const unitKey = isCourse ? sessions.find((x) => x.n === target.n)?.unit : undefined;
   const partItems = unitKey ? sessions.filter((x) => x.unit === unitKey) : lessons.filter((x) => x.part === lessons.find((l) => l.n === target.n)?.part);
+  // What the reader sees: a session's number, or a study lesson's place in the course (its number is only an id).
+  const shownN = lessonItem ? lessonItem.pos : target.n;
   const partDoneN = partItems.filter((x) => done.has(`${target.track}:${x.n}`)).length;
   const photo = unitKey ? PART_PHOTO[unitKey] ?? PHOTOS.study : PHOTOS.about;
 
   return (
     <section className={shell} aria-labelledby="continue-h">
       <PhotoFrame photo={photo} lang={lang} priority position="50% 55%" className="!rounded-none min-h-[200px] sm:min-h-full" sizes="(min-width: 1024px) 360px, 100vw">
-        <span aria-hidden="true" className="lesson-numeral absolute bottom-4 left-5 z-[2] !text-display !text-white [text-shadow:0_4px_24px_rgb(0_0_0/.45)]">{String(target.n).padStart(2, '0')}</span>
+        <span aria-hidden="true" className="lesson-numeral absolute bottom-4 left-5 z-[2] !text-display !text-white [text-shadow:0_4px_24px_rgb(0_0_0/.45)]">{String(shownN).padStart(2, '0')}</span>
       </PhotoFrame>
       <div className="flex flex-col p-6 sm:p-9">
         <p className="kicker kicker-accent flex items-center gap-2"><Play size={13} aria-hidden="true" /> {target.mode === 'resume' ? c('pickUp') : c('upNext')}</p>
         <p className="sans mt-4 text-small text-[var(--ink-soft)]">{where}</p>
         <h2 id="continue-h" className="mt-1 text-heading font-medium leading-tight tracking-[-.012em]">
-          <span className="sr-only">{unitWord} {target.n}: </span>{title}
+          <span className="sr-only">{unitWord} {shownN}: </span>{title}
         </h2>
         {question && <p className="mt-3 max-w-[48ch] text-ui italic leading-relaxed text-[var(--ink-soft)]">{question}</p>}
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
           <Link href={target.href} className="btn !px-7 !py-3.5 text-ui">
-            {target.mode === 'resume' ? c('continue') : `${c('open')} ${unitWord.toLowerCase()} ${target.n}`} <ArrowRight size={16} aria-hidden="true" />
+            {target.mode === 'resume' ? c('continue') : `${c('open')} ${unitWord.toLowerCase()} ${shownN}`} <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link href={isCourse ? '/course' : '/study'} className="sans text-small font-medium">{isCourse ? c('allSessions') : c('allLessons')}</Link>
         </div>

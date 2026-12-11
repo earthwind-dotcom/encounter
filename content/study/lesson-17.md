@@ -1,6 +1,7 @@
 ---
 n: 17
-part: kinds
+part: parable
+move: observe
 title: "Reading a parable: find who it was told to"
 question: "Who was Jesus talking to when he told this story?"
 step: "Reading a parable"

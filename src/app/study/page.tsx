@@ -5,12 +5,12 @@ import { getLang } from '@/lib/lang';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { getDb } from '@/lib/db';
-import { EXAMPLE_PASSAGE, getLessons, lessonKey, STUDY_PARTS, type StudyPart } from '@/lib/study';
+import { EXAMPLE_PASSAGE, getLessons, isKindPart, lessonKey, MOVES as STEP_ORDER, STUDY_PARTS, type StudyPart } from '@/lib/study';
 import { getSessions } from '@/lib/content';
 import { lastVisits, pickUp } from '@/lib/last-visited';
 import { currentIn, pathStates } from '@/lib/learner-home';
 import { currentStudy } from '@/lib/notebook';
-import { pick, studyCoverage, t } from '@/lib/i18n';
+import { numberWord, pick, studyCoverage, t } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
 import { canOpen } from '@/lib/access';
 import { JoinPanel } from '@/components/member-gate';
@@ -50,7 +50,7 @@ export default async function StudyPage() {
   const total = lessons.length;
 
   // "Here" follows the member home's Continue card when it points into this course; visitors start at 1.
-  const current = user ? currentIn(pickUp(visits.lesson, done, { course: getSessions(lang).length, study: total }), 'study') : null;
+  const current = user ? currentIn(pickUp(visits.lesson, done, { course: getSessions(lang).length, study: lessons.map((l) => l.n) }), 'study') : null;
   const states = pathStates(lessons.map((l) => l.n), done, current, 'study');
   const visitorHere = lessons[0]?.n;
 
@@ -70,6 +70,8 @@ export default async function StudyPage() {
           state: user ? states[l.n] : l.n === visitorHere ? ('here' as const) : ('ahead' as const),
           locked: !canOpen(`/study/${l.n}`, !!user),
           inEnglish: lang !== 'en' && !l.translated ? t('inEnglish', lang) : undefined,
+          num: l.pos,
+          tag: l.move ? `${pick(C.step, lang)} ${STEP_ORDER.indexOf(l.move) + 1} · ${pick(STUDY_PARTS[l.move], lang)}` : undefined,
           time: `${l.minutes} ${pick(C.minRead, lang)}`,
           practice: l.step
             ? {
@@ -84,6 +86,11 @@ export default async function StudyPage() {
     }))
     .filter((p) => p.stops.length);
 
+  // The hero's counts come from the content: the method lessons (Parts 0 to 4) and the kinds-of-writing lessons (Parts 5 to 9).
+  const kindsN = lessons.filter((l) => isKindPart(l.part)).length;
+  const methodN = total - kindsN;
+  const word = (n: number, capital = false) => numberWord(n, lang, { feminine: true, capital });
+
   const progressLabel = `${completed} ${pick(C.of, lang)} ${total} ${pick(C.lessons, lang)} ${pick(C.done, lang)}`;
 
   return (
@@ -93,9 +100,9 @@ export default async function StudyPage() {
         title={pick({ en: 'Read it slowly. Read it whole. Let it read you.', es: 'Léela despacio. Léela entera. Deja que te lea.', pt: 'Leia devagar. Leia inteira. Deixe que ela leia você.' }, lang)}
         dek={pick(
           {
-            en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. Fourteen lessons in four steps walk through ${EXAMPLE_PASSAGE} as a worked example, then five more read a law, a story, a parable, a poem and a letter, and you do each step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
-            es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. Catorce lecciones en cuatro pasos recorren Marcos 2:1–12 como ejemplo, y cinco más leen una ley, una historia, una parábola, un poema y una carta, y tú haces cada paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
-            pt: `Como ler qualquer passagem da Bíblia nos termos dela, como leitores cuidadosos fazem há séculos. Catorze lições em quatro passos percorrem Marcos 2:1–12 como exemplo, e mais cinco leem uma lei, uma história, uma parábola, um poema e uma carta, e você faz cada passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
+            en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. ${word(methodN, true)} lessons teach four steps, observe, investigate, interpret and reflect, with ${EXAMPLE_PASSAGE} as the worked example. Then ${word(kindsN)} more walk the same four steps through five kinds of writing: law, story, parable, poetry and letters. You do each step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
+            es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. ${word(methodN, true)} lecciones enseñan cuatro pasos, observar, investigar, interpretar y reflexionar, con Marcos 2:1–12 como ejemplo. Luego ${word(kindsN)} más recorren los mismos cuatro pasos en cinco tipos de escrito: la ley, la historia, la parábola, la poesía y las cartas. Tú haces cada paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
+            pt: `Como ler qualquer passagem da Bíblia nos termos dela, como leitores cuidadosos fazem há séculos. ${word(methodN, true)} lições ensinam quatro passos, observar, investigar, interpretar e refletir, com Marcos 2:1–12 como exemplo. Depois mais ${word(kindsN)} percorrem os mesmos quatro passos em cinco tipos de texto: a lei, a história, a parábola, a poesia e as cartas. Você faz cada passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
           },
           lang,
         )}

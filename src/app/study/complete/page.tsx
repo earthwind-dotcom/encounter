@@ -45,7 +45,7 @@ export default async function StudyCompletePage() {
         { label: pick(F.answers, lang), value: answers },
         { label: pick(F.passages, lang), value: studies.filter((s) => s.filled > 0).length },
       ]}
-      open={open.map((l) => ({ href: `/study/${l.n}`, label: `${lesson} ${l.n}` }))}
+      open={open.map((l) => ({ href: `/study/${l.n}`, label: `${lesson} ${l.pos}` }))}
       userId={user.id}
       reflection={{ itemKey: STUDY_CHANGED_KEY, initial: reflection[0]?.body ?? '', hint: pick(F.changedHint, lang), placeholder: pick(F.placeholder, lang) }}
       more={[
