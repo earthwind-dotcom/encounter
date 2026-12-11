@@ -6,6 +6,8 @@ import { getFollowPieces } from './follow';
 import { pick, t, type Lang } from './i18n';
 import { COURSE_CHANGED_KEY, FIRST_IMPRESSION_KEY, STUDY_CHANGED_KEY } from './finish';
 import { RHYTHM, RHYTHM_HREF, SERVE_KEY, STAGE_NAMES, THRESHOLD_HREF, THRESHOLD_KEY } from './follow-copy';
+import { sessionReflections } from './depth';
+import { DEPTH } from './depth-copy';
 
 const LESSON = { en: 'Lesson', es: 'Lección', pt: 'Lição' };
 
@@ -23,6 +25,13 @@ export function describeItem(key: string, lang: Lang): { title: string; href: st
   // Notes kept under a fixed key (src/lib/finish.ts), not under a session or lesson.
   const fixed = FIXED_NOTES[key];
   if (fixed) return { kind, title: pick(fixed.title, lang), href: fixed.href };
+  // A session's saved reflection (src/lib/depth.ts): course:<n>/reflect/<id>.
+  const reflect = kind === 'course' ? /^(\d+)\/reflect\/([a-z0-9-]+)$/.exec(id) : null;
+  if (reflect) {
+    const s = getSessions(lang).find((x) => String(x.n) === reflect[1]);
+    const prompt = s && sessionReflections(s, lang).find((r) => r.id === reflect[2])?.prompt.replace(/<[^>]+>/g, '');
+    return { kind, title: s ? `${t('session', lang)} ${s.n}, ${pick(DEPTH.reflectKicker, lang).toLowerCase()}: ${prompt ?? s.title}` : key, href: `/course/${reflect[1]}#reflect-${reflect[2]}` };
+  }
   if (kind === 'course') {
     const s = getSessions(lang).find((x) => String(x.n) === id);
     return { kind, title: s ? `${t('session', lang)} ${s.n}: ${s.title}` : key, href: `/course/${id}` };

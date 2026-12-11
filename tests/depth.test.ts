@@ -192,3 +192,14 @@ describe('depth copy', () => {
     expect(DEPTH.checkIntro.es).toMatch(/No hay puntaje y no se guarda nada/);
   });
 });
+
+describe('saved reflections in your notes (/you, the notebook, member home)', () => {
+  it('are named by their session and prompt, and link back to the box', async () => {
+    const { describeItem } = await import('@/lib/describe-item');
+    const d = describeItem('course:3/reflect/short-list', 'en');
+    expect(d.href).toBe('/course/3#reflect-short-list');
+    expect(d.title).toMatch(/^Session 3, your reflection: The list of what historians grant/);
+    expect(describeItem('course:3/reflect/short-list', 'es').title).toMatch(/^Sesión 3, tu reflexión: La lista/);
+    expect(describeItem('course:3', 'en').href).toBe('/course/3');
+  });
+});
