@@ -7,7 +7,7 @@
  *   PGLITE_DIR=<tmp dir> npx next dev -p 4071 &   then   BASE=http://localhost:4071 npm run check:follow
  *
  * Signs up a throwaway account, so it runs against a local server only. SHOTS=<dir> saves screenshots.
- * EXTRA=/a,/b checks more pages the same way (the new-follower track uses it).
+ * The four pieces of the first weeks (F41 F35) are checked the same way. EXTRA=/a,/b adds more pages.
  */
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
@@ -18,7 +18,8 @@ const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:follow runs against a local server only, not ${BASE}`);
 const SHOTS = process.env.SHOTS;
 const LANGS = ['en', 'es', 'pt'] as const;
-const PAGES = ['/follow', '/follow/rhythm', '/follow/threshold', ...(process.env.EXTRA ?? '').split(',').filter(Boolean)];
+const FIRST_WEEKS = ['creed', 'table', 'church', 'doubt-after-yes'].map((s) => `/follow/first-weeks/${s}`);
+const PAGES = ['/follow', '/follow/rhythm', '/follow/threshold', ...FIRST_WEEKS, ...(process.env.EXTRA ?? '').split(',').filter(Boolean)];
 
 const failures: string[] = [];
 const expect = (ok: boolean, what: string) => void (ok || failures.push(what));
@@ -66,6 +67,13 @@ for (const theme of ['light', 'dark'] as const) {
         const text = await page.locator('main').innerText();
         expect(text.includes(FOLLOW.title[lang]), `/follow ${lang}: title missing`);
         expect(text.toLowerCase().includes(STAGE_NAMES.rhythm[lang].toLowerCase()) && text.toLowerCase().includes(STAGE_NAMES.threshold[lang].toLowerCase()), `/follow ${lang}: the two stages are missing`);
+        expect((await page.locator('#first-weeks a[data-first-weeks]').count()) === FIRST_WEEKS.length, `/follow ${lang}: the first weeks are not all listed`);
+        for (const href of FIRST_WEEKS) {
+          await page.goto(`${BASE}${href}`);
+          expect((await page.locator('[data-follow-practice]').count()) === 1, `${href} ${lang}: no practice`);
+          expect((await page.locator('a[data-next-piece]').count()) === 1, `${href} ${lang}: no next piece`);
+        }
+        await page.goto(`${BASE}/follow`);
         expect((await page.locator('a[data-follow-door="/follow/rhythm"]').count()) === 1 && (await page.locator('a[data-follow-door="/follow/threshold"]').count()) === 1, `/follow ${lang}: the two doors are missing`);
         await page.goto(`${BASE}/follow/rhythm`);
         expect((await page.locator('.follow-movement').count()) === 6, `/follow/rhythm ${lang}: expected six movements`);
@@ -102,8 +110,21 @@ for (const theme of ['light', 'dark'] as const) {
     await page.goto(`${BASE}/study/notebook`);
     expect((await page.locator('a[href="/follow/rhythm#serve"]').count()) >= 1, 'member notebook: the Rhythm note is not listed');
   }
-  await page.goto(`${BASE}/follow/threshold`);
-  expect((await page.locator('textarea[data-reflection="follow:threshold"]').count()) === 1, 'member /follow/threshold: no notebook field');
+  for (const [href, key] of [['/follow/threshold', 'follow:threshold'], ...FIRST_WEEKS.map((h) => [h, `follow:${h.split('/').pop()}`])]) {
+    await page.goto(`${BASE}${href}`);
+    expect((await page.locator(`textarea[data-reflection="${key}"]`).count()) === 1, `member ${href}: no notebook field`);
+  }
+  {
+    await page.goto(`${BASE}/follow/first-weeks/creed`);
+    await page.waitForLoadState('networkidle');
+    const creed = page.locator('textarea[data-reflection="follow:creed"]');
+    const words = `The line about the dead ${Date.now()}`;
+    await creed.fill(words);
+    await creed.blur();
+    await page.waitForTimeout(2500);
+    await page.goto(`${BASE}/study/notebook`);
+    expect((await page.locator('a[href="/follow/first-weeks/creed#notebook"]').count()) >= 1, 'member notebook: the Creed note is not listed');
+  }
   await ctx.close();
 }
 await browser.close();

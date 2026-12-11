@@ -2,6 +2,7 @@ import 'server-only';
 import { getLibrary, getQuestions, getSessions } from './content';
 import { getLessons } from './study';
 import { getPractices } from './practices';
+import { getFollowPieces } from './follow';
 import { pick, t, type Lang } from './i18n';
 import { COURSE_CHANGED_KEY, FIRST_IMPRESSION_KEY, STUDY_CHANGED_KEY } from './finish';
 import { RHYTHM, RHYTHM_HREF, SERVE_KEY, STAGE_NAMES, THRESHOLD_HREF, THRESHOLD_KEY } from './follow-copy';
@@ -37,6 +38,10 @@ export function describeItem(key: string, lang: Lang): { title: string; href: st
   if (kind === 'practice') {
     const p = getPractices(lang).find((x) => x.slug === id);
     return { kind, title: p?.title ?? key, href: `/practices/${id}` };
+  }
+  if (kind === 'follow') {
+    const f = getFollowPieces(lang).find((x) => x.slug === id && x.track);
+    if (f) return { kind, title: f.title, href: `/follow/${f.track}/${f.slug}#notebook` };
   }
   const [section, slug] = id.split('/');
   const a = getLibrary()[section]?.articles.find((x) => x.slug === slug);
