@@ -39,10 +39,11 @@ source: "Session 09 — The resurrection, the evidence and the claim.md"
 **Lo que sabemos**
 - A Jesús lo ejecutaron crucificado bajo Poncio Pilato, hacia el año 30. *[consensus]*
 - La lista que cita Pablo en 1 Corintios 15 es más antigua que la carta. El lenguaje de recibir y transmitir la marca como material heredado, y la mayoría de los especialistas la fecha a pocos años de la ejecución. Eso es notablemente temprano para una afirmación antigua. *[strong majority]*
-- Fíjate en lo que esa lista temprana no contiene: ni tumba vacía, ni mujeres. La tumba vacía nos llega por los relatos de los evangelios, que son posteriores. Las dos líneas de evidencia están separadas, y no tienen la misma fuerza. *[consensus: que son líneas separadas]*
-- Algo pasó que convenció a un grupo disperso y asustado de que Jesús estaba vivo, y los convenció tan rápido y con tanta fuerza que reorganizaron su vida alrededor de eso y varios murieron por ello. Que los discípulos lo creyeron no se discute en serio. *[consensus]*
+- Fíjate en lo que esa lista temprana no contiene: ni tumba vacía, ni mujeres. La tumba vacía nos llega por los relatos de los evangelios, que son posteriores. Las dos líneas de evidencia están separadas, y no tienen la misma fuerza, aunque muchos especialistas piensan que "fue sepultado, resucitó" ya da por hecha una tumba vacía. *[strong majority]*
+- Algo pasó que convenció a un grupo disperso y asustado de que Jesús estaba vivo, y los convenció tan rápido y con tanta fuerza que reorganizaron su vida alrededor de eso. Que los discípulos lo creyeron no se discute en serio. *[consensus]*
+- Algunos de ellos murieron después por decirlo. Hechos 12:2 registra la ejecución de Santiago, uno de los Doce, y una tradición antigua dice que Pedro murió en Roma. *[strong majority]*
 - Qué causó esa creencia sí se discute, y aquí es donde gente seria se separa. *[debated]*
-- En el pensamiento judío de esa época, "resurrección" no significaba un fantasma, y no significaba "su recuerdo sigue vivo". Significaba cuerpos, y se esperaba al final de la historia, para todos a la vez. Una sola persona resucitada por su cuenta, a mitad del tiempo, no era lo que nadie estaba esperando. *[strong majority]*
+- En el pensamiento judío de esa época, "resurrección" no significaba un fantasma, y no significaba "su recuerdo sigue vivo". Significaba cuerpos, y se esperaba al final de la historia, para todos a la vez. Una sola persona resucitada por su cuenta, antes que todos, a mitad del tiempo, no era lo que se solía esperar. *[strong majority]* Marcos 6:14–16 muestra que algunos podían imaginar a Juan el Bautista vuelto de entre los muertos, y N. T. Wright y Dale Allison no están de acuerdo en cuánto importa eso. *[debated]*
 
 
 :::behind De dónde vino la esperanza de la resurrección | Daniel 12:2; Ezequiel 37:11–14
@@ -98,12 +99,12 @@ manuscritos más antiguos no lo tienen. Señala que eso está impreso en su Bibl
 1. *Dos líneas separadas.* Las apariciones y la tumba vacía son piezas de evidencia
    distintas, de fuentes distintas, con fuerza distinta. Lo más antiguo que tenemos, la lista
    que cita Pablo, es todo apariciones y nada de tumba. La tumba llega por las narraciones de
-   los evangelios. Mantenerlas separadas es el hábito más útil que puedes enseñar esta noche.
-   *[consensus: que son líneas distintas]*
+   los evangelios. Mantenerlas separadas es el hábito más útil que puedes enseñar esta noche,
+   aunque muchos especialistas piensan que "fue sepultado, resucitó" ya da por hecha una tumba
+   vacía. *[strong majority]*
 
 2. *Lo que no está en disputa.* Que Jesús fue crucificado. Que en muy poco tiempo sus
-   seguidores decían en público que estaba vivo, en Jerusalén, donde la afirmación se podía
-   comprobar. Que lo creían sinceramente. Los historiadores de todo el espectro lo aceptan.
+   seguidores decían en público que estaba vivo, en Jerusalén. Que lo creían sinceramente. Los historiadores de todo el espectro lo aceptan.
    *[consensus]*
 
 3. *Qué significaba "resurrección" entonces.* No un espíritu que sobrevive. No un recuerdo

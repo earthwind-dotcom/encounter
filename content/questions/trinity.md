@@ -38,7 +38,7 @@ Part of that is true. Here's which part.
 The word "Trinity" isn't in the Bible. The precise language came later. In the fourth
 century, church councils at Nicaea (325) and Constantinople (381) argued over Greek terms like
 *ousia*, "being," and decided that the Son is *homoousios* with the Father, "of the same
-being." Those are philosophical words, chosen in a philosophical culture.
+being." Those are philosophical words, chosen in a philosophical culture. *[consensus]*
 
 So if the question is "Did the formal doctrine use Greek tools?", the answer is yes.
 
@@ -56,7 +56,7 @@ Yet within about twenty years of Jesus' death, Paul, a strict Jew, wrote this:
 > "for us there is but one God, the Father, from whom all things came... and there is but one
 > Lord, Jesus Christ, through whom all things came" (1 Corinthians 8:6).
 
-He took the Shema's "one God" and "one Lord" and placed Jesus inside it. In Philippians 2,
+He took the Shema's "one God" and "one Lord" and placed Jesus inside it. *[strong majority]* In Philippians 2,
 probably quoting an even earlier hymn, he applies to Jesus a line from Isaiah that was said of
 God alone: every knee will bow (Isaiah 45:23).
 
@@ -68,7 +68,7 @@ any council.
 
 Scholars still disagree about how to describe this early devotion. Bart Ehrman, a respected
 skeptic, reads it differently from Larry Hurtado or Richard Bauckham. But the old idea that
-Jesus was only exalted much later, under Greek influence, has lost most of its support.
+Jesus was only exalted much later, under Greek influence, has lost most of its support. *[strong majority]*
 
 ## Why the Greek words came in
 

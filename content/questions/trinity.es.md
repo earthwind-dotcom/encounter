@@ -38,7 +38,7 @@ Parte de eso es cierto. Esta es la parte.
 La palabra "Trinidad" no está en la Biblia. El lenguaje preciso llegó después. En el siglo IV,
 los concilios de Nicea (325) y Constantinopla (381) discutieron términos griegos como *ousia*,
 "ser", y decidieron que el Hijo es *homoousios* con el Padre, "del mismo ser". Son palabras
-filosóficas, escogidas en una cultura filosófica.
+filosóficas, escogidas en una cultura filosófica. *[consensus]*
 
 Así que si la pregunta es "¿La doctrina formal usó herramientas griegas?", la respuesta es sí.
 
@@ -56,7 +56,7 @@ Y aun así, a unos veinte años de la muerte de Jesús, Pablo, un judío estrict
 > "para nosotros hay un solo Dios, el Padre, de quien vienen todas las cosas... y un solo Señor,
 > Jesucristo, por medio de quien vienen todas las cosas" (1 Corintios 8:6; traducción de trabajo).
 
-Tomó el "un solo Dios" y el "un solo Señor" del Shemá y colocó a Jesús dentro. En Filipenses 2,
+Tomó el "un solo Dios" y el "un solo Señor" del Shemá y colocó a Jesús dentro. *[strong majority]* En Filipenses 2,
 probablemente citando un himno aún más antiguo, aplica a Jesús una línea de Isaías que se decía
 solo de Dios: toda rodilla se doblará (Isaías 45:23).
 
@@ -69,7 +69,7 @@ concilio.
 Los especialistas todavía discrepan sobre cómo describir esta devoción temprana. Bart Ehrman, un
 escéptico respetado, la lee de forma distinta que Larry Hurtado o Richard Bauckham. Pero la vieja
 idea de que a Jesús se le exaltó mucho después, por influencia griega, ha perdido la mayor parte
-de su apoyo.
+de su apoyo. *[strong majority]*
 
 ## Por qué entraron las palabras griegas
 

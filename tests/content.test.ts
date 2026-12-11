@@ -136,6 +136,64 @@ describe('hard questions', () => {
   });
 });
 
+/**
+ * Inline labels in the Hard Question answers (critic panel 2026-12, F0 and F2). The frontmatter
+ * `standing:` list labels the headline claims; the argument itself must label its claims too, at
+ * the claim, so an inference never reads as settled as a consensus fact.
+ *
+ * The machine can't tell a factual claim from a sentence, so this uses a heuristic (also in
+ * docs/EDITORIAL.md). For every question with `theme: history` or `theme: the-bible`:
+ *   1. the body before "Where this leaves you" carries at least three inline labels, and
+ *   2. every paragraph or list item there that leans on the field ("scholars", "historians",
+ *      "specialists", "archaeology", "manuscripts") or dates something ("around 116", "in the
+ *      50s", "within a few years" style phrases with a number) carries at least one label.
+ *      A one-line lead-in that ends in a colon introduces the list under it and is exempt.
+ * The Spanish (and any Portuguese) twin of every question must render the same number of badges.
+ */
+describe('inline confidence labels in hard question answers', () => {
+  const INLINE = /\*?\[(consensus|strong majority|debated|our read|rejected)\b[^\]]*\]\*?(?!\()/gi;
+  const CLAIM = /\b(scholars?|historians?|specialists?|archaeolog\w*|manuscripts?)\b|\b(around|about|within|by) (the year )?\d{2,4}\b|\bin the \d0s\b/i;
+  const historyish = questions.filter((q) => q.theme === 'history' || q.theme === 'the-bible');
+  const argument = (body: string) => body.split(/^## Where this leaves you/m)[0];
+  const blocks = (md: string) =>
+    md
+      .split(/\n\s*\n/)
+      .flatMap((p) => (p.trimStart().startsWith('- ') ? p.split(/\n(?=- )/) : [p]))
+      .map((p) => p.trim())
+      .filter((p) => p && !p.startsWith('#'));
+
+  it('covers the history and Bible questions the panel named', () => {
+    const slugs = historyish.map((q) => q.slug);
+    for (const s of ['did-jesus-exist', 'gospels-written-later', 'resurrection', 'did-jesus-claim-to-be-god', 'bible-changed', 'contradictions']) {
+      expect(slugs, s).toContain(s);
+    }
+  });
+  it('labels at least three claims inline in every history and Bible answer', () => {
+    for (const q of historyish) expect((argument(q.body).match(INLINE) ?? []).length, q.slug).toBeGreaterThanOrEqual(3);
+  });
+  it('labels every paragraph that leans on scholars, archaeology, manuscripts or a date', () => {
+    for (const q of historyish) {
+      for (const b of blocks(argument(q.body))) {
+        if (!CLAIM.test(b) || /:\s*$/.test(b)) continue;
+        expect(b.match(INLINE), `${q.slug}: "${b.slice(0, 90)}..."`).not.toBeNull();
+      }
+    }
+  });
+  it('uses only the five labels inline, never a bare bracket that looks like one', () => {
+    for (const q of historyish) {
+      for (const m of argument(q.body).matchAll(/\*\[([^\]]*)\]\*/g)) expect(m[1], q.slug).toMatch(/^(consensus|strong majority|debated|our read|rejected)\b/);
+    }
+  });
+  for (const lang of ['es', 'pt'] as const) {
+    it(`${lang}: keeps the same inline labels as the English answer`, () => {
+      for (const q of getQuestions(lang).filter((x) => x.translated)) {
+        const en = questions.find((x) => x.slug === q.slug)!;
+        expect((q.body.match(INLINE) ?? []).length, `${lang}/${q.slug}`).toBe((en.body.match(INLINE) ?? []).length);
+      }
+    });
+  }
+});
+
 describe('translations of hard questions', () => {
   for (const lang of ['es', 'pt'] as const) {
     const localized = getQuestions(lang).filter((q) => q.translated);

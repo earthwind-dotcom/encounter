@@ -38,7 +38,7 @@ Así no funciona, y nunca ha funcionado así.
 
 Los primeros seguidores de Jesús seguían a una persona. Lo habían conocido, o habían conocido a gente
 que lo conoció. Las cartas de Pablo, los escritos cristianos más antiguos, no se escribieron sino
-hasta unos veinte años después de la crucifixión. Los Evangelios vinieron después. El Nuevo
+hasta unos veinte años después de la crucifixión. *[consensus]* Los Evangelios vinieron después. El Nuevo
 Testamento como colección tomó forma en los siglos siguientes.
 
 Durante esas primeras décadas, la gente no seguía un libro. Seguía a Jesús, y el libro nació de su
@@ -62,7 +62,7 @@ Tomar en serio la Biblia significa leer cada parte como el tipo de escritura que
 poemas. Los Proverbios son proverbios, no promesas. Las parábolas son verdaderas sin ser hechos.
 Génesis 1 es un relato rítmico y cuidadosamente construido sobre quién hizo el mundo y por qué,
 escrito con la cosmología de su mundo. Apocalipsis es
-literatura de resistencia en clave, escrita para iglesias perseguidas, no un periódico del futuro.
+literatura de resistencia en clave, escrita para iglesias perseguidas, no un periódico del futuro. *[strong majority]*
 
 "Literal" muchas veces solo significa "plano", y las lecturas planas se pierden lo que los autores
 estaban haciendo en realidad. Se puede tomar la Biblia más en serio, no menos, negándose a aplanarla.
@@ -72,7 +72,7 @@ estaban haciendo en realidad. Se puede tomar la Biblia más en serio, no menos, 
 Algunos cristianos sostienen que la Biblia no tiene error en nada de lo que afirma. Otros sostienen
 que Dios habla a través de autores plenamente humanos, con sus idiomas, culturas y límites, igual que
 Dios vino a nosotros en Jesús, plenamente humano. Ambas visiones las sostienen personas que aman a
-Jesús y leen la Biblia con cuidado. No tienes que decidir entre ellas hoy.
+Jesús y leen la Biblia con cuidado. No tienes que decidir entre ellas hoy. *[debated]*
 
 ## Dónde te deja esto
 

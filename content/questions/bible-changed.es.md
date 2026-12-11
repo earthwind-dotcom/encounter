@@ -40,16 +40,16 @@ Es una preocupación razonable. Esto es lo que la evidencia realmente muestra.
 
 Tu Biblia en español no se tradujo del latín, que se tradujo del griego, que se tradujo del
 arameo. Los traductores modernos trabajan directamente con los manuscritos hebreos, arameos y
-griegos más antiguos disponibles, y te dicen en las notas cuándo los manuscritos no coinciden. La
-imagen del teléfono descompuesto no describe cómo funciona.
+griegos más antiguos disponibles, y te dicen en las notas cuándo los manuscritos no coinciden. *[consensus]* La
+imagen del teléfono descompuesto no describe cómo funciona. *[rejected]*
 
 ## Hay muchísimos manuscritos
 
 Para la mayoría de los libros antiguos, los historiadores tienen un puñado de copias, a menudo
 hechas muchos siglos después del original. Del Nuevo Testamento se conservan más de cinco mil
 manuscritos griegos, completos o en fragmentos, además de traducciones tempranas al latín, siríaco
-y copto, y miles de citas en escritores cristianos antiguos. Algunos fragmentos son de un siglo o
-poco más después de los originales.
+y copto, y miles de citas en escritores cristianos antiguos. *[consensus]* Algunos fragmentos son de un
+siglo o poco más después de los originales. *[strong majority]*
 
 Esa abundancia corta en dos direcciones, y vale la pena ser honestos al respecto.
 
@@ -64,7 +64,7 @@ mayoría:
 - una palabra que un copista cansado omitió o repitió
 - un copista que "corrigió" un pasaje para que coincidiera con otro Evangelio
 
-Unas pocas sí importan, y los especialistas saben exactamente cuáles. Las más grandes son dos
+Unas pocas sí importan, y los especialistas saben dónde están. *[consensus]* Las más grandes son dos
 pasajes completos que no estaban en los manuscritos más antiguos: el final largo de Marcos
 (16:9–20) y la historia de la mujer sorprendida en adulterio (Juan 7:53–8:11). Abre una Biblia
 moderna y encontrarás ambos señalados, normalmente entre corchetes con una nota.
@@ -76,19 +76,21 @@ Eso es lo contrario de un encubrimiento. Es la evidencia a la vista.
 Como los manuscritos vienen de distintas regiones y siglos, los especialistas pueden compararlos,
 ver dónde entró un cambio y remontarse a la forma más antigua del texto. Esta disciplina se llama
 crítica textual, y la practican creyentes y escépticos por igual, con los mismos métodos. Bart
-Ehrman, un escéptico, escribió el manual de referencia junto con Bruce Metzger, un creyente.
+Ehrman, un escéptico, escribió el manual de referencia junto con Bruce Metzger, un creyente. *[consensus]*
 
 ## También el Antiguo Testamento
 
 Antes de 1947, los manuscritos hebreos completos más antiguos del Antiguo Testamento eran de
 alrededor del año 1000. Luego se encontraron los Rollos del Mar Muerto, incluido un rollo completo
 de Isaías unos mil años más antiguo. Comparados lado a lado, son notablemente parecidos. Mil años
-de copias, y el texto se había mantenido.
+de copias, y en Isaías el texto se había mantenido. *[consensus]* No todos los libros estaban
+tan fijos: los rollos también muestran a Jeremías circulando en una edición más corta y otra más
+larga. *[consensus]*
 
 ## Dónde te deja esto
 
 La Biblia tiene una historia, y es humana: copistas, descuidos, añadidos y siglos de trabajo
 cuidadoso para recuperar lo que se escribió primero. No tienes que fingir lo contrario. Lo que esa
 historia muestra es un texto que podemos conocer con una confianza notable, con los lugares
-inciertos marcados abiertamente. La pregunta real no es si las palabras sobrevivieron. Es qué
+inciertos marcados abiertamente. *[our read]* La pregunta real no es si las palabras sobrevivieron. Es qué
 harás con la persona de la que hablan.

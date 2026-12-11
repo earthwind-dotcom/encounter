@@ -42,12 +42,12 @@ contrario.
 
 **Las fechas.** La mayoría de los especialistas fechan Marcos hacia el año 70, Mateo y Lucas en
 los 80, y Juan en los 90. Jesús murió hacia el 30. Así que hablamos de una distancia de unos
-cuarenta a setenta años.
+cuarenta a setenta años. *[strong majority]*
 
 **Los nombres.** Ninguno de los cuatro Evangelios dice en el texto quién lo escribió. Los títulos
 que conocemos ("Según Marcos", etc.) están bien atestiguados hacia el año 180, cuando Ireneo,
-un obispo en lo que hoy es Francia, enumera los cuatro. Si esos nombres reflejan un recuerdo
-real de quién estaba detrás de cada libro es una discusión genuina entre especialistas serios.
+un obispo en lo que hoy es Francia, enumera los cuatro. *[consensus]* Si esos nombres reflejan un recuerdo
+real de quién estaba detrás de cada libro es una discusión genuina entre especialistas serios. *[debated]*
 
 **Tienen forma e intención.** Cada evangelista ordenó y enmarcó su material para decir algo.
 Juan lo dice abiertamente: "estas cosas se han escrito para que ustedes crean" (Juan 20:31).
@@ -60,21 +60,21 @@ escribiendo noticias neutrales.
 personas que estuvieron ahí todavía cuentan la historia. Pablo, escribiendo en los años 50, dice
 que conoció personalmente a Pedro y a Santiago (Gálatas 1:18–19), y que la mayoría de un grupo
 de quinientas personas que decían haber visto a Jesús resucitado seguían vivas (1 Corintios
-15:6). En otras palabras: vayan y pregúntenles.
+15:6). En otras palabras: vayan y pregúntenles. *[our read]*
 
 **Es temprano para los estándares antiguos.** Las principales biografías que se conservan de
 Alejandro Magno las escribieron Plutarco y Arriano, unos cuatrocientos años después de su
-muerte. Los historiadores las siguen usando. Una distancia de cuarenta años es poca.
+muerte. Los historiadores las siguen usando. Una distancia de cuarenta años es poca. *[our read: las fechas no se discuten; la comparación es nuestra]*
 
 **Hay material más antiguo debajo.** En 1 Corintios 15:3–7, Pablo cita un resumen que dice haber
 "recibido": Cristo murió, fue sepultado, resucitó y se apareció a Pedro, luego a los Doce, luego
 a otros. La mayoría de los especialistas piensa que esa fórmula ya estaba fija pocos años después
-de los hechos. Mateo y Lucas también usaron fuentes escritas anteriores, incluido Marcos.
+de los hechos. *[strong majority]* Mateo y Lucas también usaron fuentes escritas anteriores, incluido Marcos. *[strong majority]*
 
 **"Con intención" no es "inventado".** Toda historia jamás escrita tiene una intención. Los
 Evangelios se parecen a las biografías antiguas, un tipo de escritura que buscaba captar quién
 era alguien de verdad, a menudo ordenando dichos y hechos para causar un efecto. Eso es algo
-distinto de la ficción.
+distinto de la ficción. *[strong majority]*
 
 ## Dónde está la discusión real
 
@@ -82,7 +82,7 @@ El debate vivo no es "¿los Evangelios son confiables, sí o no?". Es cómo func
 Un lado, bien representado por Richard Bauckham, sostiene que los Evangelios se mantienen cerca
 de testigos con nombre. El otro, bien representado por Bart Ehrman, sostiene que los recuerdos
 cambian cada vez que se cuenta una historia, así que los Evangelios conservan lo esencial más que
-los detalles. Vale la pena leer a los dos. Los dos coinciden en que estás frente a recuerdos de
+los detalles. *[debated]* Vale la pena leer a los dos. Los dos coinciden en que estás frente a recuerdos de
 una persona real, contados por gente que pensaba que era extraordinaria.
 
 ## Dónde te deja esto

@@ -36,24 +36,24 @@ Para alguien de un pueblo pequeño que no tenía nada, no escribió nada y fue e
 criminal, Jesús está sorprendentemente bien documentado. Esto es lo que tenemos.
 
 **Las cartas de Pablo.** Los escritos cristianos más antiguos que tenemos no son los Evangelios.
-Son las cartas de Pablo, escritas en los años 50, unos veinte años después de la crucifixión.
+Son las cartas de Pablo, escritas en los años 50, unos veinte años después de la crucifixión. *[consensus]*
 Pablo no empezó como admirador. Persiguió al movimiento. Y en Gálatas 1:19 menciona haber
 conocido a "Santiago, el hermano del Señor". Es difícil conocer al hermano de alguien que nunca
-existió.
+existió. *[strong majority]*
 
 **Un romano hostil.** Alrededor del año 116, el historiador romano Tácito escribió sobre Nerón
 culpando a los cristianos del gran incendio de Roma. Explica quiénes son: seguidores de
-"Cristo", quien "fue ejecutado en el reinado de Tiberio por el procurador Poncio Pilato".
+"Cristo", quien "fue ejecutado en el reinado de Tiberio por el procurador Poncio Pilato". *[consensus]*
 Tácito despreciaba a los cristianos. No tenía ninguna razón para inventarse a su fundador.
 
 **Un historiador judío.** Josefo, escribiendo en los años 90, menciona a Jesús dos veces. Un
 pasaje claramente fue retocado después por copistas cristianos (hace sonar a Josefo, que no era
-cristiano, como un creyente). Eso lo reconoce todo el mundo abiertamente. Pero la otra mención,
+cristiano, como un creyente). En eso coinciden casi todos los especialistas. *[consensus]* Pero la otra mención,
 de "Santiago, el hermano de Jesús llamado el Cristo", se lee con naturalidad y se discute mucho
-menos.
+menos. *[strong majority]*
 
 **Los propios Evangelios.** Cuatro relatos, escritos más o menos entre cuarenta y setenta años
-después de su muerte, a partir de fuentes y recuerdos anteriores. Tienen un punto de vista. Como
+después de su muerte, a partir de fuentes y recuerdos anteriores. *[strong majority]* Tienen un punto de vista. Como
 toda fuente antigua. Los historiadores no descartan una fuente por tener un punto de vista; se
 preguntan qué es probable que haya acertado.
 
@@ -61,16 +61,16 @@ preguntan qué es probable que haya acertado.
 
 Dos detalles pesan mucho. Jesús fue **bautizado por Juan**, lo que lo pone en una posición de
 subordinado que a la iglesia primitiva visiblemente le incomodaba. Y fue **crucificado**, la
-muerte más vergonzosa que tenía Roma, reservada para esclavos y rebeldes. Si estuvieras
+muerte más vergonzosa que tenía Roma, reservada para esclavos y rebeldes. *[consensus]* Si estuvieras
 inventando a un héroe divino, esas son las dos últimas cosas que te inventarías. Los primeros
-cristianos se pasaron décadas explicándolas.
+cristianos se pasaron décadas explicándolas. *[strong majority]*
 
 ## Lo que esto resuelve y lo que no
 
 Vale la pena ser honestos con los límites. La historia puede decirte que un hombre real de
 Nazaret enseñó, reunió seguidores, fue ejecutado, y que sus seguidores muy pronto afirmaron
 haberlo visto vivo. Es una lista sólida, y la aceptan especialistas de todo el espectro, desde
-creyentes devotos hasta ateos convencidos.
+creyentes devotos hasta ateos convencidos. *[consensus]*
 
 Lo que la historia no puede hacer es decirte qué pensar de él. Si fue un maestro sabio, un
 profeta fracasado, o quien sus seguidores dijeron que era: esa es otra clase de pregunta. Es la

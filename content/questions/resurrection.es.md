@@ -43,26 +43,32 @@ Así que es justo preguntar: ¿con qué base?
 
 "Resurrección" no significaba "su espíritu sigue vivo" ni "vive en nuestros corazones". Para los
 judíos del siglo I, significaba algo físico y futuro: al final de la historia, Dios levantaría a
-los muertos, con cuerpo, todos a la vez. Nadie esperaba que un solo hombre resucitara a mitad de
-la historia, antes que todos los demás. Y nadie esperaba un mesías crucificado. Un mesías
-crucificado era un mesías fracasado.
+los muertos, con cuerpo, todos a la vez. Se esperaba la resurrección de todos al final; que un
+solo hombre resucitara antes que los demás, a mitad de la historia, no era lo que se solía
+esperar. *[strong majority]* Marcos 6:14–16 muestra que algunos podían imaginar a Juan el
+Bautista vuelto de entre los muertos, y N. T. Wright y Dale Allison no están de acuerdo en cuánto
+importa eso. *[debated]* Tampoco hay señales claras de que alguien esperara un mesías
+crucificado. Para la mayoría, un mesías crucificado era un mesías fracasado. *[strong majority]*
 
 Así que cuando los seguidores de Jesús decían "resucitó", no estaban echando mano de una idea
 consoladora que andaba por ahí. Estaban diciendo algo raro, específico y difícil de creer, incluso
-para ellos.
+para ellos. *[our read]*
 
 ## Lo que aceptan los historiadores
 
-Especialistas de todo el espectro, creyentes y escépticos, suelen aceptar una lista breve:
+Especialistas de todo el espectro, creyentes y escépticos, aceptan casi toda una lista breve.
+Las etiquetas muestran con qué firmeza:
 
-- Jesús realmente murió, crucificado.
+- Jesús realmente murió, crucificado. *[consensus]*
 - Muy poco después, sus seguidores tuvieron experiencias que entendieron como encuentros con él,
-  vivo.
-- Eran sinceros. No lo inventaron por ganancia; muchos sufrieron por decirlo.
+  vivo. *[consensus]*
+- Eran sinceros. No lo inventaron por ganancia. *[consensus]*
+- Algunos de ellos murieron después por decirlo. Hechos 12:2 registra la ejecución de Santiago,
+  uno de los Doce, y una tradición antigua dice que Pedro murió en Roma. *[strong majority]*
 - Pablo, que había intentado aplastar al movimiento, cambió de bando porque creyó que Jesús se le
-  apareció.
+  apareció. *[consensus]*
 - La afirmación ya se enseñaba a los pocos años. Pablo cita un resumen que enumera a quienes lo
-  vieron (1 Corintios 15:3–8).
+  vieron (1 Corintios 15:3–8). *[strong majority]*
 
 Esa es la evidencia. La discusión es sobre qué la explica.
 
@@ -70,29 +76,39 @@ Esa es la evidencia. La discusión es sobre qué la explica.
 
 **Robaron el cuerpo, o se equivocaron de tumba.** Posible en principio. Pero un cuerpo
 desaparecido por sí solo produce confusión, no un movimiento. Y no explica las apariciones.
+*[our read]*
 
 **Jesús no murió de verdad.** Los soldados romanos eran profesionales en matar así. Esta
-prácticamente no tiene apoyo entre los especialistas.
+prácticamente no tiene apoyo entre los especialistas. *[rejected]*
 
 **Visiones de duelo.** Esta es la opción escéptica seria. Las personas en duelo a veces sienten a
-sus seres queridos presentes. Dale Allison, un especialista creyente, la toma en serio y la
+sus seres queridos presentes. *[consensus]* Dale Allison, un especialista creyente, la toma en serio y la
 documenta con cuidado. Las preguntas que tiene que responder: ¿por qué grupos, y no solo
 individuos? ¿Por qué un enemigo como Pablo? ¿Y por qué visiones así llevarían a decir
 "resurrección", una palabra que significaba un cuerpo, en lugar de "vimos su espíritu"?
 
-**Resucitó.** Esta es la afirmación misma. Explica bien la evidencia. También requiere creer que
-Dios existe y actúa, que es justo lo que está en cuestión.
+Los escépticos tienen respuesta para cada una. El propio Allison reúne relatos de personas que
+vieron a un difunto en grupo, así que los grupos no descartan las visiones. Bart Ehrman entiende
+la experiencia de Pablo como una visión, y señala que Pablo la pone en la misma lista, con la misma
+palabra, que las demás (1 Corintios 15:5–8). Y Ehrman sostiene que unos seguidores que ya esperaban
+la resurrección del final leerían una visión de Jesús como su primer momento, y la llamarían así.
+Si esas respuestas cubren toda la evidencia es justo la discusión. *[debated]*
+
+**Resucitó.** Esta es la afirmación misma. Explica bien la evidencia. *[our read]* También
+requiere creer que Dios existe y actúa, que es justo lo que está en cuestión.
 
 ## Donde se acaba la historia
 
 Esta es la parte honesta. La historia te puede llevar justo hasta el borde. Puede mostrarte que
 la evidencia es más fuerte y más extraña de lo que quizá te dijeron. Lo que no puede hacer es dar
 el paso final por ti, porque una resurrección no es el tipo de hecho que los historiadores tienen
-herramientas para confirmar. No es una evasiva. Es saber para qué sirve la herramienta.
+herramientas para confirmar. *[strong majority]* No es una evasiva. Es saber para qué sirve la
+herramienta. (Algunos historiadores, entre ellos Michael Licona, sostienen que la historia puede ir
+más lejos. La mayoría no.)
 
-Nuestra lectura, marcada como nuestra: las explicaciones que evitan una resurrección explican
-cada una una parte de la evidencia. La resurrección la explica toda. Tendrás que decidir si eso
-es suficiente.
+Este es nuestro juicio, y no es más que eso: las explicaciones que evitan una resurrección
+explican cada una una parte de la evidencia. La resurrección la explica toda. Tendrás que decidir
+si eso es suficiente. *[our read]*
 
 ## Dónde te deja esto
 

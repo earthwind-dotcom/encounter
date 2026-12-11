@@ -39,10 +39,11 @@ What exactly are we being asked to believe, and on what basis?
 **What we know**
 - Jesus was executed by crucifixion under Pontius Pilate, around 30 CE. *[consensus]*
 - The list Paul quotes in 1 Corinthians 15 is older than the letter. The language of receiving and handing on marks it as inherited material, and most scholars date it to within a few years of the execution. That is remarkably early for an ancient claim. *[strong majority]*
-- Notice what that early list does not contain: no empty tomb, no women. The empty tomb comes to us through the Gospel accounts, which are later. The two strands of evidence are separate, and they are not equally strong. *[consensus that they are separate strands]*
-- Something happened that convinced a scattered, frightened group that Jesus was alive, and convinced them fast enough and hard enough that they reorganised their lives around it and several of them died for it. That the disciples believed this is not seriously disputed. *[consensus]*
+- Notice what that early list does not contain: no empty tomb, no women. The empty tomb comes to us through the Gospel accounts, which are later. The two strands of evidence are separate, and they are not equally strong, though many scholars think "buried, then raised" already assumes an empty tomb. *[strong majority]*
+- Something happened that convinced a scattered, frightened group that Jesus was alive, and convinced them fast enough and hard enough that they reorganised their lives around it. That the disciples believed this is not seriously disputed. *[consensus]*
+- Some of them were later killed for it. Acts 12:2 records the execution of James, one of the Twelve, and early tradition says Peter died in Rome. *[strong majority]*
 - What caused that belief is disputed, and this is where serious people separate. *[debated]*
-- In the Jewish thought of that time, "resurrection" did not mean a ghost, and it did not mean "his memory lives on." It meant bodies, and it was expected at the end of history, for everyone at once. One person raised on their own, in the middle of time, is not what anyone was waiting for. *[strong majority]*
+- In the Jewish thought of that time, "resurrection" did not mean a ghost, and it did not mean "his memory lives on." It meant bodies, and it was expected at the end of history, for everyone at once. One person raised on their own, ahead of everyone, in the middle of time, was not the usual expectation. *[strong majority]* Mark 6:14–16 shows some people could imagine John the Baptist come back from the dead, and N. T. Wright and Dale Allison disagree on how much that matters. *[debated]*
 
 
 :::behind Where the hope of resurrection came from | Daniel 12:2; Ezekiel 37:11–14
@@ -96,12 +97,13 @@ manuscripts lack it. Point out that this is printed in their Bible, not hidden f
 1. *Two separate strands.* The appearances and the empty tomb are different pieces of
    evidence, from different sources, with different strength. The earliest thing we have,
    the list Paul quotes, is all appearances and no tomb. The tomb comes through the Gospel
-   narratives. Keeping them separate is the single most useful habit you can teach tonight.
-   *[consensus that they are distinct strands]*
+   narratives. Keeping them separate is the single most useful habit you can teach tonight,
+   though many scholars think "buried, then raised" already assumes an empty tomb.
+   *[strong majority]*
 
 2. *What is not in dispute.* That Jesus was crucified. That within a very short time his
-   followers were saying publicly that he was alive, in Jerusalem, where the claim could be
-   checked. That they believed it sincerely. Historians across the range grant this.
+   followers were saying publicly that he was alive, in Jerusalem. That they believed it
+   sincerely. Historians across the range grant this.
    *[consensus]*
 
 3. *What "resurrection" meant then.* Not a spirit surviving. Not a comforting memory. Their

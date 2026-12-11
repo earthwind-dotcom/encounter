@@ -36,7 +36,7 @@ lived in a world that ran on something else as much as guilt, and much of the wo
 
 In Jesus' world, your worth wasn't mostly a private feeling. It was public. It was called honor,
 and it came from your family name, your village, your manners and the people who stood with you.
-Shame was the public loss of it.
+Shame was the public loss of it. *[consensus]*
 
 Some honor you were born with: whose son or daughter you were. Some you earned or lost in front of
 others: how you answered a challenge, how you kept your word, who you were seen with. And it was
@@ -44,7 +44,7 @@ shared. If a son disgraced himself, the whole family felt it.
 
 You can still see this in many families today, in Latin America, Africa, the Middle East and Asia.
 "What will people say?" carries real weight. If that sounds familiar, the Gospels may make more
-sense to you than to some scholars.
+sense to you than to some scholars. *[our read]*
 
 ## Meals were a map of who matters
 
@@ -59,7 +59,7 @@ with someone was to share your honor with them. Jesus kept sharing his with peop
 ## Challenge and reply
 
 Public arguments worked like a contest. Someone asked a hard question in front of a crowd, and if
-you couldn't answer well, you lost face. Many of the debates in the Gospels have this shape. When
+you couldn't answer well, you lost face. Many of the debates in the Gospels have this shape. *[strong majority]* When
 Jesus is asked whether to pay taxes to Caesar (Mark 12:13–17), the question is a trap built to
 shame him either way. His answer turns it back, and the crowd is amazed.
 
@@ -76,12 +76,12 @@ In the story of the lost son (Luke 15:11–32), the father runs to meet his son.
 following Kenneth Bailey, point out that an older man running in public would have been
 undignified. Whether or not every village would have seen it that way, the point of the scene is
 clear: the father takes the embarrassment on himself so his son doesn't have to walk the gauntlet
-alone.
+alone. *[debated]*
 
 ## The most shameful death
 
 The Romans used crucifixion to send a message. The victim was stripped, hung beside a road and
-left to be mocked. It was meant to erase a person's name as well as end their life.
+left to be mocked. It was meant to erase a person's name as well as end their life. *[consensus]*
 
 That's why the first Christians had to work so hard to explain it, and why it is so striking that
 they didn't hide it. One early letter says Jesus "endured the cross, scorning its shame" (Hebrews

@@ -38,7 +38,7 @@ That's not how it works, and it's never been how it worked.
 
 The first followers of Jesus followed a person. They'd met him, or met people who'd met him.
 Paul's letters, the earliest Christian writings, weren't written until about twenty years
-after the crucifixion. The Gospels came later. The New Testament as a collection took shape
+after the crucifixion. *[consensus]* The Gospels came later. The New Testament as a collection took shape
 over the next few centuries.
 
 For those first decades, people weren't following a book. They were following Jesus, and the
@@ -62,7 +62,7 @@ Taking the Bible seriously means reading each part as the kind of writing it is.
 poems. Proverbs are proverbs, not promises. Parables are true without being events. Genesis 1
 is a carefully built, rhythmic account of who made the world and why, written in the cosmology
 of its world. Revelation is coded resistance
-literature written to persecuted churches, not a newspaper from the future.
+literature written to persecuted churches, not a newspaper from the future. *[strong majority]*
 
 "Literal" often just means "flat," and flat readings miss what the writers were actually
 doing. It's possible to take the Bible more seriously, not less, by refusing to flatten it.
@@ -72,7 +72,7 @@ doing. It's possible to take the Bible more seriously, not less, by refusing to 
 Some Christians hold that the Bible is without error in everything it affirms. Others hold that
 God speaks through fully human writers, with their languages, cultures, and limits, the same
 way God came to us in Jesus, fully human. Both views are held by people who love Jesus and
-read the Bible carefully. You don't have to decide between them today.
+read the Bible carefully. You don't have to decide between them today. *[debated]*
 
 ## Where this leaves you
 

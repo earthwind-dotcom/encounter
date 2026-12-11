@@ -36,7 +36,8 @@ Así que hablemos claro.
 
 ## Sí, hay diferencias reales
 
-Algunos ejemplos que puedes revisar tú mismo:
+Algunos ejemplos que puedes revisar tú mismo. Nadie discute que los textos dicen esto.
+*[consensus]*
 
 - **Cómo murió Judas.** Mateo dice que se ahorcó (Mateo 27:5). Hechos dice que cayó y su cuerpo
   reventó (Hechos 1:18).
@@ -48,25 +49,26 @@ Algunos ejemplos que puedes revisar tú mismo:
   vuelve a contar en 1 Crónicas 21:1, es Satanás.
 
 Se han propuesto maneras de reconciliar algunas. Algunas funcionan. Otras son forzadas. Está bien
-decirlo.
+decirlo. *[debated]*
 
 ## Las dejaron a propósito
 
 Esto es lo que vale la pena notar. Hacia el año 170, un cristiano llamado Taciano mezcló los
 cuatro Evangelios en una sola historia sin diferencias. Fue popular un tiempo. La iglesia en
 conjunto tomó otro camino: conservó cuatro Evangelios separados, con todo y diferencias, lado a
-lado.
+lado. *[consensus]*
 
 Lo mismo pasa en el Antiguo Testamento. Crónicas vuelve a contar Samuel y Reyes, y cambia cosas.
 Génesis pone dos relatos de la creación uno junto al otro (Génesis 1 y Génesis 2) que cuentan la
-historia desde ángulos distintos. Rut y Jonás le responden a otros libros sobre los extranjeros.
+historia desde ángulos distintos. Rut y Jonás le responden a otros libros sobre los extranjeros,
+aunque los especialistas discuten qué tan deliberado es eso. *[debated]*
 Nadie escondió nada de esto. Todo quedó a la vista.
 
 ## ¿Qué tipo de libro hace eso?
 
 No un documento legal. No un libro de texto de ciencia. Una biblioteca, escrita por muchas personas
 a lo largo de unos mil años, donde distintos testigos cuentan la historia a su manera para su
-público. Los biógrafos antiguos comprimían hechos, los movían y los enmarcaban para decir algo. Los
+público. Los biógrafos antiguos comprimían hechos, los movían y los enmarcaban para decir algo. *[strong majority]* Los
 lectores modernos le llaman contradicción. Los lectores antiguos le llamaban contar bien la
 historia.
 
@@ -77,9 +79,9 @@ autores?".
 ## Por qué esto no hunde la fe
 
 Los cristianos no creen primero en la Biblia y después en Jesús. Los primeros cristianos siguieron
-a Jesús durante décadas antes de que se escribiera el Nuevo Testamento. La Biblia es un testigo
+a Jesús durante décadas antes de que se escribiera el Nuevo Testamento. *[consensus]* La Biblia es un testigo
 que apunta a él. Martín Lutero comparó la Biblia con el pesebre donde pusieron a Cristo: madera
-tosca y pañales, sosteniendo algo mucho más valioso que ellos. Un pesebre puede tener rayones.
+tosca y pañales, sosteniendo algo mucho más valioso que ellos. Un pesebre puede tener rayones. *[our read]*
 
 Si tu fe estaba construida sobre "cada palabra debe cuadrar perfectamente", una contradicción real
 se siente como un terremoto. Si está construida sobre una persona a la que los testigos señalan,

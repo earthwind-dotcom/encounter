@@ -41,11 +41,11 @@ A los cristianos les molestó mucho antes que a ti. Estas son las opciones hones
 Son relatos de guerra antiguos. En todo el antiguo Cercano Oriente, los reyes escribían informes de
 victoria con un lenguaje absoluto: "los destruimos por completo", "no sobrevivió ninguno". Los
 especialistas que los comparan encuentran que era una convención, como un aficionado que dice que
-su equipo "aniquiló" al otro.
+su equipo "aniquiló" al otro. *[strong majority]*
 
 La Biblia muestra señales de lo mismo. Josué dice que la tierra fue conquistada por completo. El
 libro siguiente, Jueces, empieza enumerando todos los pueblos que seguían ahí (Jueces 1). Y la
-arqueología no muestra una sola conquista arrolladora. Eso no hace menos inquietante el lenguaje,
+arqueología no muestra una sola conquista arrolladora. *[strong majority]* Eso no hace menos inquietante el lenguaje,
 pero sí significa que quizá lo estás leyendo más literalmente que su primer público.
 
 ## Fíjate dónde la Biblia responde
@@ -57,7 +57,7 @@ El Antiguo Testamento no es una sola voz. Es una conversación, y a veces una di
 - **Jonás** es la historia de un profeta furioso porque Dios tuvo misericordia del enemigo más
   brutal de Israel, Nínive. El libro termina con Dios preguntándole a Jonás: ¿no debería importarme
   esa gran ciudad?
-- Los profetas condenan una y otra vez la violencia hecha en nombre de Dios.
+- Los profetas condenan una y otra vez la violencia hecha en nombre de Dios. *[our read]*
 
 La Biblia no esconde sus textos más duros. Tampoco les deja la última palabra.
 
@@ -70,8 +70,8 @@ amaran a sus enemigos. Murió perdonando a quienes lo mataban.
 
 Los cristianos no coinciden en cómo encajar exactamente todo esto. Algunos defienden los textos de
 conquista como justicia en un mundo brutal. Otros los ven como la comprensión parcial y humana que
-Israel tenía de Dios, que Jesús corrige. Lo que comparten es esto: la imagen completa de Dios no
-está en Josué. Está en Jesús.
+Israel tenía de Dios, que Jesús corrige. *[debated]* Lo que comparten es esto: la imagen completa de Dios no
+está en Josué. Está en Jesús. *[our read]*
 
 ## Dónde te deja esto
 

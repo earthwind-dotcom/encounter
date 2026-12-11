@@ -42,12 +42,12 @@ other way.
 
 **The dates.** Most scholars date Mark to around 70, Matthew and Luke to the 80s, and John
 to the 90s. Jesus died around 30. So you're looking at a gap of roughly forty to seventy
-years.
+years. *[strong majority]*
 
 **The names.** None of the four Gospels names its author in the text. The titles we know
 ("According to Mark," and so on) are firmly attested by around 180, when Irenaeus, a bishop
-in what's now France, lists all four. Whether those names reflect real memory of who was
-behind each book is a genuine argument among serious scholars.
+in what's now France, lists all four. *[consensus]* Whether those names reflect real memory of who was
+behind each book is a genuine argument among serious scholars. *[debated]*
 
 **They're shaped.** Each Gospel writer arranged and framed his material to make a point. John
 says so outright: "these are written so that you may come to believe" (John 20:31). Luke
@@ -60,27 +60,28 @@ news.
 your family. People who were there are still telling the story. Paul, writing in the 50s,
 says he personally met Peter and James (Galatians 1:18–19), and that most of a group of five
 hundred people who said they'd seen the risen Jesus were still alive (1 Corinthians 15:6). In
-other words: go and ask them.
+other words: go and ask them. *[our read]*
 
 **It's early by ancient standards.** Our main surviving biographies of Alexander the Great
 were written by Plutarch and Arrian, roughly four hundred years after he died. Historians
-still use them. A forty-year gap is close.
+still use them. A forty-year gap is close. *[our read: the dates are not in dispute; the comparison is ours]*
 
 **There's older material underneath.** In 1 Corinthians 15:3–7, Paul quotes a summary he says
 he "received": Christ died, was buried, was raised, and appeared to Peter, then the Twelve,
-then others. Most scholars think that formula was fixed within a few years of the events.
-Matthew and Luke also used earlier written sources, including Mark.
+then others. Most scholars think that formula was fixed within a few years of the events. *[strong majority]*
+Matthew and Luke also used earlier written sources, including Mark. *[strong majority]*
 
 **"Shaped" isn't "made up."** Every history ever written is shaped for a purpose. The Gospels
 look like ancient biographies, the kind of writing that tried to capture who someone really
 was, often by arranging sayings and events for effect. That's a different thing from fiction.
+*[strong majority]*
 
 ## Where the real argument is
 
 The live debate isn't "are the Gospels reliable, yes or no." It's how memory works. One side,
 represented well by Richard Bauckham, argues the Gospels stay close to named eyewitnesses. The
 other, represented well by Bart Ehrman, argues that memories shift every time a story is
-retold, so the Gospels preserve the gist more than the details. Both are worth reading. Both
+retold, so the Gospels preserve the gist more than the details. *[debated]* Both are worth reading. Both
 agree you're looking at memories of a real person, told by people who thought he was
 extraordinary.
 

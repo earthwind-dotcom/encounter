@@ -36,7 +36,8 @@ So let's be straight about it.
 
 ## Yes, there are real differences
 
-A few examples you can check yourself:
+A few examples you can check yourself. Nobody disputes that the texts say these things.
+*[consensus]*
 
 - **How Judas died.** Matthew says he hanged himself (Matthew 27:5). Acts says he fell and his
   body burst open (Acts 1:18).
@@ -48,26 +49,26 @@ A few examples you can check yourself:
   1 Chronicles 21:1, it's Satan.
 
 People have proposed ways to reconcile some of these. Some of those proposals work. Some are
-a stretch. It's fine to say so.
+a stretch. It's fine to say so. *[debated]*
 
 ## They kept them on purpose
 
 Here's what's worth noticing. Around the year 170, a Christian named Tatian blended the four
 Gospels into one smooth story with the differences ironed out. It was popular for a while. The
 church as a whole went the other way: it kept four separate Gospels, differences and all, side
-by side.
+by side. *[consensus]*
 
 The same thing happens in the Old Testament. Chronicles retells Samuel and Kings, and changes
 things. Genesis puts two creation accounts next to each other (Genesis 1 and Genesis 2) that
 tell the story from different angles. Ruth and Jonah push back against other books about
-foreigners. Nobody hid any of this. It was all left in plain sight.
+foreigners, though scholars argue over how deliberate that is. *[debated]* Nobody hid any of this. It was all left in plain sight.
 
 ## What kind of book does that?
 
 Not a legal document. Not a science textbook. A library, written by many people over about a
 thousand years, where different witnesses tell the story their own way for their own
 audience. Ancient biographers regularly compressed events, moved them around, and framed them
-to make a point. Modern readers call that a contradiction. Ancient readers called it telling
+to make a point. *[strong majority]* Modern readers call that a contradiction. Ancient readers called it telling
 the story well.
 
 That doesn't make every difference comfortable. It does mean the question "is the Bible
@@ -77,10 +78,10 @@ writers trying to show me?"
 ## Why this doesn't sink faith
 
 Christians don't believe in the Bible first and Jesus second. The first Christians followed
-Jesus for decades before the New Testament was even written. The Bible is a witness pointing
+Jesus for decades before the New Testament was even written. *[consensus]* The Bible is a witness pointing
 to him. Martin Luther compared the Bible to the manger Christ was laid in: rough wood and
 swaddling cloths, holding something far more precious than itself. A manger can have
-scratches on it.
+scratches on it. *[our read]*
 
 If your faith was built on "every word must line up perfectly," a real contradiction feels
 like an earthquake. If it's built on a person the witnesses point to, you can read the
