@@ -25,6 +25,9 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' 
                 {m.lessons.map((l, i) => {
                   const isNext = l.id === nextId;
                   const lastOverall = mi === modules.length - 1 && i === m.lessons.length - 1;
+                  // Tips near either end of the track open inward, so they never push the page sideways.
+                  const tipAt =
+                    mi === modules.length - 1 && i >= m.lessons.length - 2 ? 'right-0' : mi === 0 && i < 2 ? 'left-0' : 'left-1/2 -translate-x-1/2';
                   return (
                     <li key={l.id} className="relative flex flex-1 items-center">
                       <Link
@@ -47,7 +50,7 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' 
                             <LockKeyhole size={9} strokeWidth={2.5} />
                           </span>
                         )}
-                        <span role="tooltip" className="journey-tip sans pointer-events-none invisible absolute max-md:hidden group-hover:visible group-focus-visible:visible bottom-[calc(100%+10px)] left-1/2 w-max max-w-[220px] -translate-x-1/2 rounded-control bg-[var(--ink)] px-3 py-2 text-center text-micro font-medium leading-snug text-[var(--paper)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                        <span role="tooltip" className={`journey-tip sans pointer-events-none invisible absolute max-md:hidden group-hover:visible group-focus-visible:visible bottom-[calc(100%+10px)] ${tipAt} w-max max-w-[220px] rounded-control bg-[var(--ink)] px-3 py-2 text-center text-micro font-medium leading-snug text-[var(--paper)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100`}>
                           {l.title}
                           {l.locked && lockedLabel && <span className="block text-micro font-normal opacity-75">{lockedLabel}</span>}
                         </span>

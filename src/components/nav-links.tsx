@@ -2,28 +2,24 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { isCurrentPath } from '@/lib/nav-path';
 
-export const isCurrent = (path: string, href: string) => path === href || path.startsWith(href + '/');
+export const isCurrent = isCurrentPath;
 
 /**
- * The main sections as pills; the one you're in sits on a raised glass chip. A link marked
- * `wideOnly` waits for an xl screen, where the bar has room for it (the phone menu, the
- * palette and the footer always have it).
+ * The main sections as pills; the one you're in sits on a raised glass chip. `match` widens what
+ * counts as "in this section" (Bible covers the word families as well as the reader).
  */
-export function NavLinks({ links }: { links: { href: string; label: string; wideOnly?: boolean }[] }) {
+export function NavLinks({ links }: { links: { href: string; label: string; match?: string[] }[] }) {
   const path = usePathname();
   return links.map((l) => {
-    const current = isCurrent(path, l.href);
+    const current = (l.match ?? [l.href]).some((h) => isCurrent(path, h));
     return (
       <Link
         key={l.href}
         href={l.href}
         aria-current={current ? 'page' : undefined}
-        className={`sans whitespace-nowrap rounded-full ${l.wideOnly && !current ? 'hidden xl:block' : ''} px-3 py-1.5 text-small font-medium transition-colors ${
-          current
-            ? 'bg-[var(--glass-strong)] text-[var(--ink)] shadow-[var(--shadow-glass)]'
-            : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
-        }`}
+        className={`nav-pill sans whitespace-nowrap rounded-full px-3 py-1.5 text-small font-medium ${current ? 'nav-pill-on' : ''}`}
       >
         {l.label}
       </Link>

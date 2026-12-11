@@ -3,35 +3,35 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Languages, LayoutDashboard, LogOut, NotebookPen, Settings } from 'lucide-react';
+import { LayoutDashboard, LogOut, MessageCircle, NotebookPen, Settings } from 'lucide-react';
 import { signOut } from '@/app/actions';
 
 export interface AccountMenuItem {
   href: string;
   label: string;
-  icon: 'notebook' | 'words' | 'desk' | 'settings';
+  icon: 'notebook' | 'desk' | 'settings' | 'talk';
 }
 
 const ICONS = {
   notebook: NotebookPen,
-  words: Languages,
   desk: LayoutDashboard,
   settings: Settings,
+  talk: MessageCircle,
 };
 
 /** Initials in the ember disc. */
-export function Initials({ name }: { name: string }) {
+export function Initials({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
   const letters = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || '·';
   return (
-    <span aria-hidden="true" className="sans grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#a9532b] to-[#6e3018] text-micro font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)]">
+    <span aria-hidden="true" className={`sans grid place-items-center rounded-full bg-gradient-to-br from-[#a9532b] to-[#6e3018] font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)] ${size === 'sm' ? 'h-[22px] w-[22px] text-[10px]' : 'h-8 w-8 text-micro'}`}>
       {letters}
     </span>
   );
 }
 
 /**
- * The member's own menu behind their initials: notebook, word study, the facilitator desk (by
- * role), settings and sign out. A menu button: Enter, Space or the arrow keys open it on the first
+ * The member's own menu behind their initials: account, notebook, the facilitator desk (by
+ * role), Talk to someone and sign out. A menu button: Enter, Space or the arrow keys open it on the first
  * (or last) item, arrows and Home/End move, Escape closes and returns focus, Tab closes.
  */
 export function AccountMenu({ name, email, items, label, signOutLabel }: { name: string; email: string; items: AccountMenuItem[]; label: string; signOutLabel: string }) {

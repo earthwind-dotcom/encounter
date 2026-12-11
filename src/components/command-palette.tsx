@@ -139,8 +139,8 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
 
   return (
     <>
-      {/* On phones search lives in the menu, so the header keeps room for the sign-up button. */}
-      <button type="button" onClick={open} className="icon-btn !hidden sm:!inline-grid lg:!hidden" aria-label={c('search')}>
+      {/* Phones and tablets: a round search button in the slim top bar. */}
+      <button type="button" onClick={open} className="icon-btn !h-11 !w-11 lg:!hidden" aria-label={c('search')}>
         <Search size={18} />
       </button>
       <button
