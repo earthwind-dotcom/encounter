@@ -194,4 +194,40 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
         CHECK (stage IN ('curious', 'exploring', 'ready', 'following', 'not_for_me', 'taking_space'));
     `,
   },
+  {
+    id: 12,
+    name: 'groups for the pilot: schedule, skipped weeks, co-leaders and attendance',
+    sql: `
+      -- The meeting day (0 = Sunday), time ('19:00') and place. starts_on (migration 4) is the first date.
+      ALTER TABLE cohorts ADD COLUMN IF NOT EXISTS meets_weekday smallint CHECK (meets_weekday BETWEEN 0 AND 6);
+      ALTER TABLE cohorts ADD COLUMN IF NOT EXISTS meets_at text;
+      ALTER TABLE cohorts ADD COLUMN IF NOT EXISTS place text;
+      -- A week the group doesn't meet. Every later session moves on by a week.
+      CREATE TABLE IF NOT EXISTS cohort_skips (
+        cohort_id integer NOT NULL REFERENCES cohorts(id) ON DELETE CASCADE,
+        skip_on   date NOT NULL,
+        PRIMARY KEY (cohort_id, skip_on)
+      );
+      -- Co-leaders: existing accounts the leader adds. They see what the leader sees, nothing more.
+      CREATE TABLE IF NOT EXISTS cohort_leaders (
+        cohort_id integer NOT NULL REFERENCES cohorts(id) ON DELETE CASCADE,
+        user_id   integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        added_by  integer REFERENCES users(id) ON DELETE SET NULL,
+        added_at  timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (cohort_id, user_id)
+      );
+      CREATE INDEX IF NOT EXISTS cohort_leaders_user_idx ON cohort_leaders(user_id);
+      -- Who came to each meeting, ticked by a leader. Seen by the group's leaders only: never by
+      -- members, never by another group. One row per member per session the group met for.
+      CREATE TABLE IF NOT EXISTS cohort_attendance (
+        cohort_id   integer NOT NULL REFERENCES cohorts(id) ON DELETE CASCADE,
+        session_n   integer NOT NULL,
+        user_id     integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        present     boolean NOT NULL,
+        recorded_by integer REFERENCES users(id) ON DELETE SET NULL,
+        recorded_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (cohort_id, session_n, user_id)
+      );
+    `,
+  },
 ];
