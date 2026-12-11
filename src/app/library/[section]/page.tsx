@@ -66,6 +66,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[var(--faint)]">
                   <span className="mono text-micro">{a.ref}</span>
                   {!user && <><span aria-hidden="true">·</span><FreeAccountTag lang={lang} /></>}
+                  {lang !== 'en' && !a.langs.includes(lang) && <span className="pill !px-2 !py-[.2rem]">{t('inEnglish', lang)}</span>}
                 </span>
                 <span className="mt-1.5 line-clamp-2 block text-ui leading-normal text-[var(--ink-soft)]">{libraryExcerpt(a, lang)}</span>
               </span>

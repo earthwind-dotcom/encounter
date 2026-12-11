@@ -25,8 +25,8 @@ reading:
   - "Eric A. Seibert, *Disturbing Divine Behavior* (Fortress, 2009)."
 related:
   - { href: "/library/provenance/ruth", label: "Provenance: El canon discutiendo consigo mismo" }
-  - { href: "/library/reflections/moabite", label: "Reflection: Una moabita en el árbol genealógico" }
-  - { href: "/library/reflections/verse-bent", label: "Reflection: El versículo que torcieron" }
+  - { href: "/library/reflections/moabite", label: "Reflexión: Una moabita en el árbol genealógico" }
+  - { href: "/library/reflections/verse-bent", label: "Reflexión: El versículo que torcieron" }
   - { href: "/questions/contradictions", label: "¿No está la Biblia llena de contradicciones?" }
 sessions: [2]
 ---

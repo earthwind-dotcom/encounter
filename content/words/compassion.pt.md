@@ -67,7 +67,7 @@ O Antigo Testamento tem sua própria palavra de entranhas e corpo. O verbo hebra
 bíblica é imaginada como o amor que uma mãe sente pelo filho que carregou. *[strong majority: a raiz em comum é certa; o quanto a imagem do ventre colore cada uso é discutido]* Isaías coloca isso em palavras:
 
 > "Pode uma mulher esquecer-se do filho que ainda mama, e não ter compaixão do filho do seu ventre?
-> Ainda que ela se esqueça, eu não me esquecerei de você!" (Isaías 49:15)
+> Ainda que ela se esqueça, eu não me esquecerei de você!" (Isaías 49:15; tradução de trabalho)
 
 ## Cuidado com
 

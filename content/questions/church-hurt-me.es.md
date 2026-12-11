@@ -21,7 +21,7 @@ reading:
   - "Tom Holland, *Dominio* (Dominion, Basic Books, 2019). La mirada de un historiador a la influencia profunda y ambigua del cristianismo en Occidente."
 related:
   - { href: "/course/13", label: "Sesión 13: La iglesia, ¿para qué, con este historial?" }
-  - { href: "/library/reflections/church-shape", label: "Reflection: Cuando la iglesia cambió de forma" }
+  - { href: "/library/reflections/church-shape", label: "Reflexión: Cuando la iglesia cambió de forma" }
   - { href: "/talk", label: "Habla con alguien" }
 sessions: [13]
 ---

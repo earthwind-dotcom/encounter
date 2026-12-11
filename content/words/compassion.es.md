@@ -69,7 +69,7 @@ compasión, *racham*, viene de la misma raíz que el sustantivo para vientre mat
 que la compasión bíblica se imagina como el amor que una madre siente por el hijo que llevó dentro. *[strong majority: la raíz compartida es segura; cuánto colorea la imagen del vientre cada uso se discute]* Isaías lo pone en palabras:
 
 > "¿Puede una mujer olvidar a su niño de pecho, y dejar de compadecerse del hijo de su vientre?
-> Aunque ella lo olvidara, ¡yo no te olvidaré!" (Isaías 49:15)
+> Aunque ella lo olvidara, ¡yo no te olvidaré!" (Isaías 49:15; traducción de trabajo)
 
 ## Cuidado con
 

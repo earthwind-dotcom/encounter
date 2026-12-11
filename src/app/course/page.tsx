@@ -82,7 +82,7 @@ export default async function CoursePage() {
           {user && (
             <p className="sans m-0 flex items-center gap-4 text-micro text-[var(--faint)]">
               <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[var(--ok)]" /> {pick({ en: 'Done', es: 'Hecha', pt: 'Feita' }, lang)}</span>
-              <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" /> {pick({ en: 'Up next', es: 'Sigue', pt: 'A seguir' }, lang)}</span>
+              <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" /> {pick({ en: 'Up next', es: 'Lo siguiente', pt: 'A seguir' }, lang)}</span>
             </p>
           )}
         </div>

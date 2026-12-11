@@ -128,7 +128,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
             </section>
           )}
 
-          <nav aria-label={pick({ en: 'Keep going', es: 'Sigue', pt: 'Continue' }, lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
+          <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
             <div className="space-y-5">
               {next && next.slug !== slug && (
                 <Link href={`/study/families/${next.slug}`} className="group block text-[var(--ink)]">

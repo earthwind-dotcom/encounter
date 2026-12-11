@@ -25,7 +25,7 @@ reading:
   - "Craig S. Keener, *Christobiography: Memory, History, and the Reliability of the Gospels* (Eerdmans, 2019)."
 related:
   - { href: "/library/provenance/gospels", label: "Provenance: ¿Quién escribió los Evangelios?" }
-  - { href: "/library/reflections/luke-checked", label: "Reflection: Lucas investigó" }
+  - { href: "/library/reflections/luke-checked", label: "Reflexión: Lucas investigó" }
   - { href: "/course/1", label: "Sesión 1: ¿De dónde salieron estos documentos?" }
 sessions: [1]
 ---

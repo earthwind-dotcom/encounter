@@ -1,7 +1,33 @@
 export const LANGS = ['en', 'es', 'pt'] as const;
 export type Lang = (typeof LANGS)[number];
 export const LANG_COOKIE = 'enc_lang';
+export const LANG_COOKIE_OPTIONS = { path: '/', maxAge: 365 * 86_400, sameSite: 'lax' } as const;
+
+/**
+ * At sign-in, the language to put back in the cookie: the account's saved one, but only when this
+ * browser has made no choice of its own (the cookie is the explicit current choice). F86, F94.
+ */
+export const langToRestore = (cookie: string | undefined, saved: unknown): Lang | null => (isLang(cookie) || !isLang(saved) ? null : saved);
 export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS as readonly string[]).includes(v);
+
+/**
+ * The BCP 47 tag for <html lang>. The Spanish is written for Mexico and the Portuguese for Brazil,
+ * and a plain "pt" can make iOS and VoiceOver pick a European voice (F85).
+ */
+export const HTML_LANG: Record<Lang, string> = { en: 'en', es: 'es-MX', pt: 'pt-BR' };
+
+/** Portuguese is labelled partial until a named native reviewer signs it off (decision P11). */
+export const PARTIAL_LANGS: readonly Lang[] = ['pt'];
+
+/** The reader's language from a cookie value and an Accept-Language header: the choice, else the browser's, else English. */
+export function langFrom(cookie: string | undefined, acceptLanguage: string | null): Lang {
+  if (isLang(cookie)) return cookie;
+  for (const part of (acceptLanguage ?? '').split(',')) {
+    const code = part.trim().slice(0, 2).toLowerCase();
+    if (isLang(code)) return code;
+  }
+  return 'en';
+}
 
 /** Pick from a localized record, falling back to English. */
 export const pick = (rec: Partial<Record<Lang, string>> | undefined, lang: Lang) => rec?.[lang] ?? rec?.en ?? '';
@@ -19,7 +45,7 @@ const dict = {
   },
   navHome: { en: 'Home', es: 'Inicio', pt: 'Início' },
   accountSettings: { en: 'Account settings', es: 'Ajustes de la cuenta', pt: 'Ajustes da conta' },
-  yours: { en: 'Yours', es: 'Lo tuyo', pt: 'Seu espaço' },
+  yours: { en: 'Yours', es: 'Tu espacio', pt: 'Seu espaço' },
   accountMenu: { en: 'Your menu', es: 'Tu menú', pt: 'Seu menu' },
   navQuestions: { en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' },
   navCourse: { en: 'The Course', es: 'El curso', pt: 'O curso' },
@@ -45,6 +71,14 @@ const dict = {
     en: '',
     es: 'Esta pieza aún no está traducida. El texto que sigue está en inglés.',
     pt: 'Esta peça ainda não foi traduzida. O texto a seguir está em inglês.',
+  },
+  // A badge on an item whose text is still English only.
+  inEnglish: { en: '', es: 'En inglés', pt: 'Em inglês' },
+  partial: { en: 'partial', es: 'parcial', pt: 'parcial' },
+  partialNote: {
+    en: 'Portuguese (partial): much of the site is still in English.',
+    es: 'Portugués (parcial): buena parte del sitio sigue en inglés.',
+    pt: 'Português (parcial): boa parte do site ainda está em inglês.',
   },
   markDone: { en: 'Mark as done', es: 'Marcar como hecho', pt: 'Marcar como feito' },
   done: { en: 'Done', es: 'Hecho', pt: 'Feito' },
@@ -74,10 +108,10 @@ const dict = {
   saving: { en: 'Saving', es: 'Guardando', pt: 'Salvando' },
   saveError: { en: 'Not saved. Check your connection.', es: 'No se guardó. Revisa tu conexión.', pt: 'Não foi salvo. Verifique sua conexão.' },
   shortAnswer: { en: 'The short answer', es: 'La respuesta corta', pt: 'A resposta curta' },
-  standing: { en: 'Where the evidence stands', es: 'Dónde está la evidencia', pt: 'Onde está a evidência' },
+  standing: { en: 'Where the evidence stands', es: 'Qué tan sólida es la evidencia', pt: 'O que as evidências mostram' },
   furtherReading: { en: 'Further reading', es: 'Para leer más', pt: 'Para ler mais' },
-  related: { en: 'Keep going', es: 'Sigue', pt: 'Continue' },
-  desk: { en: 'Facilitator desk', es: 'Mesa de facilitadores', pt: 'Mesa dos facilitadores' },
+  related: { en: 'Keep going', es: 'Para seguir leyendo', pt: 'Continue' },
+  desk: { en: 'Facilitator desk', es: 'Panel del facilitador', pt: 'Painel do facilitador' },
   wordStudy: { en: 'Word study', es: 'Estudio de palabras', pt: 'Estudo de palavras' },
   notebook: { en: 'Your notebook', es: 'Tu cuaderno', pt: 'Seu caderno' },
   session: { en: 'Session', es: 'Sesión', pt: 'Sessão' },
@@ -89,6 +123,28 @@ const dict = {
 } satisfies Record<string, Record<Lang, string>>;
 
 export type Key = keyof typeof dict;
+
+/** The study course's language line on a Spanish or Portuguese page: "5 de 19 lecciones…" (F76, F172). */
+export function studyCoverage(translated: number, total: number, lang: Lang): string {
+  if (lang === 'en') return '';
+  return {
+    es: `${translated} de ${total} lecciones ya están en español; las demás siguen en inglés por ahora, con el título y la interfaz en español. Las marcamos con EN.`,
+    pt: `${translated} de ${total} lições já estão em português; as demais ainda estão em inglês, com o título e a interface em português. Elas estão marcadas com EN.`,
+  }[lang];
+}
+
+/**
+ * The line under the passage reader on a course session. The reader shows the English World
+ * English Bible; the guide quotes the passage in the reader's language only when the session is
+ * translated, and those quotes are our own working translations (decision P5). An untranslated
+ * session makes no claim about the guide (F81, F89).
+ */
+export function passageNote(lang: Lang, translated: boolean): string | undefined {
+  if (lang === 'en') return undefined;
+  const base = { es: 'Texto en inglés (World English Bible, dominio público).', pt: 'Texto em inglês (World English Bible, domínio público).' }[lang];
+  if (!translated) return base;
+  return `${base} ${{ es: 'La guía cita el pasaje en español, en una traducción de trabajo.', pt: 'O guia cita a passagem em português, numa tradução de trabalho.' }[lang]}`;
+}
 export const t = (key: Key, lang: Lang) => dict[key][lang] || dict[key].en;
 
 /** The five confidence labels, and only five. Defined in About → How the work is done. */

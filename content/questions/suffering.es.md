@@ -19,8 +19,8 @@ reading:
   - "C. S. Lewis, *Una pena en observación* (A Grief Observed, 1961). Escrito tras la muerte de su esposa. Crudo, no teórico."
   - "Kate Bowler, *Everything Happens for a Reason: And Other Lies I've Loved* (Random House, 2018)."
 related:
-  - { href: "/library/reflections/psalm88", label: "Reflection: El salmo que termina en la oscuridad" }
-  - { href: "/library/reflections/rule-breaks", label: "Reflection: Cuando la regla se rompe (Job 21)" }
+  - { href: "/library/reflections/psalm88", label: "Reflexión: El salmo que termina en la oscuridad" }
+  - { href: "/library/reflections/rule-breaks", label: "Reflexión: Cuando la regla se rompe (Job 21)" }
   - { href: "/library/provenance/wisdom", label: "Provenance: Cuando la regla se rompe" }
 sessions: [8, 12]
 ---

@@ -77,9 +77,9 @@ iglesia se reúne (1 Corintios 11:5).
 
 Luego está 1 Timoteo 2:
 
-> "La mujer debe aprender con serenidad, con toda sumisión. No permito que la mujer enseñe al
-> hombre y ejerza autoridad sobre él; debe mantenerse ecuánime. Porque primero fue formado Adán,
-> y Eva después" (1 Timoteo 2:11–13).
+> "Que la mujer aprenda en quietud, con toda sujeción. No le permito a la mujer enseñar ni
+> ejercer autoridad sobre el hombre; que esté en quietud. Porque Adán fue formado primero, y
+> después Eva" (1 Timoteo 2:11–13; traducción de trabajo).
 
 También está 1 Corintios 14:34–35, que dice que las mujeres guarden silencio en las iglesias. Los
 cristianos leen estos versículos de dos maneras principales, y vale la pena escuchar las dos en
@@ -112,8 +112,8 @@ de ambos tipos.
 
 Concluya lo que concluya alguien sobre quién debe dirigir una iglesia, la Biblia es clara en
 esto: mujeres y hombres por igual están hechos a imagen de Dios (Génesis 1:27), y "ya no hay ...
-hombre ni mujer, sino que todos ustedes son uno solo en Cristo Jesús" (Gálatas 3:28). Tu valor no
+hombre ni mujer, porque todos ustedes son uno en Cristo Jesús" (Gálatas 3:28; traducción de trabajo). Tu valor no
 está en discusión.
 
-Si quieres ver por ti mismo cómo trató Jesús a las mujeres, lee Juan 20:1–18 despacio. Fíjate
+Si quieres ver por tu cuenta cómo trató Jesús a las mujeres, lee Juan 20:1–18 despacio. Fíjate
 quién se queda en la tumba, a quién le habla Jesús primero, y a quién envía con la noticia.

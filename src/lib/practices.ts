@@ -27,6 +27,25 @@ export const PRACTICE_KINDS = {
 } as const;
 export type PracticeKind = keyof typeof PRACTICE_KINDS;
 
+/**
+ * The five section headings. The files keep the English ones as structural keys (tests and the
+ * card shape rely on them); a translated practice shows them in its own language. ES and PT
+ * wording: decisions F71/F80. PT is held for a native reviewer.
+ */
+export const PRACTICE_HEADINGS: Record<string, Record<Exclude<Lang, 'en'>, string>> = {
+  'What it is': { es: 'Qué es', pt: 'O que é' },
+  'Why people do this': { es: 'Por qué se hace', pt: 'Por que as pessoas fazem isso' },
+  'How to do it': { es: 'Cómo hacerlo', pt: 'Como fazer' },
+  'If it goes badly': { es: 'Si sale mal', pt: 'Se der errado' },
+  'Where this leaves you': { es: '¿Y ahora qué?', pt: 'Onde isso deixa você' },
+};
+
+/** Swaps the English structural headings for the reader's language. English passes through. */
+export function localizeHeadings(body: string, lang: Lang): string {
+  if (lang === 'en') return body;
+  return body.replace(/^## (.+?)\s*$/gm, (line, h: string) => (PRACTICE_HEADINGS[h] ? `## ${PRACTICE_HEADINGS[h][lang]}` : line));
+}
+
 export interface Practice {
   slug: string;
   order: number;
@@ -56,7 +75,7 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Prac
     passage: String(data.passage ?? ''),
     sources: (data.sources ?? []) as string[],
     related: (data.related ?? []) as { href: string; label: string }[],
-    body: content.trim(),
+    body: localizeHeadings(content.trim(), lang),
     lang,
     translated,
   };

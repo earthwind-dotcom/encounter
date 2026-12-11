@@ -53,8 +53,8 @@ negaban a adorar a nadie más, a veces a costa de su vida.
 
 Y aun así, a unos veinte años de la muerte de Jesús, Pablo, un judío estricto, escribió esto:
 
-> "para nosotros no hay más que un solo Dios, el Padre, de quien todo procede... y no hay más que
-> un solo Señor, es decir, Jesucristo, por quien todo existe" (1 Corintios 8:6).
+> "para nosotros hay un solo Dios, el Padre, de quien vienen todas las cosas... y un solo Señor,
+> Jesucristo, por medio de quien vienen todas las cosas" (1 Corintios 8:6; traducción de trabajo).
 
 Tomó el "un solo Dios" y el "un solo Señor" del Shemá y colocó a Jesús dentro. En Filipenses 2,
 probablemente citando un himno aún más antiguo, aplica a Jesús una línea de Isaías que se decía

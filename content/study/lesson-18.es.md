@@ -64,14 +64,14 @@ oración que hace "desde el vientre del pez" (2:1).
 **Versos en pares.** Escucha los ecos:
 
 > Por mi angustia clamé al SEÑOR, y él me respondió.
-> Desde el vientre del Seol pedí auxilio, y tú oíste mi voz. (2:2)
+> Desde el vientre del Seol pedí auxilio, y tú oíste mi voz. (2:2; traducción de trabajo)
 
 El segundo verso repite el primero con imágenes más fuertes: "angustia" se convierte en "el vientre
 del Seol" (el mundo de los muertos), y "me respondió" se convierte en "oíste mi voz". El par se
 intensifica.
 
 > Yo dije: "He sido echado de tu presencia;
-> pero aún volveré a mirar hacia tu santo templo". (2:4)
+> pero aún volveré a mirar hacia tu santo templo". (2:4; traducción de trabajo)
 
 Aquí el segundo verso invierte el primero. Echado, pero aún mirando hacia atrás. Ese pequeño "pero
 aún" es todo el poema en miniatura.

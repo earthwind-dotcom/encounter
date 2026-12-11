@@ -1,9 +1,13 @@
 import 'server-only';
 import { getSessions, UNITS, type Session } from './content';
-import { pick, type Lang } from './i18n';
+import { pick, t, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
 
 export const sessionKey = (n: number) => `course:${n}`;
+
+/** The "EN" tag on an outline row whose text is still English on a Spanish or Portuguese page. */
+export const englishChip = (lang: Lang, translated: boolean): { chip?: string; chipLabel?: string } =>
+  lang === 'en' || translated ? {} : { chip: 'EN', chipLabel: t('inEnglish', lang) };
 
 /** Encounter's units and sessions in the shape the LMS components take. */
 export function courseModules(lang: Lang, done: Set<string>, sessions: Session[] = getSessions(lang)): OutlineModule[] {
@@ -21,6 +25,7 @@ export function courseModules(lang: Lang, done: Set<string>, sessions: Session[]
         done: done.has(sessionKey(s.n)),
         minutes: s.minutes,
         media: s.media?.kind,
+        ...englishChip(lang, s.translated),
       })),
   }));
 }

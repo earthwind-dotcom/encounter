@@ -13,7 +13,7 @@ sources:
 related:
   - { href: "/questions/suffering", label: "Si Dios es bueno, ¿por qué hay tanto sufrimiento?" }
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
-  - { href: "/library/reflections/psalm88", label: "Reflection: El salmo que termina en la oscuridad" }
+  - { href: "/library/reflections/psalm88", label: "Reflexión: El salmo que termina en la oscuridad" }
 ---
 
 ## What it is
@@ -24,12 +24,13 @@ Solo necesitas algo que te duela.
 
 Aquí está completo el Salmo 13, uno de los más cortos:
 
-> ¿Hasta cuándo, Señor, me seguirás olvidando? ¿Hasta cuándo esconderás de mí tu rostro? ¿Hasta
-> cuándo he de estar angustiado y he de sufrir cada día en mi corazón? ¿Hasta cuándo el enemigo
-> me seguirá dominando? Señor y Dios mío, mírame y respóndeme; ilumina mis ojos. Así no caeré en
-> el sueño de la muerte; así no dirá mi enemigo: "Lo he vencido"; así mi adversario no se
-> alegrará de mi caída. Pero yo confío en tu gran amor; mi corazón se alegra en tu salvación.
-> Canto salmos al Señor. ¡El Señor ha sido bueno conmigo!
+> ¿Hasta cuándo, Señor? ¿Me vas a olvidar para siempre? ¿Hasta cuándo me vas a esconder tu
+> rostro? ¿Hasta cuándo voy a darle vueltas a esto por dentro, con tristeza en el corazón todos
+> los días? ¿Hasta cuándo se va a imponer mi enemigo sobre mí? Mírame y respóndeme, Señor, Dios
+> mío. Dale luz a mis ojos, para que no me duerma en la muerte, para que mi enemigo no diga: "Lo
+> vencí", y los que están contra mí no hagan fiesta cuando yo caiga. Pero yo confío en tu amor
+> fiel. Mi corazón se alegra en tu salvación. Le voy a cantar al Señor, porque ha sido bueno
+> conmigo. *(traducción de trabajo; compárala con tu Biblia)*
 
 Cuatro "hasta cuándo" antes de que se diga algo con esperanza. Ese orden es el punto.
 
@@ -37,7 +38,7 @@ Cuatro "hasta cuándo" antes de que se diga algo con esperanza. Ese orden es el 
 
 Cerca de un tercio de los salmos son lamentos de un tipo u otro. *[strong majority: el número exacto depende de cómo clasifiques los salmos mixtos]* A quienes leen la Biblia por primera vez
 a menudo les sorprende cuánto enojo les permite a las personas. Algunas de estas oraciones nunca
-dan la vuelta: el Salmo 88 termina con "solo tengo amistad con las tinieblas".
+dan la vuelta: el Salmo 88 termina con "ahora solo la oscuridad me hace compañía" *(traducción de trabajo)*.
 
 A la mayoría nos enseñaron, en algún lugar, que hay que arreglarse antes de hablar con Dios, o
 que tener fe significa sonar bien. El lamento dice lo contrario. Llevas el desastre, tal como

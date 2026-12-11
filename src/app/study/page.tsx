@@ -7,7 +7,7 @@ import { completedKeys } from '@/lib/learner';
 import { getDb } from '@/lib/db';
 import { EXAMPLE_PASSAGE, getLessons, lessonKey, STUDY_PARTS, studyModules, type StudyPart } from '@/lib/study';
 import { currentStudy } from '@/lib/notebook';
-import { pick, t } from '@/lib/i18n';
+import { pick, studyCoverage, t } from '@/lib/i18n';
 import { canOpen, withLocks } from '@/lib/access';
 import { IconTile, PageHeader, ProgressRing } from '@/components/ui';
 import { JourneyTrack } from '@/components/lms/journey-track';
@@ -75,7 +75,7 @@ export default async function StudyPage() {
       {!lessons.every((l) => l.translated) && (
         <p className="article rise mt-6 max-w-[var(--measure)]">
           <span className="xlate block">
-            {pick({ en: '', es: 'Este curso aún no está traducido. Las lecciones siguen en inglés; los títulos y la interfaz están en español.', pt: 'Este curso ainda não foi traduzido. As lições estão em inglês; os títulos e a interface estão em português.' }, lang)}
+            {studyCoverage(lessons.filter((l) => l.translated).length, total, lang)}
           </span>
         </p>
       )}
@@ -84,7 +84,7 @@ export default async function StudyPage() {
       <section className="glass-strong rise rise-3 relative z-[3] mx-2 -mt-24 !rounded-surface p-6 sm:mx-8 sm:-mt-28 sm:p-8" aria-labelledby="moves-h">
         <p className="kicker kicker-accent">{pick({ en: 'The method', es: 'El método', pt: 'O método' }, lang)}</p>
         <h2 id="moves-h" className="mt-1.5 max-w-[36ch] text-title font-medium leading-tight">
-          {pick({ en: 'Four steps, always in this order. Each one keeps the next one honest.', es: 'Cuatro pasos, siempre en este orden. Cada uno mantiene honesto al siguiente.', pt: 'Quatro passos, sempre nesta ordem. Cada um mantém o seguinte honesto.' }, lang)}
+          {pick({ en: 'Four steps, always in this order. Each one keeps the next one honest.', es: 'Cuatro pasos, siempre en este orden. Cada uno pone a prueba al siguiente.', pt: 'Quatro passos, sempre nesta ordem. Cada um mantém o seguinte honesto.' }, lang)}
         </h2>
         <ol className="mt-6 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {MOVES.map((m, i) => (
@@ -171,7 +171,15 @@ export default async function StudyPage() {
                             {isDone ? <Check size={16} /> : String(l.n).padStart(2, '0')}
                           </span>
                           <span className="min-w-0">
-                            <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent)]">{l.title}</span>
+                            <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent)]">
+                              {l.title}
+                              {lang !== 'en' && !l.translated && (
+                                <>
+                                  <span aria-hidden="true" title={t('inEnglish', lang)} className="lang-chip ml-2">EN</span>
+                                  <span className="sr-only"> ({t('inEnglish', lang)})</span>
+                                </>
+                              )}
+                            </span>
                             <span className="mt-0.5 block text-ui italic leading-snug text-[var(--ink-soft)]">{l.question}</span>
                             <span className="sans mt-1 block text-small text-[var(--faint)]">{l.step} · {l.minutes} {pick(C.minRead, lang)}{l.doTime ? ` · ${l.doTime} ${pick({ en: 'to do', es: 'para hacerla', pt: 'para fazer' }, lang)}` : ''}</span>
                           </span>

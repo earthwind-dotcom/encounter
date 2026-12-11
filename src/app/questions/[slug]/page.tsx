@@ -49,12 +49,12 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
   const { html } = withToc(renderMarkdown(q.body, lang));
 
   return (
-    <article className="shell pt-8" lang={q.lang}>
+    <article className="shell pt-8">
       <ReadingProgress />
       <PageHeader
         crumb={{ href: '/questions', label: t('navQuestions', lang) }}
         kicker={`${pick({ en: 'Question', es: 'Pregunta', pt: 'Pergunta' }, lang)} ${String(q.order).padStart(2, '0')}`}
-        title={q.title}
+        title={<span lang={q.lang}>{q.title}</span>}
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
         {!q.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
@@ -66,7 +66,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           <section className="annot-row rise rise-1" aria-labelledby="short">
             <div>
               <h2 id="short" className="kicker kicker-accent flex items-center gap-2"><Zap size={13} aria-hidden="true" /> {t('shortAnswer', lang)}</h2>
-              <p className="lede-answer mt-3">{q.short}</p>
+              <p className="lede-answer mt-3" lang={q.lang}>{q.short}</p>
             </div>
             {q.standing.length > 0 && (
               <a href="#standing" className="annot-m block text-inherit no-underline hover:opacity-90">
@@ -76,7 +76,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           </section>
 
           <div className="reading-sheet rise rise-2 mt-10">
-            <div className="prose" dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+            <div className="prose" lang={q.lang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
           </div>
 
           {q.standing.length > 0 && (
@@ -88,7 +88,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
                 {q.standing.map((s, k) => (
                   <li key={k}>
                     <span dangerouslySetInnerHTML={{ __html: withBadges(`[${s.label}]`, lang) }} />
-                    <span className="claim block">{s.claim}</span>
+                    <span className="claim block" lang={q.lang}>{s.claim}</span>
                   </li>
                 ))}
               </ul>
@@ -109,7 +109,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           <QuestionSessions sessions={q.sessions.map((n) => getSession(n, lang)).filter((x) => x !== null)} lang={lang} signedIn={tools.signedIn} />
 
           {/* Where to go from here: hairline columns, not a stack of cards. */}
-          <nav aria-label={pick({ en: 'Keep going', es: 'Sigue', pt: 'Continue' }, lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
+          <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
             {q.related.length > 0 && (
               <div>
                 <h2 id="related" className="margin-kicker">{t('related', lang)}</h2>

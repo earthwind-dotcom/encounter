@@ -112,6 +112,12 @@ export function CourseOutline({
                             <span className={`sans block ${current ? 'font-medium' : ''}`}>
                               <span className="mono mr-1.5 text-micro text-[var(--ink-soft)]">{String(l.n).padStart(2, '0')}</span>
                               {l.title}
+                              {l.chip && (
+                                <>
+                                  <span aria-hidden="true" title={l.chipLabel} className="lang-chip ml-1.5">{l.chip}</span>
+                                  {l.chipLabel && <span className="sr-only"> ({l.chipLabel})</span>}
+                                </>
+                              )}
                             </span>
                             {(l.minutes || l.media) && (
                               <span className={`sans mt-0.5 flex items-center gap-1.5 text-small ${current ? 'text-[var(--ink-soft)]' : 'text-[var(--faint)]'}`}>

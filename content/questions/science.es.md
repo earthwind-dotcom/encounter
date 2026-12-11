@@ -23,8 +23,8 @@ reading:
 related:
   - { href: "/library/roots/raqia", label: "Roots: Firmamento (raqia)" }
   - { href: "/library/provenance/genesis", label: "Provenance: Génesis 1 y sus vecinos" }
-  - { href: "/library/reflections/whose-world", label: "Reflection: ¿De quién es este mundo?" }
-  - { href: "/library/reflections/frame", label: "Reflection: Dios te habla dentro de tu marco" }
+  - { href: "/library/reflections/whose-world", label: "Reflexión: ¿De quién es este mundo?" }
+  - { href: "/library/reflections/frame", label: "Reflexión: Dios te habla dentro de tu marco" }
 sessions: [2]
 ---
 
