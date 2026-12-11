@@ -29,10 +29,11 @@ verses:
   - ref: "Romans 6:13"
     strong: G1343
 sources:
-  - "Douglas J. Moo, *The Epistle to the Romans* (Eerdmans, 1996)."
-  - "N. T. Wright, *Justification: God's Plan and Paul's Vision* (IVP Academic, 2009)."
-  - "James D. G. Dunn, *The Theology of Paul the Apostle* (Eerdmans, 1998)."
+  - ref: moo-1996-romans
+  - ref: wright-2009-justification
+  - ref: dunn-1998-paul
   - "Word data: Berean Standard Bible alignment and STEPBible lexicons (CC BY 4.0), as in the word study on this site."
+
 ---
 
 ## The family

@@ -8,7 +8,8 @@ short: >-
   otra cosa. Escribe una línea sobre lo que se te quedó. Eso es todo.
 passage: "Marcos 4:35-41"
 sources:
-  - "Constance M. Cherry, *The Worship Architect: A Blueprint for Designing Culturally Relevant and Biblically Faithful Services* (Baker Academic, 2010). Sobre el silencio y otras maneras en que la gente puede responder a lo que ha escuchado."
+  - ref: cherry-2010-worship-architect
+    note: "Sobre el silencio y otras maneras en que la gente puede responder a lo que ha escuchado."
 related:
   - { href: "/practices/breath-prayer", label: "Práctica: Una frase, dicha en una respiración" }
   - { href: "/study/1", label: "Leer bien la Biblia: ¿Para qué leer despacio?" }

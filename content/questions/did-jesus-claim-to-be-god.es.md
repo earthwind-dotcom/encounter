@@ -20,10 +20,13 @@ standing:
   - label: our read
     claim: "Las acciones de Jesús reclamaban una autoridad que pertenecía solo a Dios. Los primeros cristianos no inventaron su divinidad después; buscaban palabras para lo que ya habían visto."
 reading:
-  - "Larry W. Hurtado, *Lord Jesus Christ: Devotion to Jesus in Earliest Christianity* (Eerdmans, 2003). El estudio clave sobre qué tan temprano se adoró a Jesús."
-  - "Richard Bauckham, *Jesus and the God of Israel* (Eerdmans, 2008)."
-  - "Bart D. Ehrman, *How Jesus Became God* (HarperOne, 2014). El argumento de que Jesús no afirmó ser divino y sus seguidores llegaron a creerlo."
-  - "Michael F. Bird y otros, *How God Became Jesus* (Zondervan, 2014). Una respuesta directa a Ehrman, publicada el mismo año."
+  - ref: hurtado-2003-lord-jesus-christ
+    note: "El estudio clave sobre qué tan temprano se adoró a Jesús."
+  - ref: bauckham-2008-god-of-israel
+  - ref: ehrman-2014-how-jesus-became-god
+    note: "El argumento de que Jesús no afirmó ser divino y sus seguidores llegaron a creerlo."
+  - ref: bird-2014-how-god-became-jesus
+    note: "Una respuesta directa a Ehrman, publicada el mismo año."
 related:
   - { href: "/questions/did-jesus-exist", label: "¿De verdad existió Jesús?" }
   - { href: "/questions/resurrection", label: "¿De verdad resucitó Jesús?" }

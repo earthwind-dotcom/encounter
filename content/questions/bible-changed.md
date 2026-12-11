@@ -19,9 +19,11 @@ standing:
   - label: rejected
     claim: "The idea that modern Bibles are a translation of a translation of a translation, like a game of telephone. Modern translations work directly from the Hebrew, Aramaic and Greek manuscripts."
 reading:
-  - "Bruce M. Metzger and Bart D. Ehrman, *The Text of the New Testament: Its Transmission, Corruption, and Restoration*, 4th ed. (Oxford University Press, 2005). The standard textbook."
-  - "Bart D. Ehrman, *Misquoting Jesus* (HarperSanFrancisco, 2005). A skeptic's popular account of the changes."
-  - "D. C. Parker, *An Introduction to the New Testament Manuscripts and Their Texts* (Cambridge University Press, 2008)."
+  - ref: metzger-ehrman-2005-text
+    note: "The standard textbook."
+  - ref: ehrman-2005-misquoting
+    note: "A skeptic's popular account of the changes."
+  - ref: parker-2008-manuscripts
 related:
   - { href: "/library/provenance/adultery", label: "Provenance: The story that floats" }
   - { href: "/library/reflections/couldnt-lose", label: "Reflection: The Story the Church Couldn't Lose" }

@@ -16,9 +16,12 @@ standing:
   - label: our read
     claim: "Prácticas pequeñas, aburridas y diarias, sostenidas con otras personas, cambian una vida más que los grandes momentos emocionales."
 reading:
-  - "Dallas Willard, *The Divine Conspiracy* (HarperSanFrancisco, 1998). Sobre el discipulado como aprender a vivir como vivió Jesús."
-  - "John Mark Comer, *Practicing the Way* (WaterBrook, 2024). Una guía práctica para un ritmo de vida con Jesús."
-  - "Dietrich Bonhoeffer, *El precio de la gracia* (Nachfolge, 1937). Escrito en la Alemania nazi por un pastor que después fue ejecutado por resistir."
+  - ref: willard-1998-divine-conspiracy
+    note: "Sobre el discipulado como aprender a vivir como vivió Jesús."
+  - ref: comer-2024-practicing
+    note: "Una guía práctica para un ritmo de vida con Jesús."
+  - ref: bonhoeffer-1937-discipleship
+    note: "Escrito en la Alemania nazi por un pastor que después fue ejecutado por resistir."
 related:
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }
   - { href: "/course/13", label: "Sesión 13: La iglesia, ¿para qué, con este historial?" }

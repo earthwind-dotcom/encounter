@@ -17,10 +17,14 @@ standing:
   - label: our read
     claim: "El Espíritu es Dios presente contigo ahora. Crea lo que crea alguien sobre dones específicos, eso es el corazón del asunto."
 reading:
-  - "Gordon D. Fee, *Paul, the Spirit, and the People of God* (Hendrickson, 1996). Un especialista pentecostal del Nuevo Testamento, cuidadoso y fácil de leer."
-  - "Wayne Grudem, ed., *Are Miraculous Gifts for Today? Four Views* (Zondervan, 1996). Autores cesacionistas, cautelosos, carismáticos y pentecostales se responden entre sí."
-  - "Craig S. Keener, *Miracles: The Credibility of the New Testament Accounts* (Baker Academic, 2011). Dos volúmenes de evidencia y argumentos sobre relatos de milagros, antiguos y modernos."
-  - "Pew Research Center, *Global Christianity* (2011). La fuente de cuántos cristianos en el mundo son pentecostales o carismáticos."
+  - ref: fee-1996-paul-spirit
+    note: "Un especialista pentecostal del Nuevo Testamento, cuidadoso y fácil de leer."
+  - ref: grudem-1996-miraculous-gifts
+    note: "Autores cesacionistas, cautelosos, carismáticos y pentecostales se responden entre sí."
+  - ref: keener-2011-miracles
+    note: "Dos volúmenes de evidencia y argumentos sobre relatos de milagros, antiguos y modernos."
+  - ref: pew-2011-global-christianity
+    note: "La fuente de cuántos cristianos en el mundo son pentecostales o carismáticos."
 related:
   - { href: "/questions/trinity", label: "¿La Trinidad es solo filosofía griega?" }
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }

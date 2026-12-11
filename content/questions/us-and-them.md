@@ -15,10 +15,14 @@ standing:
   - label: our read
     claim: "The Bible does speak of judgment, but its lines run through every heart, not around a group. In Jesus' own pictures of judgment, the insiders are often the ones who are surprised (Matthew 7:21–23; Matthew 25:31–46)."
 reading:
-  - "Miroslav Volf, *Exclusion and Embrace* (Abingdon, 1996). Written by a Croatian theologian after the Balkan wars, on making room for the other."
-  - "J. Richard Middleton, *The Liberating Image: The Imago Dei in Genesis 1* (Brazos, 2005). What 'image of God' meant in its own world."
-  - "Scot McKnight, *A Fellowship of Differents* (Zondervan, 2014). Church as a table where unlike people eat together."
-  - "Aleksandr Solzhenitsyn, *The Gulag Archipelago* (1973). Source of the line that the boundary between good and evil runs through every human heart."
+  - ref: volf-1996-exclusion
+    note: "Written by a Croatian theologian after the Balkan wars, on making room for the other."
+  - ref: middleton-2005-liberating-image
+    note: "What 'image of God' meant in its own world."
+  - ref: mcknight-2014-differents
+    note: "Church as a table where unlike people eat together."
+  - ref: solzhenitsyn-1973-gulag
+    note: "Source of the line that the boundary between good and evil runs through every human heart."
 related:
   - { href: "/course/7", label: "Session 7: Why he ate with the wrong people" }
   - { href: "/questions/other-religions", label: "Aren't all religions basically saying the same thing?" }

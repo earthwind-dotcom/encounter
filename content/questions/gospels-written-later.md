@@ -19,10 +19,12 @@ standing:
   - label: strong majority
     claim: "The short summary Paul quotes in 1 Corinthians 15:3–7 was already a fixed tradition when he received it, most likely within a few years of the crucifixion."
 reading:
-  - "Richard Bauckham, *Jesus and the Eyewitnesses*, 2nd ed. (Eerdmans, 2017). The strongest case that the Gospels rest on eyewitness testimony."
-  - "Bart D. Ehrman, *Jesus Before the Gospels* (HarperOne, 2016). The strongest case that memory changed the stories as they were retold."
-  - "Richard A. Burridge, *What Are the Gospels? A Comparison with Graeco-Roman Biography* (Cambridge University Press, 1992)."
-  - "Craig S. Keener, *Christobiography: Memory, History, and the Reliability of the Gospels* (Eerdmans, 2019)."
+  - ref: bauckham-2017-eyewitnesses
+    note: "The strongest case that the Gospels rest on eyewitness testimony."
+  - ref: ehrman-2016-before-the-gospels
+    note: "The strongest case that memory changed the stories as they were retold."
+  - ref: burridge-1992-gospels
+  - ref: keener-2019-christobiography
 related:
   - { href: "/library/provenance/gospels", label: "Provenance: Who wrote the Gospels?" }
   - { href: "/library/reflections/luke-checked", label: "Reflection: Luke Checked" }

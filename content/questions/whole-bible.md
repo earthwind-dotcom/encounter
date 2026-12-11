@@ -17,9 +17,11 @@ standing:
   - label: our read
     claim: "Jesus is the Word of God in person. The Bible is the witness that points to him. You meet him through it; you don't have to defend it before you're allowed to meet him."
 reading:
-  - "Peter Enns, *Inspiration and Incarnation*, 2nd ed. (Baker Academic, 2015). On the Bible as fully human and fully God's word."
-  - "Peter Enns, *The Bible Tells Me So* (HarperOne, 2014). The accessible version."
-  - "N. T. Wright, *Scripture and the Authority of God* (HarperOne, 2011)."
+  - ref: enns-2015-inspiration
+    note: "On the Bible as fully human and fully God's word."
+  - ref: enns-2014-tells-me-so
+    note: "The accessible version."
+  - ref: wright-2011-scripture-authority
   - "The Bible for Normal People podcast (peteenns.com). Scholars talking plainly about how the Bible works."
 related:
   - { href: "/course/2", label: "Session 2: In what sense is this God's word?" }

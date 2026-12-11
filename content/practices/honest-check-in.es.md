@@ -8,7 +8,8 @@ short: >-
   conocido por alguien es parte de lo que se trata todo esto.
 passage: "Santiago 5:16"
 sources:
-  - "Dietrich Bonhoeffer, *Life Together* (1939; English translation, Harper and Row, 1954). Un libro corto sobre la vida en comunidad, escrito para un pequeño seminario clandestino en la Alemania nazi."
+  - ref: bonhoeffer-1954-life-together
+    note: "Un libro corto sobre la vida en comunidad, escrito para un pequeño seminario clandestino en la Alemania nazi."
 related:
   - { href: "/questions/church-hurt-me", label: "La iglesia me lastimó. ¿Por qué me acercaría otra vez?" }
   - { href: "/course/13", label: "Sesión 13: La iglesia, ¿para qué, con este historial?" }

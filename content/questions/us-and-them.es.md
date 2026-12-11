@@ -15,10 +15,14 @@ standing:
   - label: our read
     claim: "La Biblia sí habla de juicio, pero sus líneas pasan por cada corazón, no alrededor de un grupo. En las imágenes de juicio del propio Jesús, los de adentro suelen ser los sorprendidos (Mateo 7:21–23; Mateo 25:31–46)."
 reading:
-  - "Miroslav Volf, *Exclusion and Embrace* (Abingdon, 1996). Escrito por un teólogo croata después de las guerras de los Balcanes, sobre hacer espacio para el otro."
-  - "J. Richard Middleton, *The Liberating Image: The Imago Dei in Genesis 1* (Brazos, 2005). Lo que significaba 'imagen de Dios' en su propio mundo."
-  - "Scot McKnight, *A Fellowship of Differents* (Zondervan, 2014). La iglesia como una mesa donde gente distinta come junta."
-  - "Aleksandr Solzhenitsyn, *Archipiélago Gulag* (1973). De ahí viene la frase de que la línea entre el bien y el mal pasa por cada corazón humano."
+  - ref: volf-1996-exclusion
+    note: "Escrito por un teólogo croata después de las guerras de los Balcanes, sobre hacer espacio para el otro."
+  - ref: middleton-2005-liberating-image
+    note: "Lo que significaba 'imagen de Dios' en su propio mundo."
+  - ref: mcknight-2014-differents
+    note: "La iglesia como una mesa donde gente distinta come junta."
+  - ref: solzhenitsyn-1973-gulag
+    note: "De ahí viene la frase de que la línea entre el bien y el mal pasa por cada corazón humano."
 related:
   - { href: "/course/7", label: "Sesión 7: Por qué comía con la gente equivocada" }
   - { href: "/questions/other-religions", label: "¿No dicen todas las religiones básicamente lo mismo?" }

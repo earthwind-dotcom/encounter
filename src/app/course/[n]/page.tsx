@@ -41,6 +41,7 @@ import { autosaveLabels } from '@/lib/autosave-copy';
 import { BAR, FIRST_IMPRESSION_KEY, firstImpression, IMPRESSION } from '@/lib/finish';
 import { ReflectionField } from '@/components/reflection-field';
 import { isGatedView } from '@/lib/seo-server';
+import { ReviewLedger } from '@/components/review-ledger';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
 const inline = new Marked();
@@ -298,6 +299,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                   <StoryTimeline key={i} lang={textLang} />
                 ),
               )}
+              <ReviewLedger reviews={s.reviews} lang={lang} textLang={textLang} className="mt-12" />
             </div>
           </div>
 

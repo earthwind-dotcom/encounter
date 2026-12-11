@@ -8,7 +8,8 @@ short: >-
   by someone is part of what this whole thing is about.
 passage: "James 5:16"
 sources:
-  - "Dietrich Bonhoeffer, *Life Together* (1939; English translation, Harper and Row, 1954). A short book on community, written for a small underground seminary in Nazi Germany."
+  - ref: bonhoeffer-1954-life-together
+    note: "A short book on community, written for a small underground seminary in Nazi Germany."
 related:
   - { href: "/questions/church-hurt-me", label: "The church hurt me. Why would I go near this again?" }
   - { href: "/course/13", label: "Session 13: The church, why bother given the record" }

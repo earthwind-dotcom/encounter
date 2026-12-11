@@ -14,9 +14,12 @@ standing:
   - label: our read
     claim: "Doubt isn't the opposite of faith. Certainty is often a stand-in for it. The opposite of faith is refusing to trust at all."
 reading:
-  - "Peter Enns, *The Sin of Certainty* (HarperOne, 2016). On why needing to be certain can get in the way of trusting God."
-  - "Matthew W. Bates, *Salvation by Allegiance Alone* (Baker Academic, 2017). On pistis as loyalty."
-  - "Mother Teresa, *Come Be My Light*, ed. Brian Kolodiejchuk (Doubleday, 2007). Her private letters, which reveal decades of spiritual darkness while she kept serving."
+  - ref: enns-2016-sin-of-certainty
+    note: "On why needing to be certain can get in the way of trusting God."
+  - ref: bates-2017-allegiance
+    note: "On pistis as loyalty."
+  - ref: teresa-2007-come-be-my-light
+    note: "Her private letters, which reveal decades of spiritual darkness while she kept serving."
 related:
   - { href: "/course/11", label: "Session 11: Can you follow him and still doubt?" }
   - { href: "/questions/wishful-thinking", label: "Isn't faith just wishful thinking?" }

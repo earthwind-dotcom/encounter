@@ -8,8 +8,10 @@ short: >-
   have heard it. Every time someone is amazed or afraid, make a mark.
 passage: "Mark 1-16"
 sources:
-  - "Bruce M. Metzger, *A Textual Commentary on the Greek New Testament* (2nd ed., United Bible Societies, 1994). On how the earliest copies of Mark end."
-  - "Mark L. Strauss, *Four Portraits, One Jesus* (Zondervan, 2007). A readable introduction to all four accounts."
+  - ref: metzger-1994-textual-commentary
+    note: "On how the earliest copies of Mark end."
+  - ref: strauss-2007-four-portraits
+    note: "A readable introduction to all four accounts."
 related:
   - { href: "/study/2", label: "Reading the Bible Well: Read the whole book first" }
   - { href: "/questions/gospels-written-later", label: "Weren't the Gospels written decades later?" }

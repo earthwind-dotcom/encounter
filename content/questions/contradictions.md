@@ -17,9 +17,11 @@ standing:
   - label: our read
     claim: "Faith rests on Jesus, not on a flawless text. The Bible is the witness that points to him, and witnesses differ."
 reading:
-  - "Peter Enns, *How the Bible Actually Works* (HarperOne, 2019). On the Bible as a book that argues with itself on purpose."
-  - "Michael R. Licona, *Why Are There Differences in the Gospels? What We Can Learn from Ancient Biography* (Oxford University Press, 2017)."
-  - "Bart D. Ehrman, *Jesus, Interrupted* (HarperOne, 2009). A skeptic's catalogue of the differences, worth reading alongside the others."
+  - ref: enns-2019-actually-works
+    note: "On the Bible as a book that argues with itself on purpose."
+  - ref: licona-2017-differences
+  - ref: ehrman-2009-interrupted
+    note: "A skeptic's catalogue of the differences, worth reading alongside the others."
 related:
   - { href: "/library/reflections/two-drafts", label: "Reflection: Two Drafts of the Same Story" }
   - { href: "/library/provenance/ruth", label: "Provenance: The canon arguing with itself" }

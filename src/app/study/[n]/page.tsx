@@ -29,6 +29,7 @@ import { readerLabels, readerPassage } from '../word-reader-data';
 import { seo } from '@/lib/seo';
 import { BAR } from '@/lib/finish';
 import { isGatedView } from '@/lib/seo-server';
+import { ReviewLedger } from '@/components/review-ledger';
 
 export function generateStaticParams() {
   return getLessons().map((l) => ({ n: String(l.n) }));
@@ -188,6 +189,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           <div className="annotated">
             <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
               <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+              <ReviewLedger reviews={l.reviews} lang={lang} textLang={textLang} className="mt-12" />
             </div>
           </div>
 

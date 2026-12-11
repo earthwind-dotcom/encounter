@@ -8,8 +8,9 @@ short: >-
   melhora nada. Nem a si mesmo. Repare como é parar.
 passage: "Marcos 2:23-28"
 sources:
-  - "Abraham Joshua Heschel, *The Sabbath: Its Meaning for Modern Man* (Farrar, Straus and Young, 1951). Um livro curto e bonito sobre o descanso como um palácio construído no tempo."
-  - "Walter Brueggemann, *Sabbath as Resistance: Saying No to the Culture of Now* (Westminster John Knox, 2014)."
+  - ref: heschel-1951-sabbath
+    note: "Um livro curto e bonito sobre o descanso como um palácio construído no tempo."
+  - ref: brueggemann-2014-sabbath
 related:
   - { href: "/questions/being-a-good-person", label: "O cristianismo não é basicamente sobre ser uma boa pessoa?" }
   - { href: "/practices/walk-back", label: "Prática: Percorra de novo o seu dia" }

@@ -25,9 +25,11 @@ verses:
   - ref: "Isaiah 49:15"
     strong: H7355
 sources:
-  - "Phyllis Trible, *God and the Rhetoric of Sexuality* (Fortress, 1978), sobre la palabra hebrea para vientre y la compasión de Dios."
-  - "Kenneth E. Bailey, *Finding the Lost: Cultural Keys to Luke 15* (Concordia, 1992)."
+  - ref: trible-1978-rhetoric
+    note: "sobre la palabra hebrea para vientre y la compasión de Dios."
+  - ref: bailey-1992-finding-the-lost
   - "Datos de palabras: alineación de la Berean Standard Bible y léxicos de STEPBible (CC BY 4.0), como en el estudio de palabras de este sitio."
+
 ---
 
 ## La familia

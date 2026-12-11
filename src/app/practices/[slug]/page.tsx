@@ -21,6 +21,7 @@ import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { P } from '../copy';
 import { seo } from '@/lib/seo';
+import { ReviewLedger } from '@/components/review-ledger';
 
 const inline = new Marked();
 
@@ -105,6 +106,8 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
               </ul>
             </section>
           )}
+
+          <ReviewLedger reviews={p.reviews} lang={lang} textLang={p.lang} className="mt-10" />
 
           <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
             {p.related.length > 0 && (

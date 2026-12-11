@@ -17,10 +17,14 @@ standing:
   - label: our read
     claim: "Jesús devolvía una y otra vez el honor a quienes lo habían perdido, y cargó él mismo con la vergüenza pública. Eso es buena noticia para quienes no tienen como herida más profunda 'hice algo malo' sino 'no valgo mucho'."
 reading:
-  - "David A. deSilva, *Honor, Patronage, Kinship & Purity: Unlocking New Testament Culture* (IVP Academic, 2000). La introducción más clara, escrita para lectores de la Biblia."
-  - "Bruce J. Malina, *The New Testament World: Insights from Cultural Anthropology*, 3.a ed. (Westminster John Knox, 2001). El libro que hizo conocido el modelo."
-  - "Kenneth E. Bailey, *Jesus Through Middle Eastern Eyes* (IVP Academic, 2008). Las parábolas y las comidas leídas desde la vida de los pueblos de Oriente Medio; vívido, y a veces discutido."
-  - "Jayson Georges y Mark D. Baker, *Ministering in Honor-Shame Cultures* (IVP Academic, 2016). Lo que esto significa para compartir la fe hoy."
+  - ref: desilva-2000-honor
+    note: "La introducción más clara, escrita para lectores de la Biblia."
+  - ref: malina-2001-nt-world
+    note: "El libro que hizo conocido el modelo."
+  - ref: bailey-2008-middle-eastern-eyes
+    note: "Las parábolas y las comidas leídas desde la vida de los pueblos de Oriente Medio; vívido, y a veces discutido."
+  - ref: georges-2016-honor-shame
+    note: "Lo que esto significa para compartir la fe hoy."
 related:
   - { href: "/course/4", label: "Sesión 4: El mundo en el que entró" }
   - { href: "/course/7", label: "Sesión 7: Por qué comía con la gente equivocada" }

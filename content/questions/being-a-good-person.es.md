@@ -17,9 +17,12 @@ standing:
   - label: our read
     claim: "A mucha gente en culturas poscristianas la vacunaron contra una versión del cristianismo que no es la real: moralismo con una capa de pintura espiritual."
 reading:
-  - "N. T. Wright, *Simply Christian* (HarperOne, 2006). Un panorama sencillo de lo que el cristianismo realmente dice."
-  - "Scot McKnight, *The King Jesus Gospel* (Zondervan, 2011). Sobre cómo 'el evangelio' se encogió hasta ser 'cómo llegar al cielo'."
-  - "Matthew W. Bates, *Salvation by Allegiance Alone* (Baker Academic, 2017). Sobre la fe como lealtad a un rey, no solo creer datos."
+  - ref: wright-2006-simply-christian
+    note: "Un panorama sencillo de lo que el cristianismo realmente dice."
+  - ref: mcknight-2011-king-jesus
+    note: "Sobre cómo 'el evangelio' se encogió hasta ser 'cómo llegar al cielo'."
+  - ref: bates-2017-allegiance
+    note: "Sobre la fe como lealtad a un rey, no solo creer datos."
   - "Los videos gratuitos de BibleProject sobre el reino de Dios y sobre el cielo y la tierra (bibleproject.com, con versiones en español)."
 related:
   - { href: "/course/pathway/offer", label: "En palabras sencillas: lo que se ofrece" }

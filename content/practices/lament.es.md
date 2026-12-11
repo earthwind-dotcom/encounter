@@ -8,8 +8,10 @@ short: >-
   alguien la leyera. La Biblia está llena de estas, y a nadie en ella lo regañan por escribir una.
 passage: "Salmo 13"
 sources:
-  - "Walter Brueggemann, *The Message of the Psalms: A Theological Commentary* (Augsburg, 1984). De ahí viene la idea de los salmos de desorientación."
-  - "Soong-Chan Rah, *Prophetic Lament: A Call for Justice in Troubled Times* (IVP, 2015). El lamento como algo que hace toda una comunidad, no solo un sentimiento privado."
+  - ref: brueggemann-1984-psalms
+    note: "De ahí viene la idea de los salmos de desorientación."
+  - ref: rah-2015-prophetic-lament
+    note: "El lamento como algo que hace toda una comunidad, no solo un sentimiento privado."
 related:
   - { href: "/questions/suffering", label: "Si Dios es bueno, ¿por qué hay tanto sufrimiento?" }
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }

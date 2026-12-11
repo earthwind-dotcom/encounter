@@ -19,9 +19,12 @@ standing:
   - label: our read
     claim: "Fear is a poor foundation for trust. We name judgment honestly and never use it as leverage."
 reading:
-  - "Preston Sprinkle, ed., *Four Views on Hell*, 2nd ed. (Zondervan, 2016). Each view argued by someone who holds it."
-  - "Edward William Fudge, *The Fire That Consumes*, 3rd ed. (Cascade, 2011). The case for conditional immortality."
-  - "David Bentley Hart, *That All Shall Be Saved* (Yale University Press, 2019). The case for universal restoration."
+  - ref: sprinkle-2016-four-views-hell
+    note: "Each view argued by someone who holds it."
+  - ref: fudge-2011-fire
+    note: "The case for conditional immortality."
+  - ref: hart-2019-all-saved
+    note: "The case for universal restoration."
 related:
   - { href: "/library/roots/sheol", label: "Roots: Hell (Sheol)" }
   - { href: "/library/roots/aionios", label: "Roots: Eternal (aionios)" }

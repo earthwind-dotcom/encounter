@@ -6,6 +6,8 @@ import matter from 'gray-matter';
 import { parseRefs } from './bible';
 import { getLexiconEntry, getStudyVerse, type LexiconEntry } from './word-study';
 import type { Lang } from './i18n';
+import { citeLines } from './bibliography';
+import { parseReviews, type Review } from './reviews';
 
 /**
  * Word families: short pages on a Greek or Hebrew word family, with live counts and verses from the
@@ -29,6 +31,8 @@ export interface WordFamily {
   body: string;
   lang: Lang;
   translated: boolean;
+  /** The review ledger (src/lib/reviews.ts). */
+  reviews: Review[];
 }
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): WordFamily {
@@ -40,10 +44,11 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Word
     short: String(data.short ?? '').trim(),
     words: (data.words ?? []) as FamilyWord[],
     verses: (data.verses ?? []) as FamilyVerse[],
-    sources: (data.sources ?? []) as string[],
+    sources: citeLines(data.sources, lang),
     body: content.trim(),
     lang,
     translated,
+    reviews: parseReviews(data.reviews),
   };
 }
 

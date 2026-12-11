@@ -17,10 +17,12 @@ standing:
   - label: our read
     claim: "Silence isn't the same as absence. Prayer in the Bible is first a relationship, and relationships include waiting, not knowing, and answers that look nothing like the request."
 reading:
-  - "Pete Greig, *God on Mute: Engaging the Silence of Unanswered Prayer* (Kingsway, 2007). Written while his wife was seriously ill. Honest and practical."
-  - "Philip Yancey, *Prayer: Does It Make Any Difference?* (Zondervan, 2006)."
-  - "Timothy Keller, *Prayer: Experiencing Awe and Intimacy with God* (Dutton, 2014)."
-  - "Herbert Benson and others, \"Study of the Therapeutic Effects of Intercessory Prayer (STEP),\" *American Heart Journal* 151, no. 4 (2006). The study itself."
+  - ref: greig-2007-god-on-mute
+    note: "Written while his wife was seriously ill. Honest and practical."
+  - ref: yancey-2006-prayer
+  - ref: keller-2014-prayer
+  - ref: benson-2006-step
+    note: "The study itself."
 related:
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }

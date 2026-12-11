@@ -16,10 +16,12 @@ standing:
   - label: our read
     claim: "El silencio no es lo mismo que la ausencia. En la Biblia, la oración es primero una relación, y las relaciones incluyen esperar, no saber, y respuestas que no se parecen en nada a lo que se pidió."
 reading:
-  - "Pete Greig, *God on Mute: Engaging the Silence of Unanswered Prayer* (Kingsway, 2007). Escrito mientras su esposa estaba gravemente enferma. Honesto y práctico."
-  - "Philip Yancey, *Prayer: Does It Make Any Difference?* (Zondervan, 2006)."
-  - "Timothy Keller, *Prayer: Experiencing Awe and Intimacy with God* (Dutton, 2014)."
-  - "Herbert Benson y otros, \"Study of the Therapeutic Effects of Intercessory Prayer (STEP),\" *American Heart Journal* 151, no. 4 (2006). El estudio mismo."
+  - ref: greig-2007-god-on-mute
+    note: "Escrito mientras su esposa estaba gravemente enferma. Honesto y práctico."
+  - ref: yancey-2006-prayer
+  - ref: keller-2014-prayer
+  - ref: benson-2006-step
+    note: "El estudio mismo."
 related:
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }

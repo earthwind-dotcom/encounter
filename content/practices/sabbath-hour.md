@@ -8,8 +8,9 @@ short: >-
   yourself. Notice what it feels like to stop.
 passage: "Mark 2:23-28"
 sources:
-  - "Abraham Joshua Heschel, *The Sabbath: Its Meaning for Modern Man* (Farrar, Straus and Young, 1951). A short, beautiful book on rest as a palace built in time."
-  - "Walter Brueggemann, *Sabbath as Resistance: Saying No to the Culture of Now* (Westminster John Knox, 2014)."
+  - ref: heschel-1951-sabbath
+    note: "A short, beautiful book on rest as a palace built in time."
+  - ref: brueggemann-2014-sabbath
 related:
   - { href: "/questions/being-a-good-person", label: "Isn't Christianity basically about being a good person?" }
   - { href: "/practices/walk-back", label: "Practice: Walk back through your day" }

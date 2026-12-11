@@ -21,9 +21,12 @@ verses:
   - ref: "Romans 8:3"
     strong: G4561
 sources:
-  - "James D. G. Dunn, *The Theology of Paul the Apostle* (Eerdmans, 1998), sobre la carne y el Espíritu en Pablo."
-  - "Gordon D. Fee, *God's Empowering Presence: The Holy Spirit in the Letters of Paul* (Hendrickson, 1994), sobre Gálatas 5."
+  - ref: dunn-1998-paul
+    note: "sobre la carne y el Espíritu en Pablo."
+  - ref: fee-1994-empowering-presence
+    note: "sobre Gálatas 5."
   - "Datos de palabras: alineación de la Berean Standard Bible y léxicos de STEPBible (CC BY 4.0), como en el estudio de palabras de este sitio."
+
 ---
 
 ## La familia

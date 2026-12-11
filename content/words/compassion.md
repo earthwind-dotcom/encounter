@@ -25,9 +25,11 @@ verses:
   - ref: "Isaiah 49:15"
     strong: H7355
 sources:
-  - "Phyllis Trible, *God and the Rhetoric of Sexuality* (Fortress, 1978), on the Hebrew womb-word and God's compassion."
-  - "Kenneth E. Bailey, *Finding the Lost: Cultural Keys to Luke 15* (Concordia, 1992)."
+  - ref: trible-1978-rhetoric
+    note: "on the Hebrew womb-word and God's compassion."
+  - ref: bailey-1992-finding-the-lost
   - "Word data: Berean Standard Bible alignment and STEPBible lexicons (CC BY 4.0), as in the word study on this site."
+
 ---
 
 ## The family

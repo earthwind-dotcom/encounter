@@ -21,10 +21,13 @@ standing:
   - label: our read
     claim: "The best explanation of all the evidence together is that something happened to Jesus, not only to his followers. That's a judgment, and we label it as one."
 reading:
-  - "N. T. Wright, *The Resurrection of the Son of God* (Fortress, 2003). The big case for, by a leading New Testament scholar."
-  - "Dale C. Allison Jr., *The Resurrection of Jesus: Apologetics, Polemics, History* (T&T Clark, 2021). A believer who takes every skeptical argument seriously, including grief visions."
-  - "Bart D. Ehrman, *How Jesus Became God* (HarperOne, 2014). The case against, from an agnostic historian."
-  - "Michael R. Licona, *The Resurrection of Jesus: A New Historiographical Approach* (IVP Academic, 2010)."
+  - ref: wright-2003-resurrection
+    note: "The big case for, by a leading New Testament scholar."
+  - ref: allison-2021-resurrection
+    note: "A believer who takes every skeptical argument seriously, including grief visions."
+  - ref: ehrman-2014-how-jesus-became-god
+    note: "The case against, from an agnostic historian."
+  - ref: licona-2010-resurrection
 related:
   - { href: "/course/9", label: "Session 9: The resurrection, the evidence and the claim" }
   - { href: "/library/reflections/dead-rise", label: "Reflection: The Dead Rise First" }

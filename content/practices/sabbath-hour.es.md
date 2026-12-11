@@ -8,8 +8,9 @@ short: >-
   siquiera a ti mismo. Fíjate en cómo se siente detenerte.
 passage: "Marcos 2:23-28"
 sources:
-  - "Abraham Joshua Heschel, *The Sabbath: Its Meaning for Modern Man* (Farrar, Straus and Young, 1951). Un libro corto y hermoso sobre el descanso como un palacio construido en el tiempo."
-  - "Walter Brueggemann, *Sabbath as Resistance: Saying No to the Culture of Now* (Westminster John Knox, 2014)."
+  - ref: heschel-1951-sabbath
+    note: "Un libro corto y hermoso sobre el descanso como un palacio construido en el tiempo."
+  - ref: brueggemann-2014-sabbath
 related:
   - { href: "/questions/being-a-good-person", label: "¿No se trata el cristianismo de ser buena persona para ir al cielo?" }
   - { href: "/practices/walk-back", label: "Práctica: Vuelve a recorrer tu día" }

@@ -8,7 +8,8 @@ short: >-
   will wander. Bringing it back is the practice.
 passage: "Luke 18:13"
 sources:
-  - "Adele Ahlberg Calhoun, *Spiritual Disciplines Handbook: Practices That Transform Us* (IVP, rev. ed. 2015). A plain guide to breath prayer and dozens of other practices."
+  - ref: calhoun-2015-handbook
+    note: "A plain guide to breath prayer and dozens of other practices."
 related:
   - { href: "/practices/silence-after-reading", label: "Practice: Three minutes after you read" }
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }

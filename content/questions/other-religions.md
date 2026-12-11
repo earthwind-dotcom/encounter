@@ -14,9 +14,12 @@ standing:
   - label: our read
     claim: "Jesus' claim about himself is narrow; his welcome is wide. You're not asked to judge everyone else's fate. You're asked what you'll do with him."
 reading:
-  - "Lesslie Newbigin, *The Gospel in a Pluralist Society* (Eerdmans, 1989). A missionary who spent decades in India, on how to hold conviction and respect together."
-  - "John Hick, *God Has Many Names* (1980). The classic case for religious pluralism, worth reading from its own best advocate."
-  - "C. S. Lewis, *The Last Battle* (1956). His picture of a sincere seeker of a false god being welcomed by the true one."
+  - ref: newbigin-1989-pluralist
+    note: "A missionary who spent decades in India, on how to hold conviction and respect together."
+  - ref: hick-1980-many-names
+    note: "The classic case for religious pluralism, worth reading from its own best advocate."
+  - ref: lewis-1956-last-battle
+    note: "His picture of a sincere seeker of a false god being welcomed by the true one."
 related:
   - { href: "/questions/hell", label: "Will God send people to hell for not believing?" }
   - { href: "/questions/being-a-good-person", label: "Isn't Christianity about being a good person?" }

@@ -17,9 +17,12 @@ standing:
   - label: our read
     claim: "Science tells you how the world works. It can't tell you why there's a world at all, or whether your life means anything. Those questions are still open, and still yours."
 reading:
-  - "Francis S. Collins, *The Language of God* (Free Press, 2006). By the geneticist who led the Human Genome Project."
-  - "Ronald L. Numbers, ed., *Galileo Goes to Jail and Other Myths about Science and Religion* (Harvard University Press, 2009). Historians take apart the popular myths."
-  - "John H. Walton, *The Lost World of Genesis One* (IVP Academic, 2009). On what Genesis 1 meant to its first readers."
+  - ref: collins-2006-language-of-god
+    note: "By the geneticist who led the Human Genome Project."
+  - ref: numbers-2009-galileo
+    note: "Historians take apart the popular myths."
+  - ref: walton-2009-lost-world
+    note: "On what Genesis 1 meant to its first readers."
 related:
   - { href: "/library/roots/raqia", label: "Roots: Firmament (raqia)" }
   - { href: "/library/provenance/genesis", label: "Provenance: Genesis 1 and its neighbours" }

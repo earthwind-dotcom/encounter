@@ -8,8 +8,10 @@ short: >-
   if someone read it. The Bible is full of these, and nobody in it gets told off for writing one.
 passage: "Psalm 13"
 sources:
-  - "Walter Brueggemann, *The Message of the Psalms: A Theological Commentary* (Augsburg, 1984). Where the idea of psalms of disorientation comes from."
-  - "Soong-Chan Rah, *Prophetic Lament: A Call for Justice in Troubled Times* (IVP, 2015). Lament as something a whole community does, not only a private feeling."
+  - ref: brueggemann-1984-psalms
+    note: "Where the idea of psalms of disorientation comes from."
+  - ref: rah-2015-prophetic-lament
+    note: "Lament as something a whole community does, not only a private feeling."
 related:
   - { href: "/questions/suffering", label: "If God is good, why is there so much suffering?" }
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }

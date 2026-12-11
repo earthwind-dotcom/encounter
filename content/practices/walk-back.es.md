@@ -9,8 +9,10 @@ short: >-
   quinientos años.
 passage: "Salmo 139:23-24"
 sources:
-  - "Ignatius of Loyola, *Spiritual Exercises* (approved 1548). El origen del examen diario; hay muchas traducciones."
-  - "Mark E. Thibodeaux, *Reimagining the Ignatian Examen* (Loyola Press, 2015). Variaciones cortas y prácticas."
+  - ref: ignatius-1548-exercises
+    note: "El origen del examen diario; hay muchas traducciones."
+  - ref: thibodeaux-2015-examen
+    note: "Variaciones cortas y prácticas."
 related:
   - { href: "/practices/sabbath-hour", label: "Práctica: Una hora en la que no produces nada" }
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }

@@ -8,7 +8,8 @@ short: >-
   mente se va a distraer. Traerla de vuelta es la práctica.
 passage: "Lucas 18:13"
 sources:
-  - "Adele Ahlberg Calhoun, *Spiritual Disciplines Handbook: Practices That Transform Us* (IVP, rev. ed. 2015). Una guía sencilla sobre la oración de respiración y decenas de otras prácticas."
+  - ref: calhoun-2015-handbook
+    note: "Una guía sencilla sobre la oración de respiración y decenas de otras prácticas."
 related:
   - { href: "/practices/silence-after-reading", label: "Práctica: Tres minutos después de leer" }
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }

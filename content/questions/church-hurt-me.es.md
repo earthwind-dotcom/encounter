@@ -17,8 +17,10 @@ standing:
   - label: our read
     claim: "Una iglesia sana dice la verdad, recibe las preguntas, pide cuentas a sus líderes y te deja decir que no. Si una comunidad no puede hacer eso, no estás obligado a quedarte."
 reading:
-  - "Scot McKnight y Laura Barringer, *A Church Called Tov* (Tyndale, 2020). Sobre cómo es una cultura de iglesia sana, y cómo reconocer la que no lo es."
-  - "Tom Holland, *Dominio* (Dominion, Basic Books, 2019). La mirada de un historiador a la influencia profunda y ambigua del cristianismo en Occidente."
+  - ref: mcknight-2020-tov
+    note: "Sobre cómo es una cultura de iglesia sana, y cómo reconocer la que no lo es."
+  - ref: holland-2019-dominion
+    note: "La mirada de un historiador a la influencia profunda y ambigua del cristianismo en Occidente."
 related:
   - { href: "/course/13", label: "Sesión 13: La iglesia, ¿para qué, con este historial?" }
   - { href: "/library/reflections/church-shape", label: "Reflexión: Cuando la iglesia cambió de forma" }

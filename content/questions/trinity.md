@@ -17,10 +17,13 @@ standing:
   - label: our read
     claim: "Greek philosophy supplied the words, not the experience. The Trinity is the church's attempt to say carefully what its first Jewish members were already doing: praying to the Father, through the Son, in the Spirit."
 reading:
-  - "Larry W. Hurtado, *Lord Jesus Christ: Devotion to Jesus in Earliest Christianity* (Eerdmans, 2003). The major study of how early this devotion started."
-  - "Richard Bauckham, *Jesus and the God of Israel* (Eerdmans, 2008)."
-  - "Bart D. Ehrman, *How Jesus Became God* (HarperOne, 2014). The strongest skeptical account, from a scholar who agrees the exalted view of Jesus came early but reads it differently."
-  - "Fred Sanders, *The Deep Things of God: How the Trinity Changes Everything* (Crossway, 2010). Why it matters for ordinary faith."
+  - ref: hurtado-2003-lord-jesus-christ
+    note: "The major study of how early this devotion started."
+  - ref: bauckham-2008-god-of-israel
+  - ref: ehrman-2014-how-jesus-became-god
+    note: "The strongest skeptical account, from a scholar who agrees the exalted view of Jesus came early but reads it differently."
+  - ref: sanders-2010-deep-things
+    note: "Why it matters for ordinary faith."
 related:
   - { href: "/questions/did-jesus-claim-to-be-god", label: "Did Jesus ever actually claim to be God?" }
   - { href: "/course/3", label: "Session 3: Who was Jesus, as a matter of history?" }

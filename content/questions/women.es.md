@@ -18,11 +18,15 @@ standing:
   - label: our read
     claim: "El límite de Pablo en 1 Timoteo 2 respondía a un problema local en Éfeso, donde falsos maestros difundían sus ideas a través de ciertos hogares, y no es una prohibición universal de que las mujeres enseñen o dirijan."
 reading:
-  - "Richard Bauckham, *Gospel Women: Studies of the Named Women in the Gospels* (Eerdmans, 2002)."
-  - "Eldon Jay Epp, *Junia: The First Woman Apostle* (Fortress, 2005). Cómo una mujer apóstol se volvió hombre en traducciones posteriores."
-  - "Lucy Peppiatt, *Rediscovering Scripture's Vision for Women* (IVP Academic, 2019). La lectura local, argumentada con cuidado."
-  - "Andreas J. Köstenberger y Thomas R. Schreiner, eds., *Women in the Church: An Interpretation and Application of 1 Timothy 2:9–15*, 3.a ed. (Crossway, 2016). La defensa más fuerte de la lectura universal, por especialistas que la sostienen."
-  - "Beth Allison Barr, *The Making of Biblical Womanhood* (Brazos, 2021). Una historiadora sobre cómo cambiaron con los siglos las ideas sobre el papel de las mujeres."
+  - ref: bauckham-2002-gospel-women
+  - ref: epp-2005-junia
+    note: "Cómo una mujer apóstol se volvió hombre en traducciones posteriores."
+  - ref: peppiatt-2019-women
+    note: "La lectura local, argumentada con cuidado."
+  - ref: kostenberger-2016-women
+    note: "La defensa más fuerte de la lectura universal, por especialistas que la sostienen."
+  - ref: barr-2021-womanhood
+    note: "Una historiadora sobre cómo cambiaron con los siglos las ideas sobre el papel de las mujeres."
 related:
   - { href: "/course/9", label: "Sesión 9: La resurrección: la evidencia y la afirmación" }
   - { href: "/questions/us-and-them", label: "¿Dios divide a la gente entre nosotros y ellos?" }

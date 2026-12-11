@@ -15,9 +15,12 @@ standing:
   - label: our read
     claim: "La afirmación de Jesús sobre sí mismo es estrecha; su bienvenida es amplia. No se te pide juzgar el destino de los demás. Se te pregunta qué harás con él."
 reading:
-  - "Lesslie Newbigin, *The Gospel in a Pluralist Society* (Eerdmans, 1989). Un misionero que pasó décadas en la India, sobre cómo sostener convicción y respeto a la vez."
-  - "John Hick, *God Has Many Names* (1980). El argumento clásico a favor del pluralismo religioso, que vale leer de su mejor defensor."
-  - "C. S. Lewis, *La última batalla* (The Last Battle, 1956). Su imagen de un buscador sincero de un dios falso siendo recibido por el verdadero."
+  - ref: newbigin-1989-pluralist
+    note: "Un misionero que pasó décadas en la India, sobre cómo sostener convicción y respeto a la vez."
+  - ref: hick-1980-many-names
+    note: "El argumento clásico a favor del pluralismo religioso, que vale leer de su mejor defensor."
+  - ref: lewis-1956-last-battle
+    note: "Su imagen de un buscador sincero de un dios falso siendo recibido por el verdadero."
 related:
   - { href: "/questions/hell", label: "¿Mandará Dios a la gente al infierno por no creer?" }
   - { href: "/questions/being-a-good-person", label: "¿No se trata el cristianismo de ser buena persona?" }

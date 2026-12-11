@@ -17,9 +17,11 @@ standing:
   - label: our read
     claim: "La fe descansa en Jesús, no en un texto sin fallas. La Biblia es el testigo que apunta a él, y los testigos difieren."
 reading:
-  - "Peter Enns, *How the Bible Actually Works* (HarperOne, 2019). Sobre la Biblia como un libro que discute consigo mismo a propósito."
-  - "Michael R. Licona, *Why Are There Differences in the Gospels? What We Can Learn from Ancient Biography* (Oxford University Press, 2017)."
-  - "Bart D. Ehrman, *Jesus, Interrupted* (HarperOne, 2009). El catálogo de un escéptico, que vale leer junto a los otros."
+  - ref: enns-2019-actually-works
+    note: "Sobre la Biblia como un libro que discute consigo mismo a propósito."
+  - ref: licona-2017-differences
+  - ref: ehrman-2009-interrupted
+    note: "El catálogo de un escéptico, que vale leer junto a los otros."
 related:
   - { href: "/library/reflections/two-drafts", label: "Reflexión: Dos borradores de la misma historia" }
   - { href: "/library/provenance/ruth", label: "Provenance: El canon discutiendo consigo mismo" }

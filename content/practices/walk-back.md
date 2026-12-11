@@ -8,8 +8,10 @@ short: >-
   differently. A plain version of a prayer people have used for nearly five hundred years.
 passage: "Psalm 139:23-24"
 sources:
-  - "Ignatius of Loyola, *Spiritual Exercises* (approved 1548). The source of the daily examen; many translations."
-  - "Mark E. Thibodeaux, *Reimagining the Ignatian Examen* (Loyola Press, 2015). Short, practical variations."
+  - ref: ignatius-1548-exercises
+    note: "The source of the daily examen; many translations."
+  - ref: thibodeaux-2015-examen
+    note: "Short, practical variations."
 related:
   - { href: "/practices/sabbath-hour", label: "Practice: An hour when you produce nothing" }
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }

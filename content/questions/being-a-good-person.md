@@ -16,9 +16,12 @@ standing:
   - label: our read
     claim: "Most people in post-Christian cultures have been inoculated against a version of Christianity that isn't the real thing: moralism with a spiritual coat of paint."
 reading:
-  - "N. T. Wright, *Simply Christian* (HarperOne, 2006). A plain, big-picture account of what Christianity actually says."
-  - "Scot McKnight, *The King Jesus Gospel* (Zondervan, 2011). On how 'the gospel' got shrunk down to 'how to get to heaven.'"
-  - "Matthew W. Bates, *Salvation by Allegiance Alone* (Baker Academic, 2017). On faith as loyalty to a king, not just believing facts."
+  - ref: wright-2006-simply-christian
+    note: "A plain, big-picture account of what Christianity actually says."
+  - ref: mcknight-2011-king-jesus
+    note: "On how 'the gospel' got shrunk down to 'how to get to heaven.'"
+  - ref: bates-2017-allegiance
+    note: "On faith as loyalty to a king, not just believing facts."
   - "The BibleProject's free videos on 'Gospel of the Kingdom' and 'Heaven and Earth' (bibleproject.com)."
 related:
   - { href: "/course/pathway/offer", label: "In plain words: what's on offer" }

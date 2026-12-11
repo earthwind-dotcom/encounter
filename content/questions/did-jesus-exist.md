@@ -16,9 +16,12 @@ standing:
   - label: rejected
     claim: "The 'Jesus myth' theory, that he never existed at all. It has almost no support among specialists, believing or not."
 reading:
-  - "Bart D. Ehrman, *Did Jesus Exist? The Historical Argument for Jesus of Nazareth* (HarperOne, 2012). Written by an agnostic historian, against the idea that Jesus never lived."
-  - "E. P. Sanders, *The Historical Figure of Jesus* (Penguin, 1993). The classic short account of what history can and can't say."
-  - "John P. Meier, *A Marginal Jew: Rethinking the Historical Jesus*, vol. 1 (Doubleday, 1991). The long, careful version."
+  - ref: ehrman-2012-did-jesus-exist
+    note: "Written by an agnostic historian, against the idea that Jesus never lived."
+  - ref: sanders-1993-historical-figure
+    note: "The classic short account of what history can and can't say."
+  - ref: meier-1991-marginal-jew-1
+    note: "The long, careful version."
 related:
   - { href: "/course/3", label: "Session 3: Who was Jesus, as a matter of history?" }
   - { href: "/library/provenance/gospels", label: "Provenance: Who wrote the Gospels?" }
