@@ -9,6 +9,8 @@ export const STUDY_COPY = {
   done: { en: 'done', es: 'hechas', pt: 'feitas' },
   of: { en: 'of', es: 'de', pt: 'de' },
   step: { en: 'Step', es: 'Paso', pt: 'Passo' },
+  /** A lesson in a short part (Prophecy and apocalyptic) walks all four steps on one passage. */
+  allSteps: { en: 'All four steps', es: 'Los cuatro pasos', pt: 'Os quatro passos' },
   show: { en: 'Show', es: 'Ver', pt: 'Ver' },
   hide: { en: 'Hide', es: 'Ocultar', pt: 'Ocultar' },
   minRead: { en: 'min read', es: 'min de lectura', pt: 'min de leitura' },

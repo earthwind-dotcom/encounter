@@ -87,10 +87,11 @@ puerta y le preguntaré si necesita algo, y luego de verdad volveré la semana s
 
 ## Dónde te deja esto
 
-Ya leíste cinco tipos de escritos como estaban pensados para leerse, y llevaste cada uno por cuatro
+Ya leíste siete tipos de escritos como estaban pensados para leerse, y llevaste cada uno por cuatro
 pasos: observar, investigar, interpretar, reflexionar. Juntos dicen algo que la Biblia dice en todas
 partes. El rescate viene primero. El poder se ve y se nombra. A los perdidos se les busca y a los
-encontrados se les celebra. A la gente se le escucha desde el fondo del mar. Y la aceptación es un regalo
+encontrados se les celebra. A la gente se le escucha desde el fondo del mar. El culto sin justicia es
+rechazado, y las bestias no tienen la última palabra. Y la aceptación es un regalo
 que cambia cómo vives.
 
 No tienes que decidir hoy qué piensas de todo esto. Si quieres ir más lejos, [El

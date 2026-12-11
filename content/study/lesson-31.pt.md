@@ -88,5 +88,5 @@ pelo nome: "De dia o SENHOR ordenará o seu amor, e de noite o seu cântico esta
   para agir com ela.
 - **Deixar no caderno.** Um poema escrito para ser orado não fez seu trabalho até você orar com ele.
 
-A última parte percorre os mesmos quatro passos numa carta, o tipo de escrito por trás da maioria dos
-livros do Novo Testamento.
+A próxima parte lê os profetas, que pegaram a lei e o poema e os transformaram numa advertência, e depois
+numa visão: duas lições, cada uma com os quatro passos.

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createTestDb, type Db } from '@/lib/db';
 import { createUser } from '@/lib/auth';
-import { courseOrder, getLessons, isKindPart, KIND_PARTS, MOVES, STUDY_PARTS } from '@/lib/study';
+import { courseOrder, getLessons, isKindPart, isWholeStepPart, KIND_PARTS, MOVES, STEPPED_KIND_PARTS, STUDY_PARTS } from '@/lib/study';
 import { pickUp } from '@/lib/last-visited';
 import { homeProgress } from '@/lib/learner-home';
 import { getFamilies } from '@/lib/word-families';
@@ -81,8 +81,8 @@ describe('Reading the Bible Well: content', () => {
     }
   });
   it('makes each kind of writing a part that walks the four steps in order, starting from its old lesson', () => {
-    const first = { law: 15, story: 16, parable: 17, poetry: 18, letter: 19 } as const;
-    for (const k of KIND_PARTS) {
+    const first: Record<(typeof STEPPED_KIND_PARTS)[number], number> = { law: 15, story: 16, parable: 17, poetry: 18, letter: 19 };
+    for (const k of STEPPED_KIND_PARTS) {
       const inPart = lessons.filter((l) => l.part === k);
       // Its old lesson stays its first, Observe, so links and saved progress keep working.
       expect(inPart[0]?.n, k).toBe(first[k]);
@@ -141,6 +141,35 @@ describe('Reading the Bible Well: content', () => {
       [34, 'reflect'],
     ]);
     expect(lessons.at(-1)!.n).toBe(34);
+  });
+  it('reads the prophets in a short part between Poetry and Letter: Amos (35), then Daniel 7 (36)', () => {
+    // F14: new ids from 35, so no saved key (study:NN) or field id changes meaning.
+    expect(KIND_PARTS).toContain('prophecy');
+    expect([...STEPPED_KIND_PARTS].sort()).toEqual(KIND_PARTS.filter((k) => !isWholeStepPart(k)).sort());
+    const parts = Object.keys(STUDY_PARTS);
+    expect(parts.indexOf('prophecy')).toBe(parts.indexOf('poetry') + 1);
+    expect(parts.indexOf('letter')).toBe(parts.indexOf('prophecy') + 1);
+    const inPart = lessons.filter((l) => l.part === 'prophecy');
+    expect(inPart.map((l) => [l.n, l.example])).toEqual([
+      [35, 'Amos 5:18–24'],
+      [36, 'Daniel 7:1–28'],
+    ]);
+    const lastPoem = lessons.filter((l) => l.part === 'poetry').at(-1)!;
+    expect(inPart[0].pos).toBe(lastPoem.pos + 1);
+    expect(lessons.find((l) => l.n === 19)!.pos).toBe(inPart[1].pos + 1);
+    for (const l of inPart) {
+      expect(isWholeStepPart(l.part)).toBe(true);
+      // Each walks all four steps on one passage, so it has no single step of its own.
+      expect(l.move, `lesson ${l.n}`).toBeUndefined();
+      for (const h of ['The idea', 'How to do it', 'Watch out for']) expect(l.body, `lesson ${l.n}`).toMatch(new RegExp(`^## ${h}`, 'm'));
+      expect(l.body, `lesson ${l.n}`).toMatch(/^## Worked example: /m);
+      for (const step of ['Observe', 'Investigate', 'Interpret', 'Reflect']) expect(l.body, `lesson ${l.n} ${step}`).toMatch(new RegExp(`\\*\\*${step}\\.\\*\\*`));
+      expect(l.body, `lesson ${l.n}`).toMatch(/To go further:/);
+    }
+    expect(inPart[0].notebook.map((f) => f.id)).toEqual(['prophet-passage', 'prophet-setting', 'prophet-charge', 'prophet-hope', 'prophet-now']);
+    // Daniel 7 pays off lesson 8's long worked example on "Son of Man".
+    expect(inPart[1].body).toMatch(/\(\/study\/8\)/);
+    expect(lessons.find((l) => l.n === 8)!.body).toMatch(/Daniel 7:13/);
   });
   it('keeps every notebook field a reader could have saved before the split, so no answer is lost', () => {
     // The field ids of lessons 15 to 19 as published (2026-11-30). An answer is stored by field id,

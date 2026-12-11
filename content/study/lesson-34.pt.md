@@ -88,10 +88,11 @@ na porta e perguntar se ela precisa de alguma coisa, e depois voltar de verdade 
 
 ## Onde isso deixa você
 
-Agora você leu cinco tipos de texto do jeito que foram feitos para ser lidos, e levou cada um por quatro
+Agora você leu sete tipos de texto do jeito que foram feitos para ser lidos, e levou cada um por quatro
 passos: observar, investigar, interpretar, refletir. Juntos, eles dizem algo que a Bíblia diz em toda
 parte. O resgate vem primeiro. O poder é visto e chamado pelo nome. Os perdidos são procurados e os
-encontrados são celebrados. As pessoas são ouvidas lá do fundo do mar. E a aceitação é um presente que
+encontrados são celebrados. As pessoas são ouvidas lá do fundo do mar. O culto sem justiça é recusado,
+e as feras não têm a última palavra. E a aceitação é um presente que
 muda o jeito como você vive.
 
 Você não precisa decidir hoje o que pensa sobre tudo isso. Se quiser ir mais longe, [O

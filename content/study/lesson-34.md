@@ -86,10 +86,11 @@ knock and ask if she needs anything, and then actually come back the next week.
 
 ## Where this leaves you
 
-You've now read five kinds of writing the way they were meant to be read, and walked each one through
+You've now read seven kinds of writing the way they were meant to be read, and walked each one through
 four steps: observe, investigate, interpret, reflect. Together they say something the Bible says
 everywhere. Rescue comes first. Power is seen and named. The lost are looked for and the found are
-celebrated. People are heard from the bottom of the sea. And acceptance is a gift that changes how you
+celebrated. People are heard from the bottom of the sea. Worship without justice is refused, and the
+beasts don't get the last word. And acceptance is a gift that changes how you
 live.
 
 You don't have to decide what you think about any of that today. If you want to go further, [The
