@@ -139,7 +139,8 @@ manuscritos más antiguos no lo tienen. Señala que eso está impreso en su Bibl
    es una evasiva ni un truco. Significa que la historia te puede llevar hasta la orilla: una
    ejecución real, una afirmación real y muy temprana, gente sincera. No te puede llevar al
    otro lado. Cruzar es una decisión que se toma con la evidencia, no una que la evidencia
-   obliga. *[consensus: sobre los límites del método]*
+   obliga. Algunos historiadores, entre ellos Michael Licona, sostienen que la historia puede ir
+   más lejos; la mayoría no. *[strong majority]*
 
 **La invitación, y cómo hacerla.** Hazla después de la explicación y antes de la práctica,
 mientras el cuarto todavía sostiene el peso de todo. Di algo muy parecido a esto, una vez:

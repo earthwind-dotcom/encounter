@@ -135,8 +135,9 @@ manuscripts lack it. Point out that this is printed in their Bible, not hidden f
    one-time event that breaks the pattern is exactly what that method is worst at. That is
    not a dodge and it is not a trick. It means history can carry you to the edge: a real
    execution, a real and very early claim, sincere people. It cannot carry you across.
-   Crossing is a decision made with the evidence, not one forced by it.
-   *[consensus about the method's limits]*
+   Crossing is a decision made with the evidence, not one forced by it. Some historians,
+   Michael Licona among them, argue that history can go further; most don't.
+   *[strong majority]*
 
 **The invitation, and how to make it.** Do this after the brief and before the practice,
 while the room is still holding the weight of it. Say something close to this, once:
