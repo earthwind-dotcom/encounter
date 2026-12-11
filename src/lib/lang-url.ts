@@ -44,9 +44,6 @@ export function isLocalizable(href: string): boolean {
   return LOCAL_EXACT.has(p) || LOCAL_PATTERNS.some((re) => re.test(p));
 }
 
-/** A share card beside a localizable page (/questions/x/opengraph-image) follows its page. */
-const ogParent = (p: string) => (p === '/opengraph-image' ? '/' : p.endsWith('/opengraph-image') ? p.slice(0, -'/opengraph-image'.length) : null);
-
 /**
  * Split a request path into its language and the bare route. Only /es and /pt count as prefixes;
  * `prefixed` says whether the URL carried one.
@@ -67,7 +64,7 @@ export function lhref(lang: Lang, href: string): string {
   const { path, prefixed } = splitLang(pathOnly(href));
   if (prefixed) return href; // already carries a language
   const p = pathOnly(href);
-  if (!isLocalizable(p) && !(ogParent(p) && isLocalizable(ogParent(p)!))) return href;
+  if (!isLocalizable(p)) return href;
   const rest = href.slice(href.split(/[?#]/)[0].length);
   return `/${lang}${path === '/' ? '' : path}${rest}`;
 }

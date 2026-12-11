@@ -18,7 +18,7 @@ import { LearnerTools } from '@/components/learner-tools';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { canOpen } from '@/lib/access';
 import { Marked } from 'marked';
-import { articleLd, breadcrumbLd, editionsOf, ldGraph, seo } from '@/lib/seo';
+import { articleLd, breadcrumbLd, editionsOf, ldGraph, seo, shareCardPath } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
@@ -68,7 +68,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
       citations: q.works,
       hub: { name: hub, path: '/questions' },
       reviews: q.reviews.map((r) => ({ name: people.find((p) => p.id === r.who)?.name ?? r.who, date: r.date })),
-      image: `/questions/${slug}/opengraph-image`,
+      image: shareCardPath(lang, `/questions/${slug}`),
     }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/questions' }, { name: q.title, path: `/questions/${slug}` }], lang),
   );

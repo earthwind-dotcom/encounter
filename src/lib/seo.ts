@@ -5,7 +5,7 @@ import { siteUrl } from './site';
 
 /**
  * Search and share metadata, from one place. Pages pass their path and the reader's language;
- * this returns the canonical URL, og:url and og:locale, so every tracked or shared variant
+ * this returns the canonical URL, og:url, og:locale and the share card in that language, so every tracked or shared variant
  * (?utm_…, Instagram's ?igsh=…) folds into one address, and a Spanish or Portuguese page says so.
  *
  * Pure, with no server imports, so tests can call it directly.
@@ -26,6 +26,27 @@ export const SITE_DESCRIPTION: Record<Lang, string> = {
   es: 'Una mirada honesta y basada en investigación a Jesús y la Biblia, en palabras sencillas. Las preguntas difíciles son bienvenidas. Una invitación real, y libertad real para decir que no.',
   pt: 'Um olhar honesto e baseado em pesquisa para Jesus e a Bíblia, em palavras simples. Perguntas difíceis são bem-vindas. Um convite real, e liberdade real para dizer não.',
 };
+
+/**
+ * Pages with a card of their own (the rest share the home card). Mirrors the routes in
+ * src/lib/og-cards.ts.
+ */
+const OWN_CARD = [/^\/course\/\d+$/, /^\/study\/\d+$/, /^\/questions\/[a-z0-9-]+$/, /^\/practices\/[a-z0-9-]+$/];
+
+/**
+ * The share card for a page, in a language (F229): /og/es/course/3 for the Spanish session 3,
+ * /og/pt/home for any Portuguese page without a card of its own. The language is in the address
+ * because crawlers and link previews send no cookies.
+ */
+export function shareCardPath(lang: Lang, path: string): string {
+  const p = path.split(/[?#]/)[0].replace(/\/+$/, '');
+  return `/og/${lang}/${OWN_CARD.some((re) => re.test(p)) ? p.slice(1) : 'home'}`;
+}
+
+/** og:image for a page, sized and typed so unfurlers needn't fetch it to lay out the preview. */
+export function shareImage(lang: Lang, path: string, alt: string) {
+  return { url: shareCardPath(lang, path), width: 1200, height: 630, type: 'image/jpeg', alt };
+}
 
 /** The absolute URL of a path on this site: the canonical form, no query, no trailing slash. */
 export function canonicalUrl(path: string): string {
@@ -62,6 +83,7 @@ export function seo(path: string, lang: Lang, o: SeoOptions = {}): Metadata {
   // same, unless the text here is an English fallback, which defers to the English page.
   const url = canonicalUrl(local ? lhref(lang, path) : path);
   const canonical = local && editions.includes(lang) ? url : canonicalUrl(path);
+  const image = shareImage(lang, path, o.title ?? HOME_TITLE[lang]);
   const languages = local ? Object.fromEntries(Object.entries(languageAlternates(path, editions)).map(([k, v]) => [k, canonicalUrl(v)])) : undefined;
   return {
     alternates: { canonical, ...(languages ? { languages } : {}) },
@@ -73,7 +95,9 @@ export function seo(path: string, lang: Lang, o: SeoOptions = {}): Metadata {
       alternateLocale: LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
       ...(o.title ? { title: o.title } : {}),
       ...(o.description ? { description: o.description } : {}),
+      images: [image],
     },
+    twitter: { card: 'summary_large_image', images: [image] },
     ...(o.gated ? { robots: { index: false, follow: true } } : {}),
   };
 }
