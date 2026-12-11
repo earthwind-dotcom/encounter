@@ -227,7 +227,33 @@ describe('the study notebook', () => {
   });
 });
 
+/** Which lessons have a Spanish twin (lesson-NN.es.md). Part two first, then part one (F76). */
+const ES_TRANSLATED = (n: number) => n <= 7 || n >= 15;
+
 describe('Reading the Bible Well in Spanish and Portuguese', () => {
+  it('gives every translated lesson a Spanish twin with the same shape, notebook ids and step', () => {
+    const es = getLessons('es');
+    for (const e of lessons.filter((l) => ES_TRANSLATED(l.n))) {
+      const file = `lesson-${String(e.n).padStart(2, '0')}.es.md`;
+      expect(files, file).toContain(file);
+      const l = es.find((x) => x.n === e.n)!;
+      expect(l.translated, file).toBe(true);
+      expect([l.part, l.move], file).toEqual([e.part, e.move]);
+      // Same ids and kinds in the same order, so answers saved in one language open in the other.
+      expect(l.notebook.map((f) => [f.id, f.kind]), file).toEqual(e.notebook.map((f) => [f.id, f.kind]));
+      for (const f of l.notebook) expect(f.label, `${file} ${f.id}`).not.toBe('');
+      expect(l.step, file).not.toBe('');
+      expect(l.step, file).not.toBe(e.step);
+      expect(l.doTime, file).not.toBe(e.doTime);
+      // The worked passage is the same passage, named in Spanish.
+      const where = (ref: string) => { const r = parseRefs(ref)[0]; return r && [r.book, r.from, r.to]; };
+      expect(where(l.example), file).toEqual(where(e.example));
+      if (e.body.match(/^## Worked example/m)) expect(l.body, file).toMatch(/^## Ejemplo resuelto/m);
+      expect(l.body, file).toMatch(/^## (Ten c|C)uidado con/m);
+      expect(l.body, file).not.toMatch(/^## (The idea|How to do it|Worked example|Watch out for)/m);
+    }
+  });
+
   it('names every lesson in the reader’s language, so an index never mixes languages', async () => {
     const { getLessons } = await import('@/lib/study');
     const en = getLessons('en');
@@ -239,7 +265,7 @@ describe('Reading the Bible Well in Spanish and Portuguese', () => {
         expect(l.title, `${lang} ${l.n}`).not.toBe(e.title);
         expect(l.question, `${lang} ${l.n}`).not.toBe(e.question);
         expect(l.step, `${lang} ${l.n}`).not.toBe(e.step);
-        expect(l.translated, `${lang} ${l.n}`).toBe(l.n >= 15); // part two is translated; part one not yet
+        expect(l.translated, `${lang} ${l.n}`).toBe(lang === 'es' ? ES_TRANSLATED(l.n) : l.n >= 15); // Portuguese: part two only
         expect([l.part, l.move, l.pos], `${lang} ${l.n}`).toEqual([e.part, e.move, e.pos]);
         expect(l.notebook.map((f) => f.id), `${lang} ${l.n}`).toEqual(e.notebook.map((f) => f.id));
       }
