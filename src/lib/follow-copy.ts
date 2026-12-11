@@ -12,6 +12,9 @@ type T = Record<Lang, string>;
  */
 export const FOLLOW_HREF = '/follow';
 export const RHYTHM_HREF = '/follow/rhythm';
+/** The new-follower track (F41 F35): /follow/first-weeks/<slug>, listed on /follow#first-weeks. */
+export const FIRST_WEEKS_BASE = '/follow/first-weeks';
+export const firstWeeksHref = (slug: string) => `${FIRST_WEEKS_BASE}/${slug}`;
 export const THRESHOLD_HREF = '/follow/threshold';
 
 /** Private notebook keys (the `notes` table, the same store as a session's notes). */
@@ -154,6 +157,20 @@ export const RHYTHM = {
   thresholdLink: { en: 'Read Stage 3: Threshold', es: 'Lee la Etapa 3: Umbral', pt: 'Leia a Etapa 3: Limiar' },
 } satisfies Record<string, T>;
 
+/** The first weeks: four short pieces at the consensus level, each with a practice and a notebook field. */
+export const FIRST = {
+  name: { en: 'The first weeks', es: 'Las primeras semanas', pt: 'As primeiras semanas' },
+  title: { en: 'Four short pieces for the first weeks', es: 'Cuatro textos breves para las primeras semanas', pt: 'Quatro textos curtos para as primeiras semanas' },
+  body: {
+    en: 'What Christians broadly share, not one church’s view: the Creed, the Table, finding a healthy church, and doubt after a yes. Each takes a few minutes, ends with one small thing to try, and leaves the rest to the church you join.',
+    es: 'Lo que los cristianos comparten en general, no la postura de una sola iglesia: el Credo, la Mesa, encontrar una iglesia sana y la duda después del sí. Cada uno toma unos minutos, termina con una cosa pequeña para probar y deja lo demás a la iglesia a la que te unas.',
+    pt: 'O que os cristãos compartilham em geral, não a visão de uma só igreja: o Credo, a Mesa, encontrar uma igreja saudável e a dúvida depois do sim. Cada um leva alguns minutos, termina com uma coisa pequena para experimentar e deixa o resto para a igreja em que você entrar.',
+  },
+  any: { en: 'Read them in any order.', es: 'Léelos en el orden que quieras.', pt: 'Leia na ordem que quiser.' },
+  next: { en: 'Next in the first weeks', es: 'Lo siguiente en las primeras semanas', pt: 'O próximo nas primeiras semanas' },
+  first: { en: 'Back to the first piece', es: 'Volver al primer texto', pt: 'Voltar ao primeiro texto' },
+} satisfies Record<string, T>;
+
 /** Words shared by the Threshold page (and the pieces that follow it). */
 export const PIECE = {
   notebook: { en: 'In your notebook', es: 'En tu cuaderno', pt: 'No seu caderno' },
@@ -170,5 +187,7 @@ export const PIECE = {
     es: 'No se envía nada, ni se le avisa a nadie, hasta que escribas un mensaje y presiones Enviar.',
     pt: 'Nada é enviado, e ninguém fica sabendo, até você escrever uma mensagem e tocar em Enviar.',
   },
+  tryThis: { en: 'Try this', es: 'Prueba esto', pt: 'Experimente' },
+  sources: { en: 'Where this comes from', es: 'De dónde viene esto', pt: 'De onde vem isto' },
   back: { en: 'Back to After the yes', es: 'Volver a Después del sí', pt: 'Voltar para Depois do sim' },
 } satisfies Record<string, T>;

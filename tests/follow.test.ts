@@ -2,8 +2,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
-import { getFollowPiece, getFollowPieces } from '@/lib/follow';
-import { FOLLOW, FOLLOW_HREF, OPEN_QUESTIONS, PIECE, RHYTHM, RHYTHM_HREF, RHYTHM_READ, RHYTHM_REST, SERVE_KEY, STAGE_NAMES, THRESHOLD_HREF, THRESHOLD_KEY } from '@/lib/follow-copy';
+import { getFirstWeeks, getFollowPiece, getFollowPieces, pieceKey } from '@/lib/follow';
+import { FIRST, firstWeeksHref, FOLLOW, FOLLOW_HREF, OPEN_QUESTIONS, PIECE, RHYTHM, RHYTHM_HREF, RHYTHM_READ, RHYTHM_REST, SERVE_KEY, STAGE_NAMES, THRESHOLD_HREF, THRESHOLD_KEY } from '@/lib/follow-copy';
 import { STAGE_COPY } from '@/lib/stage-copy';
 import { FINISH } from '@/lib/finish';
 import { gateFor } from '@/lib/access';
@@ -86,7 +86,7 @@ describe('the Threshold piece (content/follow)', () => {
 
 describe('the words on the follow pages', () => {
   it('has every UI string in English, Spanish and Portuguese, with no em dashes', () => {
-    for (const set of [FOLLOW, RHYTHM, PIECE, STAGE_NAMES, { offerName: OFFER_NAME, stepNext: STAGE_COPY.stepNext, alreadyYes: FINISH.alreadyYes }]) {
+    for (const set of [FOLLOW, RHYTHM, PIECE, FIRST, STAGE_NAMES, { offerName: OFFER_NAME, stepNext: STAGE_COPY.stepNext, alreadyYes: FINISH.alreadyYes }]) {
       for (const [k, rec] of Object.entries(set)) {
         const r = rec as Record<string, string>;
         for (const l of LANGS) {
@@ -169,5 +169,77 @@ describe('the group pathway pages PR #58 links to', () => {
     const page = read('src/app/facilitate/pathway/[slug]/page.tsx');
     expect(page).toMatch(/stage2: \{ href: RHYTHM_HREF/);
     expect(page).toMatch(/stage3: \{ href: THRESHOLD_HREF/);
+  });
+});
+
+describe('the first weeks (F41 F35)', () => {
+  const SLUGS = ['creed', 'table', 'church', 'doubt-after-yes'];
+  const routes = new Set<string>(['/talk', '/talk?topic=church', '/questions', ...getQuestions('en').map((q) => `/questions/${q.slug}`)]);
+
+  it('has the four pieces, in order, in English and Spanish', () => {
+    for (const l of ['en', 'es'] as const) {
+      const w = getFirstWeeks(l);
+      expect(w.map((p) => p.slug), l).toEqual(SLUGS);
+      for (const p of w) expect(p.translated, `${p.slug} ${l}`).toBe(true);
+    }
+  });
+
+  it('keeps each piece short, with a practice, a notebook prompt and an open door', () => {
+    for (const l of ['en', 'es'] as const) {
+      for (const p of getFirstWeeks(l)) {
+        const words = p.body.split(/\s+/).length;
+        expect(words, `${p.slug} ${l}: ${words} words`).toBeLessThan(650);
+        expect(p.practice?.title && p.practice.body, `${p.slug} ${l}: practice`).toBeTruthy();
+        expect(p.prompt?.label && p.prompt.placeholder, `${p.slug} ${l}: prompt`).toBeTruthy();
+        expect(p.body.split(/^## /m).pop(), `${p.slug} ${l}`).toMatch(/^(Where this leaves you|¿Y ahora qué\?)/);
+        for (const m of p.body.matchAll(/\]\((\/[^)]*)\)/g)) expect(routes.has(m[1]), `${p.slug} ${l}: ${m[1]}`).toBe(true);
+      }
+    }
+  });
+
+  it('stays at the consensus level and leaves practice to the host church (P12)', () => {
+    for (const l of ['en', 'es'] as const) {
+      const by = Object.fromEntries(getFirstWeeks(l).map((p) => [p.slug, p.body.replace(/\s+/g, ' ')]));
+      // The Creed: the shared text, the apostle legend rejected, the one real reading difference debated.
+      expect(by.creed, l).toMatch(/\*\[rejected\]\*/);
+      expect(by.creed, l).toMatch(/\*\[consensus\]\*/);
+      expect(by.creed, l).toMatch(/\*\[debated: /);
+      // The Table: 1 Corinthians 11 and Acts 2 as consensus; presence and who/how often debated.
+      expect(by.table, l).toMatch(/1 (Corinthians|Corintios) 11:23-26/);
+      expect(by.table.match(/\*\[debated: /g)?.length, l).toBe(2);
+      expect(by.table, l).toMatch(/church you join|iglesia a la que te unas/);
+      // A healthy church: the signs are offered as ours, not as consensus.
+      expect(by.church, l).toMatch(/\*\[our read\]\*/);
+      expect(by.church, l).toMatch(/\/questions\/church-hurt-me/);
+      // Doubt after yes: points to real help first when it is a crisis.
+      expect(by['doubt-after-yes'], l).toMatch(/988/);
+      expect(by['doubt-after-yes'], l).toMatch(/\/questions\/doubt/);
+    }
+  });
+
+  it('never names a denomination’s practice as the answer', () => {
+    for (const l of ['en', 'es'] as const) {
+      for (const p of getFirstWeeks(l)) {
+        expect(p.body, `${p.slug} ${l}`).not.toMatch(/\b(we|our church) (baptize|believe that the bread)|transubstantiation is (true|right)|the right way to/i);
+      }
+    }
+  });
+
+  it('only cites real, named books', () => {
+    const creed = getFollowPiece('creed', 'en')!;
+    expect(creed.sources.join(' ')).toMatch(/Kelly, \*Early Christian Creeds\*/);
+    for (const p of getFirstWeeks('en')) for (const s of p.sources) expect(s, p.slug).toMatch(/\(.*\d{4}\)/);
+  });
+
+  it('is public, in the sitemap, listed on /follow, and keeps its notes in the notebook', () => {
+    const map = read('src/app/sitemap.ts');
+    expect(map).toContain('getFirstWeeks');
+    expect(read('src/app/follow/page.tsx')).toContain('id="first-weeks"');
+    for (const s of SLUGS) {
+      expect(gateFor(firstWeeksHref(s)), s).toBeNull();
+      const d = describeItem(pieceKey(s), 'en');
+      expect(d.href, s).toBe(`${firstWeeksHref(s)}#notebook`);
+      expect(d.title, s).toBe(getFollowPiece(s, 'en')!.title);
+    }
   });
 });
