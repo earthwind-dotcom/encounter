@@ -1491,8 +1491,6 @@ html:has(.annotated) .dawn i { opacity: .38; }
 }
 
 /* =====================================================   L4: the lesson reader (lesson-reader.tsx). A step rail on the left, the reading column, and
-=======
-/* =====================================================   L4: the lesson reader (lesson-reader.tsx). A step rail on the left, the reading column, and
    your notes docked on the right; on phones the rail is a row in the top bar plus a sheet.
    ============================================================ */
 .reader-rail { display: none; }
@@ -1612,7 +1610,6 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .reader-meter > span, .reader-segs > span > span, .reader-dot, .reader-step { transition: none; }
   .reader-notes { animation: none; }
 }
-=======
 /* ---------- the You page (/you) ---------- */
 /* The header: a soft dawn wash behind the person's name, and their initials ringed in light. */
 .you-hero::before {
