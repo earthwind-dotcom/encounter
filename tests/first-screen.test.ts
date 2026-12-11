@@ -33,7 +33,7 @@ describe('the "not translated yet" note', () => {
   });
 
   it('is used by both lesson routes, chip in the meta line and notice under the header', () => {
-    for (const f of ['src/app/course/[n]/page.tsx', 'src/app/study/[n]/page.tsx']) {
+    for (const f of ['src/app/[lang]/course/[n]/page.tsx', 'src/app/[lang]/study/[n]/page.tsx']) {
       const src = read(f);
       expect(src, f).toMatch(/<UntranslatedNote lang=\{lang\} variant="chip" \/>/);
       expect(src, f).toMatch(/<UntranslatedNote lang=\{lang\} variant="full" \/>/);
