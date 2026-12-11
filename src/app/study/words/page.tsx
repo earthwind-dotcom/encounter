@@ -76,9 +76,9 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
             </label>
             <button type="submit" className="btn"><Search size={15} /> {pick(W.go, lang)}</button>
             {missing && <p id="ref-error" role="alert" className="sans m-0 w-full text-small font-medium text-[var(--danger)]">{problem}</p>}
-            <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-micro text-[var(--ink-soft)]">
+            <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 text-micro text-[var(--ink-soft)]">
               {pick(W.try, lang)}:
-              {tries.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="font-medium">{t}</Link>)}
+              {tries.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="inline-flex min-h-11 items-center font-medium">{t}</Link>)}
             </p>
           </form>
           {passage && (
