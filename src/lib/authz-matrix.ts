@@ -78,7 +78,7 @@ export const ACTION_MATRIX = {
   appendNotebookEntry: MEMBER,
   // talk to someone
   requestConversation: PUBLIC,
-  setRequestStatus: FACILITATOR,
+  setRequestStatus: ADMIN, // #36: Talk messages are admin-only
   // roles
   setRole: ADMIN,
   // groups
