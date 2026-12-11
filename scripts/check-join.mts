@@ -124,7 +124,13 @@ try {
   // 5. An unknown code is a real, friendly 404.
   const res = await guest.goto(`${BASE}/join/ZZZZZ9`);
   check(res?.status() === 404, 'an unknown code returns 404');
-  const heading = (await guest.getByRole('heading', { level: 1 }).first().innerText().catch(() => '')).trim();
+  // Next.js sends a page-level notFound() as a 404 with an empty HTML shell and draws the not-found
+  // UI on the client (the same for every route here), so wait for it rather than reading it at once.
+  // On a slow CI runner the page was checked before it had drawn.
+  const heading = await guest
+    .getByRole('heading', { level: 1, name: 'That group link didn’t work.' })
+    .waitFor({ timeout: 15_000 })
+    .then(() => 'That group link didn’t work.', async () => (await guest.getByRole('heading', { level: 1 }).first().innerText().catch(() => '')).trim());
   if (heading !== 'That group link didn’t work.') console.log(`  the 404 page said: ${JSON.stringify((await guest.locator('body').innerText()).slice(0, 600))}`);
   check(heading === 'That group link didn’t work.', 'and says so plainly');
 
