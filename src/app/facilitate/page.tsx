@@ -216,10 +216,11 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
               <input className="input" type="search" name="q" defaultValue={q} maxLength={120} autoComplete="off" />
             </label>
             <button className="btn btn-ghost" type="submit"><Search size={16} aria-hidden="true" /> {c('search')}</button>
-            {(q || after) && <Link href={`${lhref(lang, '/facilitate')}#people`} className="inline-flex min-h-11 items-center text-small font-medium">{c('everyone')}</Link>}
+            {(q || after) && <Link href={`${lhref(lang, '/facilitate')}#people`} className="sans inline-flex min-h-11 items-center text-small font-medium">{c('everyone')}</Link>}
           </form>
           {people.users.length === 0 && <p className="sans mt-4 text-small text-[var(--ink-soft)]" role="status">{c('noMatch')}</p>}
-          <div className="mt-5 overflow-x-auto">
+          {/* relative: the screen-reader-only labels inside are positioned, and would otherwise escape the scroller on phones. */}
+          <div className="relative mt-5 overflow-x-auto">
             <table className="sans w-full border-collapse text-small">
               <thead>
                 <tr className="text-left text-micro text-[var(--faint)]">
