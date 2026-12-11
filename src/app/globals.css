@@ -250,6 +250,10 @@ a:hover { color: var(--ink); }
   border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
 }
+/* The group progress grid's name column stays put while the grid scrolls sideways: the same glass
+   tint, but over solid paper, so the columns and part titles scrolling under it don't show through.
+   It sticks at -left-2, over the well's 8px padding, so nothing peeks out to its left either. */
+.grid-sticky { background: linear-gradient(var(--glass-inner), var(--glass-inner)), var(--paper); }
 /* Anything you can click that is a card lifts toward you. */
 .lift { transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease); }
 /* Hover lifts only where there is a real pointer: on touch a tap would leave the card stuck up (F151). */
