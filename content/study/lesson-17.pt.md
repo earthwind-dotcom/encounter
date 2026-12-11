@@ -4,13 +4,13 @@ part: parable
 move: observe
 title: "Ler uma parábola: descubra para quem foi contada"
 question: "Com quem Jesus estava falando quando contou esta história?"
-step: "Ler uma parábola"
+step: "Observar uma parábola"
 doTime: "45 min com sua passagem"
 example: "Lucas 15:1–32"
 notebook:
   - id: parable-passage
     label: "Que parábola você está lendo?"
-    hint: "Lucas 10:25-37, Lucas 18:9-14, Mateus 20:1-16, Mateus 13:44-46 e Lucas 16:19-31 funcionam bem."
+    hint: "Lucas 10:25-37, Lucas 18:9-14, Mateus 20:1-16, Mateus 13:44-46 e Lucas 16:19-31 funcionam bem. Você vai levá-la pelos quatro passos."
     kind: line
   - id: parable-audience
     label: "Para quem ela foi contada, e por quê?"
@@ -20,9 +20,13 @@ notebook:
     label: "Onde a história quebra as regras do seu mundo?"
     hint: "O momento em que quem ouvia pela primeira vez teria dito: ninguém faz isso."
     kind: long
-  - id: parable-you
-    label: "Que personagem você é convidado a ser?"
-    hint: "As parábolas costumam terminar com alguém que precisa decidir. Onde ela deixa quem ouve?"
+  - id: parable-repeat
+    label: "Repetições, e a série a que ela pertence"
+    hint: "Palavras ou movimentos que voltam. Ela faz parte de um grupo de parábolas contadas juntas? Ponha lado a lado."
+    kind: long
+  - id: parable-questions
+    label: "Perguntas"
+    hint: "Costumes, dinheiro, pessoas ou reações que você não entende. Marque com estrela as duas ou três que mais importam."
     kind: long
 ---
 
@@ -34,6 +38,10 @@ esquecer quem estava na sala.
 
 Parábolas não são códigos em que cada detalhe representa alguma coisa. Normalmente elas fazem um ou
 dois pontos bem afiados, e o ponto muitas vezes cai sobre as mesmas pessoas que fizeram a pergunta.
+
+Esta parte do curso percorre os quatro passos com uma parábola que você escolhe: **observá-la** (esta
+lição), **investigar** o mundo dela, **interpretar** o ponto dela, e depois **refletir** sobre onde ela
+deixa você. Hoje é para olhar: o contexto, a história, a virada, o final.
 
 ## O que procurar numa parábola
 
@@ -52,7 +60,8 @@ dois pontos bem afiados, e o ponto muitas vezes cai sobre as mesmas pessoas que 
    servo esperaria que acontecesse?
 3. **Encontre a virada.** Onde ela quebra essas expectativas?
 4. **Pergunte quem é quem.** Que personagem está no lugar onde os primeiros ouvintes estavam?
-5. **Repare em como termina,** e no que ela deixa para você decidir.
+5. **Repare em como termina,** e no que ela deixa aberto.
+6. **Escreva suas perguntas,** sobretudo sobre as partes do mundo dela que você não conhece.
 
 ## Exemplo resolvido: Lucas 15
 
@@ -86,13 +95,12 @@ esses anos tenho trabalhado como um escravo ao teu serviço e nunca desobedeci �
 O pai sai também para falar com ele, e insiste. E a história para. Nunca ficamos sabendo se o irmão
 mais velho entra.
 
-**Quem é quem.** Os publicanos e pecadores são o filho mais novo, a ovelha perdida e a moeda perdida.
-Os fariseus e mestres da lei, que cumpriam cada mandamento e reclamavam da mesa, são o irmão mais
-velho. A história de Jesus é um convite para eles: a festa também é para vocês, se quiserem entrar. Se
-eles entram ou não fica em aberto, porque a escolha era deles, e é do leitor. *[strong majority: o irmão mais velho é o ponto para onde o capítulo inteiro caminha]*
-
-**Numa frase.** Deus faz festa quando os perdidos voltam para casa, e sai para implorar às pessoas que
-nunca foram embora mas não querem vir para a mesa.
+**Perguntas** (as com estrela importam mais)
+- ⭐ Quem são o irmão mais velho, a ovelha e a moeda? O contexto (15:1-2) é a pista.
+- ⭐ Por que a história para antes de sabermos se o irmão mais velho entra?
+- Por que os publicanos eram tão odiados?
+- Um pai correndo até o filho teria escandalizado alguém?
+- Por que há festa toda vez?
 
 Esta lição nasceu de um projeto de interpretação de Lucas 15 escrito para um curso de interpretação
 bíblica na Life Pacific College em 2018, reescrito para o Encounter. As contagens de palavras foram
@@ -104,7 +112,8 @@ conferidas com o texto grego por trás do estudo de palavras deste site.
   história. Não construa uma doutrina sobre a túnica.
 - **Pular o contexto.** Sem 15:1-2, o capítulo é uma história bonita sobre perdão. Com ele, é um
   desafio para pessoas religiosas.
-- **Decidir rápido demais qual irmão você é.** A maioria dos leitores descobre que já foi os dois.
+- **Decidir rápido demais qual irmão você é.** A maioria dos leitores descobre que já foi os dois. Essa
+  pergunta é para o passo 4.
 
 Para ir mais longe: Kenneth E. Bailey, *Finding the Lost: Cultural Keys to Luke 15* (Concordia, 1992),
 e Klyne Snodgrass, *Stories with Intent: A Comprehensive Guide to the Parables of Jesus* (Eerdmans, 2008).
