@@ -1957,3 +1957,15 @@ html:has(.annotated) .dawn i { opacity: .38; }
 .week-step .week-step-n { background: var(--glass-inner-2); color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--rule); }
 .week-step.is-here { color: var(--ink); border-color: var(--accent) !important; background: var(--accent-soft) !important; }
 .week-step.is-here .week-step-n { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+/* The content desk (/facilitate/content, F243): quiet "not started" pills, the needs tiles, the table. */
+.desk-none { color: var(--faint); background: transparent; border-style: dashed; }
+.desk-need { color: var(--ink); }
+.desk-need.is-on { border-color: var(--accent) !important; background: var(--accent-soft) !important; box-shadow: inset 0 0 0 1px var(--accent); }
+.desk-table table { min-width: 860px; }
+.desk-table th, .desk-table td { padding: .85rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.desk-table thead th { font-size: var(--text-micro); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); background: var(--glass-inner-2); }
+.desk-table tbody th { font-weight: 400; max-width: 26rem; }
+.desk-table tbody tr:last-child > * { border-bottom: 0; }
+.desk-table tbody tr:hover > * { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+.desk-table td.text-right, .desk-table th.text-right { text-align: right; }

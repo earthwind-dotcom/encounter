@@ -162,5 +162,6 @@ export const ROUTE_MATRIX = {
   // admins
   '/facilitate/measures': ADMIN,
   '/facilitate/suggestions': ADMIN,
+  '/facilitate/content': ADMIN,
   'GET /api/debug/ip': ADMIN,
 } as const satisfies Record<string, AuthzRow>;

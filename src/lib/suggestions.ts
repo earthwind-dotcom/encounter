@@ -142,3 +142,9 @@ export async function noteSuggestion(db: Db, user: Pick<User, 'id' | 'role'> | n
   const rows = await db.query<{ id: number }>('UPDATE edit_suggestions SET note = $1 WHERE id = $2 RETURNING id', [String(note ?? '').trim().slice(0, MAX_NOTE), id]);
   return rows.length === 1;
 }
+
+/** Open ("new") suggestions per page, for the content desk. Admins only. */
+export async function openSuggestionsByPage(db: Db, user: Pick<User, 'role'> | null): Promise<{ page: string; n: number }[] | null> {
+  if (!isAdmin(user)) return null;
+  return db.query<{ page: string; n: number }>(`SELECT page, count(*)::int AS n FROM edit_suggestions WHERE status = 'new' GROUP BY page`);
+}
