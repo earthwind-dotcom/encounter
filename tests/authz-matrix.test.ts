@@ -373,7 +373,7 @@ async function visit(key: string, file: string, w: World): Promise<'allow' | 'de
   let result;
   if (method) {
     const handler = mod[method] as (req: Request) => Promise<Response>;
-    const init: RequestInit = { method, headers: { origin: 'http://localhost', host: 'localhost', 'content-type': 'application/json' } };
+    const init: { method: string; headers: Record<string, string>; body?: string } = { method, headers: { origin: 'http://localhost', host: 'localhost', 'content-type': 'application/json' } };
     if (method === 'POST') init.body = JSON.stringify({ kind: 'note', itemKey: 'course:3', body: 'x' });
     const { NextRequest } = await import('next/server');
     result = await settle(handler(new NextRequest(`http://localhost${url}`, init)));

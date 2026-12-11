@@ -470,6 +470,7 @@ export const getAboutPages = cache((): AboutPage[] => {
     for (const f of readdirSync(dir).filter((x) => /^[a-z-]+\.md$/.test(x))) {
       const { data, md } = readAboutMd(path.join(dir, f));
       const slug = f.replace(/\.md$/, '');
+      // Content, not UI copy: a translation's title exists only once its file does.
       const title: Localized = { en: String(data.title) };
       const langs: Lang[] = ['en'];
       for (const l of ['es', 'pt'] as const) {
