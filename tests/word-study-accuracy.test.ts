@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { formatGloss, origAttrs } from '@/lib/word-segments';
 import { buildEntry, type LexRow } from '@/lib/lexicon-senses';
 import { getLexiconEntry, getReaderVerses, getStudyVerse } from '@/lib/word-study';
-import { readerLabels } from '@/app/study/word-reader-data';
-import { F } from '@/app/study/families/copy';
+import { readerLabels } from '@/app/[lang]/study/word-reader-data';
+import { F } from '@/app/[lang]/study/families/copy';
 
 const ROOT = process.cwd();
 const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
@@ -170,7 +170,7 @@ describe('original-language text: language tags, direction and fonts (F28 F97 F1
     const css = read('src/app/orig-fonts.css');
     expect(css).toMatch(/unicode-range/);
     expect(css).not.toMatch(/https?:/);
-    expect(read('src/app/layout.tsx')).not.toMatch(/orig-fonts/);
+    expect(read('src/app/[lang]/layout.tsx')).not.toMatch(/orig-fonts/);
     expect(read('src/components/word-study/word-reader.tsx')).toMatch(/orig-fonts\.css/);
   });
 });

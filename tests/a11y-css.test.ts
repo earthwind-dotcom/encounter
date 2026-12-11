@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CONF_PREFIX, confInnerHtml } from '@/lib/i18n';
 
 const css = readFileSync('src/app/a11y.css', 'utf8');
-const layout = readFileSync('src/app/layout.tsx', 'utf8');
+const layout = readFileSync('src/app/[lang]/layout.tsx', 'utf8');
 const ci = readFileSync('.github/workflows/check.yml', 'utf8');
 const block = (query: string) => {
   const at = css.indexOf(query);
@@ -13,7 +13,7 @@ const block = (query: string) => {
 
 describe('accessibility layer (a11y.css)', () => {
   it('loads after globals.css on every page', () => {
-    expect(layout.indexOf("import './a11y.css'")).toBeGreaterThan(layout.indexOf("import './globals.css'"));
+    expect(layout.indexOf("import '../a11y.css'")).toBeGreaterThan(layout.indexOf("import '../globals.css'"));
   });
 
   it('grows compact controls to a 44px tap area without changing their drawn size (F160)', () => {

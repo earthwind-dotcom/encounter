@@ -19,7 +19,7 @@ describe('crisis help on /talk', () => {
     for (const c of Object.values(CRISIS)) for (const l of c.lines) expect(l.tel).toMatch(/^\d+$/);
   });
   it('renders above the form, so help shows before anyone writes', () => {
-    const page = readFileSync('src/app/talk/page.tsx', 'utf8');
+    const page = readFileSync('src/app/[lang]/talk/page.tsx', 'utf8');
     expect(page.indexOf('<CrisisHelp')).toBeGreaterThan(0);
     expect(page.indexOf('<CrisisHelp')).toBeLessThan(page.indexOf('<TalkForm'));
   });

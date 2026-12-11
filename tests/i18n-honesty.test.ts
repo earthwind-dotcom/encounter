@@ -79,7 +79,7 @@ describe('the course passage note', () => {
   });
 
   it('keeps the passage note gated on the session being translated', () => {
-    const page = read(path.join(ROOT, 'src/app/course/[n]/page.tsx'));
+    const page = read(path.join(ROOT, 'src/app/[lang]/course/[n]/page.tsx'));
     expect(page).toContain('passageNote(lang, s.translated)');
     // The page chrome is in the page language; only the guide's text carries its own lang.
     expect(page).not.toMatch(/<article[^>]*lang=\{textLang\}/);

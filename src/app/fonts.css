@@ -5,7 +5,7 @@
  *   - only the files a page can need: latin, plus latin-ext (ā, ḥ, ś in transliterations) which a
  *     browser downloads only when the page shows one of those letters (unicode-range). Cyrillic,
  *     Vietnamese and box-drawing subsets are dropped: the site is English, Spanish and Portuguese.
- *   - two files are preloaded (src/app/layout.tsx, FONT_PRELOADS): Newsreader upright and Geist,
+ *   - two files are preloaded (src/app/[lang]/layout.tsx, FONT_PRELOADS): Newsreader upright and Geist,
  *     the faces of the first screen. Italic and Plex Mono load when used.
  *   - font-display: swap, and metric-matched fallbacks (the same overrides next/font generated),
  *     so text shows at once and barely moves when the web font arrives.

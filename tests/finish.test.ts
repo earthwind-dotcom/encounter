@@ -28,19 +28,19 @@ describe('finishing a course (F108, F52)', () => {
     expect(DOOR_IDS.map(doorHref)).toEqual(['/course/pathway/offer#yes', '/course/pathway/offer#not-yet', '/course/pathway/offer#no']);
     const answers = read('src/components/offer-answers.tsx');
     for (const id of DOOR_IDS) expect(answers).toContain(`id="${id}"`);
-    expect(read('src/app/course/pathway/[slug]/page.tsx')).toContain('<OfferAnswers');
+    expect(read('src/app/[lang]/course/pathway/[slug]/page.tsx')).toContain('<OfferAnswers');
   });
 
   it('counts finished steps and notes, never answers about faith (P3)', () => {
-    const pages = read('src/app/course/complete/page.tsx') + read('src/app/study/complete/page.tsx') + read('src/components/finish-page.tsx') + read('src/components/offer-answers.tsx');
+    const pages = read('src/app/[lang]/course/complete/page.tsx') + read('src/app/[lang]/study/complete/page.tsx') + read('src/components/finish-page.tsx') + read('src/components/offer-answers.tsx');
     expect(pages).not.toMatch(/journey_stage|setStage|conversation_requests/);
   });
 
   it('lands the last session and the last lesson on their finish pages', () => {
     expect(COURSES.course.finishHref).toBe('/course/complete');
     expect(COURSES.study.finishHref).toBe('/study/complete');
-    expect(read('src/app/course/[n]/page.tsx')).toContain('finishHref: COURSES.course.finishHref');
-    expect(read('src/app/study/[n]/page.tsx')).toContain('finishHref: COURSES.study.finishHref');
+    expect(read('src/app/[lang]/course/[n]/page.tsx')).toContain('finishHref: COURSES.course.finishHref');
+    expect(read('src/app/[lang]/study/[n]/page.tsx')).toContain('finishHref: COURSES.study.finishHref');
   });
 });
 

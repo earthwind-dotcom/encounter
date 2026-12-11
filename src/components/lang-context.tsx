@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext } from 'react';
 import { usePathname } from 'next/navigation';
-import { barePath, lhref, twinHref } from '@/lib/lang-url';
+import { lhref, routeBarePath, twinHref } from '@/lib/lang-url';
 import type { Lang } from '@/lib/i18n';
 
 /**
@@ -25,9 +25,10 @@ export function useLhref() {
 
 /**
  * The route without its language prefix: the same on the server (which renders the rewritten
- * route) and in the browser (which shows /es/...), so "which page am I on" checks agree.
+ * route, /en/... or /es/signed-in/...) and in the browser (which shows /es/...), so "which page
+ * am I on" checks agree.
  */
-export const useBarePath = () => barePath(usePathname() ?? '/');
+export const useBarePath = () => routeBarePath(usePathname() ?? '/');
 
 /**
  * Change language: save the choice (the cookie, and the account when signed in), then go to the

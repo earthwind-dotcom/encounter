@@ -132,7 +132,7 @@ describe('who sees it', () => {
     expect(await openSuggestionsByPage(db, admin)).toEqual([{ page: '/course/3', n: 2 }]);
   });
   it('the facilitator desk links to it for admins only', () => {
-    const src = readFileSync(path.join(ROOT, 'src/app/facilitate/page.tsx'), 'utf8');
+    const src = readFileSync(path.join(ROOT, 'src/app/[lang]/facilitate/page.tsx'), 'utf8');
     expect(src).toMatch(/\{me\.role === 'admin' && \(\s*<Link href=\{lhref\(lang, '\/facilitate\/content'\)\}/);
   });
 });

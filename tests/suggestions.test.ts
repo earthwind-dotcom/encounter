@@ -15,7 +15,7 @@ vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>
 vi.mock('@/lib/session', () => ({ getCurrentUser: async () => who }));
 vi.mock('@/lib/lang', () => ({ getLang: async () => 'en' }));
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ 'x-real-ip': '9.9.9.9' }) }));
-vi.mock('next/cache', () => ({ revalidatePath: () => {} }));
+vi.mock('next/cache', () => ({ refresh: () => {}, revalidatePath: () => {} }));
 
 let admin: User, facilitator: User, learner: User;
 beforeAll(async () => {
@@ -147,7 +147,7 @@ describe('the server actions', () => {
     expect((await db.query<{ status: string; note: string }>('SELECT status, note FROM edit_suggestions WHERE id = $1', [id]))[0]).toEqual({ status: 'declined', note: 'Our source says otherwise' });
   });
   it('never email anything', () => {
-    for (const f of ['src/lib/suggestions.ts', 'src/app/suggest-actions.ts', 'src/components/suggest-edit.tsx', 'src/components/suggest-edit-form.tsx', 'src/app/facilitate/suggestions/page.tsx']) {
+    for (const f of ['src/lib/suggestions.ts', 'src/app/suggest-actions.ts', 'src/components/suggest-edit.tsx', 'src/components/suggest-edit-form.tsx', 'src/app/[lang]/facilitate/suggestions/page.tsx']) {
       expect(readFileSync(f, 'utf8'), f).not.toMatch(/@\/lib\/email|sendMail|sendEmail|nodemailer|gmail/i);
     }
   });
@@ -155,9 +155,9 @@ describe('the server actions', () => {
 
 describe('pages', () => {
   it('the review page is admin-only and the form sits on every content page', () => {
-    const page = readFileSync('src/app/facilitate/suggestions/page.tsx', 'utf8');
+    const page = readFileSync('src/app/[lang]/facilitate/suggestions/page.tsx', 'utf8');
     expect(page).toMatch(/if \(me\.role !== 'admin'\) notFound\(\);/);
-    for (const f of ['src/app/course/[n]/page.tsx', 'src/app/study/[n]/page.tsx', 'src/app/questions/[slug]/page.tsx', 'src/app/practices/[slug]/page.tsx', 'src/app/study/families/[slug]/page.tsx', 'src/components/legacy-article.tsx']) {
+    for (const f of ['src/app/[lang]/course/[n]/page.tsx', 'src/app/[lang]/study/[n]/page.tsx', 'src/app/[lang]/questions/[slug]/page.tsx', 'src/app/[lang]/practices/[slug]/page.tsx', 'src/app/[lang]/study/families/[slug]/page.tsx', 'src/components/legacy-article.tsx']) {
       expect(readFileSync(f, 'utf8'), f).toContain('<SuggestEdit page=');
     }
   });

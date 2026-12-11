@@ -83,6 +83,18 @@ export function twinHref(current: string, to: Lang): string {
 export const barePath = (pathname: string) => splitLang(pathname).path;
 
 /**
+ * The bare route from what usePathname() reports, which may be the public address (/es/x) or the
+ * internal one the proxy rewrote to (/en/x, /es/signed-in/x: src/lib/public-cache.ts), depending
+ * on whether the page was prerendered. Either way: /x.
+ */
+export function routeBarePath(pathname: string): string {
+  const m = /^\/(?:en|es|pt)(\/.*)?$/.exec(pathname);
+  let p = m ? m[1] || '/' : pathname;
+  if (p === '/signed-in' || p.startsWith('/signed-in/')) p = p.slice('/signed-in'.length) || '/';
+  return p;
+}
+
+/**
  * Crawlers and link-preview fetchers: never redirected by the reader's language preference, so
  * the bare address is always English for them and hreflang does the rest.
  */

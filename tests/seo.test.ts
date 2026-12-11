@@ -6,10 +6,13 @@ import { canonicalUrl, HOME_TITLE, OG_LOCALE, seo } from '@/lib/seo';
 const user = vi.hoisted(() => ({ current: null as null | { id: number } }));
 vi.mock('@/lib/session', () => ({ getCurrentUser: async () => user.current }));
 
-const APP = path.resolve(__dirname, '../src/app');
+// Every page lives under [lang] (the proxy's internal language segment); signed-in/ holds the
+// cached pages' twins, which re-export them (src/lib/public-cache.ts).
+const APP = path.resolve(__dirname, '../src/app/[lang]');
 const pages = (dir = APP): string[] =>
   readdirSync(dir).flatMap((f) => {
     const p = path.join(dir, f);
+    if (dir === APP && f === 'signed-in') return [];
     return statSync(p).isDirectory() ? pages(p) : f === 'page.tsx' ? [p] : [];
   });
 const rel = (p: string) => path.relative(APP, p);

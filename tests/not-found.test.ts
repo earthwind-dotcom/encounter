@@ -10,10 +10,13 @@ import { contentPathStatus, KNOWN, STATIC_SIBLINGS } from '@/lib/known-paths';
  * The end-to-end check (status 404, the heading in the HTML) is scripts/check-actions.mts.
  */
 
-const APP = path.resolve(__dirname, '../src/app');
+// Every page lives under [lang] (the proxy's internal language segment); signed-in/ holds the
+// cached pages' twins, which re-export them (src/lib/public-cache.ts).
+const APP = path.resolve(__dirname, '../src/app/[lang]');
 const pages = (dir = APP): string[] =>
   readdirSync(dir).flatMap((f) => {
     const p = path.join(dir, f);
+    if (dir === APP && f === 'signed-in') return [];
     return statSync(p).isDirectory() ? pages(p) : f === 'page.tsx' ? [p] : [];
   });
 const route = (p: string) => '/' + path.relative(APP, path.dirname(p)).split(path.sep).join('/');

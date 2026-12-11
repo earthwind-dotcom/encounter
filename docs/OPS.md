@@ -195,3 +195,61 @@ Notes:
 - GitHub turns off scheduled workflows in a public repo after 60 days with no commits. If the
   repo goes quiet, re-enable it under Actions, uptime.
 - The repo is public, so these runs cost no Actions minutes.
+
+## Public pages cache and a CDN in front (F205)
+
+What the app does today, with no CDN (src/lib/public-cache.ts, src/proxy.ts):
+
+- Every page lives under `src/app/[lang]/`; the proxy rewrites each address onto that tree.
+- The public content pages (home, Hard Questions, practices, the course and study overviews and
+  every session and lesson, word families, the Library, About, Privacy) are prerendered once per
+  language at build time and re-rendered in the background at most once an hour. A visitor
+  without the session cookie gets that copy: no database work, HTML in about 2 ms locally.
+- That copy is the signed-out page for everyone: it is rendered with `dynamic = 'force-static'`,
+  so cookies and headers read as empty and no reader's data can get into it.
+  `npm run check:cache` proves it on a production build (byte-identical HTML for every visitor,
+  equal to the build's file, no name or email in it).
+- A request that carries the session cookie (`enc_session`) goes to the page's signed-in twin,
+  rendered per request exactly as before, under `private, no-store`.
+- Response headers on a cached page, for a visitor:
+  - `Cache-Control: public, max-age=0, must-revalidate`: browsers store it but ask again every
+    time (a 304 when nothing changed), so nobody sees a stored signed-out copy after signing in.
+  - `CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=82800`: for a CDN only
+    (RFC 9213). Railway's edge does not cache, so today this has no effect.
+- Everything else (/you, /account, /talk, /follow, /search, sign-in, /facilitate, /join, the
+  APIs, every signed-in response, the language redirect, 404s) stays `private, no-store`.
+
+### Step for Irwin: putting Cloudflare in front (optional, not done)
+
+Nothing here is configured; it needs DNS and a Cloudflare account, which are Irwin's call.
+
+1. Proxy the `encounter.understaffed.tech` DNS record through Cloudflare (orange cloud), SSL mode
+   **Full (strict)**. Railway keeps its custom domain and certificate.
+2. Cache Rules, in this order:
+   - **Bypass cache** when any of these is true:
+     - `http.cookie contains "enc_session="` (a signed-in reader: always the origin, which picks
+       the signed-in twin);
+     - the URI path starts with `/api/`, `/auth/`, `/you`, `/account`, `/talk`, `/follow`,
+       `/facilitate`, `/join`, `/signin`, `/signup`, `/forgot`, `/reset`, `/search`;
+     - the request method is not GET or HEAD;
+     - the request has an `rsc`, `next-action` or `next-router-prefetch` header and you would
+       rather not cache navigations at first (safe to cache later: the `_rsc` query parameter
+       is part of the URL and must stay in the cache key).
+   - **Bypass cache** for a bare (unprefixed) public address when the reader would be sent to
+     their own edition: `http.cookie contains "enc_lang=es"` or `"enc_lang=pt"`, or
+     Accept-Language starts with `es` or `pt` (`any(starts_with(http.request.accept_language[*],
+     "es"))`, the same for `pt`). The origin then answers with its private 307 to /es or /pt.
+     Addresses under `/es/` and `/pt/` never redirect and can always be cached.
+   - **Eligible for cache** for everything else, Edge TTL "Use cache-control header if present"
+     (Cloudflare reads `CDN-Cache-Control` first), Browser TTL "Respect existing headers".
+     Keep the query string in the cache key.
+3. On each deploy, **Purge Everything** (or purge by prefix) after Railway reports the new build
+   healthy; otherwise readers can see the old copy for up to an hour (a day at most, stale).
+   A deploy id mismatch already makes an old tab reload onto the new build.
+4. Check from a terminal: `curl -sI https://encounter.understaffed.tech/questions/hell` twice
+   should show `cf-cache-status: HIT` the second time; with `-H 'Cookie: enc_session=x'` it must
+   show `DYNAMIC` or `BYPASS` and `private, no-store`.
+
+What it buys: the cached pages come from the nearest Cloudflare city (Mexico City, São Paulo)
+instead of Railway's region, and a burst of visitors from a shared post never reaches Node or
+the database. Signed-in readers are unchanged.

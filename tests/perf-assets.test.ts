@@ -11,7 +11,7 @@ const read = (p: string) => readFileSync(path.join(root, p), 'utf8');
 describe('fonts', () => {
   const css = read('src/app/fonts.css');
   const faces = css.match(/@font-face\s*\{[^}]*\}/g) ?? [];
-  const layout = read('src/app/layout.tsx');
+  const layout = read('src/app/[lang]/layout.tsx');
 
   it('never fetches from Google at build time', () => {
     const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(path.join(dir, f)).isDirectory() ? files(path.join(dir, f)) : [path.join(dir, f)]));
@@ -54,8 +54,8 @@ describe('images', () => {
 
   it('the first photo on home and /questions is preloaded at high priority', () => {
     expect(read('src/components/photo.tsx')).toMatch(/preload: true, fetchPriority: 'high'/);
-    expect(read('src/app/page.tsx')).toMatch(/<PhotoFrame photo=\{PHOTOS\.hero\}[^>]*\bpriority\b/);
-    expect(read('src/app/questions/page.tsx')).toMatch(/<PhotoFrame photo=\{PHOTOS\.questionsPage\} priority/);
+    expect(read('src/app/[lang]/page.tsx')).toMatch(/<PhotoFrame photo=\{PHOTOS\.hero\}[^>]*\bpriority\b/);
+    expect(read('src/app/[lang]/questions/page.tsx')).toMatch(/<PhotoFrame photo=\{PHOTOS\.questionsPage\} priority/);
     // Next 16 deprecates `priority` on <Image>.
     expect(read('src/components/photo.tsx')).not.toMatch(/<Image[^>]*priority=/);
   });

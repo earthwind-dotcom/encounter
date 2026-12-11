@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
   images: { formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2592000, qualities: [60, 75] },
   serverExternalPackages: ['@electric-sql/pglite'],
   poweredByHeader: false,
+  // A cached public page (src/lib/public-cache.ts) is fresh for an hour; after that a cache may
+  // serve the old copy while Next renders the next one, for at most a day (stale-while-revalidate).
+  expireTime: 86400,
+  // Every page lives under src/app/[lang]/, so a path that matches nothing has no layout above
+  // it: src/app/global-not-found.tsx draws that 404 in full on the server.
+  experimental: { globalNotFound: true },
   devIndicators: { position: 'bottom-right' },
   // Version skew: a tab opened before a deploy holds the old build's server action ids, so its
   // autosave could never succeed again. With a deployment id, Next sees the mismatch on the next

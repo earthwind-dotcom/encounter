@@ -134,7 +134,7 @@ describe('everything else reads the registry', () => {
   });
 
   it('member home and the course milestone page no longer hard-code course keys', () => {
-    for (const f of ['src/components/home/member-home.tsx', 'src/app/course/complete/page.tsx']) {
+    for (const f of ['src/components/home/member-home.tsx', 'src/app/[lang]/course/complete/page.tsx']) {
       const src = read(f);
       expect(src, f).not.toMatch(/LIKE 'course:%'|`course:\$\{/);
     }

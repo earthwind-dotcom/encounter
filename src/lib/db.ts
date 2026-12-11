@@ -110,8 +110,21 @@ export async function migrate(db: Db): Promise<void> {
   }
 }
 
+/**
+ * `next build` never opens the database. On Railway the build can't reach Postgres (private
+ * network), and the cached public pages (src/lib/public-cache.ts) are prerendered then: anything
+ * they read for a signed-out visitor must come from the repo, never from rows. A read that sneaks
+ * in fails the build here instead of baking an empty local database into a cached page.
+ */
+export function assertNotBuilding(env: NodeJS.ProcessEnv = process.env): void {
+  if (env.NEXT_PHASE === 'phase-production-build') {
+    throw new Error('The database was opened during `next build`. A prerendered page (src/lib/public-cache.ts) must not read rows for a signed-out visitor: move the read behind the signed-in check or out of the page.');
+  }
+}
+
 /** The shared connection, migrated on first use. */
 export function getDb(): Promise<Db> {
+  assertNotBuilding();
   if (!dbPromise) {
     dbPromise = connect().then(async (db) => {
       await migrate(db);
