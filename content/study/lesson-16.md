@@ -4,14 +4,18 @@ part: story
 move: observe
 title: "Reading a story: the narrator rarely says it out loud"
 question: "If the writer won't tell you what to think, how do you know?"
-step: "Reading a story"
+step: "Observing a story"
 doTime: "60 min on your passage"
 example: "2 Samuel 11:1–27"
 notebook:
   - id: story-passage
     label: "Which story are you reading?"
-    hint: "One whole scene or episode. 2 Samuel 11, Genesis 22, Ruth 1, 1 Kings 19 and John 4 all work well."
+    hint: "One whole scene or episode. 2 Samuel 11, Genesis 22, Ruth 1, 1 Kings 19 and John 4 all work well. You'll carry it through all four steps."
     kind: line
+  - id: story-scenes
+    label: "Scenes, people and who speaks"
+    hint: "Break it into scenes (a change of place, time or people). Who is in each? Who speaks, who stays silent, and what are a character's first words?"
+    kind: long
   - id: story-repeat
     label: "What word or action keeps coming back?"
     hint: "Count it. Where does it appear, and who is doing it each time?"
@@ -20,9 +24,9 @@ notebook:
     label: "Where does the narrator quietly judge?"
     hint: "A comment, a detail that seems unnecessary, a contrast between two characters, the last line."
     kind: long
-  - id: story-point
-    label: "What does the story show, without saying?"
-    hint: "One or two sentences. Show your evidence from the text."
+  - id: story-questions
+    label: "Questions"
+    hint: "Customs you don't understand, gaps the story leaves, feelings it never names. Star the two or three that matter most."
     kind: long
 ---
 
@@ -35,6 +39,10 @@ out often miss what the story is plainly saying.
 
 Learning to read a story means learning where the writer has hidden the pointers. They are almost
 always on the page.
+
+This part of the course walks the four steps you already know on one story of your choosing:
+**observe** it (this lesson), **investigate** its world, **interpret** what it shows, then **reflect**
+on where you stand in it. Today you only look. The meaning can wait; the details can't.
 
 ## What to look for in a story
 
@@ -53,8 +61,9 @@ always on the page.
 2. **Count repeated words and actions.** Note who does them each time.
 3. **Find every comment from the narrator,** the voice telling the story rather than any character.
 4. **Set the characters side by side.** Who acts as you'd expect? Who surprises you?
-5. **Read what comes next.** Stories in the Bible often finish in the next chapter.
-6. **Say what the story shows,** in a sentence, with your evidence.
+5. **Break it into scenes.** A new place, a new time or a new set of people usually means a new scene.
+6. **Read what comes next.** Stories in the Bible often finish in the next chapter.
+7. **Write your questions,** especially about what the story leaves out.
 
 ## Worked example: 2 Samuel 11
 
@@ -83,10 +92,12 @@ keeps faith with God's people. The king of God's people doesn't.
 a poor man's only lamb. David is furious, and Nathan says: "You are the man!" (12:7). God sends Nathan.
 The one who sent everyone else is finally sent to.
 
-**What the story shows.** Power used to take, and covered up with more power, is seen by God and named,
-even when the powerful one is God's own chosen king. The Bible doesn't protect its heroes. That's one
-reason people who have been hurt by leaders, in churches and elsewhere, can read it and find that it
-was on their side all along. *[our read]*
+**Questions** (the starred ones matter most)
+- ⭐ Why does the narrator tell us David "stayed at Jerusalem" (11:1)? Were kings expected at war?
+- ⭐ What did Bathsheba choose, or not choose? The story never says.
+- Why does it matter that Uriah is a Hittite?
+- What's the ark, and why would it be in a tent (11:11)?
+- Why does Nathan tell a story instead of making an accusation (12:1-7)?
 
 This lesson grew out of a 2 Samuel 11 interpretation project written for a Bible interpretation course
 at Life Pacific College in 2018, rewritten for Encounter. The count of "send" was checked against the
@@ -98,6 +109,7 @@ Hebrew text behind the word study on this site.
   with sermons that are sure.
 - **Making every character a lesson.** Some characters are there to show someone else up.
 - **Stopping at the chapter break.** Chapter numbers were added much later. Read on.
+- **Deciding the moral first.** The point comes in step 3. For now, write down what you see.
 
 To go further: Robert Alter, *The Art of Biblical Narrative* (Basic Books, 1981), the classic book on
 how these stories work.
