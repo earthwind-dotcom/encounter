@@ -7,6 +7,7 @@ import { HTML_LANG, t } from '@/lib/i18n';
 import { getCurrentUser } from '@/lib/session';
 import { siteUrl } from '@/lib/site';
 import { HOME_TITLE, OG_LOCALE, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo';
+import { DraftJanitor } from '@/components/draft-janitor';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 
@@ -51,6 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {t('skipToContent', lang)}
         </a>
         <SiteHeader lang={lang} user={user ? { name: user.name, email: user.email, role: user.role } : null} />
+        <DraftJanitor userId={user?.id ?? null} />
         <main id="main" className="min-h-[60vh]">{children}</main>
         <SiteFooter lang={lang} signedIn={!!user} />
       </body>

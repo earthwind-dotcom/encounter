@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, useTransition } from 'react';
-import { Bookmark, Check, CheckCircle2, Circle, LogIn, NotebookPen } from 'lucide-react';
+import { useState, useTransition } from 'react';
+import { Bookmark, CheckCircle2, Circle, LogIn, NotebookPen } from 'lucide-react';
 import { saveNote, toggleProgress } from '@/app/actions';
-import { keepaliveSave } from '@/lib/keepalive-save';
+import type { AutosaveLabels } from '@/lib/autosave-copy';
+import { AutosaveChip, AutosaveNotice } from './autosave-status';
+import { useAutosave } from './use-autosave';
 
 interface Labels {
   markDone: string;
@@ -12,10 +14,7 @@ interface Labels {
   signInToTrack: string;
   yourNotes: string;
   notesHint: string;
-  save: string;
-  saved: string;
-  saving: string;
-  saveError: string;
+  autosave: AutosaveLabels;
 }
 
 /**
@@ -24,6 +23,7 @@ interface Labels {
  */
 export function LearnerTools({
   itemKey,
+  userId,
   signedIn,
   initialDone,
   initialNote,
@@ -33,6 +33,8 @@ export function LearnerTools({
   returnTo,
 }: {
   itemKey: string;
+  /** The signed-in member, for the draft kept on this device; null when signed out. */
+  userId: number | null;
   signedIn: boolean;
   initialDone: boolean;
   initialNote: string;
@@ -43,51 +45,17 @@ export function LearnerTools({
   returnTo: string;
 }) {
   const [done, setDone] = useState(initialDone);
-  const [note, setNote] = useState(initialNote);
-  const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [pending, start] = useTransition();
-  // Notes save themselves, like the study notebook: after a pause in typing, on leaving the box,
-  // and when the page is hidden. There is no Save button to forget.
-  const saved = useRef(initialNote);
-  const latest = useRef(initialNote);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  async function flush() {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-    const text = latest.current;
-    if (text === saved.current) return;
-    setStatus('saving');
-    const ok = await saveNote(itemKey, text).catch(() => false);
-    if (ok) saved.current = text;
-    setStatus(ok ? (latest.current === text ? 'saved' : 'idle') : 'error');
-  }
-
-  function change(v: string) {
-    latest.current = v;
-    setNote(v);
-    // Nothing shows while you type; "Saving" appears only while the request is in flight.
-    setStatus((s) => (s === 'error' ? s : 'idle'));
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(flush, 900);
-  }
-
-  useEffect(() => {
-    // Leaving the page: a request that outlives it (a server action is often cut off on unload).
-    const onHide = () => {
-      if (latest.current === saved.current) return;
-      keepaliveSave({ kind: 'note', itemKey, body: latest.current });
-      saved.current = latest.current;
-    };
-    window.addEventListener('pagehide', onHide);
-    return () => {
-      window.removeEventListener('pagehide', onHide);
-      if (timer.current) clearTimeout(timer.current);
-      // Navigating inside the app unmounts this without a pagehide: send what's left.
-      onHide();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Notes save themselves, like the study notebook (src/components/use-autosave.ts): after a pause
+  // in typing, on leaving the box, when the page is hidden, and from this device's copy if the
+  // connection drops. There is no Save button to forget.
+  const note = useAutosave({
+    userId,
+    target: { kind: 'note', itemKey },
+    initial: initialNote,
+    save: (text) => saveNote(itemKey, text),
+    labels: labels.autosave,
+  });
 
   if (!signedIn && !progress) return null;
   if (!signedIn) {
@@ -107,14 +75,20 @@ export function LearnerTools({
       {notes && (
         <div className="field">
           <label htmlFor={`note-${itemKey}`} className="!flex items-center gap-2 font-sans text-micro font-[550] text-[var(--ink-soft)] mb-[.4rem]"><NotebookPen size={14} /> {labels.yourNotes}</label>
-          <textarea id={`note-${itemKey}`} className="input" value={note} onChange={(e) => change(e.target.value)} onBlur={() => void flush()} maxLength={20000} />
+          <textarea
+            id={`note-${itemKey}`}
+            className="input"
+            value={note.value}
+            onChange={(e) => note.change(e.target.value)}
+            onBlur={() => void note.flush()}
+            onFocus={note.focused}
+            aria-invalid={note.over > 0 || undefined}
+            aria-describedby={`note-${itemKey}-hint`}
+          />
+          <AutosaveNotice status={note.status} labels={labels.autosave} restored={note.restored} length={note.length} over={note.over} text={note.value} onRetry={note.retryNow} />
           <div className="sans mt-2 flex flex-wrap items-center justify-between gap-2 text-micro text-[var(--faint)]">
-            <p className="m-0">{labels.notesHint}</p>
-            <p role="status" aria-live="polite" className={`m-0 inline-flex items-center gap-1 ${status === 'error' ? 'text-[var(--danger)]' : ''}`}>
-              {status === 'saving' && labels.saving}
-              {status === 'saved' && <><Check size={13} /> {labels.saved}</>}
-              {status === 'error' && labels.saveError}
-            </p>
+            <p id={`note-${itemKey}-hint`} className="m-0">{labels.notesHint}</p>
+            <AutosaveChip status={note.status} labels={labels.autosave} />
           </div>
         </div>
       )}

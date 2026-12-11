@@ -13,6 +13,7 @@ import {
   getStudy,
   isFieldId,
   listStudies,
+  MAX_ENTRY,
   MAX_STUDIES,
   normalizePassage,
   resumeStudy,
@@ -125,6 +126,14 @@ describe('the study notebook', () => {
     const s = (await startStudy(db, me, 'Mark 4:35–41'))!;
     expect(await saveEntry(db, me, s.id, 'Bad Field', 'x')).toBe(false);
     expect(await saveEntry(db, me, s.id, "x'; drop table", 'x')).toBe(false);
+  });
+
+  it('refuses an answer past the limit instead of cutting it short', async () => {
+    const s = (await startStudy(db, me, 'Mark 4:35–41'))!;
+    expect(await saveEntry(db, me, s.id, 'obs-who', 'kept')).toBe(true);
+    expect(await saveEntry(db, me, s.id, 'obs-who', 'x'.repeat(MAX_ENTRY + 1))).toBe(false);
+    expect(await getEntries(db, me, s.id)).toEqual({ 'obs-who': 'kept' });
+    expect(await saveEntry(db, me, s.id, 'obs-who', 'x'.repeat(MAX_ENTRY))).toBe(true);
   });
 
   it('keeps every notebook private to its owner', async () => {

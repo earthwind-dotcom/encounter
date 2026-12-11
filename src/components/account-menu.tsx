@@ -131,7 +131,7 @@ export function AccountMenu({ name, email, items, label, signOutLabel }: { name:
           );
         })}
         <div className="my-1 border-t border-[var(--rule)]" role="none" />
-        <form action={signOut} role="none">
+        <form action={signOut} role="none" data-clears-drafts>
           <button type="submit" role="menuitem" tabIndex={-1} className={row}>
             <LogOut size={16} className="text-[var(--ink-soft)]" aria-hidden="true" /> {signOutLabel}
           </button>

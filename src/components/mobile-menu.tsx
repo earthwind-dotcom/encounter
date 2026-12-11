@@ -96,7 +96,7 @@ export function MobileMenu({
             <MessageCircle size={16} aria-hidden="true" /> {talk.label}
           </Link>
           {yours && (
-            <form action={signOut}>
+            <form action={signOut} data-clears-drafts>
               <button type="submit" className="sans flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]">
                 <LogOut size={15} aria-hidden="true" /> {yours.signOut}
               </button>

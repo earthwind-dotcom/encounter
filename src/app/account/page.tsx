@@ -221,13 +221,13 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         )}
 
         <Row id="device" icon={<LogOut size={18} />} title={c('session')} hint={c('sessionHint')}>
-          <form action={signOut}><button className="btn btn-ghost"><LogOut size={15} aria-hidden="true" /> {t('signOut', lang)}</button></form>
+          <form action={signOut} data-clears-drafts><button className="btn btn-ghost"><LogOut size={15} aria-hidden="true" /> {t('signOut', lang)}</button></form>
         </Row>
 
         <Row id="delete" icon={<Trash2 size={18} />} title={c('danger')} hint={c('dangerHint')}>
           <details className="sans text-small">
             <summary className="inline-flex cursor-pointer list-none rounded-full border border-[var(--rule-strong)] px-4 py-2 font-medium text-[var(--danger)] hover:bg-[var(--glass-inner-hover)] [&::-webkit-details-marker]:hidden">{c('deleteMine')}</summary>
-            <form action={deleteAccount} className="well mt-3 max-w-md p-5">
+            <form action={deleteAccount} data-clears-drafts className="well mt-3 max-w-md p-5">
               <p className="mb-4 text-[var(--ink-soft)]">{c('deleteWarn')}</p>
               <button className="btn !bg-none !bg-[var(--danger)] !text-white"><Trash2 size={15} aria-hidden="true" /> {c('deleteAll')}</button>
             </form>

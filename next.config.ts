@@ -31,6 +31,12 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['@electric-sql/pglite'],
   poweredByHeader: false,
   devIndicators: { position: 'bottom-right' },
+  // Version skew: a tab opened before a deploy holds the old build's server action ids, so its
+  // autosave could never succeed again. With a deployment id, Next sees the mismatch on the next
+  // navigation and does a full reload onto the new build (node_modules/next/dist/docs/01-app/
+  // 03-api-reference/05-config/01-next-config-js/deploymentId.md). Railway sets both variables at
+  // build time; the notes also fall back to the stable /api/notebook route (src/lib/autosave.ts).
+  deploymentId: process.env.RAILWAY_DEPLOYMENT_ID || process.env.RAILWAY_GIT_COMMIT_SHA || undefined,
   // Pages that moved keep their old addresses working (see src/lib/routes.ts).
   async redirects() {
     return MOVED;

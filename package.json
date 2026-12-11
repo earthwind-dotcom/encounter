@@ -15,7 +15,8 @@
     "import:vault": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-vault.mts",
     "bible:fetch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-bible-sources.mts",
     "bible:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-word-study.mts",
-    "check:layout": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-layout.mts"
+    "check:layout": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-layout.mts",
+    "check:autosave": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-autosave.mts"
   },
   "engines": {
     "node": "22.x"
