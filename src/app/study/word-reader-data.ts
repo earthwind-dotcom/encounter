@@ -1,19 +1,21 @@
 import 'server-only';
-import { getPassage, parseRefs } from '@/lib/bible';
-import { BOOK_CODES, BOOK_NAMES } from '@/lib/bible-books';
+import { getPassage, parseRefs, refLabel } from '@/lib/bible';
+import { bookName } from '@/lib/bible-books';
 import { pick, type Lang } from '@/lib/i18n';
 import { getReaderVerses } from '@/lib/word-study';
 import type { WordReaderLabels, WordReaderPassage } from '@/components/word-study/word-reader';
 
-/** A passage for the tap-a-word reader: the WEB to read, the BSB to study. Null if it isn't found. */
-export function readerPassage(ref: string, label?: string): WordReaderPassage | null {
+/**
+ * A passage for the tap-a-word reader: the WEB to read, the BSB to study. Null if it isn't found.
+ * Book names in its labels are in the reader's language.
+ */
+export function readerPassage(ref: string, label: string | undefined, lang: Lang): WordReaderPassage | null {
   const r = parseRefs(ref)[0];
   if (!r) return null;
   const read = getPassage(r, 80);
   const words = getReaderVerses(r, 80);
   if (!read.length && !words.length) return null;
-  const bookName = BOOK_NAMES[(BOOK_CODES as readonly string[]).indexOf(r.book)] ?? r.book;
-  return { label: label ?? r.label, book: r.book, bookName, read, words };
+  return { label: label ?? refLabel(r, lang), book: r.book, bookName: bookName(r.book, lang), lang, read, words };
 }
 
 const L = {

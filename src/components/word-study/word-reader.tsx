@@ -7,12 +7,15 @@ import { appendNotebookEntry } from '@/app/actions';
 import { NOTEBOOK_APPEND, type NotebookAppend } from '@/components/notebook/notebook-fields';
 import type { ReaderVerse, ReaderWord } from '@/lib/word-study';
 import { formatGloss } from '@/lib/word-segments';
+import { bookName } from '@/lib/bible-books';
 
 export interface WordReaderPassage {
   label: string;
   /** USFM book code of the passage, for "how does this book use it?". */
   book: string;
   bookName: string;
+  /** The reader's language, for the book names in the verse list. */
+  lang?: string;
   /** The plain reading text (World English Bible). */
   read: { chapter: number; verse: number; text: string }[];
   /** The same passage in the BSB, cut into tappable words. */
@@ -550,7 +553,7 @@ function WordBody({
             <ol className="ws-uses m-0 mt-3 list-none space-y-2 p-0">
               {uses.map((u) => (
                 <li key={`${u.book}:${u.chapter}:${u.verse}`} className={u.book === passage.book && u.chapter === verse.chapter && u.verse === verse.verse ? 'ws-use-here' : ''}>
-                  <p className="sans m-0 text-micro font-semibold text-[var(--accent-ink)]">{u.label}</p>
+                  <p className="sans m-0 text-micro font-semibold text-[var(--accent-ink)]">{passage.lang ? `${bookName(u.book, passage.lang)} ${u.chapter}:${u.verse}` : u.label}</p>
                   <p className="m-0 mt-0.5 text-ui leading-snug"><Marked text={u.text} marks={u.marks} /></p>
                 </li>
               ))}

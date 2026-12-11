@@ -24,7 +24,7 @@ import { LessonComplete } from '@/components/lms/lesson-complete';
 import { PrintButton } from '@/components/lms/print-button';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { PassageReader } from '@/components/lms/passage-reader';
-import { getPassage, parseRefs } from '@/lib/bible';
+import { getPassage, parseRefs, refLabel } from '@/lib/bible';
 import { practiceDays } from '@/lib/practice';
 import { hasStage } from '@/lib/learner';
 import { StageAsk } from '@/components/stage-ask';
@@ -121,14 +121,15 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
     /^(the question|la pregunta|a pergunta)$/i.test(h.trim()) ? '' : whole,
   );
   const { html, toc } = withToc(body);
-  // The primary text, read in place. Refs come from the English frontmatter (book names).
-  const passages = parseRefs(getSession(n, 'en')?.passage ?? s.passage).map((r) => ({ label: r.label, verses: getPassage(r) })).filter((p) => p.verses.length);
+  // The primary text, read in place. Refs come from the English frontmatter; labels name the book in the reader's language.
+  const passages = parseRefs(getSession(n, 'en')?.passage ?? s.passage).map((r) => ({ label: refLabel(r, lang), verses: getPassage(r) })).filter((p) => p.verses.length);
   const label = (x: typeof s) => `${pick(SESSION, lang)} ${x.n}`;
   // One next step per session: the guide's own section carries it, so the side card only appears
   // for a session whose text has none.
   const nextStep = toc.some((x) => /^(one next step|un siguiente paso|um próximo passo)$/i.test(x.text)) ? '' : s.nextStep;
   // The session's primary text, ready for the word-study tool.
-  const studyRef = parseRefs(getSession(n, 'en')?.passage ?? s.passage)[0]?.label;
+  const firstRef = parseRefs(getSession(n, 'en')?.passage ?? s.passage)[0];
+  const studyRef = firstRef && refLabel(firstRef, lang);
   // The Hard Questions this session raises (their `sessions:` frontmatter), and the full guide
   // for its practice when there is one. Both are public pages, so they show on a locked session too.
   const raises = questionsForSession(n, lang);

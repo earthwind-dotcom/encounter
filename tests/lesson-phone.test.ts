@@ -72,8 +72,14 @@ describe('word study: specific passage errors', () => {
     expect(problemText(p, 'en')).toBe('Psalm has 150 chapters. Try a chapter from 1 to 150.');
     expect(problemText(p, 'es')).toContain('150 capítulos');
     expect(problemText(p, 'pt')).toContain('150 capítulos');
-    expect(problemText({ kind: 'format' }, 'pt')).toContain('Psalm 23');
+    expect(problemText({ kind: 'format' }, 'en')).toContain('Psalm 23');
+    expect(problemText({ kind: 'format' }, 'es')).toContain('Salmo 23');
+    expect(problemText({ kind: 'format' }, 'pt')).toContain('Salmos 23');
     expect(problemText(diagnosePassage('Habakuk 1:1'), 'pt')).toContain('Habakkuk');
+    // The suggestion and book name come in the reader's language, and no message says book names are English.
+    expect(problemText(diagnosePassage('Habakuk 1:1', 'pt'), 'pt')).toContain('Habacuque');
+    expect(problemText(diagnosePassage('Salmo 999', 'es'), 'es')).toContain('Salmo tiene 150 capítulos');
+    expect(problemText(diagnosePassage('Xyzzy 1:1', 'es'), 'es')).not.toMatch(/inglés/);
   });
 });
 
