@@ -246,7 +246,7 @@ describe('Reading the Bible Well in Spanish and Portuguese', () => {
       expect(l.step, file).not.toBe(e.step);
       expect(l.doTime, file).not.toBe(e.doTime);
       // The worked passage is the same passage, named in Spanish.
-      const where = (ref: string) => { const { label: _label, ...r } = parseRefs(ref)[0] ?? { label: '' }; return r; };
+      const where = (ref: string) => { const r = parseRefs(ref)[0]; return r && [r.book, r.from, r.to]; };
       expect(where(l.example), file).toEqual(where(e.example));
       if (e.body.match(/^## Worked example/m)) expect(l.body, file).toMatch(/^## Ejemplo resuelto/m);
       expect(l.body, file).toMatch(/^## (Ten c|C)uidado con/m);
