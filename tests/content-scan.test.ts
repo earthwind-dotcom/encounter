@@ -40,3 +40,11 @@ describe('content scan', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('no leftover merge markers', () => {
+  it('globals.css has no conflict markers', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync('src/app/globals.css', 'utf8');
+    expect(css.split('\n').filter((l) => /^(<{7}|={7}|>{7})( |$)/.test(l))).toEqual([]);
+  });
+});
