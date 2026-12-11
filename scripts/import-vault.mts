@@ -9,16 +9,38 @@
  *   - A session that exists only in the Stage 1 spec becomes an outline built from the spec,
  *     marked `status: outline` so the app says plainly that the full guide is not written yet.
  *
- * An existing repo file with `locked: true` in its frontmatter is never overwritten: edit it
- * in the repo once it has diverged from the vault on purpose.
+ * THE REPO IS THE SOURCE OF TRUTH for published content. All 13 sessions and The Gospel,
+ * Plainly carry `locked: true`, and a locked file is never overwritten: the 2026-11 content audit
+ * fixed them in the repo, and a re-import would quietly undo those fixes. Edit them here.
  *
- * Run: ENCOUNTER_VAULT="/path/to/Personal Vault" npm run import:vault
+ * By default this is a dry run: it prints what would change and writes nothing. Pass --write
+ * to write the files that are not locked.
+ *
+ * Run: ENCOUNTER_VAULT="/path/to/Personal Vault" npm run import:vault [-- --write]
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const WRITE = process.argv.includes('--write');
+const isLocked = (file: string) => existsSync(file) && matter(readFileSync(file, 'utf8')).data.locked === true;
+
+/** Write, or in a dry run report how the file would change. Returns true when it differs. */
+function emit(file: string, text: string): boolean {
+  const rel = path.relative(ROOT, file);
+  const before = existsSync(file) ? readFileSync(file, 'utf8') : null;
+  if (before === text) return false;
+  if (WRITE) {
+    writeFileSync(file, text);
+    console.log(`wrote ${rel}`);
+  } else {
+    const a = (before ?? '').split('\n'), b = text.split('\n');
+    const setA = new Set(a), setB = new Set(b);
+    console.log(`would change ${rel}: -${a.filter((l) => !setB.has(l)).length} +${b.filter((l) => !setA.has(l)).length} lines${before === null ? ' (new file)' : ''}`);
+  }
+  return true;
+}
 const VAULT =
   process.env.ENCOUNTER_VAULT ??
   path.join(process.env.HOME ?? '', 'Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal Vault');
@@ -98,7 +120,7 @@ const yamlSafe = (s: string) => JSON.stringify(noEmDash(s));
 let wrote = 0;
 for (const s of specSessions) {
   const target = path.join(OUT, `session-${String(s.n).padStart(2, '0')}.md`);
-  if (existsSync(target) && matter(readFileSync(target, 'utf8')).data.locked) {
+  if (isLocked(target)) {
     console.log(`skip session ${s.n}: locked in the repo`);
     continue;
   }
@@ -136,16 +158,20 @@ for (const s of specSessions) {
       `<!-- participant -->\n\n**The question**\n${s.bullets.question ?? ''}\n\n**The text**\n${s.bullets.text ?? ''}\n\n` +
       `**What we will look at**\n${brief}\n\n**Try this**\n${s.bullets.practice ?? ''}\n\n**One next step**\n${s.bullets['next step'] ?? ''}\n`;
   }
-  writeFileSync(target, `---\n${fm.join('\n')}\n---\n\n${noEmDash(body)}`);
-  wrote++;
+  if (emit(target, `---\n${fm.join('\n')}\n---\n\n${noEmDash(body)}`)) wrote++;
 }
 
 // The facilitators' plain-language presentation.
-const gospel = matter(readFileSync(path.join(CURRICULUM, 'The Gospel, Plainly.md'), 'utf8'));
-writeFileSync(
-  path.join(OUT, 'gospel-plainly.md'),
-  `---\ntitle: "The Gospel, Plainly"\naudience: facilitator\n---\n\n${noEmDash(unwiki(gospel.content)).replace(/^# .+\n/m, '').trim()}\n`,
-);
+const gospelTarget = path.join(OUT, 'gospel-plainly.md');
+if (isLocked(gospelTarget)) {
+  console.log('skip gospel-plainly: locked in the repo');
+} else {
+  const gospel = matter(readFileSync(path.join(CURRICULUM, 'The Gospel, Plainly.md'), 'utf8'));
+  emit(gospelTarget, `---\ntitle: "The Gospel, Plainly"\naudience: facilitator\n---\n\n${noEmDash(unwiki(gospel.content)).replace(/^# .+\n/m, '').trim()}\n`);
+}
 
-writeFileSync(path.join(OUT, 'units.json'), JSON.stringify(UNITS, null, 2) + '\n');
-console.log(`wrote ${wrote} sessions (${written.size} written guides, ${specSessions.length - written.size} outlines)`);
+emit(path.join(OUT, 'units.json'), JSON.stringify(UNITS, null, 2) + '\n');
+console.log(
+  `${WRITE ? 'wrote' : 'would write'} ${wrote} sessions (${written.size} written guides, ${specSessions.length - written.size} outlines)` +
+    (WRITE ? '' : '. Dry run: nothing written. Pass --write to write.'),
+);

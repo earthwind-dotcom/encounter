@@ -42,7 +42,7 @@ Set `DATABASE_URL` to use a real Postgres instead of the embedded one.
 
 ```
 npm run import:legacy   # legacy/marginalia.html -> content/library.json
-npm run import:vault    # Obsidian vault 03 Encounter/Curriculum -> content/course/
+npm run import:vault    # dry run: what the vault would change (published files are locked; repo is the source of truth)
 ```
 
 The vault importer needs the vault (set `ENCOUNTER_VAULT` if it isn't at the default iCloud
