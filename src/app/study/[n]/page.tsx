@@ -21,6 +21,7 @@ import { LessonComplete } from '@/components/lms/lesson-complete';
 import { WordReader } from '@/components/word-study/word-reader';
 import { PrintButton } from '@/components/lms/print-button';
 import { NotebookFields } from '@/components/notebook/notebook-fields';
+import { autosaveLabels } from '@/lib/autosave-copy';
 import { PassagePicker } from '@/components/notebook/passage-picker';
 import { STUDY_COPY as C } from '../copy';
 import { localizeRef } from '@/lib/bible';
@@ -186,10 +187,12 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
               </div>
               {study ? (
                 <NotebookFields
+                  userId={user.id}
                   studyId={study.id}
                   fields={l.notebook}
                   initial={entries}
-                  labels={{ saving: pick(C.saving, lang), saved: pick(C.saved, lang), error: pick(C.saveError, lang), retry: pick(C.saveRetry, lang), indent: pick(C.indent, lang), outdent: pick(C.outdent, lang), tabHint: pick(C.tabHint, lang) }}
+                  autosave={autosaveLabels(lang)}
+                  labels={{ indent: pick(C.indent, lang), outdent: pick(C.outdent, lang), tabHint: pick(C.tabHint, lang) }}
                 />
               ) : (
                 <>

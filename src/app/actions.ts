@@ -22,7 +22,7 @@ import {
 import { getCurrentUser } from '@/lib/session';
 import { LANG_COOKIE, LANG_COOKIE_OPTIONS, isLang } from '@/lib/i18n';
 import { getLang, restoreSavedLang } from '@/lib/lang';
-import { appendLine, deleteStudy, getEntries, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
+import { appendLine, deleteStudy, MAX_ENTRY, getEntries, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
 import { getPassage, parseRefs } from '@/lib/bible';
 
 export type FormState = { error?: string; ok?: boolean } | undefined;
@@ -213,7 +213,8 @@ export async function saveStep(itemKey: string, step: { id: string; index: numbe
 export async function saveNote(itemKey: string, body: string): Promise<boolean> {
   const user = await getCurrentUser();
   if (!user || !ITEM_KEY.test(itemKey)) return false;
-  const text = body.slice(0, 20_000);
+  if (typeof body !== 'string' || body.length > MAX_ENTRY) return false;
+  const text = body;
   const db = await getDb();
   if (text.trim() === '') {
     await db.query('DELETE FROM notes WHERE user_id = $1 AND item_key = $2', [user.id, itemKey]);

@@ -1,5 +1,6 @@
 import type { Db } from './db';
 import type { Lang } from './i18n';
+import { MAX_ENTRY } from './autosave';
 
 /**
  * The study notebook for Reading the Bible Well. A person picks one passage and works it through
@@ -27,7 +28,7 @@ export const SUGGESTED_PASSAGES = [
   { ref: 'Mark 16:1–8', title: { en: 'The empty tomb', es: 'La tumba vacía', pt: 'O túmulo vazio' } },
 ] as const satisfies readonly { ref: string; title: Record<Lang, string> }[];
 
-export const MAX_ENTRY = 20_000;
+export { MAX_ENTRY };
 
 /** An answer with one more paragraph at the end, the way "save to notebook" adds to it. */
 export const appendLine = (existing: string, add: string) => (existing.trim() ? `${existing.replace(/\s+$/, '')}\n\n${add.trim()}` : add.trim());
@@ -100,7 +101,9 @@ export async function getEntries(db: Db, userId: number, studyId: number): Promi
 export async function saveEntry(db: Db, userId: number, studyId: number, field: string, body: string): Promise<boolean> {
   if (!isFieldId(field) || typeof body !== 'string') return false;
   if (!(await getStudy(db, userId, studyId))) return false;
-  const text = body.slice(0, MAX_ENTRY);
+  // Too long is refused, never cut short: the page shows it and keeps the whole text.
+  if (body.length > MAX_ENTRY) return false;
+  const text = body;
   if (text.trim() === '') {
     await db.query('DELETE FROM notebook_entries WHERE study_id = $1 AND field = $2', [studyId, field]);
   } else {

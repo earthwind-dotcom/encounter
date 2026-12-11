@@ -3,6 +3,7 @@ import { getDb, type Db } from './db';
 import { getCurrentUser } from './session';
 import { t, type Lang } from './i18n';
 import { recordVisit } from './last-visited';
+import { autosaveLabels } from './autosave-copy';
 
 /** Everything a page needs to render LearnerTools for one item. */
 export async function learnerState(itemKey: string, lang: Lang) {
@@ -20,6 +21,7 @@ export async function learnerState(itemKey: string, lang: Lang) {
   }
   return {
     itemKey,
+    userId: user?.id ?? null,
     signedIn: !!user,
     initialDone: done,
     initialNote: note,
@@ -29,10 +31,7 @@ export async function learnerState(itemKey: string, lang: Lang) {
       signInToTrack: t('signInToTrack', lang),
       yourNotes: t('yourNotes', lang),
       notesHint: t('notesHint', lang),
-      save: t('save', lang),
-      saved: t('saved', lang),
-      saving: t('saving', lang),
-      saveError: t('saveError', lang),
+      autosave: autosaveLabels(lang),
     },
   };
 }
