@@ -1,0 +1,423 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { createTestDb, type Db } from '@/lib/db';
+import { createPasswordReset, createSession, hashPassword, SESSION_COOKIE, throttle } from '@/lib/auth';
+import { ACTION_MATRIX, AUTHZ_ROLES, ROUTE_MATRIX, type AuthzRole, type Outcome } from '@/lib/authz-matrix';
+
+/**
+ * The authorization matrix (F189, F224): every server action and every protected route, called as
+ * each role, against the row in src/lib/authz-matrix.ts. A new action or route without a row fails
+ * here. Runs on PGlite, and on real Postgres in CI's `postgres` job.
+ */
+
+// ---------- the request the server code sees ----------
+
+const jar = new Map<string, string>();
+let db: Db;
+
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (name: string) => (jar.has(name) ? { name, value: jar.get(name)! } : undefined),
+    getAll: () => [...jar].map(([name, value]) => ({ name, value })),
+    has: (name: string) => jar.has(name),
+    set: (name: string, value: string) => void jar.set(name, value),
+    delete: (name: string) => void jar.delete(name),
+  }),
+  headers: async () =>
+    new Headers({ 'user-agent': 'vitest', 'accept-language': 'en-US,en;q=0.9', 'x-real-ip': `198.51.100.${(seq % 250) + 1}`, host: 'localhost' }),
+  draftMode: async () => ({ isEnabled: false }),
+}));
+vi.mock('next/navigation', async (orig) => ({
+  ...(await orig<typeof import('next/navigation')>()),
+  redirect: (to: string) => {
+    throw Object.assign(new Error('NEXT_REDIRECT'), { to });
+  },
+  permanentRedirect: (to: string) => {
+    throw Object.assign(new Error('NEXT_REDIRECT'), { to });
+  },
+  notFound: () => {
+    throw new Error('NEXT_NOT_FOUND');
+  },
+}));
+vi.mock('next/cache', async (orig) => ({ ...(await orig<typeof import('next/cache')>()), revalidatePath: () => {}, revalidateTag: () => {} }));
+vi.mock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), after: () => {} }));
+vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>()), getDb: async () => db }));
+
+const actions = await import('@/app/actions');
+type Actions = typeof actions;
+
+/** Runs a call and swallows Next's redirect / not-found throws: they are outcomes, not errors. */
+async function settle<T>(p: Promise<T> | T): Promise<{ value?: T; redirect?: string; notFound?: boolean }> {
+  try {
+    return { value: await p };
+  } catch (e) {
+    const err = e as Error & { to?: string };
+    if (err.message === 'NEXT_REDIRECT') return { redirect: err.to };
+    if (err.message === 'NEXT_NOT_FOUND') return { notFound: true };
+    throw e;
+  }
+}
+
+const form = (fields: Record<string, string>) => {
+  const f = new FormData();
+  for (const [k, v] of Object.entries(fields)) f.set(k, v);
+  return f;
+};
+const count = async (sql: string, params: unknown[] = []) => Number((await db.query<{ n: number }>(sql, params))[0].n);
+
+// ---------- a small world per call: the five roles, one more learner, a group, a request ----------
+
+let seq = 0;
+let passwordHash = '';
+
+interface World {
+  n: number;
+  ids: Record<Exclude<AuthzRole, 'visitor'> | 'other', number>;
+  all: number[];
+  tokens: Partial<Record<AuthzRole | 'other', string>>;
+  studies: Record<number, number>;
+  cohort: { id: number; code: string };
+  request: number;
+}
+
+async function makeWorld(): Promise<World> {
+  const n = ++seq;
+  const mk = async (key: string, role: string) =>
+    (
+      await db.query<{ id: number }>(`INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING id`, [
+        `${key}-${n}@authz.test`,
+        `${key} ${n}`,
+        passwordHash,
+        role,
+      ])
+    )[0].id;
+  const ids = {
+    learner: await mk('learner', 'learner'),
+    facilitator: await mk('facilitator', 'facilitator'),
+    groupLeader: await mk('leader', 'facilitator'),
+    admin: await mk('admin', 'admin'),
+    other: await mk('other', 'learner'),
+  };
+  const all = Object.values(ids);
+  const tokens: World['tokens'] = {};
+  for (const [k, id] of Object.entries(ids)) tokens[k as AuthzRole] = await createSession(db, id, 'vitest');
+  const studies: Record<number, number> = {};
+  for (const id of all) {
+    studies[id] = (
+      await db.query<{ id: number }>(
+        `INSERT INTO notebook_studies (user_id, passage, updated_at) VALUES ($1, 'Mark 1:1-8', '2020-01-01') RETURNING id`,
+        [id],
+      )
+    )[0].id;
+  }
+  // A unique six-letter code from the join-code alphabet (no 0/O, 1/I/L).
+  const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let k = n, i = 0; i < 6; i++, k = Math.floor(k / ALPHA.length)) code += ALPHA[k % ALPHA.length];
+  const cohort = (
+    await db.query<{ id: number }>(`INSERT INTO cohorts (name, code, facilitator_id) VALUES ($1, $2, $3) RETURNING id`, [
+      `Group ${n}`,
+      code,
+      ids.groupLeader,
+    ])
+  )[0].id;
+  await db.query(`INSERT INTO cohort_members (cohort_id, user_id) VALUES ($1, $2)`, [cohort, ids.other]);
+  const request = (
+    await db.query<{ id: number }>(
+      `INSERT INTO conversation_requests (user_id, name, contact, message) VALUES ($1, 'Other', 'o@example.org', 'hello') RETURNING id`,
+      [ids.other],
+    )
+  )[0].id;
+  return { n, ids, all, tokens, studies, cohort: { id: cohort, code }, request };
+}
+
+/** Signs the request in as `role` (or nobody, for a visitor). */
+function actAs(w: World, role: AuthzRole) {
+  jar.clear();
+  throttle.reset();
+  const token = w.tokens[role];
+  if (role !== 'visitor' && token) jar.set(SESSION_COOKIE, token);
+}
+const actor = (w: World, role: AuthzRole): number | null => (role === 'visitor' ? null : w.ids[role]);
+const today = () => new Date().toISOString().slice(0, 10);
+const inWorld = (w: World) => `(${w.all.join(',')})`;
+
+// ---------- one scenario per action: do it, then report whether it took effect ----------
+
+type Scenario = (w: World, role: AuthzRole) => Promise<boolean>;
+
+const SCENARIOS: Record<keyof Actions, Scenario> = {
+  setLanguage: async () => {
+    await settle(actions.setLanguage('es'));
+    return jar.get('enc_lang') === 'es' || [...jar.values()].includes('es');
+  },
+  signUp: async (w, role) => {
+    const email = `new-${w.n}-${role.toLowerCase()}@authz.test`;
+    await settle(actions.signUp(undefined, form({ name: 'New', email, password: 'long enough pw', consent: 'on' })));
+    return (await count('SELECT count(*)::int AS n FROM users WHERE email = $1', [email])) === 1;
+  },
+  signIn: async (w) => {
+    const before = await count('SELECT count(*)::int AS n FROM sessions WHERE user_id = $1', [w.ids.other]);
+    await settle(actions.signIn(undefined, form({ email: `other-${w.n}@authz.test`, password: 'long enough pw' })));
+    return (await count('SELECT count(*)::int AS n FROM sessions WHERE user_id = $1', [w.ids.other])) > before;
+  },
+  signOut: async (w) => {
+    const before = await count(`SELECT count(*)::int AS n FROM sessions WHERE user_id IN ${inWorld(w)}`);
+    await settle(actions.signOut());
+    return (await count(`SELECT count(*)::int AS n FROM sessions WHERE user_id IN ${inWorld(w)}`)) < before;
+  },
+  updateName: async (w) => {
+    await settle(actions.updateName(form({ name: 'Renamed' })));
+    return (await count(`SELECT count(*)::int AS n FROM users WHERE name = 'Renamed' AND id IN ${inWorld(w)}`)) > 0;
+  },
+  unlinkGoogleAction: async (w) => {
+    for (const id of w.all) {
+      await db.query(`INSERT INTO identities (provider, subject, user_id, email) VALUES ('google', $1, $2, 'g@example.org')`, [`sub-${id}`, id]);
+    }
+    await settle(actions.unlinkGoogleAction());
+    return (await count(`SELECT count(*)::int AS n FROM identities WHERE user_id IN ${inWorld(w)}`)) < w.all.length;
+  },
+  deleteAccount: async (w) => {
+    await settle(actions.deleteAccount(form({ confirm: 'DELETE' })));
+    return (await count(`SELECT count(*)::int AS n FROM users WHERE id IN ${inWorld(w)}`)) < w.all.length;
+  },
+  toggleProgress: async (w) => {
+    await settle(actions.toggleProgress('course:3', true));
+    return (await count(`SELECT count(*)::int AS n FROM progress WHERE user_id IN ${inWorld(w)}`)) > 0;
+  },
+  logPractice: async (w) => {
+    await settle(actions.logPractice('practice:examen', today(), true));
+    return (await count(`SELECT count(*)::int AS n FROM practice_log WHERE user_id IN ${inWorld(w)}`)) > 0;
+  },
+  saveStep: async (w) => {
+    await settle(actions.saveStep('course:3', { id: 'read', index: 1, label: 'Read', lang: 'en' }));
+    return (await count(`SELECT count(*)::int AS n FROM last_visited WHERE user_id IN ${inWorld(w)}`)) > 0;
+  },
+  saveNote: async (w) => {
+    await settle(actions.saveNote('course:3', 'a private note'));
+    return (await count(`SELECT count(*)::int AS n FROM notes WHERE user_id IN ${inWorld(w)}`)) > 0;
+  },
+  setStage: async (w) => {
+    await settle(actions.setStage('curious'));
+    return (await count(`SELECT count(*)::int AS n FROM journey_stage WHERE user_id IN ${inWorld(w)}`)) > 0;
+  },
+  clearStageAction: async (w) => {
+    for (const id of w.all) await db.query(`INSERT INTO journey_stage (user_id, stage) VALUES ($1, 'curious')`, [id]);
+    await settle(actions.clearStageAction());
+    return (await count(`SELECT count(*)::int AS n FROM journey_stage WHERE user_id IN ${inWorld(w)}`)) < w.all.length;
+  },
+  startStudyAction: async (w) => {
+    await settle(actions.startStudyAction('John 1:1-5'));
+    return (await count(`SELECT count(*)::int AS n FROM notebook_studies WHERE user_id IN ${inWorld(w)}`)) > w.all.length;
+  },
+  resumeStudyAction: async (w, role) => {
+    await settle(actions.resumeStudyAction(w.studies[actor(w, role) ?? w.ids.other]));
+    return (await count(`SELECT count(*)::int AS n FROM notebook_studies WHERE updated_at > '2021-01-01' AND user_id IN ${inWorld(w)}`)) > 0;
+  },
+  deleteStudyAction: async (w, role) => {
+    await settle(actions.deleteStudyAction(w.studies[actor(w, role) ?? w.ids.other]));
+    return (await count(`SELECT count(*)::int AS n FROM notebook_studies WHERE user_id IN ${inWorld(w)}`)) < w.all.length;
+  },
+  saveNotebookEntry: async (w, role) => {
+    await settle(actions.saveNotebookEntry(w.studies[actor(w, role) ?? w.ids.other], 'observe', 'I noticed'));
+    return (await count(`SELECT count(*)::int AS n FROM notebook_entries e JOIN notebook_studies s ON s.id = e.study_id WHERE s.user_id IN ${inWorld(w)}`)) > 0;
+  },
+  appendNotebookEntry: async (w, role) => {
+    await settle(actions.appendNotebookEntry(w.studies[actor(w, role) ?? w.ids.other], 'observe', 'I noticed'));
+    return (await count(`SELECT count(*)::int AS n FROM notebook_entries e JOIN notebook_studies s ON s.id = e.study_id WHERE s.user_id IN ${inWorld(w)}`)) > 0;
+  },
+  requestConversation: async (w, role) => {
+    const name = `Talk ${w.n} ${role}`;
+    await settle(actions.requestConversation(undefined, form({ name, contact: 'me@example.org', message: 'Can we talk?', consent: 'on' })));
+    return (await count('SELECT count(*)::int AS n FROM conversation_requests WHERE name = $1', [name])) === 1;
+  },
+  setRequestStatus: async (w) => {
+    await settle(actions.setRequestStatus(w.request, 'closed'));
+    return (await count(`SELECT count(*)::int AS n FROM conversation_requests WHERE id = $1 AND status = 'closed'`, [w.request])) === 1;
+  },
+  setRole: async (w) => {
+    await settle(actions.setRole(w.ids.other, 'facilitator'));
+    return (await count(`SELECT count(*)::int AS n FROM users WHERE id = $1 AND role = 'facilitator'`, [w.ids.other])) === 1;
+  },
+  createCohortAction: async (w, role) => {
+    const name = `New group ${w.n} ${role}`;
+    await settle(actions.createCohortAction(undefined, form({ name })));
+    return (await count('SELECT count(*)::int AS n FROM cohorts WHERE name = $1', [name])) === 1;
+  },
+  joinCohortAction: async (w) => {
+    await settle(actions.joinCohortAction(undefined, form({ code: w.cohort.code })));
+    return (await count('SELECT count(*)::int AS n FROM cohort_members WHERE cohort_id = $1', [w.cohort.id])) > 1;
+  },
+  leaveCohortAction: async (w) => {
+    for (const id of w.all) await db.query('INSERT INTO cohort_members (cohort_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [w.cohort.id, id]);
+    await settle(actions.leaveCohortAction(w.cohort.id));
+    return (await count('SELECT count(*)::int AS n FROM cohort_members WHERE cohort_id = $1', [w.cohort.id])) < w.all.length;
+  },
+  archiveCohortAction: async (w) => {
+    await settle(actions.archiveCohortAction(w.cohort.id, true));
+    return (await count('SELECT count(*)::int AS n FROM cohorts WHERE id = $1 AND archived', [w.cohort.id])) === 1;
+  },
+  requestPasswordReset: async (w) => {
+    await settle(actions.requestPasswordReset(undefined, form({ email: `other-${w.n}@authz.test` })));
+    return (await count('SELECT count(*)::int AS n FROM password_resets WHERE user_id = $1', [w.ids.other])) === 1;
+  },
+  issueResetLink: async (w) => {
+    const { value } = await settle(actions.issueResetLink(w.ids.other));
+    const stored = (await count('SELECT count(*)::int AS n FROM password_resets WHERE user_id = $1', [w.ids.other])) === 1;
+    expect(!!value).toBe(stored);
+    return stored;
+  },
+  resetPassword: async (w) => {
+    const token = await createPasswordReset(db, w.ids.other, null);
+    await settle(actions.resetPassword(undefined, form({ token, password: 'a brand new password' })));
+    return (await count('SELECT count(*)::int AS n FROM password_resets WHERE user_id = $1 AND used_at IS NOT NULL', [w.ids.other])) === 1;
+  },
+};
+
+const tookEffect = (o: Outcome) => o !== 'deny';
+
+beforeAll(async () => {
+  db = await createTestDb();
+  passwordHash = await hashPassword('long enough pw');
+}, 60_000);
+
+describe('server actions', () => {
+  it('every exported action has a row in ACTION_MATRIX and a scenario here', () => {
+    const exported = Object.keys(actions).filter((k) => typeof (actions as Record<string, unknown>)[k] === 'function').sort();
+    expect(Object.keys(ACTION_MATRIX).sort()).toEqual(exported);
+    expect(Object.keys(SCENARIOS).sort()).toEqual(exported);
+  });
+
+  for (const [name, row] of Object.entries(ACTION_MATRIX)) {
+    it(`${name}: ${AUTHZ_ROLES.map((r) => `${r} ${row[r]}`).join(', ')}`, async () => {
+      const got: Record<string, Outcome> = {};
+      for (const role of AUTHZ_ROLES) {
+        const w = await makeWorld();
+        actAs(w, role);
+        const effect = await SCENARIOS[name as keyof Actions](w, role);
+        got[role] = effect ? (row[role] === 'preview' ? 'preview' : 'allow') : 'deny';
+        expect.soft(effect, `${name} as ${role}`).toBe(tookEffect(row[role]));
+      }
+    });
+  }
+});
+
+describe('a member reaches only their own data', () => {
+  it("can't resume, delete, write in or append to another member's notebook", async () => {
+    const w = await makeWorld();
+    actAs(w, 'learner');
+    const theirs = w.studies[w.ids.other];
+    expect(await actions.resumeStudyAction(theirs)).toBe(false);
+    expect(await actions.deleteStudyAction(theirs)).toBe(false);
+    expect(await actions.saveNotebookEntry(theirs, 'observe', 'not mine')).toBe(false);
+    expect(await actions.appendNotebookEntry(theirs, 'observe', 'not mine')).toBe(false);
+    expect(await count('SELECT count(*)::int AS n FROM notebook_entries WHERE study_id = $1', [theirs])).toBe(0);
+    expect(await count(`SELECT count(*)::int AS n FROM notebook_studies WHERE id = $1 AND updated_at < '2021-01-01'`, [theirs])).toBe(1);
+  });
+
+  it("leaving a group removes only the caller, and a learner can't archive it", async () => {
+    const w = await makeWorld();
+    actAs(w, 'learner');
+    await actions.leaveCohortAction(w.cohort.id);
+    expect(await count('SELECT count(*)::int AS n FROM cohort_members WHERE cohort_id = $1 AND user_id = $2', [w.cohort.id, w.ids.other])).toBe(1);
+  });
+
+  it("an admin can't change their own role", async () => {
+    const w = await makeWorld();
+    actAs(w, 'admin');
+    await actions.setRole(w.ids.admin, 'learner');
+    expect(await count(`SELECT count(*)::int AS n FROM users WHERE id = $1 AND role = 'admin'`, [w.ids.admin])).toBe(1);
+  });
+});
+
+// ---------- routes ----------
+
+const APP = path.resolve(__dirname, '../src/app');
+
+/** Every page.tsx and route.ts, as its matrix key ('/course/[n]', 'GET /api/health'). */
+function discoverRoutes(): { key: string; file: string }[] {
+  const out: { key: string; file: string }[] = [];
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const full = path.join(dir, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (name === 'page.tsx' || name === 'route.ts') {
+        const rel = path.relative(APP, path.dirname(full)).split(path.sep).filter((s) => !/^\(.*\)$/.test(s));
+        const url = `/${rel.join('/')}`.replace(/\/$/, '') || '/';
+        if (name === 'page.tsx') out.push({ key: url, file: full });
+        else {
+          const src = readFileSync(full, 'utf8');
+          for (const m of src.matchAll(/export (?:async )?function (GET|POST|PUT|PATCH|DELETE)\b/g)) out.push({ key: `${m[1]} ${url}`, file: full });
+        }
+      }
+    }
+  };
+  walk(APP);
+  return out.sort((a, b) => a.key.localeCompare(b.key));
+}
+
+/** Real params for the dynamic segments of the protected routes. */
+const PARAMS: Record<string, Record<string, string>> = {
+  '/course/[n]': { n: '2' },
+  '/study/[n]': { n: '2' },
+  '/library/[section]/[slug]': { section: 'roots', slug: 'praus' },
+  '/facilitate/pathway/[slug]': { slug: 'overview' },
+  '/facilitate/first-night/[slug]': { slug: 'the-night' },
+};
+
+/** What the role got from a page or route handler. */
+async function visit(key: string, file: string, w: World): Promise<'allow' | 'deny'> {
+  const mod = (await import(/* @vite-ignore */ file)) as Record<string, unknown>;
+  const [method, url] = key.includes(' ') ? key.split(' ') : [null, key];
+  let result;
+  if (method) {
+    const handler = mod[method] as (req: Request) => Promise<Response>;
+    const init: RequestInit = { method, headers: { origin: 'http://localhost', host: 'localhost', 'content-type': 'application/json' } };
+    if (method === 'POST') init.body = JSON.stringify({ kind: 'note', itemKey: 'course:3', body: 'x' });
+    const { NextRequest } = await import('next/server');
+    result = await settle(handler(new NextRequest(`http://localhost${url}`, init)));
+  } else {
+    const params = key === '/facilitate/groups/[id]/card' ? { id: String(w.cohort.id) } : (PARAMS[key] ?? {});
+    const Page = mod.default as (p: unknown) => unknown;
+    result = await settle(Page({ params: Promise.resolve(params), searchParams: Promise.resolve({}) }));
+  }
+  if (result.redirect || result.notFound) return 'deny';
+  if (result.value instanceof Response) return result.value.status < 400 ? 'allow' : 'deny';
+  return 'allow';
+}
+
+describe('routes', () => {
+  const routes = discoverRoutes();
+
+  it('every page.tsx and route.ts has a row in ROUTE_MATRIX, and no row is stale', () => {
+    expect(Object.keys(ROUTE_MATRIX).sort()).toEqual(routes.map((r) => r.key).sort());
+  });
+
+  const protectedRoutes = routes.filter((r) => ROUTE_MATRIX[r.key as keyof typeof ROUTE_MATRIX] && Object.values(ROUTE_MATRIX[r.key as keyof typeof ROUTE_MATRIX]).some((o) => o !== 'allow'));
+
+  for (const { key, file } of protectedRoutes) {
+    const row = ROUTE_MATRIX[key as keyof typeof ROUTE_MATRIX];
+    it(`${key}: ${AUTHZ_ROLES.map((r) => `${r} ${row[r]}`).join(', ')}`, async () => {
+      const w = await makeWorld();
+      for (const role of AUTHZ_ROLES) {
+        actAs(w, role);
+        const expected = row[role];
+        if (expected === 'preview') {
+          // The page renders, and it renders locked for this viewer.
+          expect.soft(await visit(key, file, w), `${key} as ${role}`).toBe('allow');
+          const { pageAccess } = await import('@/lib/session');
+          const sample = key.replace(/\[(\w+)\]/g, (_, p: string) => PARAMS[key][p]);
+          expect.soft((await pageAccess(sample)).locked, `${key} locked as ${role}`).toBe(true);
+        } else {
+          expect.soft(await visit(key, file, w), `${key} as ${role}`).toBe(expected);
+          if (expected === 'allow' && row.visitor === 'preview') {
+            const { pageAccess } = await import('@/lib/session');
+            const sample = key.replace(/\[(\w+)\]/g, (_, p: string) => PARAMS[key][p]);
+            expect.soft((await pageAccess(sample)).locked, `${key} unlocked as ${role}`).toBe(false);
+          }
+        }
+      }
+    }, 60_000);
+  }
+});

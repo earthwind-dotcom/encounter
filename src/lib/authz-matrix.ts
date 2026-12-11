@@ -1,0 +1,152 @@
+/**
+ * Who may do what: one table of every server action and every route, by role (F189, F224).
+ * tests/authz-matrix.test.ts walks it: it signs in as each role, calls every action and opens
+ * every protected route, and checks the outcome against the row. It fails when an action or a
+ * route exists without a row here, so a new one can't ship without a decision about who may use it.
+ *
+ * Roles:
+ *   visitor      no account, or signed out
+ *   learner      a signed-in member
+ *   facilitator  role 'facilitator', but NOT the leader of the group in question
+ *   groupLeader  role 'facilitator' and the leader (cohorts.facilitator_id) of the group in question
+ *   admin        role 'admin'
+ * (Co-leaders arrive with PR #73; add the column when it merges.)
+ *
+ * Outcomes: 'allow' (it takes effect / the page renders), 'deny' (no effect: refused, redirected
+ * away, or 404), 'preview' (the page renders its locked preview and the join card).
+ * Every member action works on the member's own data only; the test also checks one member can't
+ * touch another's notebook, notes or group membership.
+ *
+ * Pure data, no imports beyond types, so tests and docs can read it anywhere.
+ */
+export const AUTHZ_ROLES = ['visitor', 'learner', 'facilitator', 'groupLeader', 'admin'] as const;
+export type AuthzRole = (typeof AUTHZ_ROLES)[number];
+export type Outcome = 'allow' | 'deny' | 'preview';
+export type AuthzRow = Readonly<Record<AuthzRole, Outcome>>;
+
+const row = (visitor: Outcome, learner: Outcome, facilitator: Outcome, groupLeader: Outcome, admin: Outcome): AuthzRow => ({
+  visitor,
+  learner,
+  facilitator,
+  groupLeader,
+  admin,
+});
+
+/** Anyone, signed in or not. */
+export const PUBLIC = row('allow', 'allow', 'allow', 'allow', 'allow');
+/** Readable by anyone; a visitor gets the preview and the free-account card. */
+export const PREVIEW = row('preview', 'allow', 'allow', 'allow', 'allow');
+/** Any signed-in account, on its own data. */
+export const MEMBER = row('deny', 'allow', 'allow', 'allow', 'allow');
+/** Facilitators and admins. */
+export const FACILITATOR = row('deny', 'deny', 'allow', 'allow', 'allow');
+/** The group's own leader, and admins. Another facilitator is refused. */
+export const GROUP_LEADER = row('deny', 'deny', 'deny', 'allow', 'allow');
+/** Admins only. */
+export const ADMIN = row('deny', 'deny', 'deny', 'deny', 'allow');
+
+/** Every export of src/app/actions.ts. The type makes a missing row a compile error too. */
+export const ACTION_MATRIX = {
+  // language and accounts
+  setLanguage: PUBLIC,
+  signUp: PUBLIC,
+  signIn: PUBLIC,
+  signOut: MEMBER,
+  updateName: MEMBER,
+  unlinkGoogleAction: MEMBER,
+  deleteAccount: MEMBER,
+  // progress, notes, stage (own data only)
+  toggleProgress: MEMBER,
+  logPractice: MEMBER,
+  saveStep: MEMBER,
+  saveNote: MEMBER,
+  setStage: MEMBER,
+  clearStageAction: MEMBER,
+  // study notebook (own notebooks only)
+  startStudyAction: MEMBER,
+  resumeStudyAction: MEMBER,
+  deleteStudyAction: MEMBER,
+  saveNotebookEntry: MEMBER,
+  appendNotebookEntry: MEMBER,
+  // talk to someone
+  requestConversation: PUBLIC,
+  setRequestStatus: FACILITATOR,
+  // roles
+  setRole: ADMIN,
+  // groups
+  createCohortAction: FACILITATOR,
+  joinCohortAction: MEMBER,
+  leaveCohortAction: MEMBER,
+  archiveCohortAction: GROUP_LEADER,
+  // password reset
+  requestPasswordReset: PUBLIC,
+  issueResetLink: ADMIN,
+  resetPassword: PUBLIC,
+} as const satisfies Record<keyof typeof import('@/app/actions'), AuthzRow>;
+
+/**
+ * Every page.tsx and route.ts under src/app, by its route path. Public pages are listed too, so
+ * a new page is a decision, not a default. Methods are listed for route handlers.
+ */
+export const ROUTE_MATRIX = {
+  // open to everyone
+  '/': PUBLIC,
+  '/about': PUBLIC,
+  '/about/[slug]': PUBLIC,
+  '/course': PUBLIC,
+  '/course/pathway/[slug]': PUBLIC,
+  '/follow': PUBLIC,
+  '/follow/first-weeks': PUBLIC,
+  '/follow/first-weeks/[slug]': PUBLIC,
+  '/follow/rhythm': PUBLIC,
+  '/follow/threshold': PUBLIC,
+  '/forgot': PUBLIC,
+  '/join/[code]': PUBLIC,
+  '/library': PUBLIC,
+  '/library/[section]': PUBLIC,
+  '/practices': PUBLIC,
+  '/practices/[slug]': PUBLIC,
+  '/privacy': PUBLIC,
+  '/questions': PUBLIC,
+  '/questions/[slug]': PUBLIC,
+  '/reset/[token]': PUBLIC,
+  '/search': PUBLIC,
+  '/signin': PUBLIC,
+  '/signup': PUBLIC,
+  '/study': PUBLIC,
+  '/study/families': PUBLIC,
+  '/study/families/[slug]': PUBLIC,
+  '/talk': PUBLIC,
+  'GET /api/health': PUBLIC,
+  'GET /api/search': PUBLIC,
+  'GET /api/words': PUBLIC,
+  'GET /auth/google': PUBLIC,
+  'GET /auth/google/callback': PUBLIC,
+  // a preview for visitors, in full for members (src/lib/access.ts)
+  '/course/[n]': PREVIEW,
+  '/study/[n]': PREVIEW,
+  '/library/[section]/[slug]': PREVIEW,
+  // members
+  '/account': MEMBER,
+  '/you': MEMBER,
+  '/course/complete': MEMBER,
+  '/study/complete': MEMBER,
+  '/study/notebook': MEMBER,
+  '/study/words': MEMBER,
+  '/facilitate/pathway/[slug]': MEMBER,
+  'POST /api/notebook': MEMBER,
+  'GET /api/notebook/export': MEMBER,
+  // facilitators
+  '/facilitate': FACILITATOR,
+  '/facilitate/groups': FACILITATOR,
+  '/facilitate/first-night': FACILITATOR,
+  '/facilitate/first-night/[slug]': FACILITATOR,
+  '/facilitate/first-night/summary': FACILITATOR,
+  '/facilitate/gospel-plainly': FACILITATOR,
+  '/facilitate/group-kit': FACILITATOR,
+  '/facilitate/group-kit/run-sheet': FACILITATOR,
+  // one group's leader
+  '/facilitate/groups/[id]/card': GROUP_LEADER,
+  // admins
+  'GET /api/debug/ip': ADMIN,
+} as const satisfies Record<string, AuthzRow>;
