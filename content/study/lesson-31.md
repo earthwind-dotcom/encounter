@@ -84,5 +84,5 @@ will still praise him.*
 - **Using a curse as a weapon.** Psalm 137 is a prayer to bring rage to God, not a license to act on it.
 - **Keeping it in the notebook.** A poem written to be prayed hasn't done its work until you pray it.
 
-The last part walks the same four steps through a letter, the kind of writing behind most of the books of the
-New Testament.
+The last part walks the same four steps through a letter, the kind of writing behind most of the
+books of the New Testament.
