@@ -1,7 +1,8 @@
 import type { NextRequest } from 'next/server';
 import { BOOK_CODES } from '@/lib/bible-books';
 import { familyOf } from '@/lib/word-families';
-import { getLexiconEntry, getWordUses } from '@/lib/word-study';
+import { getBookCounts, getLexiconEntry, getWordUses } from '@/lib/word-study';
+import { getLexiconNote } from '@/lib/lexicon-notes';
 
 /**
  * The tap-a-word panel: a word's lexicon entry and a page of the verses that use it, each with the
@@ -18,5 +19,6 @@ export async function GET(req: NextRequest) {
   const entry = getLexiconEntry(strong);
   if (!entry) return Response.json({ error: 'unknown word' }, { status: 404 });
   const uses = getWordUses(entry.strong, { book, offset, limit: 20 });
-  return Response.json({ entry, ...uses, offset, family: familyOf(entry.strong) }, { headers: { 'Cache-Control': 'public, max-age=86400' } });
+  // books: verses per book (whole Bible, F26); note: a "watch out" note in EN/ES/PT when the word has one (F25).
+  return Response.json({ entry, ...uses, offset, family: familyOf(entry.strong), books: getBookCounts(entry.strong), note: getLexiconNote(entry.strong) }, { headers: { 'Cache-Control': 'public, max-age=86400' } });
 }

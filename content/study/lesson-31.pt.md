@@ -20,7 +20,7 @@ notebook:
     label: "Um passo"
     hint: "Quando você vai orá-lo de novo, ou por quem poderia orá-lo? Um nome ou um dia."
     kind: long
-source_hash: 527028f83b9c
+source_hash: 883a9206f1ef
 ---
 
 ## A ideia

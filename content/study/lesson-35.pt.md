@@ -27,6 +27,7 @@ notebook:
     label: "O que ela pede de você"
     hint: "Não uma previsão para decifrar. Onde a mesma acusação cai na sua semana, no seu dinheiro, no seu jeito de adorar?"
     kind: long
+source_hash: ac0c55ba5804
 ---
 
 ## A ideia

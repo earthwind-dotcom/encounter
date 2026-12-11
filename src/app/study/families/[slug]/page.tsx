@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, BookMarked, GraduationCap, Languages, MessageCircle } from 'lucide-react';
+import { ArrowRight, BarChart3, BookMarked, GraduationCap, Languages, MessageCircle } from 'lucide-react';
 import { Marked } from 'marked';
 import { getLang } from '@/lib/lang';
 import { renderMarkdown } from '@/lib/content';
@@ -17,6 +17,8 @@ import { ReviewLedger } from '@/components/review-ledger';
 import { FreeAccountTag } from '@/components/member-gate';
 import { F } from '../copy';
 import { origAttrs } from '@/lib/word-segments';
+import { getBookCounts } from '@/lib/word-study';
+import { BookChart } from '@/components/word-study/book-chart';
 import '@/app/orig-fonts.css';
 import { seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
@@ -67,6 +69,9 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
   const verses = f.verses.map(markedVerse).filter((v) => v !== null);
   const { html } = withToc(renderMarkdown(f.body, lang));
   const count = (n: number) => pick(F.usedIn, lang).replace('{n}', String(n));
+  // The lead word's spread across the Bible (F26): one chart, the family's first word.
+  const lead = words[0];
+  const books = lead ? getBookCounts(lead.strong) : [];
 
   return (
     <article className="shell pt-8" lang={f.lang}>
@@ -96,6 +101,26 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
             </ul>
           </section>
 
+          {lead && books.length > 1 && (
+            <section className="mt-12" aria-labelledby="where">
+              <h2 id="where" className="margin-kicker flex items-center gap-2"><BarChart3 size={13} aria-hidden="true" /> {pick(F.chartTitle, lang)}</h2>
+              <div className="paper !rounded-control max-w-xl p-4 sm:p-5">
+                <BookChart
+                  rows={books}
+                  lang={lang}
+                  labels={{
+                    title: pick(F.chartTitle, lang),
+                    summary: pick(F.chartSummary, lang).replace('{word}', lead.entry.translit.replace(/\./g, '')),
+                    book: pick(F.chartBook, lang),
+                    verses: pick(F.chartVerses, lang),
+                    all: pick(F.chartAll, lang),
+                    here: pick(F.chartHere, lang),
+                  }}
+                />
+              </div>
+            </section>
+          )}
+
           {verses.length > 0 && (
             <section className="mt-12" aria-labelledby="verses">
               <h2 id="verses" className="margin-kicker flex items-center gap-2"><BookMarked size={13} aria-hidden="true" /> {pick(F.verses, lang)}</h2>
@@ -108,7 +133,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
                       <span className="block text-ui leading-relaxed">
                         {runs(v.text, v.marks).map((r, k) => (r.on ? <mark key={k} className="family-mark">{r.s}</mark> : <span key={k}>{r.s}</span>))}
                       </span>
-                      <Link href={v.studyHref} className="sans mt-1.5 inline-flex items-center gap-1.5 text-small text-[var(--accent-ink)]">
+                      <Link href={v.studyHref} className="sans mt-1 inline-flex min-h-11 items-center gap-1.5 text-small text-[var(--accent-ink)]">
                         {pick(F.open, lang)} <ArrowRight size={13} aria-hidden="true" />
                         {!canOpen(v.studyHref, !!user) && <> <FreeAccountTag lang={lang} /></>}
                       </Link>

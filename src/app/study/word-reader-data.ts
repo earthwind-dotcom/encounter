@@ -85,6 +85,16 @@ const L = {
     pt: 'Strong dá às duas palavras um só número, então alguns dos versículos da lista podem usar esta outra palavra. O contexto decide qual.',
   },
 
+  plainGrammar: { en: 'What the form does', es: 'Qué hace esta forma', pt: 'O que esta forma faz' },
+  grammar: { en: 'Grammar terms', es: 'Términos de gramática', pt: 'Termos de gramática' },
+  watchOut: { en: 'Watch out', es: 'Cuidado', pt: 'Cuidado' },
+  noteVerse: { en: 'See it in', es: 'Míralo en', pt: 'Veja em' },
+  chartTitle: { en: 'Where it’s used', es: 'Dónde se usa', pt: 'Onde é usada' },
+  chartSummary: { en: 'Verses in each book, the books that use it most', es: 'Versículos por libro, los libros que más la usan', pt: 'Versículos por livro, os livros que mais a usam' },
+  chartBook: { en: 'Book', es: 'Libro', pt: 'Livro' },
+  chartVerses: { en: 'Verses', es: 'Versículos', pt: 'Versículos' },
+  chartAll: { en: 'All {n} books, in Bible order', es: 'Los {n} libros, en el orden de la Biblia', pt: 'Os {n} livros, na ordem da Bíblia' },
+  chartHere: { en: 'this book', es: 'este libro', pt: 'este livro' },
   keysHint: { en: 'Use the arrow keys to move between words, and Enter to open one.', es: 'Usa las flechas para moverte entre palabras y Enter para abrir una.', pt: 'Use as setas para mover entre as palavras e Enter para abrir uma.' },
 } as const;
 

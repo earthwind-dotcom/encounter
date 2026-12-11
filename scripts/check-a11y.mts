@@ -29,7 +29,7 @@ const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:a11y runs against a local server only, not ${BASE}`);
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
-const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/1', '/course/3', '/study', '/study/3', '/practices', '/practices/lament', '/follow', '/follow/rhythm', '/library', '/library/reflections/meek', '/about', '/about/reviewers', '/talk', '/signin', '/signup', '/search?q=forgive', '/join/ABC234', '/does-not-exist'];
+const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/1', '/course/3', '/study', '/study/3', '/practices', '/practices/lament', '/study/families/hesed', '/follow', '/follow/rhythm', '/library', '/library/reflections/meek', '/about', '/about/reviewers', '/talk', '/signin', '/signup', '/search?q=forgive', '/join/ABC234', '/does-not-exist'];
 const MEMBER = ['/', '/you', '/account', '/course/1', '/course/5', '/course/7', '/study/3', '/study/words?ref=Psalm%2023', '/study/notebook', '/facilitate', '/facilitate/group-kit', '/facilitate/first-night', '/facilitate/first-night/hard-questions'];
 // The admin-only desks (measures, suggested edits): an account whose email is in the server's ADMIN_EMAILS.
 const ADMIN = ['/facilitate/measures', '/facilitate/suggestions'];

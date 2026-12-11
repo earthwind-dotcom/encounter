@@ -27,6 +27,7 @@ notebook:
     label: "O que ela pede de você"
     hint: "O que se parece com a fera no seu mundo, e o que parece humano? O que seria viver como se a sala do trono fosse real?"
     kind: long
+source_hash: b35e4b14267a
 ---
 
 ## A ideia

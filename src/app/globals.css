@@ -786,6 +786,21 @@ kbd {
 .ws-uses li.ws-use-here { box-shadow: 0 0 0 1px var(--accent) inset; }
 .ws-uses mark { background: color-mix(in srgb, var(--gold) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 .1em; }
 .family-mark { background: color-mix(in srgb, var(--gold) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 .1em; font-weight: 500; }
+/* Verses per book (F26): a table drawn as quiet bars. The count is text; the bar is decoration. */
+.book-chart { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.book-chart th[scope="row"] { width: 42%; padding: .3rem .75rem .3rem 0; text-align: left; font-weight: 400; font-size: var(--text-small); color: var(--ink); overflow-wrap: anywhere; vertical-align: middle; }
+.book-chart td { padding: .3rem 0; vertical-align: middle; }
+.book-chart-cell { display: flex; align-items: center; gap: .6rem; }
+.book-chart-track { flex: 1; height: .5rem; border-radius: 999px; background: var(--glass-inner-2); box-shadow: 0 0 0 1px var(--rule) inset; overflow: hidden; }
+.book-chart-bar { display: block; height: 100%; border-radius: 999px; background: color-mix(in srgb, var(--accent) 42%, transparent); }
+.book-chart-n { min-width: 2.2rem; text-align: right; font-size: var(--text-micro); font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.book-chart-here th[scope="row"] { font-weight: 600; }
+.book-chart-here .book-chart-bar { background: var(--accent); }
+.book-chart-here .book-chart-n { color: var(--accent-ink); font-weight: 600; }
+.book-chart-tag { display: inline-block; margin-left: .4rem; padding: 0 .4rem; border-radius: 999px; font-size: var(--text-micro); font-weight: 500; color: var(--accent-ink); background: var(--accent-soft); }
+/* A word-study caution (content/lexicon-notes.json): ruled like the BSB note, in the accent. */
+.ws-caution { padding: .8rem .95rem .85rem; border-radius: var(--radius-sm); background: var(--glass-inner-2); box-shadow: inset 3px 0 0 var(--accent), 0 0 0 1px var(--rule) inset; }
+@media (forced-colors: active) { .book-chart-bar { background: CanvasText; } .book-chart-track { border: 1px solid CanvasText; } }
 @media print { .ws-panel { display: none !important; } .ws-word { text-decoration: none; } }
 
 /* iOS zooms into any text field under 16px; keep every field at 16px on phones and tablets.
