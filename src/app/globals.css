@@ -1329,6 +1329,7 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .table-card-privacy p + p { font-size: 7.5pt !important; line-height: 1.35 !important; }
   .shell:has(> .table-card-sheet) { padding-top: 0 !important; }
   .table-card-name { font-size: 18pt; }
+}
 
 /* ============================================================
    L4: the lesson reader (lesson-reader.tsx). A step rail on the left, the reading column, and
