@@ -32,7 +32,7 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Phone layout (no page wider than 320 or 390px), then the group join link
+      - name: Phone layout (no page wider than 320 or 390px), the group join link, then the a11y sweep
         env:
           PGLITE_DIR: ${{ runner.temp }}/pglite
           # check:join signs this address up as the admin who starts a group, and its QR codes
@@ -45,3 +45,6 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://localhost:3417/api/health && break; sleep 1; done
           npm run check:layout || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
           BASE=http://localhost:3417 npm run check:join || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # Accessibility sweep: axe WCAG 2.2 AA, 44px targets, confidence prefixes, headings and
+          # focus rings on ~30 routes, signed out and in, EN/ES, light/dark, 390/1280.
+          BASE=http://localhost:3417 npm run check:a11y || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }

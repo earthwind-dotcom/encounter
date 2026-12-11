@@ -164,12 +164,20 @@ async function sweep(who: string, routes: string[]) {
         await page.setViewportSize({ width, height: 900 });
         for (const path of routes) {
           const where = `${who} ${lang} ${scheme} ${width} ${path}`;
-          await page.goto(BASE + path, { waitUntil: 'load' });
-          await page.waitForTimeout(150);
           views++;
-          if (MODE !== 'target') await axe(page, where);
-          await craft(page, where);
-          if (lang === 'en' && scheme === 'light' && MODE !== 'axe' && MODE !== 'target') await focusRings(page, where);
+          // One retry: a client redirect or late navigation can swap the document mid-check.
+          for (let attempt = 0; ; attempt++) {
+            try {
+              await page.goto(BASE + path, { waitUntil: 'load' });
+              await page.waitForTimeout(150);
+              if (MODE !== 'target') await axe(page, where);
+              await craft(page, where);
+              if (lang === 'en' && scheme === 'light' && MODE !== 'axe' && MODE !== 'target') await focusRings(page, where);
+              break;
+            } catch (e) {
+              if (attempt) throw new Error(`${where}: ${(e as Error).message}`);
+            }
+          }
         }
       }
     }

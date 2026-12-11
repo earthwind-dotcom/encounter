@@ -84,7 +84,7 @@
     border: 1px solid CanvasText;
   }
   /* Badges, pills and chips read as shapes. */
-  .conf, .pill, .session-tag, .lang-chip, .ws-chip, .catalog-chip, .you-chip, .follow-chip {
+  .conf:not([data-weight="quiet"]), .pill, .session-tag, .lang-chip, .ws-chip, .catalog-chip, .you-chip, .follow-chip {
     border: 1px solid CanvasText;
   }
   .conf::before, .evidence-swatch, .unread-dot, .reader-band-dot {
