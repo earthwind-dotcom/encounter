@@ -1,13 +1,18 @@
 import Link from 'next/link';
-import { MessageCircle } from 'lucide-react';
-import { t, type Lang } from '@/lib/i18n';
+import { ArrowRight, MessageCircle, Play } from 'lucide-react';
+import { pick, t, type Lang } from '@/lib/i18n';
+import { getDb } from '@/lib/db';
+import { completedKeys } from '@/lib/learner';
+import { lastVisits, pickUp } from '@/lib/last-visited';
+import { getSessions } from '@/lib/content';
+import { getLessons } from '@/lib/study';
 import { LangSwitch } from './lang-switch';
 import { SettingsMenu, ThemeChoice, type SettingsLabels } from './settings-menu';
 import { NavLinks } from './nav-links';
 import { CommandPalette } from './command-palette';
-import { MobileMenu } from './mobile-menu';
 import { ScrollChrome } from './scroll-chrome';
 import { AccountMenu, type AccountMenuItem } from './account-menu';
+import { LearnMenu, NotOnHome, ReaderBack, TabBar, YouButton, type ContinueTarget, type LearnTrack, type ShellLabels, type YouLink } from './app-shell';
 
 /** The brand mark: the favicon's "E", lit like the dawn behind it. */
 export function Mark({ size = 30 }: { size?: number }) {
@@ -27,37 +32,133 @@ export function Mark({ size = 30 }: { size?: number }) {
   );
 }
 
-export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; email: string; role: string } | null }) {
+/** The app shell's own words. */
+const S = {
+  learn: { en: 'Learn', es: 'Aprender', pt: 'Aprender' },
+  bible: { en: 'Bible', es: 'Biblia', pt: 'Bíblia' },
+  questions: { en: 'Questions', es: 'Preguntas', pt: 'Perguntas' },
+  you: { en: 'You', es: 'Tú', pt: 'Você' },
+  continue: { en: 'Continue', es: 'Continuar', pt: 'Continuar' },
+  start: { en: 'Start Session 1', es: 'Empezar la sesión 1', pt: 'Começar a sessão 1' },
+  pickUp: { en: 'Pick up where you left off', es: 'Retoma donde lo dejaste', pt: 'Retome de onde parou' },
+  next: { en: 'Up next', es: 'Lo siguiente', pt: 'A seguir' },
+  session: { en: 'Session', es: 'Sesión', pt: 'Sessão' },
+  lesson: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
+  of: { en: '{d} of {n}', es: '{d} de {n}', pt: '{d} de {n}' },
+  study: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
+  courseBlurb: { en: 'Trust the sources. Meet the person. {n} sessions.', es: 'Confía en las fuentes. Conoce a la persona. {n} sesiones.', pt: 'Confie nas fontes. Conheça a pessoa. {n} sessões.' },
+  studyBlurb: { en: 'Read it slowly. Read it whole. {n} lessons.', es: 'Léela despacio. Léela entera. {n} lecciones.', pt: 'Leia devagar. Leia inteira. {n} lições.' },
+  practicesBlurb: { en: 'Things to try before you believe anything.', es: 'Cosas para probar antes de creer nada.', pt: 'Coisas para experimentar antes de acreditar em qualquer coisa.' },
+  libraryBlurb: { en: 'The working, shown: reflections, roots and sources.', es: 'El trabajo, a la vista: reflexiones, raíces y fuentes.', pt: 'O trabalho, à mostra: reflexões, raízes e fontes.' },
+  joinLede: {
+    en: 'Encounter is free. A free account keeps your place, your notes and your progress, and opens every session.',
+    es: 'Encounter es gratis. Una cuenta gratis guarda tu lugar, tus notas y tu avance, y abre todas las sesiones.',
+    pt: 'O Encounter é grátis. Uma conta grátis guarda seu lugar, suas notas e seu progresso, e abre todas as sessões.',
+  },
+  backCourse: { en: 'Course', es: 'Curso', pt: 'Curso' },
+  backStudy: { en: 'Lessons', es: 'Lecciones', pt: 'Lições' },
+} satisfies Record<string, Record<Lang, string>>;
+
+type HeaderUser = { id: number; name: string; email: string; role: string };
+
+/**
+ * A member's place in the two courses, for the Learn menu and the Continue button. Progress counts
+ * finished sessions and lessons only (never anything about faith). Never breaks the page: on a
+ * database error the header simply shows no progress.
+ */
+async function memberPlace(user: HeaderUser, lang: Lang) {
+  const sessions = getSessions(lang);
+  const lessons = getLessons(lang);
+  try {
+    const [done, visits] = await Promise.all([completedKeys(user.id), lastVisits(await getDb(), user.id)]);
+    const target = pickUp(visits.lesson, done, { course: sessions.length, study: lessons.length });
+    let resume: ContinueTarget | null = null;
+    if (target.mode === 'start') {
+      resume = { href: '/course/1', label: pick(S.start, lang), detail: `${pick(S.session, lang)} 1: ${sessions[0]?.title ?? ''}` };
+    } else if (target.mode === 'resume' || target.mode === 'next') {
+      const item = target.track === 'course' ? sessions.find((x) => x.n === target.n) : lessons.find((x) => x.n === target.n);
+      const kind = pick(target.track === 'course' ? S.session : S.lesson, lang);
+      resume = {
+        href: target.href,
+        label: pick(S.continue, lang),
+        detail: `${kind} ${target.n}${item ? `: ${item.title}` : ''}`,
+      };
+    }
+    return {
+      resume,
+      course: sessions.filter((x) => done.has(`course:${x.n}`)).length,
+      study: lessons.filter((x) => done.has(`study:${x.n}`)).length,
+    };
+  } catch (err) {
+    console.error('site-header: could not read progress', err);
+    return { resume: null, course: null, study: null };
+  }
+}
+
+/**
+ * The app shell. Desktop (1024px and up): the logo, Learn (a disclosure with the two courses and
+ * their progress, plus Practices), Bible, Questions and Library; then search, theme and language,
+ * Talk to someone, and Continue plus the avatar menu for members (Sign in and Create free account
+ * for visitors). Phones: a slim top bar (logo, search, Talk, avatar or Sign in) and the bottom tab
+ * bar from <TabBar>, which the lesson pages swap for their own bar.
+ */
+export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser | null }) {
+  const c = (k: keyof typeof S) => pick(S[k], lang);
+  const sessionsTotal = getSessions(lang).length;
+  const lessonsTotal = getLessons(lang).length;
+  const place = user ? await memberPlace(user, lang) : null;
+  const of = (d: number, n: number) => c('of').replace('{d}', String(d)).replace('{n}', String(n));
+  const progress = (d: number | null | undefined, n: number) => (d === null || d === undefined ? undefined : { done: d, total: n, text: of(d, n) });
+
+  const tracks: LearnTrack[] = [
+    { key: 'course', href: '/course', title: t('navCourse', lang), blurb: c('courseBlurb').replace('{n}', String(sessionsTotal)), progress: progress(place?.course, sessionsTotal) },
+    { key: 'study', href: '/study', title: c('study'), blurb: c('studyBlurb').replace('{n}', String(lessonsTotal)), progress: progress(place?.study, lessonsTotal) },
+    { key: 'practices', href: '/practices', title: t('navPractices', lang), blurb: c('practicesBlurb') },
+  ];
+  // On phones Library has no tab of its own, so it rides in the Learn sheet.
+  const phoneTracks: LearnTrack[] = [...tracks, { key: 'library', href: '/library', title: t('navLibrary', lang), blurb: c('libraryBlurb') }];
+  const resume = place?.resume ?? null;
+
+  const bible = { href: '/study/words', label: c('bible'), match: ['/study/words', '/study/families'] };
   const questions = { href: '/questions', label: t('navQuestions', lang) };
-  const course = { href: '/course', label: t('navCourse', lang) };
-  const study = { href: '/study', label: t('navStudy', lang) };
   const library = { href: '/library', label: t('navLibrary', lang) };
-  const practices = { href: '/practices', label: t('navPractices', lang) };
-  // Members start from their own home and the courses they are in; visitors from the questions.
-  const home = { href: '/', label: t('navHome', lang) };
-  // Practices sits in both: things to try before believing anything, for visitors and members alike.
-  // A visitor's bar also carries Sign in and Create account, so on a laptop-width screen their
-  // Library link waits for xl (it's mostly for members anyway; the phone menu always lists it).
-  const links = user ? [home, course, study, questions, practices, library] : [questions, course, study, practices, { ...library, wideOnly: true }];
   const facilitator = !!user && (user.role === 'facilitator' || user.role === 'admin');
-  const yours: AccountMenuItem[] = [
-    { href: '/study/notebook', label: t('notebook', lang), icon: 'notebook' },
-    { href: '/study/words', label: t('wordStudy', lang), icon: 'words' },
-    ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang), icon: 'desk' } as const] : []),
-    { href: '/account', label: t('accountSettings', lang), icon: 'settings' },
-  ];
-  // About stays in the phone menu, the palette and the footer; the bar keeps room for the two CTAs.
-  const about = { href: '/about', label: t('navAbout', lang) };
   const talk = { href: '/talk', label: t('navTalk', lang) };
-  const account = user ? { href: '/account', label: t('accountSettings', lang) } : { href: '/signin', label: t('signIn', lang) };
-  const join = user ? null : { href: '/signup?next=/course/1', label: t('signUp', lang) };
-  const search = { href: '/search', label: t('search', lang) };
-  // The tools carry the words people type for them ("greek", "strong's", "journal").
-  const tools = [
-    { href: '/study/words', label: t('wordStudy', lang), keywords: 'word study greek hebrew strongs strong\'s lexicon original griego hebreo grego hebraico palabras palavras' },
-    { href: '/study/notebook', label: t('notebook', lang), keywords: 'notebook notes journal cuaderno notas caderno anotações' },
+
+  const yours: AccountMenuItem[] = [
+    { href: '/account', label: t('account', lang), icon: 'settings' },
+    { href: '/study/notebook', label: t('notebook', lang), icon: 'notebook' },
+    ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang), icon: 'desk' } as const] : []),
+    { href: talk.href, label: talk.label, icon: 'talk' },
   ];
-  const paletteLinks = [...links, ...tools, about, talk, account, ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang) }] : [])];
+  const youLinks: YouLink[] = user
+    ? [
+        { href: '/account', label: t('account', lang), icon: 'account' },
+        { href: '/study/notebook', label: t('notebook', lang), icon: 'notebook' },
+        ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang), icon: 'desk' } as const] : []),
+        { href: talk.href, label: talk.label, icon: 'talk' },
+        { href: '/about', label: t('navAbout', lang), icon: 'about' },
+      ]
+    : [
+        { href: talk.href, label: talk.label, icon: 'talk' },
+        { href: '/about', label: t('navAbout', lang), icon: 'about' },
+      ];
+
+  // The palette: every section, the tools by the words people type for them ("greek", "journal").
+  const paletteLinks = [
+    ...(user ? [{ href: '/', label: t('navHome', lang) }] : []),
+    { href: '/course', label: t('navCourse', lang) },
+    { href: '/study', label: c('study') },
+    questions,
+    { href: '/practices', label: t('navPractices', lang) },
+    library,
+    { href: '/study/words', label: t('wordStudy', lang), keywords: 'bible word study greek hebrew strongs strong\'s lexicon original biblia bíblia griego hebreo grego hebraico palabras palavras' },
+    { href: '/study/notebook', label: t('notebook', lang), keywords: 'notebook notes journal cuaderno notas caderno anotações' },
+    { href: '/about', label: t('navAbout', lang) },
+    talk,
+    user ? { href: '/account', label: t('accountSettings', lang) } : { href: '/signin', label: t('signIn', lang) },
+    ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang) }] : []),
+  ];
   const settings: SettingsLabels = {
     settings: t('settings', lang),
     theme: t('theme', lang),
@@ -66,63 +167,93 @@ export function SiteHeader({ lang, user }: { lang: Lang; user: { name: string; e
     dark: t('themeDark', lang),
     system: t('themeSystem', lang),
   };
+  const labels: ShellLabels = {
+    learn: c('learn'),
+    bible: c('bible'),
+    questions: c('questions'),
+    home: t('navHome', lang),
+    you: c('you'),
+    close: t('close', lang),
+    // Its own landmark name, so it never reads as a second "Main" (globals hide one or the other).
+    nav: t('menuNav', lang),
+    signIn: t('signIn', lang),
+    signUp: t('signUp', lang),
+    signOut: t('signOut', lang),
+    talk: talk.label,
+    settings: t('settings', lang),
+    joinLede: c('joinLede'),
+    back: { course: c('backCourse'), study: c('backStudy') },
+  };
 
   return (
-    <header className="site-header no-print sticky top-0 z-40 pt-3">
-      <ScrollChrome />
-      <div className="shell">
-        <div className="glass-strong flex h-14 items-center gap-1.5 rounded-full pl-3 pr-2 sm:gap-2 sm:pl-4">
-          <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
-            <Mark />
-            <span className="mono hidden text-micro font-medium tracking-[.3em] uppercase sm:inline lg:hidden xl:inline">Encounter</span>
-          </Link>
-
-          <nav aria-label={t('mainNav', lang)} className="ml-2 hidden items-center gap-0.5 lg:flex xl:ml-3">
-            <NavLinks links={links} />
-          </nav>
-
-          <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
-            <CommandPalette lang={lang} links={paletteLinks} signedIn={!!user} />
-            <div className="hidden lg:block">
-              <SettingsMenu lang={lang} labels={settings} />
-            </div>
-            {user ? (
-              <div className="hidden lg:block">
-                <AccountMenu name={user.name} email={user.email} items={yours} label={t('accountMenu', lang)} signOutLabel={t('signOut', lang)} />
-              </div>
-            ) : (
-              <>
-                <Link href="/signin" className="sans hidden whitespace-nowrap rounded-full px-2.5 py-1.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:block">
-                  {t('signIn', lang)}
-                </Link>
-                <Link href={join!.href} className="btn btn-sm whitespace-nowrap">
-                  {join!.label}
-                </Link>
-              </>
-            )}
-            {/* Talk is always there, but quiet: a ghost pill (icon only until there's room for words). */}
-            <Link href={talk.href} className="btn btn-ghost btn-sm !h-9 !w-9 !p-0 xl:!w-auto xl:!px-3.5" aria-label={talk.label} title={talk.label}>
-              <MessageCircle size={15} aria-hidden="true" /> <span className="hidden xl:inline">{talk.label}</span>
+    <>
+      <header className="site-header no-print sticky top-0 z-40 pt-3">
+        <ScrollChrome />
+        <div className="shell">
+          <div className="glass-strong flex h-14 items-center gap-1 rounded-full pl-2.5 pr-1.5 sm:gap-1.5 sm:pl-4 lg:pr-2">
+            <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 rounded-full text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
+              <Mark />
+              <span className="mono hidden text-micro font-medium tracking-[.3em] uppercase sm:inline lg:hidden xl:inline">Encounter</span>
             </Link>
-            <MobileMenu
-              links={[...links.filter((l) => l !== home), about]}
-              yours={user ? { title: t('yours', lang), links: [home, ...yours.map(({ href, label }) => ({ href, label }))], signOut: t('signOut', lang) } : null}
-              talk={talk}
-              account={account}
-              join={join}
-              search={search}
-              label={t('menu', lang)}
-              closeLabel={t('close', lang)}
-              navLabel={t('menuNav', lang)}
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <ThemeChoice labels={settings} />
-                <LangSwitch lang={lang} />
+            <ReaderBack labels={labels.back} />
+
+            <nav aria-label={t('mainNav', lang)} className="ml-2 hidden items-center gap-0.5 lg:flex xl:ml-3">
+              <LearnMenu label={c('learn')} tracks={tracks} />
+              <NavLinks links={[bible, questions, library]} />
+            </nav>
+
+            <div className="ml-auto flex items-center gap-0.5 sm:gap-1 lg:gap-1.5">
+              <CommandPalette lang={lang} links={paletteLinks} signedIn={!!user} />
+              <div className="hidden lg:block">
+                <SettingsMenu lang={lang} labels={settings} />
               </div>
-            </MobileMenu>
+              {/* Talk is always one tap away: a quiet icon (with its words on wide screens), on every page. */}
+              <Link href={talk.href} className="talk-btn btn btn-ghost btn-sm !h-11 !w-11 !p-0 lg:!h-9 lg:!w-9 xl:!w-auto xl:!px-3.5" aria-label={talk.label} title={talk.label}>
+                <MessageCircle size={16} aria-hidden="true" /> <span className="hidden xl:inline">{talk.label}</span>
+              </Link>
+              {user ? (
+                <>
+                  {resume && (
+                    <NotOnHome>
+                      <Link href={resume.href} data-header-continue="" className="btn btn-sm ml-1 hidden whitespace-nowrap lg:inline-flex" title={resume.detail} aria-label={`${resume.label}: ${resume.detail}`}>
+                        {resume.label === c('continue') ? <Play size={12} fill="currentColor" aria-hidden="true" /> : null}
+                        {resume.label}
+                        {resume.label === c('continue') ? null : <ArrowRight size={14} aria-hidden="true" />}
+                      </Link>
+                    </NotOnHome>
+                  )}
+                  <div className="hidden lg:block">
+                    <AccountMenu name={user.name} email={user.email} items={yours} label={t('accountMenu', lang)} signOutLabel={t('signOut', lang)} />
+                  </div>
+                  <YouButton name={user.name} label={c('you')} />
+                </>
+              ) : (
+                <>
+                  <Link href="/signin" className="sans inline-flex h-11 items-center whitespace-nowrap rounded-full px-2.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:h-9">
+                    {t('signIn', lang)}
+                  </Link>
+                  <Link href="/signup?next=/course/1" className="btn btn-sm hidden whitespace-nowrap lg:inline-flex">
+                    {t('signUp', lang)}
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <TabBar
+        labels={labels}
+        tracks={phoneTracks}
+        resume={resume ? { ...resume, label: resume.label === c('continue') ? c('pickUp') : resume.label } : null}
+        you={youLinks}
+        member={user ? { name: user.name, email: user.email } : null}
+        settings={
+          <div className="flex flex-wrap items-start gap-3">
+            <ThemeChoice labels={settings} />
+            <LangSwitch lang={lang} />
+          </div>
+        }
+      />
+    </>
   );
 }

@@ -61,12 +61,13 @@ describe('session practices link to the full guide', () => {
 describe('navigation', () => {
   const header = readFileSync(path.join(ROOT, 'src/components/site-header.tsx'), 'utf8');
 
-  it('puts Practices in the main nav (and so the phone menu)', () => {
-    expect(header).toMatch(/const links = user \? \[[^\]]*practices[^\]]*\] : \[[^\]]*practices[^\]]*\]/);
+  it('puts Practices in Learn, for members and visitors, on desktop and in the phone sheet', () => {
+    expect(header).toMatch(/const tracks: LearnTrack\[\] = \[[\s\S]*?href: '\/practices'[\s\S]*?\];/);
+    expect(header).toMatch(/phoneTracks: LearnTrack\[\] = \[\.\.\.tracks/);
   });
 
-  it('names the desktop nav and the phone-menu nav differently in every language', () => {
-    expect(header).toMatch(/navLabel=\{t\('menuNav', lang\)\}/);
+  it('names the desktop nav and the phone tab bar differently in every language', () => {
+    expect(header).toMatch(/nav: t\('menuNav', lang\)/);
     for (const lang of ['en', 'es', 'pt'] as const) expect(t('menuNav', lang)).not.toBe(t('mainNav', lang));
   });
 });

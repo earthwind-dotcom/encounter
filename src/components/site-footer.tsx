@@ -10,6 +10,7 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
         ['/questions', t('navQuestions', lang)],
         ['/course', t('navCourse', lang)],
         ['/study', pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)],
+        ['/study/words', t('wordStudy', lang)],
         ['/practices', pick({ en: 'Practices', es: 'Prácticas', pt: 'Práticas' }, lang)],
         ['/library', t('navLibrary', lang)],
         ['/search', t('search', lang)],
@@ -27,7 +28,9 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
       title: pick({ en: 'People', es: 'Personas', pt: 'Pessoas' }, lang),
       links: [
         ['/talk', t('navTalk', lang)],
-        signedIn ? ['/account', t('account', lang)] : ['/signup?next=/course/1', t('signUp', lang)],
+        ...(signedIn
+          ? ([['/account', t('account', lang)], ['/study/notebook', t('notebook', lang)]] as [string, string][])
+          : ([['/signin', t('signIn', lang)], ['/signup?next=/course/1', t('signUp', lang)]] as [string, string][])),
         ['/privacy', pick({ en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }, lang)],
       ],
     },

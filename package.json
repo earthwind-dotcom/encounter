@@ -18,7 +18,8 @@
     "check:layout": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-layout.mts",
     "check:autosave": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-autosave.mts",
     "check:stage": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-stage-panel.mts",
-    "e2e:home": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-learner-home.mts"
+    "e2e:home": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-learner-home.mts",
+    "check:shell": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-shell.mts"
   },
   "engines": {
     "node": "22.x"
