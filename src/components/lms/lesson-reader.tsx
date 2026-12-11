@@ -181,7 +181,8 @@ export function LessonReader({
   const foldNotes = () => {
     void note.flush();
     setPanelSaved(false);
-    requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-notes-toggle]')?.focus());
+    // Focus goes back to the button that opens them (it stays put; only the panel goes).
+    document.querySelector<HTMLElement>('.reader-rail [data-notes-toggle]')?.focus();
   };
 
   // Scroll-spy: the section whose top has passed the reading line is the one you're on.

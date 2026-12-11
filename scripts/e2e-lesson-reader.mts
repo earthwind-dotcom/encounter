@@ -140,6 +140,7 @@ await first.close();
 
   // Fold the notes: the panel goes, focus returns, the gloss floats in the margin.
   await page.locator('#reader-notes button[aria-label]').click();
+  await page.waitForTimeout(100);
   expect((await page.locator('#reader-notes').count()) === 0, '1280: folding hides the notes panel');
   expect(await page.evaluate(() => document.activeElement?.hasAttribute('data-notes-toggle') ?? false), '1280: folding returns focus to the notes button');
   const float = await page.locator('.margin-gloss').first().evaluate((e) => getComputedStyle(e).float).catch(() => 'missing');
