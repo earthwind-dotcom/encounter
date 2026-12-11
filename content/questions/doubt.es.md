@@ -57,6 +57,11 @@ La Madre Teresa, cuyo nombre es casi sinónimo de fe, escribió en cartas privad
 sentir la ausencia de Dios. Siguió orando y siguió sirviendo a los moribundos en Calcuta. Eso no es
 la ausencia de fe. Así es como puede verse.
 
+A veces la duda viene enredada con depresión, ansiedad o una herida vieja, y cuesta saber qué es
+qué. La oración y una buena terapia o un medicamento no son rivales; muchos cristianos usan las
+dos cosas. Un psicólogo o terapeuta te puede ayudar a desenredarlo. Busca uno que respete tus
+preguntas y no te empuje hacia ningún lado.
+
 ## Dónde te deja esto
 
 Puedes traer tus dudas contigo. Escríbelas, de forma sencilla y concreta, no para resolverlas sino

@@ -79,6 +79,10 @@ People who've prayed for a long time often describe three things.
 None of these is a formula, and none is meant to tidy away real disappointment. They're what
 people report from inside the relationship.
 
+If what you've been praying about is depression, anxiety, an addiction or something that was done
+to you, prayer and good therapy or medication aren't rivals; many Christians use both. Seeing a
+counsellor, a therapist or a doctor isn't a failure of faith. It can be part of the answer.
+
 ## Where this leaves you
 
 If you prayed and nothing seemed to happen, you're not broken, and you're not shut out. You're

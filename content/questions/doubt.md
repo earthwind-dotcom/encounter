@@ -57,6 +57,11 @@ Mother Teresa, whose name is nearly shorthand for faith, wrote in private letter
 of feeling God's absence. She kept praying and kept serving the dying in Calcutta. That's not
 the absence of faith. That's what it can look like.
 
+Sometimes doubt comes tangled up with depression, anxiety or an old hurt, and it's hard to tell
+which is which. Prayer and good therapy or medication aren't rivals; many Christians use both.
+A counsellor or therapist can help you untangle it. Look for one who respects your questions and
+won't push you either way.
+
 ## Where this leaves you
 
 You can bring your doubts with you. Write them down, plainly and specifically, not to solve

@@ -72,6 +72,11 @@ antes de diminuir. Se o que você escreve é sobre querer morrer, ou sobre algu�
 por favor não carregue isso sozinho: [fale com uma pessoa de verdade](/talk) hoje, ou ligue ou
 mande mensagem para o 988 se você estiver nos Estados Unidos.
 
+Se o peso dura semanas, ou não deixa você dormir, comer ou trabalhar, vale a pena procurar um
+psicólogo ou terapeuta, ou um médico. Oração e uma boa terapia ou um remédio não são rivais;
+muitos cristãos usam os dois. Se a igreja faz parte do que machucou você, tudo bem perguntar ao
+terapeuta, antes de começar, se ele tem experiência com feridas religiosas.
+
 Você pode se sentir bobo escrevendo para alguém que talvez nem exista. A maioria se sente assim
 na primeira vez. Guarde a página mesmo assim.
 

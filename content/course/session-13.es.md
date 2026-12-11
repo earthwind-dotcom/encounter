@@ -7,7 +7,7 @@ question: "¿Esto es algo de uno solo, o no?"
 passage: "Hechos 2:42–47; 1 Corintios 12:12–27."
 practice: "Ve a una reunión de la iglesia más amplia, como observador, sin expectativas."
 nextStep: ""
-invitation: "El curso ha hecho la pregunta todo el tiempo; aquí se le plantea con claridad a todos. El facilitador le pregunta a cada persona, en una plática a solas durante la semana siguiente: \"¿Dónde estás en cuanto a seguir a Jesús?\", y escucha. Tres respuestas honestas están bien: sí y quiero empezar, todavía no, no. A todos se les señala un siguiente paso real, sea cual sea: la Etapa 2: La práctica para cualquiera, la Etapa 3: El umbral y lo que sigue para un sí."
+invitation: "El curso ha hecho la pregunta todo el tiempo; aquí se le plantea con claridad a todos. A cada persona se le ofrece una plática a solas durante la semana siguiente, si la quiere, en la que el facilitador pregunta: \"¿Dónde estás en cuanto a seguir a Jesús?\", y escucha. Decir que no a la plática también es una respuesta, y nadie va a insistir. Tres respuestas honestas están bien: sí y quiero empezar, todavía no, no. A todos se les señala un siguiente paso real, sea cual sea: la Etapa 2: La práctica para cualquiera, la Etapa 3: El umbral y lo que sigue para un sí."
 status: "published"
 source: "Session 13 — The church, why bother given the record.md"
 ---
@@ -37,6 +37,9 @@ source: "Session 13 — The church, why bother given the record.md"
 **Prueba esto**
 Ve a una reunión de la iglesia más amplia, como observador, sin expectativas. Fíjate en lo que
 notas.
+
+Si los templos son un lugar difícil para ti, prueba una versión más sencilla: mira una reunión
+en línea, o tómate un café con un cristiano en quien confíes. O sáltate esta. Tu ritmo está bien.
 
 **Preguntas para quedarte con ellas**
 *A solas, o conversándolas con alguien.*
@@ -99,7 +102,8 @@ Corintios muestra la realidad. Las dos están en la Biblia.
 
 **La práctica, cómo presentarla.** Breve esta noche. "Esta semana, ve a una reunión de la
 iglesia más amplia. Siéntate hasta atrás. No tienes que cantar, dar ni ponerte de pie. Solo
-observa."
+observa. Si los templos son un lugar difícil para ti, mira una reunión en línea, o tómate un
+café con un cristiano en quien confíes, o sáltate esta. Tu ritmo está bien."
 
 **La invitación (explícita y directa).** Tómate tu tiempo. Di algo así:
 
@@ -108,8 +112,9 @@ observa."
 > cuanto a seguir a Jesús?
 >
 > Hay tres respuestas honestas, y las tres están bien. 'Sí, y quiero empezar.' 'Todavía no.'
-> 'No.' Durante la próxima semana, uno de nosotros le va a hacer esa pregunta a cada uno, a
-> solas, y vamos a escuchar. Digas lo que digas, hay un siguiente paso: la Etapa 2, la
+> 'No.' Durante la próxima semana, quien quiera una plática a solas puede escoger un horario
+> con nosotros, y te haremos esa pregunta y vamos a escuchar. Si prefieres no hacerlo, eso
+> también es una respuesta, y nadie va a insistir. Digas lo que digas, hay un siguiente paso: la Etapa 2, la
 > práctica, es para cualquiera que quiera seguir. La Etapa 3 es para quien diga que sí y quiera
 > hablar del bautismo y de pertenecer. Y si tu respuesta es no, de todos modos tomaste un curso
 > real sobre cómo funciona el Nuevo Testamento, y siempre eres bienvenido de vuelta."
@@ -125,8 +130,11 @@ Luego cierra dando las gracias, y deja que la gente se quede a platicar.
   finjas que la tuya es la única buena.
 
 **Notas para facilitar.**
-- Las pláticas a solas son lo más importante de todo el curso. Agéndalas antes de que termine
-  la noche. Pregunta, y luego escucha. No discutas. No cuentes.
+- Las pláticas a solas son lo más importante de todo el curso, y son una oferta, no una
+  obligación. Ofrécelas antes de que termine la noche. Si alguien dice que no, gracias, tómalo
+  como su respuesta y no le des seguimiento. Para alguien a quien la iglesia lastimó, una reunión
+  que no puede rechazar se siente como el control del que salió. Pregunta, y luego escucha. No
+  discutas. No cuentes.
 - Ante un "sí": ora con la persona si quiere, conéctala con la Etapa 3, y asegúrate de que
   tenga a una persona, no solo un programa.
 - Ante un "todavía no" o un "no": dale las gracias, de corazón, e invítala a la Etapa 2 o a la

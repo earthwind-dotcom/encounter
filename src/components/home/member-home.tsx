@@ -69,7 +69,7 @@ const H = {
     pt: 'Nada ainda. As notas que você escrever em qualquer página e seu estudo de uma passagem vão se juntar aqui.',
   },
   notebookStart: { en: 'Pick a passage to study', es: 'Elige un pasaje para estudiar', pt: 'Escolha uma passagem para estudar' },
-  private: { en: 'Only you can see this.', es: 'Solo tú puedes ver esto.', pt: 'Só você pode ver isto.' },
+  private: { en: 'Private to you. No facilitator or group sees this.', es: 'Privado. Ningún facilitador ni grupo ve esto.', pt: 'Privado. Nenhum facilitador ou grupo vê isto.' },
   practice: { en: 'This week’s practice', es: 'La práctica de esta semana', pt: 'A prática desta semana' },
   fromSession: { en: 'From', es: 'De la', pt: 'Da' },
   did: { en: 'I did it today', es: 'Lo hice hoy', pt: 'Fiz hoje' },

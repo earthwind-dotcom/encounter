@@ -37,6 +37,14 @@ La Biblia tiene una oración para esto: "Examíname, oh Dios, y sondea mi coraz�
 y sondea mis pensamientos. Fíjate si voy por mal camino, y guíame por el camino eterno" (Salmo
 139:23-24). Pedir ser visto, no solo ver.
 
+## Your way through this
+
+Repasar un día puede traer de vuelta un momento difícil, a veces uno viejo. Deja una luz
+prendida si quieres. Siéntate, muévete, estírate. No tienes que repasar cada hora: sáltate
+cualquier parte del día a la que no quieras volver. Si llegan recuerdos que se sienten demasiado
+grandes, detente. Eso es sabiduría, no fracaso. Quedarte en un solo momento bueno ya es una
+práctica completa.
+
 ## How to do it
 
 1. **Quédate quieto.** En la cama está bien. Luz baja, el teléfono lejos.

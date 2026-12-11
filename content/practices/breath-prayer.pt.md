@@ -36,6 +36,14 @@ e virar algo que você faz com o corpo inteiro.
 Ela também dá a uma mente acelerada uma tarefa pequena. Só isso já vale alguma coisa, quer você
 acredite ou não que alguém está ouvindo.
 
+## Your way through this
+
+Para algumas pessoas, prestar muita atenção na respiração mexe com coisas difíceis. Fique de
+olhos abertos, se quiser, e olhe para alguma coisa ao seu redor. Respire do jeito que você
+sempre respira. Mexa-se, alongue-se ou levante; ninguém precisa saber por quê. Se vierem
+lembranças que parecem grandes demais, pare. Isso é sabedoria, não fracasso. Você pode fazer
+mais curto, dizer a linha em voz alta, ou pular.
+
 ## How to do it
 
 1. **Escolha sua linha.** Menos de dez palavras. Algumas que as pessoas usam:

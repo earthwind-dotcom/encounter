@@ -35,6 +35,13 @@ becomes something you're doing with your whole body.
 It also gives a racing mind one small job. That alone is worth something, whether or not you
 believe anyone is listening.
 
+## Your way through this
+
+Paying close attention to your breath stirs things up for some people. Keep your eyes open if
+you like, and look at something in the room. Breathe however you normally breathe. Move,
+stretch, or get up; no one needs to know why. If memories come up that feel too big, stop.
+That's wisdom, not failure. You can shorten this, say the line out loud instead, or skip it.
+
 ## How to do it
 
 1. **Choose your line.** Keep it under ten words. Some that people use:

@@ -78,6 +78,11 @@ Quienes llevan mucho tiempo orando suelen describir tres cosas.
 Ninguna de estas es una fórmula, y ninguna pretende ocultar una decepción real. Son lo que la
 gente cuenta desde dentro de la relación.
 
+Si lo que has estado pidiendo en oración tiene que ver con depresión, ansiedad, una adicción o algo
+que te hicieron, la oración y una buena terapia o un medicamento no son rivales; muchos cristianos
+usan las dos cosas. Ir con un psicólogo, un terapeuta o un médico no es una falla de fe. Puede ser
+parte de la respuesta.
+
 ## Dónde te deja esto
 
 Si oraste y parece que no pasó nada, no estás roto, y no te dejaron afuera. Estás parado donde

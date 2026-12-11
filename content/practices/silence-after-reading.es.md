@@ -34,6 +34,13 @@ También hay una razón más sencilla. Lo primero que piensas después de leer a
 ya pensabas antes de leerlo. Lo segundo o lo tercero, unos minutos después, con más frecuencia es
 algo nuevo.
 
+## Your way through this
+
+El silencio no es fácil para todos, y a algunas personas les remueve cosas que duelen. Deja los
+ojos abiertos si quieres. Mira algo del cuarto. Muévete, estírate, o levántate y aléjate un
+momento; nadie tiene que saber por qué. Si llegan recuerdos que se sienten demasiado grandes,
+detente. Eso es sabiduría, no fracaso. Un minuto está bien. Saltártela también.
+
 ## How to do it
 
 1. **Elige un pasaje corto.** De diez a quince versículos como máximo. Si no estás seguro, prueba

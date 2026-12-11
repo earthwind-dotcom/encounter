@@ -136,7 +136,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
                 lang={lang}
                 next={`/study/${n}`}
                 title={`${pick(C.lesson, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
-                body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
+                body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and stays private to you: stored on our server, never shared. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y es privado: se guarda en nuestro servidor y nunca se comparte. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e é privado: fica no nosso servidor e nunca é compartilhado. Sem lista de e-mails.' }, lang)}
               />
               <p className="sans text-center text-small text-[var(--ink-soft)]">
                 <Link href="/study/1">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
@@ -169,7 +169,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
               next={`/study/${n}`}
               className="scroll-mt-36"
               title={pick({ en: 'Your notebook is free. You just need an account.', es: 'Tu cuaderno es gratis. Solo necesitas una cuenta.', pt: 'Seu caderno é grátis. Você só precisa de uma conta.' }, lang)}
-              body={pick({ en: 'Each lesson ends with a step to try on a passage you choose, in a notebook that saves as you go. Only you can see it. No mailing list.', es: 'Cada lección termina con un paso para probar en un pasaje que eliges, en un cuaderno que se guarda solo. Solo tú puedes verlo. Sin listas de correo.', pt: 'Cada lição termina com um passo para testar numa passagem que você escolhe, num caderno que salva sozinho. Só você vê. Sem lista de e-mails.' }, lang)}
+              body={pick({ en: 'Each lesson ends with a step to try on a passage you choose, in a notebook that saves as you go. Private to you: stored on our server, never shared. No mailing list.', es: 'Cada lección termina con un paso para probar en un pasaje que eliges, en un cuaderno que se guarda solo. Privado: se guarda en nuestro servidor y nunca se comparte. Sin listas de correo.', pt: 'Cada lição termina com um passo para testar numa passagem que você escolhe, num caderno que salva sozinho. Privado: fica no nosso servidor e nunca é compartilhado. Sem lista de e-mails.' }, lang)}
             />
           )}
 
