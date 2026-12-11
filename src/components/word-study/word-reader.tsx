@@ -690,7 +690,7 @@ function VerseNotes({ notes, labels }: { notes: string[]; labels: WordReaderLabe
     <section aria-label={labels.noteTitle} className="ws-note">
       <p className="kicker m-0 flex items-center gap-1.5"><ScrollText size={13} aria-hidden="true" /> {labels.noteTitle}</p>
       <ul className="m-0 mt-1.5 list-none space-y-1 p-0" lang="en">
-        {notes.map((n, i) => <li key={i} className="text-ui leading-snug"><RichText text={n} /></li>)}
+        {notes.map((n, i) => <li key={i} className="text-small leading-snug"><RichText text={n} /></li>)}
       </ul>
       <p className="sans m-0 mt-2 text-micro leading-relaxed text-[var(--ink-soft)]">{labels.noteFrom}</p>
       {used.length > 0 && (

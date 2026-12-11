@@ -49,10 +49,11 @@ const L = {
   basicMeaning: { en: 'Basic meaning', es: 'Sentido básico', pt: 'Sentido básico' },
   noteTitle: { en: 'Translation note', es: 'Nota de traducción', pt: 'Nota de tradução' },
   noteFrom: {
-    en: 'From the Berean Standard Bible, on this verse: where translations or manuscripts read it differently.',
-    es: 'De la Berean Standard Bible, sobre este versículo (en inglés): donde las traducciones o los manuscritos lo leen de otra manera.',
-    pt: 'Da Berean Standard Bible, sobre este versículo (em inglês): onde as traduções ou os manuscritos o leem de outro modo.',
+    en: 'From the Berean Standard Bible’s notes on this verse.',
+    es: 'De las notas de la Berean Standard Bible sobre este versículo (en inglés).',
+    pt: 'Das notas da Berean Standard Bible sobre este versículo (em inglês).',
   },
+
   noteKey: { en: 'Abbreviations', es: 'Abreviaturas', pt: 'Abreviaturas' },
   aramaic: { en: 'Aramaic', es: 'Arameo', pt: 'Aramaico' },
   aramaicNote: {
