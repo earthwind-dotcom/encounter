@@ -118,7 +118,8 @@ try {
 
   // 4. The leader sees them.
   await leader.goto(`${BASE}/facilitate/groups`);
-  await section.getByRole('cell', { name: guestName }).waitFor({ timeout: 5000 });
+  // Each member's name is the row header of the group's progress grid.
+  await section.getByRole('rowheader', { name: guestName }).waitFor({ timeout: 5000 });
   check(true, 'the new member appears in the leader’s group');
 
   // 5. An unknown code is a real, friendly 404.
