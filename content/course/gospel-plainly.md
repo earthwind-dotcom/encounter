@@ -1,4 +1,5 @@
 ---
+locked: true
 title: "The Gospel, Plainly"
 audience: facilitator
 ---

@@ -109,6 +109,9 @@ The platform's worth is its content.
    `turn-the-other-cheek` worksheet, and standard scholarship. **All 13 are `draft`:** none has
    been reviewed, and 4, 9 and 5–13 have unchecked citations. Review them in order, check every
    source against publisher records, and set `status: reviewed` in the vault file.
+   **Superseded 2026-12-10:** the repo is now the source of truth. All 13 sessions and The
+   Gospel, Plainly are `locked: true`, and `npm run import:vault` is a dry run unless given
+   `--write` (critic panel F236). Edit published sessions in `content/course/`, not the vault.
 2. **Done 2026-09-28:** Spanish for all 13 sessions (participant and facilitator guides), The
    Gospel, Plainly, and the four About pages, plus the rest of the interface (account, groups,
    facilitator desk, privacy, password reset, error messages). Bible passages are working
