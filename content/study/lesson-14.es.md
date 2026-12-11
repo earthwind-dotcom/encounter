@@ -43,7 +43,7 @@ Lo has hecho en el orden correcto. La mayoría de la gente empieza aquí y traba
    - **Cómo ves las cosas.** ¿Cómo cambia esto tu manera de pensar sobre Dios, la gente, el mundo?
    - **Cómo vives.** Tres preguntas: ¿Por qué deberías dar gracias, a causa de esto? ¿Quién deberías ser? ¿Qué deberías hacer? Sé concreto. "Ser más amoroso" es un deseo. "Llamar a mi hermano esta semana" es un paso.
 4. **Mira hacia atrás.** Vuelve a leer lo que escribiste en la lección 1. ¿Qué cambió?
-5. **Si quieres, compártelo.** Escribe unas cuantas preguntas que le harías a un amigo o a un grupo, cada una mandándolos de vuelta al pasaje para encontrar la respuesta y pensar en lo que significa.
+5. **Si quieres, compártelo.** Escribe unas cuantas preguntas que le harías a un amigo o a un grupo, cada una pensada para llevarlos de vuelta al pasaje para encontrar la respuesta y pensar en lo que significa.
 
 ## Ejemplo resuelto: Marcos 2:1–12
 
