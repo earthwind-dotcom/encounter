@@ -66,7 +66,7 @@ table. Everything that follows is his answer to it.
 
 **The set of three.** A shepherd loses one sheep out of a hundred (15:3-7). A woman loses one coin
 out of ten (15:8-10). A father loses a son (15:11-32). The first two end the same way: what was lost
-is found, and there's a party, and heaven rejoices. The words "lost" and "found" each appear eight
+is found, and there's a party, and heaven rejoices. The Greek verbs for lose and find each occur eight
 times in the chapter. The pattern builds an expectation: lost, found, party.
 
 **The twist.** The younger son asks for his inheritance early and wastes it. When he comes back, "while
@@ -75,7 +75,7 @@ and kissed him" (15:20). The law of Moses allowed a stubborn, rebellious son to 
 elders and stoned (Deuteronomy 21:18-21). This father runs to him instead. *[our read: the echo is in the reader, not stated by Luke]* Many readers, following Kenneth Bailey, also think a respected
 older man running in public would have been shocking in itself. *[debated]*
 
-The word for "moved with compassion" is *splanchnizomai*: literally, felt in the gut. Luke uses it for
+The word for "moved with compassion" is *splanchnizomai*, built from the word for the inner organs: moved in the gut. Luke uses it for
 Jesus seeing a widow at her son's funeral (7:13) and for the Samaritan seeing the beaten man (10:33). All
 twelve uses are gathered in one place: [Moved in the gut](/study/families/compassion).
 

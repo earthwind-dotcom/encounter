@@ -4,7 +4,7 @@ order: 1
 short: "Un verbo griego para la compasión aparece solo doce veces en la Biblia, todas en los tres primeros Evangelios. Cada vez se trata de Jesús, de alguien que le pide algo a Jesús o de un personaje de una de sus historias."
 words:
   - strong: G4697
-    note: "conmoverse de compasión; literalmente, removerse por dentro, en las entrañas"
+    note: "conmoverse de compasión; formada a partir de la palabra para las entrañas"
   - strong: G4698
     note: "las entrañas; luego, los sentimientos profundos que se sentían allí"
   - strong: H7355
@@ -58,6 +58,11 @@ quién describe:
   pagar (Mateo 18:27). Un samaritano, un forastero, que se detiene ante un hombre golpeado después de
   que un sacerdote y un levita pasaron de largo (Lucas 10:33). Y el padre de un hijo que lo malgastó
   todo, que lo ve venir "y se compadeció de él; salió corriendo" (Lucas 15:20).
+
+Uno de los ocho de Jesús se discute. En Marcos 1:41 algunos manuscritos antiguos dicen "movido a ira",
+y el Nuevo Testamento griego de la SBL imprime esa lectura; la mayoría de las ediciones y traducciones
+mantienen "movido a compasión". *[debated]* Los conteos de aquí siguen el texto griego detrás de la
+Berean Standard Bible.
 
 Así que en los Evangelios esta palabra le pertenece a Jesús, y a los personajes de sus historias que
 actúan como él dice que actúa Dios. *[our read: el patrón está en los datos; lo que significa es interpretación]*

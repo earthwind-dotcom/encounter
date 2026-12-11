@@ -42,12 +42,25 @@ export function parseStrong(id: string): { lang: 'greek' | 'hebrew'; n: number }
 
 /**
  * STEPBible glosses for a word with several senses repeat a head: "to release: leave",
- * "to release: forgive". Folds them into "to release (leave, forgive)". Otherwise joins with "; ".
+ * "to release: forgive". Folds them into "to release (leave, forgive)". A bare head ("son" beside
+ * "son: child") adds nothing and folds in too. Glosses with different heads are joined with "; ".
  */
 export function formatGloss(gloss: string, senses: string[] = []): string {
-  const all = [gloss, ...senses].filter(Boolean);
-  const heads = all.map((g) => g.split(/:\s*/));
-  const head = heads[0]?.length === 2 ? heads[0][0] : null;
-  if (head && heads.every((h) => h.length === 2 && h[0] === head)) return `${head} (${heads.map((h) => h[1]).join(', ')})`;
-  return all.join('; ');
+  const groups = new Map<string, string[]>();
+  for (const g of [gloss, ...senses].filter(Boolean)) {
+    const i = g.indexOf(':');
+    const [head, sub] = i < 0 ? [g.trim(), ''] : [g.slice(0, i).trim(), g.slice(i + 1).trim()];
+    const subs = groups.get(head) ?? [];
+    if (sub && !subs.includes(sub)) subs.push(sub);
+    groups.set(head, subs);
+  }
+  return [...groups].map(([head, subs]) => (subs.length ? `${head} (${subs.join(', ')})` : head)).join('; ');
+}
+
+/**
+ * Language and direction attributes for a Hebrew, Aramaic or Greek word: `he` with `dir="rtl"`, or
+ * `grc` (ancient Greek, not Modern Greek `el`, so screen readers and hyphenation get it right).
+ */
+export function origAttrs(lang: 'hebrew' | 'greek' | boolean): { lang: 'he' | 'grc'; dir: 'rtl' | 'ltr' } {
+  return lang === 'hebrew' || lang === true ? { lang: 'he', dir: 'rtl' } : { lang: 'grc', dir: 'ltr' };
 }

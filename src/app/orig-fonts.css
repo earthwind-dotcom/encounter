@@ -1,0 +1,49 @@
+/*
+ * Hebrew and Greek faces for original-language words (.orig), self-hosted from public/fonts
+ * (the CSP allows fonts from 'self' only). Imported by the study pages that show Hebrew or Greek,
+ * not by the root layout, and limited by unicode-range: a page downloads a file only when it
+ * actually shows Hebrew or Greek. Both fonts are SIL Open Font License 1.1 (licenses beside the
+ * files), as subset and served by Google Fonts.
+ *   Noto Serif Hebrew: pointed Hebrew with cantillation, variable weight 400 to 700.
+ *   Gentium Book Plus: polytonic Greek (greek + greek-ext), 400 and 700.
+ */
+@font-face {
+  font-family: 'Noto Serif Hebrew';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/fonts/noto-serif-hebrew-var.woff2) format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/gentium-book-plus-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/gentium-book-plus-400-greek-ext.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/gentium-book-plus-700-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/gentium-book-plus-700-greek-ext.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}

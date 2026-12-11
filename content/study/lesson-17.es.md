@@ -68,8 +68,8 @@ es su respuesta.
 
 **La serie de tres.** Un pastor pierde una oveja de cien (15:3-7). Una mujer pierde una moneda de diez
 (15:8-10). Un padre pierde a un hijo (15:11-32). Las dos primeras terminan igual: lo perdido se
-encuentra, hay fiesta y el cielo se alegra. Las palabras "perdido" y "encontrado" aparecen ocho veces
-cada una en el capítulo. El patrón crea una expectativa: perdido, encontrado, fiesta.
+encuentra, hay fiesta y el cielo se alegra. Los verbos griegos para perder y encontrar aparecen ocho veces
+cada uno en el capítulo. El patrón crea una expectativa: perdido, encontrado, fiesta.
 
 **El giro.** El hijo menor pide su herencia antes de tiempo y la malgasta. Cuando regresa, "todavía
 estaba lejos cuando su padre lo vio y se compadeció de él; salió corriendo a su encuentro, lo abrazó y
@@ -78,7 +78,7 @@ ancianos y apedreado (Deuteronomio 21:18-21). Este padre, en cambio, corre hacia
 que un hombre mayor y respetado corriendo en público ya habría sido escandaloso por sí mismo.
 *[debated]*
 
-La palabra para "se compadeció" es *splanchnizomai*: literalmente, lo sintió en las entrañas. Lucas la
+La palabra para "se compadeció" es *splanchnizomai*, formada a partir de la palabra para las entrañas: conmoverse en lo más hondo. Lucas la
 usa cuando Jesús ve a una viuda en el entierro de su hijo (7:13) y cuando el samaritano ve al hombre
 golpeado (10:33). Los doce usos están reunidos en un solo lugar: [Conmovido en las entrañas](/study/families/compassion).
 

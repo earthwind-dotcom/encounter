@@ -66,8 +66,8 @@ como traidores e trapaceiros. Naquele mundo, comer com alguém significava aceit
 
 **A série de três.** Um pastor perde uma ovelha de cem (15:3-7). Uma mulher perde uma moeda de dez
 (15:8-10). Um pai perde um filho (15:11-32). As duas primeiras terminam do mesmo jeito: o que estava
-perdido é encontrado, há festa, e o céu se alegra. As palavras "perdido" e "encontrado" aparecem oito
-vezes cada uma no capítulo. O padrão cria uma expectativa: perdido, encontrado, festa.
+perdido é encontrado, há festa, e o céu se alegra. Os verbos gregos para perder e encontrar aparecem oito
+vezes cada um no capítulo. O padrão cria uma expectativa: perdido, encontrado, festa.
 
 **A virada.** O filho mais novo pede a herança antes da hora e a desperdiça. Quando ele volta,
 "estando ainda longe, seu pai o viu e, cheio de compaixão, correu para seu filho, e o abraçou e
@@ -75,7 +75,7 @@ beijou" (15:20). A lei de Moisés permitia que um filho obstinado e rebelde foss
 apedrejado (Deuteronômio 21:18-21). Este pai, em vez disso, corre até ele. *[our read: o eco está no leitor, Lucas não o afirma]* Muitos leitores, seguindo Kenneth Bailey, também acham que um homem
 mais velho e respeitado correndo em público já teria sido chocante por si só. *[debated]*
 
-A palavra para "cheio de compaixão" é *splanchnizomai*: literalmente, sentir nas entranhas. Lucas a usa
+A palavra para "cheio de compaixão" é *splanchnizomai*, formada a partir da palavra para as entranhas: comover-se por dentro. Lucas a usa
 quando Jesus vê uma viúva no enterro do filho (7:13) e quando o samaritano vê o homem espancado
 (10:33). Os doze usos estão reunidos num só lugar: [Tocado nas entranhas](/study/families/compassion).
 

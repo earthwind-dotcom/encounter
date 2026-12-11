@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { BOOK_CODES, BOOK_NAMES, isNewTestament } from './bible-books';
 import { parseStrong, segmentVerse } from './word-segments';
+import type { LexEntry } from './lexicon-senses';
+import { LEMMA_MAP } from './lemma-map';
 
 /**
  * Word study over open data, built by scripts/build-word-study.mts (sources and licenses in
@@ -21,8 +23,7 @@ function load<T>(rel: string): T | null {
 }
 
 type Raw = [number, number, number, number, number];
-interface WordsFile { forms: [string, string, number][]; verses: Record<string, Record<string, Raw[]>> }
-interface LexEntry { lemma: string; translit: string; gloss: string; senses?: string[]; def: string }
+interface WordsFile { forms: ([string, string, number] | [string, string, number, 1])[]; verses: Record<string, Record<string, Raw[]>> }
 
 export interface StudyWord {
   /** English span in the verse text; -1 when the word isn't rendered in English (often an article). */
@@ -37,6 +38,8 @@ export interface StudyWord {
   parsing: string;
   /** Position in the Hebrew/Greek word order of the verse. */
   order: number;
+  /** Biblical Aramaic (Daniel 2:4b-7:28, Ezra 4:8-6:18 and 7:12-26, Jeremiah 10:11). */
+  aramaic?: true;
 }
 
 export interface StudyVerse {
@@ -56,11 +59,13 @@ export function getStudyVerse(book: string, chapter: number, verse: number): Stu
   const lang = isNewTestament(book) ? 'greek' : 'hebrew';
   const prefix = lang === 'greek' ? 'G' : 'H';
   const words = (file.verses[chapter]?.[verse] ?? []).map(([start, end, strong, form, order]) => {
-    const [original, translit, p] = file.forms[form] ?? ['', '', -1];
-    return {
+    const [original, translit, p, aramaic] = file.forms[form] ?? ['', '', -1];
+    const w: StudyWord = {
       start, end, english: start >= 0 ? text.slice(start, end) : '',
       strong: strong ? `${prefix}${strong}` : null, lang, original, translit, parsing: parsing[p] ?? '', order,
-    } satisfies StudyWord;
+    };
+    if (aramaic) w.aramaic = true;
+    return w;
   });
   return { book, chapter, verse, text, words, notes: getVerseNotes(book, chapter, verse) };
 }
@@ -69,20 +74,63 @@ export function getVerseNotes(book: string, chapter: number, verse: number): str
   return load<Record<string, string[]>>('bsb-notes.json')?.[`${book} ${chapter}:${verse}`] ?? [];
 }
 
+/** Another Strong's number that is a tense of the same verb (see lemma-map.ts). */
+export interface VerbForm {
+  strong: string;
+  lemma: string;
+  gloss: string;
+  tense: 'aorist' | 'future';
+}
+
 export interface LexiconEntry extends LexEntry {
   strong: string;
   lang: 'greek' | 'hebrew';
   /** How many verses use this word, across the whole Bible. */
   verses: number;
+  /** The headword Strong's index files it under, when the dictionary headword differs (εἴδω for οἶδα). */
+  indexLemma?: string;
+  /** This number is a tense of another number's verb (εἶπον, the aorist of λέγω). */
+  formOf?: VerbForm;
+  /** Tenses of this verb that Strong numbered apart (λέγω: εἶπον, ἐρῶ). */
+  forms?: VerbForm[];
+  /** Verses using any of the verb's numbers, when it spans several. */
+  combined?: number;
 }
 
-export function getLexiconEntry(strong: string): LexiconEntry | null {
+const concordanceOf = (lang: 'greek' | 'hebrew', n: number) => load<Record<string, number[]>>(`concordance/${lang}.json`)?.[n] ?? [];
+
+function rawEntry(strong: string) {
   const id = parseStrong(strong);
   if (!id) return null;
   const e = load<Record<string, LexEntry>>(`lexicon/${id.lang}.json`)?.[id.n];
-  if (!e) return null;
-  const verses = load<Record<string, number[]>>(`concordance/${id.lang}.json`)?.[id.n]?.length ?? 0;
-  return { ...e, strong: `${id.lang === 'greek' ? 'G' : 'H'}${id.n}`, lang: id.lang, verses };
+  return e ? { id, e, key: `${id.lang === 'greek' ? 'G' : 'H'}${id.n}` } : null;
+}
+
+const verbForm = (strong: string, tense: VerbForm['tense']): VerbForm | null => {
+  const r = rawEntry(strong);
+  return r ? { strong: r.key, lemma: LEMMA_MAP[r.key]?.lemma ?? r.e.lemma, gloss: r.e.gloss, tense } : null;
+};
+
+export function getLexiconEntry(strong: string): LexiconEntry | null {
+  const r = rawEntry(strong);
+  if (!r) return null;
+  const { id, e, key } = r;
+  const out: LexiconEntry = { ...e, strong: key, lang: id.lang, verses: concordanceOf(id.lang, id.n).length };
+  const fix = LEMMA_MAP[key];
+  if (!fix) return out;
+  if (fix.lemma && fix.lemma !== e.lemma) Object.assign(out, { indexLemma: e.lemma, lemma: fix.lemma, translit: fix.translit ?? e.translit });
+  const formOf = fix.formOf && verbForm(fix.formOf.strong, fix.formOf.tense);
+  if (formOf) out.formOf = formOf;
+  const forms = (fix.forms ?? []).map((f) => verbForm(f.strong, f.tense)).filter((f): f is VerbForm => !!f);
+  if (forms.length) out.forms = forms;
+  // One verb across several numbers: the head verb and all its numbered tenses.
+  const head = formOf ? formOf.strong : key;
+  const family = [head, ...(LEMMA_MAP[head]?.forms ?? []).map((f) => f.strong)];
+  if (family.length > 1) {
+    const all = new Set(family.flatMap((s) => { const p = parseStrong(s); return p ? concordanceOf(p.lang, p.n) : []; }));
+    out.combined = all.size;
+  }
+  return out;
 }
 
 export interface Occurrence {
@@ -115,6 +163,7 @@ export interface ReaderWord {
   original: string;
   translit: string;
   parsing: string;
+  aramaic?: true;
 }
 
 export interface ReaderVerse {
@@ -123,6 +172,8 @@ export interface ReaderVerse {
   /** The verse cut into runs; `w` lists indexes into `words` for a tappable run. */
   segments: { t: string; w?: number[] }[];
   words: ReaderWord[];
+  /** The BSB's translation and manuscript notes on this verse, when it has any. */
+  notes?: string[];
 }
 
 /** A passage ready for the tap-a-word reader, from a parsed reference. */
@@ -143,7 +194,8 @@ export function getReaderVerses(ref: { book: string; from: [number, number]; to:
         chapter: c,
         verse: v,
         segments: segmentVerse(sv.text, sv.words).map((s) => (s.words.length ? { t: s.text, w: s.words } : { t: s.text })),
-        words: sv.words.map(({ english, strong, original, translit, parsing }) => ({ english, strong, original, translit, parsing })),
+        words: sv.words.map(({ english, strong, original, translit, parsing, aramaic }) => ({ english, strong, original, translit, parsing, ...(aramaic ? { aramaic } : {}) })),
+        ...(sv.notes.length ? { notes: sv.notes } : {}),
       });
     }
   }

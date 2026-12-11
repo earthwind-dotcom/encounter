@@ -33,6 +33,22 @@ articles, the Hebrew object marker); they keep a position in the original word o
 Where the BSB folds two original words into one phrase ("ahead of You" for πρὸ σου προσώπου), both
 words point to the same span.
 
+## What we change in the STEPBible data
+
+STEP's license asks that changes be noted. The definitions are used as published. What the build
+(`src/lib/lexicon-senses.ts`) and the reader (`src/lib/lemma-map.ts`) change:
+
+- **One entry per classic Strong's number.** The BSB tags classic numbers, so STEP's Extended
+  Strong's rows are folded: the plain sense leads, other senses of the same word follow, and proper
+  names and parts of names ("Fountain (Gate)", "Chronicles", "Leb") are dropped, unless the word
+  itself is a name (YHWH stays "LORD").
+- **Homonyms kept apart.** Where STEP splits a number into different words spelled the same
+  (H2617a חֶסֶד "kindness", H2617b "shame"), the second word is listed as a different word, never as a
+  meaning of the first. Which one leads is decided by how the BSB renders the number.
+- **Headwords.** G1492 is shown as οἶδα (Strong's lists it as εἴδω). εἶπον (G2036) and ἐρῶ (G2046)
+  link to λέγω (G3004) as its aorist and future; each keeps its own number and verse list.
+- **Aramaic.** Forms the BSB marks as Aramaic carry a flag in `bsb-words/`.
+
 ## Not used, and why
 
 - **The WEB's own Strong's tags.** They are machine-aligned and often wrong (Mark 1:1 tags "God" as

@@ -4,7 +4,7 @@ order: 1
 short: "One Greek verb for compassion is used only twelve times in the Bible, all in the first three Gospels. Every time, it's Jesus, someone asking Jesus, or a character in one of his stories."
 words:
   - strong: G4697
-    note: "to be moved with compassion; literally, to be stirred in the inner parts"
+    note: "to be moved with compassion; built from the word for the inner organs"
   - strong: G4698
     note: "the inner parts; then the deep feelings people felt there"
   - strong: H7355
@@ -56,6 +56,11 @@ at who it describes:
   (Matthew 18:27). A Samaritan, an outsider, who stops for a beaten man after a priest and a Levite
   have passed him by (Luke 10:33). And the father of a son who wasted everything, who sees him coming "and was
   moved with compassion, and ran" (Luke 15:20).
+
+One of Jesus' eight is argued over. In Mark 1:41 a few early manuscripts read "moved with anger"
+instead, and the SBL Greek New Testament prints that reading; most editions and translations keep
+"moved with compassion." *[debated]* The counts here follow the Greek text behind the Berean
+Standard Bible.
 
 So in the Gospels, this word belongs to Jesus, and to the people in his stories who act the way he says
 God acts. *[our read: the pattern is in the data; what it means is interpretation]*

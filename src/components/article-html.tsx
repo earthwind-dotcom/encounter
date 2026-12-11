@@ -3,6 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { setLanguage } from '@/app/actions';
+// The Roots entries show Hebrew and Greek word cards; the fonts load only where those glyphs appear.
+import '@/app/orig-fonts.css';
 
 /**
  * Renders an imported Marginalia article. The HTML is our own authored content from
