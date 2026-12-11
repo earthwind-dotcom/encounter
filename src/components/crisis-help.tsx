@@ -11,10 +11,10 @@ export function CrisisHelp({ lang }: { lang: Lang }) {
         <LifeBuoy size={17} className="shrink-0 text-[var(--accent)]" aria-hidden="true" /> {c.title}
       </h2>
       <p className="mt-1.5 text-small leading-relaxed text-[var(--ink-soft)]">{c.lead}</p>
-      <ul className="mt-3 list-none space-y-2 p-0">
+      <ul className="mt-2 list-none space-y-0 p-0">
         {c.lines.map((l) => (
-          <li key={l.label + l.number} className="flex flex-wrap items-baseline gap-x-2 text-small leading-snug">
-            <a href={`tel:${l.tel}`} className="inline-flex items-center gap-1.5 font-semibold">
+          <li key={l.label + l.number} className="flex flex-wrap items-center gap-x-2 text-small leading-snug">
+            <a href={`tel:${l.tel}`} className="inline-flex min-h-11 min-w-11 items-center gap-1.5 font-semibold">
               <Phone size={13} aria-hidden="true" /> {l.number}
             </a>
             <span className="text-[var(--ink-soft)]">{l.label}</span>
