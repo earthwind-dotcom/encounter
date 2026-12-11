@@ -47,6 +47,13 @@ Cómo se aplican estas imágenes a la muerte de Jesús es donde las tradiciones 
 En el monte Sinaí, Moisés rocía sangre sobre el pueblo y dice: "Esta es la sangre del pacto", y así sella el lazo entre Dios e Israel (Éxodo 24:8). En su última cena, Jesús toma una copa y dice: "Esta es mi sangre del pacto, que se derrama por muchos" (Marcos 14:24; algunas copias posteriores agregan "nuevo"). Las palabras evocan el Sinaí a propósito: la muerte que está por enfrentar abre un pacto, un lazo entre Dios y las personas. *[strong majority]*
 :::
 
+:::check
+El Nuevo Testamento usa varias imágenes para lo que hizo la muerte de Jesús. | consensus | Un rescate pagado, un sacrificio ofrecido, una victoria, un ejemplo de amor, una deuda cancelada, enemigos reconciliados: los especialistas coinciden en que todas están ahí.
+El Nuevo Testamento mismo no desarrolla una sola teoría de la cruz. | strong majority | Las teorías formales llegaron siglos después. Algunas tradiciones, entre ellas muchas iglesias reformadas, sostienen que una imagen, Jesús cargando nuestro castigo en nuestro lugar, es el centro.
+Jesús mismo se basó en Isaías 53 para explicar su muerte. | debated | Sus primeros seguidores lo leyeron así desde muy temprano. Si Jesús hizo la conexión él mismo se discute.
+Todas las imágenes apuntan a una sola oferta: él toma lo que cargas y te pone en paz con Dios. | our read | Es el juicio propio del curso, y se presenta como nuestro.
+:::
+
 **Prueba esto**
 Nombra una cosa que cargas y que no logras soltar. Escríbela en un papel. Guarda el papel.
 
@@ -56,6 +63,14 @@ Nombra una cosa que cargas y que no logras soltar. Escríbela en un papel. Guard
 2. ¿Cuál de las imágenes (rescate, sacrificio, victoria, reconciliación, perdón de una deuda) te hace más sentido? ¿Cuál menos?
 3. ¿Por qué necesitaría el Nuevo Testamento más de una imagen?
 4. Alguien dice: "Un Dios que necesita sangre para perdonar no es un Dios al que yo pudiera amar." ¿Qué le dirías?
+
+:::reflect pictures
+¿Cuál de las imágenes (rescate, sacrificio, victoria, reconciliación, perdón de una deuda) te hace más sentido? ¿Cuál menos?
+:::
+
+:::deeper Fleming Rutledge, *The Crucifixion: Understanding the Death of Jesus Christ* (Eerdmans, 2015)
+Un libro largo y cuidadoso que recorre una por una las imágenes de la cruz en el Nuevo Testamento, en vez de escoger una sola teoría. Fíjate cómo mantiene varias a la vista al mismo tiempo, y en lo que dice sobre por qué la cruz tenía que ser esta clase de muerte. Para el argumento más fuerte de que una imagen, Jesús cargando nuestro castigo en nuestro lugar, es el centro, las fuentes de esta sesión también incluyen *The Cross of Christ* de John Stott. La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 Guarda el papel. La sesión 11 vuelve a él.

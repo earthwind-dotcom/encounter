@@ -38,6 +38,13 @@ source: "Session 12 — Prayer, silence, and Scripture.md"
 - "Deudas" es literal y moral a la vez: en el mundo de Jesús, la deuda era una realidad diaria que aplastaba. *[consensus]*
 - Prácticas como la *lectio divina* (lectura lenta) y el examen tienen siglos, y las ha usado gente común, no solo monjes. *[consensus]*
 
+:::check
+Jesús llamaba a Dios "Padre" (en arameo, abba) de una manera directa, de familia. | strong majority | La mayoría de los especialistas está de acuerdo. Un artículo de la lista de esta sesión se titula "'Abbā Isn't 'Daddy'" ("Abbá no es 'papito'"), un recordatorio de no volver la palabra más tierna de lo que es.
+La oración pone los propósitos de Dios (nombre, reino, voluntad) antes que nuestras necesidades. | consensus | Está claro en las dos versiones, y los especialistas coinciden.
+La versión más corta de Lucas está más cerca de la extensión original de la oración. | debated | Muchos especialistas lo piensan, y que la redacción de Mateo está más cerca de cómo se oraba en el culto. Otros la leen de otra manera.
+"Deudas" en la oración es literal y moral a la vez. | consensus | En el mundo de Jesús, la deuda era una realidad diaria que aplastaba.
+:::
+
 **Prueba esto**
 Diseña un ritmo diario de quince minutos que de verdad vayas a mantener. Tan pequeño que sea
 aburrido. Por ejemplo: cinco minutos de silencio, cinco minutos leyendo despacio unos
@@ -49,6 +56,20 @@ versículos de Marcos, el Padre Nuestro, y el examen en la noche.
 2. ¿Qué enseña el orden de las peticiones sobre lo que es orar?
 3. ¿Qué línea de la oración te cuesta más decir con honestidad?
 4. Alguien dice: "Intenté orar y no sentí nada." ¿Qué le dirías?
+
+:::reflect hardest-line
+¿Qué línea de la oración te cuesta más decir con honestidad?
+:::
+
+:::reflect rhythm
+Escribe el ritmo que vas a probar esta semana: qué vas a hacer, cuándo y dónde. Tan pequeño que sea aburrido.
+
+Las prácticas que has probado en este curso aparecen al final de cada parte. Escoge de ahí si te ayuda.
+:::
+
+:::deeper Richard J. Foster, *Celebration of Discipline* (Harper & Row, 1978)
+Una guía clásica de las prácticas antiguas de oración y atención (meditación, oración, ayuno, estudio, sencillez, soledad y más), escrita para gente común y no para monjes. Lee primero los capítulos sobre la oración y la meditación. Busca una práctica para añadir a tus quince minutos, no todas: el propio Foster insiste en que son maneras de hacerle lugar a Dios, no una lista que completar. La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 Sigue tu ritmo una semana y fíjate en qué se rompió.

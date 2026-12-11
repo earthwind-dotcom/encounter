@@ -34,6 +34,13 @@ Do I have to have it all worked out before I can follow Jesus?
 - Doubt and trust coexist throughout the Psalms, which Jesus prayed. *[consensus]*
 - Certainty isn't the entry requirement. Trust is, and trust can be small. *[our read]*
 
+:::check
+The Gospels record doubt among Jesus' closest followers, even after the resurrection. | consensus | They could have left it out. They didn't, and specialists agree it's there.
+The Greek word for faith, pistis, means trust, faithfulness and loyalty, not only believing facts. | strong majority | Most specialists read the word this way.
+In Matthew 28, the ones who doubted are sent out with everyone else. | consensus | That's simply what the text says: the doubters get the same mission in the next verses.
+Certainty isn't the entry requirement. Trust is, and trust can be small. | our read | This is the course's own judgment, offered as ours.
+:::
+
 **Try this**
 Write out your live doubts, plainly and specifically. Not to solve them. To see them. Then
 take last week's paper (the thing you carry) and read it alongside.
@@ -44,6 +51,24 @@ take last week's paper (the thing you carry) and read it alongside.
 2. Why would the Gospel writers keep "but some doubted" in their story?
 3. If faith means trust and loyalty more than certainty, what changes for you?
 4. Someone says: "If you still have doubts, you're not really a believer." Is that true?
+
+:::reflect trust-loyalty
+If faith means trust and loyalty more than certainty, what changes for you?
+:::
+
+:::deeper Peter Enns, *The Sin of Certainty* (HarperOne, 2016)
+Enns writes, partly from his own life, for people who were told that faith means being sure. Look for his argument that the Bible is full of people who trusted God without certainty, and notice where you agree and where you'd push back. For the word itself, this session's sources also list Teresa Morgan's scholarly study of *pistis*, *Roman Faith and Christian Faith*.
+:::
+
+:::lookback C
+Three sessions on what Christians are actually claiming.
+
+- **The basis.** His followers sincerely believed they had seen him alive, very early. What caused that belief is where serious people separate.
+- **The cross.** The New Testament uses several pictures for what his death did: a ransom, a sacrifice, a victory, a debt cancelled. *[consensus]*
+- **Doubt.** The Gospels keep it in the story. Certainty isn't the entry requirement; trust is, and it can be small. *[our read]*
+
+Before Part D, read back over what you wrote. Has anything moved?
+:::
 
 **One next step**
 Write down one doubt, if you want to. Keep it. You'll come back to it.

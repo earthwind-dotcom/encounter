@@ -222,7 +222,7 @@ for (const [lang, dark] of [['en', true], ['es', false], ['es', true]] as const)
 // ---------------------------------------------------------------- every session, phone
 // Sessions with their depth written so far (tests/depth.test.ts COVERED); each one has the check, a
 // reflection and Go deeper, the part ends have Looking back, and nothing scrolls sideways.
-const WRITTEN = 9;
+const WRITTEN = 13;
 const PART_ENDS = new Set([4, 8, 11, 13]);
 {
   const ctx = await context(browser, state, true);
