@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Lang } from './i18n';
+import { parseContent, RegisterSchema } from './schemas';
 
 /**
  * The review ledger (F237). A page records who checked it, in what role, when, and what they
@@ -32,7 +33,7 @@ export interface Register { roles: ReviewerRole[]; people: Reviewer[] }
 
 let cached: Register | null = null;
 export function getRegister(): Register {
-  if (!cached) cached = JSON.parse(readFileSync(path.join(process.cwd(), 'content', 'reviewers.json'), 'utf8')) as Register;
+  if (!cached) cached = parseContent(RegisterSchema, JSON.parse(readFileSync(path.join(process.cwd(), 'content', 'reviewers.json'), 'utf8')), 'content/reviewers.json');
   return cached;
 }
 

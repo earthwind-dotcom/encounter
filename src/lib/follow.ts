@@ -1,8 +1,9 @@
 import 'server-only';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { cache } from 'react';
-import matter from 'gray-matter';
+import { readContentFile } from './frontmatter';
+import { FollowMeta } from './schemas';
 import type { Lang } from './i18n';
 import { getDb } from './db';
 import { getCurrentUser } from './session';
@@ -44,9 +45,9 @@ export interface FollowPiece {
 }
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): FollowPiece {
-  const { data, content } = matter(readFileSync(file, 'utf8'));
-  const p = data.prompt as Partial<FollowPrompt> | undefined;
-  const pr = data.practice as Partial<FollowPractice> | undefined;
+  const { data, content } = readContentFile(file, FollowMeta);
+  const p = data.prompt;
+  const pr = data.practice;
   return {
     slug,
     track: String(data.track ?? ''),
@@ -54,8 +55,8 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Foll
     kicker: String(data.kicker ?? ''),
     title: String(data.title),
     short: String(data.short ?? '').trim(),
-    prompt: p?.label ? { label: String(p.label), hint: String(p.hint ?? ''), placeholder: String(p.placeholder ?? '') } : null,
-    practice: pr?.title ? { title: String(pr.title), body: String(pr.body ?? '') } : null,
+    prompt: p ? { label: p.label, hint: p.hint ?? '', placeholder: p.placeholder ?? '' } : null,
+    practice: pr ? { title: pr.title, body: pr.body } : null,
     sources: (data.sources ?? []) as string[],
     body: content.trim(),
     lang,

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Lang } from './i18n';
+import { BibliographySchema, parseContent } from './schemas';
 
 /**
  * One bibliography for the whole site (F8, F241). content/bibliography.json holds every work any
@@ -51,7 +52,7 @@ export type CiteItem = string | { ref: string; note?: string };
 
 let cached: BibEntry[] | null = null;
 export function getBibliography(): BibEntry[] {
-  if (!cached) cached = JSON.parse(readFileSync(path.join(process.cwd(), 'content', 'bibliography.json'), 'utf8')) as BibEntry[];
+  if (!cached) cached = parseContent(BibliographySchema, JSON.parse(readFileSync(path.join(process.cwd(), 'content', 'bibliography.json'), 'utf8')), 'content/bibliography.json');
   return cached;
 }
 

@@ -2,7 +2,6 @@ import 'server-only';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { cache } from 'react';
-import matter from 'gray-matter';
 import { Marked } from 'marked';
 import { CONFIDENCE, isConfidence, type Lang } from './i18n';
 import { annotateStanding } from './annotate';
@@ -10,10 +9,12 @@ import { expandDirectives } from './lesson-blocks';
 import { smartQuotes, smartQuotesHtml } from './typography';
 import { citeLines } from './bibliography';
 import { parseReviews, type Review } from './reviews';
+import { readContentFile } from './frontmatter';
+import { AboutMeta, CourseDocMeta, LibraryArticleMeta, LibrarySectionsSchema, parseContent, QuestionMeta, SessionMeta } from './schemas';
 
 /**
  * Everything the app publishes lives in /content and is read at build or request time:
- *   - library.json        46 articles imported from Marginalia (scripts/import-legacy.mts)
+ *   - library/<section>/<slug>.html   46 articles imported from Marginalia, one file each (F242)
  *   - course/*.md         the 13 sessions (scripts/import-vault.mts), participant + facilitator
  *   - questions/*.md      Hard Questions, written for the platform; <slug>.es.md for Spanish
  */
@@ -191,16 +192,64 @@ export function orderCrossLinks(html: string): string {
   });
 }
 
+/**
+ * The English-only plain text of an imported article, for search and descriptions: its HTML
+ * without the Spanish and Portuguese blocks, tags and the common entities. The same steps
+ * scripts/import-legacy.mts used when the text was stored beside the HTML in library.json.
+ */
+export function libraryText(html: string): string {
+  const enOnly = html.replace(/<(div|span|p) class="l-(es|pt)">[\s\S]*?<\/\1>/g, '').replace(/<p class="xlate">[\s\S]*?<\/p>/g, '');
+  const accents: Record<string, string> = { acute: '\u0301', grave: '\u0300', tilde: '\u0303', circ: '\u0302', cedil: '\u0327', uml: '\u0308' };
+  return enOnly
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&middot;/g, '·')
+    .replace(/&ndash;/g, '–')
+    .replace(/&rsquo;/g, '’')
+    .replace(/&lsquo;/g, '‘')
+    .replace(/&ldquo;/g, '“')
+    .replace(/&rdquo;/g, '”')
+    .replace(/&laquo;/g, '«')
+    .replace(/&raquo;/g, '»')
+    .replace(/&amp;/g, '&')
+    .replace(/&([a-z])(acute|grave|tilde|circ|cedil|uml);/gi, (_, c: string, k: string) => (c + accents[k]).normalize('NFC'))
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 20000);
+}
+
+const LIBRARY = path.join(CONTENT, 'library');
+
+/**
+ * One imported article: content/library/<section>/<slug>.html, frontmatter (id, n, order, title,
+ * ref, langs) over the article's authored HTML with its .l-en / .l-es / .l-pt blocks (F242).
+ */
+function readLibraryArticle(section: string, f: string): { order: number; article: LibraryArticle } {
+  const file = path.join(LIBRARY, section, f);
+  const { data, content } = readContentFile(file, LibraryArticleMeta);
+  const html = content.trim();
+  return { order: data.order, article: { id: data.id, slug: f.replace(/\.html$/, ''), n: data.n, title: data.title, ref: data.ref, langs: data.langs, html, text: libraryText(html) } };
+}
+
+/** The Library: sections in content/library/sections.json order, articles by their `order`. */
 export const getLibrary = cache((): Record<string, LibrarySection> => {
-  const lib: Record<string, LibrarySection> = JSON.parse(readFileSync(path.join(CONTENT, 'library.json'), 'utf8'));
-  for (const [key, section] of Object.entries(lib)) {
-    for (const a of section.articles) {
+  const sections = parseContent(LibrarySectionsSchema, JSON.parse(readFileSync(path.join(LIBRARY, 'sections.json'), 'utf8')), 'content/library/sections.json');
+  const lib: Record<string, LibrarySection> = {};
+  for (const { id: key, note } of sections) {
+    const dir = path.join(LIBRARY, key);
+    const articles = (existsSync(dir) ? readdirSync(dir).filter((f) => /^[a-z0-9-]+\.html$/.test(f)) : [])
+      .map((f) => readLibraryArticle(key, f))
+      .sort((a, b) => a.order - b.order)
+      .map((x) => x.article);
+    for (const a of articles) {
       a.html = annotateStanding(orderCrossLinks(tagLegacyBadges(a.html)));
       if (key === 'reflections') {
         a.html = plainReflectionLabels(a.html);
         a.text = plainReflectionLabels(a.text);
       }
     }
+    lib[key] = { note, articles };
   }
   return lib;
 });
@@ -254,7 +303,7 @@ export interface LessonMedia {
 export const readingMinutes = (md: string) => Math.max(1, Math.round(md.replace(/<[^>]+>|[#>*_`\[\]-]/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 
 function readSession(file: string, translated: boolean): Session {
-  const { data, content } = matter(readFileSync(file, 'utf8'));
+  const { data, content } = readContentFile(file, SessionMeta);
   const [, participant = '', facilitator = ''] = content.split(/<!-- (?:participant|facilitator) -->/);
   const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'minutes' | 'reviews'>;
   return {
@@ -296,7 +345,7 @@ export function getFacilitatorDoc(name: string, lang: Lang = 'en'): { title: str
   const localized = path.join(CONTENT, 'course', `${name}.${lang}.md`);
   const f = lang !== 'en' && existsSync(localized) ? localized : path.join(CONTENT, 'course', `${name}.md`);
   if (!existsSync(f)) return null;
-  const { data, content } = matter(readFileSync(f, 'utf8'));
+  const { data, content } = readContentFile(f, CourseDocMeta);
   const used = f === localized ? lang : 'en';
   return { title: String(data.title ?? name), html: renderMarkdown(content, used), lang: used };
 }
@@ -328,7 +377,7 @@ export interface Question {
 }
 
 function readQuestion(file: string, slug: string, lang: Lang, translated: boolean): Question {
-  const { data, content } = matter(readFileSync(file, 'utf8'));
+  const { data, content } = readContentFile(file, QuestionMeta);
   return {
     slug,
     order: Number(data.order ?? 99),
@@ -387,7 +436,7 @@ export interface AboutPage {
 
 type AboutMd = NonNullable<AboutPage['md']>;
 const readAboutMd = (file: string) => {
-  const { data, content } = matter(readFileSync(file, 'utf8'));
+  const { data, content } = readContentFile(file, AboutMeta);
   return { data, md: { eyebrow: String(data.eyebrow ?? ''), lede: String(data.lede ?? ''), body: content.trim(), revised: String(data.revised ?? '') } as AboutMd };
 };
 

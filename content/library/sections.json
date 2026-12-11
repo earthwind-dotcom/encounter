@@ -1,0 +1,50 @@
+[
+  {
+    "id": "reflections",
+    "note": {
+      "en": "Sermons, printed with the exegetical work they rest on.",
+      "es": "Sermones, publicados junto con el trabajo exegético en el que se apoyan.",
+      "pt": "Sermões, publicados junto com o trabalho exegético em que se apoiam."
+    }
+  },
+  {
+    "id": "roots",
+    "note": {
+      "en": "One word at a time, back to what it actually meant.",
+      "es": "Una palabra a la vez, de vuelta a lo que de verdad significaba.",
+      "pt": "Uma palavra de cada vez, de volta ao que realmente significava."
+    }
+  },
+  {
+    "id": "provenance",
+    "note": {
+      "en": "Where a text came from, how it reached us, and what surrounded it when it was written.",
+      "es": "De dónde vino un texto, cómo llegó hasta nosotros, y qué lo rodeaba cuando se escribió.",
+      "pt": "De onde veio um texto, como chegou até nós, e o que o cercava quando foi escrito."
+    }
+  },
+  {
+    "id": "wonder",
+    "note": {
+      "en": "The same honesty, for children.",
+      "es": "La misma honestidad, para niños.",
+      "pt": "A mesma honestidade, para crianças."
+    }
+  },
+  {
+    "id": "encounter",
+    "note": {
+      "en": "A pathway into following Jesus. Questions welcome, no pressure.",
+      "es": "Un camino para empezar a seguir a Jesús. Preguntas bienvenidas, sin presión.",
+      "pt": "Um caminho para começar a seguir Jesus. Perguntas são bem-vindas, sem pressão."
+    }
+  },
+  {
+    "id": "colophon",
+    "note": {
+      "en": "Who makes this, how, and what is still unfinished.",
+      "es": "Quién hace esto, cómo, y qué sigue sin terminar.",
+      "pt": "Quem faz isto, como, e o que ainda está por terminar."
+    }
+  }
+]

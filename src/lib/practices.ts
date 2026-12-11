@@ -1,8 +1,9 @@
 import 'server-only';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { cache } from 'react';
-import matter from 'gray-matter';
+import { readContentFile } from './frontmatter';
+import { PracticeMeta } from './schemas';
 import type { Lang } from './i18n';
 import { citeLines } from './bibliography';
 import { parseReviews, type Review } from './reviews';
@@ -68,17 +69,17 @@ export interface Practice {
 export const practiceKey = (slug: string) => `practice:${slug}`;
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): Practice {
-  const { data, content } = matter(readFileSync(file, 'utf8'));
+  const { data, content } = readContentFile(file, PracticeMeta);
   return {
     slug,
     order: Number(data.order ?? 99),
-    kind: (data.kind in PRACTICE_KINDS ? data.kind : 'quiet') as PracticeKind,
+    kind: data.kind,
     title: String(data.title),
     short: String(data.short ?? '').trim(),
     time: String(data.time ?? ''),
     passage: String(data.passage ?? ''),
     sources: citeLines(data.sources, lang),
-    related: (data.related ?? []) as { href: string; label: string }[],
+    related: data.related ?? [],
     body: localizeHeadings(content.trim(), lang),
     lang,
     translated,
