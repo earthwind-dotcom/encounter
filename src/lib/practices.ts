@@ -40,10 +40,21 @@ export const PRACTICE_HEADINGS: Record<string, Record<Exclude<Lang, 'en'>, strin
   'Where this leaves you': { es: '¿Y ahora qué?', pt: 'Onde isso deixa você' },
 };
 
+/**
+ * Headings only some practices have. "Your way through this" (critic panel F133): permission to
+ * stop, adapt or skip, in the practices that use silence or the breath.
+ */
+export const OPTIONAL_PRACTICE_HEADINGS: Record<string, Record<Exclude<Lang, 'en'>, string>> = {
+  'Your way through this': { es: 'A tu manera', pt: 'Do seu jeito' },
+};
+
 /** Swaps the English structural headings for the reader's language. English passes through. */
 export function localizeHeadings(body: string, lang: Lang): string {
   if (lang === 'en') return body;
-  return body.replace(/^## (.+?)\s*$/gm, (line, h: string) => (PRACTICE_HEADINGS[h] ? `## ${PRACTICE_HEADINGS[h][lang]}` : line));
+  return body.replace(/^## (.+?)\s*$/gm, (line, h: string) => {
+    const t = PRACTICE_HEADINGS[h] ?? OPTIONAL_PRACTICE_HEADINGS[h];
+    return t ? `## ${t[lang]}` : line;
+  });
 }
 
 export interface Practice {

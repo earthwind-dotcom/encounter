@@ -187,7 +187,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 lang={lang}
                 next={`/course/${n}`}
                 title={`${pick(SESSION, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
-                body={pick({ en: 'Session 1 is open to anyone. A free account opens the other twelve, keeps your place, and holds private notes nobody else can read. No mailing list.', es: 'La sesión 1 está abierta para todos. Una cuenta gratis abre las otras doce, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'A sessão 1 é aberta a todos. Uma conta grátis abre as outras doze, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
+                body={pick({ en: 'Session 1 is open to anyone. A free account opens the other twelve, keeps your place, and holds private notes no facilitator or group can see. No mailing list.', es: 'La sesión 1 está abierta para todos. Una cuenta gratis abre las otras doce, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'A sessão 1 é aberta a todos. Uma conta grátis abre as outras doze, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
               />
               <SessionQuestions questions={raises} lang={lang} />
               <p className="sans text-center text-small text-[var(--ink-soft)]">

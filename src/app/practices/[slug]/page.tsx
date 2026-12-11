@@ -20,6 +20,8 @@ import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { P } from '../copy';
 import { seo } from '@/lib/seo';
+import { LeaveQuickly, LeaveQuicklyNote } from '@/components/leave-quickly';
+import { LEAVE_QUICKLY } from '@/lib/leave-quickly';
 
 const inline = new Marked();
 
@@ -83,6 +85,12 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
           <div className="reading-sheet rise rise-2 mt-10">
             <div className="prose" lang={p.lang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
           </div>
+          {LEAVE_QUICKLY.practices.has(p.slug) && (
+            <>
+              <LeaveQuicklyNote lang={lang} className="mt-8 max-w-[var(--measure)]" />
+              <LeaveQuickly lang={lang} />
+            </>
+          )}
 
           <section className="paper !rounded-surface no-print mt-12 p-6" aria-labelledby="checkin">
             <h2 id="checkin" className="kicker kicker-accent flex items-center gap-2"><Sprout size={14} aria-hidden="true" /> {pick(P.checkin, lang)}</h2>

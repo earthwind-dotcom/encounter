@@ -15,6 +15,7 @@ import { PassagePicker } from '@/components/notebook/passage-picker';
 import { StudySwitcher } from '@/components/notebook/study-switcher';
 import { STUDY_COPY as C } from '../copy';
 import { describeItem } from '@/lib/describe-item';
+import { LeaveQuickly, LeaveQuicklyNote } from '@/components/leave-quickly';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -41,7 +42,7 @@ const N = {
     es: '¿Terminaste uno? Los pasos sirven para cualquier pasaje. Un cuaderno nuevo empieza vacío; tus otros estudios se quedan aquí.',
     pt: 'Terminou um? Os passos servem para qualquer passagem. Um caderno novo começa vazio; seus outros estudos ficam aqui.',
   },
-  private: { en: 'Private to you. Facilitators and groups never see your notebook.', es: 'Privado. Ni facilitadores ni grupos ven tu cuaderno.', pt: 'Privado. Nem facilitadores nem grupos veem seu caderno.' },
+  private: { en: 'Private to you. No facilitator or group sees your notebook. Stored on our server, never shared.', es: 'Privado. Ningún facilitador ni grupo ve tu cuaderno. Se guarda en nuestro servidor y nunca se comparte.', pt: 'Privado. Nenhum facilitador ou grupo vê seu caderno. Fica no nosso servidor e nunca é compartilhado.' },
   begin: { en: 'Begin with lesson 1', es: 'Empieza con la lección 1', pt: 'Comece pela lição 1' },
   passage: { en: 'Your passage', es: 'Tu pasaje', pt: 'Sua passagem' },
   pageNotes: { en: 'Notes on pages', es: 'Notas en páginas', pt: 'Notas em páginas' },
@@ -95,6 +96,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
       </div>
 
       <p className="sans no-print mt-6 inline-flex items-center gap-2 text-small text-[var(--faint)]"><Lock size={13} /> {pick(N.private, lang)}</p>
+      <LeaveQuickly lang={lang} />
 
       {!study ? (
         <section className="paper mt-8 !rounded-surface p-6 sm:p-8">
@@ -182,6 +184,8 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
           </ul>
         </section>
       )}
+
+      <LeaveQuicklyNote lang={lang} className="mt-14 max-w-[var(--measure)]" />
     </div>
   );
 }

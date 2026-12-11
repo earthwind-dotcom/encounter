@@ -36,6 +36,13 @@ silencio. Digan con claridad lo que está pasando: "Vamos a quedarnos en silenci
 tienes que hacer nada. Si una palabra o una pregunta se te queda, nótala". Y luego esperen de verdad.
 No lo llenen.
 
+**A tu manera.** Antes de cada silencio, digan una cosa más en voz alta: "Deja los ojos abiertos si
+quieres. Mira algo del cuarto. Muévete, estírate o sal un momento; nadie te va a preguntar por qué. Si
+llegan recuerdos que se sienten demasiado grandes, detente. Eso es sabiduría, no fracaso". A algunas
+personas el silencio les remueve cosas difíciles, y en grupo se pueden sentir atrapadas. Decirlo cada
+vez le da a todos una salida sin tener que explicar nada. Si alguien sale, no lo sigan ni pregunten
+frente al grupo.
+
 El silencio se siente largo la primera vez. Muchas veces es la parte más útil de la noche. Las personas
 oyen su propia reacción antes de oír la de todos los demás.
 
@@ -117,7 +124,7 @@ noticias.
 
 1. **Reunirse** como siempre, pero nombren al principio lo que pesa.
 2. **Palabra:** lean el Salmo 13 en voz alta, despacio. Luego léanlo otra vez.
-3. **Silencio,** cinco minutos.
+3. **Silencio,** cinco minutos, diciendo primero la línea de "a tu manera".
 4. **Mesa:** cada persona escribe su propio lamento, usando la [práctica del lamento](/practices/lament):
    di a quién le hablas, di qué está mal, di qué quieres y, si puedes, una cosa a la que todavía te
    aferras. Nadie tiene que compartirlo.

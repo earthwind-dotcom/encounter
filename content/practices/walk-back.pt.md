@@ -35,6 +35,14 @@ A Bíblia tem uma oração para isso: "Sonda-me, ó Deus, e conhece o meu coraç
 as minhas inquietações. Vê se em minha conduta algo te ofende e dirige-me pelo caminho eterno"
 (Salmo 139:23-24). Pedir para ser visto, não só para ver.
 
+## Your way through this
+
+Repassar um dia pode trazer de volta um momento difícil, às vezes um antigo. Deixe uma luz
+acesa, se quiser. Sente-se, mexa-se, alongue-se. Você não precisa repassar cada hora: pule
+qualquer parte do dia para a qual não quer voltar. Se vierem lembranças que parecem grandes
+demais, pare. Isso é sabedoria, não fracasso. Ficar em um só momento bom já é uma prática
+completa.
+
 ## How to do it
 
 1. **Fique quieto.** Na cama tudo bem. Luz baixa, celular longe.

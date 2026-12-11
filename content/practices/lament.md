@@ -69,6 +69,11 @@ You might feel worse for a while. Naming a thing out loud can make it bigger bef
 smaller. If what you write is about wanting to die, or about someone hurting you, please don't
 carry it alone: [talk to a real person](/talk) today, or call or text 988 if you're in the US.
 
+If the heaviness stays for weeks, or keeps you from sleeping, eating or working, it's worth
+seeing a counsellor or therapist, or a doctor. Prayer and good therapy or medication aren't
+rivals; many Christians use both. If church is part of what hurt you, it's fine to ask a
+counsellor whether they have experience with religious hurt before you start.
+
 You might feel silly writing to someone who may not exist. Most people do, the first time. Keep
 the page anyway.
 

@@ -99,9 +99,9 @@ const dict = {
   // One notebook: notes on any page and the Reading the Bible Well study live under the same name.
   yourNotes: { en: 'Note it in your notebook', es: 'Anótalo en tu cuaderno', pt: 'Anote no seu caderno' },
   notesHint: {
-    en: 'Private, kept in your notebook. Only you can see it.',
-    es: 'Privado, en tu cuaderno. Solo tú puedes verlo.',
-    pt: 'Privado, no seu caderno. Só você pode ver.',
+    en: 'Private to you, kept in your notebook. Stored on our server, never shared.',
+    es: 'Privado, en tu cuaderno. Se guarda en nuestro servidor y nunca se comparte.',
+    pt: 'Privado, no seu caderno. Fica no nosso servidor e nunca é compartilhado.',
   },
   save: { en: 'Save', es: 'Guardar', pt: 'Salvar' },
   saved: { en: 'Saved', es: 'Guardado', pt: 'Salvo' },

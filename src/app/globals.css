@@ -1191,3 +1191,50 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .story-act { break-inside: avoid; }
 }
 }
+
+/* ---------- Leave quickly (src/components/leave-quickly.tsx) ----------
+   Small and always in the same corner. Solid ink so it reads at a glance over any page, in light
+   and dark. --bottom-chrome lets a fixed bottom bar (a phone tab bar) lift it clear. */
+.leave-quickly {
+  position: fixed; z-index: 55; right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(var(--bottom-chrome, 0px) + max(1rem, env(safe-area-inset-bottom)));
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .55rem 1rem .55rem .85rem;
+  font-family: var(--sans); font-size: var(--text-small); font-weight: 600; line-height: 1; letter-spacing: .005em;
+  color: var(--paper); background: var(--ink); border: 1px solid transparent; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 14px 30px -14px rgb(20 10 4 / .55);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.leave-quickly:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 18px 34px -14px rgb(20 10 4 / .6); }
+.leave-quickly:active { transform: translateY(0); }
+.leave-quickly:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .leave-quickly { transition: none; } .leave-quickly:hover { transform: none; } }
+.leave-note {
+  display: flex; gap: .65rem; align-items: flex-start; padding: .85rem 1rem;
+  font-family: var(--sans); font-size: var(--text-small); line-height: 1.55; color: var(--ink-soft);
+  background: var(--glass-inner-2); border: 1px solid var(--rule); border-radius: var(--radius-sm);
+}
+
+/* Privacy "at a glance": a real table on wide screens, stacked rows on a phone. */
+.glance { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: var(--text-small); line-height: 1.5; }
+.glance thead th { text-align: left; font-size: var(--text-micro); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding: 0 .9rem .6rem 0; border-bottom: 1px solid var(--rule-strong); }
+.glance tbody th, .glance td { text-align: left; vertical-align: top; padding: .8rem .9rem .8rem 0; border-bottom: 1px solid var(--rule); }
+.glance tbody th { font-weight: 600; color: var(--ink); width: 34%; }
+.glance td { color: var(--ink-soft); }
+.glance tbody tr:last-child th, .glance tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 639px) {
+  .glance thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .glance, .glance tbody, .glance tr, .glance th, .glance td { display: block; width: auto; }
+  .glance tbody tr { padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+  .glance tbody tr:last-child { border-bottom: 0; }
+  .glance tbody th, .glance td { width: auto; padding: 0; border: 0; }
+  .glance td { margin-top: .35rem; }
+  .glance td::before { content: attr(data-label); display: block; font-size: var(--text-micro); font-weight: 600; letter-spacing: .04em; color: var(--faint); }
+}
+/* Room at the end of the page so the fixed Leave quickly button never covers the last lines. */
+body:has(.leave-quickly) { padding-bottom: 4.5rem; }
+/* Above the phone tab bar (app shell, #49) while it shows; back down when it hides for typing. */
+@media (max-width: 1023px) {
+  html:has(.tabbar) { --bottom-chrome: 76px; }
+  html:has(.tabbar)[data-typing] { --bottom-chrome: 0px; }
+  html:has(.tabbar) body:has(.leave-quickly) { padding-bottom: calc(76px + 4.5rem + max(8px, env(safe-area-inset-bottom))); }
+}

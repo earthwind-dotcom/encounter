@@ -16,14 +16,14 @@ export const P = {
   streak: { en: 'days running', es: 'días seguidos', pt: 'dias seguidos' },
   week: { en: 'Last seven days', es: 'Últimos siete días', pt: 'Últimos sete dias' },
   checkin: { en: 'Keep track', es: 'Lleva la cuenta', pt: 'Acompanhe' },
-  checkinNote: { en: 'One check-in a day, across every practice and session. Only you can see it.', es: 'Un registro al día, en todas las prácticas y sesiones. Solo tú lo ves.', pt: 'Um registro por dia, em todas as práticas e sessões. Só você vê.' },
+  checkinNote: { en: 'One check-in a day, across every practice and session. Private to you: no facilitator or group sees it.', es: 'Un registro al día, en todas las prácticas y sesiones. Privado: ningún facilitador ni grupo lo ve.', pt: 'Um registro por dia, em todas as práticas e sessões. Privado: nenhum facilitador ou grupo vê.' },
   sources: { en: 'Where this comes from', es: 'De dónde viene esto', pt: 'De onde vem isto' },
   next: { en: 'Next practice', es: 'Siguiente práctica', pt: 'Próxima prática' },
   all: { en: 'All practices', es: 'Todas las prácticas', pt: 'Todas as práticas' },
   joinTitle: { en: 'Want to keep track, or keep what you write? It’s free.', es: '¿Quieres llevar la cuenta o guardar lo que escribes? Es gratis.', pt: 'Quer acompanhar ou guardar o que escreve? É grátis.' },
   joinBody: {
-    en: 'A free account adds “I did it today”, a private notes box nobody else can read, and opens all thirteen sessions. No mailing list.',
-    es: 'Una cuenta gratis agrega “Lo hice hoy”, un espacio de notas privado que nadie más puede leer, y abre las trece sesiones. Sin listas de correo.',
-    pt: 'Uma conta grátis adiciona “Fiz hoje”, um espaço de notas particular que ninguém mais pode ler, e abre as treze sessões. Sem lista de e-mails.',
+    en: 'A free account adds “I did it today”, a private notes box no facilitator or group can see, and opens all thirteen sessions. No mailing list.',
+    es: 'Una cuenta gratis agrega “Lo hice hoy”, un espacio de notas privado que ningún facilitador ni grupo puede ver, y abre las trece sesiones. Sin listas de correo.',
+    pt: 'Uma conta grátis adiciona “Fiz hoje”, um espaço de notas particular que nenhum facilitador ou grupo pode ver, e abre as treze sessões. Sem lista de e-mails.',
   },
 } as const;

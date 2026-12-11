@@ -36,6 +36,14 @@ dices y se vuelve algo que haces con todo el cuerpo.
 También le da a una mente acelerada una tarea pequeña. Eso ya vale algo, creas o no que alguien
 está escuchando.
 
+## Your way through this
+
+A algunas personas, poner mucha atención a la respiración les remueve cosas. Deja los ojos
+abiertos si quieres, y mira algo del cuarto. Respira como respiras siempre. Muévete, estírate o
+levántate; nadie tiene que saber por qué. Si llegan recuerdos que se sienten demasiado grandes,
+detente. Eso es sabiduría, no fracaso. Puedes hacerlo más corto, decir la línea en voz alta, o
+saltártelo.
+
 ## How to do it
 
 1. **Elige tu línea.** Que tenga menos de diez palabras. Algunas que la gente usa:

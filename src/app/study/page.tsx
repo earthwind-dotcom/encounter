@@ -106,7 +106,7 @@ export default async function StudyPage() {
           next="/study/2"
           className="mt-8"
           title={pick({ en: 'Free, like the rest of Encounter. You just need an account.', es: 'Gratis, como todo Encounter. Solo necesitas una cuenta.', pt: 'Grátis, como todo o Encounter. Você só precisa de uma conta.' }, lang)}
-          body={pick({ en: 'Lesson 1 is open to anyone, so start there. The account opens every other lesson and keeps your place and your notebook, which only you can see. No mailing list.', es: 'La lección 1 está abierta para todos, así que empieza ahí. La cuenta abre todas las demás y guarda dónde vas y tu cuaderno, que solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos, então comece por ela. A conta abre todas as outras e guarda onde você está e seu caderno, que só você vê. Sem lista de e-mails.' }, lang)}
+          body={pick({ en: 'Lesson 1 is open to anyone, so start there. The account opens every other lesson and keeps your place and your notebook, which is private to you: stored on our server, never shared. No mailing list.', es: 'La lección 1 está abierta para todos, así que empieza ahí. La cuenta abre todas las demás y guarda dónde vas y tu cuaderno, que es privado: se guarda en nuestro servidor y nunca se comparte. Sin listas de correo.', pt: 'A lição 1 é aberta a todos, então comece por ela. A conta abre todas as outras e guarda onde você está e seu caderno, que é privado: fica no nosso servidor e nunca é compartilhado. Sem lista de e-mails.' }, lang)}
         />
       )}
 
@@ -201,7 +201,7 @@ export default async function StudyPage() {
             <p className="sans mt-1 text-small text-[var(--ink-soft)]">
               {study
                 ? `${study.filled} ${study.filled === 1 ? pick({ en: 'answer so far', es: 'respuesta hasta ahora', pt: 'resposta até agora' }, lang) : pick({ en: 'answers so far', es: 'respuestas hasta ahora', pt: 'respostas até agora' }, lang)}`
-                : pick({ en: 'By the end you have a full study you wrote yourself. Private to you.', es: 'Al final tienes un estudio completo escrito por ti. Privado.', pt: 'No fim você tem um estudo completo escrito por você. Só você vê.' }, lang)}
+                : pick({ en: 'By the end you have a full study you wrote yourself. Private to you.', es: 'Al final tienes un estudio completo escrito por ti. Privado.', pt: 'No fim você tem um estudo completo escrito por você. Privado.' }, lang)}
             </p>
           </Link>
           <Link href={user ? '/study/words' : '/signup?next=/study/words'} className="paper lift hidden items-start gap-3 rounded-surface p-5 text-[var(--ink)] lg:flex">

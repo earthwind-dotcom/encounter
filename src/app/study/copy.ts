@@ -21,7 +21,7 @@ export const STUDY_COPY = {
   inThisLesson: { en: 'In this lesson', es: 'En esta lección', pt: 'Nesta lição' },
   yourNotebook: { en: 'Your notebook', es: 'Tu cuaderno', pt: 'Seu caderno' },
   openNotebook: { en: 'Open the whole notebook', es: 'Abrir todo el cuaderno', pt: 'Abrir o caderno inteiro' },
-  autosave: { en: 'Saves as you type. Only you can see it.', es: 'Se guarda mientras escribes. Solo tú lo ves.', pt: 'Salva enquanto você digita. Só você vê.' },
+  autosave: { en: 'Saves as you type. Private to you: stored on our server, never shared.', es: 'Se guarda mientras escribes. Privado: se guarda en nuestro servidor y nunca se comparte.', pt: 'Salva enquanto você digita. Privado: fica no nosso servidor e nunca é compartilhado.' },
   indent: { en: 'Indent', es: 'Aumentar sangría', pt: 'Aumentar recuo' },
   outdent: { en: 'Outdent', es: 'Disminuir sangría', pt: 'Diminuir recuo' },
   tabHint: { en: 'Tab indents a line, Shift+Tab outdents. Press Esc, then Tab, to leave the box.', es: 'Tab agrega sangría a una línea y Mayús+Tab la quita. Pulsa Esc y luego Tab para salir del cuadro.', pt: 'Tab recua uma linha e Shift+Tab desfaz. Aperte Esc e depois Tab para sair da caixa.' },

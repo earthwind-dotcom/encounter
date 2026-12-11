@@ -18,6 +18,8 @@ source: "Session 06 — The hard teachings, did he mean it.md"
 Love your enemies. Turn the other cheek. Is that a literal instruction, or a nice ideal nobody
 is expected to live?
 
+*A note before you start: this session touches on how "turn the other cheek" has been used against people being abused. If that's you, or it's close to home, you can skip it, and [real help is here](/talk).*
+
 **The text: Matthew 5:38–41, 44**
 > You have heard that it was said, "An eye for an eye and a tooth for a tooth." But I tell you,
 > don't resist an evildoer. If anyone slaps you on the right cheek, turn the other one to him
@@ -34,6 +36,7 @@ is expected to live?
 - The "shirt and coat" are inner and outer garments. The outer cloak was legally protected; you couldn't keep a poor person's cloak overnight (Exodus 22:26–27). *[consensus]*
 - "Forces you to go a mile" uses a technical word for a soldier requisitioning labour. Simon of Cyrene is "forced" with the same word to carry Jesus' cross (Matthew 27:32). *[consensus]*
 - Walter Wink read these as creative, nonviolent ways of refusing humiliation: neither hitting back nor rolling over. Many scholars accept the setting and debate how tactical Jesus meant it to be. *[debated]*
+- Jesus is not telling anyone to stay in danger. Leaving, getting help and calling the police all fit this teaching. *[our read]*
 
 **Try this**
 Name one relationship where the urge to hit back is live right now. Don't act. Just sit with
@@ -44,7 +47,7 @@ it for five minutes and notice what the urge wants.
 1. In each of the three scenes, who has the power, and who ends up holding the initiative?
 2. What would these scenes have meant to people living under Roman soldiers and debt courts?
 3. Where in your life would "neither hit back nor roll over" look different from what you usually do?
-4. Someone says: "This is a recipe for being walked on, and it's dangerous advice for abuse victims." How do you respond?
+4. This verse has been used to tell people to stay with someone who hurts them. How has it been misused, and what does the text actually ask?
 
 **One next step**
 For one week, don't send the sentence that would win and also wound.

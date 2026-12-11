@@ -8,7 +8,7 @@ question: "Is this a solo thing, or not?"
 passage: "Acts 2:42–47; 1 Corinthians 12:12–27."
 practice: "Come to one gathering of the wider church, as an observer, no expectations."
 nextStep: ""
-invitation: "The course has asked the question all along; this is where it's put plainly to everyone. The facilitator asks each person, in a one-to-one over the following week, \"Where are you with following Jesus?\" and listens. Three honest answers are all fine: yes and I want to start, not yet, no. Everyone is pointed to a real next thing regardless: Stage 2: Practicing for anyone, Stage 3: Threshold & Continuing for a yes."
+invitation: "The course has asked the question all along; this is where it's put plainly to everyone. Each person is offered a one-to-one over the following week, if they'd like one, where the facilitator asks \"Where are you with following Jesus?\" and listens. Saying no to the conversation is an answer too, and nobody is chased. Three honest answers are all fine: yes and I want to start, not yet, no. Everyone is pointed to a real next thing regardless: Stage 2: Practicing for anyone, Stage 3: Threshold & Continuing for a yes."
 status: "published"
 source: "Session 13 — The church, why bother given the record.md"
 ---
@@ -38,6 +38,9 @@ Is following Jesus a solo thing, or not? And if not, why would I trust a church?
 **Try this**
 Come to one gathering of the wider church, as an observer, with no expectations. Notice what
 you notice.
+
+If church buildings are a hard place for you, try a lower-stakes version: watch a service
+online, or have coffee with one Christian you trust. Or skip this one. Your pace is right.
 
 **Questions to sit with**
 *Alone, or talk them over with someone.*
@@ -96,7 +99,9 @@ Bible.
    away from a church that can't do these things. *[my read]*
 
 **The practice, how to introduce it.** Brief tonight. "This week, come to one gathering of
-the wider church. Sit at the back. You don't have to sing, give or stand. Just watch."
+the wider church. Sit at the back. You don't have to sing, give or stand. Just watch. If church buildings are a
+hard place for you, watch a service online, or have coffee with one Christian you trust, or
+skip this one. Your pace is right."
 
 **The invitation (explicit, and direct).** Take your time. Say something like:
 
@@ -105,8 +110,9 @@ the wider church. Sit at the back. You don't have to sing, give or stand. Just w
 > following Jesus?
 >
 > There are three honest answers, and all three are fine. 'Yes, and I want to start.' 'Not
-> yet.' 'No.' Over the next week, one of us will ask each of you that question, one to one, and
-> we'll listen. Whatever you say, there's a next step: Stage 2, practicing, is for anyone who
+> yet.' 'No.' Over the next week, anyone who'd like a one-to-one can pick a time with us, and
+> we'll ask that question and listen. If you'd rather not, that's an answer too, and nobody will
+> chase you. Whatever you say, there's a next step: Stage 2, practicing, is for anyone who
 > wants to keep going. Stage 3 is for anyone who says yes and wants to talk about baptism and
 > belonging. And if your answer is no, you've still taken a real course in how the New
 > Testament works, and you're welcome back any time."
@@ -122,8 +128,10 @@ Then close with thanks, and let people stay and talk.
   pretend yours is the only good one.
 
 **Facilitation notes.**
-- The one-to-ones are the most important part of the whole course. Schedule them before the
-  night ends. Ask, then listen. Don't argue. Don't count.
+- The one-to-ones are the most important part of the whole course, and they're an offer, not a
+  requirement. Offer them before the night ends. If someone says no thanks, take that as their
+  answer and don't follow up. For someone the church has hurt, a meeting they can't decline
+  feels like the control they left. Ask, then listen. Don't argue. Don't count.
 - For a "yes": pray with them if they want, connect them to Stage 3, and make sure they have a
   person, not just a programme.
 - For a "not yet" or "no": thank them, mean it, and invite them to Stage 2 or the open Q&A night.

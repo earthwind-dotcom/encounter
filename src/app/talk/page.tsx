@@ -9,6 +9,7 @@ import { Hand, MailX } from 'lucide-react';
 import { AUTHOR } from '@/components/author-note';
 import { IconTile, PageHeader } from '@/components/ui';
 import { seo } from '@/lib/seo';
+import { LeaveQuickly, LeaveQuicklyNote } from '@/components/leave-quickly';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -52,6 +53,8 @@ export default async function Talk() {
           {pick({ en: 'Not ready to write yet? That’s fine.', es: '¿Todavía no quieres escribir? Está bien.', pt: 'Ainda não quer escrever? Tudo bem.' }, lang)}{' '}
           <Link href="/course/pathway/offer">{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
         </p>
+        <LeaveQuicklyNote lang={lang} className="mt-8 max-w-[52ch]" />
+        <LeaveQuickly lang={lang} />
       </PageHeader>
       <div className="paper rise rise-1 rounded-surface p-6 sm:p-9 lg:mt-16">
         <TalkForm defaultName={user?.name} defaultContact={user?.email} lang={lang} />

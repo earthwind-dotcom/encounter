@@ -59,9 +59,9 @@ const COPY = {
   },
   whereAreYou: { en: 'Where are you with following Jesus?', es: '¿Dónde estás en cuanto a seguir a Jesús?', pt: 'Onde você está em relação a seguir Jesus?' },
   onlyYou: {
-    en: 'Optional, and only you can see it. There’s no wrong answer, and you can change it any time. If you pick “Ready to start,” you might want to',
-    es: 'Opcional, y solo tú puedes verlo. No hay respuesta equivocada, y puedes cambiarla cuando quieras. Si eliges «Listo para empezar», quizá quieras',
-    pt: 'Opcional, e só você pode ver. Não há resposta errada, e você pode mudar quando quiser. Se escolher “Pronto para começar”, talvez queira',
+    en: 'Optional, and private to you: no facilitator or group sees it. There’s no wrong answer, and you can change it any time. If you pick “Ready to start,” you might want to',
+    es: 'Opcional, y privado: ningún facilitador ni grupo lo ve. No hay respuesta equivocada, y puedes cambiarla cuando quieras. Si eliges «Listo para empezar», quizá quieras',
+    pt: 'Opcional, e privado: nenhum facilitador ou grupo vê. Não há resposta errada, e você pode mudar quando quiser. Se escolher “Pronto para começar”, talvez queira',
   },
   readPlain: { en: 'read what it means in plain words', es: 'leer qué significa en palabras sencillas', pt: 'ler o que significa em palavras simples' },
   or: { en: 'or', es: 'o', pt: 'ou' },
