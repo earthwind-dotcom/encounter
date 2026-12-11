@@ -32,6 +32,7 @@ related:
   - { href: "/library/reflections/verse-bent", label: "Reflexión: El versículo que torcieron" }
   - { href: "/questions/contradictions", label: "¿No está la Biblia llena de contradicciones?" }
 sessions: [2]
+source_hash: c802191c83a0
 ---
 
 Si has leído Josué, o el final del Salmo 137, ya sabes. Hay pasajes en la Biblia donde Dios parece

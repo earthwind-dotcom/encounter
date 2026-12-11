@@ -19,6 +19,7 @@ notebook:
     label: "Cómo encaja tu pasaje en esos rasgos, o cómo los dobla"
     hint: "Un párrafo corto: ¿qué cambia en tu manera de leerlo saber qué tipo de escrito es?"
     kind: long
+source_hash: 0725354f6a23
 ---
 
 ## La idea

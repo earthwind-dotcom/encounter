@@ -10,6 +10,7 @@ nextStep: "Hazlo, y luego fíjate cómo te sentiste."
 minutes: 20
 status: "published"
 source: "Session 07 — Why he ate with the wrong people.md"
+source_hash: 2d6ccc03a465
 ---
 
 <!-- participant -->

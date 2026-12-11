@@ -10,6 +10,7 @@ nextStep: "Una semana sin enviar la frase que ganaría la discusión y también 
 minutes: 25
 status: "published"
 source: "Session 06 — The hard teachings, did he mean it.md"
+source_hash: 9592cd220d88
 ---
 
 <!-- participant -->

@@ -28,6 +28,7 @@ notebook:
     label: "Perguntas"
     hint: "Palavras, lugares, costumes ou versos que você não entende. Marque com estrela as duas ou três que mais importam."
     kind: long
+source_hash: a97f0b549616
 ---
 
 ## A ideia

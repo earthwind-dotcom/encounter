@@ -24,6 +24,7 @@ from:
     href: /facilitate/group-kit
   - label: "Habla con alguien"
     href: /talk
+source_hash: b2a08a47978d
 ---
 
 ## Casi siempre: dale las gracias

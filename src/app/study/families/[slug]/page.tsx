@@ -19,6 +19,7 @@ import { F } from '../copy';
 import { origAttrs } from '@/lib/word-segments';
 import '@/app/orig-fonts.css';
 import { seo } from '@/lib/seo';
+import { StaleNote } from '@/components/stale-note';
 
 const inline = new Marked();
 
@@ -70,6 +71,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
       <ReadingProgress />
       <PageHeader crumb={{ href: '/study/families', label: pick(F.name, lang) }} kicker={words.slice(0, 3).map((w) => w.entry.translit).join(' · ')} title={f.title} className="!pt-6 [&_h1]:max-w-[24ch]">
         {!f.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+        {f.stale && <StaleNote lang={lang} />}
       </PageHeader>
 
       <div className="annotated mt-10">

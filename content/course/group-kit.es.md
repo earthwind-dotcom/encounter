@@ -1,5 +1,6 @@
 ---
 title: "La noche de grupo: un kit para un equipo pequeño"
+source_hash: c6ada5bdfdeb
 ---
 
 Todo lo que un equipo pequeño necesita para llevar un grupo de Encounter en una sala de estar, un salón

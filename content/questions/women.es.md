@@ -14,7 +14,7 @@ standing:
   - label: strong majority
     claim: "Las cartas de Pablo nombran a mujeres con liderazgo: Febe, diaconisa de su iglesia (Romanos 16:1), Prisca, que con su esposo enseñó al predicador Apolos (Hechos 18:26; Romanos 16:3), y Junia, 'destacada entre los apóstoles' (Romanos 16:7), a quien la mayoría de los especialistas hoy lee como mujer."
   - label: debated
-    claim: "Si las palabras de Pablo en 1 Timoteo 2:11–14 ('no permito que la mujer enseñe ni que ejerza autoridad sobre el hombre') son una regla para toda iglesia en toda época, o una respuesta a una situación local en Éfeso."
+    claim: "Si las palabras de Pablo en 1 Timoteo 2:11–14 ('no permito que la mujer enseñe ni que asuma autoridad sobre el hombre') son una regla para toda iglesia en toda época, o una respuesta a una situación local en Éfeso."
   - label: our read
     claim: "El límite de Pablo en 1 Timoteo 2 respondía a un problema local en Éfeso, donde falsos maestros difundían sus ideas a través de ciertos hogares, y no es una prohibición universal de que las mujeres enseñen o dirijan."
 reading:
@@ -32,6 +32,7 @@ related:
   - { href: "/questions/us-and-them", label: "¿Dios divide a la gente entre nosotros y ellos?" }
   - { href: "/questions/church-hurt-me", label: "La iglesia me lastimó. ¿Por qué me acercaría otra vez?" }
 sessions: [9]
+source_hash: 7fd5f5e6cd88
 ---
 
 Quizá creciste en una iglesia donde las mujeres no podían hablar desde el frente. Quizá has oído
@@ -82,7 +83,7 @@ iglesia se reúne (1 Corintios 11:5).
 Luego está 1 Timoteo 2:
 
 > "Que la mujer aprenda en quietud, con toda sujeción. No le permito a la mujer enseñar ni
-> ejercer autoridad sobre el hombre; que esté en quietud. Porque Adán fue formado primero, y
+> asumir autoridad sobre el hombre; que esté en quietud. Porque Adán fue formado primero, y
 > después Eva" (1 Timoteo 2:11–13; traducción de trabajo).
 
 También está 1 Corintios 14:34–35, que dice que las mujeres guarden silencio en las iglesias. Los
@@ -102,7 +103,7 @@ Pablo dice claramente que dejó a Timoteo en Éfeso para detener a ciertas perso
 ideas falsas (1 Timoteo 1:3–7). En otra parte describe a falsos maestros que "se meten en las
 casas" y ganan influencia sobre las mujeres de ahí (2 Timoteo 3:6). En ese contexto, primero les
 dice a las mujeres que *aprendan*, algo sorprendente para su época, y que no tomen la enseñanza
-hasta haberlo hecho. El verbo que usa para "ejercer autoridad" no aparece en ninguna otra parte
+hasta haberlo hecho. El verbo que usa para "asumir autoridad" (en griego, *authentein*) no aparece en ninguna otra parte
 del Nuevo Testamento, y su significado exacto se discute. Según esta lectura, la mención de Adán
 y Eva es un ejemplo de ser engañado, no una regla sobre el orden de la creación, y las muchas
 colaboradoras de Pablo muestran lo que él normalmente esperaba.

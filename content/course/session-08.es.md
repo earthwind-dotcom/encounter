@@ -11,6 +11,7 @@ nextStep: "Una frase honesta al día."
 minutes: 30
 status: "published"
 source: "Session 08 — Why he was killed.md"
+source_hash: 71c36ff0e7fe
 ---
 
 <!-- participant -->

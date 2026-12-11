@@ -24,6 +24,7 @@ notebook:
     label: "Adónde la lleva el resto de la Biblia"
     hint: "Opcional. ¿Retoman este valor los profetas, Jesús o las cartas? Da los versículos."
     kind: long
+source_hash: f0b02d10cc5a
 ---
 
 ## La idea

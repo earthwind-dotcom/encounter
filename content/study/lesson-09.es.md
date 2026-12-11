@@ -23,6 +23,7 @@ notebook:
     label: "¿Qué cambia ahora que sabes esto?"
     hint: "Un párrafo corto: ¿cómo influye el trasfondo en lo que significaba el pasaje?"
     kind: long
+source_hash: c9ca7f202d98
 ---
 
 ## La idea

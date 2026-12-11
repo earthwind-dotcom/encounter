@@ -23,6 +23,7 @@ from:
     href: /facilitate/group-kit
   - label: "Sesión 13, notas para facilitar"
     href: /course/13
+source_hash: 89a95282be01
 ---
 
 ## Diez minutos como equipo

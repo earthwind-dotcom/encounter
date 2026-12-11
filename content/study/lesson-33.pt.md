@@ -24,6 +24,7 @@ notebook:
     label: "Como ela se encaixa no resto da Bíblia"
     hint: "Opcional. Ela cita ou ecoa o Antigo Testamento? O autor diz a mesma coisa em outro lugar?"
     kind: long
+source_hash: d25203698ad0
 ---
 
 ## A ideia

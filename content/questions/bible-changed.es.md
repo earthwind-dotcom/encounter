@@ -30,6 +30,7 @@ related:
   - { href: "/questions/gospels-written-later", label: "¿No se escribieron los Evangelios décadas después?" }
   - { href: "/course/1", label: "Sesión 1: ¿De dónde salieron estos documentos?" }
 sessions: [1]
+source_hash: 3786e56ba25d
 ---
 
 La idea va así: la Biblia se ha copiado a mano, traducido, vuelto a traducir y editado por la

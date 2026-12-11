@@ -30,6 +30,7 @@ related:
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }
   - { href: "/questions/unanswered-prayer", label: "¿Y si oro y no pasa nada?" }
 sessions: [12, 13]
+source_hash: 5e10e2493d1a
 ---
 
 "Espíritu Santo" puede sonar como la parte más extraña del cristianismo. A algunos les trae a la

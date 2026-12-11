@@ -11,6 +11,7 @@ nextStep: "Lleva esa primera impresión contigo durante la semana; fíjate si ca
 minutes: 20
 status: "published"
 source: "Session 01 — Where did these documents come from.md"
+source_hash: c6d01159fa1a
 ---
 
 <!-- participant -->

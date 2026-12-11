@@ -28,6 +28,7 @@ notebook:
     label: "Preguntas"
     hint: "Costumbres que no entiendes, huecos que deja la historia, sentimientos que nunca nombra. Marca con estrella las dos o tres que más importan."
     kind: long
+source_hash: 74069a92a886
 ---
 
 ## La idea

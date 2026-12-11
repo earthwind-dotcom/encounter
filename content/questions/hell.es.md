@@ -30,6 +30,7 @@ related:
   - { href: "/library/roots/aionios", label: "Roots: Eterno (aionios)" }
   - { href: "/library/reflections/life-age", label: "Reflexión: La vida de la era" }
 sessions: [7, 10]
+source_hash: ea29d2f26411
 ---
 
 Para mucha gente, aquí es donde el cristianismo los perdió. Quizá en tu infancia te dijeron que si

@@ -24,6 +24,7 @@ notebook:
     label: "Lo que hace en su libro"
     hint: "Opcional. ¿Cómo hace avanzar esta historia la historia más grande? ¿Qué faltaría sin ella?"
     kind: long
+source_hash: 01d03ffe690f
 ---
 
 ## La idea

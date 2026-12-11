@@ -61,7 +61,7 @@ describe('the pieces (content/leaders)', () => {
       expect(existsSync(path.join(DIR, es)), es).toBe(true);
       const a = matter(read(`content/leaders/${f}`)).data;
       const b = matter(read(`content/leaders/${es}`)).data;
-      expect(Object.keys(b).sort(), es).toEqual(Object.keys(a).sort());
+      expect(Object.keys(b).filter((k) => k !== 'source_hash').sort(), es).toEqual(Object.keys(a).sort());
       expect(b.try.href, es).toBe(a.try.href);
       expect(b.from.map((x: { href: string }) => x.href), es).toEqual(a.from.map((x: { href: string }) => x.href));
       expect(b.checklist.length, es).toBe(a.checklist.length);
@@ -81,7 +81,8 @@ describe('the pieces (content/leaders)', () => {
 
   it('adds no phone numbers and points disclosures to real help (/talk, or /safeguarding once it exists)', () => {
     const safe = existsSync(path.join(ROOT, 'src/app/safeguarding/page.tsx')) ? '/safeguarding' : '/talk';
-    for (const f of files) expect(read(`content/leaders/${f}`), f).not.toMatch(/\d{3,}/);
+    // source_hash (F240) is a translation's bookkeeping hash, not text a reader sees.
+    for (const f of files) expect(read(`content/leaders/${f}`).replace(/^source_hash: .*$/m, ''), f).not.toMatch(/\d{3,}/);
     for (const l of ['en', 'es'] as const) {
       const hurt = getFirstNight(l).find((p) => p.slug === 'when-it-hurts')!;
       expect(hurt.body, l).toContain(`](${safe})`);

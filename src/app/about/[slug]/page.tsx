@@ -11,6 +11,7 @@ import { ReviewerRegister } from '@/components/reviewer-register';
 import { marginLabels } from '@/lib/annotate';
 import { PHOTOS } from '@/lib/photos';
 import { seo } from '@/lib/seo';
+import { StaleNote } from '@/components/stale-note';
 
 export function generateStaticParams() {
   return getAboutPages().map((a) => ({ slug: a.slug }));
@@ -75,6 +76,7 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
           doc && (
             <article className="article rise" lang={doc.lang}>
               {doc.lang !== lang && <p className="xlate">{t('notTranslated', lang)}</p>}
+              {doc.stale && <StaleNote lang={lang} className="" />}
               <p className="eyebrow">{doc.md.eyebrow}</p>
               <h1>{doc.title}</h1>
               {doc.md.lede && <p className="lede">{doc.md.lede}</p>}

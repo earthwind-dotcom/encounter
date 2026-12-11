@@ -19,6 +19,7 @@ notebook:
     label: "Dónde se cruzan las dos listas, y dónde te falta más"
     hint: "¿Qué puntos están en las dos listas? ¿Cuáles entiendes menos?"
     kind: long
+source_hash: d18e86637621
 ---
 
 ## La idea

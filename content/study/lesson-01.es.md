@@ -18,6 +18,7 @@ notebook:
   - id: start-hope
     label: "¿Qué esperas entender?"
     kind: line
+source_hash: 12d082b20ccf
 ---
 
 ## La idea

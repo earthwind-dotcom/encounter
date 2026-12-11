@@ -20,6 +20,7 @@ import {
   WordFamilyMeta,
 } from './schemas.ts';
 import { MOVED } from './routes.ts';
+import { SOURCE_HASH_RE, sourceHash } from './source-hash.ts';
 
 /**
  * `npm run check:content` (F239): every content file in every language, without a database or a
@@ -30,6 +31,8 @@ import { MOVED } from './routes.ts';
  *   - links: every internal href in frontmatter, Markdown and Library HTML goes to a real page
  *   - sources: every bibliography key exists, every review names a registered reviewer and role
  *   - the house rules a translator can trip on: no em dashes, only the five confidence labels
+ *   - staleness (F240): a twin whose English changed since its `source_hash` was stamped is listed
+ *     as a warning, never a failure, so a translator can see what lags without blocking a PR
  * Pure (node:fs, gray-matter, zod), so the CLI and tests/check-content.test.ts share it.
  */
 
@@ -42,6 +45,10 @@ export interface Report {
   errors: Problem[];
   /** Not failures: unknown top-level keys, so a new field is visible without breaking a branch. */
   notes: Problem[];
+  /** Not failures: translations whose English changed since they were stamped, or never stamped. */
+  warnings: Problem[];
+  /** Every twin and whether it still matches its English (src/lib/source-hash.ts). */
+  twins: { file: string; en: string; state: 'current' | 'stale' | 'unstamped' }[];
   files: number;
 }
 
@@ -169,6 +176,8 @@ export function knownRoutes(root: string, params: Record<string, Set<string>>): 
 export function checkContent(root: string): Report {
   const errors: Problem[] = [];
   const notes: Problem[] = [];
+  const warnings: Problem[] = [];
+  const twins: Report['twins'] = [];
   const err = (file: string, message: string, line?: number) => errors.push({ file, line, message });
 
   // ---------- registers: bibliography and reviewers ----------
@@ -242,6 +251,7 @@ export function checkContent(root: string): Report {
     leaders: ['order', 'track', 'part', 'minutes'],
     about: ['n'],
   };
+  for (const d of docs.filter((x) => x.lang === 'en' && 'source_hash' in x.data)) err(d.file, 'source_hash: only a translation records the English it came from', lineOf(d.raw, 'source_hash'));
   for (const d of docs.filter((x) => x.lang !== 'en')) {
     const en = byKey.get(`${d.dir}/${d.slug}`);
     if (!en) {
@@ -249,6 +259,15 @@ export function checkContent(root: string): Report {
       continue;
     }
     const enFile = en.file;
+    // Staleness (F240): has the English changed since this translation was stamped?
+    const recorded = d.data.source_hash;
+    if (typeof recorded !== 'string' || !SOURCE_HASH_RE.test(recorded)) {
+      twins.push({ file: d.file, en: enFile, state: 'unstamped' });
+      warnings.push({ file: d.file, message: `has no source_hash: once it matches ${enFile}, run npm run i18n:stamp -- ${d.file}` });
+    } else if (recorded !== sourceHash(en.raw)) {
+      twins.push({ file: d.file, en: enFile, state: 'stale' });
+      warnings.push({ file: d.file, line: lineOf(d.raw, 'source_hash'), message: `stale: ${enFile} changed since this translation was stamped (git log -p ${enFile} shows what changed; update this file, then npm run i18n:stamp -- ${d.file})` });
+    } else twins.push({ file: d.file, en: enFile, state: 'current' });
     for (const k of TWIN_FIELDS[d.dir as MdDir]) {
       if (k === 'sessionsOptOut') {
         if (!!en.data[k] !== !!d.data[k]) err(d.file, `${k}: one of ${enFile} and this file has it and the other doesn't`, lineOf(d.raw, k));
@@ -370,7 +389,7 @@ export function checkContent(root: string): Report {
     }
   }
 
-  return { errors, notes, files: docs.length + lib.docs.length };
+  return { errors, notes, warnings, twins, files: docs.length + lib.docs.length };
 }
 
 export const formatProblem = (p: Problem) => `${p.file}${p.line ? `:${p.line}` : ''}  ${p.message}`;

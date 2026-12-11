@@ -24,6 +24,7 @@ notebook:
     label: "¿Qué cambia ahora que sabes esto?"
     hint: "Un párrafo corto: ¿qué verso suena distinto ahora?"
     kind: long
+source_hash: f525b9ab2d93
 ---
 
 ## La idea

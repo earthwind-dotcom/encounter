@@ -28,6 +28,7 @@ related:
   - { href: "/questions/did-jesus-claim-to-be-god", label: "¿De verdad Jesús afirmó alguna vez ser Dios?" }
   - { href: "/course/3", label: "Sesión 3: ¿Quién fue Jesús, como hecho histórico?" }
 sessions: [3]
+source_hash: 39c269023af9
 ---
 
 La objeción suele ir así: Jesús fue un maestro judío. Después, cristianos que vivían en un mundo

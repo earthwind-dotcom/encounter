@@ -24,6 +24,7 @@ from:
     href: /facilitate/group-kit
   - label: "Sesión 1, notas para facilitar"
     href: /course/1
+source_hash: 2e8110de3131
 ---
 
 ## Tu tarea no es saberlo todo

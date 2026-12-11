@@ -19,6 +19,7 @@ notebook:
     label: "Lo que muestra la lógica"
     hint: "¿Qué añade el razonamiento del pasaje que el esquema no mostraba?"
     kind: long
+source_hash: 50f6094b82c0
 ---
 
 ## La idea

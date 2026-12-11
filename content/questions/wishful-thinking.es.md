@@ -23,6 +23,7 @@ related:
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
   - { href: "/questions/resurrection", label: "¿De verdad resucitó Jesús?" }
 sessions: [11]
+source_hash: a6161f54a1db
 ---
 
 La versión de Freud es la famosa: somos pequeños y tenemos miedo, así que inventamos un gran padre en

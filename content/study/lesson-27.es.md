@@ -24,6 +24,7 @@ notebook:
     label: "Lo que dice del reino de Dios"
     hint: "Opcional. Muchas parábolas empiezan 'el reino de los cielos es como...'. ¿Cómo dice esta que es el reinado de Dios?"
     kind: long
+source_hash: dc31072e3ac0
 ---
 
 ## La idea

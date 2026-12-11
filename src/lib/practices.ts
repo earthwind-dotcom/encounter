@@ -62,6 +62,8 @@ export interface Practice {
   body: string;
   lang: Lang;
   translated: boolean;
+  /** True when this is a translation and its English changed after it was stamped (F240). */
+  stale: boolean;
   /** The review ledger (src/lib/reviews.ts). */
   reviews: Review[];
 }
@@ -69,7 +71,7 @@ export interface Practice {
 export const practiceKey = (slug: string) => `practice:${slug}`;
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): Practice {
-  const { data, content } = readContentFile(file, PracticeMeta);
+  const { data, content, stale } = readContentFile(file, PracticeMeta);
   return {
     slug,
     order: Number(data.order ?? 99),
@@ -83,6 +85,7 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Prac
     body: localizeHeadings(content.trim(), lang),
     lang,
     translated,
+    stale,
     reviews: parseReviews(data.reviews),
   };
 }

@@ -292,6 +292,8 @@ export interface Session {
   facilitator: string;
   /** False when the reader asked for another language and this is the English fallback. */
   translated: boolean;
+  /** True when this is a translation and its English changed after it was stamped (F240). */
+  stale: boolean;
   /** The review ledger (src/lib/reviews.ts); empty until a person has checked the session. */
   reviews: Review[];
 }
@@ -310,9 +312,9 @@ export interface LessonMedia {
 export const readingMinutes = (md: string) => Math.max(1, Math.round(md.replace(/<[^>]+>|[#>*_`\[\]-]/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 
 function readSession(file: string, translated: boolean): Session {
-  const { data, content } = readContentFile(file, SessionMeta);
+  const { data, content, stale } = readContentFile(file, SessionMeta);
   const [, participant = '', facilitator = ''] = content.split(/<!-- (?:participant|facilitator) -->/);
-  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'minutes' | 'reviews'>;
+  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'stale' | 'minutes' | 'reviews'>;
   return {
     ...meta,
     title: smartQuotes(String(meta.title ?? '')),
@@ -323,6 +325,7 @@ function readSession(file: string, translated: boolean): Session {
     facilitator: facilitator.trim(),
     minutes: Number(data.minutes) > 0 ? Number(data.minutes) : readingMinutes(participant) + 15,
     translated,
+    stale,
     reviews: parseReviews(data.reviews),
   };
 }
@@ -348,13 +351,13 @@ export const UNITS = {
   D: { en: 'Living It', es: 'Vivirlo', pt: 'Vivendo isso', q: { en: 'If I am in, what does a life look like?', es: 'Si me sumo, ¿cómo se ve una vida así?', pt: 'Se eu entrar, como é essa vida?' } },
 } as const;
 
-export function getFacilitatorDoc(name: string, lang: Lang = 'en'): { title: string; html: string; lang: Lang } | null {
+export function getFacilitatorDoc(name: string, lang: Lang = 'en'): { title: string; html: string; lang: Lang; stale: boolean } | null {
   const localized = path.join(CONTENT, 'course', `${name}.${lang}.md`);
   const f = lang !== 'en' && existsSync(localized) ? localized : path.join(CONTENT, 'course', `${name}.md`);
   if (!existsSync(f)) return null;
-  const { data, content } = readContentFile(f, CourseDocMeta);
+  const { data, content, stale } = readContentFile(f, CourseDocMeta);
   const used = f === localized ? lang : 'en';
-  return { title: String(data.title ?? name), html: renderMarkdown(content, used), lang: used };
+  return { title: String(data.title ?? name), html: renderMarkdown(content, used), lang: used, stale };
 }
 
 // ---------- hard questions ----------
@@ -379,12 +382,14 @@ export interface Question {
   sessionsOptOut?: string;
   lang: Lang;
   translated: boolean;
+  /** True when this is a translation and its English changed after it was stamped (F240). */
+  stale: boolean;
   /** Who has checked this answer (content/reviewers.json); empty until someone has. Replaces the old `reviewed: true` flag. */
   reviews: Review[];
 }
 
 function readQuestion(file: string, slug: string, lang: Lang, translated: boolean): Question {
-  const { data, content } = readContentFile(file, QuestionMeta);
+  const { data, content, stale } = readContentFile(file, QuestionMeta);
   return {
     slug,
     order: Number(data.order ?? 99),
@@ -399,6 +404,7 @@ function readQuestion(file: string, slug: string, lang: Lang, translated: boolea
     sessionsOptOut: data.sessionsOptOut ? String(data.sessionsOptOut) : undefined,
     lang,
     translated,
+    stale,
     reviews: parseReviews(data.reviews),
   };
 }
@@ -443,18 +449,18 @@ export interface AboutPage {
 
 type AboutMd = NonNullable<AboutPage['md']>;
 const readAboutMd = (file: string) => {
-  const { data, content } = readContentFile(file, AboutMeta);
-  return { data, md: { eyebrow: String(data.eyebrow ?? ''), lede: String(data.lede ?? ''), body: content.trim(), revised: String(data.revised ?? '') } as AboutMd };
+  const { data, content, stale } = readContentFile(file, AboutMeta);
+  return { data, stale, md: { eyebrow: String(data.eyebrow ?? ''), lede: String(data.lede ?? ''), body: content.trim(), revised: String(data.revised ?? '') } as AboutMd };
 };
 
 /** An About page's Markdown in the reader's language (<slug>.<lang>.md), English otherwise. */
-export function getAboutMd(slug: string, lang: Lang): { title: string; md: AboutMd; lang: Lang } | null {
+export function getAboutMd(slug: string, lang: Lang): { title: string; md: AboutMd; lang: Lang; stale: boolean } | null {
   const dir = path.join(CONTENT, 'about');
   const localized = path.join(dir, `${slug}.${lang}.md`);
   const f = lang !== 'en' && existsSync(localized) ? localized : path.join(dir, `${slug}.md`);
   if (!existsSync(f)) return null;
-  const { data, md } = readAboutMd(f);
-  return { title: String(data.title), md, lang: f === localized ? lang : 'en' };
+  const { data, md, stale } = readAboutMd(f);
+  return { title: String(data.title), md, lang: f === localized ? lang : 'en', stale };
 }
 
 export const getAboutPages = cache((): AboutPage[] => {

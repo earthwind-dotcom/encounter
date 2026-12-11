@@ -29,6 +29,7 @@ related:
   - { href: "/course/5", label: "Sesión 5: Su mensaje real, el reino de Dios" }
   - { href: "/course/10", label: "Sesión 10: Lo que su muerte quería decir" }
 sessions: [5, 10]
+source_hash: 139c43f2dd89
 ---
 
 Pregúntale a casi cualquiera de qué se trata el cristianismo y oirás alguna versión de esto: sé

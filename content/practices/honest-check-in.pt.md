@@ -13,6 +13,7 @@ sources:
 related:
   - { href: "/questions/church-hurt-me", label: "A igreja me machucou. Por que eu chegaria perto disso de novo?" }
   - { href: "/course/13", label: "Sessão 13: A igreja, para quê, com esse histórico?" }
+source_hash: 645ffe61e50e
 ---
 
 ## What it is

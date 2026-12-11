@@ -30,6 +30,7 @@ related:
   - { href: "/library/provenance/rapture", label: "Provenance: De dónde salió el rapto" }
   - { href: "/questions/hell", label: "¿Mandará Dios a la gente al infierno por no creer?" }
 sessions: [9]
+source_hash: c62ae6eca135
 ---
 
 La imagen que casi todos traemos es más o menos esta: cuando mueres, tu alma sale de tu cuerpo y

@@ -29,6 +29,7 @@ related:
   - { href: "/questions/church-hurt-me", label: "La iglesia me lastimó. ¿Por qué me acercaría otra vez?" }
   - { href: "/questions/hell", label: "¿Mandará Dios a la gente al infierno por no creer?" }
 sessions: [7]
+source_hash: f10effa66256
 ---
 
 Quizá has visto a cristianos trazar líneas duras: salvos y perdidos, limpios y sucios, los

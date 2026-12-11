@@ -24,6 +24,7 @@ notebook:
     label: "O que ela faz no seu livro"
     hint: "Opcional. Como esta história faz a história maior avançar? O que faltaria sem ela?"
     kind: long
+source_hash: 01d03ffe690f
 ---
 
 ## A ideia

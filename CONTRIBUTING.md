@@ -71,6 +71,11 @@ Spanish lives beside the English: `content/questions/<slug>.es.md`, `content/cou
 English inside the brackets (`*[consensus: ...]*`, `*[my read]*`) so they render as translated
 badges, and don't let a label wrap across a line break. Change an English file, change its Spanish
 file in the same PR; `npm test` fails if a Spanish session loses a label or changes status.
+Each translation records the English it was translated from in `source_hash:`. When you bring a
+translation up to date with its English, stamp it: `npm run i18n:stamp -- content/questions/hell.es.md`
+(a new translation too). If an English page changes and its translation doesn't, `npm run check:content`
+lists the translation as behind its English (a warning, not a failure) and readers of that translation
+see a quiet note linking to the English. Only stamp a file you've checked against its English.
 Interface strings are in `src/lib/i18n.ts` or a `COPY` object at the top of the page.
 
 ## Adding a database change

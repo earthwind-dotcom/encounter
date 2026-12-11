@@ -10,6 +10,7 @@ nextStep: "Trae una duda a la mesa la próxima semana."
 minutes: 20
 status: "published"
 source: "Session 11 — Can you follow him and still doubt.md"
+source_hash: 3cf60b07cee0
 ---
 
 <!-- participant -->

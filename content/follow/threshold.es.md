@@ -10,6 +10,7 @@ prompt:
   label: "¿Qué querrías preguntar antes de dar un paso así?"
   hint: "Sobre el bautismo, una iglesia o cualquier cosa de esta página. Solo tú puedes verlo. Llévalo a una conversación, si y cuando quieras tenerla."
   placeholder: "Antes de decidir nada, querría saber…"
+source_hash: 8ce288465cfc
 ---
 
 ## Para quién es esto

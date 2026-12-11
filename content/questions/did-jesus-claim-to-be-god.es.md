@@ -32,6 +32,7 @@ related:
   - { href: "/questions/resurrection", label: "¿De verdad resucitó Jesús?" }
   - { href: "/course/3", label: "Sesión 3: ¿Quién fue Jesús, como hecho histórico?" }
 sessions: [3, 9]
+source_hash: d0f7ce86f5bd
 ---
 
 Seguro lo has oído de las dos formas. Un amigo dice que Jesús afirmó claramente ser Dios, así que

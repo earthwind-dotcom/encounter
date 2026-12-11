@@ -27,6 +27,7 @@ related:
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
   - { href: "/questions/angry-at-god", label: "¿Puedo estar enojado con Dios?" }
 sessions: [12]
+source_hash: bcca39b8df08
 ---
 
 Quizá oraste para que alguien sanara, y no sanó. Quizá llevas años orando para que una cosa

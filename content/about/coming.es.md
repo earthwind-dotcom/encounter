@@ -5,6 +5,7 @@ ref: "todavía no"
 eyebrow: "Acerca de 04 · Todavía no"
 lede: "El trabajo planeado, descrito con honestidad, para que nada aquí tenga que fingir que está más avanzado de lo que está."
 revised: "28 de septiembre de 2026"
+source_hash: 1136f8683946
 ---
 
 ## Un segundo lector para todo

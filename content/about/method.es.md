@@ -5,6 +5,7 @@ ref: "método y fuentes"
 eyebrow: "Acerca de 02 · Método y fuentes"
 lede: "Todo lo que se publica aquí descansa sobre una hoja de trabajo que llevó mucho más tiempo que la pieza misma."
 revised: "28 de septiembre de 2026"
+source_hash: 10d1d9d655fa
 ---
 
 ## La secuencia

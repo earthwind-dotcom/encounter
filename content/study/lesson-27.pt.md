@@ -24,6 +24,7 @@ notebook:
     label: "O que ela diz sobre o reino de Deus"
     hint: "Opcional. Muitas parábolas começam 'o reino dos céus é como...'. Como esta diz que é o reinado de Deus?"
     kind: long
+source_hash: dc31072e3ac0
 ---
 
 ## A ideia

@@ -5,6 +5,7 @@ ref: "la premisa"
 eyebrow: "Acerca de 01 · La premisa"
 lede: "Para qué sirve, qué intenta no ser, y en qué trabajo se apoya."
 revised: "28 de septiembre de 2026"
+source_hash: d88acde6bc16
 ---
 
 ## La premisa

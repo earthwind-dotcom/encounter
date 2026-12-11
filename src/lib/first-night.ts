@@ -31,11 +31,13 @@ export interface LeaderPiece {
   body: string;
   lang: Lang;
   translated: boolean;
+  /** True when this is a translation and its English changed after it was stamped (F240). */
+  stale: boolean;
 }
 
 /** Frontmatter is checked against LeaderMeta (src/lib/schemas.ts); a bad field fails the build. */
 function read(file: string, slug: string, lang: Lang, translated: boolean): LeaderPiece {
-  const { data, content } = readContentFile(file, LeaderMeta);
+  const { data, content, stale } = readContentFile(file, LeaderMeta);
   return {
     slug,
     track: data.track,
@@ -51,6 +53,7 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Lead
     body: content.trim(),
     lang,
     translated,
+    stale,
   };
 }
 
