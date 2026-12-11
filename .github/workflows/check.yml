@@ -32,13 +32,14 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Phone layout (no page wider than 320 or 390px), the group join link, the a11y sweep, actions settle and 404s render on the server, then the lesson reader end to end
+      - name: Phone layout (no page wider than 320 or 390px), the group join link, the a11y sweep, actions settle and 404s render on the server, the lesson reader end to end, finishing well and the first-night leader track
         env:
           PGLITE_DIR: ${{ runner.temp }}/pglite
           # check:join signs this address up as the admin who starts a group, and its QR codes
           # must point at this server.
-          # check:a11y signs this second address up to sweep the admin-only measures desk.
-          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test
+          # check:a11y signs this second address up to sweep the admin-only measures desk, and
+          # check:first-night this third one to open the facilitator desk and the leader track.
+          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test
           SITE_URL: http://localhost:3417
         run: |
           npx playwright install --with-deps chromium
@@ -56,6 +57,15 @@ jobs:
           # notes dock/save/reload/fold, the phone bar and sheets, the text in the first phone screen,
           # Mark done advancing, and axe on the reader in EN/ES, light/dark, 390/1280.
           SHOTS_DIR="$RUNNER_TEMP/e2e-reader" BASE=http://localhost:3417 npm run e2e:reader || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # Finishing well (scripts/check-finish.mts): the phone bar walks Session 13 to Finish, the done
+          # state (no scale under reduced motion), /course/complete reads back the first impression, and
+          # its three doors open the offer page in the reader's language (/es, /pt); the last study
+          # lesson lands on /study/complete. EN/ES/PT.
+          BASE=http://localhost:3417 npm run check:finish || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # Before your first night (scripts/check-first-night.mts): the leader track and every piece
+          # from the desk and the kit, EN/ES/PT, light/dark, 320-1280 with no sideways scroll, axe AA,
+          # "I've done this" moves the path on, a learner is turned away, the summary prints on one page.
+          BASE=http://localhost:3417 npm run check:first-night || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
 
   # Production is Postgres on Railway; everything else runs on PGlite. This job runs every test file
   # that opens a database (createTestDb) against a real Postgres 16 through the production driver

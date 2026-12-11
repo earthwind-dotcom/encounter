@@ -2,8 +2,9 @@
  * Finishing well (PR 20): the phone bar walks the lesson ("Next step") until the last step, then
  * reads "Finish"; completing Session 13 shows a short done state and lands on /course/complete;
  * under reduced motion the done state shows with no scale; Session 1's first impression is read
- * back on Session 13; the three doors open #yes, #not-yet and #no on the offer page; the last
- * study lesson lands on /study/complete. English, Spanish and Portuguese.
+ * back on Session 13; the three doors open #yes, #not-yet and #no on the offer page in the reader's
+ * language (/course/pathway/offer in English, /es/... and /pt/... since the language URLs of #96);
+ * the last study lesson lands on /study/complete. English, Spanish and Portuguese.
  *
  *   PGLITE_DIR=<tmp dir> npx next dev -p 3571 &   then   BASE=http://localhost:3571 npm run check:finish
  *
@@ -17,6 +18,9 @@ if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`c
 const SHOTS = process.env.SHOTS;
 const LANGS = ['en', 'es', 'pt'] as const;
 type L = (typeof LANGS)[number];
+// The offer page has a Spanish and a Portuguese address (src/lib/lang-url.ts); /course/complete does not.
+const OFFER = (lang: L) => `${lang === 'en' ? '' : `/${lang}`}/course/pathway/offer`;
+const HTML_LANG: Record<L, string> = { en: 'en', es: 'es', pt: 'pt' };
 
 const failures: string[] = [];
 const expect = (ok: boolean, what: string) => void (ok || failures.push(what));
@@ -103,7 +107,7 @@ for (const lang of LANGS) {
   expect(body.includes(FINISH.changedLabel[lang]), `${lang}: /course/complete has no "Has anything changed?"`);
   expect(body.includes(impression), `${lang}: /course/complete doesn't show the first impression`);
   for (const id of ['yes', 'not-yet', 'no'] as const) {
-    expect((await page.locator(`a[data-door="${id}"][href="/course/pathway/offer#${id}"]`).count()) === 1, `${lang}: door ${id} missing`);
+    expect((await page.locator(`a[data-door="${id}"][href="${OFFER(lang)}#${id}"]`).count()) === 1, `${lang}: door ${id} missing (no link to ${OFFER(lang)}#${id})`);
     expect(body.includes(DOORS[id].label[lang]), `${lang}: door ${id} label missing`);
   }
   const reflect = page.locator('[data-reflection="course:changed"]');
@@ -116,7 +120,9 @@ for (const lang of LANGS) {
   expect(overflow <= 0, `${lang}: /course/complete scrolls sideways by ${overflow}px at 390`);
 
   await page.locator('a[data-door="not-yet"]').click();
-  await page.waitForURL((u) => u.pathname === '/course/pathway/offer' && u.hash === '#not-yet', { timeout: 30_000 }).catch(() => failures.push(`${lang}: Not yet door didn't open #not-yet`));
+  await page.waitForURL((u) => u.pathname === OFFER(lang) && u.hash === '#not-yet', { timeout: 30_000 }).catch(() => failures.push(`${lang}: Not yet door didn't open ${OFFER(lang)}#not-yet (at ${page.url()})`));
+  const htmlLang = (await page.locator('html').getAttribute('lang')) ?? '';
+  expect(htmlLang.startsWith(HTML_LANG[lang]), `${lang}: the offer page is not in the reader's language (html lang="${htmlLang}")`);
   for (const id of ['yes', 'not-yet', 'no']) expect((await page.locator(`section#${id}`).count()) === 1, `${lang}: offer page has no #${id}`);
   await ctx.close();
 }

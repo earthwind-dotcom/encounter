@@ -97,7 +97,13 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, storageState: leader });
   const page = await ctx.newPage();
   await page.goto(`${BASE}/facilitate`);
-  expect(new URL(page.url()).pathname === '/facilitate', `the leader account can't open the desk (is ADMIN_EMAILS=${LEADER} set?)`);
+  // Without the desk every later step fails too (each page redirects the leader home, which for a
+  // Spanish or Portuguese cookie is /es or /pt, and "prints" the home page): stop here with the cause.
+  if (new URL(page.url()).pathname !== '/facilitate') {
+    await browser.close();
+    console.error(`Before your first night check failed: the leader account can't open the desk (at ${page.url()}). Start the server with ADMIN_EMAILS including ${LEADER}.`);
+    process.exit(1);
+  }
   expect((await page.locator(`a[data-first-night][href="${TRACK}"]`).count()) === 1, '/facilitate: no link to the track');
   await page.goto(`${BASE}/facilitate/group-kit`);
   expect((await page.locator(`a[data-first-night][href="${TRACK}"]`).count()) === 1, '/facilitate/group-kit: no link to the track');

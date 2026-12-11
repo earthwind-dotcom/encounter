@@ -70,7 +70,9 @@ try {
   if (!known) {
     await leader.goto(`${BASE}/signup?next=/facilitate/groups`);
     await signUp(leader, 'Joan Leader-Surname', LEADER);
-    await leader.waitForURL((u) => u.pathname === '/facilitate/groups');
+    await leader.waitForURL((u) => u.pathname === '/facilitate/groups').catch(() => {
+      throw new Error(`check:join: the leader did not reach /facilitate/groups (at ${leader.url()}). Start the server with ADMIN_EMAILS including ${LEADER}.`);
+    });
   }
   await leader.waitForLoadState('networkidle');
   const groupName = `Tuesday table ${Date.now().toString(36)}`;
@@ -89,7 +91,13 @@ try {
   // 2. Its QR codes decode to the join link, on the groups page and on the table card.
   const origin = new URL(BASE).origin;
   const link = `${process.env.SITE_URL ?? origin}/join/${code}`;
-  check((await readQr(section.locator('svg.qr-code'))) === link, `the groups page QR code reads ${link}`);
+  const read = await readQr(section.locator('svg.qr-code'));
+  // The server builds the link from its own SITE_URL (src/lib/site.ts), which defaults to
+  // localhost:3000: a QR code that reads the right code on another origin means the server was
+  // started without SITE_URL=${BASE}, not that the page is broken. Say so instead of a bare failure.
+  if (read && read !== link && read.endsWith(`/join/${code}`))
+    throw new Error(`check:join: the QR code reads ${read}, not ${link}. Start the server with SITE_URL=${origin} (and run the check with the same SITE_URL).`);
+  check(read === link, `the groups page QR code reads ${link}`);
   await section.getByRole('link', { name: 'Print table card' }).click();
   await leader.waitForURL(/\/card$/);
   const card = leader.locator('.table-card').first();
