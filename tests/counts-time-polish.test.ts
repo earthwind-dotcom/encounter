@@ -61,7 +61,7 @@ describe('counts come from the content (F56, F59, F103)', () => {
   });
 
   it('the sign-up list names both courses', () => {
-    expect(read('src/app/signup/page.tsx')).toMatch(/Both courses: \{sessions\} sessions and \{lessons\} lessons/);
+    expect(read('src/app/[lang]/signup/page.tsx')).toMatch(/Both courses: \{sessions\} sessions and \{lessons\} lessons/);
   });
 });
 
@@ -88,7 +88,7 @@ describe('one honest session time (F53, F61, F143)', () => {
   });
 
   it('no session time anywhere is a bare "min read" or "half an hour"', () => {
-    for (const f of ['src/app/course/page.tsx', 'src/app/course/[n]/page.tsx', 'src/components/home/member-home.tsx']) {
+    for (const f of ['src/app/[lang]/course/page.tsx', 'src/app/[lang]/course/[n]/page.tsx', 'src/components/home/member-home.tsx']) {
       const src = read(f);
       expect(src, f).not.toMatch(/min read'|half an hour|media hora|meia hora/);
       expect(src, f).toMatch(/sessionTime\(/);
@@ -102,7 +102,7 @@ describe('one honest session time (F53, F61, F143)', () => {
       }
     }
     expect(getLessons('en').find((l) => l.n === 8)!.doTime).toBe('45 min on your passage, or 2 hours for the long version');
-    expect(read('src/app/study/page.tsx')).not.toMatch(/'to do'|para hacerla/);
+    expect(read('src/app/[lang]/study/page.tsx')).not.toMatch(/'to do'|para hacerla/);
   });
 });
 

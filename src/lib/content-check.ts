@@ -152,7 +152,10 @@ export function knownRoutes(root: string, params: Record<string, Set<string>>): 
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       if (e.isDirectory()) {
         if (e.name.startsWith('_') || e.name.startsWith('(') || e.name === 'api') continue;
-        walk(path.join(dir, e.name), [...segs, e.name]);
+        // Pages live under [lang] (the proxy's internal language segment, not part of any
+        // address); signed-in/ holds the cached pages' twins (src/lib/public-cache.ts).
+        if (e.name === '[lang]') walk(path.join(dir, e.name), segs);
+        else if (e.name !== 'signed-in' || segs.length > 0) walk(path.join(dir, e.name), [...segs, e.name]);
       } else if (/^(page|route)\.tsx?$/.test(e.name)) patterns.push(segs);
     }
   };

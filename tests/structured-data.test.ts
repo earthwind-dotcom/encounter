@@ -211,7 +211,7 @@ describe('structured data shapes', () => {
 });
 
 describe('pages print their JSON-LD and byline', () => {
-  const src = (p: string) => readFileSync(path.resolve(__dirname, '../src/app', p), 'utf8');
+  const src = (p: string) => readFileSync(path.resolve(__dirname, '../src/app/[lang]', p), 'utf8');
   it.each([
     ['page.tsx', /organizationLd\(\).*websiteLd\(lang\)/],
     ['course/page.tsx', /courseLd\(/],

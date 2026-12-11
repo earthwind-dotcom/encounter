@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { MISSING_HEADER, MISSING_PATH, missingKind } from '@/lib/not-found-route';
 import { LANG_HEADER, isBot, isLocalizable, preferredPrefix, splitLang } from '@/lib/lang-url';
-import { LANG_COOKIE } from '@/lib/i18n';
+import { LANG_COOKIE, langFrom } from '@/lib/i18n';
+import { CDN_CACHE_CONTROL, PUBLIC_CACHE_CONTROL, SESSION_COOKIE_NAME, internalPath, isPagePath, isStaticPublic, isTwinAddress } from '@/lib/public-cache';
 
 /**
  * One public address. Once SITE_URL names the custom domain (encounter.understaffed.tech), anyone
@@ -20,6 +21,11 @@ import { LANG_COOKIE } from '@/lib/i18n';
  * it), except that a person whose saved language is Spanish or Portuguese is sent to their edition
  * once, on a full page load. Crawlers and link previews never are. /en/... folds into the bare URL,
  * and a prefix on a page that has no language editions (/es/you) is dropped.
+ *
+ * Every page lives under src/app/[lang]/ (F205, src/lib/public-cache.ts), so each page request is
+ * finally rewritten onto that tree: /<lang><path>, with the URL's language on a public page and
+ * the saved one on a private page. A public content page is prerendered and cached for visitors;
+ * a request carrying the session cookie goes to its signed-in twin, rendered per request.
  */
 export async function proxy(request: NextRequest) {
   const site = process.env.SITE_URL;
@@ -69,25 +75,48 @@ export async function proxy(request: NextRequest) {
   if (prefixed) headers.set(LANG_HEADER, lang);
   else if (isLocalizable(path)) headers.set(LANG_HEADER, 'en');
 
-  if (isDocument) {
-    let kind = null;
+  // Not a page (route handlers, files): as before.
+  if (!isPagePath(path)) {
+    if (prefixed) {
+      const url = request.nextUrl.clone();
+      url.pathname = path;
+      return NextResponse.rewrite(url, { request: { headers } });
+    }
+    return NextResponse.next({ request: { headers } });
+  }
+
+  // The page's language: the URL's on a public page, else the reader's saved choice.
+  const pageLang = prefixed || isLocalizable(path) ? lang : langFrom(request.cookies.get(LANG_COOKIE)?.value, request.headers.get('accept-language'));
+
+  // The signed-in twins have no address of their own.
+  let kind: Awaited<ReturnType<typeof missingKind>> = isTwinAddress(path) ? 'page' : null;
+  if (isDocument && !kind) {
     try {
       kind = await missingKind(path, request.headers);
     } catch (e) {
       // Never let the check take a page down: the page's own notFound() still answers.
       console.error('proxy 404 check failed', e);
     }
-    if (kind) {
-      headers.set(MISSING_HEADER, kind);
-      return NextResponse.rewrite(new URL(MISSING_PATH, request.url), { request: { headers } });
-    }
   }
-  if (prefixed) {
-    const url = request.nextUrl.clone();
-    url.pathname = path;
-    return NextResponse.rewrite(url, { request: { headers } });
+  const url = request.nextUrl.clone();
+  const signedIn = request.cookies.has(SESSION_COOKIE_NAME);
+  if (kind) {
+    headers.set(MISSING_HEADER, kind);
+    headers.set(LANG_HEADER, pageLang);
+    url.pathname = `/${pageLang}${MISSING_PATH}`;
+  } else {
+    url.pathname = internalPath(pageLang, path, signedIn);
   }
-  return NextResponse.next({ request: { headers } });
+  const res = NextResponse.rewrite(url, { request: { headers } });
+  // A cached public page, to a visitor: the CDN may keep it (CDN_CACHE_CONTROL), a browser must
+  // ask again each time (an ETag makes that a 304), so signing in never shows a stored signed-out
+  // copy. Next keeps a Cache-Control set here; signed-in twins and private pages keep Next's own
+  // `private, no-store`.
+  if (!kind && isGet && !signedIn && isStaticPublic(path)) {
+    res.headers.set('Cache-Control', PUBLIC_CACHE_CONTROL);
+    res.headers.set('CDN-Cache-Control', CDN_CACHE_CONTROL);
+  }
+  return res;
 }
 
 export const config = {

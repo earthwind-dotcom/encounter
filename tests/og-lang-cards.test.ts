@@ -63,13 +63,13 @@ describe('card addresses per language', () => {
   });
 
   const PAGES: [string, string, Record<string, string>, string][] = [
-    ['home', '@/app/page', {}, 'home'],
-    ['course/[n]', '@/app/course/[n]/page', { n: '1' }, 'course/1'],
-    ['study/[n]', '@/app/study/[n]/page', { n: '1' }, 'study/1'],
-    ['questions/[slug]', '@/app/questions/[slug]/page', { slug: getQuestions('en')[0].slug }, `questions/${getQuestions('en')[0].slug}`],
-    ['practices/[slug]', '@/app/practices/[slug]/page', { slug: getPractices('en')[0].slug }, `practices/${getPractices('en')[0].slug}`],
-    ['questions hub', '@/app/questions/page', {}, 'home'],
-    ['library', '@/app/library/page', {}, 'home'],
+    ['home', '@/app/[lang]/page', {}, 'home'],
+    ['course/[n]', '@/app/[lang]/course/[n]/page', { n: '1' }, 'course/1'],
+    ['study/[n]', '@/app/[lang]/study/[n]/page', { n: '1' }, 'study/1'],
+    ['questions/[slug]', '@/app/[lang]/questions/[slug]/page', { slug: getQuestions('en')[0].slug }, `questions/${getQuestions('en')[0].slug}`],
+    ['practices/[slug]', '@/app/[lang]/practices/[slug]/page', { slug: getPractices('en')[0].slug }, `practices/${getPractices('en')[0].slug}`],
+    ['questions hub', '@/app/[lang]/questions/page', {}, 'home'],
+    ['library', '@/app/[lang]/library/page', {}, 'home'],
   ];
   for (const [name, mod, params, card] of PAGES) {
     it(`${name}: the /es and /pt editions carry their own card, English keeps the English one`, async () => {
@@ -84,7 +84,7 @@ describe('card addresses per language', () => {
   }
 
   it('the layout default (pages without seo()) is the home card in the reader language', async () => {
-    const { generateMetadata } = await import('@/app/layout');
+    const { generateMetadata } = await import('@/app/[lang]/layout');
     for (const l of LANGS) {
       lang.current = l;
       const m = await generateMetadata();

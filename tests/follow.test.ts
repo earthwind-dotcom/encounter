@@ -102,7 +102,7 @@ describe('the words on the follow pages', () => {
   it('never counts or records a yes (ROADMAP P3)', () => {
     const all = JSON.stringify([FOLLOW, RHYTHM, PIECE]);
     expect(all).not.toMatch(/\d+ (people|personas|pessoas)|decisions? (made|today)|decisiones|decisões/i);
-    for (const f of ['src/app/follow/page.tsx', 'src/app/follow/rhythm/page.tsx', 'src/app/follow/threshold/page.tsx', 'src/lib/follow.ts']) {
+    for (const f of ['src/app/[lang]/follow/page.tsx', 'src/app/[lang]/follow/rhythm/page.tsx', 'src/app/[lang]/follow/threshold/page.tsx', 'src/lib/follow.ts']) {
       const src = read(f);
       expect(src, f).not.toMatch(/journey|setStage|saveStage|INSERT|UPDATE/);
     }
@@ -139,12 +139,12 @@ describe('Rhythm is built from what exists (F40)', () => {
 
 describe('someone who said yes can reach /follow (F170)', () => {
   it('from the offer’s Yes answer, the stage panel, the finish pages and the end of Session 13', () => {
-    for (const f of ['src/components/offer-answers.tsx', 'src/components/stage-picker.tsx', 'src/components/finish-page.tsx', 'src/app/course/[n]/page.tsx']) {
+    for (const f of ['src/components/offer-answers.tsx', 'src/components/stage-picker.tsx', 'src/components/finish-page.tsx', 'src/app/[lang]/course/[n]/page.tsx']) {
       expect(read(f), f).toMatch(/href=\{(lhref\(lang, )?FOLLOW_HREF\)?\}/);
     }
   });
   it('makes Rhythm the first way on from Session 13 and from the finished home', () => {
-    const s13 = read('src/app/course/[n]/page.tsx');
+    const s13 = read('src/app/[lang]/course/[n]/page.tsx');
     expect(s13.indexOf('href: RHYTHM_HREF')).toBeLessThan(s13.indexOf("href: '/study'"));
     const home = read('src/components/home/member-home.tsx');
     expect(home.indexOf('href={lhref(lang, RHYTHM_HREF)}')).toBeGreaterThan(-1);
@@ -156,18 +156,18 @@ describe('someone who said yes can reach /follow (F170)', () => {
     expect(footer).toContain('[FOLLOW_HREF, pick(FOLLOW.name, lang)]');
     const header = read('src/components/site-header.tsx');
     for (const h of ['OFFER_HREF', 'FOLLOW_HREF', 'RHYTHM_HREF', 'THRESHOLD_HREF']) expect(header).toContain(`href: ${h}`);
-    for (const f of ['src/app/page.tsx', 'src/app/you/page.tsx', 'src/app/talk/page.tsx', 'src/app/course/[n]/page.tsx', 'src/components/stage-picker.tsx']) {
+    for (const f of ['src/app/[lang]/page.tsx', 'src/app/[lang]/you/page.tsx', 'src/app/[lang]/talk/page.tsx', 'src/app/[lang]/course/[n]/page.tsx', 'src/components/stage-picker.tsx']) {
       expect(read(f), f).not.toContain('href="/course/pathway/offer"');
     }
     expect(OFFER_HREF).toBe('/course/pathway/offer');
-    expect(read('src/app/course/pathway/[slug]/page.tsx')).toContain("parent={{ href: '/', label: t('navHome', lang) }}");
+    expect(read('src/app/[lang]/course/pathway/[slug]/page.tsx')).toContain("parent={{ href: '/', label: t('navHome', lang) }}");
   });
 });
 
 describe('the group pathway pages PR #58 links to', () => {
   it('keeps /facilitate/pathway/stage2 and stage3, and points them at the learner versions', () => {
     expect(GROUP_PATHWAY_SLUGS).toEqual(expect.arrayContaining(['stage2', 'stage3']));
-    const page = read('src/app/facilitate/pathway/[slug]/page.tsx');
+    const page = read('src/app/[lang]/facilitate/pathway/[slug]/page.tsx');
     expect(page).toMatch(/stage2: \{ href: RHYTHM_HREF/);
     expect(page).toMatch(/stage3: \{ href: THRESHOLD_HREF/);
   });
@@ -247,7 +247,7 @@ describe('the first weeks (F41 F35)', () => {
   it('is public, in the sitemap, listed on /follow, and keeps its notes in the notebook', () => {
     const map = read('src/app/sitemap.ts');
     expect(map).toContain('getFirstWeeks');
-    expect(read('src/app/follow/page.tsx')).toContain('id="first-weeks"');
+    expect(read('src/app/[lang]/follow/page.tsx')).toContain('id="first-weeks"');
     for (const s of SLUGS) {
       expect(gateFor(firstWeeksHref(s)), s).toBeNull();
       const d = describeItem(pieceKey(s), 'en');

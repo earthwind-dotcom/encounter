@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
+import { useBarePath } from '@/components/lang-context';
 import { countBeacon } from '@/app/measure-actions';
 
 /**
@@ -27,7 +27,8 @@ function send(e: string, i: string) {
 
 /** Counts one page view per navigation, by path only. Mounted once, in the root layout. */
 export function PageViewBeacon() {
-  const path = usePathname();
+  // The bare route (/questions/x for every language), never the internal /en/... address.
+  const path = useBarePath();
   useEffect(() => {
     if (path) send('page_view', path);
   }, [path]);

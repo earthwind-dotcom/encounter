@@ -141,7 +141,7 @@ describe('pages use these, not inline SQL', () => {
   const read = (f: string) => readFileSync(path.resolve(__dirname, '..', f), 'utf8');
   it('member home, the desk and the You page', () => {
     expect(read('src/components/home/member-home.tsx')).not.toMatch(/db\.query/);
-    expect(read('src/app/facilitate/page.tsx')).not.toMatch(/FROM users|journey_stage|LIMIT 200/);
-    expect(read('src/app/you/page.tsx')).not.toMatch(/journey_stage/);
+    expect(read('src/app/[lang]/facilitate/page.tsx')).not.toMatch(/FROM users|journey_stage|LIMIT 200/);
+    expect(read('src/app/[lang]/you/page.tsx')).not.toMatch(/journey_stage/);
   });
 });

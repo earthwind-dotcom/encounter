@@ -5,7 +5,7 @@ import { isItemKey } from '@/lib/courses';
 import { clearStage, saveStage } from '@/lib/journey';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { revalidatePath } from 'next/cache';
+import { refresh, revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { getDb } from '@/lib/db';
 import {
@@ -93,7 +93,9 @@ export async function setLanguage(lang: string) {
   (await cookies()).set(LANG_COOKIE, lang, LANG_COOKIE_OPTIONS);
   const user = await getCurrentUser();
   if (user) await (await getDb()).query('UPDATE users SET lang = $1 WHERE id = $2', [lang, user.id]);
-  revalidatePath('/', 'layout');
+  // Refresh this reader's screens only: revalidatePath('/', 'layout') would also throw away every
+  // cached public page (src/lib/public-cache.ts) each time anyone changed language.
+  refresh();
 }
 
 // ---------- accounts ----------
@@ -165,7 +167,8 @@ export async function updateName(form: FormData) {
   if (!user) redirect('/signin?next=/account');
   const name = String(form.get('name') ?? '').trim().replace(/\s+/g, ' ').slice(0, 80);
   if (name) await (await getDb()).query('UPDATE users SET name = $1 WHERE id = $2', [name, user.id]);
-  revalidatePath('/', 'layout');
+  // The header shows the name: refresh this reader's screens, not the cached public pages.
+  refresh();
   redirect('/account?saved=name');
 }
 

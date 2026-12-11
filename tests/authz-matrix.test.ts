@@ -40,7 +40,7 @@ vi.mock('next/navigation', async (orig) => ({
     throw new Error('NEXT_NOT_FOUND');
   },
 }));
-vi.mock('next/cache', async (orig) => ({ ...(await orig<typeof import('next/cache')>()), revalidatePath: () => {}, revalidateTag: () => {} }));
+vi.mock('next/cache', async (orig) => ({ ...(await orig<typeof import('next/cache')>()), refresh: () => {}, revalidatePath: () => {}, revalidateTag: () => {} }));
 vi.mock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), after: () => {} }));
 vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>()), getDb: async () => db }));
 
@@ -321,7 +321,10 @@ describe('server actions', () => {
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
         const full = path.join(dir, name);
-        if (statSync(full).isDirectory()) walk(full);
+        // signed-in/: the cached pages' twins, re-exports of the pages checked here (tests/public-cache.test.ts).
+      if (statSync(full).isDirectory()) {
+        if (name !== 'signed-in' || path.basename(dir) !== '[lang]') walk(full);
+      }
         else if (/\.(ts|tsx)$/.test(name) && /^\s*['"]use server['"]/.test(readFileSync(full, 'utf8'))) found.push(path.relative(root, full));
       }
     };
@@ -387,9 +390,13 @@ function discoverRoutes(): { key: string; file: string }[] {
   const walk = (dir: string) => {
     for (const name of readdirSync(dir)) {
       const full = path.join(dir, name);
-      if (statSync(full).isDirectory()) walk(full);
+      // signed-in/: the cached pages' twins, re-exports of the pages checked here (tests/public-cache.test.ts).
+      if (statSync(full).isDirectory()) {
+        if (name !== 'signed-in' || path.basename(dir) !== '[lang]') walk(full);
+      }
       else if (name === 'page.tsx' || name === 'route.ts') {
-        const rel = path.relative(APP, path.dirname(full)).split(path.sep).filter((s) => !/^\(.*\)$/.test(s));
+        // [lang] is the proxy's internal language segment, not part of any address.
+        const rel = path.relative(APP, path.dirname(full)).split(path.sep).filter((s, i) => !/^\(.*\)$/.test(s) && !(i === 0 && s === '[lang]'));
         const url = `/${rel.join('/')}`.replace(/\/$/, '') || '/';
         if (name === 'page.tsx') out.push({ key: url, file: full });
         else {

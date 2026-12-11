@@ -53,6 +53,9 @@ jobs:
           # Every key server action settles on an emulated phone connection, and unknown slugs and
           # join codes get a server-rendered 404 (scripts/check-actions.mts).
           BASE=http://localhost:3417 npm run check:actions || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # Cached public pages (F205, scripts/check-public-cache.mts): the same bytes for every
+          # visitor and no reader's data in them; private pages stay private; gates and 404s hold.
+          BASE=http://localhost:3417 npm run check:cache || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
           # The lesson reader end to end (scripts/e2e-lesson-reader.mts): rail and scroll-spy, j/k,
           # notes dock/save/reload/fold, the phone bar and sheets, the text in the first phone screen,
           # Mark done advancing, and axe on the reader in EN/ES, light/dark, 390/1280.

@@ -81,7 +81,7 @@ describe('the pieces (content/leaders)', () => {
   });
 
   it('adds no phone numbers and points disclosures to real help (/talk, or /safeguarding once it exists)', () => {
-    const safe = existsSync(path.join(ROOT, 'src/app/safeguarding/page.tsx')) ? '/safeguarding' : '/talk';
+    const safe = existsSync(path.join(ROOT, 'src/app/[lang]/safeguarding/page.tsx')) ? '/safeguarding' : '/talk';
     // source_hash (F240) and the published/updated dates (F201) are bookkeeping, not text a reader sees.
     for (const f of files) expect(read(`content/leaders/${f}`).replace(/^(source_hash|published|updated): .*$/gm, ''), f).not.toMatch(/\d{3,}/);
     for (const l of ['en', 'es'] as const) {
@@ -101,7 +101,7 @@ describe('the pieces (content/leaders)', () => {
         for (const h of hrefs) expect(known.has(h), `${l} ${p.slug} -> ${h}`).toBe(true);
       }
     }
-    expect(existsSync(path.join(ROOT, 'src/app/safeguarding/page.tsx')) || !files.some((f) => read(`content/leaders/${f}`).includes('/safeguarding'))).toBe(true);
+    expect(existsSync(path.join(ROOT, 'src/app/[lang]/safeguarding/page.tsx')) || !files.some((f) => read(`content/leaders/${f}`).includes('/safeguarding'))).toBe(true);
   });
 });
 
@@ -124,7 +124,7 @@ describe('progress: "I\'ve done this"', () => {
 });
 
 describe('the routes', () => {
-  const app = (r: string) => read(`src/app${r}/page.tsx`);
+  const app = (r: string) => read(`src/app/[lang]${r}/page.tsx`);
 
   it('sit with the facilitators: member-gated, facilitator-only, never indexed, filed under You', () => {
     for (const r of [FIRST_NIGHT_HREF, firstNightHref('the-night'), FIRST_NIGHT_SUMMARY_HREF]) {
@@ -153,7 +153,7 @@ describe('the routes', () => {
 
   it('leaves the held routes alone (PR #73 groups, PR #77 safeguarding)', () => {
     for (const r of ['groups/page.tsx', 'groups/[id]/page.tsx']) {
-      const f = path.join(ROOT, 'src/app/facilitate', r);
+      const f = path.join(ROOT, 'src/app/[lang]/facilitate', r);
       if (existsSync(f)) expect(readFileSync(f, 'utf8')).not.toMatch(/first-night/);
     }
   });

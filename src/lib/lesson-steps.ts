@@ -3,12 +3,12 @@ import { renderMarkdown, type Session } from './content';
 import type { Lesson } from './study';
 import { promoteLeadLabels, withToc, type TocItem } from './toc';
 import { pick, type Lang } from './i18n';
-import { STUDY_COPY } from '@/app/study/copy';
+import { STUDY_COPY } from '@/app/[lang]/study/copy';
 
 /**
  * A session's or lesson's steps (its <h2> sections), with the same ids the lesson page gives them,
- * so the member home can link to /course/n#step. Mirrors src/app/course/[n]/page.tsx and
- * src/app/study/[n]/page.tsx: keep the three in step.
+ * so the member home can link to /course/n#step. Mirrors src/app/[lang]/course/[n]/page.tsx and
+ * src/app/[lang]/study/[n]/page.tsx: keep the three in step.
  */
 export function sessionSteps(s: Session, lang: Lang): TocItem[] {
   const textLang = s.translated ? lang : 'en';

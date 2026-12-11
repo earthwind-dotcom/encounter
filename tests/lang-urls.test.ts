@@ -101,7 +101,7 @@ describe('hreflang, canonical and og:url', () => {
   });
 
   it('every content page passes its real editions', () => {
-    for (const p of ['src/app/questions/[slug]/page.tsx', 'src/app/practices/[slug]/page.tsx', 'src/app/course/[n]/page.tsx', 'src/app/study/[n]/page.tsx', 'src/app/study/families/[slug]/page.tsx'])
+    for (const p of ['src/app/[lang]/questions/[slug]/page.tsx', 'src/app/[lang]/practices/[slug]/page.tsx', 'src/app/[lang]/course/[n]/page.tsx', 'src/app/[lang]/study/[n]/page.tsx', 'src/app/[lang]/study/families/[slug]/page.tsx'])
       expect(read(p), p).toContain('editions: editionsOf(');
   });
 });
@@ -152,13 +152,19 @@ describe('the proxy', () => {
   const rewrittenTo = (res: Response) => res.headers.get('x-middleware-rewrite');
   const passedHeader = (res: Response, name: string) => res.headers.get(`x-middleware-request-${name}`);
 
-  it('rewrites /es and /pt to the bare route and passes the language', async () => {
+  it('rewrites /es and /pt onto the [lang] route tree and passes the language', async () => {
     const res = await run('/es/questions/angry-at-god');
-    expect(new URL(rewrittenTo(res)!).pathname).toBe('/questions/angry-at-god');
+    expect(new URL(rewrittenTo(res)!).pathname).toBe('/es/questions/angry-at-god');
     expect(passedHeader(res, LANG_HEADER)).toBe('es');
     const home = await run('/pt');
-    expect(new URL(rewrittenTo(home)!).pathname).toBe('/');
+    expect(new URL(rewrittenTo(home)!).pathname).toBe('/pt');
     expect(passedHeader(home, LANG_HEADER)).toBe('pt');
+    // A bare public page is the English edition; a private page is in the reader's saved language.
+    expect(new URL(rewrittenTo(await run('/questions/angry-at-god'))!).pathname).toBe('/en/questions/angry-at-god');
+    expect(new URL(rewrittenTo(await run('/'))!).pathname).toBe('/en');
+    expect(new URL(rewrittenTo(await run('/you', { cookie: 'enc_lang=pt' }))!).pathname).toBe('/pt/you');
+    expect(new URL(rewrittenTo(await run('/you', { headers: { 'accept-language': 'es-MX,es;q=0.9' } }))!).pathname).toBe('/es/you');
+    expect(new URL(rewrittenTo(await run('/you'))!).pathname).toBe('/en/you');
   });
 
   it('marks a bare public page English, and drops a language header sent by the browser', async () => {
@@ -170,7 +176,7 @@ describe('the proxy', () => {
 
   it('keeps the 404 check working under a prefix', async () => {
     const res = await run('/es/questions/no-such-thing');
-    expect(new URL(rewrittenTo(res)!).pathname).toBe('/_missing');
+    expect(new URL(rewrittenTo(res)!).pathname).toBe('/es/_missing');
     expect(passedHeader(res, MISSING_HEADER)).toBe('page');
     expect(passedHeader(res, LANG_HEADER)).toBe('es');
   });
