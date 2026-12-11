@@ -47,6 +47,7 @@ import { partLookback, practisedSessions, reflectKey, type Lookback } from '@/li
 import { DEPTH } from '@/lib/depth-copy';
 import { GoDeeper, LookingBack, SessionCheck, SessionReflect } from '@/components/session-depth';
 import { StaleNote } from '@/components/stale-note';
+import { UntranslatedNote } from '@/components/untranslated-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
@@ -191,12 +192,13 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             <span className={`${refsInTabs ? 'hidden sm:inline-flex' : 'inline-flex'} items-center gap-1.5`}><BookOpen size={14} aria-hidden="true" /> <span dangerouslySetInnerHTML={{ __html: localizeLinks(lang, inline.parseInline(s.passage.replace(/\.$/, '')) as string) }} /></span>
             {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
             {s.status === 'outline' && <span className="pill">{pick({ en: 'Outline', es: 'Esquema', pt: 'Esboço' }, lang)}</span>}
+            {!s.translated && <UntranslatedNote lang={lang} variant="chip" />}
           </>
         ),
         byline: <Byline reviews={s.reviews} lang={lang} className="mt-3" />,
         notes: (
           <>
-            {!s.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+            {!s.translated && <UntranslatedNote lang={lang} variant="full" />}
             {s.stale && <StaleNote lang={lang} className="article mt-4" />}
           </>
         ),

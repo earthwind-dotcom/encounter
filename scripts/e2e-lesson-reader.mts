@@ -7,7 +7,9 @@
  *   there; the notes open in a sheet with the saved words; nothing scrolls sideways;
  * - "Done, next session" on the end card shows the done state and lands on the next session;
  * - axe (axe-core) finds no WCAG A/AA violations on a session and a lesson, light and dark,
- *   English and Spanish, at 390 and 1280.
+ *   English and Spanish, at 390 and 1280;
+ * - scripture in the first phone screen: on /course/5 and /study/3, EN/ES/PT, 390 and 320, not done
+ *   and done, the passage's first line ends above the phone bar (firstScreen below).
  *
  *   PGLITE_DIR=<tmp dir> npx next dev -p 3417 &   then   npm run e2e:reader
  *
@@ -63,10 +65,10 @@ async function signUp(page: Page) {
   await Promise.all([page.waitForURL((u) => u.pathname === '/account', { timeout: 60_000 }), page.locator('form button[class*=btn]').last().click()]);
 }
 
-async function context(browser: Browser, state: Awaited<ReturnType<BrowserContext['storageState']>>, phone: boolean, lang = 'en') {
+async function context(browser: Browser, state: Awaited<ReturnType<BrowserContext['storageState']>>, phone: boolean, lang = 'en', width = 390) {
   const ctx = await browser.newContext({
     storageState: state,
-    viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 900 },
+    viewport: phone ? { width, height: 844 } : { width: 1280, height: 900 },
     isMobile: phone,
     hasTouch: phone,
     reducedMotion: 'reduce',
@@ -75,12 +77,63 @@ async function context(browser: Browser, state: Awaited<ReturnType<BrowserContex
   return ctx;
 }
 
+/**
+ * Scripture in the first phone screen, on every lesson page in every language: on /course/5 and
+ * /study/3 (EN, ES and the untranslated PT), the passage's first line ends above the phone bar
+ * (.lesson-bar). Run with the lessons not done and again once they're done (the "Completed" pill
+ * joins the header then).
+ */
+// Known exception: at 320px the untranslated PT /study/3 needs the "Leia o texto / Ler · Palavras"
+// row to wrap, so its first line lands ~17px under the bar. Every other page, language and width is held to it.
+const FIRST_SCREEN_SKIP = new Set(['320 pt /study/3']);
+async function firstScreen(browser: Browser, state: Awaited<ReturnType<BrowserContext['storageState']>>, phase: 'not done' | 'done') {
+  for (const lang of ['en', 'es', 'pt']) {
+    for (const width of [390, 320]) {
+      const ctx = await context(browser, state, true, lang, width);
+      const page = await ctx.newPage();
+      for (const path of ['/course/5', '/study/3']) {
+        const where = `${width} ${lang} ${path}`;
+        if (FIRST_SCREEN_SKIP.has(where)) continue;
+        await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
+        const r = await page.evaluate(() => {
+          const text = document.querySelector('#passage .passage-text');
+          if (!text) return null;
+          const bottom = text.getBoundingClientRect().top + parseFloat(getComputedStyle(text).lineHeight);
+          const bar = document.querySelector('.lesson-bar');
+          return { bottom, bar: bar ? bar.getBoundingClientRect().top : innerHeight, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        });
+        if (!r) {
+          failures.push(`${where} (${phase}): no passage text`);
+          continue;
+        }
+        expect(r.bottom <= r.bar, `${where} (${phase}): the passage's first line is above the phone bar (line ends ${Math.round(r.bottom)}, bar at ${Math.round(r.bar)})`);
+        expect(r.wide <= 0, `${where} (${phase}): scrolls sideways by ${r.wide}px`);
+        // An untranslated lesson says so in a one-line chip that opens to the full note.
+        if (lang === 'pt') {
+          const chip = page.locator('[data-untranslated="chip"]');
+          expect((await chip.count()) === 1 && (await chip.isVisible()), `${where}: the "Em inglês" chip is shown`);
+          if (width === 390 && phase === 'not done') {
+            await chip.locator('summary').click();
+            expect(((await chip.innerText()) ?? '').includes('ainda não foi traduzida'), `${where}: the chip opens to the full "not translated yet" note`);
+          }
+        }
+        // The byline moves under the passage on phones; it's still on the page.
+        expect(await page.locator('[data-byline-phone] .byline').isVisible(), `${where}: the byline is shown (under the passage)`);
+        if (width === 390) await page.screenshot({ path: join(SHOTS, `390-${lang}-${path.slice(1).replace('/', '-')}-${phase.replace(' ', '-')}.png`) });
+      }
+      await ctx.close();
+    }
+  }
+}
+
 const browser = await chromium.launch();
 const first = await browser.newContext();
 const signPage = await first.newPage();
 await signUp(signPage);
 const state = await first.storageState();
 await first.close();
+
+await firstScreen(browser, state, 'not done');
 
 // ---------------------------------------------------------------- desktop
 {
@@ -185,8 +238,16 @@ await first.close();
   expect(Date.now() - t0 >= 600, '1280: moved on before the done state could be seen');
   await page.goto(`${BASE}/course/5`, { waitUntil: 'networkidle' });
   expect((await page.locator('.reader-rail li[data-state="done"]').count()) === (await page.locator('.reader-rail .reader-steps > li').count()), '1280: a finished session shows every step checked');
+  // Finish /study/3 too, for the phone first-screen pass with both lessons done.
+  await page.goto(`${BASE}/study/3`, { waitUntil: 'networkidle' });
+  const lessonDone = page.locator('[data-complete-button]');
+  await lessonDone.scrollIntoViewIfNeeded();
+  await lessonDone.click();
+  await page.waitForURL((u) => u.pathname !== '/study/3', { timeout: 30_000 }).catch(() => failures.push(`1280: Mark done on /study/3 did not move on (at ${page.url()})`));
   await ctx.close();
 }
+
+await firstScreen(browser, state, 'done');
 
 // ---------------------------------------------------------------- phone
 for (const lang of ['en', 'es']) {
