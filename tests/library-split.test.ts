@@ -1,55 +1,44 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { annotateStanding } from '@/lib/annotate';
-import { getLibrary, orderCrossLinks, plainReflectionLabels, tagLegacyBadges, type LibrarySection } from '@/lib/content';
+import { getLibrary, libraryText } from '@/lib/content';
 
 /**
- * F242: content/library.json became one file per article (content/library/<section>/<slug>.html).
- * While the old JSON is still in the tree, this proves the new loader gives exactly what the old
- * one gave: same sections in the same order, same notes, same articles, same HTML after the same
- * processing, same search text.
+ * F242: content/library.json became one file per article, content/library/<section>/<slug>.html,
+ * with the section notes and order in content/library/sections.json. The PR that split it proved
+ * the new loader's output equal to the JSON's (every field, every article's processed HTML, and
+ * the search text except one stale character, below) before deleting the JSON. These checks keep
+ * the shape it had: the same sections and articles in the same order, so URLs and search stay put.
  */
 const ROOT = path.resolve(__dirname, '..');
-const OLD = path.join(ROOT, 'content', 'library.json');
+const lib = getLibrary();
 
-function oldLibrary(): Record<string, LibrarySection> {
-  const lib: Record<string, LibrarySection> = JSON.parse(readFileSync(OLD, 'utf8'));
-  for (const [key, section] of Object.entries(lib)) {
-    for (const a of section.articles) {
-      a.html = annotateStanding(orderCrossLinks(tagLegacyBadges(a.html)));
-      if (key === 'reflections') {
-        a.html = plainReflectionLabels(a.html);
-        a.text = plainReflectionLabels(a.text);
-      }
-    }
-  }
-  return lib;
-}
+/** Every article's slug, by section, in the order library.json had them. */
+const ORDER: Record<string, string[]> = {
+  reflections: ['meek', 'dust', 'psalm88', 'whose-world', 'frame', 'verse-bent', 'moabite', 'two-drafts', 'rule-breaks', 'third-way', 'life-age', 'luke-checked', 'couldnt-lose', 'dead-rise', 'church-shape'],
+  roots: ['about', 'raqia', 'aionios', 'praus', 'nephesh', 'sheol'],
+  provenance: ['about', 'gospels', 'adultery', 'paul', 'chronicles', 'genesis', 'ham', 'rapture', 'ruth', 'wisdom', 'cheek'],
+  wonder: ['about', 'ages', 'sample'],
+  encounter: ['overview', 'shape', 'stage0', 'stage1', 'stage2', 'stage3', 'offer'],
+  colophon: ['what', 'method', 'status', 'coming'],
+};
 
-describe.runIf(existsSync(OLD))('the per-article Library matches library.json', () => {
-  const before = oldLibrary();
-  const after = getLibrary();
-  it('has the same sections, in order, with the same notes', () => {
-    expect(Object.keys(after)).toEqual(Object.keys(before));
-    for (const k of Object.keys(before)) expect(after[k].note, k).toEqual(before[k].note);
+describe('the Library, one file per article', () => {
+  it('keeps the six sections and 46 articles, in the old order', () => {
+    expect(Object.keys(lib)).toEqual(Object.keys(ORDER));
+    for (const [k, slugs] of Object.entries(ORDER)) expect(lib[k].articles.map((a) => a.slug), k).toEqual(slugs);
+    expect(Object.values(lib).reduce((n, s) => n + s.articles.length, 0)).toBe(46);
   });
-  it('has the same articles, in order, with the same fields and HTML', () => {
-    for (const k of Object.keys(before)) {
-      expect(after[k].articles.map((a) => a.slug), k).toEqual(before[k].articles.map((a) => a.slug));
-      after[k].articles.forEach((a, i) => {
-        const b = before[k].articles[i];
-        expect({ ...a, text: '' }, a.id).toEqual({ ...b, text: '' });
-      });
-    }
+  it('no longer has the old blob', () => expect(existsSync(path.join(ROOT, 'content/library.json'))).toBe(false));
+  it('keeps ids, titles in every language, and a note per Library section', () => {
+    expect(lib.roots.articles.find((a) => a.slug === 'raqia')).toMatchObject({ id: 'roots-raqia', n: '01', ref: 'Genesis 1:6', langs: ['en', 'es', 'pt'], title: { en: 'Firmament', es: 'Firmamento', pt: 'Firmamento' } });
+    for (const k of ['reflections', 'roots', 'provenance', 'wonder']) expect(lib[k].note.en, k).toBeTruthy();
   });
-  it('derives the same search text, except one stale character the old file kept', () => {
-    for (const k of Object.keys(before)) {
-      after[k].articles.forEach((a, i) => {
-        const b = before[k].articles[i];
-        // praus: the HTML's mis-encoded &#8737; was fixed to ΰ; the stored text never was.
-        expect(a.text, a.id).toBe(a.slug === 'praus' ? b.text.replace('πρα∡ς', 'πραΰς') : b.text);
-      });
-    }
+  it('derives the English search text from the HTML, leaving the other languages out', () => {
+    const html = '<div class="l-en"><p>The &ldquo;word&rdquo; &amp; its &eacute;cho</p></div><div class="l-es"><p>La palabra</p></div><p class="xlate">x</p>';
+    expect(libraryText(html)).toBe('The “word” & its écho');
+    // The old JSON stored the praus text from before its Greek was fixed (πρα∡ς); the derived text has it right.
+    expect(lib.roots.articles.find((a) => a.slug === 'praus')!.text).toContain('πραΰς');
+    expect(lib.roots.articles.find((a) => a.slug === 'raqia')!.text).toMatch(/expanse/);
   });
 });

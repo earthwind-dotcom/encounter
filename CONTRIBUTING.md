@@ -35,7 +35,7 @@ content/            everything published (Markdown + JSON)
   questions/        Hard Questions; <slug>.es.md for Spanish
   course/           the 13 sessions; participant and facilitator parts
   study/            Reading the Bible Well: 14 lessons, notebook fields in frontmatter
-  library.json      the imported Marginalia articles
+  library/          the imported Marginalia articles, one HTML file each (<section>/<slug>.html)
 src/app/            routes (Next.js 16 App Router)
 src/lib/            db, auth, content loading, i18n
 src/components/     UI

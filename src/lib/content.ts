@@ -195,7 +195,7 @@ export function orderCrossLinks(html: string): string {
 /**
  * The English-only plain text of an imported article, for search and descriptions: its HTML
  * without the Spanish and Portuguese blocks, tags and the common entities. The same steps
- * scripts/import-legacy.mts used when the text was stored beside the HTML in library.json.
+ * scripts/import-legacy.mts used when the text was stored beside the HTML in the old library.json.
  */
 export function libraryText(html: string): string {
   const enOnly = html.replace(/<(div|span|p) class="l-(es|pt)">[\s\S]*?<\/\1>/g, '').replace(/<p class="xlate">[\s\S]*?<\/p>/g, '');
@@ -419,7 +419,7 @@ export const questionsForSession = (n: number, lang: Lang = 'en') => getQuestion
 // ---------- about ----------
 
 /**
- * About pages. Marginalia's Colophon was imported into library.json; a Markdown file in
+ * About pages. Marginalia's Colophon was imported into content/library/colophon/; a Markdown file in
  * content/about/<slug>.md replaces the imported page of the same slug (or adds a new one).
  * That's how the Colophon was rewritten for Encounter without touching the import.
  */
