@@ -12,3 +12,6 @@ export function completionAction(done: boolean, hasNext: boolean): CompletionAct
 
 /** Whether a progress save went through: toggleProgress answers with the state it saved. */
 export const progressSaved = (asked: boolean, answer: unknown) => answer === asked;
+
+/** How long the done state (a check on the button) shows after a confirmed save, before moving on. */
+export const DONE_STATE_MS = 650;

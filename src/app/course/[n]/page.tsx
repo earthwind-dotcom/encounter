@@ -14,7 +14,7 @@ import { courseModules, sessionKey } from '@/lib/course-outline';
 import { passageNote, pick, t } from '@/lib/i18n';
 import { LearnerTools } from '@/components/learner-tools';
 import { promoteLeadLabels, withToc } from '@/lib/toc';
-import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, MessageCircle, NotebookPen, PencilLine, Sprout, Users } from 'lucide-react';
+import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, Lock, LogIn, MessageCircle, NotebookPen, PencilLine, Sprout, Users } from 'lucide-react';
 import { ReadingProgress } from '@/components/reading';
 import { marginLabels, STEP_WORD } from '@/lib/annotate';
 import { CourseOutline } from '@/components/lms/course-outline';
@@ -33,6 +33,10 @@ import { hasStage } from '@/lib/learner';
 import { StageAsk } from '@/components/stage-ask';
 import { Marked } from 'marked';
 import { seo } from '@/lib/seo';
+import { getDb } from '@/lib/db';
+import { autosaveLabels } from '@/lib/autosave-copy';
+import { BAR, FIRST_IMPRESSION_KEY, firstImpression, IMPRESSION } from '@/lib/finish';
+import { ReflectionField } from '@/components/reflection-field';
 import { isGatedView } from '@/lib/seo-server';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
@@ -69,7 +73,8 @@ const L = {
   prev: { en: 'Previous', es: 'Anterior', pt: 'Anterior' },
   saveError: { en: 'That didn’t save. You may need to sign in again.', es: 'No se guardó. Quizá tengas que entrar de nuevo.', pt: 'Não foi salvo. Talvez você precise entrar de novo.' },
   retry: { en: 'Try again', es: 'Intentar de nuevo', pt: 'Tentar de novo' },
-  finishLabel: { en: 'See your progress', es: 'Ver tu avance', pt: 'Ver seu progresso' },
+  finishLabel: { en: 'Look back on the course', es: 'Ver tu recorrido', pt: 'Ver seu percurso' },
+  completeLast: { en: 'Done, finish the course', es: 'Hecha, terminar el curso', pt: 'Feita, terminar o curso' },
   speed: { en: 'Playback speed', es: 'Velocidad', pt: 'Velocidade' },
   resumed: { en: 'Picked up where you stopped', es: 'Sigues donde te quedaste', pt: 'Continuando de onde parou' },
   captions: { en: 'Captions', es: 'Subtítulos', pt: 'Legendas' },
@@ -116,6 +121,14 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
     // Session 1's end card offers the optional faith-status question until it's been answered.
     user && n === 1 ? hasStage(user.id) : Promise.resolve(true),
   ]);
+  // Session 1 keeps a first impression; Session 13 reads it back ("Then and now"). Only ever the
+  // signed-in member's own note.
+  const impression =
+    user && !locked && (n === 1 || !next)
+      ? Object.fromEntries(
+          (await (await getDb()).query<{ item_key: string; body: string }>('SELECT item_key, body FROM notes WHERE user_id = $1 AND item_key = ANY($2)', [user.id, [FIRST_IMPRESSION_KEY, 'course:1']])).map((r) => [r.item_key, r.body]),
+        )
+      : null;
   const modules = withLocks(courseModules(lang, done, all), !!user);
   if (user && !locked) await noteVisit(user.id, key);
 
@@ -254,6 +267,49 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             </div>
           </div>
 
+          {n === 1 && (
+            <section id="first-impression" className="paper notebook-sheet no-print relative scroll-mt-36 !rounded-surface p-5 pl-8 sm:p-8 sm:pl-14" aria-label={pick(IMPRESSION.label, lang)}>
+              <p className="kicker kicker-accent mb-3 flex items-center gap-2"><NotebookPen size={14} aria-hidden="true" /> {pick(IMPRESSION.kicker, lang)}</p>
+              {user && impression ? (
+                <ReflectionField
+                  itemKey={FIRST_IMPRESSION_KEY}
+                  userId={user.id}
+                  initial={impression[FIRST_IMPRESSION_KEY] ?? ''}
+                  label={pick(IMPRESSION.label, lang)}
+                  hint={pick(IMPRESSION.hint, lang)}
+                  placeholder={pick(IMPRESSION.placeholder, lang)}
+                  privacy={pick({ en: 'Private to you. Saved as you type.', es: 'Privado. Se guarda mientras escribes.', pt: 'Privado. Salva enquanto você escreve.' }, lang)}
+                  autosave={autosaveLabels(lang)}
+                  rows={4}
+                />
+              ) : (
+                <>
+                  <p className="text-title font-medium italic leading-snug">{pick(IMPRESSION.label, lang)}</p>
+                  <p className="sans mt-2 max-w-[60ch] text-small leading-relaxed text-[var(--ink-soft)]">{pick(IMPRESSION.signIn, lang)}</p>
+                  <Link href={`/signup?next=${encodeURIComponent('/course/1#first-impression')}`} className="btn btn-ghost btn-sm mt-4"><LogIn size={14} aria-hidden="true" /> {pick(L.signIn, lang)}</Link>
+                </>
+              )}
+            </section>
+          )}
+
+          {!next && impression && (
+            <section className="paper no-print relative overflow-hidden !rounded-surface p-6 sm:p-9" aria-labelledby="then-now" data-then-now>
+              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-60 w-60 rounded-full bg-[radial-gradient(closest-side,var(--accent-glow),transparent)] blur-2xl" />
+              <p className="kicker kicker-accent relative">{pick(IMPRESSION.thenKicker, lang)}</p>
+              <h2 id="then-now" className="relative mt-2 text-heading font-medium leading-tight tracking-[-.012em]">{pick(IMPRESSION.thenTitle, lang)}</h2>
+              {firstImpression(impression) ? (
+                <blockquote className="finish-then relative mt-6 whitespace-pre-line text-body italic leading-relaxed text-[var(--ink)]">{firstImpression(impression)}</blockquote>
+              ) : (
+                <p className="sans relative mt-4 max-w-[62ch] text-small leading-relaxed text-[var(--ink-soft)]">{pick(IMPRESSION.thenEmpty, lang)}</p>
+              )}
+              <p className="relative mt-6 max-w-[40ch] text-title italic leading-snug">{pick(IMPRESSION.thenPrompt, lang)}</p>
+              <p className="sans relative mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-micro text-[var(--faint)]">
+                <span className="inline-flex items-center gap-1.5"><Lock size={12} aria-hidden="true" /> {pick(IMPRESSION.thenPrivate, lang)}</span>
+                <Link href="/course/1#first-impression" className="font-medium">{pick(IMPRESSION.openSession1, lang)}</Link>
+              </p>
+            </section>
+          )}
+
           {(s.practice || nextStep) && (
             <section id="practice" className={`grid scroll-mt-36 gap-4 ${s.practice && nextStep ? 'sm:grid-cols-2' : ''}`} aria-label={pick(L.practice, lang)}>
               {s.practice && (
@@ -358,11 +414,11 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             prev={prev && { href: `/course/${prev.n}`, title: prev.title, label: label(prev) }}
             next={next && { href: `/course/${next.n}`, title: next.title, label: label(next) }}
             lessonLabel={label(s)}
-            finishHref="/"
+            finishHref="/course/complete"
             returnTo={`/course/${n}`}
             extra={user && !stageSet ? <StageAsk lang={lang} context="session" /> : undefined}
             labels={{
-              complete: pick(L.complete, lang),
+              complete: pick(next ? L.complete : L.completeLast, lang),
               completeContinue: pick(L.completeContinue, lang),
               completed: pick(L.completed, lang),
               undo: pick(L.undo, lang),
@@ -375,6 +431,8 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               saveError: pick(L.saveError, lang),
               retry: pick(L.retry, lang),
               finishLabel: pick(L.finishLabel, lang),
+              nextStep: pick(BAR.nextStep, lang),
+              finish: pick(BAR.finish, lang),
             }}
           />
 

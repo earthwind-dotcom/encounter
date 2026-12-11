@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { LessonStep } from './types';
 import { saveStep } from '@/app/actions';
+import { onStepRequest, publishStep } from './step-signal';
 import type { Lang } from '@/lib/i18n';
 
 /**
@@ -75,12 +76,22 @@ export function LessonSteps({ steps, label, track }: { steps: LessonStep[]; labe
     row.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
   }, [active]);
 
+  // The phone bar offers "Next step" until the last one: tell it where the reader is.
+  useEffect(() => {
+    publishStep(steps.length ? { index: active, count: steps.length } : null);
+  }, [active, steps.length]);
+  useEffect(() => () => publishStep(null), []);
+
   // Tapping a step: light it now, then jump its heading to just under this bar.
   const jump = (e: React.MouseEvent<HTMLAnchorElement>, i: number, id: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (goTo(i, id)) e.preventDefault();
+  };
+
+  const goTo = (i: number, id: string): boolean => {
     const target = document.getElementById(id);
     const bar = rail.current;
-    if (!target || !bar || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
+    if (!target || !bar) return false;
     setActive(i);
     jumping.current = true;
     // Measure where the bar sits once stuck, not where it is now (from the top of the page it hasn't stuck yet).
@@ -103,7 +114,22 @@ export function LessonSteps({ steps, label, track }: { steps: LessonStep[]; labe
     history.replaceState(null, '', `#${id}`);
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
+    return true;
   };
+
+  // The phone bar's "Next step" asks for a step by number.
+  const goToRef = useRef(goTo);
+  useEffect(() => {
+    goToRef.current = goTo;
+  });
+  useEffect(
+    () =>
+      onStepRequest((i) => {
+        const s = steps[i];
+        if (s) goToRef.current(i, s.id);
+      }),
+    [steps],
+  );
 
   if (steps.length < 2) return null;
   return (

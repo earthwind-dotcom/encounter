@@ -22,6 +22,7 @@ export async function LegacyArticle({
   lang,
   track = true,
   slugs,
+  children,
 }: {
   section: string;
   base: string;
@@ -32,6 +33,8 @@ export async function LegacyArticle({
   track?: boolean;
   /** Only these articles of the section in the side list; a single slug drops the list. */
   slugs?: readonly string[];
+  /** Anything the page adds under the article (the offer's three answers). */
+  children?: React.ReactNode;
 }) {
   const article = getLibraryArticle(section, slug);
   if (!article) notFound();
@@ -89,6 +92,7 @@ export async function LegacyArticle({
             <ArticleHtml html={article.html} />
           </div>
         </div>
+        {children}
         {lookUp && (
           <Link href={lookUp} className="paper lift no-print flex items-center gap-4 rounded-surface p-5 text-[var(--ink)]">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={19} /></span>

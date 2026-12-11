@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Circle, Loader2, LogIn, PartyPopper, RotateCcw } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, Check, CheckCircle2, Circle, Loader2, LogIn, PartyPopper, RotateCcw } from 'lucide-react';
 import { toggleProgress } from '@/app/actions';
-import { completionAction, progressSaved } from '@/lib/completion';
+import { completionAction, DONE_STATE_MS, progressSaved } from '@/lib/completion';
+import { atLastStep, requestStep, subscribeStep, type StepPosition } from './step-signal';
 
 interface Neighbor {
   href: string;
@@ -27,16 +28,21 @@ interface Labels {
   /** Shown when a save didn't go through (signed out, or the connection dropped). */
   saveError: string;
   retry: string;
-  /** The button after the last lesson is done, e.g. "Read your whole study". */
+  /** The button after the last lesson is done, e.g. "Look back on the course". */
   finishLabel: string;
+  /** The phone bar's centre button before the last step ("Next step"), and on it ("Finish"). */
+  nextStep: string;
+  finish: string;
 }
 
 
 /**
  * The end of a lesson or session: one action. Not done yet, it reads "Done, next lesson" and only
- * moves on once the save is confirmed; done, it reads "Next: <title>". On phones the same action
- * rides in a bar fixed to the bottom of the screen, which steps aside while the end card is on
- * screen (so the two never stack), while you scroll down, and while you type.
+ * moves on once the save is confirmed, after a short done state (a check, about 650ms) so the
+ * moment is seen; done, it reads "Next: <title>". Finishing the last lesson goes to `finishHref`.
+ * On phones the same action rides in a bar fixed to the bottom of the screen, which steps aside
+ * while the end card is on screen (so the two never stack), while you scroll down, and while you
+ * type. Until the reader reaches the lesson's last step, the bar's centre button is "Next step".
  */
 export function LessonComplete({
   itemKey,
@@ -66,6 +72,12 @@ export function LessonComplete({
   const [failed, setFailed] = useState(false);
   const [announce, setAnnounce] = useState('');
   const [endVisible, setEndVisible] = useState(false);
+  // The short done state between a confirmed save and moving on.
+  const [celebrating, setCelebrating] = useState(false);
+  const [step, setStep] = useState<StepPosition | null>(null);
+  // After "Next step" scrolls the page down, the bar stays put (it would otherwise hide while
+  // scrolling down) until the reader scrolls by hand.
+  const [pinned, setPinned] = useState(false);
   const [pending, start] = useTransition();
   const router = useRouter();
   const card = useRef<HTMLElement>(null);
@@ -81,6 +93,21 @@ export function LessonComplete({
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  useEffect(() => subscribeStep(setStep), []);
+  useEffect(() => {
+    if (!pinned) return;
+    const release = () => setPinned(false);
+    const opts = { passive: true, once: true } as const;
+    addEventListener('wheel', release, opts);
+    addEventListener('touchmove', release, opts);
+    addEventListener('keydown', release, { once: true });
+    return () => {
+      removeEventListener('wheel', release);
+      removeEventListener('touchmove', release);
+      removeEventListener('keydown', release);
+    };
+  }, [pinned]);
 
   const save = async (value: boolean) => {
     try {
@@ -98,21 +125,32 @@ export function LessonComplete({
     }
   };
 
+  const busy = pending || celebrating;
   const primary = () =>
     start(async () => {
       if (action === 'next') return router.push(next!.href);
       if (action === 'finish') return router.push(finishHref);
+      const to = action === 'complete-continue' ? next!.href : finishHref;
+      router.prefetch(to);
       const ok = await save(true);
-      // Move on only once the save is confirmed.
-      if (ok && action === 'complete-continue') router.push(next!.href);
+      // Move on only once the save is confirmed, and after the done state has been seen.
+      if (!ok) return;
+      setCelebrating(true);
+      await new Promise((r) => setTimeout(r, DONE_STATE_MS));
+      router.push(to);
     });
   const undo = () => start(async () => void (await save(false)));
 
   const primaryText =
-    action === 'complete-continue' ? labels.completeContinue
+    celebrating ? labels.completed
+    : action === 'complete-continue' ? labels.completeContinue
     : action === 'complete' ? labels.complete
     : action === 'next' ? `${labels.next}: ${next!.title}`
     : labels.finishLabel;
+
+  // The phone bar: "Next step" until the reader reaches the last step, then "Finish".
+  const walking = !done && !celebrating && !atLastStep(step);
+  const barText = !done && !celebrating ? labels.finish : primaryText;
 
   return (
     <>
@@ -137,13 +175,20 @@ export function LessonComplete({
             {signedIn ? (
               <>
                 {done && (
-                  <button type="button" className="btn btn-ghost" onClick={() => !pending && undo()} aria-disabled={pending || undefined} aria-pressed="true">
+                  <button type="button" className="btn btn-ghost" onClick={() => !busy && undo()} aria-disabled={busy || undefined} aria-pressed="true">
                     <CheckCircle2 size={16} className="text-[var(--ok)]" /> {labels.undo}
                   </button>
                 )}
-                <button type="button" className="btn flex-1 sm:flex-none" onClick={() => !pending && primary()} aria-disabled={pending || undefined}>
-                  {pending ? <Loader2 size={16} className="animate-spin motion-reduce:animate-none" /> : null}
-                  {primaryText} <ArrowRight size={16} />
+                <button
+                  type="button"
+                  className={`btn flex-1 sm:flex-none ${celebrating ? 'btn-done' : ''}`}
+                  onClick={() => !busy && primary()}
+                  aria-disabled={busy || undefined}
+                  data-complete-button
+                  data-celebrating={celebrating || undefined}
+                >
+                  {celebrating ? <Check size={16} className="done-check" aria-hidden="true" /> : pending ? <Loader2 size={16} className="animate-spin motion-reduce:animate-none" /> : null}
+                  {primaryText} {!celebrating && <ArrowRight size={16} />}
                 </button>
               </>
             ) : (
@@ -172,6 +217,7 @@ export function LessonComplete({
         className="lesson-bar no-print fixed inset-x-3 bottom-3 z-40 lg:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         data-away={endVisible || undefined}
+        data-pinned={pinned || undefined}
         aria-hidden={endVisible || undefined}
         inert={endVisible || undefined}
       >
@@ -181,17 +227,36 @@ export function LessonComplete({
               <ArrowLeft size={18} />
             </Link>
           ) : <span className="h-11 w-11" />}
-          {signedIn ? (
+          {signedIn && walking ? (
+            // Before the last step, the bar walks the lesson; finishing stays on the end card.
             <button
               type="button"
-              onClick={() => !pending && primary()}
-              aria-disabled={pending || undefined}
+              onClick={() => {
+                setPinned(true);
+                requestStep(step!.index + 1);
+              }}
+              data-bar-action="next-step"
+              className="sans relative flex h-11 min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-[var(--glass-inner-2)] px-3 text-small font-medium text-[var(--ink)] transition-colors hover:bg-[var(--glass-inner-hover)]"
+            >
+              <span aria-hidden="true" className="bar-progress absolute inset-x-5 top-0 h-[2px] origin-left rounded-full bg-[var(--accent)]" style={{ transform: `scaleX(${(step!.index + 1) / step!.count})` }} />
+              <ArrowDown size={16} className="shrink-0" aria-hidden="true" />
+              <span className="truncate">{labels.nextStep}</span>
+              <span className="mono shrink-0 text-micro text-[var(--faint)]">{step!.index + 1}/{step!.count}</span>
+            </button>
+          ) : signedIn ? (
+            <button
+              type="button"
+              onClick={() => !busy && primary()}
+              aria-disabled={busy || undefined}
+              aria-label={barText === primaryText ? undefined : primaryText}
+              data-bar-action={done ? 'after' : 'finish'}
+              data-celebrating={celebrating || undefined}
               className={`sans flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-small font-medium transition-colors ${
-                done ? 'bg-[var(--ok-soft)] text-[var(--ink)]' : 'bg-[var(--accent)] text-[var(--on-accent)]'
+                done || celebrating ? 'bg-[var(--ok-soft)] text-[var(--ink)]' : 'bg-[var(--accent)] text-[var(--on-accent)]'
               }`}
             >
-              {pending ? <Loader2 size={16} className="shrink-0 animate-spin motion-reduce:animate-none" /> : done ? <CheckCircle2 size={16} className="shrink-0 text-[var(--ok)]" /> : <Circle size={16} className="shrink-0" />}
-              <span className="truncate">{primaryText}</span>
+              {celebrating ? <Check size={16} className="done-check shrink-0 text-[var(--ok)]" aria-hidden="true" /> : pending ? <Loader2 size={16} className="shrink-0 animate-spin motion-reduce:animate-none" /> : done ? <CheckCircle2 size={16} className="shrink-0 text-[var(--ok)]" /> : <Check size={16} className="shrink-0" aria-hidden="true" />}
+              <span className="truncate">{barText}</span>
             </button>
           ) : (
             <Link href={signInHref} className="sans flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-small font-medium text-[var(--ink-soft)]">

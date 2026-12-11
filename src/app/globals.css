@@ -758,7 +758,7 @@ kbd {
 }
 .lesson-bar { transition: transform .26s var(--ease), opacity .2s var(--ease); }
 .lesson-bar[data-away],
-html[data-scroll="down"] .lesson-bar:not(:focus-within),
+html[data-scroll="down"] .lesson-bar:not(:focus-within):not([data-pinned]),
 html[data-typing] .lesson-bar { transform: translateY(calc(100% + 16px)); opacity: 0; pointer-events: none; }
 
 /* ---------- app shell (app-shell.tsx): nav pills, the Learn menu, the phone tab bar and sheets ---------- */
@@ -837,6 +837,13 @@ html[data-typing] .tabbar { transform: translateY(calc(100% + 16px)); opacity: 0
 }
 .complete-mark[data-done] svg { animation: complete-pop .22s var(--ease); }
 @keyframes complete-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+/* The done state on the completion button: a check pops in (transform and opacity only), the
+   button settles to the "done" green, then the page moves on. Reduced motion: the same state, still. */
+.btn.btn-done { background: var(--ok); color: var(--paper); box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--ok) 70%, transparent); }
+.done-check { animation: done-check .32s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes done-check { from { transform: scale(.3) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.bar-progress { transition: transform .3s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .done-check, .complete-mark[data-done] svg { animation: none; transform: none; } }
 .palette-snippet mark { background: color-mix(in srgb, var(--gold) 28%, transparent); color: var(--ink); border-radius: 3px; padding: 0 .1em; }
 /* Theme switch: one step, no panel repainting on its own schedule (see settings-menu.tsx). */
 .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
@@ -1191,3 +1198,33 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .story-act { break-inside: avoid; }
 }
 }
+
+/* ---------- finishing a course (/course/complete, /study/complete) ---------- */
+.finish-seal {
+  background: var(--ok); color: var(--paper);
+  box-shadow: 0 0 0 5px var(--ok-soft), 0 10px 24px -12px color-mix(in srgb, var(--ok) 70%, transparent);
+  animation: finish-seal .6s cubic-bezier(.2, 1.3, .4, 1) .25s both;
+}
+@keyframes finish-seal { from { transform: scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+.finish-stats { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+.finish-stat { padding: 1.1rem .8rem 1.2rem; min-width: 0; }
+.finish-stat:first-child { padding-left: 0; }
+.finish-stat + .finish-stat { border-left: 1px solid var(--rule); }
+.finish-stat .kicker { letter-spacing: .12em; line-height: 1.5; }
+@media (min-width: 640px) {
+  .finish-stat { padding: 1.5rem 1.75rem 1.6rem; }
+  .finish-stat .kicker { letter-spacing: .18em; }
+}
+.finish-figure {
+  font-family: var(--serif); font-size: var(--text-display); line-height: .9; font-weight: 400; letter-spacing: -.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  background: linear-gradient(160deg, var(--accent), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.finish-then { padding-left: 1.1rem; border-left: 2px solid; border-image: linear-gradient(var(--accent), var(--gold)) 1; }
+.finish-door { transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease); }
+.finish-door:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .finish-seal { animation: none; } }
+
+/* The offer page's three answers. */
+.answer-section { scroll-margin-top: 6.5rem; }
+.answer-section:target { box-shadow: 0 0 0 2px var(--accent), var(--shadow-lift); }

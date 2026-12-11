@@ -3,12 +3,22 @@ import { getLibrary, getQuestions, getSessions } from './content';
 import { getLessons } from './study';
 import { getPractices } from './practices';
 import { pick, t, type Lang } from './i18n';
+import { COURSE_CHANGED_KEY, FIRST_IMPRESSION_KEY, STUDY_CHANGED_KEY } from './finish';
 
 const LESSON = { en: 'Lesson', es: 'Lección', pt: 'Lição' };
+
+const FIXED_NOTES: Record<string, { title: Record<Lang, string>; href: string }> = {
+  [FIRST_IMPRESSION_KEY]: { title: { en: 'Your first impression of Mark 1', es: 'Tu primera impresión de Marcos 1', pt: 'Sua primeira impressão de Marcos 1' }, href: '/course/1#first-impression' },
+  [COURSE_CHANGED_KEY]: { title: { en: 'Has anything changed? (the course)', es: '¿Ha cambiado algo? (el curso)', pt: 'Algo mudou? (o curso)' }, href: '/course/complete' },
+  [STUDY_CHANGED_KEY]: { title: { en: 'Has anything changed? (Reading the Bible Well)', es: '¿Ha cambiado algo? (Leer bien la Biblia)', pt: 'Algo mudou? (Ler bem a Bíblia)' }, href: '/study/complete' },
+};
 
 /** Turns an item key ('course:3', 'study:2', 'question:hell', 'library:roots/praus', 'practice:lament') back into a title and link. */
 export function describeItem(key: string, lang: Lang): { title: string; href: string; kind: string } {
   const [kind, id = ''] = key.split(':');
+  // Notes kept under a fixed key (src/lib/finish.ts), not under a session or lesson.
+  const fixed = FIXED_NOTES[key];
+  if (fixed) return { kind, title: pick(fixed.title, lang), href: fixed.href };
   if (kind === 'course') {
     const s = getSessions(lang).find((x) => String(x.n) === id);
     return { kind, title: s ? `${t('session', lang)} ${s.n}: ${s.title}` : key, href: `/course/${id}` };
