@@ -82,7 +82,7 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
     return (
       <div className="shell max-w-2xl pt-16">
         <div className="paper rise rounded-surface p-8 text-center sm:p-12" role="alert">
-          <p className="kicker kicker-accent">{tx('slow')}</p>
+          <h1 className="kicker kicker-accent m-0">{tx('slow')}</h1>
           <p className="mt-4 text-body text-[var(--ink-soft)]">{tx('slowP')}</p>
         </div>
       </div>

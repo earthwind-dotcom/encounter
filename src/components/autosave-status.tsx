@@ -103,16 +103,16 @@ export function AutosaveNotice({
           <Icon size={15} className="autosave-notice-icon" aria-hidden="true" />
           <p className="m-0 min-w-0 flex-1">{message}</p>
           {(status === 'error' || status === 'offline') && (
-            <button type="button" onClick={onRetry} className="btn btn-ghost btn-sm min-h-10">
+            <button type="button" onClick={onRetry} className="btn btn-ghost btn-sm min-h-11">
               <RotateCcw size={14} aria-hidden="true" /> {labels.retry}
             </button>
           )}
           {status === 'signed_out' && (
             <span className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => void copy()} className="btn btn-ghost btn-sm min-h-10">
+              <button type="button" onClick={() => void copy()} className="btn btn-ghost btn-sm min-h-11">
                 {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />} {copied ? labels.copied : labels.copy}
               </button>
-              <a href={`/signin?next=${encodeURIComponent(path ?? '/')}`} target="_blank" rel="noopener" className="btn btn-sm min-h-10">
+              <a href={`/signin?next=${encodeURIComponent(path ?? '/')}`} target="_blank" rel="noopener" className="btn btn-sm min-h-11">
                 <LogIn size={14} aria-hidden="true" /> {labels.signIn}
               </a>
             </span>

@@ -48,7 +48,7 @@ export function AuthorStrip({ lang }: { lang: Lang }) {
         </div>
         <div className="flex flex-wrap gap-3 md:flex-col md:items-stretch">
           <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} aria-hidden="true" /> {pick(AUTHOR.write, lang)}</Link>
-          <Link href="/about/what" className="sans group inline-flex items-center justify-center gap-1.5 text-small font-medium text-[var(--accent-ink)]">
+          <Link href="/about/what" className="hit sans group inline-flex items-center justify-center gap-1.5 text-small font-medium text-[var(--accent-ink)]">
             {pick(AUTHOR.more, lang)} <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>

@@ -1,0 +1,137 @@
+/* ============================================================
+   Accessibility layer (Later Week 4 sweep: F160 F177 F178).
+   Additive on top of globals.css: touch targets, forced colors
+   (Windows High Contrast), a non-color cue for pressed states,
+   and reduced transparency for the surfaces globals.css leaves
+   frosted. `npm run check:a11y` checks the result.
+   ============================================================ */
+
+/* ---------- 44px touch targets without changing the look ----------
+   A compact control keeps its drawn size; an invisible ::after grows its tap area to at least
+   44 x 44, centred (WCAG 2.5.5). The percentages resolve against the control's own box, so a
+   control that is already 44px or more gets no extra area. `.hit` is the opt-in utility;
+   the selectors below are the shared components that need it everywhere. */
+@layer components {
+  .hit,
+  .btn,
+  .nav-pill,
+  a.kicker,
+  .ws-switch button,
+  .journey-node,
+  .ws-chip,
+  .ws-icon-btn {
+    position: relative;
+  }
+  .hit::after,
+  .btn::after,
+  .nav-pill::after,
+  a.kicker::after,
+  .ws-switch button::after,
+  .journey-node::after,
+  .ws-chip::after,
+  .ws-icon-btn::after {
+    content: "";
+    position: absolute;
+    top: min(0px, calc(50% - 1.375rem));
+    bottom: min(0px, calc(50% - 1.375rem));
+    left: min(0px, calc(50% - 1.375rem));
+    right: min(0px, calc(50% - 1.375rem));
+    border-radius: inherit;
+  }
+  /* Rows of small links (footers, rails, "see all" lines): the row itself is 44px tall. */
+  .tap-row {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* ---------- pressed and current states: a cue that is not only a tint (F178) ---------- */
+.ws-switch button[aria-pressed="true"] {
+  box-shadow: var(--shadow-glass), inset 0 0 0 1px var(--rule-strong);
+}
+
+/* ---------- reduced transparency: every frosted surface turns solid ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .sheet,
+  .ws-panel,
+  .catalog-bar,
+  .header-glass,
+  .settings-pop {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--paper) !important;
+  }
+  .plate-tag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(14 10 7 / .88);
+  }
+  dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(20 12 6 / .5);
+  }
+}
+
+/* ---------- Windows High Contrast and other forced-color modes (F178) ----------
+   Forced colors drop backgrounds and box-shadows, which is how the app draws pills, badges, glass
+   edges, focus halos and the selected state. Put real borders and system colors back. */
+@media (forced-colors: active) {
+  /* Surfaces keep an edge. */
+  .glass, .glass-strong, .card, .sheet, .ws-panel, .settings-pop, .catalog-bar, .well,
+  .header-glass, dialog {
+    border: 1px solid CanvasText;
+  }
+  /* Badges, pills and chips read as shapes. */
+  .conf:not([data-weight="quiet"]), .pill, .session-tag, .lang-chip, .ws-chip, .catalog-chip, .you-chip, .follow-chip {
+    border: 1px solid CanvasText;
+  }
+  .conf::before, .evidence-swatch, .unread-dot, .reader-band-dot {
+    forced-color-adjust: none;
+    background: CanvasText;
+    box-shadow: none;
+  }
+  /* Selected, pressed and current: the system highlight pair. */
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [aria-current="page"],
+  [aria-current="step"],
+  [aria-current="true"],
+  [aria-expanded="true"].nav-pill,
+  .nav-pill-on,
+  .tab[data-on],
+  .session-tag[data-current],
+  .ws-word[data-on] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight;
+  }
+  [aria-current] svg, [aria-pressed="true"] svg { color: inherit; }
+  /* Progress bars and rings. */
+  .bar, .evidence-bar { border: 1px solid CanvasText; }
+  .bar > span, .evidence-bar > span, .bar-progress {
+    forced-color-adjust: none;
+    background: Highlight !important;
+  }
+  svg circle[stroke="url(#ring-g)"], .ring-arc {
+    stroke: Highlight !important;
+  }
+  /* Focus: outlines survive forced colors, halos drawn with box-shadow don't. */
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+  .input:focus, .sheet-line:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+  .btn { border: 1px solid ButtonText; }
+  .btn[disabled], .btn[aria-disabled="true"] { border-color: GrayText; color: GrayText; }
+  /* Text drawn as a gradient (background-clip: text) turns into plain text. */
+  .ink-gradient { background: none; color: CanvasText; }
+}
+
+/* The lesson band on phones: both controls fill the 44px row. */
+.reader-band-steps, .reader-band-notes { min-height: 2.75rem; }

@@ -192,6 +192,14 @@ export const CONFIDENCE = {
 export type Confidence = keyof typeof CONFIDENCE;
 export const isConfidence = (v: string): v is Confidence => v in CONFIDENCE;
 
+/**
+ * What a screen reader hears before a confidence label, so "Debated" reads as "Confidence: Debated."
+ * and never runs into the claim beside it (critic panel F177). Sighted readers see only the badge.
+ */
+export const CONF_PREFIX: Record<Lang, string> = { en: 'Confidence: ', es: 'Confianza: ', pt: 'Confiança: ' };
+/** The badge's inner HTML: hidden prefix, the label, hidden full stop. For server-rendered HTML strings. */
+export const confInnerHtml = (label: string, lang: Lang) => `<span class="sr-only">${CONF_PREFIX[lang]}</span>${label}<span class="sr-only">. </span>`;
+
 /** Singular and plural forms of a counted word. */
 export type Plural = Record<Lang, { one: string; other: string }>;
 export const QUESTION_WORD: Plural = {

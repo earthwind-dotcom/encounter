@@ -144,11 +144,11 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
               )}
             </div>
             <div className="space-y-4">
-              <Link href="/study/8" className="sans group flex items-center gap-3 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+              <Link href="/study/8" className="sans group flex min-h-11 items-center gap-3 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
                 <IconTile className="!h-9 !w-9"><GraduationCap size={16} /></IconTile>
                 <span>{pick(F.lesson, lang)}{!canOpen('/study/8', !!user) && <> <FreeAccountTag lang={lang} /></>}</span>
               </Link>
-              <Link href="/talk" className="sans group flex items-center gap-3 border-t border-[var(--rule)] pt-4 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+              <Link href="/talk" className="sans group flex min-h-11 items-center gap-3 border-t border-[var(--rule)] pt-4 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
                 <IconTile className="!h-9 !w-9"><MessageCircle size={16} /></IconTile>
                 {t('navTalk', lang)}
               </Link>

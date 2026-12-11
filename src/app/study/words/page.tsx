@@ -76,9 +76,9 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
             </label>
             <button type="submit" className="btn"><Search size={15} /> {pick(W.go, lang)}</button>
             {missing && <p id="ref-error" role="alert" className="sans m-0 w-full text-small font-medium text-[var(--danger)]">{problem}</p>}
-            <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-micro text-[var(--ink-soft)]">
+            <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 text-micro text-[var(--ink-soft)]">
               {pick(W.try, lang)}:
-              {tries.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="font-medium">{t}</Link>)}
+              {tries.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="inline-flex min-h-11 items-center font-medium">{t}</Link>)}
             </p>
           </form>
           {passage && (
@@ -96,12 +96,12 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
           <section className="paper p-5">
             <p className="kicker">{pick(W.method, lang)}</p>
             <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.methodBody, lang)}</p>
-            <Link href="/study/8" className="sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
+            <Link href="/study/8" className="hit sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
           </section>
           <section className="paper p-5">
             <p className="kicker">{pick(W.families, lang)}</p>
             <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.familiesBody, lang)}</p>
-            <Link href="/study/families" className="sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.familiesLink, lang)} <ArrowRight size={14} /></Link>
+            <Link href="/study/families" className="hit sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.familiesLink, lang)} <ArrowRight size={14} /></Link>
           </section>
           {study && (
             <Link href="/study/notebook" className="paper lift flex items-center gap-3 rounded-surface p-4 text-[var(--ink)]">

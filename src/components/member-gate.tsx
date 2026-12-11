@@ -41,12 +41,12 @@ export const FreeAccountTag = ({ lang, className = '' }: { lang: Lang; className
 );
 
 /** On a locked lesson: the outline of what's inside, as plain text (no links into a page you can't read). */
-export function StepsPreview({ label, steps }: { label: string; steps: { id: string; text: string }[] }) {
+export function StepsPreview({ label, steps, textLang }: { label: string; steps: { id: string; text: string }[]; textLang?: string }) {
   if (!steps.length) return null;
   return (
     <section className="rise rise-2 border-t border-[var(--rule-strong)] pt-6" aria-label={label}>
       <p className="kicker">{label}</p>
-      <ol className="mt-4 grid list-none gap-x-8 gap-y-0 p-0 sm:grid-cols-2">
+      <ol lang={textLang} className="mt-4 grid list-none gap-x-8 gap-y-0 p-0 sm:grid-cols-2">
         {steps.map((s, i) => (
           <li key={s.id} className="flex items-baseline gap-3 border-t border-[var(--rule)] py-3 text-ui leading-snug text-[var(--ink-soft)]">
             <span className="mono text-micro text-[var(--accent)]">{String(i + 1).padStart(2, '0')}</span>

@@ -30,7 +30,8 @@
     "check:shell": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-shell.mts",
     "check:join": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-join.mts",
     "check:measures": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-measures.mts",
-    "check:follow": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-follow.mts"
+    "check:follow": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-follow.mts",
+    "check:a11y": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-a11y.mts"
   },
   "engines": {
     "node": "22.x"

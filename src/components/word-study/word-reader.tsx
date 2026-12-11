@@ -9,6 +9,7 @@ import type { ReaderVerse, ReaderWord } from '@/lib/word-study';
 import { formatGloss, origAttrs } from '@/lib/word-segments';
 import '@/app/orig-fonts.css';
 import { bookName } from '@/lib/bible-books';
+import { onTabListKey } from '@/lib/tab-keys';
 
 export interface WordReaderPassage {
   label: string;
@@ -193,16 +194,17 @@ export function WordReader({
       </header>
 
       {passages.length > 1 && (
-        <div role="tablist" aria-label={labels.title} className="scrollbar-none flex gap-1.5 overflow-x-auto px-5 pt-4 sm:px-7">
+        <div role="tablist" aria-label={labels.title} onKeyDown={(e) => onTabListKey(e, (i) => { setTab(i); setOpen(false); setPick(null); })} className="scrollbar-none flex gap-1.5 overflow-x-auto px-5 pt-4 sm:px-7">
           {passages.map((x, i) => (
             <button
               key={x.label}
               role="tab"
               type="button"
               aria-selected={i === tab}
+              tabIndex={i === tab ? 0 : -1}
               aria-controls={`${id}-panel`}
               onClick={() => { setTab(i); setOpen(false); setPick(null); }}
-              className={`sans min-h-10 shrink-0 rounded-full px-3.5 py-2 text-micro font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
+              className={`sans min-h-11 shrink-0 rounded-full px-3.5 py-2 text-micro font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
             >
               {x.label}
             </button>
@@ -506,9 +508,9 @@ function WordBody({
   return (
     <div className="ws-panel-body space-y-5 px-5 py-4 sm:px-6 lg:space-y-6 lg:py-5">
       {words.length > 1 && (
-        <div role="tablist" aria-label={labels.original} className="flex flex-wrap gap-1.5">
+        <div role="tablist" aria-label={labels.original} onKeyDown={(e) => onTabListKey(e, setWordIx)} className="flex flex-wrap gap-1.5">
           {words.map((w, i) => (
-            <button key={`${w.strong}:${i}`} role="tab" type="button" aria-selected={i === wordIx} onClick={() => setWordIx(i)} className={`ws-chip ${i === wordIx ? 'ws-chip-on' : ''}`}>
+            <button key={`${w.strong}:${i}`} role="tab" type="button" aria-selected={i === wordIx} tabIndex={i === wordIx ? 0 : -1} onClick={() => setWordIx(i)} className={`ws-chip ${i === wordIx ? 'ws-chip-on' : ''}`}>
               <span {...origAttrs(!!w.strong?.startsWith('H'))} className="orig">{w.original}</span>
             </button>
           ))}
@@ -543,7 +545,7 @@ function WordBody({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="kicker m-0">{labels.basicMeaning}</p>
               {alt && (
-                <button type="button" onClick={() => setAlt(null)} className="sans inline-flex min-h-10 items-center gap-1 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
+                <button type="button" onClick={() => setAlt(null)} className="sans inline-flex min-h-11 items-center gap-1 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
                   <ArrowLeft size={14} aria-hidden="true" /> {labels.backTo.replace('{lemma}', '')}<span {...origAttrs(hebrew)} className="orig">{alt.from}</span>
                 </button>
               )}
@@ -588,7 +590,7 @@ function WordBody({
           </section>
 
           {data.family && (
-            <a href={`/study/families/${data.family}`} className="sans inline-flex min-h-10 items-center gap-1.5 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
+            <a href={`/study/families/${data.family}`} className="sans inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
               {labels.family} <ArrowRight size={14} aria-hidden="true" />
             </a>
           )}
@@ -596,12 +598,12 @@ function WordBody({
           {/* 3. Save, and how often it comes up here. */}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {studyId ? (
-              <button type="button" onClick={() => saved !== 'saving' && saved !== 'saved' && save()} aria-disabled={saved === 'saving' || saved === 'saved' || undefined} className="btn btn-sm min-h-10">
+              <button type="button" onClick={() => saved !== 'saving' && saved !== 'saved' && save()} aria-disabled={saved === 'saving' || saved === 'saved' || undefined} className="btn btn-sm min-h-11">
                 {saved === 'saved' ? <Check size={14} /> : saved === 'saving' ? <Loader2 size={14} className="animate-spin motion-reduce:animate-none" /> : <NotebookPen size={14} />}
                 {saved === 'saved' ? labels.saved : labels.save}
               </button>
             ) : (
-              <a href={startHref} className="btn btn-ghost btn-sm min-h-10"><NotebookPen size={14} /> {labels.startNotebook}</a>
+              <a href={startHref} className="btn btn-ghost btn-sm min-h-11"><NotebookPen size={14} /> {labels.startNotebook}</a>
             )}
             {/* Focus stays on the button (aria-disabled, not disabled); the result is announced here. */}
             <span role="status" className={saved === 'error' ? 'sans text-micro text-[var(--danger)]' : 'sr-only'}>
@@ -628,7 +630,7 @@ function WordBody({
               ))}
             </ol>
             {uses.length < data.total && (
-              <button type="button" onClick={() => !more && loadMore()} aria-disabled={more || undefined} className="btn btn-ghost btn-sm mt-3 min-h-10">
+              <button type="button" onClick={() => !more && loadMore()} aria-disabled={more || undefined} className="btn btn-ghost btn-sm mt-3 min-h-11">
                 {more && <Loader2 size={14} className="animate-spin motion-reduce:animate-none" />} {labels.more} ({data.total - uses.length})
               </button>
             )}
@@ -637,7 +639,7 @@ function WordBody({
           {/* 5. The raw dictionary entry, folded away. */}
           {(def || data.entry.homonyms) && (
             <details className="ws-entry group">
-              <summary className="sans flex min-h-10 cursor-pointer list-none items-center gap-2 text-small font-medium text-[var(--accent-ink)]">
+              <summary className="sans flex min-h-11 cursor-pointer list-none items-center gap-2 text-small font-medium text-[var(--accent-ink)]">
                 <ChevronDown size={15} aria-hidden="true" className="transition-transform group-open:rotate-180" /> {labels.fullEntry}
               </summary>
               <div className="ws-def mt-2"><RichText text={def} /></div>
@@ -675,7 +677,7 @@ function Template({ text, parts }: { text: string; parts: Record<string, React.R
 
 function LookUp({ form, label, onPick }: { form: { lemma: string; strong: string }; label: string; onPick: () => void }) {
   return (
-    <button type="button" onClick={onPick} className="sans inline-flex min-h-10 items-center gap-1 align-middle font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
+    <button type="button" onClick={onPick} className="sans inline-flex min-h-11 items-center gap-1 align-middle font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
       {label.replace('{lemma}', '')}<span lang="grc" className="orig">{form.lemma}</span> <span className="mono text-micro text-[var(--faint)]">{form.strong}</span>
     </button>
   );

@@ -208,7 +208,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
         <div className="mx-auto max-w-[52rem] space-y-6">
           {headBlock}
           {askBlock}
-          <StepsPreview steps={toc} label={pick(L.steps, lang)} />
+          <StepsPreview steps={toc} label={pick(L.steps, lang)} textLang={textLang} />
           <JoinPanel
             lang={lang}
             next={`/course/${n}`}
@@ -217,7 +217,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           />
           <SessionQuestions questions={raises} lang={lang} />
           <p className="sans text-center text-small text-[var(--ink-soft)]">
-            <Link href="/course/1">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
+            <Link href="/course/1" className="hit">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
           </p>
         </div>
       </article>

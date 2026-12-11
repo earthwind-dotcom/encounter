@@ -175,7 +175,7 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
         type="button"
         onClick={open}
         aria-label={c('search')}
-        className="sans hidden h-9 items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--glass-inner)] pl-3 pr-1.5 text-small text-[var(--faint)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] lg:inline-flex"
+        className="hit sans hidden h-9 items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--glass-inner)] pl-3 pr-1.5 text-small text-[var(--faint)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] lg:inline-flex"
       >
         <Search size={15} aria-hidden="true" />
         <kbd>⌘K</kbd>

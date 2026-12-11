@@ -3,9 +3,10 @@
  * Every input is our own rendered content (Markdown we wrote, or the imported Marginalia
  * articles), never user input.
  */
-import { CONFIDENCE, type Lang } from './i18n';
+import { CONFIDENCE, confInnerHtml, type Lang } from './i18n';
 
-const BADGE = String.raw`<span class="conf"[^>]*>[^<]*<\/span>(?:<span class="conf-note">[\s\S]*?<\/span>)?`;
+// The badge holds its label and the hidden "Confidence:" prefix and full stop (F177).
+const BADGE = String.raw`<span class="conf"[^>]*>(?:[^<]|<span class="sr-only">[^<]*<\/span>)*<\/span>(?:<span class="conf-note">[\s\S]*?<\/span>)?`;
 
 /**
  * A confidence label that closes a paragraph or list item ("... from the 50s. [consensus]") moves
@@ -54,7 +55,7 @@ export function annotateStanding(html: string): string {
       if (!m) return `<span class="standing-item">${part.trim()}</span>`;
       const key = KEYS.find((x) => x === m[1].toLowerCase())!;
       const claim = part.replace(LEGACY_LABEL, ' ').trim();
-      return `<span class="standing-item"><span class="conf" data-conf="${key}">${CONFIDENCE[key][lang]}</span>${claim}</span>`;
+      return `<span class="standing-item"><span class="conf" data-conf="${key}">${confInnerHtml(CONFIDENCE[key][lang], lang)}</span>${claim}</span>`;
     });
     return `<span class="wide"><k>${k}</k><span class="standing">${items.join('')}</span></span>`;
   });

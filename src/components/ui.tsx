@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { CONFIDENCE, pick, type Confidence, type Lang } from '@/lib/i18n';
+import { CONF_PREFIX, CONFIDENCE, pick, type Confidence, type Lang } from '@/lib/i18n';
 import { confKey, evidenceCounts } from '@/lib/evidence';
 
 /** What each confidence label means, from docs/EDITORIAL.md. */
@@ -53,7 +53,9 @@ export function EvidenceBar({ labels, lang, className = '', caption }: { labels:
       <span className="evidence-counts">
         {counts.map(({ key, n }) => (
           <span key={key} className="conf" data-conf={key} data-weight="quiet">
+            <span className="sr-only">{CONF_PREFIX[lang]}</span>
             <b>{n}</b> {CONFIDENCE[key][lang]}
+            <span className="sr-only">. </span>
           </span>
         ))}
       </span>
@@ -65,10 +67,10 @@ export function EvidenceBar({ labels, lang, className = '', caption }: { labels:
 export function EvidenceKey({ lang, title }: { lang: Lang; title: string }) {
   return (
     <details className="evidence-key group border-y border-[var(--rule-strong)] py-2">
-      <summary className="sans flex min-h-10 cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
+      <summary className="sans flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
         <span className="font-semibold text-[var(--ink)]">{title}</span>
         {(Object.keys(CONFIDENCE) as Confidence[]).map((k) => (
-          <span key={k} className="conf" data-conf={k} data-weight="quiet">{CONFIDENCE[k][lang]}</span>
+          <span key={k} className="conf" data-conf={k} data-weight="quiet"><ConfSr lang={lang}>{CONFIDENCE[k][lang]}</ConfSr></span>
         ))}
         <ArrowRight size={14} aria-hidden="true" className="ml-auto rotate-90 text-[var(--accent)] transition-transform group-open:-rotate-90" />
       </summary>
@@ -77,8 +79,19 @@ export function EvidenceKey({ lang, title }: { lang: Lang; title: string }) {
   );
 }
 
+/** A label's words with the hidden "Confidence: " before and a full stop after, for screen readers (F177). */
+export function ConfSr({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  return (
+    <>
+      <span className="sr-only">{CONF_PREFIX[lang]}</span>
+      {children}
+      <span className="sr-only">. </span>
+    </>
+  );
+}
+
 export function ConfBadge({ k, lang }: { k: Confidence; lang: Lang }) {
-  return <span className="conf" data-conf={k}>{CONFIDENCE[k][lang]}</span>;
+  return <span className="conf" data-conf={k}><ConfSr lang={lang}>{CONFIDENCE[k][lang]}</ConfSr></span>;
 }
 
 /** The five labels with their meanings: the trust engine, explained. */
@@ -138,7 +151,7 @@ export function SectionHead({ id, kicker, title, href, linkLabel }: { id?: strin
         {title && <h2 id={id} className="mt-2 text-heading font-medium leading-tight tracking-[-.012em]">{title}</h2>}
       </div>
       {href && linkLabel && (
-        <Link href={href} className="sans group inline-flex items-center gap-1.5 text-small font-medium">
+        <Link href={href} className="hit sans group inline-flex items-center gap-1.5 text-small font-medium">
           {linkLabel} <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}

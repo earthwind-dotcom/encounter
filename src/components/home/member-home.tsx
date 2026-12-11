@@ -328,7 +328,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             <p className="kicker">{c('mapKicker')}</p>
             <h2 id="map-h" className="mt-1.5 text-title font-medium leading-tight">{c('mapTitle')}</h2>
           </div>
-          <Link href="/course" className="sans text-small font-medium">{c('allSessions')} <ArrowRight size={14} className="inline -translate-y-px" aria-hidden="true" /></Link>
+          <Link href="/course" className="hit sans text-small font-medium">{c('allSessions')} <ArrowRight size={14} className="inline -translate-y-px" aria-hidden="true" /></Link>
         </div>
         <div className="paper mt-4 p-5 sm:p-6">
           <JourneyMap
@@ -504,6 +504,8 @@ function ContinueCard({
   const sessionItem = isCourse ? sessions.find((x) => x.n === target.n) : undefined;
   const allSteps = sessionItem ? sessionSteps(sessionItem, lang) : lessonItem ? lessonSteps(lessonItem, lang) : [];
   const steps = stepWindow(allSteps, step);
+  // The step names come from the text itself: English when it isn't translated yet.
+  const stepsLang = (sessionItem ?? lessonItem)?.translated === false ? 'en' : lang;
   const stepBase = `/${target.track}/${target.n}`;
   const unitKey = isCourse ? sessions.find((x) => x.n === target.n)?.unit : undefined;
   const partItems = unitKey ? sessions.filter((x) => x.unit === unitKey) : lessons.filter((x) => x.part === lessons.find((l) => l.n === target.n)?.part);
@@ -528,7 +530,7 @@ function ContinueCard({
           <Link href={target.href} className="btn !px-7 !py-3.5 text-ui">
             {target.mode === 'resume' ? c('continue') : `${c('open')} ${unitWord.toLowerCase()} ${shownN}`} <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Link href={isCourse ? '/course' : '/study'} className="sans text-small font-medium">{isCourse ? c('allSessions') : c('allLessons')}</Link>
+          <Link href={isCourse ? '/course' : '/study'} className="hit sans text-small font-medium">{isCourse ? c('allSessions') : c('allLessons')}</Link>
         </div>
         {steps.rows.length > 0 && (
           <nav className="mt-6" aria-labelledby="steps-h">
@@ -536,13 +538,13 @@ function ContinueCard({
               <span id="steps-h" className="font-semibold uppercase tracking-[.1em] text-[var(--ink-soft)]">{isCourse ? c('inSession') : c('inLesson')}</span>
               <span className="mono text-[var(--faint)]">{c('stepsCount').replace('{n}', String(steps.total))}</span>
             </p>
-            <ol className="m-0 mt-2 list-none border-t border-[var(--rule)] p-0">
+            <ol lang={stepsLang} className="m-0 mt-2 list-none border-t border-[var(--rule)] p-0">
               {steps.rows.map((r) => (
                 <li key={r.id} className="border-b border-[var(--rule)]">
                   <Link
                     href={`${stepBase}#${r.id}`}
                     aria-current={r.state === 'here' ? 'step' : undefined}
-                    className="group flex min-h-9 items-center gap-3 py-1.5 text-[var(--ink)] pointer-coarse:min-h-11"
+                    className="group flex min-h-11 items-center gap-3 py-1.5 text-[var(--ink)]"
                   >
                     <span
                       aria-hidden="true"

@@ -234,15 +234,38 @@ describe('library import', () => {
 
 describe('confidence badge markup', () => {
   it('tags each badge with its key so the interface can color it, keeping class="conf"', () => {
-    expect(withBadges('[consensus] x')).toContain('<span class="conf" data-conf="consensus">Consensus</span>');
-    expect(withBadges('[my read]', 'es')).toContain('data-conf="our read">Nuestra lectura<');
+    expect(withBadges('[consensus] x')).toContain('<span class="conf" data-conf="consensus"><span class="sr-only">Confidence: </span>Consensus<span class="sr-only">. </span></span>');
+    expect(withBadges('[my read]', 'es')).toContain('</span>Nuestra lectura<');
     expect(withBadges('[strong majority: most agree]')).toContain('data-conf="strong majority"');
+  });
+});
+
+describe('confidence labels for screen readers (F177)', () => {
+  it('says "Confidence:" before every Markdown badge, in the reader’s language, and ends it with a full stop', () => {
+    expect(withBadges('[debated] x', 'en')).toContain('<span class="sr-only">Confidence: </span>Debated<span class="sr-only">. </span>');
+    expect(withBadges('[debated] x', 'es')).toContain('<span class="sr-only">Confianza: </span>En debate<span class="sr-only">. </span>');
+    expect(withBadges('[debated] x', 'pt')).toContain('<span class="sr-only">Confiança: </span>Em debate<span class="sr-only">. </span>');
+  });
+  it('prefixes the imported articles’ badges in the language of the block they sit in', () => {
+    const html = tagLegacyBadges('<div class="l-en"><span class="conf">Debated</span></div><div class="l-es"><span class="conf">En debate</span></div><div class="l-pt"><span class="conf">Consenso</span></div>');
+    expect(html).toContain('Confidence: </span>Debated');
+    expect(html).toContain('Confianza: </span>En debate');
+    expect(html).toContain('Confiança: </span>Consenso');
+  });
+  it('leaves no rendered badge without the prefix, in any language', () => {
+    for (const lang of ['en', 'es', 'pt'] as const) {
+      const out = renderMarkdown('[consensus] One. [strong majority] Two. [debated] Three. [our read] Four. [rejected] Five.', lang);
+      const badges = out.match(/<span class="conf"[^>]*>/g) ?? [];
+      const prefixed = out.match(/<span class="conf"[^>]*><span class="sr-only">/g) ?? [];
+      expect(badges.length).toBe(5);
+      expect(prefixed.length).toBe(5);
+    }
   });
 });
 
 describe('library badges', () => {
   it('tags the imported articles’ badges in every language, accents and entities included', () => {
-    expect(tagLegacyBadges('<span class="conf">Debated</span>')).toBe('<span class="conf" data-conf="debated">Debated</span>');
+    expect(tagLegacyBadges('<span class="conf">Debated</span>')).toBe('<span class="conf" data-conf="debated"><span class="sr-only">Confidence: </span>Debated<span class="sr-only">. </span></span>');
     expect(tagLegacyBadges('<span class="conf">Mayor&iacute;a amplia</span>')).toContain('data-conf="strong majority"');
     expect(tagLegacyBadges('<span class="conf">Nossa leitura</span>')).toContain('data-conf="our read"');
     expect(tagLegacyBadges('<span class="conf">Something else</span>')).toBe('<span class="conf">Something else</span>');

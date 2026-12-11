@@ -122,7 +122,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
                 <ul className="m-0 list-none p-0">
                   {q.related.map((r) => (
                     <li key={r.href} className="border-b border-[var(--rule)] last:border-b-0">
-                      <Link href={r.href} className="sans group flex items-start gap-2 py-2.5 text-small leading-snug text-[var(--ink)] hover:text-[var(--accent-ink)]">
+                      <Link href={r.href} className="sans group flex min-h-11 items-start gap-2 py-2.5 text-small leading-snug text-[var(--ink)] hover:text-[var(--accent-ink)]">
                         <ArrowRight size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                         <span>
                           {r.label}
@@ -142,7 +142,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
                   <ArrowRight size={16} aria-hidden="true" className="mt-2 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
                 </Link>
               )}
-              <Link href="/talk" className="sans group flex items-center gap-3 border-t border-[var(--rule)] pt-5 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+              <Link href="/talk" className="sans group flex min-h-11 items-center gap-3 border-t border-[var(--rule)] pt-5 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
                 <IconTile className="!h-9 !w-9"><MessageCircle size={16} /></IconTile>
                 {t('navTalk', lang)}
               </Link>

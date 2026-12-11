@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, Clock, Compass, HandHeart, HelpCircle, Moon, Sprout, Sunrise } from 'lucide-react';
 import { getLang } from '@/lib/lang';
 import { CONFIDENCE, pick, type Lang } from '@/lib/i18n';
+import { ConfSr } from '@/components/ui';
 import { PHOTOS } from '@/lib/photos';
 import { seo } from '@/lib/seo';
 import { getQuestions } from '@/lib/content';
@@ -114,7 +115,7 @@ export default async function RhythmPage() {
         <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">
           {p(RHYTHM.questionsAside)}{' '}
           {(Object.keys(CONFIDENCE) as (keyof typeof CONFIDENCE)[]).map((k, i, all) => (
-            <span key={k}><span className="conf" data-conf={k}>{p(CONFIDENCE[k])}</span>{i < all.length - 1 ? ' ' : ''}</span>
+            <span key={k}><span className="conf" data-conf={k}><ConfSr lang={lang}>{p(CONFIDENCE[k])}</ConfSr></span>{i < all.length - 1 ? ' ' : ''}</span>
           ))}
         </p>
       ),

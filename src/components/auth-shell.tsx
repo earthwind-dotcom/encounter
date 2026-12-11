@@ -36,7 +36,7 @@ export function AuthShell({
   children: React.ReactNode;
 }) {
   const backLink = back && (
-    <Link href={back.href} className="sans inline-flex items-center gap-1.5 text-small font-medium">
+    <Link href={back.href} className="hit sans inline-flex items-center gap-1.5 text-small font-medium">
       <ArrowLeft size={15} aria-hidden="true" /> {back.label}
     </Link>
   );

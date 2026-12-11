@@ -7,8 +7,10 @@ import { createUser } from '@/lib/auth';
 import { stageAnswered } from '@/lib/learner';
 import { PHOTOS } from '@/lib/photos';
 
+// The badge as content.ts writes it: hidden "Confidence: " prefix and full stop around the label (F177).
+const sr = (label: string, prefix = 'Confidence: ') => `<span class="sr-only">${prefix}</span>${label}<span class="sr-only">. </span>`;
 const badge = (k: string, label: string, note = '') =>
-  `<span class="conf" data-conf="${k}">${label}</span>${note ? `<span class="conf-note">${note}</span>` : ''}`;
+  `<span class="conf" data-conf="${k}">${sr(label)}</span>${note ? `<span class="conf-note">${note}</span>` : ''}`;
 
 describe('marginLabels (the annotated edition)', () => {
   it('moves a label that closes a list item to its start, for the margin', () => {
@@ -39,11 +41,11 @@ describe('annotateStanding (imported Library articles)', () => {
           </div></div>`;
   it('turns each claim into a labelled item with the real badge', () => {
     const out = annotateStanding(html);
-    expect(out).toContain('<span class="standing-item"><span class="conf" data-conf="consensus">Consensus</span>quotes Ps 37:11</span>');
-    expect(out).toContain('<span class="conf" data-conf="rejected">Rejected</span>war-horse etymology');
+    expect(out).toContain(`<span class="standing-item"><span class="conf" data-conf="consensus">${sr('Consensus')}</span>quotes Ps 37:11</span>`);
+    expect(out).toContain(`<span class="conf" data-conf="rejected">${sr('Rejected')}</span>war-horse etymology`);
   });
   it('names the label in the language of its block', () => {
-    expect(annotateStanding(html)).toContain('<span class="conf" data-conf="consensus">Consenso</span>cita el Sal 37:11');
+    expect(annotateStanding(html)).toContain(`<span class="conf" data-conf="consensus">${sr('Consenso', 'Confianza: ')}</span>cita el Sal 37:11`);
   });
   it('leaves research lines without labels alone', () => {
     const plain = '<span class="wide"><k>Text</k>Matthew 5:5</span></div>';

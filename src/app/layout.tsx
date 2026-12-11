@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Newsreader, IBM_Plex_Mono, Geist } from 'next/font/google';
 import './globals.css';
+import './a11y.css';
 import { getLang } from '@/lib/lang';
 import { HTML_LANG, t } from '@/lib/i18n';
 import { getCurrentUser } from '@/lib/session';
