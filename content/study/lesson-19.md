@@ -4,13 +4,13 @@ part: letter
 move: observe
 title: "Reading a letter: what question is it answering?"
 question: "You're reading someone else's mail. What were they asking?"
-step: "Reading a letter"
+step: "Observing a letter"
 doTime: "60 min on your passage"
 example: "Romans 6:1–14"
 notebook:
   - id: letter-passage
     label: "Which passage of a letter are you reading?"
-    hint: "Romans 6:1-14, Galatians 5:13-26, Philippians 2:1-11, 1 Corinthians 13 and 1 John 4:7-21 all work well."
+    hint: "Romans 6:1-14, Galatians 5:13-26, Philippians 2:1-11, 1 Corinthians 13 and 1 John 4:7-21 all work well. You'll carry it through all four steps."
     kind: line
   - id: letter-situation
     label: "What was going on with the people it was written to?"
@@ -24,6 +24,10 @@ notebook:
     label: "Trace the argument"
     hint: "Mark every therefore, because, but, so that. One line per step of the reasoning."
     kind: outline
+  - id: letter-questions
+    label: "Questions"
+    hint: "Words, people, customs or steps in the argument you don't understand. Star the two or three that matter most."
+    kind: long
 ---
 
 ## The idea
@@ -34,6 +38,11 @@ that made someone pick up a pen, you have to work out from the letter itself.
 
 The single most useful question to ask of a passage in a letter is: **what question is this
 answering?** Once you can say that, the passage usually opens up.
+
+This last part of the course walks the four steps on one passage of a letter: **observe** it (this
+lesson), **investigate** the city and the people it went to, **interpret** its point in the whole
+letter, then **reflect** on what it asks of you. Today is for tracing: the question, the argument, the
+connecting words.
 
 ## What to look for in a letter
 
@@ -51,8 +60,8 @@ answering?** Once you can say that, the passage usually opens up.
 2. **List what you learn about the readers:** their situation, their questions, their arguments.
 3. **Find the question your passage answers.** Write it in a sentence.
 4. **Trace the argument.** Mark every connecting word and write the reasoning as a list of steps.
-5. **Separate what was for them from what carries to you.** The question often still stands even
-   where the situation doesn't.
+5. **Write your questions,** about the readers, the words and the argument. Sorting what was only for
+   them from what carries to you is step 4.
 
 ## Worked example: Romans 6:1-14
 
@@ -79,14 +88,11 @@ The word "sin" appears sixteen times in this chapter. For Paul it's not only thi
 something like a power you can be enslaved to. The chapter ends: "the wages of sin is death, but the
 free gift of God is eternal life in Christ Jesus our Lord" (6:23). Wages are earned. A gift isn't.
 
-**What was for them, and what carries.** The Roman Christians may have heard rumors that Paul's message
-made wrongdoing not matter (he mentions such a charge in 3:8). That situation is theirs. The question
-isn't. Anyone who hears "you're accepted before you've cleaned yourself up" eventually asks: then does
-how I live matter at all? Paul's answer is that grace isn't a loophole. It's a new life you've been
-brought into, and you live from it, not toward it.
-
-**In one sentence.** Being freely accepted by God doesn't make wrongdoing safe; it makes you someone who
-has died to its claim and been raised into a new life.
+**Questions** (the starred ones matter most)
+- ⭐ Why would anyone think grace means you can keep on sinning? Was someone saying that? (3:8)
+- ⭐ What does it mean to have "died to sin" (6:2) when people who trust Jesus still do wrong?
+- What did baptism look like in Paul's churches, and why does he connect it with burial (6:4)?
+- Who was in the churches in Rome?
 
 This lesson grew out of Romans investigation worksheets written for a Romans course at Life Pacific
 in 2020, rewritten for Encounter. The word count was checked against the Greek text behind
@@ -103,14 +109,3 @@ the word study on this site.
 
 To go further: Douglas J. Moo, *The Epistle to the Romans* (Eerdmans, 1996), a full commentary, and
 E. Randolph Richards, *Paul and First-Century Letter Writing* (IVP, 2004).
-
-## Where this leaves you
-
-You've now read five kinds of writing the way they were meant to be read: a law, a story, a parable, a
-poem and a letter. Together they say something the Bible says everywhere. Rescue comes first. Power is
-seen and named. The lost are looked for and the found are celebrated. People are heard from the bottom
-of the sea. And acceptance is a gift that changes how you live.
-
-You don't have to decide what you think about any of that today. If you want to go further, [The
-Course](/course) follows Jesus session by session, and if you'd like to [talk with someone](/talk), a
-real person reads every message. Either way, pick a passage of a new kind and keep reading.

@@ -220,8 +220,8 @@ https://claude.ai/artifact/2YdGdRbLpZiEsP8Tj7s7LE; the ideas log is `docs/LPU-ID
    was graded on (Exodus 20, 2 Samuel 11, Luke 15, Jonah 2, Romans 6). From BIBL 230B and Romans.
    *Shipped 2026-11-30, PR #24.* Each kind becomes a four-lesson mini-course walking observe,
    investigate, interpret, reflect (Irwin, 2026-12-11): Parts 5 to 9, old lessons 15 to 19 kept as
-   each kind's Observe, new lessons numbered 20 and up. Law shipped first; story, parable, poetry
-   and letter follow one PR each.
+   each kind's Observe, new lessons numbered 20 and up. Shipped one PR per kind: law #64, story #66,
+   parable #69, poetry #72, letter last; the course now ends on Letter's reflect lesson (34).
 3. **Group-night kit** for facilitators: gather, word, table, sending; roles and timings; a leader's
    honesty briefing; a room-and-sound checklist; a lament night. From Worship Theology and Design,
    the internship and Worship Tech. *PR #25.*
