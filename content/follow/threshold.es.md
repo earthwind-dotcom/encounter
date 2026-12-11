@@ -31,17 +31,21 @@ pensar. Y nadie más tiene derecho a ponerte una fecha.
 ## El bautismo, en palabras sencillas
 
 El bautismo es ser lavado con agua, una vez, como una manera pública de decir "ahora pertenezco a
-Jesús". Desde las primeras semanas, quienes se unían a los seguidores de Jesús eran bautizados
-(Hechos 2:38-41). *[consensus]* Pablo lo describe como hundirse con Jesús en su muerte y salir a
-una vida nueva (Romanos 6:3-4).
+Jesús".
+
+Desde las primeras semanas, quienes se unían a los seguidores de Jesús eran bautizados
+(Hechos 2:38-41), y Pablo lo describe como hundirse con Jesús en su muerte y salir a una vida
+nueva (Romanos 6:3-4). *[consensus]*
 
 No es una graduación, ni un trasplante de personalidad. No te hace mejor que nadie. Es un
 comienzo, dicho en voz alta, con otras personas mirando y contentas.
 
-Los cristianos no están de acuerdo, con toda sinceridad, en dos cosas. Algunas iglesias bautizan a
-los bebés de familias cristianas; otras bautizan solo a personas con edad para decir que sí por sí
-mismas. *[debated: bautismo de niños o bautismo de creyentes]* Y algunas sumergen por completo en
-el agua mientras otras la derraman o la rocían. *[debated: inmersión, derramamiento o aspersión]*
+Los cristianos no están de acuerdo, con toda sinceridad, en dos cosas.
+
+Algunas iglesias bautizan a los bebés de familias cristianas; otras bautizan solo a personas con
+edad para decir que sí por sí mismas. *[debated: bautismo de niños o bautismo de creyentes]*
+
+Algunas sumergen por completo en el agua; otras la derraman o la rocían. *[debated: inmersión, derramamiento o aspersión]*
 
 Encounter no resuelve esas preguntas por ti. La iglesia a la que te unas tendrá su propia práctica
 y debería alegrarse de explicarla. Pregúntales por qué lo hacen así.

@@ -29,17 +29,21 @@ to stop thinking. And nobody else gets to set a date for you.
 
 ## Baptism, in plain words
 
-Baptism is being washed with water, once, as a public way of saying "I belong to Jesus now." From
-the very first weeks, people who joined the followers of Jesus were baptized (Acts 2:38-41). *[consensus]*
-Paul describes it as going under with Jesus in his death and coming up into a new life
-(Romans 6:3-4).
+Baptism is being washed with water, once, as a public way of saying "I belong to Jesus now."
+
+From the very first weeks, people who joined the followers of Jesus were baptized
+(Acts 2:38-41), and Paul describes it as going under with Jesus in his death and coming up into a
+new life (Romans 6:3-4). *[consensus]*
 
 It isn't a graduation, and it isn't a personality transplant. It doesn't make you better than
 anyone. It's a beginning, said out loud, with other people watching and glad.
 
-Christians sincerely disagree about two things. Some churches baptize the babies of Christian
-families; others baptize only people old enough to say yes for themselves. *[debated: infant baptism or believer's baptism]*
-And some go fully under the water while others pour it or sprinkle it. *[debated: immersion, pouring or sprinkling]*
+Christians sincerely disagree about two things.
+
+Some churches baptize the babies of Christian families; others baptize only people old enough to
+say yes for themselves. *[debated: infant baptism or believer's baptism]*
+
+Some go fully under the water; others pour the water or sprinkle it. *[debated: immersion, pouring or sprinkling]*
 
 Encounter doesn't settle those questions for you. The church you join will have its own practice
 and should be glad to explain it. Ask them why they do it the way they do.

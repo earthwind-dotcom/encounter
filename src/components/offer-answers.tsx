@@ -95,7 +95,7 @@ export function OfferAnswers({ lang }: { lang: Lang }) {
               </div>
             </li>
           </ol>
-          <Link href={FOLLOW_HREF} className="btn mt-6 max-w-full whitespace-normal text-left" data-follow-link>
+          <Link href={FOLLOW_HREF} className="btn btn-ghost mt-6 max-w-full whitespace-normal text-left" data-follow-link>
             <Sunrise size={15} aria-hidden="true" /> {c('stepNext')} <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>

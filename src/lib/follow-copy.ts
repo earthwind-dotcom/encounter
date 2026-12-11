@@ -98,6 +98,11 @@ export const RHYTHM = {
     es: 'Elige una. Pruébala durante dos semanas y luego fíjate con honestidad en qué se rompió y qué se sostuvo. Quédate con ella o prueba otra. Una a la vez es suficiente.',
     pt: 'Escolha uma. Experimente por duas semanas e depois repare com honestidade no que quebrou e no que se manteve. Fique com ela ou tente outra. Uma de cada vez é suficiente.',
   },
+  practiceAside: {
+    en: 'Each practice has an “I did it today” box. It keeps your days, private to you, and nothing else.',
+    es: 'Cada práctica tiene una casilla «Lo hice hoy». Guarda tus días, solo para ti, y nada más.',
+    pt: 'Cada prática tem um botão “Fiz hoje”. Ele guarda seus dias, só para você, e mais nada.',
+  },
   restTitle: { en: 'Rest, and honest prayer', es: 'Descanso, y oración honesta', pt: 'Descanso, e oração honesta' },
   restBody: {
     en: 'Two old practices for the weeks that are full or heavy: an hour set apart from work, and a prayer that says plainly what’s wrong.',
@@ -123,11 +128,21 @@ export const RHYTHM = {
     es: 'Decir que sí no cierra tus preguntas, ni tiene por qué. Estas son las que la gente lleva consigo más a menudo. Los dos lados, qué tan seguro se puede estar, y sin fingir.',
     pt: 'Dizer sim não fecha suas perguntas, nem precisa. Estas são as que as pessoas mais carregam consigo. Os dois lados, quanta certeza é possível ter, e sem fingir.',
   },
+  questionsAside: {
+    en: 'Every answer labels how sure anyone can be, with five labels and only five:',
+    es: 'Cada respuesta indica qué tan seguro se puede estar, con cinco etiquetas y solo cinco:',
+    pt: 'Cada resposta indica quanta certeza é possível ter, com cinco rótulos e só cinco:',
+  },
   whereTitle: { en: 'Where are you now?', es: '¿Dónde estás ahora?', pt: 'Onde você está agora?' },
   whereBody: {
     en: 'Every so often, stop and ask. Your answer is private, you can change it or clear it any time, and “not for me” is a real answer.',
     es: 'De vez en cuando, detente y pregúntate. Tu respuesta es privada, puedes cambiarla o borrarla cuando quieras, y «no es para mí» también es una respuesta.',
     pt: 'De vez em quando, pare e pergunte. Sua resposta é privada, você pode mudar ou apagar quando quiser, e “não é para mim” também é uma resposta.',
+  },
+  whereAside: {
+    en: 'Nobody else sees your answer, not a facilitator and not a group. It is never counted or shared.',
+    es: 'Nadie más ve tu respuesta, ni un facilitador ni un grupo. Nunca se cuenta ni se comparte.',
+    pt: 'Ninguém mais vê sua resposta, nem um facilitador nem um grupo. Ela nunca é contada nem compartilhada.',
   },
   whereLink: { en: 'Answer privately', es: 'Responde en privado', pt: 'Responda em particular' },
   endTitle: { en: 'No graduation', es: 'Sin graduación', pt: 'Sem formatura' },

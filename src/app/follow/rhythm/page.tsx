@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Clock, Compass, HandHeart, HelpCircle, Moon, Sprout, Sunrise } from 'lucide-react';
 import { getLang } from '@/lib/lang';
-import { pick, type Lang } from '@/lib/i18n';
+import { CONFIDENCE, pick, type Lang } from '@/lib/i18n';
 import { PHOTOS } from '@/lib/photos';
 import { seo } from '@/lib/seo';
 import { getQuestions } from '@/lib/content';
@@ -74,6 +74,7 @@ export default async function RhythmPage() {
       icon: <Sprout size={16} aria-hidden="true" />,
       title: p(RHYTHM.practiceTitle),
       body: p(RHYTHM.practiceBody),
+      aside: <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">{p(RHYTHM.practiceAside)}</p>,
       children: <ul className="ruled m-0 mt-6 list-none p-0">{keep.map((x) => <PracticeRow key={x.slug} p={x} lang={lang} />)}</ul>,
     },
     {
@@ -109,6 +110,14 @@ export default async function RhythmPage() {
       icon: <HelpCircle size={16} aria-hidden="true" />,
       title: p(RHYTHM.questionsTitle),
       body: p(RHYTHM.questionsBody),
+      aside: (
+        <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">
+          {p(RHYTHM.questionsAside)}{' '}
+          {(Object.keys(CONFIDENCE) as (keyof typeof CONFIDENCE)[]).map((k, i, all) => (
+            <span key={k}><span className="conf" data-conf={k}>{p(CONFIDENCE[k])}</span>{i < all.length - 1 ? ' ' : ''}</span>
+          ))}
+        </p>
+      ),
       children: (
         <ul className="ruled m-0 mt-6 list-none p-0">
           {open.map((q) => (
@@ -127,6 +136,7 @@ export default async function RhythmPage() {
       icon: <Compass size={16} aria-hidden="true" />,
       title: p(RHYTHM.whereTitle),
       body: p(RHYTHM.whereBody),
+      aside: <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">{p(RHYTHM.whereAside)}</p>,
       children: (
         <Link href="/you#stage" className="btn btn-ghost btn-sm mt-5">{p(RHYTHM.whereLink)} <ArrowRight size={14} aria-hidden="true" /></Link>
       ),

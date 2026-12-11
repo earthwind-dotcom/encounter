@@ -31,16 +31,21 @@ que pare de pensar. E ninguém mais tem o direito de marcar uma data para você.
 ## O batismo, em palavras simples
 
 O batismo é ser lavado com água, uma vez, como um jeito público de dizer "agora eu pertenço a
-Jesus". Desde as primeiras semanas, quem se juntava aos seguidores de Jesus era batizado
-(Atos 2:38-41). *[consensus]* Paulo descreve isso como afundar com Jesus na morte dele e sair para
-uma vida nova (Romanos 6:3-4).
+Jesus".
+
+Desde as primeiras semanas, quem se juntava aos seguidores de Jesus era batizado (Atos 2:38-41),
+e Paulo descreve isso como afundar com Jesus na morte dele e sair para uma vida nova
+(Romanos 6:3-4). *[consensus]*
 
 Não é uma formatura, nem um transplante de personalidade. Não faz você melhor do que ninguém. É um
 começo, dito em voz alta, com outras pessoas olhando e felizes.
 
-Os cristãos discordam, com toda sinceridade, sobre duas coisas. Algumas igrejas batizam os bebês de
-famílias cristãs; outras batizam só pessoas com idade para dizer sim por si mesmas. *[debated: batismo de crianças ou batismo de crentes]*
-E algumas mergulham a pessoa inteira na água, enquanto outras derramam ou aspergem. *[debated: imersão, derramamento ou aspersão]*
+Os cristãos discordam, com toda sinceridade, sobre duas coisas.
+
+Algumas igrejas batizam os bebês de famílias cristãs; outras batizam só pessoas com idade para
+dizer sim por si mesmas. *[debated: batismo de crianças ou batismo de crentes]*
+
+Algumas mergulham a pessoa inteira na água; outras derramam a água ou aspergem. *[debated: imersão, derramamento ou aspersão]*
 
 O Encounter não resolve essas perguntas por você. A igreja em que você entrar terá a sua própria
 prática e deveria ficar feliz em explicá-la. Pergunte por que fazem do jeito que fazem.
