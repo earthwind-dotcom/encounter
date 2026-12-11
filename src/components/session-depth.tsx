@@ -147,7 +147,7 @@ export function LookingBack({ part, partTitle, html, data, signedIn, lang, textL
           ) : (
             <p className="sans mt-2 text-small leading-relaxed text-[var(--ink-soft)]">{pick(DEPTH.lookYoursEmpty, lang)}</p>
           )}
-          {signedIn && (
+          {signedIn && data && data.reflections.length > 0 && (
             <p className="sans mt-3 flex items-center gap-1.5 text-micro text-[var(--faint)]"><Lock size={12} aria-hidden="true" /> {pick(DEPTH.lookPrivate, lang)}</p>
           )}
         </div>
