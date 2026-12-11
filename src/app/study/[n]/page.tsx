@@ -82,7 +82,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
 
   const passages = [
     readerPassage(l.example, `${l.example} · ${pick(C.example, lang)}`, lang),
-    study && study.passage !== l.example ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`, lang) : null,
+    // Same passage in another language ("Marcos 2:1–12" and "Mark 2:1–12") is still the same passage.
+    study && localizeRef(study.passage, 'en') !== localizeRef(l.example, 'en') ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`, lang) : null,
   ].filter((p) => p !== null);
 
   const headBlock = (
