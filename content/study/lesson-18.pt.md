@@ -1,6 +1,7 @@
 ---
 n: 18
-part: kinds
+part: poetry
+move: observe
 title: "Ler um poema: versos que ecoam"
 question: "O que acontece se você ler uma oração devagar o bastante para ouvi-la?"
 step: "Ler poesia"

@@ -1,6 +1,7 @@
 ---
 n: 17
-part: kinds
+part: parable
+move: observe
 title: "Ler uma parábola: descubra para quem foi contada"
 question: "Com quem Jesus estava falando quando contou esta história?"
 step: "Ler uma parábola"

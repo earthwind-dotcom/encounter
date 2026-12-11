@@ -128,7 +128,8 @@ for (const lang of LANGS) {
   await signUp(page, 'study', '/study/1');
   const last = await page.evaluate(async (base) => {
     const html = await (await fetch(`${base}/study`)).text();
-    return Math.max(...[...html.matchAll(/href="\/study\/(\d+)"/g)].map((m) => Number(m[1])));
+    // The last stop on the path, in course order (a lesson's number is its id, not its place: 20 sits before 16).
+    return [...html.matchAll(/data-stop="(\d+)"/g)].map((m) => Number(m[1])).at(-1);
   }, BASE);
   await page.goto(`${BASE}/study/${last}`);
   await page.waitForLoadState('networkidle');

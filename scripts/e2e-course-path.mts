@@ -103,7 +103,21 @@ await page.goto(`${BASE}/study`);
 expect((await stop(page, 1).getAttribute('data-state')) === 'here', 'member /study: Lesson 1 should be "here"');
 expect((await stop(page, 2).getAttribute('data-state')) === 'next', 'member /study: Lesson 2 should be "up next"');
 expect((await page.locator('.course-path a[href="/study/complete"]').count()) === 1, 'member /study: the finish card links to /study/complete');
+
+// Each kind of writing is its own part, its steps in order: Law is lesson 15 (Observe), then 20, 21, 22.
+const kinds = await page.locator('.course-path [data-part]').evaluateAll((els) => els.map((e) => e.getAttribute('data-part')));
+expect(['law', 'story', 'parable', 'poetry', 'letter'].every((k, i, a) => kinds.indexOf(k) > (i ? kinds.indexOf(a[i - 1]) : kinds.indexOf('reflect'))), `member /study: Parts 5-9 should be law, story, parable, poetry, letter after reflect (got ${kinds.join(', ')})`);
+const law = await page.locator('.course-path [data-part="law"] [data-stop]').evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-stop'))));
+expect(law.join(',') === '15,20,21,22', `member /study: Law should walk lessons 15, 20, 21, 22 in that order (got ${law.join(',')})`);
+expect(/Lesson 16/.test((await stop(page, 20).textContent()) ?? ''), 'member /study: lesson 20 shows as Lesson 16, its place in the course');
+expect(/Step 2 · Investigate/.test((await stop(page, 20).textContent()) ?? ''), 'member /study: a kind lesson says which step it walks');
 await axe(page, 'member /study');
+// The lesson's own Next goes in course order: 15 leads to 20, and 20's Previous is 15.
+await page.goto(`${BASE}/study/20`);
+const prevHref = await page.locator('.lesson-bar a[aria-label^="Previous"]').getAttribute('href');
+const nextHref = await page.locator('.lesson-bar a[aria-label^="Next"]').getAttribute('href');
+expect(prevHref === '/study/15' && nextHref === '/study/21', `member /study/20: previous should be 15 and next 21 (got ${prevHref}, ${nextHref})`);
+
 
 // Dark theme: the same path keeps AA contrast.
 await page.emulateMedia({ colorScheme: 'dark' });

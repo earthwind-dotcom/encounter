@@ -1,6 +1,7 @@
 ---
 n: 15
-part: kinds
+part: law
+move: observe
 title: "Ler uma lei: primeiro o resgate, depois as regras"
 question: "Por que alguém leria regras antigas como uma boa notícia?"
 step: "Ler a lei"

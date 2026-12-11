@@ -1,6 +1,7 @@
 ---
 n: 17
-part: kinds
+part: parable
+move: observe
 title: "Leer una parábola: averigua a quién se la contó"
 question: "¿A quién le hablaba Jesús cuando contó esta historia?"
 step: "Leer una parábola"

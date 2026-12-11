@@ -37,7 +37,7 @@ export default async function CoursePage() {
   const total = sessions.length;
 
   // "Here" follows the member home's Continue card when it points into the course; visitors start at 1.
-  const current = user ? currentIn(pickUp(visits.lesson, done, { course: total, study: getLessons(lang).length }), 'course') : null;
+  const current = user ? currentIn(pickUp(visits.lesson, done, { course: total, study: getLessons(lang).map((l) => l.n) }), 'course') : null;
   const states = pathStates(sessions.map((s) => s.n), done, current, 'course');
   const visitorHere = sessions[0]?.n;
 

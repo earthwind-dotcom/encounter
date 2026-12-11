@@ -30,7 +30,7 @@ function titleFor(next: string, lang: Lang): { context?: string; title?: string 
   }
   if (gate.kind === 'lesson') {
     const l = getLesson(gate.n, lang);
-    return l ? { context: `${pick({ en: 'Lesson', es: 'Lección', pt: 'Lição' }, lang)} ${l.n}: ${l.title}`, title: l.title } : {};
+    return l ? { context: `${pick({ en: 'Lesson', es: 'Lección', pt: 'Lição' }, lang)} ${l.pos}: ${l.title}`, title: l.title } : {};
   }
   if (gate.kind === 'library') {
     const a = getLibraryArticle(gate.section, gate.slug);

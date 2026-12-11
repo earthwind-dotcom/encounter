@@ -11,5 +11,5 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ n: string }> }) {
   const l = getLesson(Number((await params).n));
-  return shareCard({ kicker: l ? `Reading the Bible Well · Lesson ${l.n}` : 'Reading the Bible Well', title: l?.title ?? 'Reading the Bible Well', line: l?.question });
+  return shareCard({ kicker: l ? `Reading the Bible Well · Lesson ${l.pos}` : 'Reading the Bible Well', title: l?.title ?? 'Reading the Bible Well', line: l?.question });
 }

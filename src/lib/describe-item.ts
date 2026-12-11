@@ -25,7 +25,7 @@ export function describeItem(key: string, lang: Lang): { title: string; href: st
   }
   if (kind === 'study') {
     const l = getLessons(lang).find((x) => String(x.n) === id);
-    return { kind, title: l ? `${pick(LESSON, lang)} ${l.n}: ${l.title}` : key, href: `/study/${id}` };
+    return { kind, title: l ? `${pick(LESSON, lang)} ${l.pos}: ${l.title}` : key, href: `/study/${id}` };
   }
   if (kind === 'question') {
     const q = getQuestions(lang).find((x) => x.slug === id);
