@@ -18,8 +18,8 @@ function PageDates({ published, updated, lang }: { published?: string; updated?:
   return (
     <p className="review-ledger-dates m-0 mt-2 text-[var(--faint)]">
       {parts.map(([k, d], i) => (
-        <span key={k}>
-          {i > 0 && <span aria-hidden="true"> · </span>}
+        <span key={k} className="block sm:inline">
+          {i > 0 && <span aria-hidden="true" className="hidden sm:inline"> · </span>}
           {pick(DATE_COPY[k], lang)} <time dateTime={d}>{contentDate(d, lang)}</time>
         </span>
       ))}

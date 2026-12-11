@@ -1,5 +1,6 @@
 import { getImageProps } from 'next/image';
 import Link from 'next/link';
+import { CalendarClock } from 'lucide-react';
 import { pick, type Lang } from '@/lib/i18n';
 import { AUTHOR } from '@/components/author-note';
 import { getRegister, reviewMonth, type L10n, type Review } from '@/lib/reviews';
@@ -55,13 +56,14 @@ export function Byline({ reviews, lang, updated, className = '' }: { reviews: Re
       )}
       <span aria-hidden="true" className="hidden text-[var(--rule-strong)] sm:inline">·</span>
       <Link href={lhref(lang, '/about/method')} className={`${TAP} text-[var(--accent-ink)] hover:text-[var(--ink)]`}>{pick(BYLINE_COPY.method, lang)}</Link>
+      {/* An icon instead of a separator dot, so a wrap never leaves a dot hanging at the end of a line. */}
       {updated && (
-        <>
-          <span aria-hidden="true" className="hidden text-[var(--rule-strong)] sm:inline">·</span>
-          <span className="byline-updated hidden sm:inline" data-updated={updated}>
+        <span className="byline-updated hidden items-center gap-1.5 text-[var(--faint)] sm:inline-flex" data-updated={updated}>
+          <CalendarClock size={13} aria-hidden="true" className="shrink-0" />
+          <span>
             {pick(DATE_COPY.updated, lang)} <time dateTime={updated}>{contentDate(updated, lang, 'short')}</time>
           </span>
-        </>
+        </span>
       )}
     </p>
   );
