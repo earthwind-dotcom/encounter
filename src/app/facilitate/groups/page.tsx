@@ -6,6 +6,7 @@ import { archiveCohortAction, setCohortCourseAction } from '@/app/actions';
 import { GROUP_COURSES, GROUP_COURSE_IDS } from '@/lib/group-course';
 import { GROUP_COURSE_COPY } from '@/lib/group-course-copy';
 import { groupUnits, type GroupUnit } from '@/lib/group-units';
+import { gridBands } from '@/lib/group-grid';
 import type { MemberProgress } from '@/lib/cohorts';
 import { CreateCohortForm } from '@/components/cohort-forms';
 import { getLang } from '@/lib/lang';
@@ -44,6 +45,7 @@ const COPY = {
   card: { en: 'Print table card', es: 'Imprimir tarjeta de mesa', pt: 'Imprimir cartão de mesa' },
   qrLabel: { en: 'QR code for the join link', es: 'Código QR del enlace para unirse', pt: 'Código QR do link para entrar' },
   person: { en: 'Person', es: 'Persona', pt: 'Pessoa' },
+  key: { en: 'Parts of the course', es: 'Partes del curso', pt: 'Partes do curso' },
   reopen: { en: 'Reopen group', es: 'Reabrir grupo', pt: 'Reabrir grupo' },
   archive: { en: 'Archive group', es: 'Archivar grupo', pt: 'Arquivar grupo' },
   done: { en: 'done', es: 'hecha', pt: 'feita' },
@@ -144,7 +146,7 @@ export default async function Groups() {
                   <div className="bar flex-1" role="img" aria-label={fill(tx('progressOf'), { d: doneCount, t: members.length * units.length, units: pick(course.units, lang) })}><span style={{ width: `${pct}%` }} /></div>
                   <span className="sans text-micro font-medium text-[var(--ink-soft)]" aria-hidden="true">{pct}%</span>
                 </div>
-                <ProgressGrid units={units} members={members} unitWord={pick(course.unit, lang)} personLabel={tx('person')} doneLabel={tx('done')} notDoneLabel={tx('notDone')} />
+                <ProgressGrid units={units} members={members} unitWord={pick(course.unit, lang)} personLabel={tx('person')} keyLabel={tx('key')} doneLabel={tx('done')} notDoneLabel={tx('notDone')} />
               </>
             )}
             <form action={archiveCohortAction.bind(null, c.id, !c.archived)} className="mt-4">
@@ -160,54 +162,66 @@ export default async function Groups() {
 /**
  * Who has marked which session or lesson done: one column per unit in course order, banded by unit
  * (A to D) or part (Observe, Law...). The name column stays put while the grid scrolls sideways.
+ * A band too narrow for its title shows the badge, and the title is in the key under the grid.
  */
-function ProgressGrid({ units, members, unitWord, personLabel, doneLabel, notDoneLabel }: { units: GroupUnit[]; members: MemberProgress[]; unitWord: string; personLabel: string; doneLabel: string; notDoneLabel: string }) {
-  const bands: { id: string; badge: string; title: string; span: number }[] = [];
-  for (const u of units) {
-    const last = bands[bands.length - 1];
-    if (last && last.id === u.section.id) last.span++;
-    else bands.push({ ...u.section, span: 1 });
-  }
+function ProgressGrid({ units, members, unitWord, personLabel, keyLabel, doneLabel, notDoneLabel }: { units: GroupUnit[]; members: MemberProgress[]; unitWord: string; personLabel: string; keyLabel: string; doneLabel: string; notDoneLabel: string }) {
+  const bands = gridBands(units);
+  const keyed = bands.filter((b) => !b.inHeader);
   return (
-    // relative: the sr-only column names are absolutely positioned, and must stay inside the scroller.
-    <div className="well relative mt-4 overflow-x-auto p-2" tabIndex={0} role="region" aria-label={personLabel}>
-      <table className="group-grid sans w-full border-collapse text-small">
-        <thead>
-          <tr>
-            <td className="sticky left-0 z-[1] bg-[var(--glass-inner)]" />
-            {bands.map((b, i) => (
-              <th key={`${b.id}-${i}`} scope="colgroup" colSpan={b.span} className="max-w-0 border-l border-[var(--rule)] px-1.5 pb-1 text-left text-micro font-medium text-[var(--faint)]" title={`${b.badge} · ${b.title}`}>
-                <span className="block truncate"><span className="mono text-[var(--accent-ink)]">{b.badge}</span>{b.span >= 3 ? ` ${b.title}` : ''}</span>
-              </th>
-            ))}
-          </tr>
-          <tr>
-            <th scope="col" className="sticky left-0 z-[1] bg-[var(--glass-inner)] px-3 py-2 text-left text-micro font-medium text-[var(--faint)]">{personLabel}</th>
-            {units.map((u) => (
-              <th key={u.n} scope="col" className="w-9 min-w-9 text-center text-micro font-medium text-[var(--faint)]" title={u.title}>
-                <span aria-hidden="true">{u.pos}</span>
-                <span className="sr-only">{unitWord} {u.pos}: {u.title}</span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {members.map((m) => (
-            <tr key={m.user_id} className="border-t border-[var(--rule)]">
-              <th scope="row" className="sticky left-0 z-[1] whitespace-nowrap bg-[var(--glass-inner)] px-3 py-2.5 text-left font-medium">{m.name}</th>
-              {units.map((u) => (
-                <td key={u.n} className="text-center">
-                  {m.done.includes(u.n) ? (
-                    <span role="img" className="mx-auto grid h-6 w-6 place-items-center rounded-md bg-[var(--ok)] text-[var(--paper)]" aria-label={`${unitWord} ${u.pos}: ${doneLabel}`}><Check size={13} strokeWidth={3} /></span>
-                  ) : (
-                    <span role="img" className="mx-auto block h-6 w-6 rounded-md bg-[var(--glass-inner-2)] ring-1 ring-inset ring-[var(--rule)]" aria-label={`${unitWord} ${u.pos}: ${notDoneLabel}`} />
-                  )}
-                </td>
+    <>
+      {/* relative: the sr-only column names are absolutely positioned, and must stay inside the scroller. */}
+      <div className="well relative mt-4 overflow-x-auto p-2" tabIndex={0} role="region" aria-label={personLabel}>
+        <table className="group-grid sans w-full border-collapse text-small">
+          <thead>
+            <tr>
+              <td className="grid-sticky sticky -left-2 z-[1]" />
+              {bands.map((b, i) => (
+                // A title too long for its band's columns is in the key under the grid; here it is read out.
+                <th key={`${b.id}-${i}`} scope="colgroup" colSpan={b.span} className="max-w-0 border-l border-[var(--rule)] px-1.5 pb-1.5 text-left align-top text-micro font-medium leading-snug text-[var(--ink-soft)] [overflow-wrap:anywhere]">
+                  <span className="mono block text-[var(--accent-ink)]">{b.badge}</span>
+                  {b.inHeader ? <span className="block">{b.title}</span> : <span className="sr-only">{b.title}</span>}
+                </th>
               ))}
             </tr>
+            <tr>
+              <th scope="col" className="grid-sticky sticky -left-2 z-[1] px-3 py-2 text-left text-micro font-medium text-[var(--faint)]">{personLabel}</th>
+              {units.map((u) => (
+                <th key={u.n} scope="col" className="w-9 min-w-9 text-center text-micro font-medium text-[var(--faint)]" title={u.title}>
+                  <span aria-hidden="true">{u.pos}</span>
+                  <span className="sr-only">{unitWord} {u.pos}: {u.title}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {members.map((m) => (
+              <tr key={m.user_id} className="border-t border-[var(--rule)]">
+                <th scope="row" className="grid-sticky sticky -left-2 z-[1] whitespace-nowrap px-3 py-2.5 text-left font-medium">{m.name}</th>
+                {units.map((u) => (
+                  <td key={u.n} className="text-center">
+                    {m.done.includes(u.n) ? (
+                      <span role="img" className="mx-auto grid h-6 w-6 place-items-center rounded-md bg-[var(--ok)] text-[var(--paper)]" aria-label={`${unitWord} ${u.pos}: ${doneLabel}`}><Check size={13} strokeWidth={3} /></span>
+                    ) : (
+                      <span role="img" className="mx-auto block h-6 w-6 rounded-md bg-[var(--glass-inner-2)] ring-1 ring-inset ring-[var(--rule)]" aria-label={`${unitWord} ${u.pos}: ${notDoneLabel}`} />
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {keyed.length > 0 && (
+        // The key: the badge and full title of every band whose title didn't fit over its columns.
+        <dl className="group-grid-key sans mt-2 flex flex-wrap gap-x-4 gap-y-1 px-1 text-micro text-[var(--ink-soft)]" aria-label={keyLabel}>
+          {keyed.map((b, i) => (
+            <div key={`${b.id}-${i}`} className="flex items-baseline gap-1.5">
+              <dt className="mono font-medium text-[var(--accent-ink)]">{b.badge}</dt>
+              <dd className="m-0">{b.title}</dd>
+            </div>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </dl>
+      )}
+    </>
   );
 }
