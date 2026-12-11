@@ -115,9 +115,11 @@ describe('npm run check:content', () => {
   it('catches a link to a page that does not exist', () => has(/hell\.md:\d+ {2}links to \/library\/roots\/sheoll/));
   it('catches a review by someone not in the register', () => has(/doubt\.md:\d+ {2}reviews: "nobody"/));
   it('catches a translation with no English original', () => has(/orphan\.pt\.md {2}is a translation/));
-  it('flags the Spanish twins of the changed English page, and nothing else', () => {
+  it('flags the translations of the changed English pages, and nothing else', () => {
     has(/hell\.es\.md:\d+ {2}reading: works .* here, .* in content\/questions\/hell\.md/);
     has(/hell\.es\.md:\d+ {2}related: links/);
-    expect(lines).toHaveLength(9);
+    // Each line is one of the seven mistakes above, or a translation now out of step with its English.
+    const expected = [/lesson-03\.md:\d+ {2}part:/, /lesson-03\.(es|pt)\.md:\d+ {2}part:/, /lesson-16\.es\.md:\d+ {2}notebook:/, /lament\.es\.md:\d+ {2}kind:/, /hell\.md:\d+ {2}reading:/, /hell\.md:\d+ {2}links to/, /hell\.es\.md:\d+ {2}(reading|related):/, /doubt\.md:\d+ {2}reviews:/, /orphan\.pt\.md {2}is a translation/];
+    expect(lines.filter((l) => !expected.some((re) => re.test(l)))).toEqual([]);
   });
 });

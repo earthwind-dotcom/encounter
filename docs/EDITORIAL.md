@@ -1,6 +1,7 @@
 # Editorial rules
 
-Everything Encounter publishes follows these. `npm test` checks the ones a machine can.
+Everything Encounter publishes follows these. `npm test` checks the ones a machine can, and
+`npm run check:content` checks a content file's fields, translations and links in under a second.
 
 ## Voice
 

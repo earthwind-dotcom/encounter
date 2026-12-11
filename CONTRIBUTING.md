@@ -20,8 +20,13 @@ No database to install: locally the app uses PGlite, an embedded Postgres, store
 - **Branch, then pull request.** Don't push to `main` directly; `main` deploys to production on
   Railway automatically. Name branches `yourname/short-topic`.
 - **Keep PRs small** and say what changed and why.
-- **Before pushing:** `npm test && npm run lint && npm run typecheck && npm run build`. CI runs
-  the same.
+- **Before pushing:** `npm run check:content && npm test && npm run lint && npm run typecheck && npm run build`.
+  CI runs the same.
+- **Editing or translating content?** `npm run check:content` alone is enough while you work (under a
+  second, no database): it checks every file's frontmatter, that a translation keeps its English
+  twin's ids, notebook fields and steps, that links and bibliography ids resolve, and the em dash and
+  label rules. `npm run check:content -- content/questions/hell.es.md` reports on one file. Each
+  problem names the file, the line and the field.
 - **Content changes are PRs too.** A second person reads every new Hard Question or session
   before it's marked reviewed.
 - **Two people, two agents.** If you and someone else are both working, pull `main` before you
