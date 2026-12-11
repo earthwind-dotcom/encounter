@@ -120,6 +120,11 @@ const Y = {
     es: 'Tu facilitador ve qué sesiones marcaste como hechas. Nunca tus notas, y nunca la pregunta privada.',
     pt: 'Seu facilitador vê quais sessões você marcou como feitas. Nunca suas notas, e nunca a pergunta privada.',
   },
+  groupSeesStudy: {
+    en: 'Your group is working through Reading the Bible Well. Your facilitator sees which lessons you’ve marked done. Never your notes, your notebook or the private question.',
+    es: 'Tu grupo está haciendo Leer bien la Biblia. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas, tu cuaderno ni la pregunta privada.',
+    pt: 'Seu grupo está fazendo Ler bem a Bíblia. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas, seu caderno nem a pergunta privada.',
+  },
   groupNone: { en: 'Doing this with a group? Join with the code your facilitator gave you.', es: '¿Lo haces con un grupo? Únete con el código que te dio tu facilitador.', pt: 'Está fazendo isso com um grupo? Entre com o código que seu facilitador deu.' },
   groupManage: { en: 'Manage', es: 'Administrar', pt: 'Gerenciar' },
   groupJoin: { en: 'Join a group', es: 'Unirme a un grupo', pt: 'Entrar num grupo' },
@@ -422,7 +427,7 @@ export default async function YouPage() {
             <>
               <h2 id="you-group-h" className="mt-1.5 text-title font-medium leading-tight">{group.name}</h2>
               {group.facilitator_name && <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('with')} {group.facilitator_name}</p>}
-              <p className="sans mt-3 flex gap-2 text-micro leading-relaxed text-[var(--ink-soft)]"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" /> {c('groupSees')}</p>
+              <p className="sans mt-3 flex gap-2 text-micro leading-relaxed text-[var(--ink-soft)]"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" /> {c(group.course === 'study' ? 'groupSeesStudy' : 'groupSees')}</p>
               <Link href="/account#group" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupManage')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </>
           ) : (

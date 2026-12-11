@@ -86,6 +86,7 @@ export const ACTION_MATRIX = {
   joinCohortAction: MEMBER,
   leaveCohortAction: MEMBER,
   archiveCohortAction: GROUP_LEADER,
+  setCohortCourseAction: GROUP_LEADER,
   // password reset
   requestPasswordReset: PUBLIC,
   issueResetLink: ADMIN,
@@ -156,6 +157,7 @@ export const ROUTE_MATRIX = {
   '/facilitate/group-kit/run-sheet': FACILITATOR,
   // one group's leader
   '/facilitate/groups/[id]/card': GROUP_LEADER,
+  '/facilitate/groups/[id]/week': GROUP_LEADER,
   // admins
   '/facilitate/measures': ADMIN,
   '/facilitate/suggestions': ADMIN,

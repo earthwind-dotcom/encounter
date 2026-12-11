@@ -85,6 +85,11 @@ const H = {
     es: 'Tu facilitador ve qué sesiones marcaste como hechas. Nunca tus notas.',
     pt: 'Seu facilitador vê quais sessões você marcou como feitas. Nunca suas notas.',
   },
+  groupSeesStudy: {
+    en: 'Your group is working through Reading the Bible Well. Your facilitator sees which lessons you’ve marked done. Never your notes or notebook.',
+    es: 'Tu grupo está haciendo Leer bien la Biblia. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas ni tu cuaderno.',
+    pt: 'Seu grupo está fazendo Ler bem a Bíblia. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas nem seu caderno.',
+  },
   manage: { en: 'Manage', es: 'Administrar', pt: 'Gerenciar' },
   progress: { en: 'How far you’ve come', es: 'Cuánto has avanzado', pt: 'Quanto você avançou' },
   progressNote: {
@@ -231,11 +236,14 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   const practicedGuide = practiced?.practiceSlug ? getPractice(practiced.practiceSlug, lang) : null;
   const today = new Date().toISOString().slice(0, 10);
   const group = groups.find((g) => !g.archived) ?? null;
-  const groupNight = group ? nextGroupNight(group.starts_on, today) : null;
-  const backOn = comeBackOn(lastRows[0]?.day ?? null, groupNight, today);
+  // A group reading Reading the Bible Well meets once a week for each lesson; its nights don't
+  // belong to a course session, so the course line below doesn't name them.
+  const groupNight = group ? nextGroupNight(group.starts_on, today, group.course === 'study' ? lessons.length : sessions.length) : null;
+  const courseNight = group?.course === 'study' ? null : groupNight;
+  const backOn = comeBackOn(lastRows[0]?.day ?? null, courseNight, today);
   const backLine = hereN
-    ? groupNight
-      ? c('bringIt').replace('{day}', fmtDay(groupNight, lang)).replace('{n}', String(hereN))
+    ? courseNight
+      ? c('bringIt').replace('{day}', fmtDay(courseNight, lang)).replace('{n}', String(hereN))
       : backOn
         ? c('comeBack').replace('{day}', fmtDay(backOn, lang)).replace('{n}', String(hereN))
         : c('ready').replace('{n}', String(hereN))
@@ -314,7 +322,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
                 </p>
               )}
               <p className="sans mt-3 text-micro leading-relaxed text-[var(--ink-soft)]">
-                {c('groupSees')} <Link href="/account#group">{c('manage')}</Link>
+                {c(group.course === 'study' ? 'groupSeesStudy' : 'groupSees')} <Link href="/account#group">{c('manage')}</Link>
               </p>
             </div>
           )}

@@ -372,7 +372,8 @@ export async function createCohortAction(_: FormState, form: FormData): Promise<
   if (!name) return fail('Give the group a name.');
   const startsOn = String(form.get('starts_on') ?? '');
   const { createCohort } = await import('@/lib/cohorts');
-  await createCohort(await getDb(), name, user.id, /^\d{4}-\d{2}-\d{2}$/.test(startsOn) ? startsOn : null);
+  const { asGroupCourse } = await import('@/lib/group-course');
+  await createCohort(await getDb(), name, user.id, /^\d{4}-\d{2}-\d{2}$/.test(startsOn) ? startsOn : null, asGroupCourse(form.get('course')));
   revalidatePath('/facilitate/groups');
   return { ok: true };
 }
@@ -410,6 +411,21 @@ export async function archiveCohortAction(cohortId: number, archived: boolean) {
   if (!(await canManageCohort(db, user, cohortId))) return;
   await db.query('UPDATE cohorts SET archived = $1 WHERE id = $2', [archived, cohortId]);
   revalidatePath('/facilitate/groups');
+}
+
+/** The group's leader (or an admin) switches the course it runs. Members' own progress is untouched. */
+export async function setCohortCourseAction(cohortId: number, form: FormData) {
+  const user = await getCurrentUser();
+  if (!user) return;
+  const { canManageCohort, setCohortCourse } = await import('@/lib/cohorts');
+  const { isGroupCourse } = await import('@/lib/group-course');
+  const course = form.get('course');
+  if (!isGroupCourse(course)) return;
+  const db = await getDb();
+  if (!(await canManageCohort(db, user, cohortId))) return;
+  await setCohortCourse(db, cohortId, course);
+  revalidatePath('/facilitate/groups');
+  revalidatePath(`/facilitate/groups/${cohortId}/week`);
 }
 
 // ---------- password reset ----------

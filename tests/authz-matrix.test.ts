@@ -286,6 +286,10 @@ const SCENARIOS: Record<keyof Actions, Scenario> = {
     await settle(actions.archiveCohortAction(w.cohort.id, true));
     return (await count('SELECT count(*)::int AS n FROM cohorts WHERE id = $1 AND archived', [w.cohort.id])) === 1;
   },
+  setCohortCourseAction: async (w) => {
+    await settle(actions.setCohortCourseAction(w.cohort.id, form({ course: 'study' })));
+    return (await count(`SELECT count(*)::int AS n FROM cohorts WHERE id = $1 AND course = 'study'`, [w.cohort.id])) === 1;
+  },
   requestPasswordReset: async (w) => {
     await settle(actions.requestPasswordReset(undefined, form({ email: `other-${w.n}@authz.test` })));
     return (await count('SELECT count(*)::int AS n FROM password_resets WHERE user_id = $1', [w.ids.other])) === 1;
@@ -420,7 +424,7 @@ async function visit(key: string, file: string, w: World): Promise<'allow' | 'de
     const { NextRequest } = await import('next/server');
     result = await settle(handler(new NextRequest(`http://localhost${url}`, init)));
   } else {
-    const params = key === '/facilitate/groups/[id]/card' ? { id: String(w.cohort.id) } : (PARAMS[key] ?? {});
+    const params = key.startsWith('/facilitate/groups/[id]/') ? { id: String(w.cohort.id) } : (PARAMS[key] ?? {});
     const Page = mod.default as (p: unknown) => unknown;
     result = await settle(Page({ params: Promise.resolve(params), searchParams: Promise.resolve({}) }));
   }

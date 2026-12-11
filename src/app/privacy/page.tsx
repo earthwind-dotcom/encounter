@@ -51,6 +51,11 @@ const COPY = {
   },
   group: { en: 'If you join a group', es: 'Si te unes a un grupo', pt: 'Se você entrar em um grupo' },
   groupP: GROUP_PRIVACY,
+  groupStudyP: {
+    en: 'In a group working through Reading the Bible Well, it’s which lessons you’ve marked done instead, and never your notebook.',
+    es: 'En un grupo que hace Leer bien la Biblia, en lugar de sesiones son las lecciones que marcaste como hechas, y nunca tu cuaderno.',
+    pt: 'Num grupo que faz Ler bem a Bíblia, em vez de sessões são as lições que você marcou como feitas, e nunca o seu caderno.',
+  },
   message: { en: 'If you send a message', es: 'Si envías un mensaje', pt: 'Se você enviar uma mensagem' },
   messageP: {
     en: 'We keep your name, how to reach you, and what you wrote, so someone can reply. Only the people who answer messages can see them.',
@@ -99,7 +104,7 @@ export default async function Privacy() {
             <li><strong>{c('a5b')}</strong> {c('a5')}</li>
           </ul>
           <h2>{c('group')}</h2>
-          <p>{c('groupP')}</p>
+          <p>{c('groupP')} {c('groupStudyP')}</p>
           <h2>{c('message')}</h2>
           <p>{c('messageP')}</p>
           <h2>{c('suggest')}</h2>

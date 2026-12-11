@@ -7,7 +7,8 @@ import { getDb } from '@/lib/db';
 import { throttle } from '@/lib/auth';
 import { getCurrentUser } from '@/lib/session';
 import { cohortInvite, isCohortMember, normalizeCode } from '@/lib/cohorts';
-import { GROUP_PRIVACY, joinPath } from '@/lib/join';
+import { groupPrivacy, joinPath } from '@/lib/join';
+import { studyOrder } from '@/lib/study';
 import { joinClientIp } from '@/lib/not-found-route';
 import { signupHref } from '@/lib/access';
 import { getLang } from '@/lib/lang';
@@ -33,6 +34,17 @@ const C = {
     es: 'Encounter es un curso gratis de {sessions} sesiones: una mirada honesta a quién fue Jesús, leída en grupo alrededor de una mesa. Las preguntas son bienvenidas, y las dudas también.',
     pt: 'Encounter é um curso grátis de {sessions} sessões: um olhar honesto sobre quem Jesus foi, lido em grupo ao redor de uma mesa. Perguntas são bem-vindas, dúvidas também.',
   },
+  whatStudy: {
+    en: 'This group is working through Reading the Bible Well, a free course on reading a passage of the Bible slowly and for yourself: observe, investigate, interpret, reflect. You don’t need to know the Bible already.',
+    es: 'Este grupo está haciendo Leer bien la Biblia, un curso gratis para leer un pasaje de la Biblia despacio y por tu cuenta: observar, investigar, interpretar, reflexionar. No necesitas conocer la Biblia de antemano.',
+    pt: 'Este grupo está fazendo Ler bem a Bíblia, um curso grátis para ler uma passagem da Bíblia devagar e por conta própria: observar, investigar, interpretar, refletir. Você não precisa conhecer a Bíblia antes.',
+  },
+  joinedPStudy: {
+    en: 'Your leader will see you on the group’s page. Start with Lesson 1 before the first night, or come as you are.',
+    es: 'Quien dirige te verá en la página del grupo. Empieza con la Lección 1 antes de la primera noche, o ven tal como estás.',
+    pt: 'Quem conduz verá você na página do grupo. Comece pela Lição 1 antes da primeira noite, ou venha como está.',
+  },
+  startStudy: { en: 'Start Lesson 1', es: 'Empezar la Lección 1', pt: 'Começar a Lição 1' },
   privacyTitle: { en: 'What your leader sees', es: 'Lo que ve quien dirige', pt: 'O que quem conduz vê' },
   privacyLink: { en: 'The full privacy notice', es: 'El aviso de privacidad completo', pt: 'O aviso de privacidade completo' },
   join: { en: 'Join this group', es: 'Unirme a este grupo', pt: 'Entrar neste grupo' },
@@ -95,6 +107,8 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
   }
   // One spelling of the link, so the code on a printed card and the address bar always match.
   const here = joinPath(invite.code);
+  const study = invite.course === 'study';
+  const firstLesson = study ? (studyOrder(lang)[0] ?? 1) : 1;
   const member = user ? await isCohortMember(await getDb(), user.id, invite.id) : false;
 
   return (
@@ -116,13 +130,13 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
             )}
             <li className="join-chip mono tracking-[.2em]">{invite.code}</li>
           </ul>
-          <p className="dek mt-6">{withCounts(tx('what'), lang)}</p>
+          <p className="dek mt-6">{study ? tx('whatStudy') : withCounts(tx('what'), lang)}</p>
 
           <section className="well mt-7 flex gap-4 p-5" aria-labelledby="join-privacy">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--ok-soft)] text-[var(--ok)]"><ShieldCheck size={19} aria-hidden="true" /></span>
             <div>
               <h2 id="join-privacy" className="text-ui font-semibold leading-snug sans">{tx('privacyTitle')}</h2>
-              <p className="mt-1.5 text-ui leading-relaxed text-[var(--ink-soft)]">{GROUP_PRIVACY[lang]}</p>
+              <p className="mt-1.5 text-ui leading-relaxed text-[var(--ink-soft)]">{groupPrivacy(invite.course, lang)}</p>
               <p className="sans mt-2 text-small"><Link href="/privacy">{tx('privacyLink')}</Link></p>
             </div>
           </section>
@@ -133,9 +147,9 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
                 <p className="flex items-center gap-2.5 text-title font-medium leading-tight">
                   <CheckCircle2 size={24} className="text-[var(--ok)]" aria-hidden="true" /> {joined ? tx('joined') : tx('already')}
                 </p>
-                <p className="mt-2 max-w-[56ch] text-ui text-[var(--ink-soft)]">{tx('joinedP')}</p>
+                <p className="mt-2 max-w-[56ch] text-ui text-[var(--ink-soft)]">{tx(study ? 'joinedPStudy' : 'joinedP')}</p>
                 <p className="mt-5 flex flex-wrap gap-3">
-                  <Link href="/course/1" className="btn">{tx('start')} <ArrowRight size={15} aria-hidden="true" /></Link>
+                  <Link href={study ? `/study/${firstLesson}` : '/course/1'} className="btn">{tx(study ? 'startStudy' : 'start')} <ArrowRight size={15} aria-hidden="true" /></Link>
                   <Link href="/" className="btn btn-ghost">{tx('home')}</Link>
                 </p>
               </div>
