@@ -5,6 +5,7 @@ import { getLang } from '@/lib/lang';
 import { OFFER_HREF } from '@/lib/routes';
 import { pick, t } from '@/lib/i18n';
 import { TalkForm } from '@/components/forms';
+import { CrisisHelp } from '@/components/crisis-help';
 import Image from 'next/image';
 import { Hand, MailX } from 'lucide-react';
 import { AUTHOR } from '@/components/author-note';
@@ -24,7 +25,7 @@ export default async function Talk() {
   const points: [React.ReactNode, string][] = [
     [
       <span key="u" className="relative block h-full w-full overflow-hidden rounded-control"><Image src={AUTHOR.photo} alt="" fill sizes="36px" className="object-cover" style={{ objectPosition: '50% 28%' }} /></span>,
-      pick({ en: 'Irwin reads every message and usually replies within 1 to 2 days.', es: 'Irwin lee cada mensaje y normalmente responde en 1 o 2 días.', pt: 'O Irwin lê cada mensagem e normalmente responde em 1 ou 2 dias.' }, lang),
+      pick({ en: 'Only Irwin reads your message, never group leaders. He usually replies within 1 to 2 days.', es: 'Solo Irwin lee tu mensaje, nunca los líderes de grupo. Normalmente responde en 1 o 2 días.', pt: 'Só o Irwin lê sua mensagem, nunca os líderes de grupo. Ele normalmente responde em 1 ou 2 dias.' }, lang),
     ],
     [<MailX key="m" size={17} />, pick({ en: 'No mailing list, and we never pass on your details.', es: 'Sin listas de correo, y nunca compartimos tus datos.', pt: 'Sem lista de e-mails, e nunca repassamos seus dados.' }, lang)],
     [<Hand key="h" size={17} />, pick({ en: 'You can stop the conversation at any point.', es: 'Puedes terminar la conversación cuando quieras.', pt: 'Você pode encerrar a conversa quando quiser.' }, lang)],
@@ -56,6 +57,8 @@ export default async function Talk() {
         </p>
       </PageHeader>
       <div className="paper rise rise-1 rounded-surface p-6 sm:p-9 lg:mt-16">
+        <CrisisHelp lang={lang} />
+        <div className="mt-6" />
         <TalkForm defaultName={user?.name} defaultContact={user?.email} lang={lang} />
       </div>
     </div>

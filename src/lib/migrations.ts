@@ -183,6 +183,13 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
     `,
   },
   {
+    id: 10,
+    name: 'talk: when a message was first answered, so the desk can show how long people wait',
+    sql: `
+      ALTER TABLE conversation_requests ADD COLUMN IF NOT EXISTS replied_at timestamptz;
+    `,
+  },
+  {
     id: 11,
     name: 'journey stage: add "not for me" and "taking space" as honest answers',
     sql: `
