@@ -32,7 +32,8 @@
     "check:join": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-join.mts",
     "check:measures": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-measures.mts",
     "check:follow": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-follow.mts",
-    "check:a11y": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-a11y.mts"
+    "check:a11y": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-a11y.mts",
+    "check:actions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-actions.mts"
   },
   "engines": {
     "node": "22.x"
@@ -42,7 +43,7 @@
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.545.0",
     "marked": "^18.0.14",
-    "next": "^16.2.12",
+    "next": "^16.4.6",
     "postgres": "^3.4.9",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
@@ -56,7 +57,7 @@
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.13.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.12",
+    "eslint-config-next": "^16.4.6",
     "jsqr": "^1.4.0",
     "playwright": "1.63.0",
     "railway": "3.16.0",

@@ -32,7 +32,7 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Phone layout (no page wider than 320 or 390px), the group join link, then the a11y sweep
+      - name: Phone layout (no page wider than 320 or 390px), the group join link, the a11y sweep, then actions settle and 404s render on the server
         env:
           PGLITE_DIR: ${{ runner.temp }}/pglite
           # check:join signs this address up as the admin who starts a group, and its QR codes
@@ -49,3 +49,6 @@ jobs:
           # Accessibility sweep: axe WCAG 2.2 AA, 44px targets, confidence prefixes, headings and
           # focus rings on ~30 routes, signed out and in, EN/ES, light/dark, 390/1280.
           BASE=http://localhost:3417 npm run check:a11y || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # Every key server action settles on an emulated phone connection, and unknown slugs and
+          # join codes get a server-rendered 404 (scripts/check-actions.mts).
+          BASE=http://localhost:3417 npm run check:actions || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }

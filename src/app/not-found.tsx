@@ -1,9 +1,14 @@
 import Link from 'next/link';
+import { headers } from 'next/headers';
+import { JoinNotFoundPanel } from '@/components/join-not-found';
+import { MISSING_HEADER } from '@/lib/not-found-route';
 import { getLang } from '@/lib/lang';
 import { pick, t } from '@/lib/i18n';
 
 export default async function NotFound() {
   const lang = await getLang();
+  // The proxy sends unknown join codes here so the page is drawn on the server (not-found-route.ts).
+  if ((await headers()).get(MISSING_HEADER) === 'join') return <JoinNotFoundPanel lang={lang} />;
   return (
     <div className="shell max-w-2xl pt-16">
       <div className="paper rise rounded-surface p-8 text-center sm:p-12">

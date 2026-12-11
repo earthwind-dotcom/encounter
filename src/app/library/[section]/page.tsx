@@ -9,11 +9,12 @@ import { pick, t } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { seo } from '@/lib/seo';
+import { KNOWN, LIBRARY_ROUTE_SECTIONS } from '@/lib/known-paths';
 
-const SECTIONS = ['reflections', 'roots', 'provenance', 'wonder'] as const;
+const SECTIONS = LIBRARY_ROUTE_SECTIONS;
 
 export function generateStaticParams() {
-  return SECTIONS.map((section) => ({ section }));
+  return KNOWN.librarySection.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and

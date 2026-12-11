@@ -9,6 +9,7 @@ import { seo } from '@/lib/seo';
 import { getFirstWeeks, pieceKey } from '@/lib/follow';
 import { FIRST, FOLLOW, FOLLOW_HREF, PIECE, firstWeeksHref } from '@/lib/follow-copy';
 import { FollowPieceView } from '@/components/follow/follow-piece';
+import { KNOWN } from '@/lib/known-paths';
 
 /** A plate for each piece: the oldest complete Bible for the Creed, the houses of Capernaum for the
  *  meal, the synagogue where people gathered for church, the wilderness for doubt. */
@@ -20,7 +21,7 @@ const PLATE: Record<string, { photo?: Photo; position: string }> = {
 };
 
 export function generateStaticParams() {
-  return getFirstWeeks('en').map((p) => ({ slug: p.slug }));
+  return KNOWN.firstWeeks.params();
 }
 // Only the pieces that exist; the real 404 comes from notFound() (see tests/seo.test.ts).
 export const dynamicParams = false;

@@ -21,11 +21,12 @@ import { Marked } from 'marked';
 import { seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
+import { KNOWN } from '@/lib/known-paths';
 
 const inline = new Marked();
 
 export function generateStaticParams() {
-  return getQuestions('en').map((q) => ({ slug: q.slug }));
+  return KNOWN.questions.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and

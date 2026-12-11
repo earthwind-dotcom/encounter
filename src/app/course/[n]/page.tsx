@@ -48,6 +48,7 @@ import { DEPTH } from '@/lib/depth-copy';
 import { GoDeeper, LookingBack, SessionCheck, SessionReflect } from '@/components/session-depth';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
+import { KNOWN } from '@/lib/known-paths';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
 const inline = new Marked();
@@ -92,7 +93,7 @@ const L = {
 };
 
 export function generateStaticParams() {
-  return getSessions().map((s) => ({ n: String(s.n) }));
+  return KNOWN.course.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and
