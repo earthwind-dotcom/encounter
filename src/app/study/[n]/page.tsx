@@ -33,9 +33,10 @@ import { ReviewLedger } from '@/components/review-ledger';
 import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
+import { KNOWN } from '@/lib/known-paths';
 
 export function generateStaticParams() {
-  return getLessons().map((l) => ({ n: String(l.n) }));
+  return KNOWN.lessons.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and

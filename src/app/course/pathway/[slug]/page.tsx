@@ -8,6 +8,7 @@ import { movedTo, PUBLIC_PATHWAY_SLUG } from '@/lib/routes';
 import { seo } from '@/lib/seo';
 import { OfferAnswers } from '@/components/offer-answers';
 import { isGatedView } from '@/lib/seo-server';
+import { KNOWN } from '@/lib/known-paths';
 
 /**
  * "In plain words", the invitation, open to anyone. The rest of the pathway moved to
@@ -15,7 +16,7 @@ import { isGatedView } from '@/lib/seo-server';
  * addresses, and this page does too in case a request reaches it.
  */
 export function generateStaticParams() {
-  return [{ slug: PUBLIC_PATHWAY_SLUG }];
+  return KNOWN.pathway.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and

@@ -203,7 +203,9 @@ const WINDOW_MS = 15 * 60 * 1000;
 const ACCOUNT_WINDOW_MS = 60 * 60 * 1000;
 const ACCOUNT_LIMIT = 20;
 const MAX_ENTRIES = 50_000;
-const attempts = new Map<string, { count: number; first: number; window: number }>();
+// On globalThis, so the proxy (src/proxy.ts, its own bundle) and the pages count the same misses.
+const tg = globalThis as unknown as { __encounterAttempts?: Map<string, { count: number; first: number; window: number }> };
+const attempts = (tg.__encounterAttempts ??= new Map());
 let lastSweep = 0;
 const live = (e: { first: number; window: number }, now: number) => now - e.first <= e.window;
 const over = (key: string, limit: number) => {

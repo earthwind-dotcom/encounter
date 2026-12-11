@@ -8,6 +8,7 @@ import { throttle } from '@/lib/auth';
 import { getCurrentUser } from '@/lib/session';
 import { cohortInvite, isCohortMember, normalizeCode } from '@/lib/cohorts';
 import { GROUP_PRIVACY, joinPath } from '@/lib/join';
+import { joinClientIp } from '@/lib/not-found-route';
 import { signupHref } from '@/lib/access';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
@@ -63,10 +64,8 @@ const C = {
 const LOCALE: Record<Lang, string> = { en: 'en-US', es: 'es-MX', pt: 'pt-BR' };
 const longDate = (iso: string, lang: Lang) => new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
-async function clientIp() {
-  const h = await headers();
-  return h.get('x-forwarded-for')?.split(',')[0].trim() || h.get('x-real-ip') || 'local';
-}
+// The same address the proxy's 404 check throttles on (src/lib/not-found-route.ts).
+const clientIp = async () => joinClientIp(await headers());
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();

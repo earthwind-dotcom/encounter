@@ -21,11 +21,12 @@ import '@/app/orig-fonts.css';
 import { seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
+import { KNOWN } from '@/lib/known-paths';
 
 const inline = new Marked();
 
 export function generateStaticParams() {
-  return getFamilies('en').map((f) => ({ slug: f.slug }));
+  return KNOWN.families.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and

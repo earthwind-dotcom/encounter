@@ -12,9 +12,10 @@ import { marginLabels } from '@/lib/annotate';
 import { PHOTOS } from '@/lib/photos';
 import { seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
+import { KNOWN } from '@/lib/known-paths';
 
 export function generateStaticParams() {
-  return getAboutPages().map((a) => ({ slug: a.slug }));
+  return KNOWN.about.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and

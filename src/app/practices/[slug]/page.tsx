@@ -24,11 +24,12 @@ import { seo } from '@/lib/seo';
 import { ReviewLedger } from '@/components/review-ledger';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
+import { KNOWN } from '@/lib/known-paths';
 
 const inline = new Marked();
 
 export function generateStaticParams() {
-  return getPractices('en').map((p) => ({ slug: p.slug }));
+  return KNOWN.practices.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and

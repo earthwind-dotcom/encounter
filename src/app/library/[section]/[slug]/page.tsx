@@ -2,7 +2,7 @@ import { pageAccess } from '@/lib/session';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLang } from '@/lib/lang';
-import { getLibrary, getLibraryArticle, isLibraryKey, LIBRARY_SECTIONS, libraryExcerpt } from '@/lib/content';
+import { getLibraryArticle, isLibraryKey, LIBRARY_SECTIONS, libraryExcerpt } from '@/lib/content';
 import { pick, t } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
 import { JoinPanel } from '@/components/member-gate';
@@ -10,13 +10,13 @@ import { LegacyArticle } from '@/components/legacy-article';
 import { noteVisit } from '@/lib/learner';
 import { seo } from '@/lib/seo';
 import { isGatedView } from '@/lib/seo-server';
+import { KNOWN, LIBRARY_ROUTE_SECTIONS } from '@/lib/known-paths';
 
 // Wonder (children's) is reachable but not listed, as on Marginalia, until its research pass is done.
-const SECTIONS = ['reflections', 'roots', 'provenance', 'wonder'] as const;
+const SECTIONS = LIBRARY_ROUTE_SECTIONS;
 
 export function generateStaticParams() {
-  const lib = getLibrary();
-  return SECTIONS.flatMap((section) => lib[section].articles.map((a) => ({ section, slug: a.slug })));
+  return KNOWN.libraryArticle.params();
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and
