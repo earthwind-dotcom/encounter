@@ -8,23 +8,30 @@ import { GoogleButton, GoogleNotice } from '@/components/google-button';
 import { deleteAccount, leaveCohortAction, signOut, unlinkGoogleAction, updateName } from '@/app/actions';
 import { cohortsForMember } from '@/lib/cohorts';
 import { JoinCohortForm } from '@/components/cohort-forms';
-import { StagePicker } from '@/components/stage-picker';
 import { LangSwitch } from '@/components/lang-switch';
 import { ThemeChoice } from '@/components/settings-menu';
 import { getLang } from '@/lib/lang';
 import { DELETE_WORD } from '@/lib/delete-confirm';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, Check, Compass, KeyRound, LayoutDashboard, Lock, LogOut, ShieldCheck, SlidersHorizontal, Trash2, UserRound, Users } from 'lucide-react';
+import { ArrowRight, Check, Download, KeyRound, LayoutDashboard, LogOut, ShieldCheck, SlidersHorizontal, Trash2, UserRound, Users } from 'lucide-react';
 import { PageHeader } from '@/components/ui';
 
 const COPY = {
   title: { en: 'Account settings', es: 'Ajustes de la cuenta', pt: 'Ajustes da conta' },
   dek: {
-    en: 'Your name, how you sign in, and how the site looks. Your progress and notebook are on your home page.',
-    es: 'Tu nombre, cómo entras y cómo se ve el sitio. Tu avance y tu cuaderno están en tu página de inicio.',
-    pt: 'Seu nome, como você entra e como o site aparece. Seu progresso e seu caderno estão na sua página inicial.',
+    en: 'Your name, how you sign in, and how the site looks. Your progress, notes and the private question are on your You page.',
+    es: 'Tu nombre, cómo entras y cómo se ve el sitio. Tu avance, tus notas y la pregunta privada están en tu página Tú.',
+    pt: 'Seu nome, como você entra e como o site aparece. Seu progresso, suas notas e a pergunta particular estão na sua página Você.',
   },
-  goHome: { en: 'Go to your home', es: 'Ir a tu inicio', pt: 'Ir para seu início' },
+  goHome: { en: 'Go to your You page', es: 'Ir a tu página Tú', pt: 'Ir para sua página Você' },
+  data: { en: 'Your notes', es: 'Tus notas', pt: 'Suas notas' },
+  dataHint: { en: 'Yours to keep, in a file you can open anywhere.', es: 'Tuyas para guardar, en un archivo que puedes abrir donde sea.', pt: 'Suas para guardar, num arquivo que você abre em qualquer lugar.' },
+  download: { en: 'Download my notes (Markdown)', es: 'Descargar mis notas (Markdown)', pt: 'Baixar minhas notas (Markdown)' },
+  downloadNote: {
+    en: 'Every note and notebook answer you’ve written, in one .md file. It’s made when you click and sent only to you.',
+    es: 'Cada nota y respuesta del cuaderno que escribiste, en un archivo .md. Se crea al hacer clic y solo te llega a ti.',
+    pt: 'Cada nota e resposta do caderno que você escreveu, num arquivo .md. É criado quando você clica e só chega a você.',
+  },
   profile: { en: 'Profile', es: 'Perfil', pt: 'Perfil' },
   profileHint: { en: 'What we call you around the site.', es: 'Cómo te llamamos en el sitio.', pt: 'Como chamamos você no site.' },
   name: { en: 'Name', es: 'Nombre', pt: 'Nome' },
@@ -57,15 +64,6 @@ const COPY = {
     es: 'Tu facilitador verá qué sesiones marcaste como hechas, para saber cómo vas. Nunca tus notas, y nunca tu respuesta a la pregunta privada.',
     pt: 'Seu facilitador verá quais sessões você marcou como feitas, para saber como você está indo. Nunca suas notas, e nunca sua resposta à pergunta privada.',
   },
-  whereAreYou: { en: 'Where are you with following Jesus?', es: '¿Dónde estás en cuanto a seguir a Jesús?', pt: 'Onde você está em relação a seguir Jesus?' },
-  onlyYou: {
-    en: 'Optional, and only you can see it. There’s no wrong answer, and you can change it any time. If you pick “Ready to start,” you might want to',
-    es: 'Opcional, y solo tú puedes verlo. No hay respuesta equivocada, y puedes cambiarla cuando quieras. Si eliges «Listo para empezar», quizá quieras',
-    pt: 'Opcional, e só você pode ver. Não há resposta errada, e você pode mudar quando quiser. Se escolher “Pronto para começar”, talvez queira',
-  },
-  readPlain: { en: 'read what it means in plain words', es: 'leer qué significa en palabras sencillas', pt: 'ler o que significa em palavras simples' },
-  or: { en: 'or', es: 'o', pt: 'ou' },
-  talk: { en: 'talk to someone', es: 'hablar con alguien', pt: 'falar com alguém' },
   facilitating: { en: 'Facilitating', es: 'Facilitar', pt: 'Facilitar' },
   facilitatingHint: { en: 'Your groups, requests to talk, and the guides.', es: 'Tus grupos, las solicitudes para hablar y las guías.', pt: 'Seus grupos, os pedidos de conversa e os guias.' },
   session: { en: 'This device', es: 'Este dispositivo', pt: 'Este dispositivo' },
@@ -111,14 +109,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const lang = await getLang();
   const c = (k: keyof typeof COPY) => pick(COPY[k], lang);
   const db = await getDb();
-  const [stageRows, groups, methods, session1] = await Promise.all([
-    db.query<{ stage: string }>('SELECT stage FROM journey_stage WHERE user_id = $1', [user.id]),
-    cohortsForMember(db, user.id),
-    signInMethods(db, user.id),
-    db.query('SELECT 1 FROM progress WHERE user_id = $1 AND item_key = $2', [user.id, 'course:1']),
-  ]);
-  // The private question is offered after Session 1, never to someone who just arrived.
-  const showStage = stageRows.length > 0 || session1.length > 0;
+  const [groups, methods] = await Promise.all([cohortsForMember(db, user.id), signInMethods(db, user.id)]);
   const themeLabels = {
     settings: t('settings', lang),
     theme: t('theme', lang),
@@ -131,7 +122,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   return (
     <div className="shell max-w-5xl pb-10">
       <PageHeader kicker={t('account', lang)} title={c('title')} dek={c('dek')} />
-      <p className="sans mt-4"><Link href="/" className="inline-flex items-center gap-1.5 text-small font-medium">{c('goHome')} <ArrowRight size={14} aria-hidden="true" /></Link></p>
+      <p className="sans mt-4"><Link href="/you" className="inline-flex items-center gap-1.5 text-small font-medium">{c('goHome')} <ArrowRight size={14} aria-hidden="true" /></Link></p>
       {notice && <div className="mt-6 max-w-2xl"><GoogleNotice code={notice} lang={lang} /></div>}
 
       <div className="paper rise rise-1 mt-10 !rounded-surface px-6 sm:px-10 [&>section:first-child]:border-t-0">
@@ -212,14 +203,6 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <p className="sans mt-4 flex gap-2 text-micro leading-relaxed text-[var(--faint)]"><ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden="true" /> {c('facSees')}</p>
         </Row>
 
-        {showStage && (
-          <Row id="stage" icon={<Compass size={18} />} title={c('whereAreYou')}>
-            <p className="sans text-small leading-relaxed text-[var(--ink-soft)]">
-              <Lock size={12} className="mr-1 inline -translate-y-px" aria-hidden="true" /> {c('onlyYou')} <Link href="/course/pathway/offer">{c('readPlain')}</Link> {c('or')} <Link href="/talk">{c('talk')}</Link>.
-            </p>
-            <StagePicker initial={stageRows[0]?.stage ?? null} lang={lang} />
-          </Row>
-        )}
 
         {canFacilitate(user) && (
           <Row id="facilitating" icon={<LayoutDashboard size={18} />} title={c('facilitating')} hint={c('facilitatingHint')}>
@@ -231,8 +214,13 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <form action={signOut} data-clears-drafts><button className="btn btn-ghost"><LogOut size={15} aria-hidden="true" /> {t('signOut', lang)}</button></form>
         </Row>
 
+        <Row id="data" icon={<Download size={18} />} title={c('data')} hint={c('dataHint')}>
+          <a href="/api/notebook/export" download className="btn btn-ghost max-w-full !whitespace-normal text-left" data-export-notes=""><Download size={15} aria-hidden="true" /> {c('download')}</a>
+          <p className="sans mt-3 max-w-[52ch] text-micro leading-relaxed text-[var(--faint)]">{c('downloadNote')}</p>
+        </Row>
+
         <Row id="delete" icon={<Trash2 size={18} />} title={c('danger')} hint={c('dangerHint')}>
-          <details className="sans text-small" open={params.delete === 'confirm' || undefined}>
+          <details className="sans text-small" open={params.delete === 'confirm' || params.delete === 'open' || undefined}>
             <summary className="inline-flex cursor-pointer list-none rounded-full border border-[var(--rule-strong)] px-4 py-2 font-medium text-[var(--danger)] hover:bg-[var(--glass-inner-hover)] [&::-webkit-details-marker]:hidden">{c('deleteMine')}</summary>
             <form action={deleteAccount} data-clears-drafts className="well mt-3 max-w-md p-5">
               <p className="mb-4 text-[var(--ink-soft)]">{c('deleteWarn')}</p>

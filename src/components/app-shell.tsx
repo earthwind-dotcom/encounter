@@ -17,7 +17,6 @@ import {
   LayoutDashboard,
   Library,
   LogIn,
-  LogOut,
   MessageCircle,
   NotebookPen,
   Play,
@@ -26,7 +25,6 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
-import { signOut } from '@/app/actions';
 import { isCurrent } from './nav-links';
 import { Initials } from './account-menu';
 import { isBibleRoute, isLearnRoute, isReaderRoute, isYouRoute, signupNext } from '@/lib/shell-routes';
@@ -212,8 +210,18 @@ export function SignUpLink({ className, children, onClick }: { className?: strin
   return <Link href={signupHref(signupNext(path))} className={className} onClick={onClick}>{children}</Link>;
 }
 
-/** The phone top bar's avatar (or person icon): opens the same "You" sheet as the tab. */
+/**
+ * The phone top bar's avatar (or person icon). A member's goes to their You page (/you), like the
+ * tab; a visitor's opens the same "You" sheet as the tab (sign in, create account, talk).
+ */
 export function YouButton({ name, label }: { name: string | null; label: string }) {
+  const path = usePathname();
+  if (name)
+    return (
+      <Link href="/you" aria-label={label} title={label} aria-current={path === '/you' ? 'page' : undefined} data-you-button="" className="grid h-11 w-11 place-items-center rounded-full lg:hidden">
+        <Initials name={name} />
+      </Link>
+    );
   return (
     <button type="button" onClick={() => openSheet('sheet-you')} aria-label={label} title={label} className="grid h-11 w-11 cursor-pointer place-items-center rounded-full lg:hidden">
       {name ? <Initials name={name} /> : <UserRound size={19} />}
@@ -281,7 +289,7 @@ export function TabBar({
   );
   const linkTab = (href: string, on: boolean, icon: React.ReactNode, text: string) => (
     <li>
-      <Link href={href} aria-current={on ? 'page' : undefined} data-on={on || undefined} className="tab">
+      <Link href={href} aria-current={path === href ? 'page' : on ? 'true' : undefined} data-on={on || undefined} className="tab">
         {tab(icon, text)}
       </Link>
     </li>
@@ -322,7 +330,8 @@ export function TabBar({
               {sheetTab('sheet-learn', learnOn, <GraduationCap size={20} />, labels.learn)}
               {linkTab('/study/words', isBibleRoute(path), <BookOpen size={20} />, labels.bible)}
               {linkTab('/questions', isCurrent(path, '/questions'), <CircleHelp size={20} />, labels.questions)}
-              {sheetTab('sheet-you', youOn, member ? <Initials name={member.name} size="sm" /> : <UserRound size={20} />, labels.you)}
+              {/* A member's You tab is their own page; a visitor's opens the sheet with the doors in. */}
+              {member ? linkTab('/you', youOn, <Initials name={member.name} size="sm" />, labels.you) : sheetTab('sheet-you', youOn, <UserRound size={20} />, labels.you)}
             </ul>
           </nav>
         </>
@@ -346,17 +355,10 @@ export function TabBar({
         </div>
       </Sheet>
 
-      <Sheet id="sheet-you" label={labels.you} closeLabel={labels.close}>
-        <div className="px-3 pb-2">
-          {member ? (
-            <div className="flex items-center gap-3 px-3 pb-3 pt-1">
-              <Initials name={member.name} />
-              <div className="min-w-0">
-                <p className="m-0 truncate text-ui font-medium leading-snug">{member.name}</p>
-                <p className="sans m-0 truncate text-micro text-[var(--ink-soft)]">{member.email}</p>
-              </div>
-            </div>
-          ) : (
+      {/* Visitors only: a member's You tab and avatar go straight to /you, which holds all of this. */}
+      {!member && (
+        <Sheet id="sheet-you" label={labels.you} closeLabel={labels.close}>
+          <div className="px-3 pb-2">
             <div className="px-3 pb-4 pt-1">
               <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">{labels.joinLede}</p>
               <div className="mt-4 grid gap-2.5">
@@ -364,21 +366,14 @@ export function TabBar({
                 <Link href="/signin" onClick={() => closeIfHere(path, '/signin', 'sheet-you')} className="btn btn-ghost w-full"><LogIn size={15} aria-hidden="true" /> {labels.signIn}</Link>
               </div>
             </div>
-          )}
-          <ul className="m-0 list-none space-y-0.5 border-t border-[var(--rule)] p-0 pt-2">{you.map(row)}</ul>
-        </div>
-        <div className="mx-5 border-t border-[var(--rule)] py-4">
-          <p className="kicker mb-3">{labels.settings}</p>
-          {settings}
-        </div>
-        {member && (
-          <form action={signOut} data-clears-drafts className="px-5 pb-2">
-            <button type="submit" className="sans flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]">
-              <LogOut size={15} aria-hidden="true" /> {labels.signOut}
-            </button>
-          </form>
-        )}
-      </Sheet>
+            <ul className="m-0 list-none space-y-0.5 border-t border-[var(--rule)] p-0 pt-2">{you.map(row)}</ul>
+          </div>
+          <div className="mx-5 border-t border-[var(--rule)] py-4">
+            <p className="kicker mb-3">{labels.settings}</p>
+            {settings}
+          </div>
+        </Sheet>
+      )}
     </>
   );
 }

@@ -30,7 +30,7 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
       links: [
         ['/talk', t('navTalk', lang)],
         ...(signedIn
-          ? ([['/account', t('account', lang)], ['/study/notebook', t('notebook', lang)]] as [string, string][])
+          ? ([['/you', t('youPage', lang)], ['/study/notebook', t('notebook', lang)], ['/account', t('accountSettings', lang)]] as [string, string][])
           : ([['/signin', t('signIn', lang)], ['/signup', t('signUp', lang)]] as [string, string][])),
         ['/privacy', pick({ en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }, lang)],
       ],

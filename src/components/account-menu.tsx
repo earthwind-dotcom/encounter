@@ -3,16 +3,17 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, LogOut, MessageCircle, NotebookPen, Settings } from 'lucide-react';
+import { LayoutDashboard, LogOut, MessageCircle, NotebookPen, Settings, UserRound } from 'lucide-react';
 import { signOut } from '@/app/actions';
 
 export interface AccountMenuItem {
   href: string;
   label: string;
-  icon: 'notebook' | 'desk' | 'settings' | 'talk';
+  icon: 'you' | 'notebook' | 'desk' | 'settings' | 'talk';
 }
 
 const ICONS = {
+  you: UserRound,
   notebook: NotebookPen,
   desk: LayoutDashboard,
   settings: Settings,
@@ -20,10 +21,10 @@ const ICONS = {
 };
 
 /** Initials in the ember disc. */
-export function Initials({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
+export function Initials({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' | 'lg' }) {
   const letters = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || '·';
   return (
-    <span aria-hidden="true" className={`sans grid place-items-center rounded-full bg-gradient-to-br from-[#a9532b] to-[#6e3018] font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)] ${size === 'sm' ? 'h-[22px] w-[22px] text-[10px]' : 'h-8 w-8 text-micro'}`}>
+    <span aria-hidden="true" className={`sans grid place-items-center rounded-full bg-gradient-to-br from-[#a9532b] to-[#6e3018] font-semibold text-white shadow-[0_4px_12px_-4px_var(--accent-glow)] ${size === 'sm' ? 'h-[22px] w-[22px] text-[10px]' : size === 'lg' ? 'h-16 w-16 text-title sm:h-[72px] sm:w-[72px]' : 'h-8 w-8 text-micro'}`}>
       {letters}
     </span>
   );

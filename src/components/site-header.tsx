@@ -126,7 +126,8 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
   const talk = { href: '/talk', label: t('navTalk', lang) };
 
   const yours: AccountMenuItem[] = [
-    { href: '/account', label: t('account', lang), icon: 'settings' },
+    { href: '/you', label: t('youPage', lang), icon: 'you' },
+    { href: '/account', label: t('accountSettings', lang), icon: 'settings' },
     { href: '/study/notebook', label: t('notebook', lang), icon: 'notebook' },
     ...(facilitator ? [{ href: '/facilitate', label: t('desk', lang), icon: 'desk' } as const] : []),
     { href: talk.href, label: talk.label, icon: 'talk' },
@@ -154,6 +155,7 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
     library,
     { href: '/study/words', label: t('wordStudy', lang), keywords: 'bible word study greek hebrew strongs strong\'s lexicon original biblia bíblia griego hebreo grego hebraico palabras palavras' },
     { href: '/study/notebook', label: t('notebook', lang), keywords: 'notebook notes journal cuaderno notas caderno anotações' },
+    ...(user ? [{ href: '/you', label: t('youPage', lang), keywords: 'you profile progress me export perfil progreso avance progresso yo tú você' }] : []),
     { href: '/about', label: t('navAbout', lang) },
     talk,
     user ? { href: '/account', label: t('accountSettings', lang) } : { href: '/signin', label: t('signIn', lang) },

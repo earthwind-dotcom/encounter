@@ -4,7 +4,7 @@ const BASE = process.env.SITE_URL ?? (process.env.RAILWAY_PUBLIC_DOMAIN ? `https
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/account', '/facilitate', '/signin', '/signup', '/api/'] },
+    rules: { userAgent: '*', allow: '/', disallow: ['/you', '/account', '/facilitate', '/signin', '/signup', '/api/'] },
     sitemap: `${BASE}/sitemap.xml`,
   };
 }

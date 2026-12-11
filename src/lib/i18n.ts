@@ -45,6 +45,7 @@ const dict = {
   },
   navHome: { en: 'Home', es: 'Inicio', pt: 'Início' },
   accountSettings: { en: 'Account settings', es: 'Ajustes de la cuenta', pt: 'Ajustes da conta' },
+  youPage: { en: 'You: progress and notes', es: 'Tú: avance y notas', pt: 'Você: progresso e notas' },
   yours: { en: 'Yours', es: 'Tu espacio', pt: 'Seu espaço' },
   accountMenu: { en: 'Your menu', es: 'Tu menú', pt: 'Seu menu' },
   navQuestions: { en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' },

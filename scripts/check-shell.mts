@@ -5,7 +5,8 @@
  *
  * - At 390px the tab bar shows (signed out and signed in); at 1280px and on a lesson page it doesn't,
  *   and the lesson page keeps its own bar plus a way back to the course.
- * - Every tab target, and every link in the Learn and You sheets, answers 200.
+ * - Every tab target, and every link in the Learn and You sheets, answers 200. A member's You tab
+ *   is a link to /you (their own page), not a sheet.
  * - Talk to someone is one tap away on every width, signed out too.
  * - Learn opens and closes from the keyboard (Enter / Space / Escape, focus returns to the button).
  * - Members see the header Continue everywhere except home (which has its own Continue card).
@@ -48,7 +49,12 @@ async function phone(page: Page, who: string) {
   expect((await bar.getAttribute('aria-label')) !== null, `${who} 390: tab bar nav needs a label`);
 
   const targets = new Set(await hrefs(page, 'nav.tabbar a'));
-  for (const sheet of ['sheet-learn', 'sheet-you']) {
+  // A member's You tab is a link to their own page (/you); a visitor's opens the You sheet.
+  if (who === 'signed in') {
+    expect((await bar.locator('.tab').nth(4).getAttribute('href')) === '/you', 'signed in 390: the You tab should link to /you');
+    expect((await page.locator('dialog#sheet-you').count()) === 0, 'signed in 390: members have no You sheet (the tab goes to /you)');
+  }
+  for (const sheet of who === 'signed in' ? ['sheet-learn'] : ['sheet-learn', 'sheet-you']) {
     const i = sheet === 'sheet-learn' ? 1 : 4;
     await bar.locator('.tab').nth(i).click();
     const dialog = page.locator(`dialog#${sheet}`);
