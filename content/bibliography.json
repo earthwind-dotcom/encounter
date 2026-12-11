@@ -152,6 +152,8 @@
   {"id": "alter-1985-poetry", "author": "Robert Alter", "title": "The Art of Biblical Poetry", "year": "1985", "publisher": "Basic Books"},
   {"id": "heschel-1962-prophets", "author": "Abraham Joshua Heschel", "title": "The Prophets", "year": "1962", "publisher": "Harper & Row"},
   {"id": "collins-2016-apocalyptic-imagination", "author": "John J. Collins", "title": "The Apocalyptic Imagination: An Introduction to Jewish Apocalyptic Literature", "year": "2016", "publisher": "Eerdmans", "edition": "3", "aliases": ["The Apocalyptic Imagination"]},
+  {"id": "sakenfeld-1978-hesed", "author": "Katharine Doob Sakenfeld", "title": "The Meaning of Hesed in the Hebrew Bible: A New Inquiry", "year": "1978", "publisher": "Scholars Press", "series": "Harvard Semitic Monographs 17"},
+  {"id": "glueck-1967-hesed", "author": "Nelson Glueck", "title": "Hesed in the Bible", "year": "1967", "publisher": "Hebrew Union College Press", "originalYear": "1927", "contributors": "trans. Alfred Gottschalk", "notes": "German original 1927; English translation 1967."},
   {"id": "sternberg-1985-poetics", "author": "Meir Sternberg", "title": "The Poetics of Biblical Narrative", "year": "1985", "publisher": "Indiana University Press"},
   {"id": "bruce-1988-canon", "author": "F. F. Bruce", "title": "The Canon of Scripture", "year": "1988", "publisher": "InterVarsity Press"},
   {"id": "habermas-licona-2004-case", "author": "Gary R. Habermas and Michael R. Licona", "title": "The Case for the Resurrection of Jesus", "year": "2004", "publisher": "Kregel"},
