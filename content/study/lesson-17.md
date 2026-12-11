@@ -4,13 +4,13 @@ part: parable
 move: observe
 title: "Reading a parable: find who it was told to"
 question: "Who was Jesus talking to when he told this story?"
-step: "Reading a parable"
+step: "Observing a parable"
 doTime: "45 min on your passage"
 example: "Luke 15:1–32"
 notebook:
   - id: parable-passage
     label: "Which parable are you reading?"
-    hint: "Luke 10:25-37, Luke 18:9-14, Matthew 20:1-16, Matthew 13:44-46 and Luke 16:19-31 all work well."
+    hint: "Luke 10:25-37, Luke 18:9-14, Matthew 20:1-16, Matthew 13:44-46 and Luke 16:19-31 all work well. You'll carry it through all four steps."
     kind: line
   - id: parable-audience
     label: "Who was it told to, and why?"
@@ -20,9 +20,13 @@ notebook:
     label: "Where does the story break the rules of its world?"
     hint: "The moment a first hearer would have said: nobody does that."
     kind: long
-  - id: parable-you
-    label: "Which character are you invited to be?"
-    hint: "Parables usually end with someone who has to decide. Where does it leave the listener?"
+  - id: parable-repeat
+    label: "Repeats, and the set it belongs to"
+    hint: "Words or moves that come back. Is it one of a group of parables told together? Line them up."
+    kind: long
+  - id: parable-questions
+    label: "Questions"
+    hint: "Customs, money, people or reactions you don't understand. Star the two or three that matter most."
     kind: long
 ---
 
@@ -34,6 +38,10 @@ was in the room.
 
 Parables aren't codes in which every detail stands for something. They usually make one or two
 sharp points, and the point often lands on the very people who asked the question.
+
+This part of the course walks the four steps on one parable of your choosing: **observe** it (this
+lesson), **investigate** its world, **interpret** its point, then **reflect** on where it leaves you.
+Today is for looking: the setting, the story, the twist, the ending.
 
 ## What to look for in a parable
 
@@ -52,7 +60,8 @@ sharp points, and the point often lands on the very people who asked the questio
    servant have expected to happen?
 3. **Find the twist.** Where does it break those expectations?
 4. **Ask who's who.** Which character stands where the first hearers stood?
-5. **Notice how it ends,** and what it leaves for you to decide.
+5. **Notice how it ends,** and what it leaves open.
+6. **Write your questions,** especially about the parts of its world you don't know.
 
 ## Worked example: Luke 15
 
@@ -85,13 +94,13 @@ party and "was angry and would not go in" (15:28). He has a speech too: "these m
 served you, and I never disobeyed a commandment of yours" (15:29). The father goes out to him as well,
 and pleads. And the story stops. We never learn whether the older brother goes in.
 
-**Who's who.** The tax collectors and sinners are the younger son, the lost sheep and the lost coin.
-The Pharisees and scribes, who kept every commandment and grumbled at the table, are the older brother.
-Jesus' story is an invitation to them: the party is for you too, if you'll come in. Whether they do is
-left open, because it was their choice to make, and it is the reader's. *[strong majority: the older brother is the point the whole chapter builds to]*
-
-**In one sentence.** God throws a party when the lost come home, and he goes out to plead with the
-people who never left but won't come to the table.
+**Questions** (the starred ones matter most)
+- ⭐ Who are the older brother, and the sheep and the coin, meant to be? The setting (15:1-2) is the
+  clue.
+- ⭐ Why does the story stop before we learn whether the older brother goes in?
+- Why were tax collectors so hated?
+- Would a father running to his son have shocked anyone?
+- Why a party every time?
 
 This lesson grew out of a Luke 15 interpretation project written for a Bible interpretation course at
 Life Pacific College in 2018, rewritten for Encounter. The word counts were checked against the Greek
@@ -103,7 +112,8 @@ text behind the word study on this site.
   Don't build a doctrine on the robe.
 - **Skipping the setting.** Without 15:1-2, the chapter is a nice story about forgiveness. With it, it's
   a challenge to religious people.
-- **Deciding which brother you are too quickly.** Most readers find they have been both.
+- **Deciding which brother you are too quickly.** Most readers find they have been both. That question
+  belongs to step 4.
 
 To go further: Kenneth E. Bailey, *Finding the Lost: Cultural Keys to Luke 15* (Concordia, 1992), and
 Klyne Snodgrass, *Stories with Intent: A Comprehensive Guide to the Parables of Jesus* (Eerdmans, 2008).

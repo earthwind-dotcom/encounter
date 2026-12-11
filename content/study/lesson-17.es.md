@@ -4,13 +4,13 @@ part: parable
 move: observe
 title: "Leer una parábola: averigua a quién se la contó"
 question: "¿A quién le hablaba Jesús cuando contó esta historia?"
-step: "Leer una parábola"
+step: "Observar una parábola"
 doTime: "45 min con tu pasaje"
 example: "Lucas 15:1–32"
 notebook:
   - id: parable-passage
     label: "¿Qué parábola estás leyendo?"
-    hint: "Lucas 10:25-37, Lucas 18:9-14, Mateo 20:1-16, Mateo 13:44-46 y Lucas 16:19-31 funcionan bien."
+    hint: "Lucas 10:25-37, Lucas 18:9-14, Mateo 20:1-16, Mateo 13:44-46 y Lucas 16:19-31 funcionan bien. La llevarás por los cuatro pasos."
     kind: line
   - id: parable-audience
     label: "¿A quién se la contó, y por qué?"
@@ -20,9 +20,13 @@ notebook:
     label: "¿Dónde rompe la historia las reglas de su mundo?"
     hint: "El momento en que alguien que la oía por primera vez habría dicho: nadie hace eso."
     kind: long
-  - id: parable-you
-    label: "¿Qué personaje te invita a ser?"
-    hint: "Las parábolas suelen terminar con alguien que tiene que decidir. ¿Dónde deja al que escucha?"
+  - id: parable-repeat
+    label: "Repeticiones, y la serie a la que pertenece"
+    hint: "Palabras o movimientos que vuelven. ¿Es parte de un grupo de parábolas contadas juntas? Ponlas lado a lado."
+    kind: long
+  - id: parable-questions
+    label: "Preguntas"
+    hint: "Costumbres, dinero, personas o reacciones que no entiendes. Marca con estrella las dos o tres que más importan."
     kind: long
 ---
 
@@ -34,6 +38,10 @@ de olvidar quién estaba en la sala.
 
 Las parábolas no son códigos en los que cada detalle representa algo. Normalmente hacen uno o dos
 puntos muy claros, y el punto a menudo cae sobre las mismas personas que hicieron la pregunta.
+
+Esta parte del curso recorre los cuatro pasos con una parábola que tú eliges: **observarla** (esta
+lección), **investigar** su mundo, **interpretar** su punto, y luego **reflexionar** sobre dónde te deja.
+Hoy es para mirar: el contexto, la historia, el giro, el final.
 
 ## Qué buscar en una parábola
 
@@ -53,7 +61,8 @@ puntos muy claros, y el punto a menudo cae sobre las mismas personas que hiciero
    que pasara un campesino, un hijo, un siervo?
 3. **Encuentra el giro.** ¿Dónde rompe esas expectativas?
 4. **Pregunta quién es quién.** ¿Qué personaje está donde estaban los primeros oyentes?
-5. **Fíjate en cómo termina,** y en lo que te deja a ti por decidir.
+5. **Fíjate en cómo termina,** y en lo que deja abierto.
+6. **Escribe tus preguntas,** sobre todo sobre las partes de su mundo que no conoces.
 
 ## Ejemplo resuelto: Lucas 15
 
@@ -88,14 +97,12 @@ fiesta y "se enojó y no quería entrar" (15:28). Él también tiene su discurso
 he servido sin desobedecer jamás tus órdenes" (15:29). El padre sale también a buscarlo, y le ruega. Y
 la historia se detiene. Nunca sabemos si el hermano mayor entra.
 
-**Quién es quién.** Los recaudadores de impuestos y los pecadores son el hijo menor, la oveja perdida
-y la moneda perdida. Los fariseos y los maestros de la ley, que cumplían cada mandamiento y murmuraban
-por la mesa, son el hermano mayor. La historia de Jesús es una invitación para ellos: la fiesta también
-es para ustedes, si quieren entrar. Si entran o no queda abierto, porque era decisión de ellos, y es la
-del lector. *[strong majority: el hermano mayor es el punto al que todo el capítulo va llegando]*
-
-**En una frase.** Dios hace fiesta cuando los perdidos vuelven a casa, y sale a rogarle a la gente que
-nunca se fue pero no quiere sentarse a la mesa.
+**Preguntas** (las que tienen estrella importan más)
+- ⭐ ¿Quiénes son el hermano mayor, la oveja y la moneda? El contexto (15:1-2) es la pista.
+- ⭐ ¿Por qué la historia se detiene antes de que sepamos si el hermano mayor entra?
+- ¿Por qué se odiaba tanto a los recaudadores de impuestos?
+- ¿Habría escandalizado a alguien un padre que corre hacia su hijo?
+- ¿Por qué hay fiesta cada vez?
 
 Esta lección nació de un proyecto de interpretación de Lucas 15 escrito para un curso de
 interpretación bíblica en Life Pacific College en 2018, reescrito para Encounter. Los conteos de
@@ -108,7 +115,7 @@ palabras se verificaron con el texto griego que está detrás del estudio de pal
 - **Saltarte el contexto.** Sin 15:1-2, el capítulo es una bonita historia sobre el perdón. Con él, es
   un desafío para la gente religiosa.
 - **Decidir demasiado rápido qué hermano eres.** La mayoría de los lectores descubren que han sido los
-  dos.
+  dos. Esa pregunta es para el paso 4.
 
 Para profundizar: Kenneth E. Bailey, *Finding the Lost: Cultural Keys to Luke 15* (Concordia, 1992), y
 Klyne Snodgrass, *Stories with Intent: A Comprehensive Guide to the Parables of Jesus* (Eerdmans, 2008).

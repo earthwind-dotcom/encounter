@@ -117,6 +117,14 @@ describe('Reading the Bible Well: content', () => {
       [25, 'reflect'],
     ]);
   });
+  it('walks Parable in four lessons: 17, 26, 27, 28', () => {
+    expect(lessons.filter((l) => l.part === 'parable').map((l) => [l.n, l.move])).toEqual([
+      [17, 'observe'],
+      [26, 'investigate'],
+      [27, 'interpret'],
+      [28, 'reflect'],
+    ]);
+  });
   it('keeps every notebook field a reader could have saved before the split, so no answer is lost', () => {
     // The field ids of lessons 15 to 19 as published (2026-11-30). An answer is stored by field id,
     // so a field may move to another step of its kind but must never disappear.
