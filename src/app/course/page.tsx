@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ASK_ABOUT_GROUP } from '@/lib/join';
 import { getLang } from '@/lib/lang';
 import { getSessions, UNITS } from '@/lib/content';
 import { getCurrentUser } from '@/lib/session';
@@ -135,7 +136,7 @@ export default async function CoursePage() {
             <Users size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--accent)]" />
             <span>
               {pick({ en: 'Want to do this with a group?', es: '¿Quieres hacerlo con un grupo?', pt: 'Quer fazer isso com um grupo?' }, lang)}{' '}
-              <Link href="/talk" className="font-medium">{pick({ en: 'Ask us.', es: 'Pregúntanos.', pt: 'Pergunte-nos.' }, lang)}</Link>
+              <Link href={ASK_ABOUT_GROUP} className="font-medium">{pick({ en: 'Ask us.', es: 'Pregúntanos.', pt: 'Pergunte-nos.' }, lang)}</Link>
             </span>
           </p>
           <Link href="/study" className="paper lift block rounded-surface p-5 text-[var(--ink)]">

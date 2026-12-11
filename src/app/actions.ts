@@ -381,6 +381,8 @@ export async function joinCohortAction(_: FormState, form: FormData): Promise<Fo
     return fail('That code doesn’t match a group. Check it with your facilitator.');
   }
   revalidatePath('/account');
+  // From a join link (/join/CODE), go back to it: it now says "You're in" and where to start.
+  if (form.get('from') === 'link') redirect(`/join/${cohort.code}?joined=1`);
   return { ok: true };
 }
 

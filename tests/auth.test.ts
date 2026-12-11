@@ -138,6 +138,23 @@ describe('cohorts', () => {
     await db.query('UPDATE cohorts SET archived = true WHERE id = $1', [c.id]);
     expect(await joinCohort(db, fac.id, c.code)).toBeNull();
   });
+  it('shows a join link only the group name, start date and the leader’s first name', async () => {
+    const { createCohort, cohortInvite, isCohortMember, joinCohort } = await import('@/lib/cohorts');
+    const fac = await createUser(db, { email: 'f3@example.org', name: 'Maria  de la Cruz', password: 'long enough pw', role: 'facilitator' });
+    const learner = await createUser(db, { email: 'l3@example.org', name: 'Learner Three', password: 'long enough pw' });
+    const c = await createCohort(db, 'Tuesday table', fac.id, '2027-01-12');
+    const invite = await cohortInvite(db, c.code.toLowerCase());
+    expect(invite).toEqual({ id: c.id, name: 'Tuesday table', code: c.code, starts_on: '2027-01-12', leader: 'Maria' });
+    expect(JSON.stringify(invite)).not.toContain('Cruz');
+    expect(JSON.stringify(invite)).not.toContain('f3@');
+    expect(await cohortInvite(db, 'ZZZZZZ')).toBeNull();
+    expect(await cohortInvite(db, '')).toBeNull();
+    expect(await isCohortMember(db, learner.id, c.id)).toBe(false);
+    await joinCohort(db, learner.id, c.code);
+    expect(await isCohortMember(db, learner.id, c.id)).toBe(true);
+    await db.query('UPDATE cohorts SET archived = true WHERE id = $1', [c.id]);
+    expect(await cohortInvite(db, c.code)).toBeNull();
+  });
 });
 
 describe('password reset links', () => {

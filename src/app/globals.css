@@ -1287,3 +1287,43 @@ html:has(.annotated) .dawn i { opacity: .38; }
 @media (max-width: 1023.98px) {
   .site-header:has([data-reader-back]) [data-wordmark] { display: none; }
 }
+/* ---------- group join link (/join/CODE) and the table card ---------- */
+.join-glow {
+  position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 22%, transparent), color-mix(in srgb, var(--accent) 10%, transparent) 55%, transparent);
+}
+.join-chip {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2rem; padding: .3rem .8rem; border-radius: 999px;
+  background: var(--glass-inner-2); box-shadow: 0 0 0 1px var(--rule) inset; color: var(--ink-soft);
+}
+.join-chip b { color: var(--ink); }
+.qr-code { display: block; background: #fff; }
+
+/* The card always shows as it prints: light paper, dark ink, whatever the site theme. */
+.table-card {
+  --ink: #1d1b19; --ink-soft: #4a4540; --faint: #675f57; --accent: #9a4a26; --accent-ink: #7c3a1d; --ok: #2f6b47;
+  --rule: rgb(70 50 30 / 0.16); --glass-inner-2: rgb(70 50 30 / 0.05);
+  width: min(100%, 22.5rem); margin-inline: auto; padding: 1.5rem 1.5rem 1.35rem;
+  background: #fffdf9; color: var(--ink); border-radius: var(--radius-control);
+  box-shadow: 0 0 0 1px var(--rule), 0 24px 48px -28px rgb(90 45 20 / .45);
+}
+.table-card-name { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
+.table-card-qr { width: 11rem; height: 11rem; flex-shrink: 0; }
+.table-card-privacy { border-top: 1px solid var(--rule); padding-top: .75rem; }
+.table-card-sheet .table-card + .table-card { display: none; }
+@page cards { size: letter portrait; margin: .3in; }
+@media print {
+  .table-card-sheet {
+    page: cards; display: grid !important; grid-template-columns: 1fr 1fr; grid-auto-rows: 5.1in;
+    margin: 0 !important; width: 100%;
+  }
+  .table-card-sheet .table-card, .table-card-sheet .table-card + .table-card {
+    display: flex; flex-direction: column; justify-content: flex-start; width: auto; margin: 0; border-radius: 0; overflow: hidden;
+    box-shadow: none; outline: 1px dashed #999; outline-offset: -.5px; padding: .25in .32in .22in; break-inside: avoid; font-size: 9pt;
+  }
+  .table-card-qr { width: 1.6in; height: 1.6in; flex-shrink: 0; margin-top: .1in !important; }
+  .table-card-privacy { margin-top: auto !important; }
+  .table-card-privacy p + p { font-size: 7.5pt !important; line-height: 1.35 !important; }
+  .shell:has(> .table-card-sheet) { padding-top: 0 !important; }
+  .table-card-name { font-size: 18pt; }
+}

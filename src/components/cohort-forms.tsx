@@ -34,3 +34,18 @@ export function JoinCohortForm({ lang }: { lang: Lang }) {
     </form>
   );
 }
+
+/** The one-tap join on /join/CODE. The action redirects back to the link, which then says "You're in". */
+export function JoinLinkForm({ code, label, lang }: { code: string; label: string; lang: Lang }) {
+  const [state, action, pending] = useActionState<FormState, FormData>(joinCohortAction, undefined);
+  return (
+    <form action={action}>
+      <input type="hidden" name="code" value={code} />
+      <input type="hidden" name="from" value="link" />
+      <button className="btn w-full sm:w-auto" disabled={pending}>
+        {pending ? pick({ en: 'Joining…', es: 'Uniéndote…', pt: 'Entrando…' }, lang) : label}
+      </button>
+      {state?.error && <p className="error mt-3" role="alert">{state.error}</p>}
+    </form>
+  );
+}

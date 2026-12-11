@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto';
 import type { Db } from './db';
+import { firstName } from './join';
 
 /**
  * Cohorts: a group working through the course with a facilitator. A member shares only which
@@ -45,6 +46,38 @@ export async function joinCohort(db: Db, userId: number, code: string): Promise<
   if (!cohort) return null;
   await db.query('INSERT INTO cohort_members (cohort_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [cohort.id, userId]);
   return cohort;
+}
+
+/**
+ * What a join link shows before anyone joins: the group's name, start date and the leader's
+ * first name only. Archived groups and unknown codes give null.
+ */
+export interface CohortInvite {
+  id: number;
+  name: string;
+  code: string;
+  starts_on: string | null;
+  leader: string | null;
+}
+
+export async function cohortInvite(db: Db, code: string): Promise<CohortInvite | null> {
+  const c = normalizeCode(code);
+  if (!c) return null;
+  const rows = await db.query<{ id: number; name: string; code: string; starts_on: string | null; leader_name: string | null }>(
+    `SELECT c.id, c.name, c.code, c.starts_on::text, u.name AS leader_name
+       FROM cohorts c LEFT JOIN users u ON u.id = c.facilitator_id
+      WHERE c.code = $1 AND NOT c.archived`,
+    [c],
+  );
+  const r = rows[0];
+  if (!r) return null;
+  const leader = firstName(r.leader_name) || null;
+  return { id: r.id, name: r.name, code: r.code, starts_on: r.starts_on, leader };
+}
+
+export async function isCohortMember(db: Db, userId: number, cohortId: number): Promise<boolean> {
+  const rows = await db.query('SELECT 1 FROM cohort_members WHERE cohort_id = $1 AND user_id = $2', [cohortId, userId]);
+  return rows.length > 0;
 }
 
 export async function leaveCohort(db: Db, userId: number, cohortId: number): Promise<void> {

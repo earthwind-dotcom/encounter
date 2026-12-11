@@ -130,8 +130,8 @@ Luego cierra dando las gracias, y deja que la gente se quede a platicar.
   la noche. Pregunta, y luego escucha. No discutas. No cuentes.
 - Ante un "sí": ora con la persona si quiere, conéctala con la Etapa 3, y asegúrate de que
   tenga a una persona, no solo un programa.
-- Ante un "todavía no" o un "no": dale las gracias, de corazón, e invítala a la Etapa 2 o a la
-  noche abierta de preguntas.
+- Ante un "todavía no" o un "no": dale las gracias, de corazón, e invítala a la Etapa 2, o a una
+  noche abierta de preguntas si tu iglesia organiza una.
 - Nunca compartas la respuesta de nadie con nadie más sin su permiso.
 
 **Fuentes.**

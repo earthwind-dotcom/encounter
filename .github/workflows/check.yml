@@ -28,11 +28,16 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Phone layout (no page wider than 320 or 390px)
+      - name: Phone layout (no page wider than 320 or 390px), then the group join link
         env:
           PGLITE_DIR: ${{ runner.temp }}/pglite
+          # check:join signs this address up as the admin who starts a group, and its QR codes
+          # must point at this server.
+          ADMIN_EMAILS: join-leader@example.test
+          SITE_URL: http://localhost:3417
         run: |
           npx playwright install --with-deps chromium
           npx next start -p 3417 > "$RUNNER_TEMP/next.log" 2>&1 &
           for i in $(seq 1 60); do curl -sf http://localhost:3417/api/health && break; sleep 1; done
           npm run check:layout || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          BASE=http://localhost:3417 npm run check:join || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
