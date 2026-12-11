@@ -30,6 +30,7 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
   const db = await getDb();
   const [rows, counts] = await Promise.all([listSuggestions(db, me, status), suggestionCounts(db, me)]);
   if (!rows || !counts) notFound();
+  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
   const total = counts.new + counts.accepted + counts.declined;
   const fmt = (d: Date) => new Date(d).toLocaleString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium', timeStyle: 'short' });
   const chip = (id: SuggestionStatus | undefined, label: string, n: number) => {
@@ -54,9 +55,9 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
       <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={c('deskKicker')} title={c('title')} dek={c('dek')} />
 
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        <Stat label={pick(SUGGEST_STATUS.new, lang)} value={counts.new} icon={<Inbox size={19} />} />
-        <Stat label={pick(SUGGEST_STATUS.accepted, lang)} value={counts.accepted} icon={<Check size={19} />} />
-        <Stat label={pick(SUGGEST_STATUS.declined, lang)} value={counts.declined} icon={<X size={19} />} />
+        <Stat label={cap(pick(SUGGEST_STATUS.new, lang))} value={counts.new} icon={<Inbox size={19} />} />
+        <Stat label={cap(pick(SUGGEST_STATUS.accepted, lang))} value={counts.accepted} icon={<Check size={19} />} />
+        <Stat label={cap(pick(SUGGEST_STATUS.declined, lang))} value={counts.declined} icon={<X size={19} />} />
       </div>
 
       <nav aria-label={c('title')} className="no-print mt-8 flex flex-wrap gap-2">
@@ -92,12 +93,12 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
             <dl className="sans mt-4 grid gap-3 text-ui">
               <div className="well p-4">
                 <dt className="text-micro font-medium text-[var(--ink-soft)]">{c('saysWrong')}</dt>
-                <dd className="m-0 mt-1 whitespace-pre-line leading-relaxed" lang={s.lang}>{s.wrong}</dd>
+                <dd className="m-0 mt-1 whitespace-pre-line leading-relaxed">{s.wrong}</dd>
               </div>
               {s.suggested && (
                 <div className="well p-4">
                   <dt className="text-micro font-medium text-[var(--ink-soft)]">{c('saysSuggested')}</dt>
-                  <dd className="m-0 mt-1 whitespace-pre-line leading-relaxed" lang={s.lang}>{s.suggested}</dd>
+                  <dd className="m-0 mt-1 whitespace-pre-line leading-relaxed">{s.suggested}</dd>
                 </div>
               )}
               {s.source && (
