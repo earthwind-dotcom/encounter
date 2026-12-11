@@ -1207,6 +1207,12 @@ html:has(.annotated) .dawn i { opacity: .38; }
   border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule);
 }
 .ask::before { content: ""; position: absolute; left: 0; top: 1.6rem; bottom: 1.7rem; width: 2px; background: linear-gradient(var(--accent), var(--gold)); }
+/* Phone: a tighter frame, so the reading card's first line of text still lands in the first screen
+   under the byline (e2e:reader checks it at 390x844, EN and ES). */
+@media (max-width: 639.98px) {
+  .ask { padding: 1.15rem 0 1.2rem 1.15rem; }
+  .ask::before { top: 1.15rem; bottom: 1.2rem; }
+}
 
 /* ---------- museum plates: a photograph of a place or an object, captioned like a label ---------- */
 .plate { margin: 0; }

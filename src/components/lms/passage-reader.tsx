@@ -32,24 +32,27 @@ export function PassageReader({
   const [open, setOpen] = useState(false);
   const id = useId();
   if (!passages.length) return null;
-  const p = passages[Math.min(tab, passages.length - 1)];
+  const cur = Math.min(tab, passages.length - 1);
+  const p = passages[cur];
   const long = p.verses.length > 8;
   const multiChapter = p.verses.some((v) => v.chapter !== p.verses[0].chapter);
   const Heading = (['h2', 'h3', 'h4'] as const)[headingLevel - 2];
   const pad = inset ? 'px-4 sm:px-5' : 'px-5 sm:px-7';
+  const tabs = passages.length > 1;
 
   return (
     <section className={inset ? 'passage passage-inset rounded-control' : 'paper passage !rounded-surface'} aria-labelledby={`${id}-h`}>
-      <header className={`flex flex-wrap items-center gap-3 border-b border-[var(--rule)] ${pad} ${inset ? 'py-3' : 'py-4'}`}>
+      <header className={`flex flex-wrap items-center gap-3 border-b border-[var(--rule)] ${pad} ${inset ? 'py-3' : 'py-3 sm:py-4'}`}>
         <BookOpen size={16} className="text-[var(--accent)]" />
         <Heading id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</Heading>
         <span className="sans ml-auto text-micro text-[var(--faint)]">{labels.translation}</span>
       </header>
-      {passages.length > 1 && (
-        <div role="tablist" aria-label={labels.title} onKeyDown={(e) => onTabListKey(e, (i) => { setTab(i); setOpen(false); })} className={`scrollbar-none flex gap-1.5 overflow-x-auto pt-4 ${pad}`}>
+      {tabs && (
+        <div role="tablist" aria-label={labels.title} onKeyDown={(e) => onTabListKey(e, (i) => { setTab(i); setOpen(false); })} className={`scrollbar-none flex gap-1.5 overflow-x-auto pt-3 sm:pt-4 ${pad}`}>
           {passages.map((x, i) => (
             <button
               key={x.label}
+              id={`${id}-tab-${i}`}
               role="tab"
               type="button"
               aria-selected={i === tab}
@@ -66,8 +69,10 @@ export function PassageReader({
           ))}
         </div>
       )}
-      <div id={`${id}-panel`} role={passages.length > 1 ? 'tabpanel' : undefined} className={`pt-4 ${pad} ${inset ? 'pb-4 sm:pb-5' : 'pb-5 sm:pb-7'}`}>
-        <p className="mb-3 text-ui font-medium">{p.label}</p>
+      {/* With tabs, the selected tab names the passage (and labels the panel), so no second label:
+          on a phone that line is what kept the text below the first screen (e2e:reader). */}
+      <div id={`${id}-panel`} role={tabs ? 'tabpanel' : undefined} aria-labelledby={tabs ? `${id}-tab-${cur}` : undefined} className={`pt-4 ${pad} ${inset ? 'pb-4 sm:pb-5' : 'pb-5 sm:pb-7'}`}>
+        {!tabs && <p className="mb-3 text-ui font-medium">{p.label}</p>}
         <div className={`relative ${long && !open ? 'max-h-[260px] overflow-hidden' : ''}`}>
           <p lang={textLang} className="passage-text m-0 max-w-[var(--measure)] text-body leading-[1.85]">
             {p.verses.map((v, i) => (

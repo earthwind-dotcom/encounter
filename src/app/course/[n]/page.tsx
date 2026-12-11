@@ -165,7 +165,12 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   ]);
   const depthLabels = { check: pick(DEPTH.checkKicker, lang), reflect: pick(DEPTH.reflectKicker, lang), deeper: pick(DEPTH.deeperKicker, lang), lookback: pick(DEPTH.lookKicker, lang) };
   // The primary text, read in place. Refs come from the English frontmatter; labels name the book in the reader's language.
-  const passages = parseRefs(getSession(n, 'en')?.passage ?? s.passage).map((r) => ({ label: refLabel(r, lang), verses: getPassage(r) })).filter((p) => p.verses.length);
+  const refs = parseRefs(getSession(n, 'en')?.passage ?? s.passage);
+  const passages = refs.map((r) => ({ label: refLabel(r, lang), verses: getPassage(r) })).filter((p) => p.verses.length);
+  // On a phone, when the reading card just below lists every one of these passages as tabs, the
+  // references line under the title is said twice; dropping it there keeps the text itself in the
+  // first screen (e2e:reader, 390x844, EN and ES, also once the session is done).
+  const refsInTabs = !locked && passages.length > 1 && passages.length === refs.length;
   const label = (x: typeof s) => `${pick(SESSION, lang)} ${x.n}`;
   // One next step per session: the guide's own section carries it, so the side card only appears
   // for a session whose text has none.
@@ -197,7 +202,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           <h1 className="page-title max-w-[24ch]" lang={textLang}>{s.title}</h1>
           <p className="sans mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-[var(--ink-soft)] sm:mt-4">
             <span className="inline-flex items-center gap-1.5"><Clock size={14} aria-hidden="true" /> {sessionTime(s.minutes, lang, !!s.practice)}</span>
-            <span className="inline-flex items-center gap-1.5"><BookOpen size={14} aria-hidden="true" /> <span dangerouslySetInnerHTML={{ __html: localizeLinks(lang, inline.parseInline(s.passage.replace(/\.$/, '')) as string) }} /></span>
+            <span className={`${refsInTabs ? 'hidden sm:inline-flex' : 'inline-flex'} items-center gap-1.5`}><BookOpen size={14} aria-hidden="true" /> <span dangerouslySetInnerHTML={{ __html: localizeLinks(lang, inline.parseInline(s.passage.replace(/\.$/, '')) as string) }} /></span>
             {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
             {s.status === 'outline' && <span className="pill">{pick({ en: 'Outline', es: 'Esquema', pt: 'Esboço' }, lang)}</span>}
           </p>
@@ -284,7 +289,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
         }
       >
         <MeasureOnce event="session_started" item={key} />
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {headBlock}
           {askBlock}
 

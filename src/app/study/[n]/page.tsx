@@ -193,7 +193,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
         textLang={textLang}
       >
         <MeasureOnce event="lesson_started" item={key} />
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {headBlock}
           {askBlock}
 

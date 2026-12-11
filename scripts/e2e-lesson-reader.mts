@@ -11,14 +11,22 @@
  *
  *   PGLITE_DIR=<tmp dir> npx next dev -p 3417 &   then   npm run e2e:reader
  *
+ * Screenshots go to $SHOTS_DIR (default <os tmpdir>/encounter-e2e-reader).
+ *
  * Signs up a throwaway account, so it runs against a local server only.
  */
 import { createRequire } from 'node:module';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 
 const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`e2e:reader runs against a local server only, not ${BASE}`);
+
+// Phone screenshots (the first screen of /course/5, and the notes sheet if it fails to open).
+const SHOTS = process.env.SHOTS_DIR ?? join(tmpdir(), 'encounter-e2e-reader');
+mkdirSync(SHOTS, { recursive: true });
 
 const failures: string[] = [];
 const expect = (ok: boolean, what: string) => void (ok || failures.push(what));
@@ -188,9 +196,16 @@ for (const lang of ['en', 'es']) {
   const row = page.locator('header .reader-band-row');
   expect(await row.isVisible(), `390 ${lang}: the top bar carries the reader's row`);
   expect(!(await page.locator('nav.reader-rail').isVisible()), `390 ${lang}: no desktop rail on a phone`);
-  // The text starts in the first screen.
-  const verseTop = await page.locator('#passage .passage-text').evaluate((e) => e.getBoundingClientRect().top);
-  expect(verseTop < 844 - 90, `390 ${lang}: the passage starts in the first screen (top ${Math.round(verseTop)})`);
+  // The text itself starts in the first screen: its first line sits wholly above the phone bar
+  // (the session is done by now, so the "Completed" pill is in the header too).
+  const line1 = await page.evaluate(() => {
+    const text = document.querySelector('#passage .passage-text')!;
+    const bottom = text.getBoundingClientRect().top + parseFloat(getComputedStyle(text).lineHeight);
+    const bar = document.querySelector('.lesson-bar');
+    return { bottom, bar: bar ? bar.getBoundingClientRect().top : innerHeight };
+  });
+  expect(line1.bottom <= line1.bar, `390 ${lang}: the passage's first line is above the phone bar (line ends ${Math.round(line1.bottom)}, bar at ${Math.round(line1.bar)})`);
+  await page.screenshot({ path: join(SHOTS, `390-${lang}-course-5.png`) });
   await page.locator('[data-reader-steps]').click();
   const sheet = page.locator('#sheet-steps');
   await sheet.waitFor({ state: 'visible' });
@@ -204,7 +219,7 @@ for (const lang of ['en', 'es']) {
   expect(((await row.innerText()) ?? '').length > 0, `390 ${lang}: the row names the step`);
   await page.locator('[data-reader-notes]').click();
   const notes = page.locator('#sheet-notes textarea');
-  await notes.waitFor({ state: 'visible', timeout: 8000 }).catch(async () => { failures.push(`390 ${lang}: the notes sheet did not open`); await page.screenshot({ path: '/private/tmp/claude-501/s/608842843877/scratchpad/l4/shots/fail-notes.png' }); });
+  await notes.waitFor({ state: 'visible', timeout: 8000 }).catch(async () => { failures.push(`390 ${lang}: the notes sheet did not open`); await page.screenshot({ path: join(SHOTS, `fail-notes-${lang}.png`) }); });
   if (lang === 'en') expect((await notes.inputValue()).startsWith('Kingdom here'), '390: the notes sheet has the saved note');
   await page.keyboard.press('Escape');
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -220,4 +235,4 @@ if (failures.length) {
   console.error(`e2e:reader failed:\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`e2e:reader passed: rail follows scroll and Behind this, j/k (not in fields), notes dock + save + reload + fold, phone row + steps sheet + notes sheet, Mark done advances, axe clean on ${axeRuns} page views.`);
+console.log(`e2e:reader passed (screenshots in ${SHOTS}): rail follows scroll and Behind this, j/k (not in fields), notes dock + save + reload + fold, phone row + steps sheet + notes sheet, Mark done advances, axe clean on ${axeRuns} page views.`);

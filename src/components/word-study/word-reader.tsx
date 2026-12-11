@@ -200,7 +200,7 @@ export function WordReader({
 
   return (
     <section className="paper passage !rounded-surface" aria-labelledby={`${id}-h`}>
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-3 border-b border-[var(--rule)] px-5 py-4 sm:px-7">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-3 border-b border-[var(--rule)] px-5 py-3 sm:px-7 sm:py-4">
         <BookOpen size={16} className="text-[var(--accent)]" />
         <h2 id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</h2>
         <div role="group" aria-label={labels.title} className="ws-switch ml-auto">
@@ -212,7 +212,7 @@ export function WordReader({
       </header>
 
       {passages.length > 1 && (
-        <div role="tablist" aria-label={labels.title} onKeyDown={(e) => onTabListKey(e, (i) => { setTab(i); setOpen(false); setPick(null); })} className="scrollbar-none flex gap-1.5 overflow-x-auto px-5 pt-4 sm:px-7">
+        <div role="tablist" aria-label={labels.title} onKeyDown={(e) => onTabListKey(e, (i) => { setTab(i); setOpen(false); setPick(null); })} className="scrollbar-none flex gap-1.5 overflow-x-auto px-5 pt-3 sm:px-7 sm:pt-4">
           {passages.map((x, i) => (
             <button
               key={x.label}
