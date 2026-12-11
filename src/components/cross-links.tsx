@@ -6,6 +6,7 @@ import type { Practice } from '@/lib/practices';
 import { canOpen } from '@/lib/access';
 import { FreeAccountTag } from './member-gate';
 import { IconTile } from './ui';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * The links that stop sessions, Hard Questions and Practices being four islands: a session lists
@@ -48,7 +49,7 @@ export function SessionQuestions({ questions, lang }: { questions: Question[]; l
         {questions.map((q) => (
           <li key={q.slug} className="border-b border-[var(--rule)] last:border-b-0">
             <Link
-              href={`/questions/${q.slug}`}
+              href={lhref(lang, `/questions/${q.slug}`)}
               lang={q.lang}
               className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 py-4 text-[var(--ink)] sm:gap-x-5"
             >
@@ -81,7 +82,7 @@ export function QuestionSessions({ sessions, lang, signedIn }: { sessions: Sessi
           const href = `/course/${s.n}`;
           return (
             <li key={s.n}>
-              <Link href={href} className="paper lift group flex h-full items-start gap-4 !rounded-surface p-5 text-[var(--ink)]">
+              <Link href={lhref(lang, href)} className="paper lift group flex h-full items-start gap-4 !rounded-surface p-5 text-[var(--ink)]">
                 <span aria-hidden="true" className="lesson-numeral shrink-0 !text-[2.6rem]">{String(s.n).padStart(2, '0')}</span>
                 <span className="min-w-0 flex-1">
                   <span className="kicker block">{pick(C.session, lang)} {s.n}</span>
@@ -105,7 +106,7 @@ export function QuestionSessions({ sessions, lang, signedIn }: { sessions: Sessi
 export function PracticeGuideLink({ practice, lang }: { practice: Practice; lang: Lang }) {
   return (
     <Link
-      href={`/practices/${practice.slug}`}
+      href={lhref(lang, `/practices/${practice.slug}`)}
       lang={practice.lang}
       className="group relative mt-5 flex items-center gap-3 border-t border-[var(--rule)] pt-4 text-[var(--ink)]"
     >

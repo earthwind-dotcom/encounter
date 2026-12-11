@@ -9,6 +9,7 @@ import type { JourneyStage } from '@/lib/journey';
 import { CHECK_IN_HREF, FIRST_PRACTICES, STAGE_COPY, STAGE_OPTIONS } from '@/lib/stage-copy';
 import { OFFER_HREF } from '@/lib/routes';
 import { FOLLOW_HREF } from '@/lib/follow-copy';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * The course's standing question, answered privately. Every answer is a fine answer, including no.
@@ -101,7 +102,7 @@ function StagePanel({ stage, lang, onClose }: { stage: JourneyStage | 'cleared';
       <div className={shell} data-stage-panel={stage}>
         <div className="flex items-start justify-between gap-3">{saved}{close}</div>
         <p className="sans mt-3 max-w-[62ch] text-small leading-relaxed text-[var(--ink-soft)]">{body}</p>
-        <Link href={href} className="btn btn-ghost btn-sm mt-4">{link} <ArrowRight size={14} aria-hidden="true" /></Link>
+        <Link href={lhref(lang, href)} className="btn btn-ghost btn-sm mt-4">{link} <ArrowRight size={14} aria-hidden="true" /></Link>
       </div>
     );
   }
@@ -117,7 +118,7 @@ function StagePanel({ stage, lang, onClose }: { stage: JourneyStage | 'cleared';
         {stage === 'taking_space' && (
           <p className="sans mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-small leading-relaxed text-[var(--ink-soft)]">
             <span>{c('takingSpaceTalk')}</span>
-            <Link href="/talk" className="btn btn-ghost btn-sm"><MessageCircle size={14} aria-hidden="true" /> {c('talk')}</Link>
+            <Link href={lhref(lang, '/talk')} className="btn btn-ghost btn-sm"><MessageCircle size={14} aria-hidden="true" /> {c('talk')}</Link>
           </p>
         )}
       </div>
@@ -126,8 +127,8 @@ function StagePanel({ stage, lang, onClose }: { stage: JourneyStage | 'cleared';
 
   // ready / following: a welcome, then what happens next, if they want it. Someone ready reads the
   // offer first; someone already following goes straight to After the yes (/follow). Both can reach both.
-  const offerLink = <Link href={OFFER_HREF} className="font-medium leading-snug">{c('stepRead')} <ArrowRight size={13} className="inline -translate-y-px" aria-hidden="true" /></Link>;
-  const followLink = <Link href={FOLLOW_HREF} className="font-medium leading-snug" data-follow-link>{c('stepNext')} <ArrowRight size={13} className="inline -translate-y-px" aria-hidden="true" /></Link>;
+  const offerLink = <Link href={lhref(lang, OFFER_HREF)} className="font-medium leading-snug">{c('stepRead')} <ArrowRight size={13} className="inline -translate-y-px" aria-hidden="true" /></Link>;
+  const followLink = <Link href={lhref(lang, FOLLOW_HREF)} className="font-medium leading-snug" data-follow-link>{c('stepNext')} <ArrowRight size={13} className="inline -translate-y-px" aria-hidden="true" /></Link>;
   const steps: { icon: React.ReactNode; title: string; body: React.ReactNode }[] = [
     {
       icon: <BookOpen size={16} aria-hidden="true" />,
@@ -145,7 +146,7 @@ function StagePanel({ stage, lang, onClose }: { stage: JourneyStage | 'cleared';
       body: (
         <ul className="sans mt-1 grid list-none gap-1 p-0 text-small">
           {FIRST_PRACTICES.map((p) => (
-            <li key={p.slug}><Link href={`/practices/${p.slug}`}>{pick(p.title, lang)}</Link></li>
+            <li key={p.slug}><Link href={lhref(lang, `/practices/${p.slug}`)}>{pick(p.title, lang)}</Link></li>
           ))}
         </ul>
       ),
@@ -155,7 +156,7 @@ function StagePanel({ stage, lang, onClose }: { stage: JourneyStage | 'cleared';
       title: c('stepPerson'),
       body: (
         <>
-          <Link href={CHECK_IN_HREF} className="btn btn-sm mt-1 max-w-full whitespace-normal text-left" data-check-in>
+          <Link href={lhref(lang, CHECK_IN_HREF)} className="btn btn-sm mt-1 max-w-full whitespace-normal text-left" data-check-in>
             <MessageCircle size={14} className="shrink-0" aria-hidden="true" /> {c('checkIn')}
           </Link>
           <span className="sans mt-2 block text-micro leading-relaxed text-[var(--faint)]">{c('checkInNote')}</span>

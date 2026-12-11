@@ -4,6 +4,7 @@ import { JoinNotFoundPanel } from '@/components/join-not-found';
 import { MISSING_HEADER } from '@/lib/not-found-route';
 import { getLang } from '@/lib/lang';
 import { pick, t } from '@/lib/i18n';
+import { lhref } from '@/lib/lang-url';
 
 export default async function NotFound() {
   const lang = await getLang();
@@ -26,11 +27,11 @@ export default async function NotFound() {
             },
             lang,
           )}{' '}
-          <Link href="/library">{t('navLibrary', lang)}</Link>.
+          <Link href={lhref(lang, '/library')}>{t('navLibrary', lang)}</Link>.
         </p>
         <p className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/search" className="btn btn-ghost">{t('search', lang)}</Link>
-          <Link href="/" className="btn">{pick({ en: 'Back to the start', es: 'Volver al inicio', pt: 'Voltar ao início' }, lang)}</Link>
+          <Link href={lhref(lang, '/search')} className="btn btn-ghost">{t('search', lang)}</Link>
+          <Link href={lhref(lang, '/')} className="btn">{pick({ en: 'Back to the start', es: 'Volver al inicio', pt: 'Voltar ao início' }, lang)}</Link>
         </p>
       </div>
     </div>

@@ -9,6 +9,7 @@ import { ArticleHtml } from './article-html';
 import { LearnerTools } from './learner-tools';
 import { ReadingProgress } from './reading';
 import { SuggestEdit } from '@/components/suggest-edit';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * One imported Marginalia article with its section's contents alongside, the same
@@ -53,7 +54,7 @@ export async function LegacyArticle({
           <p className="kicker mb-3 px-2">
             {parent && (
               <>
-                <Link href={parent.href} className="kicker kicker-accent">{parent.label}</Link> <span className="text-[var(--rule-strong)]">/</span>{' '}
+                <Link href={lhref(lang, parent.href)} className="kicker kicker-accent">{parent.label}</Link> <span className="text-[var(--rule-strong)]">/</span>{' '}
               </>
             )}
             {label}
@@ -64,7 +65,7 @@ export async function LegacyArticle({
               return (
                 <li key={a.slug}>
                   <Link
-                    href={`${base}/${a.slug}`}
+                    href={lhref(lang, `${base}/${a.slug}`)}
                     aria-current={current ? 'page' : undefined}
                     className={`block rounded-control px-2.5 py-3 text-small leading-snug transition-colors ${
                       current ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
@@ -83,7 +84,7 @@ export async function LegacyArticle({
       <div className="min-w-0 space-y-6 pb-10">
         {!showList && parent && (
           <p className="kicker">
-            <Link href={parent.href} className="kicker kicker-accent">{parent.label}</Link> <span className="text-[var(--rule-strong)]">/</span> {label}
+            <Link href={lhref(lang, parent.href)} className="kicker kicker-accent">{parent.label}</Link> <span className="text-[var(--rule-strong)]">/</span> {label}
           </p>
         )}
         {/* On paper, no card: the research summary and section numbers sit in the margin when there's room. */}
@@ -100,7 +101,7 @@ export async function LegacyArticle({
           </div>
         )}
         {lookUp && (
-          <Link href={lookUp} className="paper lift no-print flex items-center gap-4 rounded-surface p-5 text-[var(--ink)]">
+          <Link href={lhref(lang, lookUp)} className="paper lift no-print flex items-center gap-4 rounded-surface p-5 text-[var(--ink)]">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={19} /></span>
             <span className="min-w-0 flex-1">
               <span className="block text-body font-medium leading-snug">{pick({ en: 'Look up the words yourself', es: 'Busca tú mismo las palabras', pt: 'Pesquise você mesmo as palavras' }, lang)}</span>

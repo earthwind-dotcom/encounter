@@ -6,6 +6,7 @@ import { getFirstNight } from '@/lib/first-night';
 import { FIRST_NIGHT_HREF, FIRST_NIGHT_SUMMARY_HREF, FN } from '@/lib/first-night-copy';
 import { PageHeader } from '@/components/ui';
 import { PrintButton } from '@/components/lms/print-button';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -32,7 +33,7 @@ export default async function FirstNightSummary() {
 
   return (
     <div className="shell pb-16">
-      <PageHeader crumb={{ href: FIRST_NIGHT_HREF, label: pick(FN.name, lang) }} kicker={pick(FN.summaryLink, lang)} title={pick(FN.summaryTitle, lang)} dek={pick(FN.summaryBody, lang)} className="no-print">
+      <PageHeader crumb={{ href: lhref(lang, FIRST_NIGHT_HREF), label: pick(FN.name, lang) }} kicker={pick(FN.summaryLink, lang)} title={pick(FN.summaryTitle, lang)} dek={pick(FN.summaryBody, lang)} className="no-print">
         <div className="mt-6">
           <PrintButton label={pick(FN.print, lang)} className="btn btn-sm min-h-11" />
         </div>

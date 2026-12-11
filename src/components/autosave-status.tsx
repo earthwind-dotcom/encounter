@@ -1,11 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { usePathname } from 'next/navigation';
 import { AlertTriangle, Check, CloudOff, Copy, HardDrive, Loader2, LogIn, RotateCcw, UserX } from 'lucide-react';
 import { fill, type AutosaveLabels } from '@/lib/autosave-copy';
 import { MAX_ENTRY } from '@/lib/autosave';
 import type { AutosaveStatus } from './use-autosave';
+import { lhref } from '@/lib/lang-url';
+import { useBarePath } from '@/components/lang-context';
 
 /** A hover word for the problem icons. */
 const SHORT: Partial<Record<AutosaveStatus, 'errorShort' | 'offlineShort' | 'signedOutShort' | 'tooLongShort'>> = {
@@ -60,7 +61,7 @@ export function AutosaveNotice({
   text: string;
   onRetry: () => void;
 }) {
-  const path = usePathname();
+  const path = useBarePath();
   const [copied, setCopied] = useState(false);
   const lang = labels.lang;
   const counting = length >= MAX_ENTRY * COUNT_FROM;
@@ -112,7 +113,7 @@ export function AutosaveNotice({
               <button type="button" onClick={() => void copy()} className="btn btn-ghost btn-sm min-h-11">
                 {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />} {copied ? labels.copied : labels.copy}
               </button>
-              <a href={`/signin?next=${encodeURIComponent(path ?? '/')}`} target="_blank" rel="noopener" className="btn btn-sm min-h-11">
+              <a href={lhref(lang, `/signin?next=${encodeURIComponent(path ?? '/')}`)} target="_blank" rel="noopener" className="btn btn-sm min-h-11">
                 <LogIn size={14} aria-hidden="true" /> {labels.signIn}
               </a>
             </span>

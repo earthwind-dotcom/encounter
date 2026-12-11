@@ -10,6 +10,7 @@ import { getFirstNight } from '@/lib/first-night';
 import { FIRST_NIGHT_HREF, FIRST_NIGHT_PARTS, FIRST_NIGHT_SUMMARY_HREF, FN, firstNightHref, trackStates, type FirstNightPart } from '@/lib/first-night-copy';
 import { CoursePath, PathHero, PathSummary, type PathPart } from '@/components/path/course-path';
 import { IconTile } from '@/components/ui';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -57,7 +58,7 @@ export default async function FirstNight() {
       <PathHero
         kicker={
           <>
-            <Link href="/facilitate" className="kicker kicker-accent hover:text-[var(--ink)]">{t('desk', lang)}</Link>
+            <Link href={lhref(lang, '/facilitate')} className="kicker kicker-accent hover:text-[var(--ink)]">{t('desk', lang)}</Link>
             <span aria-hidden="true" className="mx-2 text-[var(--rule-strong)]">/</span>
             <span className="text-[var(--ink-soft)]">{pick(FN.kicker, lang)}</span>
           </>
@@ -96,7 +97,7 @@ export default async function FirstNight() {
             <h2 id="fn-team" className="mt-4 text-title font-medium leading-snug">{pick(FN.team, lang)}</h2>
             <p className="sans mt-2 text-small leading-relaxed text-[var(--ink-soft)]">{pick(FN.teamBody, lang)}</p>
           </section>
-          <Link href={FIRST_NIGHT_SUMMARY_HREF} className="paper lift group flex items-center gap-4 p-5 text-[var(--ink)]">
+          <Link href={lhref(lang, FIRST_NIGHT_SUMMARY_HREF)} className="paper lift group flex items-center gap-4 p-5 text-[var(--ink)]">
             <IconTile><Printer size={19} /></IconTile>
             <span className="min-w-0 flex-1">
               <span className="kicker block">{pick(FN.finishKicker, lang)}</span>

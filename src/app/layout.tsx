@@ -13,6 +13,7 @@ import { DraftJanitor } from '@/components/draft-janitor';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { PageViewBeacon } from '@/components/measure-beacon';
+import { LangProvider } from '@/components/lang-context';
 
 /**
  * The fonts are self-hosted (src/app/fonts.css, F204). Only the two faces of the first screen are
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={HTML_LANG[lang]} data-elang={lang} suppressHydrationWarning>
       <body>
+        <LangProvider lang={lang}>
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
         {/* The dawn backdrop: decorative, fixed, and outside every glass panel. */}
         <div className="dawn" aria-hidden="true"><i /><i /><i /><i /></div>
@@ -65,6 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main" className="min-h-[60vh]">{children}</main>
         <SiteFooter lang={lang} signedIn={!!user} />
         <PageViewBeacon />
+        </LangProvider>
       </body>
     </html>
   );

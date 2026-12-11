@@ -1,5 +1,6 @@
 'use client';
 
+import { lhref } from '@/lib/lang-url';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, BookOpen, BookOpenText, CornerDownLeft, DoorOpen, GraduationCap, HelpCircle, Home, Info, Languages, Library, Loader2, LockKeyhole, MessageCircle, NotebookPen, Search, Settings, Sunrise, User, Users, WifiOff, Sprout } from 'lucide-react';
@@ -160,7 +161,7 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
   const go = (href: string) => {
     dialog.current?.close();
     setQ('');
-    router.push(href);
+    router.push(lhref(lang, href));
   };
   // Enter on rows from an older query would open the wrong thing: send it to the full search instead.
   const choose = (i: number) => (i < items.length && !stale ? go(items[i].href) : go(`/search?q=${encodeURIComponent(q.trim())}`));

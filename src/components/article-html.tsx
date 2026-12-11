@@ -3,6 +3,9 @@
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { setLanguage } from '@/app/actions';
+import { goToLanguage, useLang } from '@/components/lang-context';
+import { localizeLinks } from '@/lib/lang-url';
+import { isLang } from '@/lib/i18n';
 // The Roots entries show Hebrew and Greek word cards; the fonts load only where those glyphs appear.
 import '@/app/orig-fonts.css';
 
@@ -14,20 +17,20 @@ import '@/app/orig-fonts.css';
 export function ArticleHtml({ html }: { html: string }) {
   const router = useRouter();
   const [, start] = useTransition();
+  const pageLang = useLang();
   return (
     <div
       className="article"
       onClick={(e) => {
         const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-setlang]');
         const lang = btn?.dataset.setlang;
-        if (!lang) return;
+        if (!isLang(lang)) return;
         document.documentElement.dataset.elang = lang;
         start(async () => {
-          await setLanguage(lang);
-          router.refresh();
+          await goToLanguage(lang, router, setLanguage);
         });
       }}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: localizeLinks(pageLang, html) }}
     />
   );
 }

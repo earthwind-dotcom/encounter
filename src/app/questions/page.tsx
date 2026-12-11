@@ -15,6 +15,7 @@ import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
 import { breadcrumbLd, collectionLd, ldGraph, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
+import { lhref } from '@/lib/lang-url';
 
 const DESCRIPTION: Record<Lang, string> = { en: 'Honest, research-grounded answers to the questions that stop people from taking Jesus seriously.', es: 'Respuestas honestas y basadas en investigación a las preguntas que impiden tomar en serio a Jesús.', pt: 'Respostas honestas e baseadas em pesquisa às perguntas que impedem as pessoas de levar Jesus a sério.' };
 
@@ -124,7 +125,7 @@ export default async function QuestionsPage() {
   const hub = pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang);
   const ld = ldGraph(
     collectionLd({ path: '/questions', name: hub, description: pick(DESCRIPTION, lang), lang, items: [...questions].sort((a, b) => a.order - b.order).map((q) => ({ name: q.title, path: `/questions/${q.slug}` })) }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/questions' }]),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/questions' }], lang),
   );
 
   return (
@@ -220,7 +221,7 @@ export default async function QuestionsPage() {
         })}
       </CatalogFilter>
 
-      <Link href="/talk" className="paper lift mt-14 flex flex-wrap items-center gap-4 p-6 text-[var(--ink)]">
+      <Link href={lhref(lang, '/talk')} className="paper lift mt-14 flex flex-wrap items-center gap-4 p-6 text-[var(--ink)]">
         <IconTile><MessageCircle size={19} /></IconTile>
         <span className="min-w-0 flex-1">
           <span className="block text-body font-medium">

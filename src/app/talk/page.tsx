@@ -10,6 +10,7 @@ import { Hand, MailX } from 'lucide-react';
 import { AUTHOR } from '@/components/author-note';
 import { IconTile, PageHeader } from '@/components/ui';
 import { seo } from '@/lib/seo';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -51,7 +52,7 @@ export default async function Talk() {
         </ul>
         <p className="sans mt-8 max-w-[46ch] text-ui leading-relaxed text-[var(--ink-soft)]">
           {pick({ en: 'Not ready to write yet? That’s fine.', es: '¿Todavía no quieres escribir? Está bien.', pt: 'Ainda não quer escrever? Tudo bem.' }, lang)}{' '}
-          <Link href={OFFER_HREF}>{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
+          <Link href={lhref(lang, OFFER_HREF)}>{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
         </p>
       </PageHeader>
       <div className="paper rise rise-1 rounded-surface p-6 sm:p-9 lg:mt-16">

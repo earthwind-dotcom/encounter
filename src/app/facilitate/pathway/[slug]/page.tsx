@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { pick, t } from '@/lib/i18n';
 import { RHYTHM_HREF, STAGE_NAMES, THRESHOLD_HREF } from '@/lib/follow-copy';
+import { lhref } from '@/lib/lang-url';
 
 /** Stages 2 and 3 have a learner's version anyone can read (F39 F40); the group pages point to it. */
 const LEARNER_VERSION: Record<string, { href: string; name: Record<'en' | 'es' | 'pt', string> }> = {
@@ -63,7 +64,7 @@ export default async function GroupPathwayPage({ params }: { params: Promise<{ s
       {learner && (
         <p className="sans text-small text-[var(--ink-soft)]" data-learner-version>
           {pick(LEARNER_NOTE, lang)}{' '}
-          <Link href={learner.href} className="inline-flex min-h-11 items-center gap-1.5 font-medium">{pick(learner.name, lang)} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href={lhref(lang, learner.href)} className="inline-flex min-h-11 items-center gap-1.5 font-medium">{pick(learner.name, lang)} <ArrowRight size={14} aria-hidden="true" /></Link>
         </p>
       )}
     </LegacyArticle>

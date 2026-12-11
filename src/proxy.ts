@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { MISSING_HEADER, MISSING_PATH, missingKind } from '@/lib/not-found-route';
+import { LANG_HEADER, isBot, isLocalizable, preferredPrefix, splitLang } from '@/lib/lang-url';
+import { LANG_COOKIE } from '@/lib/i18n';
 
 /**
  * One public address. Once SITE_URL names the custom domain (encounter.understaffed.tech), anyone
@@ -11,6 +13,13 @@ import { MISSING_HEADER, MISSING_PATH, missingKind } from '@/lib/not-found-route
  * 404, noindex) instead of an empty shell. Content slugs are checked against the known list; join
  * codes are asked of the app over loopback (proxy code shares no modules or globals with the app).
  * See src/lib/not-found-route.ts.
+ *
+ * And language in the address (src/lib/lang-url.ts): /es/... and /pt/... are rewritten to the bare
+ * route with the language in LANG_HEADER, so the Spanish page has its own URL for search, sharing
+ * and caching. A bare public URL is English (the header says so, and the page reads no cookie for
+ * it), except that a person whose saved language is Spanish or Portuguese is sent to their edition
+ * once, on a full page load. Crawlers and link previews never are. /en/... folds into the bare URL,
+ * and a prefix on a page that has no language editions (/es/you) is dropped.
  */
 export async function proxy(request: NextRequest) {
   const site = process.env.SITE_URL;
@@ -25,22 +34,60 @@ export async function proxy(request: NextRequest) {
 
   // Only full page loads: client-side navigations and prefetches (RSC requests) already render
   // the not-found UI in the browser.
-  const isDocument = (request.method === 'GET' || request.method === 'HEAD') && !request.headers.has('rsc') && !request.headers.has('next-action');
+  const isGet = request.method === 'GET' || request.method === 'HEAD';
+  const isDocument = isGet && !request.headers.has('rsc') && !request.headers.has('next-action') && !request.headers.has('next-router-prefetch');
+
+  const pathname = request.nextUrl.pathname;
+  if (pathname === '/en' || pathname.startsWith('/en/')) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(3) || '/';
+    return NextResponse.redirect(url, 308);
+  }
+  const { lang, path, prefixed } = splitLang(pathname);
+  if (prefixed && !isLocalizable(path) && !path.endsWith('/opengraph-image') && isGet) {
+    const url = request.nextUrl.clone();
+    url.pathname = path;
+    return NextResponse.redirect(url, 308);
+  }
+
+  // A reader who chose Spanish or Portuguese, landing on a bare public page: their edition.
+  if (!prefixed && isDocument && isLocalizable(path) && !isBot(request.headers.get('user-agent'))) {
+    const to = preferredPrefix(request.cookies.get(LANG_COOKIE)?.value, request.headers.get('accept-language'));
+    if (to) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${to}${path === '/' ? '' : path}`;
+      const res = NextResponse.redirect(url, 307);
+      res.headers.set('Cache-Control', 'private, no-store');
+      res.headers.set('Vary', 'Cookie, Accept-Language');
+      return res;
+    }
+  }
+
+  // The language header comes from the URL and nowhere else: a copy sent by the browser is dropped.
+  const headers = new Headers(request.headers);
+  headers.delete(LANG_HEADER);
+  if (prefixed) headers.set(LANG_HEADER, lang);
+  else if (isLocalizable(path) || path.endsWith('/opengraph-image')) headers.set(LANG_HEADER, 'en');
+
   if (isDocument) {
     let kind = null;
     try {
-      kind = await missingKind(request.nextUrl.pathname, request.headers);
+      kind = await missingKind(path, request.headers);
     } catch (e) {
       // Never let the check take a page down: the page's own notFound() still answers.
       console.error('proxy 404 check failed', e);
     }
     if (kind) {
-      const headers = new Headers(request.headers);
       headers.set(MISSING_HEADER, kind);
       return NextResponse.rewrite(new URL(MISSING_PATH, request.url), { request: { headers } });
     }
   }
-  return NextResponse.next();
+  if (prefixed) {
+    const url = request.nextUrl.clone();
+    url.pathname = path;
+    return NextResponse.rewrite(url, { request: { headers } });
+  }
+  return NextResponse.next({ request: { headers } });
 }
 
 export const config = {

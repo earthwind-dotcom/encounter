@@ -13,6 +13,7 @@ import { getLang } from '@/lib/lang';
 import { pick, type UiCopy } from '@/lib/i18n';
 import { fill } from '@/lib/index-filter';
 import { PageHeader } from '@/components/ui';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * "This week" for one group: pick the session or lesson the group meets on, and get what the leader
@@ -107,7 +108,7 @@ export default async function GroupWeek({ params, searchParams }: { params: Prom
   return (
     <div className="shell pb-12">
       <PageHeader
-        crumb={{ href: '/facilitate/groups', label: c('back') }}
+        crumb={{ href: lhref(lang, '/facilitate/groups'), label: c('back') }}
         kicker={`${cohort.name} · ${pick(course.name, lang)}`}
         title={pick(GROUP_COURSE_COPY.thisWeek, lang)}
         dek={c('dek')}
@@ -217,24 +218,24 @@ export default async function GroupWeek({ params, searchParams }: { params: Prom
           )}
 
           <p className="mt-8 flex flex-wrap gap-2">
-            <Link href={unit.href} className="btn">
+            <Link href={lhref(lang, unit.href)} className="btn">
               {isStudy ? c('openLesson') : c('openSession')} <ArrowRight size={15} aria-hidden="true" />
             </Link>
             {!isStudy && (
-              <Link href="/facilitate/group-kit/run-sheet" className="btn btn-ghost min-h-11"><Printer size={15} aria-hidden="true" /> {c('runSheet')}</Link>
+              <Link href={lhref(lang, '/facilitate/group-kit/run-sheet')} className="btn btn-ghost min-h-11"><Printer size={15} aria-hidden="true" /> {c('runSheet')}</Link>
             )}
-            <Link href="/facilitate/group-kit" className="btn btn-ghost min-h-11">{c('kit')}</Link>
+            <Link href={lhref(lang, '/facilitate/group-kit')} className="btn btn-ghost min-h-11">{c('kit')}</Link>
           </p>
 
           <nav className="mt-8 grid grid-cols-2 gap-3 border-t border-[var(--rule)] pt-5" aria-label={pick(course.units, lang)}>
             {prev ? (
-              <Link href={`${base}?u=${prev.n}`} className="group flex min-h-11 flex-col justify-center text-[var(--ink)]">
+              <Link href={lhref(lang, `${base}?u=${prev.n}`)} className="group flex min-h-11 flex-col justify-center text-[var(--ink)]">
                 <span className="sans inline-flex items-center gap-1 text-micro text-[var(--ink-soft)]"><ArrowLeft size={13} aria-hidden="true" /> {c('prev')}</span>
                 <span className="line-clamp-2 text-small font-medium group-hover:text-[var(--accent-ink)]">{label(prev)}: {prev.title}</span>
               </Link>
             ) : <span />}
             {next && (
-              <Link href={`${base}?u=${next.n}`} className="group flex min-h-11 flex-col items-end justify-center text-right text-[var(--ink)]">
+              <Link href={lhref(lang, `${base}?u=${next.n}`)} className="group flex min-h-11 flex-col items-end justify-center text-right text-[var(--ink)]">
                 <span className="sans inline-flex items-center gap-1 text-micro text-[var(--ink-soft)]">{c('next')} <ArrowRight size={13} aria-hidden="true" /></span>
                 <span className="line-clamp-2 text-small font-medium group-hover:text-[var(--accent-ink)]">{label(next)}: {next.title}</span>
               </Link>

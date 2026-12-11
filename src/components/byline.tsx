@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { pick, type Lang } from '@/lib/i18n';
 import { AUTHOR } from '@/components/author-note';
 import { getRegister, reviewMonth, type L10n, type Review } from '@/lib/reviews';
+import { lhref } from '@/lib/lang-url';
 
 export const BYLINE_COPY = {
   by: { en: 'By', es: 'Por', pt: 'Por' },
@@ -34,7 +35,7 @@ export function Byline({ reviews, lang, className = '' }: { reviews: Review[]; l
         <img {...avatar()} className="block h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-[var(--rule-strong)]" style={{ objectPosition: '50% 28%' }} />
         <span>
           {pick(BYLINE_COPY.by, lang)}{' '}
-          <Link href="/about/what" rel="author" className={`${TAP} font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]`}>{AUTHOR.name}</Link>
+          <Link href={lhref(lang, '/about/what')} rel="author" className={`${TAP} font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]`}>{AUTHOR.name}</Link>
         </span>
       </span>
       {/* On a phone the items wrap: the dots only separate them on one line. */}
@@ -44,10 +45,10 @@ export function Byline({ reviews, lang, className = '' }: { reviews: Review[]; l
           {pick(BYLINE_COPY.reviewed, lang)} {person?.name ?? latest.who}, <time dateTime={latest.date}>{reviewMonth(latest.date, lang)}</time>
         </span>
       ) : (
-        <Link href="/about/reviewers" className={`${TAP} text-inherit hover:text-[var(--accent-ink)]`}>{pick(BYLINE_COPY.none, lang)}</Link>
+        <Link href={lhref(lang, '/about/reviewers')} className={`${TAP} text-inherit hover:text-[var(--accent-ink)]`}>{pick(BYLINE_COPY.none, lang)}</Link>
       )}
       <span aria-hidden="true" className="hidden text-[var(--rule-strong)] sm:inline">·</span>
-      <Link href="/about/method" className={`${TAP} text-[var(--accent-ink)] hover:text-[var(--ink)]`}>{pick(BYLINE_COPY.method, lang)}</Link>
+      <Link href={lhref(lang, '/about/method')} className={`${TAP} text-[var(--accent-ink)] hover:text-[var(--ink)]`}>{pick(BYLINE_COPY.method, lang)}</Link>
     </p>
   );
 }

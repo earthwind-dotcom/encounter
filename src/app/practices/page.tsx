@@ -13,6 +13,7 @@ import { CatalogFilter } from '@/components/indexes/catalog-filter';
 import { catalogLabels, IX } from '@/components/indexes/copy';
 import { P } from './copy';
 import { seo } from '@/lib/seo';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -119,7 +120,7 @@ export default async function PracticesPage() {
                 <p id="p-featured" className="kicker kicker-accent">{featureKicker}</p>
                 <p className="sans mt-4 inline-flex items-center gap-2 text-small font-medium text-[var(--ink-soft)]">{KIND_ICON[featured.kind]} {pick(PRACTICE_KINDS[featured.kind], lang)}</p>
                 <h2 className="mt-2 text-heading font-medium leading-[1.12] tracking-[-.012em]" lang={featured.lang}>
-                  <Link href={`/practices/${featured.slug}`} className="entry-link entry-title text-[var(--ink)]">{featured.title}</Link>
+                  <Link href={lhref(lang, `/practices/${featured.slug}`)} className="entry-link entry-title text-[var(--ink)]">{featured.title}</Link>
                 </h2>
                 <p className="mt-3 max-w-[56ch] text-body leading-relaxed text-[var(--ink-soft)]" lang={featured.lang}>{featured.short}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -150,7 +151,7 @@ export default async function PracticesPage() {
                     <div className="practice-tile">
                       <p className="sans m-0 inline-flex items-center gap-2 text-small font-medium text-[var(--ink-soft)]">{KIND_ICON[p.kind]} {pick(PRACTICE_KINDS[p.kind], lang)}</p>
                       <h3 className="mt-2 text-title font-medium leading-snug" lang={p.lang}>
-                        <Link href={`/practices/${p.slug}`} className="entry-link entry-title text-[var(--ink)]">{p.title}</Link>
+                        <Link href={lhref(lang, `/practices/${p.slug}`)} className="entry-link entry-title text-[var(--ink)]">{p.title}</Link>
                       </h3>
                       <p className="mt-2 text-ui leading-normal text-[var(--ink-soft)]" lang={p.lang}>{p.short}</p>
                       <div className="goes-badly">

@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { isCurrentPath } from '@/lib/nav-path';
+import { useBarePath, useLhref } from '@/components/lang-context';
 
 export const isCurrent = isCurrentPath;
 
@@ -11,13 +11,14 @@ export const isCurrent = isCurrentPath;
  * counts as "in this section" (Bible covers the word families as well as the reader).
  */
 export function NavLinks({ links }: { links: { href: string; label: string; match?: string[] }[] }) {
-  const path = usePathname();
+  const lh = useLhref();
+  const path = useBarePath();
   return links.map((l) => {
     const current = (l.match ?? [l.href]).some((h) => isCurrent(path, h));
     return (
       <Link
         key={l.href}
-        href={l.href}
+        href={lh(l.href)}
         aria-current={current ? 'page' : undefined}
         className={`nav-pill sans whitespace-nowrap rounded-full px-3 py-1.5 text-small font-medium ${current ? 'nav-pill-on' : ''}`}
       >

@@ -11,6 +11,7 @@ import { BarChart3, BookHeart, Footprints, Inbox, PencilLine, Route, ShieldCheck
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
 import { SUGGEST } from '@/lib/suggest-copy';
+import { lhref } from '@/lib/lang-url';
 
 const COPY = {
   conversations: { en: 'Conversations', es: 'Conversaciones', pt: 'Conversas' },
@@ -91,7 +92,7 @@ export default async function Facilitate() {
 
   return (
     <div className="shell">
-      <PageHeader kicker={t('desk', lang)} title={c('conversations')} dek={c('intro')}><p className="sans mt-4"><Link href={FIRST_NIGHT_HREF} className="inline-flex min-h-11 items-center text-ui font-medium" data-first-night>{pick(FN.deskLine, lang)} →</Link></p></PageHeader>
+      <PageHeader kicker={t('desk', lang)} title={c('conversations')} dek={c('intro')}><p className="sans mt-4"><Link href={lhref(lang, FIRST_NIGHT_HREF)} className="inline-flex min-h-11 items-center text-ui font-medium" data-first-night>{pick(FN.deskLine, lang)} →</Link></p></PageHeader>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={c('waiting')} value={fresh} icon={<Inbox size={19} />} />
@@ -100,30 +101,30 @@ export default async function Facilitate() {
         <Stat label={c('sayFollowing')} value={counts.following} icon={<Footprints size={19} />} />
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <Link href="/facilitate/groups" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
+        <Link href={lhref(lang, '/facilitate/groups')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><Users size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('course')}</span><span className="block font-medium">{c('groups')}</span></span>
         </Link>
-        <Link href="/facilitate/gospel-plainly" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
+        <Link href={lhref(lang, '/facilitate/gospel-plainly')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><BookHeart size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{c('gospel')}</span></span>
         </Link>
-        <Link href="/facilitate/group-kit" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
+        <Link href={lhref(lang, '/facilitate/group-kit')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><Sofa size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{c('kit')}</span></span>
         </Link>
-        <Link href="/facilitate/pathway/overview" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
+        <Link href={lhref(lang, '/facilitate/pathway/overview')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><Route size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{pick(GROUP_VERSION, lang)} →</span></span>
         </Link>
         {me.role === 'admin' && (
-          <Link href="/facilitate/measures" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
+          <Link href={lhref(lang, '/facilitate/measures')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
             <IconTile><BarChart3 size={19} /></IconTile>
             <span className="flex-1"><span className="kicker">{c('measuresKicker')}</span><span className="block font-medium">{c('measures')}</span></span>
           </Link>
         )}
         {me.role === 'admin' && (
-          <Link href="/facilitate/suggestions" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-suggestions-link>
+          <Link href={lhref(lang, '/facilitate/suggestions')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-suggestions-link>
             <IconTile><PencilLine size={19} /></IconTile>
             <span className="flex-1"><span className="kicker">{pick(SUGGEST.deskKicker, lang)}</span><span className="block font-medium">{pick(SUGGEST.deskLink, lang)}</span></span>
           </Link>

@@ -16,6 +16,7 @@ import { pick, type Lang } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
 import { JoinLinkForm } from '@/components/cohort-forms';
 import { Mark } from '@/components/site-header';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * /join/CODE: the link (and QR code) a table leader shares on night one. Anyone can open it and
@@ -137,7 +138,7 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
             <div>
               <h2 id="join-privacy" className="text-ui font-semibold leading-snug sans">{tx('privacyTitle')}</h2>
               <p className="mt-1.5 text-ui leading-relaxed text-[var(--ink-soft)]">{groupPrivacy(invite.course, lang)}</p>
-              <p className="sans mt-2 text-small"><Link href="/privacy">{tx('privacyLink')}</Link></p>
+              <p className="sans mt-2 text-small"><Link href={lhref(lang, '/privacy')}>{tx('privacyLink')}</Link></p>
             </div>
           </section>
 
@@ -149,8 +150,8 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
                 </p>
                 <p className="mt-2 max-w-[56ch] text-ui text-[var(--ink-soft)]">{tx(study ? 'joinedPStudy' : 'joinedP')}</p>
                 <p className="mt-5 flex flex-wrap gap-3">
-                  <Link href={study ? `/study/${firstLesson}` : '/course/1'} className="btn">{tx(study ? 'startStudy' : 'start')} <ArrowRight size={15} aria-hidden="true" /></Link>
-                  <Link href="/" className="btn btn-ghost">{tx('home')}</Link>
+                  <Link href={lhref(lang, study ? `/study/${firstLesson}` : '/course/1')} className="btn">{tx(study ? 'startStudy' : 'start')} <ArrowRight size={15} aria-hidden="true" /></Link>
+                  <Link href={lhref(lang, '/')} className="btn btn-ghost">{tx('home')}</Link>
                 </p>
               </div>
             ) : user ? (
@@ -161,8 +162,8 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
             ) : (
               <div>
                 <p className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <Link href={signupHref(here)} className="btn">{tx('create')} <ArrowRight size={15} aria-hidden="true" /></Link>
-                  <Link href={`/signin?next=${encodeURIComponent(here)}`} className="btn btn-ghost">{tx('signIn')}</Link>
+                  <Link href={lhref(lang, signupHref(here))} className="btn">{tx('create')} <ArrowRight size={15} aria-hidden="true" /></Link>
+                  <Link href={lhref(lang, `/signin?next=${encodeURIComponent(here)}`)} className="btn btn-ghost">{tx('signIn')}</Link>
                 </p>
                 <p className="sans mt-3 text-small text-[var(--ink-soft)]">{tx('afterSignUp')}</p>
               </div>

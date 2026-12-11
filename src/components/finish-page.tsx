@@ -7,6 +7,7 @@ import { pick, type Lang } from '@/lib/i18n';
 import { autosaveLabels } from '@/lib/autosave-copy';
 import { DOOR_IDS, DOORS, doorHref, FINISH, type DoorId } from '@/lib/finish';
 import { FOLLOW, FOLLOW_HREF } from '@/lib/follow-copy';
+import { lhref } from '@/lib/lang-url';
 
 type T = Record<Lang, string>;
 
@@ -105,7 +106,7 @@ export function FinishPage({
         <p className="sans mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-[var(--ink-soft)]">
           <span>{c('notFinished')}</span>
           {open.slice(0, 4).map((o) => (
-            <Link key={o.href} href={o.href} className="font-medium">{o.label}</Link>
+            <Link key={o.href} href={lhref(lang, o.href)} className="font-medium">{o.label}</Link>
           ))}
         </p>
       )}
@@ -140,7 +141,7 @@ export function FinishPage({
         <ul className="mt-8 grid list-none gap-4 p-0 md:grid-cols-3">
           {DOOR_IDS.map((id, i) => (
             <li key={id}>
-              <Link href={doorHref(id)} className="finish-door paper lift group flex h-full flex-col gap-4 rounded-surface p-6 text-[var(--ink)]" data-door={id}>
+              <Link href={lhref(lang, doorHref(id))} className="finish-door paper lift group flex h-full flex-col gap-4 rounded-surface p-6 text-[var(--ink)]" data-door={id}>
                 <span className="flex items-center justify-between">
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">{DOOR_ICON[id]}</span>
                   <span aria-hidden="true" className="mono text-micro tracking-[.18em] text-[var(--faint)]">{NUMERAL[i]}</span>
@@ -155,7 +156,7 @@ export function FinishPage({
         {/* Already said yes, here or before: After the yes is one quiet link away, never a default. */}
         <p className="sans mt-6 text-small text-[var(--ink-soft)]">
           {pick(FINISH.alreadyYes as T, lang)}{' '}
-          <Link href={FOLLOW_HREF} className="font-medium" data-follow-link>{pick(FOLLOW.name, lang)}</Link>
+          <Link href={lhref(lang, FOLLOW_HREF)} className="font-medium" data-follow-link>{pick(FOLLOW.name, lang)}</Link>
         </p>
       </section>
 
@@ -164,7 +165,7 @@ export function FinishPage({
         <ul className="mt-4 grid list-none gap-x-10 gap-y-5 p-0 sm:grid-cols-3">
           {more.map((m) => (
             <li key={m.href + m.title}>
-              <Link href={m.href} className="group block text-[var(--ink)]">
+              <Link href={lhref(lang, m.href)} className="group block text-[var(--ink)]">
                 <span className="flex items-center gap-1.5 text-body font-medium leading-snug">
                   {m.title} <ArrowRight size={15} aria-hidden="true" className="text-[var(--accent)] transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -174,7 +175,7 @@ export function FinishPage({
           ))}
         </ul>
         <p className="sans mt-10 text-small">
-          <Link href="/">{c('home')}</Link>
+          <Link href={lhref(lang, '/')}>{c('home')}</Link>
         </p>
       </section>
     </div>

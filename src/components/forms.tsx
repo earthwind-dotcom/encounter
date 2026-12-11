@@ -6,6 +6,7 @@ import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { requestConversation, requestPasswordReset, signIn, signUp, type FormState } from '@/app/actions';
 import type { Lang } from '@/lib/i18n';
+import { lhref } from '@/lib/lang-url';
 
 const COPY = {
   email: { en: 'Email', es: 'Correo', pt: 'E-mail' },
@@ -102,10 +103,10 @@ export function SignInForm({ next, lang }: { next: string; lang: Lang }) {
       {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('signingIn') : c('signIn')}</button>
       <p className="sans mt-6 text-small text-[var(--ink-soft)]">
-        {c('newHere')} <Link href={`/signup?next=${encodeURIComponent(next)}`}>{c('createOne')}</Link>. {c('noNeed')}
+        {c('newHere')} <Link href={lhref(lang, `/signup?next=${encodeURIComponent(next)}`)}>{c('createOne')}</Link>. {c('noNeed')}
       </p>
       <p className="sans mt-2 text-small text-[var(--ink-soft)]">
-        {c('forgot')} <Link href="/forgot">{c('resetIt')}</Link>.
+        {c('forgot')} <Link href={lhref(lang, '/forgot')}>{c('resetIt')}</Link>.
       </p>
     </form>
   );
@@ -120,7 +121,7 @@ export function ForgotForm({ lang }: { lang: Lang }) {
         <span className="grid h-14 w-14 place-items-center rounded-full bg-[var(--ok-soft)] text-[var(--ok)]"><Send size={24} /></span>
         <p className="mt-5 text-title leading-snug">{c('checkInbox')}</p>
         <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('checkInboxBody')}</p>
-        <p className="sans mt-6 text-small"><Link href="/signin">{c('backToSignIn')}</Link></p>
+        <p className="sans mt-6 text-small"><Link href={lhref(lang, '/signin')}>{c('backToSignIn')}</Link></p>
       </div>
     );
   }
@@ -129,7 +130,7 @@ export function ForgotForm({ lang }: { lang: Lang }) {
       <label className="field"><span>{c('email')}</span><input aria-describedby={describe} className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
       {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('sending') : c('sendLink')}</button>
-      <p className="sans mt-6 text-small text-[var(--ink-soft)]"><Link href="/signin">{c('backToSignIn')}</Link></p>
+      <p className="sans mt-6 text-small text-[var(--ink-soft)]"><Link href={lhref(lang, '/signin')}>{c('backToSignIn')}</Link></p>
     </form>
   );
 }
@@ -146,13 +147,13 @@ export function SignUpForm({ next, lang }: { next: string; lang: Lang }) {
       <label className="sans mb-5 flex min-h-11 gap-3 text-small leading-snug text-[var(--ink-soft)]">
         <input type="checkbox" name="consent" required className="mt-1" defaultChecked={checked('consent')} />
         <span>
-          {c('agreeData')} <Link href="/privacy">{c('privacyNotice')}</Link>. {c('notesPrivate')}
+          {c('agreeData')} <Link href={lhref(lang, '/privacy')}>{c('privacyNotice')}</Link>. {c('notesPrivate')}
         </span>
       </label>
       {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('creating') : c('create')}</button>
       <p className="sans mt-6 text-small text-[var(--ink-soft)]">
-        {c('haveOne')} <Link href={`/signin?next=${encodeURIComponent(next)}`}>{c('signIn')}</Link>.
+        {c('haveOne')} <Link href={lhref(lang, `/signin?next=${encodeURIComponent(next)}`)}>{c('signIn')}</Link>.
       </p>
     </form>
   );
@@ -189,7 +190,7 @@ export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defa
       <label className="hidden" aria-hidden="true">{c('leaveEmpty')}<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <label className="sans mb-5 flex min-h-11 gap-3 text-small leading-snug text-[var(--ink-soft)]">
         <input type="checkbox" name="consent" required className="mt-1" defaultChecked={checked('consent')} />
-        <span>{c('agreeMsg')} <Link href="/privacy">{c('privacyNotice')}</Link>.</span>
+        <span>{c('agreeMsg')} <Link href={lhref(lang, '/privacy')}>{c('privacyNotice')}</Link>.</span>
       </label>
       {error}
       <button className="btn w-full sm:w-auto" disabled={pending}><Send size={15} /> {pending ? c('sending') : c('send')}</button>

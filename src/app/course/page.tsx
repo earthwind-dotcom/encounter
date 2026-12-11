@@ -19,6 +19,7 @@ import { canOpen } from '@/lib/access';
 import { PHOTOS } from '@/lib/photos';
 import { breadcrumbLd, courseLd, ldGraph, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
+import { lhref } from '@/lib/lang-url';
 
 const DESCRIPTION: Record<Lang, string> = { en: '{Sessions} sessions from first curiosity to following Jesus: the sources, the person, the claim, and the life.', es: '{Sessions} sesiones, de la primera curiosidad a seguir a Jesús: las fuentes, la persona, la afirmación y la vida.', pt: '{Sessions} sessões, da primeira curiosidade a seguir Jesus: as fontes, a pessoa, a afirmação e a vida.' };
 
@@ -86,7 +87,7 @@ export default async function CoursePage() {
       lang,
       parts: sessions.map((s) => ({ name: `${pick({ en: 'Session', es: 'Sesión', pt: 'Sessão' }, lang)} ${s.n}: ${s.title}`, path: `/course/${s.n}`, minutes: s.minutes })),
     }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/course' }]),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/course' }], lang),
   );
 
   return (
@@ -155,10 +156,10 @@ export default async function CoursePage() {
             <Users size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--accent)]" />
             <span>
               {pick({ en: 'Want to do this with a group?', es: '¿Quieres hacerlo con un grupo?', pt: 'Quer fazer isso com um grupo?' }, lang)}{' '}
-              <Link href={ASK_ABOUT_GROUP} className="font-medium">{pick({ en: 'Ask us.', es: 'Pregúntanos.', pt: 'Pergunte-nos.' }, lang)}</Link>
+              <Link href={lhref(lang, ASK_ABOUT_GROUP)} className="font-medium">{pick({ en: 'Ask us.', es: 'Pregúntanos.', pt: 'Pergunte-nos.' }, lang)}</Link>
             </span>
           </p>
-          <Link href="/study" className="paper lift block rounded-surface p-5 text-[var(--ink)]">
+          <Link href={lhref(lang, '/study')} className="paper lift block rounded-surface p-5 text-[var(--ink)]">
             <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} aria-hidden="true" /> {t('navStudy', lang)}</p>
             <p className="mt-2 text-body font-medium leading-snug">{pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)}</p>
             <p className="sans mt-1 text-small leading-snug text-[var(--ink-soft)]">{pick({ en: 'Lessons on reading any passage carefully, with a notebook for your own study.', es: 'Lecciones para leer con cuidado cualquier pasaje, con un cuaderno para tu propio estudio.', pt: 'Lições para ler com cuidado qualquer passagem, com um caderno para seu estudo.' }, lang)}</p>

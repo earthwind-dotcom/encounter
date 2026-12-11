@@ -8,6 +8,7 @@ import { fold, search } from '@/lib/search';
 import { pick, t } from '@/lib/i18n';
 import { Search, SearchX } from 'lucide-react';
 import { IconTile, PageHeader } from '@/components/ui';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -38,7 +39,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <div className="shell max-w-4xl">
       <PageHeader kicker={t('search', lang)} title={pick({ en: 'Find anything.', es: 'Encuentra lo que sea.', pt: 'Encontre qualquer coisa.' }, lang)} />
-      <form role="search" action="/search" className="paper rise rise-1 mt-8 flex items-center gap-2 rounded-full p-1.5 pl-5">
+      <form role="search" action={lhref(lang, '/search')} className="paper rise rise-1 mt-8 flex items-center gap-2 rounded-full p-1.5 pl-5">
         <Search size={19} className="shrink-0 text-[var(--faint)]" />
         <label className="sr-only" htmlFor="q">{t('search', lang)}</label>
         <input id="q" name="q" type="search" defaultValue={q} autoFocus className="sans h-11 w-full min-w-0 bg-transparent text-ui text-[var(--ink)] outline-none placeholder:text-[var(--faint)]" placeholder={pick({ en: 'Search questions, sessions and the library', es: 'Busca preguntas, sesiones y la biblioteca', pt: 'Busque perguntas, sessões e a biblioteca' }, lang)} />
@@ -64,7 +65,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <ul className="mt-4 list-none space-y-3 p-0">
         {hits.map((h) => (
           <li key={h.href}>
-            <Link href={h.href} className="paper lift group block p-5 text-[var(--ink)]">
+            <Link href={lhref(lang, h.href)} className="paper lift group block p-5 text-[var(--ink)]">
               <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="pill pill-accent">{h.section}</span>
                 {!canOpen(h.href, !!user) && <FreeAccountTag lang={lang} />}
@@ -80,7 +81,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <IconTile><SearchX size={19} /></IconTile>
           <p className="text-[var(--ink-soft)]">
             {pick({ en: 'Nothing matched. Try fewer words, or ask a person:', es: 'No hubo coincidencias. Prueba con menos palabras, o pregúntale a una persona:', pt: 'Nada encontrado. Tente menos palavras, ou pergunte a uma pessoa:' }, lang)}{' '}
-            <Link href="/talk">{t('navTalk', lang)}</Link>
+            <Link href={lhref(lang, '/talk')}>{t('navTalk', lang)}</Link>
           </p>
         </div>
       )}

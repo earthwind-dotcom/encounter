@@ -3,12 +3,13 @@
 import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { setLanguage } from '@/app/actions';
+import { goToLanguage } from '@/components/lang-context';
 import { HTML_LANG, t, type Lang } from '@/lib/i18n';
 
 /**
  * The quiet note on a translation whose English changed after it was stamped (F240). Its button
- * switches the reader to English (the language lives in a cookie, not the URL) and reloads, so the
- * English of this same page is one tap away. Never shown in English.
+ * switches the reader to English and opens this page's English address, so the English of this
+ * same page is one tap away. Never shown in English.
  */
 export function StaleNote({ lang, className = 'article' }: { lang: Lang; className?: string }) {
   const router = useRouter();
@@ -26,8 +27,7 @@ export function StaleNote({ lang, className = 'article' }: { lang: Lang; classNa
             document.documentElement.lang = HTML_LANG.en;
             document.documentElement.dataset.elang = 'en';
             start(async () => {
-              await setLanguage('en');
-              router.refresh();
+              await goToLanguage('en', router, setLanguage);
             });
           }}
         >

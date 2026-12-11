@@ -20,7 +20,7 @@ import { origAttrs } from '@/lib/word-segments';
 import { getBookCounts } from '@/lib/word-study';
 import { BookChart } from '@/components/word-study/book-chart';
 import '@/app/orig-fonts.css';
-import { seo } from '@/lib/seo';
+import { editionsOf, seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { JsonLd } from '@/components/json-ld';
@@ -28,6 +28,7 @@ import { Byline } from '@/components/byline';
 import { getRegister } from '@/lib/reviews';
 import { articleLd, breadcrumbLd, ldGraph } from '@/lib/seo';
 import { KNOWN } from '@/lib/known-paths';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 const inline = new Marked();
 
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const lang = await getLang();
   const f = getFamily(slug, lang);
-  return f ? { title: f.title, description: f.short, ...seo(`/study/families/${slug}`, lang, { title: f.title, description: f.short, type: 'article' }) } : {};
+  return f ? { title: f.title, description: f.short, ...seo(`/study/families/${slug}`, lang, { title: f.title, description: f.short, type: 'article', editions: editionsOf((l) => getFamily(slug, l)?.translated) }) } : {};
 }
 
 /** Split a verse into plain and marked runs. */
@@ -89,14 +90,14 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
       hub: { name: hub, path: '/study/families' },
       reviews: f.reviews.map((r) => ({ name: people.find((p) => p.id === r.who)?.name ?? r.who, date: r.date })),
     }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/study/families' }, { name: f.title, path: `/study/families/${slug}` }]),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/study/families' }, { name: f.title, path: `/study/families/${slug}` }], lang),
   );
 
   return (
     <article className="shell pt-8" lang={f.lang}>
       <JsonLd data={ld} />
       <ReadingProgress />
-      <PageHeader crumb={{ href: '/study/families', label: pick(F.name, lang) }} kicker={words.slice(0, 3).map((w) => w.entry.translit).join(' · ')} title={f.title} className="!pt-6 [&_h1]:max-w-[24ch]">
+      <PageHeader crumb={{ href: lhref(lang, '/study/families'), label: pick(F.name, lang) }} kicker={words.slice(0, 3).map((w) => w.entry.translit).join(' · ')} title={f.title} className="!pt-6 [&_h1]:max-w-[24ch]">
         <Byline reviews={f.reviews} lang={lang} className="mt-5" />
         {!f.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
         {f.stale && <StaleNote lang={lang} />}
@@ -154,7 +155,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
                       <span className="block text-ui leading-relaxed">
                         {runs(v.text, v.marks).map((r, k) => (r.on ? <mark key={k} className="family-mark">{r.s}</mark> : <span key={k}>{r.s}</span>))}
                       </span>
-                      <Link href={v.studyHref} className="sans mt-1 inline-flex min-h-11 items-center gap-1.5 text-small text-[var(--accent-ink)]">
+                      <Link href={lhref(lang, v.studyHref)} className="sans mt-1 inline-flex min-h-11 items-center gap-1.5 text-small text-[var(--accent-ink)]">
                         {pick(F.open, lang)} <ArrowRight size={13} aria-hidden="true" />
                         {!canOpen(v.studyHref, !!user) && <> <FreeAccountTag lang={lang} /></>}
                       </Link>
@@ -166,14 +167,14 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
           )}
 
           <div className="reading-sheet mt-12">
-            <div className="prose" dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+            <div className="prose" dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
           </div>
 
           {f.sources.length > 0 && (
             <section className="mt-14" aria-labelledby="sources">
               <h2 id="sources" className="margin-kicker flex items-center gap-2"><BookMarked size={13} aria-hidden="true" /> {pick(F.sources, lang)}</h2>
               <ul className="sources-list">
-                {f.sources.map((r, k) => <li key={k} dangerouslySetInnerHTML={{ __html: inline.parseInline(r) as string }} />)}
+                {f.sources.map((r, k) => <li key={k} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, inline.parseInline(r) as string) }} />)}
               </ul>
               <p className="sans mt-4 text-micro text-[var(--faint)]">
                 {pick(F.credit, lang)} <a href="https://www.STEPBible.org" rel="noopener">STEP Bible</a>.
@@ -187,7 +188,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
           <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
             <div className="space-y-5">
               {next && next.slug !== slug && (
-                <Link href={`/study/families/${next.slug}`} className="group block text-[var(--ink)]">
+                <Link href={lhref(lang, `/study/families/${next.slug}`)} className="group block text-[var(--ink)]">
                   <span className="margin-kicker block">{pick(F.next, lang)}</span>
                   <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{next.title}</span>
                   <ArrowRight size={16} aria-hidden="true" className="mt-2 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
@@ -195,11 +196,11 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
               )}
             </div>
             <div className="space-y-4">
-              <Link href="/study/8" className="sans group flex min-h-11 items-center gap-3 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+              <Link href={lhref(lang, '/study/8')} className="sans group flex min-h-11 items-center gap-3 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
                 <IconTile className="!h-9 !w-9"><GraduationCap size={16} /></IconTile>
                 <span>{pick(F.lesson, lang)}{!canOpen('/study/8', !!user) && <> <FreeAccountTag lang={lang} /></>}</span>
               </Link>
-              <Link href="/talk" className="sans group flex min-h-11 items-center gap-3 border-t border-[var(--rule)] pt-4 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+              <Link href={lhref(lang, '/talk')} className="sans group flex min-h-11 items-center gap-3 border-t border-[var(--rule)] pt-4 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
                 <IconTile className="!h-9 !w-9"><MessageCircle size={16} /></IconTile>
                 {t('navTalk', lang)}
               </Link>

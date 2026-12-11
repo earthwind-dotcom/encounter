@@ -6,6 +6,7 @@ import { BellOff, Sunrise, X } from 'lucide-react';
 import { pick, type Lang } from '@/lib/i18n';
 import type { HomeNudge } from '@/lib/learner-home';
 import { NUDGE_COPY } from '@/lib/nudge-copy';
+import { lhref } from '@/lib/lang-url';
 
 const KEY = 'enc-nudge-hidden';
 
@@ -58,13 +59,13 @@ export function HomeNudgeCard({ nudge, practice, lang }: { nudge: HomeNudge; pra
           {practice &&
             (practice.title ? (
               <>
-                {c('practice')} <Link href={practice.href} className="font-medium">{practice.title}</Link>.{' '}
+                {c('practice')} <Link href={lhref(lang, practice.href)} className="font-medium">{practice.title}</Link>.{' '}
               </>
             ) : (
-              <Link href={practice.href} className="font-medium">{c('practiceIn').replace('{n}', String(nudge.lastN))}</Link>
+              <Link href={lhref(lang, practice.href)} className="font-medium">{c('practiceIn').replace('{n}', String(nudge.lastN))}</Link>
             ))}{' '}
           {nudge.nextN && (
-            <Link href={`/course/${nudge.nextN}`} className="font-medium">{c('next').replace('{n}', String(nudge.nextN))}</Link>
+            <Link href={lhref(lang, `/course/${nudge.nextN}`)} className="font-medium">{c('next').replace('{n}', String(nudge.nextN))}</Link>
           )}
         </p>
         <p className="sans mt-1.5 flex items-center gap-1.5 text-micro text-[var(--faint)]">

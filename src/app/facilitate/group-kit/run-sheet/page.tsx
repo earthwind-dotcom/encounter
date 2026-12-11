@@ -5,6 +5,7 @@ import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
 import { RunSheet, type SheetCopy } from './run-sheet';
+import { lhref } from '@/lib/lang-url';
 
 const T = {
   title: { en: 'Group night run sheet', es: 'Hoja de la noche de grupo', pt: 'Roteiro da noite de grupo' },
@@ -75,7 +76,7 @@ export default async function RunSheetPage() {
   const sessions = getSessions(lang).map((s) => ({ n: s.n, title: s.title, passage: s.passage, practice: s.practice, nextStep: s.nextStep }));
   return (
     <div className="shell">
-      <PageHeader className="no-print" crumb={{ href: '/facilitate/group-kit', label: pick(T.kit, lang) }} kicker={pick(T.kicker, lang)} title={pick(T.title, lang)} />
+      <PageHeader className="no-print" crumb={{ href: lhref(lang, '/facilitate/group-kit'), label: pick(T.kit, lang) }} kicker={pick(T.kicker, lang)} title={pick(T.title, lang)} />
       <div className="rise rise-1 mt-8">
         <RunSheet sessions={sessions} copy={copyFor(lang)} />
       </div>

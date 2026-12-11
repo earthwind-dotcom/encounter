@@ -13,6 +13,7 @@ import { openSheet, Sheet } from '../app-shell';
 import { onStepRequest, publishStep } from './step-signal';
 import { onLessonState } from './lesson-state';
 import type { OutlineLesson, ReaderEntry } from './types';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 export type { ReaderEntry };
 
@@ -430,7 +431,7 @@ export function LessonReader({
       <ol className="m-0 mt-1 list-none space-y-0.5 p-0">
         {part.lessons.map((l) => (
           <li key={l.id}>
-            <Link href={l.href} aria-current={l.id === part.currentId ? 'page' : undefined} className="reader-part-link">
+            <Link href={lhref(lang, l.href)} aria-current={l.id === part.currentId ? 'page' : undefined} className="reader-part-link">
               <span aria-hidden="true" className={`reader-part-dot ${l.done ? 'is-done' : ''}`}>{l.done && <Check size={9} strokeWidth={4} />}</span>
               <span className="mono text-micro text-[var(--faint)]">{String(l.n).padStart(2, '0')}</span>
               <span className="min-w-0 flex-1 truncate">{l.title}</span>
@@ -444,10 +445,10 @@ export function LessonReader({
   const neighbours = (
     <div className="flex items-center gap-2">
       {prev ? (
-        <Link href={prev.href} className="reader-nb" aria-label={`${labels.prev}: ${prev.label}`}><ArrowLeft size={14} aria-hidden="true" /> <span className="truncate">{prev.label}</span></Link>
+        <Link href={lhref(lang, prev.href)} className="reader-nb" aria-label={`${labels.prev}: ${prev.label}`}><ArrowLeft size={14} aria-hidden="true" /> <span className="truncate">{prev.label}</span></Link>
       ) : <span className="flex-1" />}
       {next ? (
-        <Link href={next.href} className="reader-nb justify-end" aria-label={`${labels.next}: ${next.label}`}><span className="truncate">{next.label}</span> <ArrowRight size={14} aria-hidden="true" /></Link>
+        <Link href={lhref(lang, next.href)} className="reader-nb justify-end" aria-label={`${labels.next}: ${next.label}`}><span className="truncate">{next.label}</span> <ArrowRight size={14} aria-hidden="true" /></Link>
       ) : <span className="flex-1" />}
     </div>
   );
@@ -482,7 +483,7 @@ export function LessonReader({
       ) : (
         <div>
           <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">{labels.signInNotes}</p>
-          <Link href={`/signup?next=${encodeURIComponent(returnTo)}`} className="btn btn-ghost btn-sm mt-4"><LogIn size={14} aria-hidden="true" /> {labels.signIn}</Link>
+          <Link href={lhref(lang, `/signup?next=${encodeURIComponent(returnTo)}`)} className="btn btn-ghost btn-sm mt-4"><LogIn size={14} aria-hidden="true" /> {labels.signIn}</Link>
         </div>
       )}
     </div>
@@ -518,7 +519,7 @@ export function LessonReader({
             {notesRow}
             {partList}
             {neighbours}
-            <p className="outline-keys sans m-0 px-2 pt-1 text-micro text-[var(--faint)]" dangerouslySetInnerHTML={{ __html: labels.keys }} />
+            <p className="outline-keys sans m-0 px-2 pt-1 text-micro text-[var(--faint)]" dangerouslySetInnerHTML={{ __html: localizeLinks(lang, labels.keys) }} />
           </div>
         </div>
       </nav>
@@ -562,7 +563,7 @@ export function LessonReader({
           <div className="mt-3 space-y-2 border-t border-[var(--rule)] pt-3">
             {notesRow}
             {partList}
-            <Link href={allHref} className="sans flex min-h-11 items-center gap-2 rounded-control px-2 text-small font-medium">
+            <Link href={lhref(lang, allHref)} className="sans flex min-h-11 items-center gap-2 rounded-control px-2 text-small font-medium">
               <ListOrdered size={15} aria-hidden="true" /> {labels.all}
             </Link>
           </div>

@@ -11,6 +11,7 @@ import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
 import { QrCode } from '@/components/qr-code';
 import { PrintButton } from '@/components/lms/print-button';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * The printable table card for one group: its name, a QR code of the join link, the short link and
@@ -80,7 +81,7 @@ export default async function TableCard({ params }: { params: Promise<{ id: stri
   return (
     <div className="shell pt-8 sm:pt-12">
       <div className="no-print mx-auto flex max-w-[420px] flex-col gap-4">
-        <Link href="/facilitate/groups" className="sans inline-flex items-center gap-1.5 self-start text-small font-medium"><ArrowLeft size={15} aria-hidden="true" /> {tx('back')}</Link>
+        <Link href={lhref(lang, '/facilitate/groups')} className="sans inline-flex items-center gap-1.5 self-start text-small font-medium"><ArrowLeft size={15} aria-hidden="true" /> {tx('back')}</Link>
         <h1 className="text-heading font-medium leading-tight">{tx('title')}</h1>
         <p className="sans -mt-2 text-small text-[var(--ink-soft)]">{tx('how')}</p>
         <PrintButton label={tx('print')} className="btn self-start" />

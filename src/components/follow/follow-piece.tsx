@@ -10,6 +10,7 @@ import { PIECE } from '@/lib/follow-copy';
 import { ReadingProgress } from '@/components/reading';
 import { FollowNotebook, FollowSpread, FollowTalk } from './follow-parts';
 import { StaleNote } from '@/components/stale-note';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 const inline = new Marked();
 
@@ -63,7 +64,7 @@ export async function FollowPieceView({
       <div className="annotated mt-12 sm:mt-16">
         <div className="annot-main">
           <div className="reading-sheet rise rise-2">
-            <div className="prose" lang={piece.lang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+            <div className="prose" lang={piece.lang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
           </div>
 
           {piece.practice && (
@@ -92,14 +93,14 @@ export async function FollowPieceView({
           )}
 
           <div className="no-print mt-10">
-            <FollowTalk lang={lang} href={talkHref} />
+            <FollowTalk lang={lang} href={lhref(lang, talkHref)} />
           </div>
 
           {piece.sources.length > 0 && (
             <section className="mt-14" aria-labelledby="sources-h">
               <h2 id="sources-h" className="margin-kicker flex items-center gap-2"><BookMarked size={13} aria-hidden="true" /> {pick(PIECE.sources, lang)}</h2>
               <ul className="sources-list" lang={piece.lang}>
-                {piece.sources.map((r, k) => <li key={k} dangerouslySetInnerHTML={{ __html: inline.parseInline(r) as string }} />)}
+                {piece.sources.map((r, k) => <li key={k} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, inline.parseInline(r) as string) }} />)}
               </ul>
             </section>
           )}

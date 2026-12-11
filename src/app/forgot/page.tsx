@@ -7,6 +7,7 @@ import { emailEnabled } from '@/lib/email';
 import { getLang } from '@/lib/lang';
 import { pick } from '@/lib/i18n';
 import { AuthShell } from '@/components/auth-shell';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -34,7 +35,7 @@ export default async function Forgot() {
         // No email provider yet: an admin issues the link by hand.
         <p className="mt-6 text-[var(--ink-soft)] lg:mt-0">
           {pick({ en: 'Email isn’t switched on yet.', es: 'El correo todavía no está activado.', pt: 'O e-mail ainda não está ativado.' }, lang)}{' '}
-          <Link href="/talk">{pick({ en: 'Tell us', es: 'Avísanos', pt: 'Avise-nos' }, lang)}</Link>{' '}
+          <Link href={lhref(lang, '/talk')}>{pick({ en: 'Tell us', es: 'Avísanos', pt: 'Avise-nos' }, lang)}</Link>{' '}
           {pick({ en: 'and a real person will send you a link.', es: 'y una persona real te enviará un enlace.', pt: 'e uma pessoa real enviará um link.' }, lang)}
         </p>
       )}

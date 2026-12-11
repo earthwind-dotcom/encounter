@@ -5,6 +5,7 @@ import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
 import { seo } from '@/lib/seo';
+import { lhref } from '@/lib/lang-url';
 
 type L = Record<Lang, string>;
 const TITLE: L = { en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' };
@@ -113,7 +114,7 @@ export default async function Privacy() {
           <p>{c('cookiesP')}</p>
           <h2>{c('deleting')}</h2>
           <p>
-            {c('del1')} <Link href="/account">{c('yourPage')}</Link> {c('del2')}
+            {c('del1')} <Link href={lhref(lang, '/account')}>{c('yourPage')}</Link> {c('del2')}
           </p>
       </div>
       </div>

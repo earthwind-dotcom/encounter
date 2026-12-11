@@ -14,6 +14,7 @@ import { isLang, CONF_PREFIX, CONFIDENCE, type Lang } from '@/lib/i18n';
 import { AORIST_TIP, describeParsing } from '@/lib/parsing-labels';
 import { NOTE_KIND_HINT, NOTE_KINDS, type LexiconNote } from '@/lib/lexicon-note-copy';
 import { BookChart } from './book-chart';
+import { lhref } from '@/lib/lang-url';
 
 export interface WordReaderPassage {
   label: string;
@@ -636,7 +637,7 @@ function WordBody({
           )}
 
           {data.family && (
-            <a href={`/study/families/${data.family}`} className="sans inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
+            <a href={lhref(lang, `/study/families/${data.family}`)} className="sans inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
               {labels.family} <ArrowRight size={14} aria-hidden="true" />
             </a>
           )}
@@ -649,7 +650,7 @@ function WordBody({
                 {saved === 'saved' ? labels.saved : labels.save}
               </button>
             ) : (
-              <a href={startHref} className="btn btn-ghost btn-sm min-h-11"><NotebookPen size={14} /> {labels.startNotebook}</a>
+              <a href={lhref(lang, startHref)} className="btn btn-ghost btn-sm min-h-11"><NotebookPen size={14} /> {labels.startNotebook}</a>
             )}
             {/* Focus stays on the button (aria-disabled, not disabled); the result is announced here. */}
             <span role="status" className={saved === 'error' ? 'sans text-micro text-[var(--danger)]' : 'sr-only'}>

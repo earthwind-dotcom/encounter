@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
 import { LayoutDashboard, LogOut, MessageCircle, NotebookPen, Settings, UserRound } from 'lucide-react';
 import { signOut } from '@/app/actions';
+import { useBarePath } from '@/components/lang-context';
 
 export interface AccountMenuItem {
   href: string;
@@ -37,7 +37,7 @@ export function Initials({ name, size = 'md' }: { name: string; size?: 'sm' | 'm
  */
 export function AccountMenu({ name, email, items, label, signOutLabel }: { name: string; email: string; items: AccountMenuItem[]; label: string; signOutLabel: string }) {
   // Open on the page it was opened on: navigating anywhere closes it without an effect.
-  const path = usePathname();
+  const path = useBarePath();
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === path;
   const setOpen = (v: boolean) => setOpenOn(v ? path : null);

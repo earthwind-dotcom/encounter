@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import type { NodeState } from '@/lib/learner-home';
+import { lhref } from '@/lib/lang-url';
+import type { Lang } from '@/lib/i18n';
 
 export interface MapPart {
   id: string;
@@ -24,7 +26,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * each linking to the session. One horizontal path on wide screens; a vertical rail with the
  * session titles on phones and tablets. State is in words as well as colour.
  */
-export function JourneyMap({ parts, labels }: { parts: MapPart[]; labels: MapLabels }) {
+export function JourneyMap({ parts, labels, lang = 'en' }: { parts: MapPart[]; labels: MapLabels; lang?: Lang }) {
   const stateWord = { done: labels.done, here: labels.here, ahead: labels.ahead } as const;
   const all = parts.flatMap((p) => p.sessions);
   const here = all.find((s) => s.state === 'here');
@@ -54,7 +56,7 @@ export function JourneyMap({ parts, labels }: { parts: MapPart[]; labels: MapLab
                   const last = pi === parts.length - 1 && i === p.sessions.length - 1;
                   return (
                     <li key={s.n} className={`relative flex items-center ${last ? '' : 'flex-1'}`} data-session={s.n} data-state={s.state}>
-                      <Link href={`/course/${s.n}`} aria-label={aria(s)} aria-current={s.state === 'here' ? 'step' : undefined} title={s.title} className="group relative z-[1] grid h-11 w-11 shrink-0 place-items-center rounded-full">
+                      <Link href={lhref(lang, `/course/${s.n}`)} aria-label={aria(s)} aria-current={s.state === 'here' ? 'step' : undefined} title={s.title} className="group relative z-[1] grid h-11 w-11 shrink-0 place-items-center rounded-full">
                         <span className={`sans grid h-10 w-10 place-items-center rounded-full border-2 text-micro font-semibold transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110 ${nodeClass(s.state)}`}>
                           {s.state === 'done' ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : pad(s.n)}
                         </span>
@@ -83,7 +85,7 @@ export function JourneyMap({ parts, labels }: { parts: MapPart[]; labels: MapLab
               <ol className="journey-rail relative m-0 list-none p-0">
                 {p.sessions.map((s) => (
                   <li key={s.n} data-session={s.n} data-state={s.state}>
-                    <Link href={`/course/${s.n}`} aria-label={aria(s)} aria-current={s.state === 'here' ? 'step' : undefined} className="group relative flex min-h-11 items-center gap-3 py-1 text-[var(--ink)]">
+                    <Link href={lhref(lang, `/course/${s.n}`)} aria-label={aria(s)} aria-current={s.state === 'here' ? 'step' : undefined} className="group relative flex min-h-11 items-center gap-3 py-1 text-[var(--ink)]">
                       <span className={`sans relative z-[1] grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 text-[11px] font-semibold ${nodeClass(s.state)}`}>
                         {s.state === 'done' ? <Check size={13} strokeWidth={3} aria-hidden="true" /> : pad(s.n)}
                       </span>
@@ -101,7 +103,7 @@ export function JourneyMap({ parts, labels }: { parts: MapPart[]; labels: MapLab
       {/* Wide screens: name the session you're on, and say what the colours mean. */}
       <div className="mt-5 hidden flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-[var(--rule)] pt-4 lg:flex">
         {here ? (
-          <Link href={`/course/${here.n}`} className="hit group flex min-w-0 items-baseline gap-2 text-[var(--ink)]">
+          <Link href={lhref(lang, `/course/${here.n}`)} className="hit group flex min-w-0 items-baseline gap-2 text-[var(--ink)]">
             <span className="kicker kicker-accent shrink-0">{labels.youAreHere}</span>
             <span className="mono text-micro text-[var(--faint)]">{pad(here.n)}</span>
             <span className="truncate font-medium group-hover:text-[var(--accent-ink)]">{here.title}</span>

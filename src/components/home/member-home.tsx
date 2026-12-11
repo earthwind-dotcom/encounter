@@ -23,6 +23,7 @@ import { getPractice, getPractices } from '@/lib/practices';
 import { StageAsk } from '@/components/stage-ask';
 import { HomeNudgeCard } from '@/components/home/home-nudge';
 import { RHYTHM_HREF, STAGE_NAMES } from '@/lib/follow-copy';
+import { lhref } from '@/lib/lang-url';
 
 const H = {
   welcomeBack: { en: 'Welcome back, {name}.', es: 'Qué bueno verte, {name}.', pt: 'Que bom ver você, {name}.' },
@@ -280,8 +281,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
         <section className="paper rise rise-2 flex flex-col p-5 sm:p-6" aria-labelledby="progress-h">
           <h2 id="progress-h" className="kicker">{c('progress')}</h2>
           <div className="mt-3 grid grid-cols-2 gap-1 lg:flex-1 lg:grid-cols-1 lg:content-around lg:gap-4">
-            <ProgressRing ring={rings.course} name={c('courseName')} unit={c('sessionsDone')} of={c('of')} href="/course" />
-            <ProgressRing ring={rings.study} name={c('studyName')} unit={c('lessonsDone')} of={c('of')} href="/study" tone="ok" />
+            <ProgressRing ring={rings.course} name={c('courseName')} unit={c('sessionsDone')} of={c('of')} href={lhref(lang, '/course')} />
+            <ProgressRing ring={rings.study} name={c('studyName')} unit={c('lessonsDone')} of={c('of')} href={lhref(lang, '/study')} tone="ok" />
           </div>
           <p className="sans mt-auto pt-4 text-micro leading-relaxed text-[var(--faint)]">{c('progressNote')}</p>
         </section>
@@ -296,8 +297,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
               <>
                 <p className="mt-2.5 max-w-[60ch] text-body leading-relaxed">{practiced.practice}</p>
                 <p className="sans mt-1.5 text-small text-[var(--ink-soft)]">
-                  {c('fromSession')} <Link href={`/course/${practiced.n}#practice`}>{t('session', lang).toLowerCase()} {practiced.n}</Link>
-                  {practicedGuide && <> · <Link href={`/practices/${practicedGuide.slug}`}>{practicedGuide.title}</Link></>}
+                  {c('fromSession')} <Link href={lhref(lang, `/course/${practiced.n}#practice`)}>{t('session', lang).toLowerCase()} {practiced.n}</Link>
+                  {practicedGuide && <> · <Link href={lhref(lang, `/practices/${practicedGuide.slug}`)}>{practicedGuide.title}</Link></>}
                 </p>
                 <PracticeCheckin itemKey={`course:${practiced.n}`} days={pdays} labels={{ did: c('did'), didToday: c('didToday'), streak: c('streak'), week: c('week') }} />
               </>
@@ -322,7 +323,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
                 </p>
               )}
               <p className="sans mt-3 text-micro leading-relaxed text-[var(--ink-soft)]">
-                {c(group.course === 'study' ? 'groupSeesStudy' : 'groupSees')} <Link href="/account#group">{c('manage')}</Link>
+                {c(group.course === 'study' ? 'groupSeesStudy' : 'groupSees')} <Link href={lhref(lang, '/account#group')}>{c('manage')}</Link>
               </p>
             </div>
           )}
@@ -336,10 +337,11 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             <p className="kicker">{c('mapKicker')}</p>
             <h2 id="map-h" className="mt-1.5 text-title font-medium leading-tight">{c('mapTitle')}</h2>
           </div>
-          <Link href="/course" className="hit sans text-small font-medium">{c('allSessions')} <ArrowRight size={14} className="inline -translate-y-px" aria-hidden="true" /></Link>
+          <Link href={lhref(lang, '/course')} className="hit sans text-small font-medium">{c('allSessions')} <ArrowRight size={14} className="inline -translate-y-px" aria-hidden="true" /></Link>
         </div>
         <div className="paper mt-4 p-5 sm:p-6">
           <JourneyMap
+            lang={lang}
             parts={parts}
             labels={{ title: c('mapTitle'), session: t('session', lang), done: c('stateDone'), here: c('stateHere'), ahead: c('stateAhead'), youAreHere: c('youAreHere') }}
           />
@@ -362,7 +364,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             <ol className="m-0 mt-4 list-none border-t border-[var(--rule-strong)] p-0">
               {jottings.map((j) => (
                 <li key={j.key} className="border-b border-[var(--rule)]">
-                  <Link href={j.href} className="group grid gap-x-6 gap-y-1 py-4 text-[var(--ink)] sm:grid-cols-[minmax(0,1fr)_auto]">
+                  <Link href={lhref(lang, j.href)} className="group grid gap-x-6 gap-y-1 py-4 text-[var(--ink)] sm:grid-cols-[minmax(0,1fr)_auto]">
                     <span className="sans block truncate text-micro font-semibold uppercase tracking-[.08em] text-[var(--accent-ink)]">{j.context}</span>
                     <span className="mono row-start-1 hidden text-micro text-[var(--faint)] sm:col-start-2 sm:block">{fmtDate(j.at, lang)}</span>
                     <span className="line-clamp-2 block whitespace-pre-line text-ui leading-relaxed text-[var(--ink-soft)] transition-colors group-hover:text-[var(--ink)] sm:col-span-2">{j.body}</span>
@@ -376,11 +378,11 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             </div>
           )}
           <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            <Link href="/study/notebook" className="btn btn-ghost btn-sm">{c('notebookOpen')} <ArrowRight size={14} aria-hidden="true" /></Link>
+            <Link href={lhref(lang, '/study/notebook')} className="btn btn-ghost btn-sm">{c('notebookOpen')} <ArrowRight size={14} aria-hidden="true" /></Link>
           </p>
         </div>
         {hq && (
-          <Link href={`/questions/${hq.slug}`} className="paper lift group relative flex flex-col overflow-hidden p-5 text-[var(--ink)] sm:p-6" aria-describedby="hq-from">
+          <Link href={lhref(lang, `/questions/${hq.slug}`)} className="paper lift group relative flex flex-col overflow-hidden p-5 text-[var(--ink)] sm:p-6" aria-describedby="hq-from">
             <span id="hq-from" className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {c('hqFrom').replace('{n}', String(hqSession))}</span>
             <span className="mt-3 block text-title font-medium leading-snug group-hover:text-[var(--accent-ink)]">{hq.title}</span>
             <span className="mt-2 line-clamp-3 text-ui leading-relaxed text-[var(--ink-soft)]">{hq.short}</span>
@@ -402,7 +404,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
               [library?.href ?? '/library', library ? `${t('navLibrary', lang)} · ${c('keepReading')}` : t('navLibrary', lang), library ? library.title : c('libBody'), <Library key="l" size={18} />, 'accent'],
             ] as const
           ).map(([href, title, body, icon, tone]) => (
-            <Link key={href} href={href} className="paper lift group flex items-start gap-3 !rounded-control p-4 text-[var(--ink)]">
+            <Link key={href} href={lhref(lang, href)} className="paper lift group flex items-start gap-3 !rounded-control p-4 text-[var(--ink)]">
               <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-control ${tone === 'ok' ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--accent-soft)] text-[var(--accent)]'}`} aria-hidden="true">{icon}</span>
               <span className="min-w-0 flex-1">
                 <span className="block text-ui font-medium leading-snug group-hover:text-[var(--accent-ink)]">{title}</span>
@@ -453,9 +455,9 @@ function ContinueCard({
           <h2 id="continue-h" className="mt-3 text-heading font-medium leading-tight">{c('finishedTitle')}</h2>
           <p className="mt-3 max-w-[48ch] text-ui leading-relaxed text-[var(--ink-soft)]">{c('finishedBody')}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={RHYTHM_HREF} className="btn">{pick(STAGE_NAMES.rhythm, lang)} <ArrowRight size={16} aria-hidden="true" /></Link>
-            <Link href="/library" className="btn btn-ghost">{t('navLibrary', lang)}</Link>
-            <Link href="/talk" className="btn btn-ghost">{t('navTalk', lang)}</Link>
+            <Link href={lhref(lang, RHYTHM_HREF)} className="btn">{pick(STAGE_NAMES.rhythm, lang)} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href={lhref(lang, '/library')} className="btn btn-ghost">{t('navLibrary', lang)}</Link>
+            <Link href={lhref(lang, '/talk')} className="btn btn-ghost">{t('navTalk', lang)}</Link>
           </div>
         </div>
       </section>
@@ -477,9 +479,9 @@ function ContinueCard({
           <p className="mt-3 max-w-[48ch] text-ui italic leading-relaxed text-[var(--ink-soft)]">{s1.question}</p>
           <p className="sans mt-3 max-w-[52ch] text-small leading-relaxed text-[var(--ink-soft)]">{c('startBody').replace('{time}', sessionTime(sessions[0]?.minutes ?? 30, lang, false))}</p>
           <div className="mt-7">
-            <Link href="/course/1" className="btn !px-7 !py-3.5 text-ui">{c('startSession')} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href={lhref(lang, '/course/1')} className="btn !px-7 !py-3.5 text-ui">{c('startSession')} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
-          <Link href="/study/1" className="group mt-7 flex items-center gap-4 border-t border-[var(--rule)] pt-5 text-[var(--ink)]">
+          <Link href={lhref(lang, '/study/1')} className="group mt-7 flex items-center gap-4 border-t border-[var(--rule)] pt-5 text-[var(--ink)]">
             <BookOpenText size={18} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
             <span className="min-w-0 flex-1">
               <span className="sans block text-micro text-[var(--ink-soft)]">{c('orRead')}</span>
@@ -535,10 +537,10 @@ function ContinueCard({
         </h2>
         {question && <p className="mt-3 max-w-[48ch] text-ui italic leading-relaxed text-[var(--ink-soft)]">{question}</p>}
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href={target.href} className="btn !px-7 !py-3.5 text-ui">
+          <Link href={lhref(lang, target.href)} className="btn !px-7 !py-3.5 text-ui">
             {target.mode === 'resume' ? c('continue') : `${c('open')} ${unitWord.toLowerCase()} ${shownN}`} <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Link href={isCourse ? '/course' : '/study'} className="hit sans text-small font-medium">{isCourse ? c('allSessions') : c('allLessons')}</Link>
+          <Link href={lhref(lang, isCourse ? '/course' : '/study')} className="hit sans text-small font-medium">{isCourse ? c('allSessions') : c('allLessons')}</Link>
         </div>
         {steps.rows.length > 0 && (
           <nav className="mt-6" aria-labelledby="steps-h">
@@ -550,7 +552,7 @@ function ContinueCard({
               {steps.rows.map((r) => (
                 <li key={r.id} className="border-b border-[var(--rule)]">
                   <Link
-                    href={`${stepBase}#${r.id}`}
+                    href={lhref(lang, `${stepBase}#${r.id}`)}
                     aria-current={r.state === 'here' ? 'step' : undefined}
                     className="group flex min-h-11 items-center gap-3 py-1.5 text-[var(--ink)]"
                   >

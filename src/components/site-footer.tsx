@@ -4,6 +4,7 @@ import { Mark } from './site-header';
 import { SignUpLink } from './app-shell';
 import { OFFER_HREF, OFFER_NAME } from '@/lib/routes';
 import { FOLLOW, FOLLOW_HREF } from '@/lib/follow-copy';
+import { lhref } from '@/lib/lang-url';
 
 export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }) {
   const cols: { title: string; links: [string, string][] }[] = [
@@ -59,7 +60,7 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
                   {href === '/signup' ? (
                     <SignUpLink className="tap-row text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</SignUpLink>
                   ) : (
-                    <Link href={href} className="tap-row text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</Link>
+                    <Link href={lhref(lang, href)} className="tap-row text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</Link>
                   )}
                 </li>
               ))}

@@ -147,7 +147,7 @@ describe('the routes', () => {
   it('is reachable from the desk and the group kit, with one line on the desk', () => {
     const desk = app('/facilitate');
     expect(desk.match(/FIRST_NIGHT_HREF/g)?.length).toBe(2); // the import and the one link
-    expect(app('/facilitate/group-kit')).toMatch(/href=\{FIRST_NIGHT_HREF\}/);
+    expect(app('/facilitate/group-kit')).toMatch(/href=\{(lhref\(lang, )?FIRST_NIGHT_HREF\)?\}/);
   });
 
   it('leaves the held routes alone (PR #73 groups, PR #77 safeguarding)', () => {

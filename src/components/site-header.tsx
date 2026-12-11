@@ -15,6 +15,7 @@ import { FOLLOW, FOLLOW_HREF, STAGE_NAMES, RHYTHM_HREF, THRESHOLD_HREF } from '@
 import { ScrollChrome } from './scroll-chrome';
 import { AccountMenu, type AccountMenuItem } from './account-menu';
 import { LearnMenu, NotOnHome, ReaderBack, SignUpLink, TabBar, YouButton, type ContinueTarget, type LearnTrack, type ShellLabels, type YouLink } from './app-shell';
+import { lhref } from '@/lib/lang-url';
 
 /** The brand mark: the favicon's "E", lit like the dawn behind it. */
 export function Mark({ size = 30 }: { size?: number }) {
@@ -203,7 +204,7 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
               (filled by LessonReader through a portal; empty, it takes no room). */}
           <div className="header-glass glass-strong relative rounded-[28px]">
           <div className="header-row flex h-14 items-center gap-1 pl-2.5 pr-1.5 sm:gap-1.5 sm:pl-4 lg:pr-2">
-            <Link href="/" className="hit group mr-1 flex shrink-0 items-center gap-2.5 rounded-full text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
+            <Link href={lhref(lang, '/')} className="hit group mr-1 flex shrink-0 items-center gap-2.5 rounded-full text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
               <Mark />
               <span data-wordmark="" className="mono hidden text-micro font-medium tracking-[.3em] uppercase min-[360px]:inline lg:hidden xl:inline">Encounter</span>
             </Link>
@@ -220,14 +221,14 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
                 <SettingsMenu lang={lang} labels={settings} />
               </div>
               {/* Talk is always one tap away: a quiet icon (with its words on wide screens), on every page. */}
-              <Link href={talk.href} className="talk-btn btn btn-ghost btn-sm !h-11 !w-11 !p-0 lg:!h-9 lg:!w-9 xl:!w-auto xl:!px-3.5" aria-label={talk.label} title={talk.label}>
+              <Link href={lhref(lang, talk.href)} className="talk-btn btn btn-ghost btn-sm !h-11 !w-11 !p-0 lg:!h-9 lg:!w-9 xl:!w-auto xl:!px-3.5" aria-label={talk.label} title={talk.label}>
                 <MessageCircle size={16} aria-hidden="true" /> <span className="hidden xl:inline">{talk.label}</span>
               </Link>
               {user ? (
                 <>
                   {resume && (
                     <NotOnHome>
-                      <Link href={resume.href} data-header-continue="" className="btn btn-sm ml-1 hidden whitespace-nowrap lg:inline-flex" title={resume.detail} aria-label={`${resume.label}: ${resume.detail}`}>
+                      <Link href={lhref(lang, resume.href)} data-header-continue="" className="btn btn-sm ml-1 hidden whitespace-nowrap lg:inline-flex" title={resume.detail} aria-label={`${resume.label}: ${resume.detail}`}>
                         {resume.label === c('continue') ? <Play size={12} fill="currentColor" aria-hidden="true" /> : null}
                         {resume.label}
                         {resume.label === c('continue') ? null : <ArrowRight size={14} aria-hidden="true" />}
@@ -241,7 +242,7 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
                 </>
               ) : (
                 <>
-                  <Link href="/signin" className="hit sans inline-flex h-11 items-center whitespace-nowrap rounded-full px-2.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:h-9">
+                  <Link href={lhref(lang, '/signin')} className="hit sans inline-flex h-11 items-center whitespace-nowrap rounded-full px-2.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:h-9">
                     {t('signIn', lang)}
                   </Link>
                   <SignUpLink className="btn btn-sm hidden whitespace-nowrap lg:inline-flex">

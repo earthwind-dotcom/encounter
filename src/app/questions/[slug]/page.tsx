@@ -18,13 +18,14 @@ import { LearnerTools } from '@/components/learner-tools';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { canOpen } from '@/lib/access';
 import { Marked } from 'marked';
-import { articleLd, breadcrumbLd, ldGraph, seo } from '@/lib/seo';
+import { articleLd, breadcrumbLd, editionsOf, ldGraph, seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { JsonLd } from '@/components/json-ld';
 import { Byline } from '@/components/byline';
 import { getRegister } from '@/lib/reviews';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 const inline = new Marked();
 
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const lang = await getLang();
   const q = getQuestion(slug, lang);
-  return q ? { title: q.title, description: q.short, ...seo(`/questions/${slug}`, lang, { title: q.title, description: q.short, type: 'article' }) } : {};
+  return q ? { title: q.title, description: q.short, ...seo(`/questions/${slug}`, lang, { title: q.title, description: q.short, type: 'article', editions: editionsOf((l) => getQuestion(slug, l)?.translated) }) } : {};
 }
 
 export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -69,7 +70,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
       reviews: q.reviews.map((r) => ({ name: people.find((p) => p.id === r.who)?.name ?? r.who, date: r.date })),
       image: `/questions/${slug}/opengraph-image`,
     }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/questions' }, { name: q.title, path: `/questions/${slug}` }]),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/questions' }, { name: q.title, path: `/questions/${slug}` }], lang),
   );
 
   return (
@@ -77,7 +78,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
       <JsonLd data={ld} />
       <ReadingProgress />
       <PageHeader
-        crumb={{ href: '/questions', label: t('navQuestions', lang) }}
+        crumb={{ href: lhref(lang, '/questions'), label: t('navQuestions', lang) }}
         kicker={`${pick({ en: 'Question', es: 'Pregunta', pt: 'Pergunta' }, lang)} ${String(q.order).padStart(2, '0')}`}
         title={<span lang={q.lang}>{q.title}</span>}
         className="!pt-6 [&_h1]:max-w-[26ch]"
@@ -103,7 +104,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           </section>
 
           <div className="reading-sheet rise rise-2 mt-10">
-            <div className="prose" lang={q.lang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+            <div className="prose" lang={q.lang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
           </div>
 
           {q.standing.length > 0 && (
@@ -114,7 +115,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
               <ul className="claims mt-5">
                 {q.standing.map((s, k) => (
                   <li key={k}>
-                    <span dangerouslySetInnerHTML={{ __html: withBadges(`[${s.label}]`, lang) }} />
+                    <span dangerouslySetInnerHTML={{ __html: localizeLinks(lang, withBadges(`[${s.label}]`, lang)) }} />
                     <span className="claim block" lang={q.lang}>{s.claim}</span>
                   </li>
                 ))}
@@ -127,7 +128,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
               <h2 id="reading" className="margin-kicker flex items-center gap-2"><BookMarked size={13} aria-hidden="true" /> {t('furtherReading', lang)}</h2>
               <ul className="sources-list">
                 {q.reading.map((r, k) => (
-                  <li key={k} dangerouslySetInnerHTML={{ __html: inline.parseInline(r) as string }} />
+                  <li key={k} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, inline.parseInline(r) as string) }} />
                 ))}
               </ul>
             </section>
@@ -147,7 +148,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
                 <ul className="m-0 list-none p-0">
                   {q.related.map((r) => (
                     <li key={r.href} className="border-b border-[var(--rule)] last:border-b-0">
-                      <Link href={r.href} className="sans group flex min-h-11 items-start gap-2 py-2.5 text-small leading-snug text-[var(--ink)] hover:text-[var(--accent-ink)]">
+                      <Link href={lhref(lang, r.href)} className="sans group flex min-h-11 items-start gap-2 py-2.5 text-small leading-snug text-[var(--ink)] hover:text-[var(--accent-ink)]">
                         <ArrowRight size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                         <span>
                           {r.label}
@@ -161,13 +162,13 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
             )}
             <div className="space-y-6">
               {next && next.slug !== slug && (
-                <Link href={`/questions/${next.slug}`} className="group block text-[var(--ink)]">
+                <Link href={lhref(lang, `/questions/${next.slug}`)} className="group block text-[var(--ink)]">
                   <span className="margin-kicker block">{pick({ en: 'Next question', es: 'Siguiente pregunta', pt: 'Próxima pergunta' }, lang)}</span>
                   <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{next.title}</span>
                   <ArrowRight size={16} aria-hidden="true" className="mt-2 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
                 </Link>
               )}
-              <Link href="/talk" className="sans group flex min-h-11 items-center gap-3 border-t border-[var(--rule)] pt-5 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+              <Link href={lhref(lang, '/talk')} className="sans group flex min-h-11 items-center gap-3 border-t border-[var(--rule)] pt-5 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
                 <IconTile className="!h-9 !w-9"><MessageCircle size={16} /></IconTile>
                 {t('navTalk', lang)}
               </Link>

@@ -140,15 +140,15 @@ describe('Rhythm is built from what exists (F40)', () => {
 describe('someone who said yes can reach /follow (F170)', () => {
   it('from the offer’s Yes answer, the stage panel, the finish pages and the end of Session 13', () => {
     for (const f of ['src/components/offer-answers.tsx', 'src/components/stage-picker.tsx', 'src/components/finish-page.tsx', 'src/app/course/[n]/page.tsx']) {
-      expect(read(f), f).toMatch(/href=\{FOLLOW_HREF\}/);
+      expect(read(f), f).toMatch(/href=\{(lhref\(lang, )?FOLLOW_HREF\)?\}/);
     }
   });
   it('makes Rhythm the first way on from Session 13 and from the finished home', () => {
     const s13 = read('src/app/course/[n]/page.tsx');
     expect(s13.indexOf('href: RHYTHM_HREF')).toBeLessThan(s13.indexOf("href: '/study'"));
     const home = read('src/components/home/member-home.tsx');
-    expect(home.indexOf('href={RHYTHM_HREF}')).toBeGreaterThan(-1);
-    expect(home.indexOf('href={RHYTHM_HREF}')).toBeLessThan(home.indexOf('<Link href="/library" className="btn btn-ghost">'));
+    expect(home.indexOf('href={lhref(lang, RHYTHM_HREF)}')).toBeGreaterThan(-1);
+    expect(home.indexOf('href={lhref(lang, RHYTHM_HREF)}')).toBeLessThan(home.indexOf("<Link href={lhref(lang, '/library')} className=\"btn btn-ghost\">"));
   });
   it('puts the offer and After the yes in the footer and the palette, and links every offer through OFFER_HREF', () => {
     const footer = read('src/components/site-footer.tsx');

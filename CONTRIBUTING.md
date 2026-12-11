@@ -82,6 +82,13 @@ Interface strings always have all three languages: type them `UiText` / `UiCopy`
 `{ en, es }` literal in `src/` that is missing `pt` (or `es`). Only content read from `content/`
 uses the partial `Localized` type.
 
+Language lives in the address on public pages: English is bare (`/questions/x`), Spanish and
+Portuguese are `/es/...` and `/pt/...` (`src/lib/lang-url.ts`, rewritten in `src/proxy.ts`).
+Wrap every internal link in `lhref(lang, href)` (or `useLhref()` in a client component without a
+`lang` prop); it leaves private pages (/you, /account, /talk, /facilitate, /follow) unprefixed. A new
+public page goes in `isLocalizable()`; a content page passes `editions: editionsOf(...)` to `seo()`
+so hreflang lists only real translations.
+
 ## Adding a database change
 
 Append a migration to `src/lib/migrations.ts`. Never edit one that has shipped. Make every

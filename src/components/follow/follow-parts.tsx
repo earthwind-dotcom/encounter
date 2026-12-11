@@ -7,6 +7,7 @@ import type { Photo } from '@/lib/photos';
 import { pick, type Lang } from '@/lib/i18n';
 import { autosaveLabels } from '@/lib/autosave-copy';
 import { PIECE } from '@/lib/follow-copy';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * The opening spread of an "After the yes" page, like the first spread of a printed edition: the
@@ -37,7 +38,7 @@ export function FollowSpread({
         <p className="kicker flex flex-wrap items-center gap-2">
           {crumb && (
             <>
-              <Link href={crumb.href} className="kicker kicker-accent hover:text-[var(--ink)]">{crumb.label}</Link>
+              <Link href={lhref(lang, crumb.href)} className="kicker kicker-accent hover:text-[var(--ink)]">{crumb.label}</Link>
               <span aria-hidden="true" className="text-[var(--rule-strong)]">/</span>
             </>
           )}
@@ -89,7 +90,7 @@ export function FollowNotebook({
 export function FollowTalk({ lang, href }: { lang: Lang; href: string }) {
   return (
     <p className="sans flex flex-wrap items-center gap-x-4 gap-y-2 text-small leading-relaxed text-[var(--ink-soft)]">
-      <Link href={href} className="btn btn-ghost btn-sm"><MessageCircle size={14} aria-hidden="true" /> {pick(PIECE.talk, lang)}</Link>
+      <Link href={lhref(lang, href)} className="btn btn-ghost btn-sm"><MessageCircle size={14} aria-hidden="true" /> {pick(PIECE.talk, lang)}</Link>
       <span className="max-w-[46ch]">{pick(PIECE.talkNote, lang)}</span>
     </p>
   );

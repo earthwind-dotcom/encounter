@@ -85,7 +85,7 @@ describe('what readers see', () => {
     for (const lang of LANGS) {
       const html = renderToStaticMarkup(createElement(ReviewLedger, { reviews: [], lang }));
       expect(html).toContain(REVIEW_COPY.none[lang]);
-      expect(html).toContain('href="/about/reviewers"');
+      expect(html).toContain(lang === 'en' ? 'href="/about/reviewers"' : `href="/${lang}/about/reviewers"`);
       expect(html).toContain('data-reviewed="no"');
     }
   });

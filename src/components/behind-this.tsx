@@ -2,6 +2,7 @@ import { ScrollText } from 'lucide-react';
 import { PassageReader } from '@/components/lms/passage-reader';
 import { getPassage, parseRefs, refLabel } from '@/lib/bible';
 import { passageNote, pick, type Lang } from '@/lib/i18n';
+import { localizeLinks } from '@/lib/lang-url';
 
 const L = {
   kicker: { en: 'Behind this', es: 'Lo que hay detrás', pt: 'O que está por trás' },
@@ -29,7 +30,7 @@ export function BehindThis({ id, title, refs, html, lang, textLang, translated }
         <span className="text-[var(--faint)]">{pick(L.where, textLang)}</span>
       </p>
       <h3 className="behind-title" lang={textLang}>{title}</h3>
-      <div className="behind-body" lang={textLang} dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="behind-body" lang={textLang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, html) }} />
       <PassageReader
         inset
         headingLevel={4}

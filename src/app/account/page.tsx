@@ -15,6 +15,7 @@ import { DELETE_WORD } from '@/lib/delete-confirm';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { ArrowRight, Check, Download, KeyRound, LayoutDashboard, LogOut, ShieldCheck, SlidersHorizontal, Trash2, UserRound, Users } from 'lucide-react';
 import { PageHeader } from '@/components/ui';
+import { lhref } from '@/lib/lang-url';
 
 const COPY = {
   title: { en: 'Account settings', es: 'Ajustes de la cuenta', pt: 'Ajustes da conta' },
@@ -122,7 +123,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   return (
     <div className="shell max-w-5xl pb-10">
       <PageHeader kicker={t('account', lang)} title={c('title')} dek={c('dek')} />
-      <p className="sans mt-4"><Link href="/you" className="hit inline-flex items-center gap-1.5 text-small font-medium">{c('goHome')} <ArrowRight size={14} aria-hidden="true" /></Link></p>
+      <p className="sans mt-4"><Link href={lhref(lang, '/you')} className="hit inline-flex items-center gap-1.5 text-small font-medium">{c('goHome')} <ArrowRight size={14} aria-hidden="true" /></Link></p>
       {notice && <div className="mt-6 max-w-2xl"><GoogleNotice code={notice} lang={lang} /></div>}
 
       <div className="paper rise rise-1 mt-10 !rounded-surface px-6 sm:px-10 [&>section:first-child]:border-t-0">
@@ -146,7 +147,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                 <span className="block text-ui font-medium">{c('password')}</span>
                 <span className="block text-small text-[var(--ink-soft)]">{methods.hasPassword ? c('hasPassword') : c('noPassword')}</span>
               </span>
-              <Link href="/forgot" className="btn btn-ghost btn-sm">{methods.hasPassword ? c('changePassword') : c('setPassword')}</Link>
+              <Link href={lhref(lang, '/forgot')} className="btn btn-ghost btn-sm">{methods.hasPassword ? c('changePassword') : c('setPassword')}</Link>
             </li>
             {(googleEnabled() || methods.googleEmail) && (
               <li className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-[var(--rule)] px-4 py-3.5">
@@ -206,7 +207,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
 
         {canFacilitate(user) && (
           <Row id="facilitating" icon={<LayoutDashboard size={18} />} title={c('facilitating')} hint={c('facilitatingHint')}>
-            <Link href="/facilitate" className="btn btn-ghost"><LayoutDashboard size={15} aria-hidden="true" /> {t('desk', lang)}</Link>
+            <Link href={lhref(lang, '/facilitate')} className="btn btn-ghost"><LayoutDashboard size={15} aria-hidden="true" /> {t('desk', lang)}</Link>
           </Row>
         )}
 
@@ -215,7 +216,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </Row>
 
         <Row id="data" icon={<Download size={18} />} title={c('data')} hint={c('dataHint')}>
-          <a href="/api/notebook/export" download className="btn btn-ghost max-w-full !whitespace-normal text-left" data-export-notes=""><Download size={15} aria-hidden="true" /> {c('download')}</a>
+          <a href={lhref(lang, '/api/notebook/export')} download className="btn btn-ghost max-w-full !whitespace-normal text-left" data-export-notes=""><Download size={15} aria-hidden="true" /> {c('download')}</a>
           <p className="sans mt-3 max-w-[52ch] text-micro leading-relaxed text-[var(--faint)]">{c('downloadNote')}</p>
         </Row>
 
