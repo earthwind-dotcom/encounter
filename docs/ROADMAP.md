@@ -218,7 +218,10 @@ https://claude.ai/artifact/2YdGdRbLpZiEsP8Tj7s7LE; the ideas log is `docs/LPU-ID
    check-ins. From the formation, worship design and creative arts courses. *Shipped 2026-11-30, PR #22.*
 2. **Reading the Bible Well, part two: kinds of writing**: five lessons worked on the passages Irwin
    was graded on (Exodus 20, 2 Samuel 11, Luke 15, Jonah 2, Romans 6). From BIBL 230B and Romans.
-   *Shipped 2026-11-30, PR #24.*
+   *Shipped 2026-11-30, PR #24.* Each kind becomes a four-lesson mini-course walking observe,
+   investigate, interpret, reflect (Irwin, 2026-12-11): Parts 5 to 9, old lessons 15 to 19 kept as
+   each kind's Observe, new lessons numbered 20 and up. Law shipped first; story, parable, poetry
+   and letter follow one PR each.
 3. **Group-night kit** for facilitators: gather, word, table, sending; roles and timings; a leader's
    honesty briefing; a room-and-sound checklist; a lament night. From Worship Theology and Design,
    the internship and Worship Tech. *PR #25.*

@@ -209,7 +209,6 @@ describe('Reading the Bible Well in Spanish and Portuguese', () => {
         expect(l.translated, `${lang} ${l.n}`).toBe(l.n >= 15); // part two is translated; part one not yet
         expect([l.part, l.move, l.pos], `${lang} ${l.n}`).toEqual([e.part, e.move, e.pos]);
         expect(l.notebook.map((f) => f.id), `${lang} ${l.n}`).toEqual(e.notebook.map((f) => f.id));
-        if (l.n >= 15) expect(l.example, `${lang} ${l.n}`).not.toBe(e.example); // the worked passage's name, localized
       }
     }
   });
@@ -247,6 +246,18 @@ describe('course order and progress (kinds of writing as mini-courses)', () => {
   it('resumes a lesson that is open, and walks on from the last one when a visit points past the course', () => {
     expect(pickUp({ itemKey: 'study:21', step: null, updatedAt: '' }, new Set(), { course: 13, study: order })).toMatchObject({ mode: 'resume', href: '/study/21' });
     expect(pickUp({ itemKey: 'study:99', step: null, updatedAt: '' }, new Set(['study:1']), { course: 13, study: order })).toMatchObject({ mode: 'next', itemKey: 'study:2' });
+  });
+});
+
+describe('worked passages in every language', () => {
+  it('can open each lesson’s worked passage from its Spanish or Portuguese name', () => {
+    for (const lang of ['es', 'pt'] as const) {
+      for (const l of getLessons(lang)) {
+        const [r] = parseRefs(l.example);
+        expect(r, `${lang} ${l.n}: ${l.example}`).toBeTruthy();
+        expect(getPassage(r).length, `${lang} ${l.n}`).toBeGreaterThan(3);
+      }
+    }
   });
 });
 
