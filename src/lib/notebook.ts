@@ -68,9 +68,13 @@ export async function startStudy(db: Db, userId: number, passage: string): Promi
   return getStudy(db, userId, row.id);
 }
 
+/** A touch that always lands after the person's other studies, even within the same clock tick,
+ *  so "most recently touched" never ties (which made the current study flip back at random). */
+const TOUCH = `GREATEST(now(), (SELECT max(o.updated_at) FROM notebook_studies o WHERE o.user_id = notebook_studies.user_id) + interval '1 millisecond')`;
+
 /** Brings a study back to the front, so the lessons write into it. */
 export async function resumeStudy(db: Db, userId: number, studyId: number): Promise<boolean> {
-  const rows = await db.query('UPDATE notebook_studies SET updated_at = now() WHERE id = $1 AND user_id = $2 RETURNING id', [studyId, userId]);
+  const rows = await db.query(`UPDATE notebook_studies SET updated_at = ${TOUCH} WHERE id = $1 AND user_id = $2 RETURNING id`, [studyId, userId]);
   return rows.length > 0;
 }
 
@@ -115,7 +119,7 @@ export async function saveEntry(db: Db, userId: number, studyId: number, field: 
         [studyId, field, text],
       );
     }
-    await t.query('UPDATE notebook_studies SET updated_at = now() WHERE id = $1', [studyId]);
+    await t.query(`UPDATE notebook_studies SET updated_at = ${TOUCH} WHERE id = $1`, [studyId]);
   });
   return true;
 }
