@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect, useRef, useState } from 'react';
+import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Send } from 'lucide-react';
 import { suggestEditAction, type SuggestState } from '@/app/suggest-actions';
 import { pick, type Lang } from '@/lib/i18n';
@@ -33,6 +33,10 @@ function Form({ page, lang, reopened, onAgain }: { page: string; lang: Lang; reo
     if (state?.ok) done.current?.focus();
   }, [state, round]);
   const v = (k: string) => kept[k] ?? '';
+  // The error is tied to every field (aria-describedby), like the other forms (F185).
+  const id = useId();
+  const errId = `${id}-err`;
+  const describe = (...ids: string[]) => [...ids, state?.error ? errId : ''].filter(Boolean).join(' ') || undefined;
 
   if (state?.ok) {
     return (
@@ -56,20 +60,20 @@ function Form({ page, lang, reopened, onAgain }: { page: string; lang: Lang; reo
         <input type="hidden" name="page" value={page} />
         <label className="field">
           <span>{c('wrong')}</span>
-          <textarea className="input !min-h-24" name="wrong" required minLength={3} maxLength={LIMITS.wrong} defaultValue={v('wrong')} aria-describedby="suggest-wrong-hint" />
-          <small id="suggest-wrong-hint" className="suggest-edit-hint">{c('wrongHint')}</small>
+          <textarea className="input !min-h-24" name="wrong" required minLength={3} maxLength={LIMITS.wrong} defaultValue={v('wrong')} aria-describedby={describe(`${id}-wrong`)} />
+          <small id={`${id}-wrong`} className="suggest-edit-hint">{c('wrongHint')}</small>
         </label>
         <label className="field">
           <span>{c('suggested')}</span>
-          <textarea className="input !min-h-20" name="suggested" maxLength={LIMITS.suggested} defaultValue={v('suggested')} />
+          <textarea className="input !min-h-20" name="suggested" aria-describedby={describe()} maxLength={LIMITS.suggested} defaultValue={v('suggested')} />
         </label>
         <label className="field">
           <span>{c('source')}</span>
-          <input className="input" name="source" maxLength={LIMITS.source} defaultValue={v('source')} aria-describedby="suggest-source-hint" />
-          <small id="suggest-source-hint" className="suggest-edit-hint">{c('sourceHint')}</small>
+          <input className="input" name="source" maxLength={LIMITS.source} defaultValue={v('source')} aria-describedby={describe(`${id}-source`)} />
+          <small id={`${id}-source`} className="suggest-edit-hint">{c('sourceHint')}</small>
         </label>
         <p className="mb-4 text-micro text-[var(--faint)]">{c('privacy')}</p>
-        {state?.error && <p ref={alert} tabIndex={-1} className="error mb-4" role="alert">{state.error}</p>}
+        {state?.error && <p ref={alert} id={errId} tabIndex={-1} className="error mb-4" role="alert">{state.error}</p>}
         <button className="btn btn-sm min-h-11" disabled={pending}><Send size={14} aria-hidden="true" /> {pending ? c('sending') : c('send')}</button>
       </form>
     </details>

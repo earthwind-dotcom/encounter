@@ -29,9 +29,9 @@ beforeEach(() => throttle.reset());
 const good = { page: '/questions/hell', wrong: 'The second paragraph misquotes Mark 9:48.', suggested: 'Quote it as the BSB has it.', source: 'BSB, Mark 9:48', lang: 'es' };
 
 describe('migration 14', () => {
-  it('is id 14 (12 and 13 are reserved by open branches) and safe to run twice', async () => {
+  it('is id 14 (12 is reserved by an open branch, 13 is measures) and safe to run twice', async () => {
     expect(MIGRATIONS.at(-1)?.id).toBe(14);
-    expect(MIGRATIONS.some((m) => m.id === 12 || m.id === 13)).toBe(false);
+    expect(MIGRATIONS.some((m) => m.id === 12)).toBe(false);
     await migrate(db);
     await db.exec(MIGRATIONS.find((m) => m.id === 14)!.sql);
     const rows = await db.query<{ id: number }>('SELECT id FROM schema_migrations WHERE id = 14');
@@ -160,6 +160,11 @@ describe('pages', () => {
     for (const f of ['src/app/course/[n]/page.tsx', 'src/app/study/[n]/page.tsx', 'src/app/questions/[slug]/page.tsx', 'src/app/practices/[slug]/page.tsx', 'src/app/study/families/[slug]/page.tsx', 'src/components/legacy-article.tsx']) {
       expect(readFileSync(f, 'utf8'), f).toContain('<SuggestEdit page=');
     }
+  });
+  it('ties the error to every field, like the other forms', () => {
+    const form = readFileSync('src/components/suggest-edit-form.tsx', 'utf8');
+    expect(form).toMatch(/id=\{errId\}/);
+    expect(form.match(/aria-describedby=\{describe\(/g)?.length).toBe(3);
   });
   it('has English, Spanish and Portuguese for every string', () => {
     for (const rec of [SUGGEST, SUGGEST_KIND, SUGGEST_STATUS]) {

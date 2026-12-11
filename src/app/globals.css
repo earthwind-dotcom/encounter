@@ -1908,7 +1908,7 @@ html:has(.annotated) .dawn i { opacity: .38; }
 .suggest-edit-details .field span { font-size: var(--text-micro); }
 .suggest-edit-hint { display: block; margin-top: .35rem; font-size: var(--text-micro); color: var(--faint); }
 .suggest-edit-link {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer;
   color: var(--accent-ink); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px;
 }
 .suggest-edit-link:hover { text-decoration-color: currentColor; }
