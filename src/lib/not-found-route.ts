@@ -1,4 +1,5 @@
 import 'server-only';
+import { clientIpFrom } from './client-ip';
 import { contentPathStatus } from './known-paths';
 
 /**
@@ -22,8 +23,11 @@ export type MissingKind = 'page' | 'join';
 
 const JOIN = /^\/join\/([^/]+)$/;
 
-/** The address the join page throttles on, worked out the same way (src/app/join/[code]/page.tsx). */
-export const joinClientIp = (h: Headers) => h.get('x-forwarded-for')?.split(',')[0].trim() || h.get('x-real-ip') || 'local';
+/**
+ * The address the join page and /api/join-code throttle on: the same trusted-hop rule as the
+ * server actions (src/lib/client-ip.ts), so a made-up leftmost X-Forwarded-For can't dodge it.
+ */
+export const joinClientIp = (h: Headers) => clientIpFrom(h);
 
 /**
  * Where the proxy reaches the app: the server it runs in, by the port `next start` listens on (it

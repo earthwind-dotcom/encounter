@@ -120,11 +120,13 @@ async function signIn(page: Page, email: string, name: string, next: string) {
 
 const browser = await chromium.launch();
 try {
-  const leaderCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  // Each browser gets its own address (documentation range), so misses the other checks spent on
+  // the shared 'local' brake (they open /join/ABC234 at every width) can't block these joins.
+  const leaderCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: { 'x-forwarded-for': '198.51.100.21' } });
   const leader = await phone(leaderCtx);
   await signIn(leader, LEADER, 'Joan Leader-Surname', '/facilitate/groups');
 
-  const memberCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const memberCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, extraHTTPHeaders: { 'x-forwarded-for': '198.51.100.22' } });
   const member = await phone(memberCtx);
   await signIn(member, `actions-${Date.now().toString(36)}@example.test`, 'Ada Member', '/account');
 
