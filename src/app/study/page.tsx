@@ -15,16 +15,16 @@ import { JoinPanel, LockMark } from '@/components/member-gate';
 import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
 import { STUDY_COPY as C } from './copy';
+import { seo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return {
-    title: pick(C.course, lang),
-    description: pick(
+  const title = pick(C.course, lang);
+  const description = pick(
       { en: 'Fourteen lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: 'Catorce lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.', pt: 'Catorze lições para ler com cuidado qualquer passagem da Bíblia: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança.' },
       lang,
-    ),
-  };
+    );
+  return { title, description, ...seo('/study', lang, { title, description }) };
 }
 
 const MOVES: { part: StudyPart; icon: React.ReactNode; line: Record<'en' | 'es' | 'pt', string> }[] = [

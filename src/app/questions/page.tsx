@@ -10,13 +10,13 @@ import { EvidenceBar, EvidenceKey, IconTile, PageHeader } from '@/components/ui'
 import { FilterChips } from '@/components/filter-chips';
 import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
+import { seo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return {
-    title: pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang),
-    description: pick({ en: 'Honest, research-grounded answers to the questions that stop people from taking Jesus seriously.', es: 'Respuestas honestas y basadas en investigación a las preguntas que impiden tomar en serio a Jesús.', pt: 'Respostas honestas e baseadas em pesquisa às perguntas que impedem as pessoas de levar Jesus a sério.' }, lang),
-  };
+  const title = pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang);
+  const description = pick({ en: 'Honest, research-grounded answers to the questions that stop people from taking Jesus seriously.', es: 'Respuestas honestas y basadas en investigación a las preguntas que impiden tomar en serio a Jesús.', pt: 'Respostas honestas e baseadas em pesquisa às perguntas que impedem as pessoas de levar Jesus a sério.' }, lang);
+  return { title, description, ...seo('/questions', lang, { title, description }) };
 }
 
 const THEMES: Record<string, Record<Lang, string>> = {

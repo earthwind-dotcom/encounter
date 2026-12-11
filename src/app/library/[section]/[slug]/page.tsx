@@ -8,6 +8,8 @@ import { PageHeader } from '@/components/ui';
 import { JoinPanel } from '@/components/member-gate';
 import { LegacyArticle } from '@/components/legacy-article';
 import { noteVisit } from '@/lib/learner';
+import { seo } from '@/lib/seo';
+import { isGatedView } from '@/lib/seo-server';
 
 // Wonder (children's) is reachable but not listed, as on Marginalia, until its research pass is done.
 const SECTIONS = ['reflections', 'roots', 'provenance', 'wonder'] as const;
@@ -17,10 +19,20 @@ export function generateStaticParams() {
   return SECTIONS.flatMap((section) => lib[section].articles.map((a) => ({ section, slug: a.slug })));
 }
 
+// Only the pages that exist. These routes read the language cookie, so they render per request and
+// Next applies this only if they become static; the real 404 comes from notFound(), which runs
+// before anything streams now that the root loading.tsx is gone (tests/seo.test.ts).
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ section: string; slug: string }> }): Promise<Metadata> {
   const { section, slug } = await params;
+  const lang = await getLang();
   const a = getLibraryArticle(section, slug);
-  return a ? { title: a.title.en, description: a.text.slice(0, 160), openGraph: { siteName: 'Encounter', type: 'article', title: a.title.en } } : {};
+  if (!a) return {};
+  const path = `/library/${section}/${slug}`;
+  const title = pick(a.title, lang);
+  const description = a.text.slice(0, 160);
+  return { title, description, ...seo(path, lang, { title, description, type: 'article', gated: await isGatedView(path) }) };
 }
 
 export default async function LibraryArticlePage({ params }: { params: Promise<{ section: string; slug: string }> }) {

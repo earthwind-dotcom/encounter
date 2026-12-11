@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Compass, HelpCircle, Library, MessageCircle, Sparkles } from 'lucide-react';
 import { getLang } from '@/lib/lang';
@@ -14,6 +15,14 @@ import { FreeAccountTag } from '@/components/member-gate';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { MemberHome } from '@/components/home/member-home';
+import { HOME_TITLE, SITE_DESCRIPTION, seo } from '@/lib/seo';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  const title = HOME_TITLE[lang];
+  const description = SITE_DESCRIPTION[lang];
+  return { title: { absolute: title }, description, ...seo('/', lang, { title, description }) };
+}
 
 const copy = {
   heroTitle: {

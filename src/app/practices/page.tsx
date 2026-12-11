@@ -6,10 +6,13 @@ import { pick } from '@/lib/i18n';
 import { getPractices, PRACTICE_KINDS } from '@/lib/practices';
 import { PageHeader } from '@/components/ui';
 import { P } from './copy';
+import { seo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: pick(P.name, lang), description: pick(P.dek, lang) };
+  const title = pick(P.name, lang);
+  const description = pick(P.dek, lang);
+  return { title, description, ...seo('/practices', lang, { title, description }) };
 }
 
 export default async function PracticesPage() {

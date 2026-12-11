@@ -7,13 +7,13 @@ import { getLibrary, LIBRARY_SECTIONS, libraryAudience, type LibraryKey } from '
 import { pick, t } from '@/lib/i18n';
 import { ArrowRight, Feather, ScrollText, Sprout } from 'lucide-react';
 import { IconTile, PageHeader } from '@/components/ui';
+import { seo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return {
-    title: pick({ en: 'Library', es: 'Biblioteca', pt: 'Biblioteca' }, lang),
-    description: pick({ en: 'Sermons with their research shown, word studies, and studies of where the biblical texts came from.', es: 'Sermones con su investigación a la vista, estudios de palabras y estudios de dónde vienen los textos bíblicos.', pt: 'Sermões com a pesquisa à mostra, estudos de palavras e estudos de onde vieram os textos bíblicos.' }, lang),
-  };
+  const title = pick({ en: 'Library', es: 'Biblioteca', pt: 'Biblioteca' }, lang);
+  const description = pick({ en: 'Sermons with their research shown, word studies, and studies of where the biblical texts came from.', es: 'Sermones con su investigación a la vista, estudios de palabras y estudios de dónde vienen los textos bíblicos.', pt: 'Sermões com a pesquisa à mostra, estudos de palavras e estudos de onde vieram os textos bíblicos.' }, lang);
+  return { title, description, ...seo('/library', lang, { title, description }) };
 }
 
 export default async function LibraryPage() {

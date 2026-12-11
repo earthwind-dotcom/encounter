@@ -13,15 +13,15 @@ import { courseModules, sessionKey } from '@/lib/course-outline';
 import { canOpen, withLocks } from '@/lib/access';
 import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
+import { seo } from '@/lib/seo';
 
 const SESSION = { en: 'Session', es: 'Sesión', pt: 'Sessão' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return {
-    title: pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang),
-    description: pick({ en: 'Thirteen sessions from first curiosity to following Jesus: the sources, the person, the claim, and the life.', es: 'Trece sesiones, de la primera curiosidad a seguir a Jesús: las fuentes, la persona, la afirmación y la vida.', pt: 'Treze sessões, da primeira curiosidade a seguir Jesus: as fontes, a pessoa, a afirmação e a vida.' }, lang),
-  };
+  const title = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
+  const description = pick({ en: 'Thirteen sessions from first curiosity to following Jesus: the sources, the person, the claim, and the life.', es: 'Trece sesiones, de la primera curiosidad a seguir a Jesús: las fuentes, la persona, la afirmación y la vida.', pt: 'Treze sessões, da primeira curiosidade a seguir Jesus: as fontes, a pessoa, a afirmação e a vida.' }, lang);
+  return { title, description, ...seo('/course', lang, { title, description }) };
 }
 
 const STATUS: Record<string, Record<Lang, string>> = {

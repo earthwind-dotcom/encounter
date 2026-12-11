@@ -47,6 +47,10 @@ peer-reviewed work carry the weight. Popular books are read and recommended, but
 load-bearing. Where a claim rests on one scholar's reconstruction rather than a field consensus,
 that's said out loud.
 
+## Open and free
+
+All of the content here is open and free, and the free account is an invitation, not a paywall.
+
 ## Corrections
 
 If something here is wrong, it should be fixed, not defended. A site that labels its own

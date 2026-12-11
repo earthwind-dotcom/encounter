@@ -29,6 +29,8 @@ import { practiceDays } from '@/lib/practice';
 import { hasStage } from '@/lib/learner';
 import { StageAsk } from '@/components/stage-ask';
 import { Marked } from 'marked';
+import { seo } from '@/lib/seo';
+import { isGatedView } from '@/lib/seo-server';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
 const inline = new Marked();
@@ -76,10 +78,18 @@ export function generateStaticParams() {
   return getSessions().map((s) => ({ n: String(s.n) }));
 }
 
+// Only the pages that exist. These routes read the language cookie, so they render per request and
+// Next applies this only if they become static; the real 404 comes from notFound(), which runs
+// before anything streams now that the root loading.tsx is gone (tests/seo.test.ts).
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ n: string }> }): Promise<Metadata> {
   const lang = await getLang();
   const s = getSession(Number((await params).n), lang);
-  return s ? { title: `${pick(SESSION, lang)} ${s.n}: ${s.title}`, description: s.question } : {};
+  if (!s) return {};
+  const path = `/course/${s.n}`;
+  const title = `${pick(SESSION, lang)} ${s.n}: ${s.title}`;
+  return { title, description: s.question, ...seo(path, lang, { title, description: s.question, type: 'article', gated: await isGatedView(path) }) };
 }
 
 export default async function SessionPage({ params }: { params: Promise<{ n: string }> }) {

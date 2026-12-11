@@ -15,6 +15,7 @@ import { LearnerTools } from '@/components/learner-tools';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { canOpen } from '@/lib/access';
 import { Marked } from 'marked';
+import { seo } from '@/lib/seo';
 
 const inline = new Marked();
 
@@ -22,9 +23,16 @@ export function generateStaticParams() {
   return getQuestions('en').map((q) => ({ slug: q.slug }));
 }
 
+// Only the pages that exist. These routes read the language cookie, so they render per request and
+// Next applies this only if they become static; the real 404 comes from notFound(), which runs
+// before anything streams now that the root loading.tsx is gone (tests/seo.test.ts).
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const q = getQuestion((await params).slug);
-  return q ? { title: q.title, description: q.short, openGraph: { siteName: 'Encounter', title: q.title, description: q.short, type: 'article' } } : {};
+  const { slug } = await params;
+  const lang = await getLang();
+  const q = getQuestion(slug, lang);
+  return q ? { title: q.title, description: q.short, ...seo(`/questions/${slug}`, lang, { title: q.title, description: q.short, type: 'article' }) } : {};
 }
 
 export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {

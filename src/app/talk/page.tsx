@@ -8,13 +8,13 @@ import Image from 'next/image';
 import { Hand, MailX } from 'lucide-react';
 import { AUTHOR } from '@/components/author-note';
 import { IconTile, PageHeader } from '@/components/ui';
+import { seo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return {
-    title: pick({ en: 'Talk to someone', es: 'Habla con alguien', pt: 'Fale com alguém' }, lang),
-    description: pick({ en: 'Ask a question, talk something through, or say you want to follow Jesus. A real person reads every message.', es: 'Haz una pregunta, platica algo a fondo o di que quieres seguir a Jesús. Una persona real lee cada mensaje.', pt: 'Faça uma pergunta, converse sobre algo ou diga que quer seguir Jesus. Uma pessoa real lê cada mensagem.' }, lang),
-  };
+  const title = pick({ en: 'Talk to someone', es: 'Habla con alguien', pt: 'Fale com alguém' }, lang);
+  const description = pick({ en: 'Ask a question, talk something through, or say you want to follow Jesus. A real person reads every message.', es: 'Haz una pregunta, platica algo a fondo o di que quieres seguir a Jesús. Una persona real lee cada mensaje.', pt: 'Faça uma pergunta, converse sobre algo ou diga que quer seguir Jesus. Uma pessoa real lê cada mensagem.' }, lang);
+  return { title, description, ...seo('/talk', lang, { title, description }) };
 }
 
 export default async function Talk() {

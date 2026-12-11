@@ -47,6 +47,11 @@ trabajo revisado por pares cargan el peso. Los libros de divulgación se leen y 
 pero no son vigas de carga. Donde una afirmación descansa en la reconstrucción de un solo
 especialista y no en un consenso del campo, se dice en voz alta.
 
+## Abierto y gratuito
+
+Todo el contenido de este sitio es abierto y gratuito, y la cuenta gratuita es una invitación, no
+un muro de pago.
+
 ## Correcciones
 
 Si algo aquí está mal, hay que corregirlo, no defenderlo. Un sitio que etiqueta su propia

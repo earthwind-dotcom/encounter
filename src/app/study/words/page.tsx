@@ -15,7 +15,10 @@ import { WordReader } from '@/components/word-study/word-reader';
 import { STUDY_COPY as C } from '../copy';
 import { readerLabels, readerPassage } from '../word-reader-data';
 
-export const metadata: Metadata = { title: 'Word study · Reading the Bible Well', robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return { title: `${pick(W.kicker, lang)} · ${pick(C.course, lang)}`, robots: { index: false, follow: true } };
+}
 
 const W = {
   kicker: { en: 'Word study', es: 'Estudio de palabras', pt: 'Estudo de palavras' },

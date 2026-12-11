@@ -8,6 +8,7 @@ import { getLibrary, isLibraryKey, LIBRARY_SECTIONS, libraryAudience, libraryExc
 import { pick, t } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
+import { seo } from '@/lib/seo';
 
 const SECTIONS = ['reflections', 'roots', 'provenance', 'wonder'] as const;
 
@@ -15,11 +16,18 @@ export function generateStaticParams() {
   return SECTIONS.map((section) => ({ section }));
 }
 
+// Only the pages that exist. These routes read the language cookie, so they render per request and
+// Next applies this only if they become static; the real 404 comes from notFound(), which runs
+// before anything streams now that the root loading.tsx is gone (tests/seo.test.ts).
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
   const { section } = await params;
   const lang = await getLang();
-  if (!isLibraryKey(section)) return { title: 'Wonder' };
-  return { title: `${LIBRARY_SECTIONS[section].name} · ${t('navLibrary', lang)}`, description: pick(LIBRARY_SECTIONS[section].blurb, lang) };
+  if (!isLibraryKey(section)) return {};
+  const title = `${LIBRARY_SECTIONS[section].name} · ${t('navLibrary', lang)}`;
+  const description = pick(LIBRARY_SECTIONS[section].blurb, lang);
+  return { title, description, ...seo(`/library/${section}`, lang, { title, description }) };
 }
 
 /** A section's contents: open to anyone, with each article marked when it needs a free account. */
