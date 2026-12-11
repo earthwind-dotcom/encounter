@@ -17,7 +17,8 @@
     "bible:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-word-study.mts",
     "check:layout": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-layout.mts",
     "check:autosave": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-autosave.mts",
-    "check:stage": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-stage-panel.mts"
+    "check:stage": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-stage-panel.mts",
+    "e2e:home": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-learner-home.mts"
   },
   "engines": {
     "node": "22.x"

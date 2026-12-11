@@ -1,0 +1,106 @@
+/**
+ * The numbers behind the member home: progress rings, the journey map's node states, and the
+ * "this week" strip's dates. Pure functions over the completion set and plain dates, so they can be
+ * tested without a database. Progress counts finished sessions and lessons only, never anything
+ * about faith (ROADMAP P3).
+ */
+
+export interface Ring {
+  done: number;
+  total: number;
+  /** 0 to 1, for the ring's arc. */
+  fraction: number;
+  /** Whole percent, for text. */
+  percent: number;
+}
+
+const ring = (done: number, total: number): Ring => {
+  const d = Math.max(0, Math.min(done, total));
+  const fraction = total > 0 ? d / total : 0;
+  return { done: d, total, fraction, percent: Math.round(fraction * 100) };
+};
+
+/**
+ * Both tracks' progress. Only keys for items that exist count (a stale `course:99` doesn't), and
+ * only the two lesson tracks (practices and questions marked done don't inflate the rings).
+ */
+export function homeProgress(done: Iterable<string>, totals: { course: number; study: number }): { course: Ring; study: Ring } {
+  const count = (track: 'course' | 'study') => {
+    let n = 0;
+    for (const k of done) {
+      const m = k.match(/^(course|study):(\d+)$/);
+      if (m && m[1] === track && Number(m[2]) >= 1 && Number(m[2]) <= totals[track]) n++;
+    }
+    return n;
+  };
+  return { course: ring(count('course'), totals.course), study: ring(count('study'), totals.study) };
+}
+
+export type NodeState = 'done' | 'here' | 'ahead';
+
+/**
+ * Each session's state on the journey map. "Here" is the session the Continue card points at when
+ * it points into the course; otherwise the first one not done. Done wins over here.
+ */
+export function journeyStates(sessions: number[], done: Set<string>, current: number | null): Record<number, NodeState> {
+  const firstOpen = sessions.find((n) => !done.has(`course:${n}`)) ?? null;
+  const here = current !== null && !done.has(`course:${current}`) ? current : firstOpen;
+  return Object.fromEntries(sessions.map((n) => [n, done.has(`course:${n}`) ? 'done' : n === here ? 'here' : 'ahead'])) as Record<number, NodeState>;
+}
+
+/** Date-only arithmetic on YYYY-MM-DD strings, in UTC so the server's zone never shifts a day. */
+export const addDays = (day: string, by: number) => {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + by);
+  return d.toISOString().slice(0, 10);
+};
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+
+/**
+ * A group meets weekly on the weekday it started (cohorts.starts_on). The next meeting on or after
+ * today, or null when the group has no start date or has run past its thirteen weeks.
+ */
+export function nextGroupNight(startsOn: string | null | undefined, today: string, weeks = 13): string | null {
+  if (!startsOn || !/^\d{4}-\d{2}-\d{2}/.test(startsOn)) return null;
+  const start = startsOn.slice(0, 10);
+  if (start >= today) return start;
+  const k = Math.ceil(daysBetween(start, today) / 7);
+  return k >= weeks ? null : addDays(start, k * 7);
+}
+
+/**
+ * The day the "come back on" line names: the group's next night when there is one, else a week
+ * after they last finished a session. Null when that day has already come (the next session is
+ * simply ready), so the page never nags about a date in the past.
+ */
+export function comeBackOn(lastFinished: string | null, groupNight: string | null, today: string): string | null {
+  if (groupNight) return groupNight;
+  if (!lastFinished) return null;
+  const day = addDays(lastFinished.slice(0, 10), 7);
+  return day > today ? day : null;
+}
+
+export type StepState = 'done' | 'here' | 'todo';
+export interface StepRow {
+  id: string;
+  text: string;
+  /** Position in the whole session, from 0. */
+  index: number;
+  state: StepState;
+}
+
+/**
+ * The Continue card's "In this session" list: at most `max` steps, a window that keeps the step
+ * they were on in view (one step of context before it). Steps before theirs are ticked; with no
+ * recorded step (or one that no longer matches) nothing is ticked and the list starts at step one.
+ */
+export function stepWindow(steps: { id: string; text: string }[], at: { id: string; index: number } | null, max = 5): { rows: StepRow[]; total: number } {
+  const byId = at ? steps.findIndex((s) => s.id === at.id) : -1;
+  const cur = byId >= 0 ? byId : at && at.index < steps.length ? at.index : -1;
+  const start = cur < 0 ? 0 : Math.max(0, Math.min(cur - 1, steps.length - max));
+  const rows = steps.slice(start, start + max).map((s, i) => {
+    const index = start + i;
+    return { id: s.id, text: s.text, index, state: (cur < 0 ? 'todo' : index < cur ? 'done' : index === cur ? 'here' : 'todo') as StepState };
+  });
+  return { rows, total: steps.length };
+}
