@@ -242,7 +242,7 @@ export default async function Home() {
               {pick({ en: 'Five labels. Every claim.', es: 'Cinco etiquetas. Cada afirmación.', pt: 'Cinco rótulos. Cada afirmação.' }, lang)}
             </h2>
             <p className="mt-4 text-body leading-relaxed text-[var(--ink-soft)]">{c('honestBody')}</p>
-            <Link href="/about/method" className="sans mt-6 inline-flex items-center gap-1.5 text-small font-medium">
+            <Link href="/about/method" className="hit sans mt-6 inline-flex items-center gap-1.5 text-small font-medium">
               {pick({ en: 'How the work is done', es: 'Cómo se hace el trabajo', pt: 'Como o trabalho é feito' }, lang)} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>

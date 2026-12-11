@@ -190,7 +190,7 @@ export default async function StudyPage() {
                 lang,
               )}
             </p>
-            <Link href="/course" className="sans mt-3 inline-block text-small font-medium">{pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)} →</Link>
+            <Link href="/course" className="hit sans mt-3 inline-block text-small font-medium">{pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)} →</Link>
           </section>
           <section className="paper p-5" aria-labelledby="src-h">
             <h2 id="src-h" className="kicker flex items-center gap-2"><GraduationCap size={13} /> {pick({ en: 'Where the method comes from', es: 'De dónde viene el método', pt: 'De onde vem o método' }, lang)}</h2>

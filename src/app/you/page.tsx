@@ -390,7 +390,7 @@ export default async function YouPage() {
           ) : (
             <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('hqEmpty')}</p>
           )}
-          <Link href="/questions" className="sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('hqBrowse')} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href="/questions" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('hqBrowse')} <ArrowRight size={14} aria-hidden="true" /></Link>
         </section>
 
         <section className="paper flex flex-col p-5 sm:p-6" aria-labelledby="you-pr-h">
@@ -413,7 +413,7 @@ export default async function YouPage() {
           ) : (
             <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('practiceEmpty')}</p>
           )}
-          <Link href="/practices" className="sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('practiceBrowse')} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href="/practices" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('practiceBrowse')} <ArrowRight size={14} aria-hidden="true" /></Link>
         </section>
 
         <section className="paper flex flex-col p-5 sm:p-6" aria-labelledby="you-group-h">
@@ -423,13 +423,13 @@ export default async function YouPage() {
               <h2 id="you-group-h" className="mt-1.5 text-title font-medium leading-tight">{group.name}</h2>
               {group.facilitator_name && <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('with')} {group.facilitator_name}</p>}
               <p className="sans mt-3 flex gap-2 text-micro leading-relaxed text-[var(--ink-soft)]"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" /> {c('groupSees')}</p>
-              <Link href="/account#group" className="sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupManage')} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href="/account#group" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupManage')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </>
           ) : (
             <>
               <h2 id="you-group-h" className="sr-only">{c('group')}</h2>
               <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('groupNone')}</p>
-              <Link href="/account#group" className="sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupJoin')} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href="/account#group" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupJoin')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </>
           )}
         </section>
@@ -495,7 +495,7 @@ export default async function YouPage() {
                   <li key={k} className="flex gap-2.5"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" /> {c(k)}</li>
                 ))}
               </ul>
-              <Link href="/privacy" className="sans mt-4 inline-flex items-center gap-1.5 text-small font-medium">{c('privacyLink')} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href="/privacy" className="hit sans mt-4 inline-flex items-center gap-1.5 text-small font-medium">{c('privacyLink')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </div>
             <div className="paper p-5 sm:p-6" id="device">
               <p className="text-ui font-medium">{c('signOutTitle')}</p>

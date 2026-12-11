@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { CheckCircle2, Send } from 'lucide-react';
-import { useActionState, useEffect, useRef, useState } from 'react';
+import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { requestConversation, requestPasswordReset, signIn, signUp, type FormState } from '@/app/actions';
 import type { Lang } from '@/lib/i18n';
@@ -83,18 +83,22 @@ function useKeptForm(serverAction: Action) {
     if (state?.error) alert.current?.focus();
   }, [state, round]);
   const v = (name: string, fallback = '') => kept[name] ?? fallback;
-  const error = state?.error ? <p ref={alert} tabIndex={-1} className="error" role="alert">{state.error}</p> : null;
-  return { state, action, pending, v, round, error, checked: (name: string) => kept[name] === 'on' };
+  // The error is tied to every field (aria-describedby), so moving back to a field after a failed
+  // submit still says what went wrong (F185, without changing how the form behaves).
+  const errId = useId();
+  const describe = state?.error ? errId : undefined;
+  const error = state?.error ? <p ref={alert} id={errId} tabIndex={-1} className="error" role="alert">{state.error}</p> : null;
+  return { state, action, pending, v, round, error, describe, checked: (name: string) => kept[name] === 'on' };
 }
 
 export function SignInForm({ next, lang }: { next: string; lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
-  const { action, pending, v, round, error } = useKeptForm(signIn);
+  const { action, pending, v, round, error, describe } = useKeptForm(signIn);
   return (
     <form action={action} className="mt-8 lg:mt-0" key={round}>
       <input type="hidden" name="next" value={next} />
-      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
-      <label className="field"><span>{c('password')}</span><input className="input" name="password" type="password" autoComplete="current-password" required /></label>
+      <label className="field"><span>{c('email')}</span><input aria-describedby={describe} className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
+      <label className="field"><span>{c('password')}</span><input aria-describedby={describe} className="input" name="password" type="password" autoComplete="current-password" required /></label>
       {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('signingIn') : c('signIn')}</button>
       <p className="sans mt-6 text-small text-[var(--ink-soft)]">
@@ -109,7 +113,7 @@ export function SignInForm({ next, lang }: { next: string; lang: Lang }) {
 
 export function ForgotForm({ lang }: { lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
-  const { state, action, pending, v, round, error } = useKeptForm(requestPasswordReset);
+  const { state, action, pending, v, round, error, describe } = useKeptForm(requestPasswordReset);
   if (state?.ok) {
     return (
       <div className="mt-8 lg:mt-0" role="status">
@@ -122,7 +126,7 @@ export function ForgotForm({ lang }: { lang: Lang }) {
   }
   return (
     <form action={action} className="mt-8 lg:mt-0" key={round}>
-      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
+      <label className="field"><span>{c('email')}</span><input aria-describedby={describe} className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
       {error}
       <button className="btn mt-2 w-full" disabled={pending}>{pending ? c('sending') : c('sendLink')}</button>
       <p className="sans mt-6 text-small text-[var(--ink-soft)]"><Link href="/signin">{c('backToSignIn')}</Link></p>
@@ -132,14 +136,14 @@ export function ForgotForm({ lang }: { lang: Lang }) {
 
 export function SignUpForm({ next, lang }: { next: string; lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
-  const { action, pending, v, round, error, checked } = useKeptForm(signUp);
+  const { action, pending, v, round, error, describe, checked } = useKeptForm(signUp);
   return (
     <form action={action} className="mt-8 lg:mt-0" key={round}>
       <input type="hidden" name="next" value={next} />
-      <label className="field"><span>{c('callYou')}</span><input className="input" name="name" autoComplete="given-name" required maxLength={80} defaultValue={v('name')} /></label>
-      <label className="field"><span>{c('email')}</span><input className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
-      <label className="field"><span>{c('pw10')}</span><input className="input" name="password" type="password" autoComplete="new-password" minLength={10} required /></label>
-      <label className="sans mb-5 flex gap-3 text-small leading-snug text-[var(--ink-soft)]">
+      <label className="field"><span>{c('callYou')}</span><input aria-describedby={describe} className="input" name="name" autoComplete="given-name" required maxLength={80} defaultValue={v('name')} /></label>
+      <label className="field"><span>{c('email')}</span><input aria-describedby={describe} className="input" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></label>
+      <label className="field"><span>{c('pw10')}</span><input aria-describedby={describe} className="input" name="password" type="password" autoComplete="new-password" minLength={10} required /></label>
+      <label className="sans mb-5 flex min-h-11 gap-3 text-small leading-snug text-[var(--ink-soft)]">
         <input type="checkbox" name="consent" required className="mt-1" defaultChecked={checked('consent')} />
         <span>
           {c('agreeData')} <Link href="/privacy">{c('privacyNotice')}</Link>. {c('notesPrivate')}
@@ -156,7 +160,7 @@ export function SignUpForm({ next, lang }: { next: string; lang: Lang }) {
 
 export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defaultName?: string; defaultContact?: string; lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
-  const { state, action, pending, v, round, error, checked } = useKeptForm(requestConversation);
+  const { state, action, pending, v, round, error, describe, checked } = useKeptForm(requestConversation);
   // /talk?topic=follow (the stage panel's opt-in button) preselects that topic; anything unknown is ignored.
   const asked = useSearchParams().get('topic') ?? '';
   const preset = TOPICS.some(([k]) => k === asked) ? asked : '';
@@ -171,19 +175,19 @@ export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defa
   }
   return (
     <form action={action} key={round}>
-      <label className="field"><span>{c('yourName')}</span><input className="input" name="name" defaultValue={v('name', defaultName)} required maxLength={80} /></label>
-      <label className="field"><span>{c('contact')}</span><input className="input" name="contact" defaultValue={v('contact', defaultContact)} required maxLength={160} /></label>
+      <label className="field"><span>{c('yourName')}</span><input aria-describedby={describe} className="input" name="name" defaultValue={v('name', defaultName)} required maxLength={80} /></label>
+      <label className="field"><span>{c('contact')}</span><input aria-describedby={describe} className="input" name="contact" defaultValue={v('contact', defaultContact)} required maxLength={160} /></label>
       <label className="field">
         <span>{c('about')}</span>
-        <select className="input" name="topic" defaultValue={v('topic', preset)}>
+        <select aria-describedby={describe} className="input" name="topic" defaultValue={v('topic', preset)}>
           {TOPICS.map(([v, l]) => (
             <option key={v} value={v}>{l[lang]}</option>
           ))}
         </select>
       </label>
-      <label className="field"><span>{c('message')}</span><textarea className="input" name="message" required maxLength={5000} defaultValue={v('message')} /></label>
+      <label className="field"><span>{c('message')}</span><textarea aria-describedby={describe} className="input" name="message" required maxLength={5000} defaultValue={v('message')} /></label>
       <label className="hidden" aria-hidden="true">{c('leaveEmpty')}<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      <label className="sans mb-5 flex gap-3 text-small leading-snug text-[var(--ink-soft)]">
+      <label className="sans mb-5 flex min-h-11 gap-3 text-small leading-snug text-[var(--ink-soft)]">
         <input type="checkbox" name="consent" required className="mt-1" defaultChecked={checked('consent')} />
         <span>{c('agreeMsg')} <Link href="/privacy">{c('privacyNotice')}</Link>.</span>
       </label>

@@ -122,7 +122,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   return (
     <div className="shell max-w-5xl pb-10">
       <PageHeader kicker={t('account', lang)} title={c('title')} dek={c('dek')} />
-      <p className="sans mt-4"><Link href="/you" className="inline-flex items-center gap-1.5 text-small font-medium">{c('goHome')} <ArrowRight size={14} aria-hidden="true" /></Link></p>
+      <p className="sans mt-4"><Link href="/you" className="hit inline-flex items-center gap-1.5 text-small font-medium">{c('goHome')} <ArrowRight size={14} aria-hidden="true" /></Link></p>
       {notice && <div className="mt-6 max-w-2xl"><GoogleNotice code={notice} lang={lang} /></div>}
 
       <div className="paper rise rise-1 mt-10 !rounded-surface px-6 sm:px-10 [&>section:first-child]:border-t-0">
@@ -221,7 +221,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
 
         <Row id="delete" icon={<Trash2 size={18} />} title={c('danger')} hint={c('dangerHint')}>
           <details className="sans text-small" open={params.delete === 'confirm' || params.delete === 'open' || undefined}>
-            <summary className="inline-flex cursor-pointer list-none rounded-full border border-[var(--rule-strong)] px-4 py-2 font-medium text-[var(--danger)] hover:bg-[var(--glass-inner-hover)] [&::-webkit-details-marker]:hidden">{c('deleteMine')}</summary>
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-full border border-[var(--rule-strong)] px-4 py-2 font-medium text-[var(--danger)] hover:bg-[var(--glass-inner-hover)] [&::-webkit-details-marker]:hidden">{c('deleteMine')}</summary>
             <form action={deleteAccount} data-clears-drafts className="well mt-3 max-w-md p-5">
               <p className="mb-4 text-[var(--ink-soft)]">{c('deleteWarn')}</p>
               <label className="field">

@@ -101,7 +101,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
           <h2 className="text-title font-medium">{pick(C.pickFirst, lang)}</h2>
           <p className="mb-6 mt-2 max-w-[62ch] leading-relaxed text-[var(--ink-soft)]">{pick(C.pickWhy, lang)}</p>
           {picker}
-          <p className="mt-6"><Link href="/study/1" className="sans inline-flex items-center gap-1.5 text-small font-medium">{pick(N.begin, lang)} <ArrowRight size={14} /></Link></p>
+          <p className="mt-6"><Link href="/study/1" className="hit sans inline-flex items-center gap-1.5 text-small font-medium">{pick(N.begin, lang)} <ArrowRight size={14} /></Link></p>
         </section>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">

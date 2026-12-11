@@ -96,12 +96,12 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
           <section className="paper p-5">
             <p className="kicker">{pick(W.method, lang)}</p>
             <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.methodBody, lang)}</p>
-            <Link href="/study/8" className="sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
+            <Link href="/study/8" className="hit sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
           </section>
           <section className="paper p-5">
             <p className="kicker">{pick(W.families, lang)}</p>
             <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.familiesBody, lang)}</p>
-            <Link href="/study/families" className="sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.familiesLink, lang)} <ArrowRight size={14} /></Link>
+            <Link href="/study/families" className="hit sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.familiesLink, lang)} <ArrowRight size={14} /></Link>
           </section>
           {study && (
             <Link href="/study/notebook" className="paper lift flex items-center gap-3 rounded-surface p-4 text-[var(--ink)]">

@@ -17,6 +17,8 @@ export interface ConfidenceCheckLabels {
   why: string;
   again: string;
   labelsHelp: string;
+  /** Hidden before each label for screen readers: "Confidence: " (F177). */
+  confPrefix: string;
   /** The five labels' names and one-line meanings, in the reader's language. */
   names: Record<CheckLabelKey, string>;
   meanings: Record<CheckLabelKey, string>;
@@ -78,12 +80,12 @@ export function ConfidenceCheck({
                         <>
                           <Check size={14} strokeWidth={3} aria-hidden="true" className="text-[var(--ok)]" />
                           <span className="font-medium text-[var(--ink)]">{labels.same}</span>
-                          <span className="conf" data-conf={c.label}>{labels.names[c.label]}</span>
+                          <span className="conf" data-conf={c.label}><span className="sr-only">{labels.confPrefix}</span>{labels.names[c.label]}<span className="sr-only">. </span></span>
                         </>
                       ) : (
                         <>
                           <span className="text-[var(--ink-soft)]">{labels.differs.replace('{label}', labels.names[g])}</span>
-                          <span className="conf" data-conf={c.label}>{labels.names[c.label]}</span>
+                          <span className="conf" data-conf={c.label}><span className="sr-only">{labels.confPrefix}</span>{labels.names[c.label]}<span className="sr-only">. </span></span>
                         </>
                       )}
                     </p>
@@ -107,7 +109,7 @@ export function ConfidenceCheck({
           <dl className="check-defs">
             {ORDER.map((k) => (
               <div key={k}>
-                <dt><span className="conf" data-conf={k}>{labels.names[k]}</span></dt>
+                <dt><span className="conf" data-conf={k}><span className="sr-only">{labels.confPrefix}</span>{labels.names[k]}<span className="sr-only">. </span></span></dt>
                 <dd>{labels.meanings[k]}</dd>
               </div>
             ))}

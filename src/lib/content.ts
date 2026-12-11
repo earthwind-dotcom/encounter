@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { cache } from 'react';
 import { Marked } from 'marked';
-import { CONFIDENCE, isConfidence, type Lang } from './i18n';
+import { CONFIDENCE, confInnerHtml, isConfidence, type Lang } from './i18n';
 import { annotateStanding } from './annotate';
 import { expandDirectives } from './lesson-blocks';
 import { smartQuotes, smartQuotesHtml } from './typography';
@@ -35,7 +35,7 @@ export function withBadges(md: string, lang: Lang = 'en'): string {
     const key = raw.toLowerCase() === 'my read' ? 'our read' : raw.toLowerCase();
     const label = isConfidence(key) ? CONFIDENCE[key][lang] : raw;
     const tail = rest.replace(/^[:;,]\s*/, '').trim();
-    return `<span class="conf"${isConfidence(key) ? ` data-conf="${key}"` : ''}>${label}</span>${tail ? `<span class="conf-note">${tail}</span>` : ''}`;
+    return `<span class="conf"${isConfidence(key) ? ` data-conf="${key}"` : ''}>${confInnerHtml(label, lang)}</span>${tail ? `<span class="conf-note">${tail}</span>` : ''}`;
   });
 }
 
@@ -152,9 +152,16 @@ const LABEL_KEYS = new Map(
  * the five colors.
  */
 export function tagLegacyBadges(html: string): string {
-  return html.replace(/<span class="conf">([^<]*)<\/span>/g, (whole, label: string) => {
+  // The articles hold all three languages in <div class="l-en|es|pt"> blocks; the hidden
+  // "Confidence:" prefix follows the block a badge sits in.
+  let lang: Lang = 'en';
+  return html.replace(/<div class="l-(en|es|pt)">|<span class="conf">([^<]*)<\/span>/g, (whole, l: string | undefined, label: string) => {
+    if (l) {
+      lang = l as Lang;
+      return whole;
+    }
     const key = LABEL_KEYS.get(foldLabel(label));
-    return key ? `<span class="conf" data-conf="${key}">${label}</span>` : whole;
+    return key ? `<span class="conf" data-conf="${key}">${confInnerHtml(label, lang)}</span>` : whole;
   });
 }
 

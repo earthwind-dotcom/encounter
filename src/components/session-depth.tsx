@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { BookMarked, Lock, LogIn, NotebookPen, Sprout, Undo2 } from 'lucide-react';
-import { CONFIDENCE, pick, type Lang } from '@/lib/i18n';
+import { CONF_PREFIX, CONFIDENCE, pick, type Lang } from '@/lib/i18n';
 import { DEPTH } from '@/lib/depth-copy';
 import { autosaveLabels } from '@/lib/autosave-copy';
 import type { Lookback } from '@/lib/depth';
@@ -26,6 +26,7 @@ export function checkLabels(lang: Lang): ConfidenceCheckLabels {
     why: c('why'),
     again: c('again'),
     labelsHelp: c('labelsHelp'),
+    confPrefix: CONF_PREFIX[lang],
     names: {
       consensus: pick(CONFIDENCE.consensus, lang),
       'strong majority': pick(CONFIDENCE['strong majority'], lang),

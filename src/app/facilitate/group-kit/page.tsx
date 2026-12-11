@@ -24,8 +24,8 @@ export default async function GroupKit() {
   return (
     <div className="shell" lang={doc.lang}>
       <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={pick({ en: 'Guide', es: 'Guía', pt: 'Guia' }, lang)} title={doc.title}>
-        <Link href="/facilitate/group-kit/run-sheet" className="btn btn-sm mt-6 min-h-10"><Printer size={14} aria-hidden="true" /> {pick({ en: 'Make a printable run sheet', es: 'Hacer una hoja imprimible', pt: 'Fazer um roteiro para imprimir' }, lang)}</Link>
-        <Link href={FIRST_NIGHT_HREF} className="btn btn-ghost btn-sm ml-2 mt-6 min-h-10" data-first-night><Footprints size={14} aria-hidden="true" /> {pick(FN.kitLine, lang)}</Link>
+        <Link href="/facilitate/group-kit/run-sheet" className="btn btn-sm mt-6 min-h-11"><Printer size={14} aria-hidden="true" /> {pick({ en: 'Make a printable run sheet', es: 'Hacer una hoja imprimible', pt: 'Fazer um roteiro para imprimir' }, lang)}</Link>
+        <Link href={FIRST_NIGHT_HREF} className="btn btn-ghost btn-sm ml-2 mt-6 min-h-11" data-first-night><Footprints size={14} aria-hidden="true" /> {pick(FN.kitLine, lang)}</Link>
       </PageHeader>
       <div className="paper rise rise-1 mt-10 rounded-surface p-6 sm:p-10">
         <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} />

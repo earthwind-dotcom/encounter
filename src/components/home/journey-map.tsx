@@ -101,7 +101,7 @@ export function JourneyMap({ parts, labels }: { parts: MapPart[]; labels: MapLab
       {/* Wide screens: name the session you're on, and say what the colours mean. */}
       <div className="mt-5 hidden flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-[var(--rule)] pt-4 lg:flex">
         {here ? (
-          <Link href={`/course/${here.n}`} className="group flex min-w-0 items-baseline gap-2 text-[var(--ink)]">
+          <Link href={`/course/${here.n}`} className="hit group flex min-w-0 items-baseline gap-2 text-[var(--ink)]">
             <span className="kicker kicker-accent shrink-0">{labels.youAreHere}</span>
             <span className="mono text-micro text-[var(--faint)]">{pad(here.n)}</span>
             <span className="truncate font-medium group-hover:text-[var(--accent-ink)]">{here.title}</span>

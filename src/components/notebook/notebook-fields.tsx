@@ -113,10 +113,10 @@ function Field({ userId, studyId, spec, initial, labels, autosave }: { userId: n
       {spec.kind === 'outline' && labels.indent && labels.outdent && (
         // Phones have no Tab key: two buttons do the same. They keep the keyboard up (no focus steal).
         <div className="outline-tools mb-2 gap-2" role="toolbar" aria-label={spec.label}>
-          <button type="button" className="btn btn-ghost btn-sm min-h-10" onPointerDown={(e) => e.preventDefault()} onClick={() => indent(true)}>
+          <button type="button" className="btn btn-ghost btn-sm min-h-11" onPointerDown={(e) => e.preventDefault()} onClick={() => indent(true)}>
             <IndentDecrease size={15} aria-hidden="true" /> {labels.outdent}
           </button>
-          <button type="button" className="btn btn-ghost btn-sm min-h-10" onPointerDown={(e) => e.preventDefault()} onClick={() => indent(false)}>
+          <button type="button" className="btn btn-ghost btn-sm min-h-11" onPointerDown={(e) => e.preventDefault()} onClick={() => indent(false)}>
             <IndentIncrease size={15} aria-hidden="true" /> {labels.indent}
           </button>
         </div>

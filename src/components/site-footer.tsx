@@ -42,8 +42,8 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
   ];
   return (
     <footer className="shell mt-28 pb-6">
-      <div className="grid gap-10 border-t border-[var(--rule-strong)] pt-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-        <div>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[var(--rule-strong)] pt-10 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-10">
+        <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2.5">
             <Mark size={28} />
             <span className="mono text-micro font-medium tracking-[.3em] uppercase">Encounter</span>
@@ -53,13 +53,13 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
         {cols.map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <p className="kicker">{col.title}</p>
-            <ul className="sans mt-3 list-none space-y-2 p-0 text-ui">
+            <ul className="sans mt-2 list-none p-0 text-ui">
               {col.links.map(([href, label]) => (
                 <li key={href}>
                   {href === '/signup' ? (
-                    <SignUpLink className="text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</SignUpLink>
+                    <SignUpLink className="tap-row text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</SignUpLink>
                   ) : (
-                    <Link href={href} className="text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</Link>
+                    <Link href={href} className="tap-row text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</Link>
                   )}
                 </li>
               ))}

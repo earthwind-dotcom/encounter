@@ -11,8 +11,9 @@
  *   width and the off-screen skip link.
  * - Every confidence label (.conf) starts with a visually hidden "Confidence:" for screen readers.
  * - The page has one h1 and headings never skip a level going down.
+ * - Keyboard focus is visible: the first 50 Tab stops each draw a ring (English, light).
  *
- * ROUTES=/,/talk limits the run; ONLY=axe|target narrows it; JSON=<file> writes every finding.
+ * QUICK=1 runs English light only; ROUTES=/,/talk limits the run; ONLY=axe|target narrows it; JSON=<file> writes every finding.
  * Signs up a throwaway account on whatever database the server uses, so it runs against a local
  * server only (BASE defaults to http://localhost:3417 and anything else is refused).
  */
@@ -24,12 +25,14 @@ const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:a11y runs against a local server only, not ${BASE}`);
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
-const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/1', '/study', '/study/3', '/study/words?ref=Psalm%2023', '/practices', '/practices/lament', '/follow', '/follow/rhythm', '/library', '/library/reflections/meek', '/about', '/about/reviewers', '/talk', '/signin', '/signup', '/search?q=forgive', '/join/ABC234', '/does-not-exist'];
-const MEMBER = ['/', '/you', '/account', '/course/1', '/course/5', '/study/3', '/study/notebook', '/facilitate', '/facilitate/group-kit'];
+const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/1', '/course/3', '/study', '/study/3', '/study/words?ref=Psalm%2023', '/practices', '/practices/lament', '/follow', '/follow/rhythm', '/library', '/library/reflections/meek', '/about', '/about/reviewers', '/talk', '/signin', '/signup', '/search?q=forgive', '/join/ABC234', '/does-not-exist'];
+const MEMBER = ['/', '/you', '/account', '/course/1', '/course/5', '/course/7', '/study/3', '/study/notebook', '/facilitate', '/facilitate/group-kit'];
 const only = process.env.ROUTES?.split(',').filter(Boolean);
 const pick = (list: string[]) => (only ? list.filter((p) => only.includes(p)) : list);
-const LANGS = ['en', 'es'] as const;
-const SCHEMES = ['light', 'dark'] as const;
+// QUICK=1 for a fast local pass: English, light only.
+const QUICK = !!process.env.QUICK;
+const LANGS = QUICK ? (['en'] as const) : (['en', 'es'] as const);
+const SCHEMES = QUICK ? (['light'] as const) : (['light', 'dark'] as const);
 const WIDTHS = [390, 1280];
 const MODE = process.env.ONLY ?? 'all';
 
@@ -60,7 +63,8 @@ async function craft(page: Page, where: string) {
     const name = (e: Element) => {
       const cls = String((e as HTMLElement).className || '').split(/\s+/).filter(Boolean).slice(0, 2).join('.');
       const txt = (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30);
-      return `<${e.tagName.toLowerCase()}${cls ? '.' + cls : ''}> "${txt}"`;
+      const href = e.getAttribute('href');
+      return `<${e.tagName.toLowerCase()}${cls ? '.' + cls : ''}${href ? ` href=${href.slice(0, 40)}` : ''}> "${txt}"`;
     };
     // A link inside running text: inline, and its block holds more text than the link itself.
     const inline = (e: Element) => {
@@ -110,13 +114,40 @@ async function craft(page: Page, where: string) {
     const hs = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(visible).map((h) => Number(h.tagName[1]));
     const skips: string[] = [];
     for (let i = 1; i < hs.length; i++) if (hs[i] > hs[i - 1] + 1) skips.push(`h${hs[i - 1]} -> h${hs[i]}`);
-    const h1 = document.querySelectorAll('h1').length;
+    const h1 = [...document.querySelectorAll('h1')].filter(visible).length;
     return { small, conf, skips, h1 };
   });
   if (r.small.length && MODE !== 'axe') findings.push({ kind: 'target', rule: 'target-44', where, nodes: r.small });
   if (r.conf.length) findings.push({ kind: 'craft', rule: 'confidence-prefix', where, nodes: r.conf });
   if (r.skips.length) findings.push({ kind: 'craft', rule: 'heading-order', where, nodes: r.skips });
   if (r.h1 !== 1) findings.push({ kind: 'craft', rule: 'one-h1', where, nodes: [`${r.h1} h1 elements`] });
+}
+
+/** Keyboard focus is visible: Tab through the first 50 stops and look for a ring on each. */
+async function focusRings(page: Page, where: string) {
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  const bad = new Set<string>();
+  for (let i = 0; i < 50; i++) {
+    await page.keyboard.press('Tab');
+    const miss = await page.evaluate(() => {
+      const a = document.activeElement as HTMLElement | null;
+      if (!a || a === document.body) return 'end';
+      const b = a.getBoundingClientRect();
+      if (b.width === 0 && b.height === 0) return null;
+      const ring = (e: Element) => {
+        const s = getComputedStyle(e);
+        return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow !== 'none' && e === a);
+      };
+      // The ring may be drawn on a wrapper (a stretched link's card, a field's label).
+      let e: Element | null = a;
+      for (let up = 0; e && up < 6; up++, e = e.parentElement) if (ring(e)) return null;
+      const cls = String(a.className || '').split(/\s+/).filter(Boolean).slice(0, 2).join('.');
+      return `<${a.tagName.toLowerCase()}${cls ? '.' + cls : ''}> "${(a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 30)}"`;
+    });
+    if (miss === 'end') break;
+    if (miss) bad.add(miss);
+  }
+  if (bad.size) findings.push({ kind: 'craft', rule: 'focus-visible', where, nodes: [...bad] });
 }
 
 const browser = await chromium.launch();
@@ -138,6 +169,7 @@ async function sweep(who: string, routes: string[]) {
           views++;
           if (MODE !== 'target') await axe(page, where);
           await craft(page, where);
+          if (lang === 'en' && scheme === 'light' && MODE !== 'axe' && MODE !== 'target') await focusRings(page, where);
         }
       }
     }
@@ -186,4 +218,4 @@ if (findings.length) {
   console.error(`\nA11y: ${axeCount} axe violation nodes, ${targetCount} small targets, ${findings.length} findings over ${views} views.`);
   process.exit(1);
 }
-console.log(`A11y OK: ${views} views (signed out + member, EN/ES, light/dark, ${WIDTHS.join('/')}px), axe WCAG 2.2 AA clean, targets 44px.`);
+console.log(`A11y OK: ${views} views (signed out + member, ${LANGS.join('/')}, ${SCHEMES.join('/')}, ${WIDTHS.join('/')}px), axe WCAG 2.2 AA clean, targets 44px.`);

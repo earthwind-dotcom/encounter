@@ -203,7 +203,7 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
               (filled by LessonReader through a portal; empty, it takes no room). */}
           <div className="header-glass glass-strong relative rounded-[28px]">
           <div className="header-row flex h-14 items-center gap-1 pl-2.5 pr-1.5 sm:gap-1.5 sm:pl-4 lg:pr-2">
-            <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 rounded-full text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
+            <Link href="/" className="hit group mr-1 flex shrink-0 items-center gap-2.5 rounded-full text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
               <Mark />
               <span data-wordmark="" className="mono hidden text-micro font-medium tracking-[.3em] uppercase min-[360px]:inline lg:hidden xl:inline">Encounter</span>
             </Link>
@@ -241,7 +241,7 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
                 </>
               ) : (
                 <>
-                  <Link href="/signin" className="sans inline-flex h-11 items-center whitespace-nowrap rounded-full px-2.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:h-9">
+                  <Link href="/signin" className="hit sans inline-flex h-11 items-center whitespace-nowrap rounded-full px-2.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:h-9">
                     {t('signIn', lang)}
                   </Link>
                   <SignUpLink className="btn btn-sm hidden whitespace-nowrap lg:inline-flex">

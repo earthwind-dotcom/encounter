@@ -52,7 +52,7 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
                 <Link
                   href={`/about/${p.slug}`}
                   aria-current={current ? 'page' : undefined}
-                  className={`block rounded-control px-2.5 py-2 text-small leading-snug transition-colors ${
+                  className={`block rounded-control px-2.5 py-3 text-small leading-snug transition-colors ${
                     current ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
                   } max-lg:whitespace-nowrap max-lg:border max-lg:border-[var(--rule)]`}
                 >

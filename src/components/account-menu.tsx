@@ -103,7 +103,7 @@ export function AccountMenu({ name, email, items, label, signOutLabel }: { name:
         onClick={() => (open ? close(false) : setOpen(true))}
         onKeyDown={onButtonKey}
         title={`${name} · ${label}`}
-        className="grid cursor-pointer place-items-center rounded-full p-0.5 transition-transform hover:scale-105 aria-expanded:ring-2 aria-expanded:ring-[var(--accent-soft)]"
+        className="hit grid cursor-pointer place-items-center rounded-full p-0.5 transition-transform hover:scale-105 aria-expanded:ring-2 aria-expanded:ring-[var(--accent-soft)]"
       >
         <Initials name={name} />
         {/* Starts with the name you can see initials of, then what the button opens. */}

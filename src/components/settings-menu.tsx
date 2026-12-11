@@ -85,7 +85,7 @@ export function ThemeChoice({ labels }: { labels: SettingsLabels }) {
             type="button"
             aria-pressed={shown === m}
             onClick={() => choose(m)}
-            className={`sans inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-micro font-semibold transition-colors ${
+            className={`sans inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-micro font-semibold transition-colors ${
               shown === m ? 'bg-[var(--glass-strong)] text-[var(--accent-ink)] shadow-[var(--shadow-glass)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
             }`}
           >
@@ -97,7 +97,7 @@ export function ThemeChoice({ labels }: { labels: SettingsLabels }) {
         type="button"
         aria-pressed={mode === 'system'}
         onClick={() => choose(mode === 'system' ? shown : 'system')}
-        className="sans inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-1 text-micro font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]"
+        className="sans inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-1 text-micro font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]"
       >
         <span aria-hidden="true" className={`grid h-4 w-4 place-items-center rounded-[5px] border ${mode === 'system' ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]' : 'border-[var(--rule-strong)]'}`}>
           {mode === 'system' && <Check size={11} strokeWidth={3} />}
@@ -152,7 +152,7 @@ export function SettingsMenu({ lang, labels }: { lang: Lang; labels: SettingsLab
         aria-label={`${lang.toUpperCase()}, ${labels.settings}: ${labels.theme}, ${labels.language}`}
         title={labels.settings}
         onClick={() => setOpen((o) => !o)}
-        className="sans inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-2 text-micro font-semibold uppercase tracking-[.06em] text-[var(--ink-soft)] transition-colors hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)] aria-expanded:bg-[var(--glass-inner-hover)] aria-expanded:text-[var(--ink)]"
+        className="hit sans inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-2 text-micro font-semibold uppercase tracking-[.06em] text-[var(--ink-soft)] transition-colors hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)] aria-expanded:bg-[var(--glass-inner-hover)] aria-expanded:text-[var(--ink)]"
       >
         <Settings2 size={16} aria-hidden="true" />
         <span aria-hidden="true">{lang}</span>

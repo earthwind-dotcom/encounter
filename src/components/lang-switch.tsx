@@ -48,7 +48,7 @@ export function LangSwitch({ lang }: { lang: Lang }) {
             // aria-disabled, not disabled: a disabled button would drop keyboard focus to the page.
             aria-disabled={pending || undefined}
             onClick={() => !pending && l !== lang && set(l)}
-            className={`sans inline-flex h-10 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-full px-3 text-micro font-semibold uppercase tracking-[.06em] transition-colors ${
+            className={`sans inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-full px-3 text-micro font-semibold uppercase tracking-[.06em] transition-colors ${
               on ? 'bg-[var(--glass-strong)] text-[var(--accent-ink)] shadow-[var(--shadow-glass)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
             }`}
           >

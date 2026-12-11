@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import { BookOpen, ChevronDown } from 'lucide-react';
+import { onTabListKey } from '@/lib/tab-keys';
 
 export interface ReaderPassage {
   label: string;
@@ -45,19 +46,20 @@ export function PassageReader({
         <span className="sans ml-auto text-micro text-[var(--faint)]">{labels.translation}</span>
       </header>
       {passages.length > 1 && (
-        <div role="tablist" aria-label={labels.title} className={`scrollbar-none flex gap-1.5 overflow-x-auto pt-4 ${pad}`}>
+        <div role="tablist" aria-label={labels.title} onKeyDown={(e) => onTabListKey(e, (i) => { setTab(i); setOpen(false); })} className={`scrollbar-none flex gap-1.5 overflow-x-auto pt-4 ${pad}`}>
           {passages.map((x, i) => (
             <button
               key={x.label}
               role="tab"
               type="button"
               aria-selected={i === tab}
+              tabIndex={i === tab ? 0 : -1}
               aria-controls={`${id}-panel`}
               onClick={() => {
                 setTab(i);
                 setOpen(false);
               }}
-              className={`sans shrink-0 rounded-full px-3 py-1.5 text-micro font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
+              className={`sans min-h-11 shrink-0 rounded-full px-3.5 py-2 text-micro font-medium transition-colors ${i === tab ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--glass-inner-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
             >
               {x.label}
             </button>
