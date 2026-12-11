@@ -11,6 +11,7 @@ import { GROUP_PRIVACY, joinPath } from '@/lib/join';
 import { signupHref } from '@/lib/access';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
+import { withCounts } from '@/lib/counts';
 import { JoinLinkForm } from '@/components/cohort-forms';
 import { Mark } from '@/components/site-header';
 
@@ -27,9 +28,9 @@ const C = {
   ledBy: { en: 'Led by', es: 'Dirige', pt: 'Conduzido por' },
   starts: { en: 'Starts', es: 'Empieza', pt: 'Começa' },
   what: {
-    en: 'Encounter is a free course in thirteen sessions: an honest look at who Jesus was, read together around a table. Questions welcome, doubts too.',
-    es: 'Encounter es un curso gratis de trece sesiones: una mirada honesta a quién fue Jesús, leída en grupo alrededor de una mesa. Las preguntas son bienvenidas, y las dudas también.',
-    pt: 'Encounter é um curso grátis de treze sessões: um olhar honesto sobre quem Jesus foi, lido em grupo ao redor de uma mesa. Perguntas são bem-vindas, dúvidas também.',
+    en: 'Encounter is a free course in {sessions} sessions: an honest look at who Jesus was, read together around a table. Questions welcome, doubts too.',
+    es: 'Encounter es un curso gratis de {sessions} sesiones: una mirada honesta a quién fue Jesús, leída en grupo alrededor de una mesa. Las preguntas son bienvenidas, y las dudas también.',
+    pt: 'Encounter é um curso grátis de {sessions} sessões: um olhar honesto sobre quem Jesus foi, lido em grupo ao redor de uma mesa. Perguntas são bem-vindas, dúvidas também.',
   },
   privacyTitle: { en: 'What your leader sees', es: 'Lo que ve quien dirige', pt: 'O que quem conduz vê' },
   privacyLink: { en: 'The full privacy notice', es: 'El aviso de privacidad completo', pt: 'O aviso de privacidade completo' },
@@ -116,7 +117,7 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
             )}
             <li className="join-chip mono tracking-[.2em]">{invite.code}</li>
           </ul>
-          <p className="dek mt-6">{tx('what')}</p>
+          <p className="dek mt-6">{withCounts(tx('what'), lang)}</p>
 
           <section className="well mt-7 flex gap-4 p-5" aria-labelledby="join-privacy">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--ok-soft)] text-[var(--ok)]"><ShieldCheck size={19} aria-hidden="true" /></span>
