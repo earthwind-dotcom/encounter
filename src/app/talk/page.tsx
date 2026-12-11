@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getCurrentUser } from '@/lib/session';
 import { getLang } from '@/lib/lang';
+import { OFFER_HREF } from '@/lib/routes';
 import { pick, t } from '@/lib/i18n';
 import { TalkForm } from '@/components/forms';
 import Image from 'next/image';
@@ -50,7 +51,7 @@ export default async function Talk() {
         </ul>
         <p className="sans mt-8 max-w-[46ch] text-ui leading-relaxed text-[var(--ink-soft)]">
           {pick({ en: 'Not ready to write yet? That’s fine.', es: '¿Todavía no quieres escribir? Está bien.', pt: 'Ainda não quer escrever? Tudo bem.' }, lang)}{' '}
-          <Link href="/course/pathway/offer">{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
+          <Link href={OFFER_HREF}>{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
         </p>
       </PageHeader>
       <div className="paper rise rise-1 rounded-surface p-6 sm:p-9 lg:mt-16">

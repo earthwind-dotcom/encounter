@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Compass, DoorOpen, Footprints, HelpCircle, Librar
 import { pick, type Lang } from '@/lib/i18n';
 import { CHECK_IN_HREF, FIRST_PRACTICES, STAGE_COPY } from '@/lib/stage-copy';
 import { DOORS, type DoorId } from '@/lib/finish';
+import { FOLLOW_HREF } from '@/lib/follow-copy';
 
 type T = Record<Lang, string>;
 
@@ -94,6 +95,9 @@ export function OfferAnswers({ lang }: { lang: Lang }) {
               </div>
             </li>
           </ol>
+          <Link href={FOLLOW_HREF} className="btn mt-6 max-w-full whitespace-normal text-left" data-follow-link>
+            <Sunrise size={15} aria-hidden="true" /> {c('stepNext')} <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

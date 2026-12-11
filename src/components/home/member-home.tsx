@@ -21,6 +21,7 @@ import { PhotoFrame } from '@/components/photo';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { getPractice, getPractices } from '@/lib/practices';
 import { StageAsk } from '@/components/stage-ask';
+import { RHYTHM_HREF, STAGE_NAMES } from '@/lib/follow-copy';
 
 const H = {
   welcomeBack: { en: 'Welcome back, {name}.', es: 'Qué bueno verte, {name}.', pt: 'Que bom ver você, {name}.' },
@@ -42,9 +43,9 @@ const H = {
   youWereAt: { en: 'You were at', es: 'Ibas en', pt: 'Você estava em' },
   finishedTitle: { en: 'You’ve finished both courses.', es: 'Terminaste los dos cursos.', pt: 'Você terminou os dois cursos.' },
   finishedBody: {
-    en: 'That’s a lot of honest reading. The Library goes deeper on the texts and words, and a real person is glad to talk it through.',
-    es: 'Es mucha lectura honesta. La biblioteca profundiza en los textos y las palabras, y una persona real con gusto lo conversa contigo.',
-    pt: 'É muita leitura honesta. A biblioteca vai mais fundo nos textos e nas palavras, e uma pessoa real conversa com prazer sobre isso.',
+    en: 'That’s a lot of honest reading. Rhythm is a way to keep going without a course: a Gospel read slowly, one practice, rest and service. The Library goes deeper on the texts, and a real person is glad to talk it through.',
+    es: 'Es mucha lectura honesta. Ritmo es una manera de seguir sin un curso: un evangelio leído despacio, una práctica, descanso y servicio. La biblioteca profundiza en los textos, y una persona real con gusto lo conversa contigo.',
+    pt: 'É muita leitura honesta. Ritmo é um jeito de continuar sem um curso: um evangelho lido devagar, uma prática, descanso e serviço. A biblioteca vai mais fundo nos textos, e uma pessoa real conversa com prazer sobre isso.',
   },
   allSessions: { en: 'All sessions', es: 'Todas las sesiones', pt: 'Todas as sessões' },
   allLessons: { en: 'All lessons', es: 'Todas las lecciones', pt: 'Todas as lições' },
@@ -435,7 +436,8 @@ function ContinueCard({
           <h2 id="continue-h" className="mt-3 text-heading font-medium leading-tight">{c('finishedTitle')}</h2>
           <p className="mt-3 max-w-[48ch] text-ui leading-relaxed text-[var(--ink-soft)]">{c('finishedBody')}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/library" className="btn">{t('navLibrary', lang)} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href={RHYTHM_HREF} className="btn">{pick(STAGE_NAMES.rhythm, lang)} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/library" className="btn btn-ghost">{t('navLibrary', lang)}</Link>
             <Link href="/talk" className="btn btn-ghost">{t('navTalk', lang)}</Link>
           </div>
         </div>

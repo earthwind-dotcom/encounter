@@ -10,6 +10,8 @@ import { LangSwitch } from './lang-switch';
 import { SettingsMenu, ThemeChoice, type SettingsLabels } from './settings-menu';
 import { NavLinks } from './nav-links';
 import { CommandPalette } from './command-palette';
+import { OFFER_HREF, OFFER_NAME } from '@/lib/routes';
+import { FOLLOW, FOLLOW_HREF, STAGE_NAMES, RHYTHM_HREF, THRESHOLD_HREF } from '@/lib/follow-copy';
 import { ScrollChrome } from './scroll-chrome';
 import { AccountMenu, type AccountMenuItem } from './account-menu';
 import { LearnMenu, NotOnHome, ReaderBack, SignUpLink, TabBar, YouButton, type ContinueTarget, type LearnTrack, type ShellLabels, type YouLink } from './app-shell';
@@ -156,6 +158,10 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
     { href: '/study/words', label: t('wordStudy', lang), keywords: 'bible word study greek hebrew strongs strong\'s lexicon original biblia bíblia griego hebreo grego hebraico palabras palavras' },
     { href: '/study/notebook', label: t('notebook', lang), keywords: 'notebook notes journal cuaderno notas caderno anotações' },
     ...(user ? [{ href: '/you', label: t('youPage', lang), keywords: 'you profile progress me export perfil progreso avance progresso yo tú você' }] : []),
+    { href: OFFER_HREF, label: pick(OFFER_NAME, lang), keywords: 'offer invitation gospel follow jesus plain words invitación evangelio seguir convite seguir' },
+    { href: FOLLOW_HREF, label: pick(FOLLOW.name, lang), keywords: 'after yes follow next steps new believer después sí seguir depois sim' },
+    { href: RHYTHM_HREF, label: pick(STAGE_NAMES.rhythm, lang), keywords: 'rhythm stage 2 practice habits ritmo etapa práctica prática' },
+    { href: THRESHOLD_HREF, label: pick(STAGE_NAMES.threshold, lang), keywords: 'threshold stage 3 baptism church join umbral bautismo iglesia limiar batismo igreja' },
     { href: '/about', label: t('navAbout', lang) },
     talk,
     user ? { href: '/account', label: t('accountSettings', lang) } : { href: '/signin', label: t('signIn', lang) },

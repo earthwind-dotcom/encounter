@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpen, BookOpenText, CornerDownLeft, GraduationCap, HelpCircle, Home, Info, Languages, Library, Loader2, LockKeyhole, MessageCircle, NotebookPen, Search, Settings, User, Users, WifiOff, Sprout } from 'lucide-react';
+import { ArrowRight, BookOpen, BookOpenText, CornerDownLeft, DoorOpen, GraduationCap, HelpCircle, Home, Info, Languages, Library, Loader2, LockKeyhole, MessageCircle, NotebookPen, Search, Settings, Sunrise, User, Users, WifiOff, Sprout } from 'lucide-react';
 import { canOpen } from '@/lib/access';
 import { pick, type Lang } from '@/lib/i18n';
 
@@ -131,6 +131,8 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
     '/study/words': <Languages size={16} />,
     '/study/notebook': <NotebookPen size={16} />,
     '/facilitate': <Users size={16} />,
+    '/course/pathway/offer': <DoorOpen size={16} />,
+    '/follow': <Sunrise size={16} />,
   };
   const iconFor = (href: string) => icons[href.split(/[?#]/)[0]] ?? icons[`/${href.split('/')[1]}`];
   const needle = term.toLowerCase();

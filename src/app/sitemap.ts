@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lib = getLibrary();
   const paths = [
     '/', '/questions', '/course', '/course/1', '/study', '/study/1', '/library', '/talk', '/privacy', '/course/pathway/offer',
+    '/follow', '/follow/rhythm', '/follow/threshold',
     '/practices',
     ...getPractices('en').map((p) => `/practices/${p.slug}`),
     '/study/families',

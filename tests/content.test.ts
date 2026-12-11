@@ -23,6 +23,7 @@ const routes = new Set<string>([
   ...sessions.map((s) => `/course/${s.n}`),
   ...lib.encounter.articles.map((a) => pathwayHref(a.slug)),
   '/facilitate', '/facilitate/gospel-plainly', '/facilitate/group-kit', '/practices/lament', '/practices/read-mark', '/study', '/study/words',
+  '/follow', '/follow/rhythm', '/follow/threshold',
   ...['reflections', 'roots', 'provenance', 'wonder'].flatMap((s) => [`/library/${s}`, ...lib[s].articles.map((a) => `/library/${s}/${a.slug}`)]),
   ...lib.colophon.articles.map((a) => `/about/${a.slug}`),
 ]);
@@ -66,7 +67,7 @@ describe('confidence labels', () => {
   // bracketed lowercase token (`claim [strong majority]`) in the imported Library. Each must open
   // with one of the five (or the vault's "my read"); "[one major view]" and friends fail here.
   const CANON = /^(consensus|strong majority|debated|my read|our read|rejected)\b/i;
-  const mdDirs = ['content/course', 'content/study', 'content/questions', 'content/about', 'content/practices'];
+  const mdDirs = ['content/course', 'content/study', 'content/questions', 'content/about', 'content/practices', 'content/follow'];
   it('uses only the five labels in course, study, question and About Markdown', () => {
     for (const dir of mdDirs) {
       for (const f of readdirSync(path.join(ROOT, dir)).filter((x) => x.endsWith('.md'))) {

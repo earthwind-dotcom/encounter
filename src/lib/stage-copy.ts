@@ -102,6 +102,7 @@ export const STAGE_COPY = {
   },
   nextTitle: { en: 'What happens next, if you want it', es: 'Lo que sigue, si lo quieres', pt: 'O que vem depois, se você quiser' },
   stepRead: { en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' },
+  stepNext: { en: 'See what comes after a yes, at your pace', es: 'Mira lo que sigue después del sí, a tu ritmo', pt: 'Veja o que vem depois do sim, no seu ritmo' },
   stepPractice: { en: 'Try one practice this week', es: 'Prueba una práctica esta semana', pt: 'Experimente uma prática esta semana' },
   stepPerson: { en: 'Have someone walk with you', es: 'Que alguien te acompañe', pt: 'Ter alguém caminhando com você' },
   checkIn: {

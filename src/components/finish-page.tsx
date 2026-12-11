@@ -6,6 +6,7 @@ import type { Photo } from '@/lib/photos';
 import { pick, type Lang } from '@/lib/i18n';
 import { autosaveLabels } from '@/lib/autosave-copy';
 import { DOOR_IDS, DOORS, doorHref, FINISH, type DoorId } from '@/lib/finish';
+import { FOLLOW, FOLLOW_HREF } from '@/lib/follow-copy';
 
 type T = Record<Lang, string>;
 
@@ -151,6 +152,11 @@ export function FinishPage({
             </li>
           ))}
         </ul>
+        {/* Already said yes, here or before: After the yes is one quiet link away, never a default. */}
+        <p className="sans mt-6 text-small text-[var(--ink-soft)]">
+          {pick(FINISH.alreadyYes as T, lang)}{' '}
+          <Link href={FOLLOW_HREF} className="font-medium" data-follow-link>{pick(FOLLOW.name, lang)}</Link>
+        </p>
       </section>
 
       <section className="mt-14 border-t border-[var(--rule-strong)] pt-8" aria-labelledby="more-h">

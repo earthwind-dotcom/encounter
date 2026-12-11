@@ -9,6 +9,8 @@
  */
 export const PUBLIC_PATHWAY_SLUG = 'offer';
 export const OFFER_HREF = '/course/pathway/offer';
+/** How the footer and the ⌘K palette name the offer (F170): the invitation, one tap from anywhere. */
+export const OFFER_NAME = { en: 'What following Jesus means', es: 'Qué significa seguir a Jesús', pt: 'O que significa seguir Jesus' };
 export const GROUP_PATHWAY_BASE = '/facilitate/pathway';
 export const GROUP_PATHWAY_SLUGS = ['overview', 'shape', 'stage0', 'stage1', 'stage2', 'stage3'] as const;
 export const GOSPEL_PLAINLY_HREF = '/facilitate/gospel-plainly';

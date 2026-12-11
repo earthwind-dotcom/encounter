@@ -49,7 +49,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
       slug={slug}
       slugs={[PUBLIC_PATHWAY_SLUG]}
       label={pick({ en: 'In plain words', es: 'En palabras sencillas', pt: 'Em palavras simples' }, lang)}
-      parent={{ href: '/course', label: t('navCourse', lang) }}
+      parent={{ href: '/', label: t('navHome', lang) }}
       lang={lang}
       track={false}
     >

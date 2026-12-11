@@ -22,6 +22,7 @@ reading:
 related:
   - { href: "/course/12", label: "Session 12: Prayer, silence, and Scripture" }
   - { href: "/course/13", label: "Session 13: The church, why bother given the record" }
+  - { href: "/follow/rhythm", label: "Stage 2: Rhythm, a way to keep going on your own" }
   - { href: "/facilitate/pathway/stage2", label: "Rhythm: how a group keeps going after the course" }
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }
 sessions: [12, 13]

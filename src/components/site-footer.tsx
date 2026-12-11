@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { Mark } from './site-header';
 import { SignUpLink } from './app-shell';
+import { OFFER_HREF, OFFER_NAME } from '@/lib/routes';
+import { FOLLOW, FOLLOW_HREF } from '@/lib/follow-copy';
 
 export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }) {
   const cols: { title: string; links: [string, string][] }[] = [
@@ -13,6 +15,8 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
         ['/study', pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)],
         ['/study/words', t('wordStudy', lang)],
         ['/practices', pick({ en: 'Practices', es: 'Prácticas', pt: 'Práticas' }, lang)],
+        [OFFER_HREF, pick(OFFER_NAME, lang)],
+        [FOLLOW_HREF, pick(FOLLOW.name, lang)],
         ['/library', t('navLibrary', lang)],
         ['/search', t('search', lang)],
       ],
