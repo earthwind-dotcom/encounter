@@ -92,7 +92,11 @@ export async function LegacyArticle({
             <ArticleHtml html={article.html} />
           </div>
         </div>
-        {children}
+        {children && (
+          <div className="annotated">
+            <div className="annot-main">{children}</div>
+          </div>
+        )}
         {lookUp && (
           <Link href={lookUp} className="paper lift no-print flex items-center gap-4 rounded-surface p-5 text-[var(--ink)]">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={19} /></span>

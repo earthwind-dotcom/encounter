@@ -101,6 +101,7 @@ export const COURSE_FINISH = {
 export const STUDY_FINISH = {
   kicker: { en: 'Reading the Bible Well · the end', es: 'Leer bien la Biblia · el final', pt: 'Ler bem a Bíblia · o fim' },
   title: { en: 'You learned to read it for yourself.', es: 'Aprendiste a leerla por tu cuenta.', pt: 'Você aprendeu a ler por conta própria.' },
+  titlePartial: { en: 'You reached the end of the course.', es: 'Llegaste al final del curso.', pt: 'Você chegou ao fim do curso.' },
   dek: {
     en: 'Slow reading, the world behind the text, the words underneath, the kinds of writing. The steps are yours now, for any passage you open.',
     es: 'Leer despacio, el mundo detrás del texto, las palabras de fondo, los tipos de escritura. Los pasos ya son tuyos, para cualquier pasaje que abras.',

@@ -35,7 +35,7 @@ export default async function StudyCompletePage() {
     <FinishPage
       lang={lang}
       kicker={pick(F.kicker, lang)}
-      title={pick(F.title, lang)}
+      title={pick(open.length ? F.titlePartial : F.title, lang)}
       dek={pick(F.dek, lang)}
       photo={PHOTOS.hero}
       of={pick(F.of, lang)}

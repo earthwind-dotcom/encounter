@@ -59,6 +59,8 @@ export function FinishPage({
   more: { href: string; title: string; body: string }[];
 }) {
   const c = (k: keyof typeof FINISH) => pick(FINISH[k] as T, lang);
+  // A zero is left out rather than shown as a gap to fill: this is a keepsake, not a scorecard.
+  const shown = stats.filter((s, i) => i === 0 || s.value > 0);
   return (
     <div className="finish shell pb-20 pt-10 sm:pt-14">
       {/* The plate and the words, like the opening spread of a printed edition. */}
@@ -87,8 +89,8 @@ export function FinishPage({
       </section>
 
       {/* What you walked: a ruled row of figures, set like a colophon. */}
-      <dl className="finish-stats rise rise-2 mt-12 grid grid-cols-3 sm:mt-16">
-        {stats.map((s) => (
+      <dl className="finish-stats rise rise-2 mt-12 grid sm:mt-16" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }}>
+        {shown.map((s) => (
           <div key={s.label} className="finish-stat">
             <dt className="kicker">{s.label}</dt>
             <dd className="m-0 mt-3 flex flex-wrap items-baseline gap-x-2">
@@ -108,14 +110,12 @@ export function FinishPage({
       )}
 
       {/* One private question, written in the margin of the edition. */}
-      <section className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-12" aria-label={c('changedLabel')}>
-        {then ? (
+      <section className={`mt-14 grid gap-6 ${then ? 'lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-12' : 'max-w-[760px]'}`} aria-label={c('changedLabel')}>
+        {then && (
           <figure className="finish-then m-0 self-start">
             <figcaption className="kicker">{then.kicker}</figcaption>
             <blockquote className="mt-3 whitespace-pre-line text-body italic leading-relaxed text-[var(--ink-soft)]">{then.text}</blockquote>
           </figure>
-        ) : (
-          <p className="finish-then kicker self-start">{c('changedLabel')}</p>
         )}
         <div className="paper notebook-sheet relative !rounded-surface p-5 pl-8 sm:p-8 sm:pl-14">
           <ReflectionField
