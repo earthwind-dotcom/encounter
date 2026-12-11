@@ -31,8 +31,16 @@ If you had to sum up what Jesus was on about, in one sentence, what would it be?
 - "Kingdom of God" was Jesus' main theme. It is the theme he returns to most. *[consensus]*
 - It doesn't mean a place you go when you die. It means God's rule: God putting the world right, and doing it here. The prayer he taught says "your kingdom come... on earth as in heaven." *[consensus]*
 - To people living under Roman occupation, "kingdom" was political language. There was already a kingdom running their lives. *[consensus]*
+- "Christ" isn't Jesus' surname. It's the Greek word for Messiah, a Hebrew word that means "anointed one": the king Israel's prophets said God would send. Calling Jesus "Christ" means calling him that king. *[consensus]*
 - Jesus talked about the kingdom as both arriving now (in what he did) and still to come in full. Scholars call this "already and not yet." *[strong majority]*
 - Luke has "Blessed are you who are poor." Matthew has "Blessed are the poor in spirit." Both Gospel writers shaped a shared tradition for their own readers. Which wording is closer to Jesus' own is debated. *[debated]*
+
+
+:::behind The hope behind his announcement | Psalm 96:10; Daniel 7:13–14; Isaiah 52:7
+"The kingdom of God has come near" wasn't a new idea. Israel's songs and prophets had said for centuries that God is king, and that one day he would reign openly and put the world right. Psalm 96 tells the nations, "The LORD reigns," and promises he will judge the peoples fairly. Isaiah 52:7 pictures a messenger running over the mountains with good news: "Your God reigns!" The Greek Bible Jesus' first followers read uses the word family behind "gospel" for that messenger's news. *[consensus]*
+
+Daniel 7 sees beast-like empires rise and fall, and then "one like a son of man" receives a kingdom that will never be destroyed. Jesus' favorite way of naming himself, "the Son of Man," and his answer at his trial (Mark 14:62) draw on this scene. How much of that link goes back to Jesus himself is argued. *[debated: many scholars think Jesus used the phrase with Daniel 7 in mind; others think the link was made by his followers]*
+:::
 
 **Try this**
 The examen, an old practice from the 1500s. Tonight, walk back through your day slowly. Name

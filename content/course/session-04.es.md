@@ -30,6 +30,8 @@ source: "Session 04 — The world he walked into.md"
 - Un hombre mayor y respetado que corría en público tenía que levantarse la túnica para hacerlo. En esa cultura le costaba la dignidad delante de todos los que miraban. Kenneth Bailey, que enseñó durante décadas en el Medio Oriente, hizo famosa esta lectura. *[debated: muchos lectores siguen a Bailey; otros dudan que la vida de los pueblos de hoy sea una guía segura para el siglo I]*
 - Los fariseos eran un movimiento serio de renovación que buscaba ayudar a la gente común a vivir con fidelidad, no villanos disfrazados. Casi todo lo que los evangelios muestran que Jesús discute con ellos es el tipo de discusión que se da entre gente de la misma casa. *[strong majority: que no eran villanos lo acepta casi todo el mundo; qué tan grande y popular era el movimiento todavía se discute]*
 
+:::timeline
+
 **Prueba esto**
 Lee una página de cualquiera de los cuatro relatos de la vida de Jesús. Solo una página.
 Anota cada pregunta que te despierte, incluidas las que te parezcan tontas u hostiles. No
@@ -123,6 +125,7 @@ hace todo lector serio antes de interpretar.
 - Klyne R. Snodgrass, *Stories with Intent: A Comprehensive Guide to the Parables of Jesus* (Eerdmans, 2008).
 - Bruce J. Malina, *The New Testament World: Insights from Cultural Anthropology*, 3.ª ed. (Westminster John Knox Press, 2001).
 - Amy-Jill Levine y Marc Zvi Brettler, eds., *The Jewish Annotated New Testament*, 2.ª ed. (Oxford University Press, 2017).
+- Craig G. Bartholomew y Michael W. Goheen, *The Drama of Scripture: Finding Our Place in the Biblical Story* (Baker Academic, 2004). La manera de contar toda la historia en seis actos que usa la guía del participante.
 
 Las reconstrucciones culturales de Bailey se repiten mucho en sermones sin sus
 advertencias; preséntalas como su lectura, no como un hecho de fondo.

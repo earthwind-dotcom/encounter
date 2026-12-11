@@ -6,6 +6,7 @@ import matter from 'gray-matter';
 import { Marked } from 'marked';
 import { CONFIDENCE, isConfidence, type Lang } from './i18n';
 import { annotateStanding } from './annotate';
+import { expandDirectives } from './lesson-blocks';
 
 /**
  * Everything the app publishes lives in /content and is read at build or request time:
@@ -44,7 +45,8 @@ export function labelsAsText(md: string, lang: Lang = 'en'): string {
   });
 }
 
-export const renderMarkdown = (md: string, lang: Lang = 'en') => marked.parse(withBadges(md, lang)) as string;
+export const renderMarkdown = (md: string, lang: Lang = 'en') =>
+  marked.parse(expandDirectives(withBadges(md, lang), (inner) => marked.parse(inner) as string)) as string;
 
 // ---------- library ----------
 
