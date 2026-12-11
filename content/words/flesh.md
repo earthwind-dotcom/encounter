@@ -21,9 +21,12 @@ verses:
   - ref: "Romans 8:3"
     strong: G4561
 sources:
-  - "James D. G. Dunn, *The Theology of Paul the Apostle* (Eerdmans, 1998), on flesh and Spirit in Paul."
-  - "Gordon D. Fee, *God's Empowering Presence: The Holy Spirit in the Letters of Paul* (Hendrickson, 1994), on Galatians 5."
+  - ref: dunn-1998-paul
+    note: "on flesh and Spirit in Paul."
+  - ref: fee-1994-empowering-presence
+    note: "on Galatians 5."
   - "Word data: Berean Standard Bible alignment and STEPBible lexicons (CC BY 4.0), as in the word study on this site."
+
 ---
 
 ## The family

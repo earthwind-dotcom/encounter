@@ -13,9 +13,12 @@ standing:
   - label: our read
     claim: "The strongest evidence that Christianity isn't simply wish-fulfillment is its content. A crucified messiah was the last thing anyone in the first century wanted."
 reading:
-  - "Timothy Keller, *The Reason for God* (Dutton, 2008). Honest objections, taken seriously, by a pastor who spent years in New York answering them."
-  - "C. S. Lewis, *Mere Christianity* (1952). Especially his argument from desire."
-  - "Sigmund Freud, *The Future of an Illusion* (1927). The classic statement of the objection. Worth reading in the original."
+  - ref: keller-2008-reason
+    note: "Honest objections, taken seriously, by a pastor who spent years in New York answering them."
+  - ref: lewis-1952-mere
+    note: "Especially his argument from desire."
+  - ref: freud-1927-future-illusion
+    note: "The classic statement of the objection. Worth reading in the original."
 related:
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }
   - { href: "/questions/resurrection", label: "Did the resurrection actually happen?" }

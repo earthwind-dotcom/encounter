@@ -19,9 +19,11 @@ standing:
   - label: rejected
     claim: "La idea de que las Biblias modernas son traducción de una traducción de una traducción, como el juego del teléfono descompuesto. Las traducciones modernas trabajan directamente con los manuscritos hebreos, arameos y griegos."
 reading:
-  - "Bruce M. Metzger y Bart D. Ehrman, *The Text of the New Testament: Its Transmission, Corruption, and Restoration*, 4.ª ed. (Oxford University Press, 2005). El manual de referencia."
-  - "Bart D. Ehrman, *Misquoting Jesus* (HarperSanFrancisco, 2005). El relato divulgativo de un escéptico sobre los cambios."
-  - "D. C. Parker, *An Introduction to the New Testament Manuscripts and Their Texts* (Cambridge University Press, 2008)."
+  - ref: metzger-ehrman-2005-text
+    note: "El manual de referencia."
+  - ref: ehrman-2005-misquoting
+    note: "El relato divulgativo de un escéptico sobre los cambios."
+  - ref: parker-2008-manuscripts
 related:
   - { href: "/library/provenance/adultery", label: "Provenance: La historia que flota" }
   - { href: "/library/reflections/couldnt-lose", label: "Reflexión: La historia que la iglesia no pudo perder" }

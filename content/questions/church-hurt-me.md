@@ -17,8 +17,10 @@ standing:
   - label: our read
     claim: "A healthy church tells the truth, welcomes questions, keeps its leaders accountable, and lets you say no. If a community can't do those things, you're not obliged to stay."
 reading:
-  - "Scot McKnight and Laura Barringer, *A Church Called Tov* (Tyndale, 2020). On what healthy church culture looks like, and how to recognize the unhealthy kind."
-  - "Tom Holland, *Dominion* (Basic Books, 2019). A historian's account of Christianity's deep and mixed influence on the West."
+  - ref: mcknight-2020-tov
+    note: "On what healthy church culture looks like, and how to recognize the unhealthy kind."
+  - ref: holland-2019-dominion
+    note: "A historian's account of Christianity's deep and mixed influence on the West."
 related:
   - { href: "/course/13", label: "Session 13: The church, why bother given the record" }
   - { href: "/library/reflections/church-shape", label: "Reflection: When the Church Changed Shape" }

@@ -8,8 +8,10 @@ short: >-
   o teriam ouvido. Toda vez que alguém fica maravilhado ou com medo, faça uma marca.
 passage: "Marcos 1-16"
 sources:
-  - "Bruce M. Metzger, *A Textual Commentary on the Greek New Testament* (2nd ed., United Bible Societies, 1994). Sobre como terminam as cópias mais antigas de Marcos."
-  - "Mark L. Strauss, *Four Portraits, One Jesus* (Zondervan, 2007). Uma introdução acessível aos quatro relatos."
+  - ref: metzger-1994-textual-commentary
+    note: "Sobre como terminam as cópias mais antigas de Marcos."
+  - ref: strauss-2007-four-portraits
+    note: "Uma introdução acessível aos quatro relatos."
 related:
   - { href: "/study/2", label: "Ler bem a Bíblia: Leia o livro inteiro primeiro" }
   - { href: "/questions/gospels-written-later", label: "Os Evangelhos não foram escritos décadas depois?" }

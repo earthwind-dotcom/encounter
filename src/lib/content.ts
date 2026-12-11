@@ -8,6 +8,8 @@ import { CONFIDENCE, isConfidence, type Lang } from './i18n';
 import { annotateStanding } from './annotate';
 import { expandDirectives } from './lesson-blocks';
 import { smartQuotes, smartQuotesHtml } from './typography';
+import { citeLines } from './bibliography';
+import { parseReviews, type Review } from './reviews';
 
 /**
  * Everything the app publishes lives in /content and is read at build or request time:
@@ -234,6 +236,8 @@ export interface Session {
   facilitator: string;
   /** False when the reader asked for another language and this is the English fallback. */
   translated: boolean;
+  /** The review ledger (src/lib/reviews.ts); empty until a person has checked the session. */
+  reviews: Review[];
 }
 
 export interface LessonMedia {
@@ -252,7 +256,7 @@ export const readingMinutes = (md: string) => Math.max(1, Math.round(md.replace(
 function readSession(file: string, translated: boolean): Session {
   const { data, content } = matter(readFileSync(file, 'utf8'));
   const [, participant = '', facilitator = ''] = content.split(/<!-- (?:participant|facilitator) -->/);
-  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'minutes'>;
+  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'minutes' | 'reviews'>;
   return {
     ...meta,
     title: smartQuotes(String(meta.title ?? '')),
@@ -263,6 +267,7 @@ function readSession(file: string, translated: boolean): Session {
     facilitator: facilitator.trim(),
     minutes: Number(data.minutes) > 0 ? Number(data.minutes) : readingMinutes(participant) + 15,
     translated,
+    reviews: parseReviews(data.reviews),
   };
 }
 
@@ -318,7 +323,8 @@ export interface Question {
   sessionsOptOut?: string;
   lang: Lang;
   translated: boolean;
-  reviewed: boolean;
+  /** Who has checked this answer (content/reviewers.json); empty until someone has. Replaces the old `reviewed: true` flag. */
+  reviews: Review[];
 }
 
 function readQuestion(file: string, slug: string, lang: Lang, translated: boolean): Question {
@@ -331,13 +337,13 @@ function readQuestion(file: string, slug: string, lang: Lang, translated: boolea
     short: smartQuotes(String(data.short ?? '')),
     body: content.trim(),
     standing: (data.standing ?? []) as Standing[],
-    reading: (data.reading ?? []) as string[],
+    reading: citeLines(data.reading, lang),
     related: (data.related ?? []) as { href: string; label: string }[],
     sessions: (data.sessions ?? []) as number[],
     sessionsOptOut: data.sessionsOptOut ? String(data.sessionsOptOut) : undefined,
     lang,
     translated,
-    reviewed: Boolean(data.reviewed),
+    reviews: parseReviews(data.reviews),
   };
 }
 

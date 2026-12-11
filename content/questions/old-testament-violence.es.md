@@ -19,10 +19,13 @@ standing:
   - label: our read
     claim: "Jesús es la imagen más clara de cómo es Dios. Donde un texto parece contradecirlo, dejamos que él tenga la última palabra."
 reading:
-  - "Peter Enns, *The Bible Tells Me So* (HarperOne, 2014). Directo y honesto sobre estos textos."
-  - "Paul Copan, *Is God a Moral Monster?* (Baker, 2011). Una defensa de los textos en su contexto antiguo."
-  - "Gregory A. Boyd, *The Crucifixion of the Warrior God* (Fortress, 2017). Leer los retratos violentos de Dios a través de la cruz."
-  - "Eric A. Seibert, *Disturbing Divine Behavior* (Fortress, 2009)."
+  - ref: enns-2014-tells-me-so
+    note: "Directo y honesto sobre estos textos."
+  - ref: copan-2011-moral-monster
+    note: "Una defensa de los textos en su contexto antiguo."
+  - ref: boyd-2017-warrior-god
+    note: "Leer los retratos violentos de Dios a través de la cruz."
+  - ref: seibert-2009-disturbing
 related:
   - { href: "/library/provenance/ruth", label: "Provenance: El canon discutiendo consigo mismo" }
   - { href: "/library/reflections/moabite", label: "Reflexión: Una moabita en el árbol genealógico" }

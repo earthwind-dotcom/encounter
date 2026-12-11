@@ -1,0 +1,61 @@
+{
+  "roles": [
+    {
+      "id": "scholar",
+      "title": { "en": "Biblical scholar", "es": "Especialista en Biblia", "pt": "Especialista em Bíblia" },
+      "who": {
+        "en": "Someone with a doctorate, or the equivalent, in the Old Testament, the New Testament or early Christianity.",
+        "es": "Alguien con doctorado, o equivalente, en Antiguo Testamento, Nuevo Testamento o cristianismo antiguo.",
+        "pt": "Alguém com doutorado, ou equivalente, em Antigo Testamento, Novo Testamento ou cristianismo antigo."
+      },
+      "covers": {
+        "en": "Whether the history, the languages and the reading of each passage are fair to the field, and whether every confidence label (Consensus, Debated and the rest) is earned.",
+        "es": "Si la historia, los idiomas y la lectura de cada pasaje son justos con el campo, y si cada etiqueta de confianza (Consenso, Debatido y las demás) está bien puesta.",
+        "pt": "Se a história, as línguas e a leitura de cada passagem são justas com o campo, e se cada rótulo de confiança (Consenso, Debatido e os outros) é merecido."
+      }
+    },
+    {
+      "id": "sources",
+      "title": { "en": "Sources and facts", "es": "Fuentes y datos", "pt": "Fontes e fatos" },
+      "who": {
+        "en": "A second reader with research training, who did not write the page.",
+        "es": "Un segundo lector con formación en investigación, que no escribió la página.",
+        "pt": "Um segundo leitor com formação em pesquisa, que não escreveu a página."
+      },
+      "covers": {
+        "en": "Every claim against the work cited for it: that the book exists, the details are right, and it says what the page says it says.",
+        "es": "Cada afirmación frente a la obra citada: que el libro existe, que los datos son correctos y que dice lo que la página dice que dice.",
+        "pt": "Cada afirmação diante da obra citada: que o livro existe, que os dados estão certos e que ele diz o que a página diz que diz."
+      }
+    },
+    {
+      "id": "pastoral",
+      "title": { "en": "Pastoral", "es": "Pastoral", "pt": "Pastoral" },
+      "who": {
+        "en": "A pastor or trained chaplain.",
+        "es": "Un pastor o capellán con formación.",
+        "pt": "Um pastor ou capelão com formação."
+      },
+      "covers": {
+        "en": "Whether the page is safe and kind for someone reading alone at a low moment. Pages on sexuality and gender, abuse, suicide, or named churches and leaders need this before they're published.",
+        "es": "Si la página es segura y amable para alguien que lee a solas en un mal momento. Las páginas sobre sexualidad y género, abuso, suicidio, o iglesias y líderes con nombre lo necesitan antes de publicarse.",
+        "pt": "Se a página é segura e gentil para alguém que lê sozinho num momento difícil. Páginas sobre sexualidade e gênero, abuso, suicídio, ou igrejas e líderes com nome precisam disso antes de serem publicadas."
+      }
+    },
+    {
+      "id": "language",
+      "title": { "en": "Language", "es": "Idioma", "pt": "Idioma" },
+      "who": {
+        "en": "A native speaker of Spanish or Portuguese.",
+        "es": "Un hablante nativo de español o portugués.",
+        "pt": "Um falante nativo de espanhol ou português."
+      },
+      "covers": {
+        "en": "Whether a translation reads naturally and says what the English says, Bible passages and confidence labels included.",
+        "es": "Si una traducción se lee con naturalidad y dice lo que dice el inglés, incluidos los pasajes bíblicos y las etiquetas de confianza.",
+        "pt": "Se uma tradução soa natural e diz o que o inglês diz, incluindo as passagens bíblicas e os rótulos de confiança."
+      }
+    }
+  ],
+  "people": []
+}

@@ -17,11 +17,15 @@ standing:
   - label: our read
     claim: "Paul's limit in 1 Timothy 2 addressed a local problem in Ephesus, where false teachers were spreading their ideas through certain households, and is not a universal ban on women teaching or leading."
 reading:
-  - "Richard Bauckham, *Gospel Women: Studies of the Named Women in the Gospels* (Eerdmans, 2002)."
-  - "Eldon Jay Epp, *Junia: The First Woman Apostle* (Fortress, 2005). How a woman apostle became a man in later translations."
-  - "Lucy Peppiatt, *Rediscovering Scripture's Vision for Women* (IVP Academic, 2019). The case for the local reading, carefully made."
-  - "Andreas J. Köstenberger and Thomas R. Schreiner, eds., *Women in the Church: An Interpretation and Application of 1 Timothy 2:9–15*, 3rd ed. (Crossway, 2016). The strongest case for the universal reading, from scholars who hold it."
-  - "Beth Allison Barr, *The Making of Biblical Womanhood* (Brazos, 2021). A historian on how ideas about women's roles changed over the centuries."
+  - ref: bauckham-2002-gospel-women
+  - ref: epp-2005-junia
+    note: "How a woman apostle became a man in later translations."
+  - ref: peppiatt-2019-women
+    note: "The case for the local reading, carefully made."
+  - ref: kostenberger-2016-women
+    note: "The strongest case for the universal reading, from scholars who hold it."
+  - ref: barr-2021-womanhood
+    note: "A historian on how ideas about women's roles changed over the centuries."
 related:
   - { href: "/course/9", label: "Session 9: The resurrection: the evidence and the claim" }
   - { href: "/questions/us-and-them", label: "Does God sort people into us and them?" }

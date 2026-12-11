@@ -13,6 +13,7 @@ import { getCurrentUser } from '@/lib/session';
 import { familyWords, getFamilies, getFamily, markedVerse } from '@/lib/word-families';
 import { IconTile, PageHeader } from '@/components/ui';
 import { ReadingProgress } from '@/components/reading';
+import { ReviewLedger } from '@/components/review-ledger';
 import { FreeAccountTag } from '@/components/member-gate';
 import { F } from '../copy';
 import { origAttrs } from '@/lib/word-segments';
@@ -129,6 +130,8 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
               </p>
             </section>
           )}
+
+          <ReviewLedger reviews={f.reviews} lang={lang} textLang={f.lang} className="mt-10" />
 
           <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
             <div className="space-y-5">

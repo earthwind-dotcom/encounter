@@ -5,6 +5,7 @@ import { cache } from 'react';
 import matter from 'gray-matter';
 import { readingMinutes } from './content';
 import { smartQuotes } from './typography';
+import { parseReviews, type Review } from './reviews';
 import { pick, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
 import { englishChip } from './course-outline';
@@ -107,6 +108,8 @@ export interface Lesson {
   body: string;
   minutes: number;
   translated: boolean;
+  /** The review ledger (src/lib/reviews.ts); empty until a person has checked the lesson. */
+  reviews: Review[];
 }
 
 export const lessonKey = (n: number) => `study:${n}`;
@@ -128,6 +131,7 @@ function readLesson(file: string, translated: boolean): Lesson {
     body: content.trim(),
     minutes: readingMinutes(content),
     translated,
+    reviews: parseReviews(data.reviews),
   };
 }
 

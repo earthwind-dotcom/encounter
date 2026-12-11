@@ -14,9 +14,12 @@ standing:
   - label: our read
     claim: "La duda no es lo contrario de la fe. La certeza muchas veces es un sustituto de ella. Lo contrario de la fe es negarse del todo a confiar."
 reading:
-  - "Peter Enns, *The Sin of Certainty* (HarperOne, 2016). Sobre por qué necesitar certeza puede estorbar la confianza en Dios."
-  - "Matthew W. Bates, *Salvation by Allegiance Alone* (Baker Academic, 2017). Sobre pistis como lealtad."
-  - "Madre Teresa, *Ven, sé mi luz* (Come Be My Light, ed. Brian Kolodiejchuk, Doubleday, 2007). Sus cartas privadas, que revelan décadas de oscuridad espiritual mientras seguía sirviendo."
+  - ref: enns-2016-sin-of-certainty
+    note: "Sobre por qué necesitar certeza puede estorbar la confianza en Dios."
+  - ref: bates-2017-allegiance
+    note: "Sobre pistis como lealtad."
+  - ref: teresa-2007-come-be-my-light
+    note: "Sus cartas privadas, que revelan décadas de oscuridad espiritual mientras seguía sirviendo."
 related:
   - { href: "/course/11", label: "Sesión 11: ¿Se puede seguirlo y aún dudar?" }
   - { href: "/questions/wishful-thinking", label: "¿No es la fe solo pensamiento ilusorio?" }

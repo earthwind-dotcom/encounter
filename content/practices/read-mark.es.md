@@ -8,8 +8,10 @@ short: >-
   primeros oyentes. Cada vez que alguien se asombra o tiene miedo, haz una marca.
 passage: "Marcos 1-16"
 sources:
-  - "Bruce M. Metzger, *A Textual Commentary on the Greek New Testament* (2nd ed., United Bible Societies, 1994). Sobre cómo terminan las copias más antiguas de Marcos."
-  - "Mark L. Strauss, *Four Portraits, One Jesus* (Zondervan, 2007). Una introducción accesible a los cuatro relatos."
+  - ref: metzger-1994-textual-commentary
+    note: "Sobre cómo terminan las copias más antiguas de Marcos."
+  - ref: strauss-2007-four-portraits
+    note: "Una introducción accesible a los cuatro relatos."
 related:
   - { href: "/study/2", label: "Leer bien la Biblia: Lee primero el libro completo" }
   - { href: "/questions/gospels-written-later", label: "¿No se escribieron los Evangelios décadas después, por gente que no estuvo ahí?" }

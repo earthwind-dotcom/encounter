@@ -19,9 +19,11 @@ standing:
   - label: our read
     claim: "Christian hope isn't that you'll escape your body and this world. It's that God will put both right, and you'll be there."
 reading:
-  - "N. T. Wright, *Surprised by Hope* (HarperOne, 2008). The most readable account of what Christians actually hope for."
-  - "Jon D. Levenson, *Resurrection and the Restoration of Israel* (Yale University Press, 2006). A Jewish scholar on the roots of resurrection hope."
-  - "J. Richard Middleton, *A New Heaven and a New Earth* (Baker Academic, 2014)."
+  - ref: wright-2008-surprised-by-hope
+    note: "The most readable account of what Christians actually hope for."
+  - ref: levenson-2006-resurrection
+    note: "A Jewish scholar on the roots of resurrection hope."
+  - ref: middleton-2014-new-heaven
 related:
   - { href: "/library/roots/nephesh", label: "Roots: Soul (nephesh)" }
   - { href: "/library/reflections/dead-rise", label: "Reflection: The Dead Rise First" }

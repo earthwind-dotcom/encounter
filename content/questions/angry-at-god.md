@@ -14,10 +14,13 @@ standing:
   - label: our read
     claim: "Anger spoken to God is closer to faith than polite silence is. The opposite of faith isn't complaint. It's walking away without saying anything."
 reading:
-  - "Walter Brueggemann, *The Message of the Psalms* (Augsburg, 1984). On why the Psalms keep the angry prayers in."
-  - "C. S. Lewis, *A Grief Observed* (Faber and Faber, 1961). His journal after his wife died, angry at God on the page."
-  - "Nicholas Wolterstorff, *Lament for a Son* (Eerdmans, 1987). A philosopher writing after his son's death in a climbing accident."
-  - "Mark Vroegop, *Dark Clouds, Deep Mercy: Discovering the Grace of Lament* (Crossway, 2019)."
+  - ref: brueggemann-1984-psalms
+    note: "On why the Psalms keep the angry prayers in."
+  - ref: lewis-1961-grief
+    note: "His journal after his wife died, angry at God on the page."
+  - ref: wolterstorff-1987-lament
+    note: "A philosopher writing after his son's death in a climbing accident."
+  - ref: vroegop-2019-dark-clouds
 related:
   - { href: "/practices/lament", label: "Practice: Tell God the truth about how bad it is" }
   - { href: "/questions/suffering", label: "If God is good, why is there so much suffering?" }

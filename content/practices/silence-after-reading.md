@@ -8,7 +8,8 @@ short: >-
   Write one line about what stayed with you. That's it.
 passage: "Mark 4:35-41"
 sources:
-  - "Constance M. Cherry, *The Worship Architect: A Blueprint for Designing Culturally Relevant and Biblically Faithful Services* (Baker Academic, 2010). On silence and other ways people can respond to what they've heard."
+  - ref: cherry-2010-worship-architect
+    note: "On silence and other ways people can respond to what they've heard."
 related:
   - { href: "/practices/breath-prayer", label: "Practice: One sentence, said on a breath" }
   - { href: "/study/1", label: "Reading the Bible Well: Why read slowly at all?" }

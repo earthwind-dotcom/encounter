@@ -40,13 +40,36 @@ In Markdown, write `[consensus]`, `[debated: the two views]`, or `[our read]`. T
   records, drop it rather than soften it.
 - Give author, title, publisher and year. Prefer books a curious reader can actually get.
 - Present the strongest skeptical voice fairly (Ehrman is on several reading lists on purpose).
+- **One bibliography.** Every work the site cites is in `content/bibliography.json`, once, under a
+  stable key (`ehrman-2012-did-jesus-exist`). Hard Question `reading:` and practice / word family
+  `sources:` lists cite by key, with a note in the page's language:
+  `- { ref: dunn-1998-paul, note: "on flesh and Spirit in Paul." }`. The citation line is built
+  from the entry, so fix a book's details there, once. The prose lists (course "Sources.", lesson
+  "To go further", Library apparatus) still carry their own text; any title they italicize must be
+  registered. A new work goes into the bibliography only when a page cites it, with only the
+  details you have checked (leave a field out rather than guess, and say why in `notes`). `npm test`
+  fails on an unknown key, a duplicate entry, an unregistered title, or an entry no page cites.
 - Where something is widely repeated but unchecked, say so on the page instead of printing it.
 
 ## Content status
 
 Sessions carry `status:` in frontmatter: `outline` → `draft` → `reviewed` → `published`. The app
-tells readers when a session is an outline or a draft. Hard Questions carry `reviewed: true` once
-a second person has checked the facts and the sources. **As of 2026-09-28 none are reviewed.**
+tells readers when a session is an outline or a draft.
+
+**The review ledger.** Who has checked a page is recorded in its frontmatter and shown to readers
+under the sources (Hard Questions, sessions, lessons, practices, word families):
+
+```yaml
+reviews:
+  - { who: jdoe, role: sources, date: 2027-01-15, scope: "Every citation and date" }
+```
+
+`who` must be a person in `content/reviewers.json` (the public register at /about/reviewers) and
+`role` one of the register's roles that person holds: `scholar`, `sources`, `pastoral`, `language`.
+A page with no entry says "Not yet reviewed by a scholar". Only a named person's review goes in the
+ledger: tests and AI critique (such as the 2026-12-09 critic panel) are not reviews. The old
+`reviewed: true` flag is retired. **As of 2026-12-11 nobody is named and no page is reviewed.**
+Naming a reviewer, and whether names are public, is Irwin's call.
 
 ## Pastoral guardrails
 

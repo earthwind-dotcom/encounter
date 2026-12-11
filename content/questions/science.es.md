@@ -17,9 +17,12 @@ standing:
   - label: our read
     claim: "La ciencia te dice cómo funciona el mundo. No puede decirte por qué hay un mundo, ni si tu vida significa algo. Esas preguntas siguen abiertas, y siguen siendo tuyas."
 reading:
-  - "Francis S. Collins, *¿Cómo habla Dios?* (The Language of God, Free Press, 2006). Del genetista que dirigió el Proyecto Genoma Humano."
-  - "Ronald L. Numbers, ed., *Galileo Goes to Jail and Other Myths about Science and Religion* (Harvard University Press, 2009). Historiadores desarman los mitos populares."
-  - "John H. Walton, *The Lost World of Genesis One* (IVP Academic, 2009). Sobre lo que Génesis 1 significaba para sus primeros lectores."
+  - ref: collins-2006-language-of-god
+    note: "Del genetista que dirigió el Proyecto Genoma Humano."
+  - ref: numbers-2009-galileo
+    note: "Historiadores desarman los mitos populares."
+  - ref: walton-2009-lost-world
+    note: "Sobre lo que Génesis 1 significaba para sus primeros lectores."
 related:
   - { href: "/library/roots/raqia", label: "Roots: Firmamento (raqia)" }
   - { href: "/library/provenance/genesis", label: "Provenance: Génesis 1 y sus vecinos" }

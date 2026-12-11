@@ -19,9 +19,12 @@ standing:
   - label: our read
     claim: "El miedo es un mal fundamento para la confianza. Nombramos el juicio con honestidad y nunca lo usamos como presión."
 reading:
-  - "Preston Sprinkle, ed., *Four Views on Hell*, 2.ª ed. (Zondervan, 2016). Cada visión defendida por alguien que la sostiene."
-  - "Edward William Fudge, *The Fire That Consumes*, 3.ª ed. (Cascade, 2011). El argumento a favor de la inmortalidad condicional."
-  - "David Bentley Hart, *That All Shall Be Saved* (Yale University Press, 2019). El argumento a favor de la restauración universal."
+  - ref: sprinkle-2016-four-views-hell
+    note: "Cada visión defendida por alguien que la sostiene."
+  - ref: fudge-2011-fire
+    note: "El argumento a favor de la inmortalidad condicional."
+  - ref: hart-2019-all-saved
+    note: "El argumento a favor de la restauración universal."
 related:
   - { href: "/library/roots/sheol", label: "Roots: Infierno (Seol)" }
   - { href: "/library/roots/aionios", label: "Roots: Eterno (aionios)" }

@@ -8,7 +8,8 @@ short: >-
   honestidade. Ser conhecido por alguém é parte do que tudo isso significa.
 passage: "Tiago 5:16"
 sources:
-  - "Dietrich Bonhoeffer, *Life Together* (1939; English translation, Harper and Row, 1954). Um livro curto sobre a vida em comunidade, escrito para um pequeno seminário clandestino na Alemanha nazista."
+  - ref: bonhoeffer-1954-life-together
+    note: "Um livro curto sobre a vida em comunidade, escrito para um pequeno seminário clandestino na Alemanha nazista."
 related:
   - { href: "/questions/church-hurt-me", label: "A igreja me machucou. Por que eu chegaria perto disso de novo?" }
   - { href: "/course/13", label: "Sessão 13: A igreja, para quê, com esse histórico?" }

@@ -14,10 +14,12 @@ standing:
   - label: our read
     claim: "Christianity doesn't offer an explanation for every tragedy. It offers a God who suffers with us in Jesus, and a promise that suffering won't have the last word."
 reading:
-  - "N. T. Wright, *Evil and the Justice of God* (IVP, 2006)."
-  - "Bart D. Ehrman, *God's Problem* (HarperOne, 2008). Why suffering led one scholar away from faith. Honest, and worth reading."
-  - "C. S. Lewis, *A Grief Observed* (1961). Written after his wife died. Raw, not theoretical."
-  - "Kate Bowler, *Everything Happens for a Reason: And Other Lies I've Loved* (Random House, 2018)."
+  - ref: wright-2006-evil
+  - ref: ehrman-2008-gods-problem
+    note: "Why suffering led one scholar away from faith. Honest, and worth reading."
+  - ref: lewis-1961-grief
+    note: "Written after his wife died. Raw, not theoretical."
+  - ref: bowler-2018-everything-happens
 related:
   - { href: "/library/reflections/psalm88", label: "Reflection: The Psalm That Ends in the Dark" }
   - { href: "/library/reflections/rule-breaks", label: "Reflection: When the Rule Breaks (Job 21)" }

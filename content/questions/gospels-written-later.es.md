@@ -19,10 +19,12 @@ standing:
   - label: strong majority
     claim: "El resumen breve que Pablo cita en 1 Corintios 15:3–7 ya era una tradición fija cuando él la recibió, muy probablemente pocos años después de la crucifixión."
 reading:
-  - "Richard Bauckham, *Jesus and the Eyewitnesses*, 2.ª ed. (Eerdmans, 2017). El argumento más fuerte de que los Evangelios se apoyan en testigos presenciales."
-  - "Bart D. Ehrman, *Jesus Before the Gospels* (HarperOne, 2016). El argumento más fuerte de que la memoria fue cambiando las historias al contarlas."
-  - "Richard A. Burridge, *What Are the Gospels? A Comparison with Graeco-Roman Biography* (Cambridge University Press, 1992)."
-  - "Craig S. Keener, *Christobiography: Memory, History, and the Reliability of the Gospels* (Eerdmans, 2019)."
+  - ref: bauckham-2017-eyewitnesses
+    note: "El argumento más fuerte de que los Evangelios se apoyan en testigos presenciales."
+  - ref: ehrman-2016-before-the-gospels
+    note: "El argumento más fuerte de que la memoria fue cambiando las historias al contarlas."
+  - ref: burridge-1992-gospels
+  - ref: keener-2019-christobiography
 related:
   - { href: "/library/provenance/gospels", label: "Provenance: ¿Quién escribió los Evangelios?" }
   - { href: "/library/reflections/luke-checked", label: "Reflexión: Lucas investigó" }

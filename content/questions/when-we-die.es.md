@@ -19,9 +19,11 @@ standing:
   - label: our read
     claim: "La esperanza cristiana no es que escaparás de tu cuerpo y de este mundo. Es que Dios los pondrá en orden a los dos, y tú estarás ahí."
 reading:
-  - "N. T. Wright, *Surprised by Hope* (HarperOne, 2008). El relato más legible de lo que los cristianos realmente esperan."
-  - "Jon D. Levenson, *Resurrection and the Restoration of Israel* (Yale University Press, 2006). Un especialista judío sobre las raíces de la esperanza en la resurrección."
-  - "J. Richard Middleton, *A New Heaven and a New Earth* (Baker Academic, 2014)."
+  - ref: wright-2008-surprised-by-hope
+    note: "El relato más legible de lo que los cristianos realmente esperan."
+  - ref: levenson-2006-resurrection
+    note: "Un especialista judío sobre las raíces de la esperanza en la resurrección."
+  - ref: middleton-2014-new-heaven
 related:
   - { href: "/library/roots/nephesh", label: "Roots: Alma (nefesh)" }
   - { href: "/library/reflections/dead-rise", label: "Reflexión: Los muertos resucitan primero" }

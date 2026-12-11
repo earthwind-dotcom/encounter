@@ -16,9 +16,12 @@ standing:
   - label: our read
     claim: "Small, boring, daily practices, kept up with other people, change a life more than big emotional moments."
 reading:
-  - "Dallas Willard, *The Divine Conspiracy* (HarperSanFrancisco, 1998). On discipleship as learning to live the way Jesus lived."
-  - "John Mark Comer, *Practicing the Way* (WaterBrook, 2024). A practical guide to a rhythm of life with Jesus."
-  - "Dietrich Bonhoeffer, *Discipleship* (1937; often published as *The Cost of Discipleship*). Written in Nazi Germany by a pastor later executed for resisting."
+  - ref: willard-1998-divine-conspiracy
+    note: "On discipleship as learning to live the way Jesus lived."
+  - ref: comer-2024-practicing
+    note: "A practical guide to a rhythm of life with Jesus."
+  - ref: bonhoeffer-1937-discipleship
+    note: "Often published as *The Cost of Discipleship*. Written in Nazi Germany by a pastor later executed for resisting."
 related:
   - { href: "/course/12", label: "Session 12: Prayer, silence, and Scripture" }
   - { href: "/course/13", label: "Session 13: The church, why bother given the record" }

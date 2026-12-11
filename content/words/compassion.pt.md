@@ -25,9 +25,11 @@ verses:
   - ref: "Isaiah 49:15"
     strong: H7355
 sources:
-  - "Phyllis Trible, *God and the Rhetoric of Sexuality* (Fortress, 1978), sobre a palavra hebraica para ventre e a compaixão de Deus."
-  - "Kenneth E. Bailey, *Finding the Lost: Cultural Keys to Luke 15* (Concordia, 1992)."
+  - ref: trible-1978-rhetoric
+    note: "sobre a palavra hebraica para ventre e a compaixão de Deus."
+  - ref: bailey-1992-finding-the-lost
   - "Dados das palavras: alinhamento da Berean Standard Bible e léxicos do STEPBible (CC BY 4.0), como no estudo de palavras deste site."
+
 ---
 
 ## A família

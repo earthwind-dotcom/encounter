@@ -15,10 +15,13 @@ standing:
   - label: our read
     claim: "El enojo dicho a Dios está más cerca de la fe que un silencio educado. Lo contrario de la fe no es la queja. Es irse sin decir nada."
 reading:
-  - "Walter Brueggemann, *The Message of the Psalms* (Augsburg, 1984). Sobre por qué los Salmos conservan las oraciones enojadas."
-  - "C. S. Lewis, *Una pena en observación* (A Grief Observed, Faber and Faber, 1961). Su diario tras la muerte de su esposa, enojado con Dios en la página."
-  - "Nicholas Wolterstorff, *Lament for a Son* (Eerdmans, 1987). Un filósofo que escribe tras la muerte de su hijo en un accidente de montaña."
-  - "Mark Vroegop, *Dark Clouds, Deep Mercy: Discovering the Grace of Lament* (Crossway, 2019)."
+  - ref: brueggemann-1984-psalms
+    note: "Sobre por qué los Salmos conservan las oraciones enojadas."
+  - ref: lewis-1961-grief
+    note: "Su diario tras la muerte de su esposa, enojado con Dios en la página."
+  - ref: wolterstorff-1987-lament
+    note: "Un filósofo que escribe tras la muerte de su hijo en un accidente de montaña."
+  - ref: vroegop-2019-dark-clouds
 related:
   - { href: "/practices/lament", label: "Práctica: Dile a Dios la verdad sobre lo mal que está" }
   - { href: "/questions/suffering", label: "Si Dios es bueno, ¿por qué hay tanto sufrimiento?" }

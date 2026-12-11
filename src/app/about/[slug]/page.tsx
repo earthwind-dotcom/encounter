@@ -7,6 +7,7 @@ import { pick, t } from '@/lib/i18n';
 import { ArticleHtml } from '@/components/article-html';
 import { Plate } from '@/components/photo';
 import { AuthorIntro } from '@/components/author-note';
+import { ReviewerRegister } from '@/components/reviewer-register';
 import { marginLabels } from '@/lib/annotate';
 import { PHOTOS } from '@/lib/photos';
 import { seo } from '@/lib/seo';
@@ -86,6 +87,7 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
                 </p>
               )}
               <div className="prose" dangerouslySetInnerHTML={{ __html: marginLabels(renderMarkdown(doc.md.body, doc.lang)) }} />
+              {slug === 'reviewers' && <ReviewerRegister lang={lang} />}
             </article>
           )
         )}

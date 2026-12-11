@@ -19,10 +19,13 @@ standing:
   - label: our read
     claim: "Jesus is the clearest picture of what God is like. Where a text seems to contradict him, we let him have the final word."
 reading:
-  - "Peter Enns, *The Bible Tells Me So* (HarperOne, 2014). Plain-spoken and honest about these texts."
-  - "Paul Copan, *Is God a Moral Monster?* (Baker, 2011). A defense of the texts in their ancient context."
-  - "Gregory A. Boyd, *The Crucifixion of the Warrior God* (Fortress, 2017). Reading violent portraits of God through the cross."
-  - "Eric A. Seibert, *Disturbing Divine Behavior* (Fortress, 2009)."
+  - ref: enns-2014-tells-me-so
+    note: "Plain-spoken and honest about these texts."
+  - ref: copan-2011-moral-monster
+    note: "A defense of the texts in their ancient context."
+  - ref: boyd-2017-warrior-god
+    note: "Reading violent portraits of God through the cross."
+  - ref: seibert-2009-disturbing
 related:
   - { href: "/library/provenance/ruth", label: "Provenance: The canon arguing with itself" }
   - { href: "/library/reflections/moabite", label: "Reflection: A Moabite in the Family Tree" }

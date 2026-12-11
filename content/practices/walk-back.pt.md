@@ -8,8 +8,10 @@ short: >-
   faria diferente. Uma versão simples de uma oração que as pessoas usam há quase quinhentos anos.
 passage: "Salmo 139:23-24"
 sources:
-  - "Ignatius of Loyola, *Spiritual Exercises* (approved 1548). A origem do exame diário; há muitas traduções."
-  - "Mark E. Thibodeaux, *Reimagining the Ignatian Examen* (Loyola Press, 2015). Variações curtas e práticas."
+  - ref: ignatius-1548-exercises
+    note: "A origem do exame diário; há muitas traduções."
+  - ref: thibodeaux-2015-examen
+    note: "Variações curtas e práticas."
 related:
   - { href: "/practices/sabbath-hour", label: "Prática: Uma hora em que você não produz nada" }
   - { href: "/course/12", label: "Sessão 12: Oração, silêncio e a Bíblia" }

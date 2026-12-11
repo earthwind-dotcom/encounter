@@ -21,10 +21,13 @@ standing:
   - label: our read
     claim: "La mejor explicación de toda la evidencia en conjunto es que algo le pasó a Jesús, no solo a sus seguidores. Es un juicio, y lo marcamos como tal."
 reading:
-  - "N. T. Wright, *The Resurrection of the Son of God* (Fortress, 2003). El gran argumento a favor, de un importante especialista del Nuevo Testamento."
-  - "Dale C. Allison Jr., *The Resurrection of Jesus: Apologetics, Polemics, History* (T&T Clark, 2021). Un creyente que toma en serio cada argumento escéptico, incluidas las visiones de duelo."
-  - "Bart D. Ehrman, *How Jesus Became God* (HarperOne, 2014). El argumento en contra, de un historiador agnóstico."
-  - "Michael R. Licona, *The Resurrection of Jesus: A New Historiographical Approach* (IVP Academic, 2010)."
+  - ref: wright-2003-resurrection
+    note: "El gran argumento a favor, de un importante especialista del Nuevo Testamento."
+  - ref: allison-2021-resurrection
+    note: "Un creyente que toma en serio cada argumento escéptico, incluidas las visiones de duelo."
+  - ref: ehrman-2014-how-jesus-became-god
+    note: "El argumento en contra, de un historiador agnóstico."
+  - ref: licona-2010-resurrection
 related:
   - { href: "/course/9", label: "Sesión 9: La resurrección, la evidencia y la afirmación" }
   - { href: "/library/reflections/dead-rise", label: "Reflexión: Los muertos resucitan primero" }

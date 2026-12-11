@@ -4,6 +4,8 @@ import path from 'node:path';
 import { cache } from 'react';
 import matter from 'gray-matter';
 import type { Lang } from './i18n';
+import { citeLines } from './bibliography';
+import { parseReviews, type Review } from './reviews';
 
 /**
  * Practices: small things to try before believing anything, the "Try This" series from the
@@ -59,6 +61,8 @@ export interface Practice {
   body: string;
   lang: Lang;
   translated: boolean;
+  /** The review ledger (src/lib/reviews.ts). */
+  reviews: Review[];
 }
 
 export const practiceKey = (slug: string) => `practice:${slug}`;
@@ -73,11 +77,12 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Prac
     short: String(data.short ?? '').trim(),
     time: String(data.time ?? ''),
     passage: String(data.passage ?? ''),
-    sources: (data.sources ?? []) as string[],
+    sources: citeLines(data.sources, lang),
     related: (data.related ?? []) as { href: string; label: string }[],
     body: localizeHeadings(content.trim(), lang),
     lang,
     translated,
+    reviews: parseReviews(data.reviews),
   };
 }
 

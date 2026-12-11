@@ -17,10 +17,14 @@ standing:
   - label: our read
     claim: "Jesus kept giving honor to people who had lost it, and took on public shame himself. That's good news for people whose deepest wound is not 'I did something wrong' but 'I am not worth much.'"
 reading:
-  - "David A. deSilva, *Honor, Patronage, Kinship & Purity: Unlocking New Testament Culture* (IVP Academic, 2000). The clearest introduction, written for readers of the Bible."
-  - "Bruce J. Malina, *The New Testament World: Insights from Cultural Anthropology*, 3rd ed. (Westminster John Knox, 2001). The book that made the model widely known."
-  - "Kenneth E. Bailey, *Jesus Through Middle Eastern Eyes* (IVP Academic, 2008). The parables and meals read through Middle Eastern village life; vivid, and sometimes argued with."
-  - "Jayson Georges and Mark D. Baker, *Ministering in Honor-Shame Cultures* (IVP Academic, 2016). What this means for sharing faith today."
+  - ref: desilva-2000-honor
+    note: "The clearest introduction, written for readers of the Bible."
+  - ref: malina-2001-nt-world
+    note: "The book that made the model widely known."
+  - ref: bailey-2008-middle-eastern-eyes
+    note: "The parables and meals read through Middle Eastern village life; vivid, and sometimes argued with."
+  - ref: georges-2016-honor-shame
+    note: "What this means for sharing faith today."
 related:
   - { href: "/course/4", label: "Session 4: The world he walked into" }
   - { href: "/course/7", label: "Session 7: Why he ate with the wrong people" }

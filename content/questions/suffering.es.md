@@ -14,10 +14,12 @@ standing:
   - label: our read
     claim: "El cristianismo no ofrece una explicación para cada tragedia. Ofrece un Dios que sufre con nosotros en Jesús, y una promesa de que el sufrimiento no tendrá la última palabra."
 reading:
-  - "N. T. Wright, *Evil and the Justice of God* (IVP, 2006)."
-  - "Bart D. Ehrman, *God's Problem* (HarperOne, 2008). Por qué el sufrimiento alejó de la fe a un especialista. Honesto, y vale la pena leerlo."
-  - "C. S. Lewis, *Una pena en observación* (A Grief Observed, 1961). Escrito tras la muerte de su esposa. Crudo, no teórico."
-  - "Kate Bowler, *Everything Happens for a Reason: And Other Lies I've Loved* (Random House, 2018)."
+  - ref: wright-2006-evil
+  - ref: ehrman-2008-gods-problem
+    note: "Por qué el sufrimiento alejó de la fe a un especialista. Honesto, y vale la pena leerlo."
+  - ref: lewis-1961-grief
+    note: "Escrito tras la muerte de su esposa. Crudo, no teórico."
+  - ref: bowler-2018-everything-happens
 related:
   - { href: "/library/reflections/psalm88", label: "Reflexión: El salmo que termina en la oscuridad" }
   - { href: "/library/reflections/rule-breaks", label: "Reflexión: Cuando la regla se rompe (Job 21)" }

@@ -20,10 +20,13 @@ standing:
   - label: our read
     claim: "Jesus' actions claimed an authority that belonged to God alone. The earliest Christians didn't invent his divinity later; they were trying to find words for what they'd already seen."
 reading:
-  - "Larry W. Hurtado, *Lord Jesus Christ: Devotion to Jesus in Earliest Christianity* (Eerdmans, 2003). The landmark study of how early Jesus was worshipped."
-  - "Richard Bauckham, *Jesus and the God of Israel* (Eerdmans, 2008)."
-  - "Bart D. Ehrman, *How Jesus Became God* (HarperOne, 2014). The case that Jesus didn't claim divinity and his followers came to believe it."
-  - "Michael F. Bird and others, *How God Became Jesus* (Zondervan, 2014). A direct response to Ehrman, published the same year."
+  - ref: hurtado-2003-lord-jesus-christ
+    note: "The landmark study of how early Jesus was worshipped."
+  - ref: bauckham-2008-god-of-israel
+  - ref: ehrman-2014-how-jesus-became-god
+    note: "The case that Jesus didn't claim divinity and his followers came to believe it."
+  - ref: bird-2014-how-god-became-jesus
+    note: "A direct response to Ehrman, published the same year."
 related:
   - { href: "/questions/did-jesus-exist", label: "Did Jesus even exist?" }
   - { href: "/questions/resurrection", label: "Did the resurrection actually happen?" }

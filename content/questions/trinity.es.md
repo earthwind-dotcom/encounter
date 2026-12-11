@@ -17,10 +17,13 @@ standing:
   - label: our read
     claim: "La filosofía griega aportó las palabras, no la experiencia. La Trinidad es el intento de la iglesia de decir con cuidado lo que sus primeros miembros judíos ya hacían: orar al Padre, por medio del Hijo, en el Espíritu."
 reading:
-  - "Larry W. Hurtado, *Lord Jesus Christ: Devotion to Jesus in Earliest Christianity* (Eerdmans, 2003). El estudio principal sobre qué tan temprano empezó esta devoción."
-  - "Richard Bauckham, *Jesus and the God of Israel* (Eerdmans, 2008)."
-  - "Bart D. Ehrman, *How Jesus Became God* (HarperOne, 2014). La versión escéptica más fuerte, de un especialista que acepta que la visión elevada de Jesús llegó temprano, pero la lee de otra forma."
-  - "Fred Sanders, *The Deep Things of God: How the Trinity Changes Everything* (Crossway, 2010). Por qué importa para la fe de todos los días."
+  - ref: hurtado-2003-lord-jesus-christ
+    note: "El estudio principal sobre qué tan temprano empezó esta devoción."
+  - ref: bauckham-2008-god-of-israel
+  - ref: ehrman-2014-how-jesus-became-god
+    note: "La versión escéptica más fuerte, de un especialista que acepta que la visión elevada de Jesús llegó temprano, pero la lee de otra forma."
+  - ref: sanders-2010-deep-things
+    note: "Por qué importa para la fe de todos los días."
 related:
   - { href: "/questions/did-jesus-claim-to-be-god", label: "¿De verdad Jesús afirmó alguna vez ser Dios?" }
   - { href: "/course/3", label: "Sesión 3: ¿Quién fue Jesús, como hecho histórico?" }

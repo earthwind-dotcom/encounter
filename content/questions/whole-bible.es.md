@@ -17,9 +17,11 @@ standing:
   - label: our read
     claim: "Jesús es la Palabra de Dios en persona. La Biblia es el testigo que apunta a él. Lo conoces a través de ella; no tienes que defenderla antes de que se te permita conocerlo."
 reading:
-  - "Peter Enns, *Inspiration and Incarnation*, 2.ª ed. (Baker Academic, 2015). Sobre la Biblia como plenamente humana y plenamente palabra de Dios."
-  - "Peter Enns, *The Bible Tells Me So* (HarperOne, 2014). La versión accesible."
-  - "N. T. Wright, *Scripture and the Authority of God* (HarperOne, 2011)."
+  - ref: enns-2015-inspiration
+    note: "Sobre la Biblia como plenamente humana y plenamente palabra de Dios."
+  - ref: enns-2014-tells-me-so
+    note: "La versión accesible."
+  - ref: wright-2011-scripture-authority
   - "El pódcast The Bible for Normal People (peteenns.com). Especialistas hablando claro sobre cómo funciona la Biblia."
 related:
   - { href: "/course/2", label: "Sesión 2: ¿En qué sentido es esto palabra de Dios?" }

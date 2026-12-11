@@ -13,9 +13,12 @@ standing:
   - label: our read
     claim: "La evidencia más fuerte de que el cristianismo no es simple cumplimiento de deseos es su contenido. Un mesías crucificado era lo último que alguien quería en el siglo I."
 reading:
-  - "Timothy Keller, *¿Es razonable creer en Dios?* (The Reason for God, Dutton, 2008). Objeciones honestas, tomadas en serio, por un pastor que pasó años respondiéndolas en Nueva York."
-  - "C. S. Lewis, *Mero cristianismo* (Mere Christianity, 1952). Especialmente su argumento del deseo."
-  - "Sigmund Freud, *El porvenir de una ilusión* (1927). La formulación clásica de la objeción. Vale leerla en el original."
+  - ref: keller-2008-reason
+    note: "Objeciones honestas, tomadas en serio, por un pastor que pasó años respondiéndolas en Nueva York."
+  - ref: lewis-1952-mere
+    note: "Especialmente su argumento del deseo."
+  - ref: freud-1927-future-illusion
+    note: "La formulación clásica de la objeción. Vale leerla en el original."
 related:
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
   - { href: "/questions/resurrection", label: "¿De verdad resucitó Jesús?" }

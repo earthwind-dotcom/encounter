@@ -17,10 +17,14 @@ standing:
   - label: our read
     claim: "The Spirit is God present with you now. Whatever someone believes about particular gifts, that's the heart of it."
 reading:
-  - "Gordon D. Fee, *Paul, the Spirit, and the People of God* (Hendrickson, 1996). A Pentecostal New Testament scholar, careful and readable."
-  - "Wayne Grudem, ed., *Are Miraculous Gifts for Today? Four Views* (Zondervan, 1996). Cessationist, cautious, charismatic and Pentecostal writers answer each other."
-  - "Craig S. Keener, *Miracles: The Credibility of the New Testament Accounts* (Baker Academic, 2011). Two volumes of evidence and argument about miracle claims, ancient and modern."
-  - "Pew Research Center, *Global Christianity* (2011). The source for how many Christians worldwide are Pentecostal or charismatic."
+  - ref: fee-1996-paul-spirit
+    note: "A Pentecostal New Testament scholar, careful and readable."
+  - ref: grudem-1996-miraculous-gifts
+    note: "Cessationist, cautious, charismatic and Pentecostal writers answer each other."
+  - ref: keener-2011-miracles
+    note: "Two volumes of evidence and argument about miracle claims, ancient and modern."
+  - ref: pew-2011-global-christianity
+    note: "The source for how many Christians worldwide are Pentecostal or charismatic."
 related:
   - { href: "/questions/trinity", label: "Is the Trinity just Greek philosophy?" }
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }
