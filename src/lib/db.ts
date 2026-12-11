@@ -21,7 +21,24 @@ export interface Db {
 const g = globalThis as unknown as { __encounterDb?: Promise<Db> | null };
 let dbPromise: Promise<Db> | null = g.__encounterDb ?? null;
 
+/**
+ * Production must run on real Postgres. Without this check a missing DATABASE_URL would quietly
+ * start an empty embedded database on the container's disk, and every sign-up would be lost on the
+ * next deploy. PGLITE_DIR (CI's phone-layout run) or ALLOW_PGLITE=1 (a local `npm start`) opt in.
+ */
+export function assertProductionDatabase(env: NodeJS.ProcessEnv = process.env): void {
+  if (env.DATABASE_URL) return;
+  if (env.NODE_ENV !== 'production') return;
+  if (env.NEXT_PHASE === 'phase-production-build') return;
+  if (env.PGLITE_DIR || env.ALLOW_PGLITE === '1') return;
+  throw new Error('DATABASE_URL is not set in production. Set it, or set ALLOW_PGLITE=1 to run on the embedded database on purpose.');
+}
+
+/** Which engine this process uses: shown by /api/health. */
+export const dbEngine = (env: NodeJS.ProcessEnv = process.env): 'postgres' | 'pglite' => (env.DATABASE_URL ? 'postgres' : 'pglite');
+
 async function connect(): Promise<Db> {
+  assertProductionDatabase();
   const url = process.env.DATABASE_URL;
   if (url) {
     const { default: postgres } = await import('postgres');
