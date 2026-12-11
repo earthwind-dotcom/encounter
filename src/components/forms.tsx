@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useActionState, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { requestConversation, requestPasswordReset, signIn, signUp, type FormState } from '@/app/actions';
 import type { Lang } from '@/lib/i18n';
 
@@ -156,6 +157,9 @@ export function SignUpForm({ next, lang }: { next: string; lang: Lang }) {
 export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defaultName?: string; defaultContact?: string; lang: Lang }) {
   const c = (k: keyof typeof COPY) => COPY[k][lang];
   const { state, action, pending, v, round, error, checked } = useKeptForm(requestConversation);
+  // /talk?topic=follow (the stage panel's opt-in button) preselects that topic; anything unknown is ignored.
+  const asked = useSearchParams().get('topic') ?? '';
+  const preset = TOPICS.some(([k]) => k === asked) ? asked : '';
   if (state?.ok) {
     return (
       <div className="py-6 text-center" role="status">
@@ -171,7 +175,7 @@ export function TalkForm({ defaultName = '', defaultContact = '', lang }: { defa
       <label className="field"><span>{c('contact')}</span><input className="input" name="contact" defaultValue={v('contact', defaultContact)} required maxLength={160} /></label>
       <label className="field">
         <span>{c('about')}</span>
-        <select className="input" name="topic" defaultValue={v('topic')}>
+        <select className="input" name="topic" defaultValue={v('topic', preset)}>
           {TOPICS.map(([v, l]) => (
             <option key={v} value={v}>{l[lang]}</option>
           ))}

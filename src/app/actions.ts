@@ -1,6 +1,7 @@
 'use server';
 
 import { cleanStep, recordStep } from '@/lib/last-visited';
+import { clearStage, saveStage } from '@/lib/journey';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -298,16 +299,20 @@ export async function appendNotebookEntry(studyId: number, field: string, text: 
   return saveEntry(db, user.id, studyId, field, appendLine(existing, text));
 }
 
-const STAGES = ['curious', 'exploring', 'ready', 'following'] as const;
+// No revalidatePath here on purpose: it re-renders the page the picker sits on, and the session end
+// card and member home drop the question once it's answered, which would unmount the panel that
+// answers the choice. Those pages are dynamic, so the next visit reads the new answer anyway.
 export async function setStage(stage: string) {
   const user = await getCurrentUser();
-  if (!user || !(STAGES as readonly string[]).includes(stage)) return;
-  await (await getDb()).query(
-    `INSERT INTO journey_stage (user_id, stage) VALUES ($1, $2)
-     ON CONFLICT (user_id) DO UPDATE SET stage = EXCLUDED.stage, updated_at = now()`,
-    [user.id, stage],
-  );
-  revalidatePath('/account');
+  if (!user) return;
+  await saveStage(await getDb(), user.id, stage);
+}
+
+/** "I'd rather not say": deletes the answer. */
+export async function clearStageAction() {
+  const user = await getCurrentUser();
+  if (!user) return;
+  await clearStage(await getDb(), user.id);
 }
 
 // ---------- talk to someone ----------

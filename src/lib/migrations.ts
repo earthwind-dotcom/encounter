@@ -182,4 +182,16 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       );
     `,
   },
+  {
+    id: 11,
+    name: 'journey stage: add "not for me" and "taking space" as honest answers',
+    sql: `
+      -- Migration 3 wrote the CHECK inline, so Postgres named it journey_stage_stage_check.
+      -- Drop it by that name and add the wider one back under the same name: safe to run twice.
+      -- A no is never counted anywhere; "rather not say" deletes the row instead of storing it.
+      ALTER TABLE journey_stage DROP CONSTRAINT IF EXISTS journey_stage_stage_check;
+      ALTER TABLE journey_stage ADD CONSTRAINT journey_stage_stage_check
+        CHECK (stage IN ('curious', 'exploring', 'ready', 'following', 'not_for_me', 'taking_space'));
+    `,
+  },
 ];
