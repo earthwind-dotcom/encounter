@@ -1,14 +1,26 @@
-import { getDb } from '@/lib/db';
+import { dbEngine, getDb } from '@/lib/db';
+import { emailEnabled } from '@/lib/email';
+import { MIGRATIONS } from '@/lib/migrations';
 
 export const dynamic = 'force-dynamic';
 
-/** Railway's health check: the app is up and the database answers. */
+/**
+ * Railway's health check and the uptime monitor's target: the app is up, the database answers,
+ * and every migration this build knows about has been applied. Nothing secret is returned.
+ */
 export async function GET() {
+  const expected = Math.max(...MIGRATIONS.map((m) => m.id));
   try {
-    await (await getDb()).query('SELECT 1');
-    return Response.json({ ok: true });
+    const db = await getDb();
+    const [row] = await db.query<{ latest: number | null }>('SELECT max(id)::int AS latest FROM schema_migrations');
+    const latest = row?.latest ?? 0;
+    const ok = latest === expected;
+    return Response.json(
+      { ok, db: dbEngine(), migrations: { latest, expected }, email: emailEnabled() },
+      { status: ok ? 200 : 503, headers: { 'cache-control': 'no-store' } },
+    );
   } catch (err) {
     console.error('health check failed:', err);
-    return Response.json({ ok: false }, { status: 503 });
+    return Response.json({ ok: false, db: dbEngine(), migrations: { latest: null, expected } }, { status: 503, headers: { 'cache-control': 'no-store' } });
   }
 }

@@ -5,7 +5,7 @@ import { defineRailway, github, project, service } from "railway/iac";
 export const partial = "web";
 export default defineRailway(() => {
   const web = service("web", {
-    source: github("earthwind-dotcom/encounter", { branch: "main", checkSuites: false }),
+    source: github("earthwind-dotcom/encounter", { branch: "main", checkSuites: true }),
     build: { buildCommand: "npm run build", buildEnvironment: "V3", builder: "RAILPACK" },
     start: "npm start",
     healthcheck: "/api/health",
