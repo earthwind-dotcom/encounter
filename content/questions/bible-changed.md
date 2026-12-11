@@ -30,6 +30,8 @@ related:
   - { href: "/questions/gospels-written-later", label: "Weren't the Gospels written decades later?" }
   - { href: "/course/1", label: "Session 1: Where did these documents come from?" }
 sessions: [1]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 The idea goes like this: the Bible has been copied by hand, translated, retranslated and edited

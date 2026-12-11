@@ -27,6 +27,8 @@ notebook:
     label: "What it asks of you"
     hint: "Who looks like the beast in your world, and who looks human? What would it mean to live as if the throne room were real?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

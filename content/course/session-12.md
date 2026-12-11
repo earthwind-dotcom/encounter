@@ -11,6 +11,8 @@ nextStep: "Run your rhythm for a week and notice what broke."
 minutes: 20
 status: "published"
 source: "Session 12 — Prayer, silence, and Scripture.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

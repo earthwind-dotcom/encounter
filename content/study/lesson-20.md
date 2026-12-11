@@ -24,6 +24,8 @@ notebook:
     label: "What changes once you know this?"
     hint: "A short paragraph: how does the form and the world shape what this law meant?"
     kind: long
+published: 2026-12-10
+updated: 2026-12-10
 ---
 
 ## The idea

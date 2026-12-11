@@ -26,6 +26,8 @@ notebook:
     label: "What does it ask of people, and how should they treat each other?"
     hint: "Responsibilities, attitudes and actions the passage commends or warns against."
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

@@ -32,6 +32,8 @@ related:
   - { href: "/questions/us-and-them", label: "¿Dios divide a la gente entre nosotros y ellos?" }
   - { href: "/questions/church-hurt-me", label: "La iglesia me lastimó. ¿Por qué me acercaría otra vez?" }
 sessions: [9]
+published: 2026-11-30
+updated: 2026-12-11
 source_hash: 7fd5f5e6cd88
 ---
 

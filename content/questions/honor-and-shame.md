@@ -30,6 +30,8 @@ related:
   - { href: "/course/7", label: "Session 7: Why he ate with the wrong people" }
   - { href: "/questions/us-and-them", label: "Does God sort people into us and them?" }
 sessions: [4, 7]
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 Many people raised in the West hear the Christian story mainly as a story about guilt: you broke

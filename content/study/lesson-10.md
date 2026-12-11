@@ -18,6 +18,8 @@ notebook:
     label: "What the logic shows"
     hint: "What does the passage's reasoning add that the outline didn't?"
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

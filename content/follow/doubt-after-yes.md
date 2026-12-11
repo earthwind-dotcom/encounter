@@ -15,6 +15,8 @@ prompt:
   hint: "In one plain sentence, as it really is. Nobody else can see it."
   placeholder: "The question I keep coming back to is…"
 sources: []
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## It's more common than people say

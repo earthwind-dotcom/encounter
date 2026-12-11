@@ -18,6 +18,8 @@ notebook:
   - id: start-hope
     label: "¿Qué esperas entender?"
     kind: line
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 12d082b20ccf
 ---
 

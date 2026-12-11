@@ -11,6 +11,8 @@ nextStep: "Do it, then notice how it felt."
 minutes: 20
 status: "published"
 source: "Session 07 — Why he ate with the wrong people.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

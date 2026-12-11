@@ -24,6 +24,8 @@ related:
   - { href: "/course/11", label: "Sesión 11: ¿Se puede seguirlo y aún dudar?" }
   - { href: "/questions/wishful-thinking", label: "¿No es la fe solo pensamiento ilusorio?" }
 sessions: [11]
+published: 2026-09-28
+updated: 2026-09-28
 source_hash: b06ccbb991cd
 ---
 

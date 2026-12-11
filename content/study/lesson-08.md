@@ -18,6 +18,8 @@ notebook:
     label: "Long word study: what it means here"
     hint: "A short paragraph: its range, how it was usually used, how it's used in your passage, and why that matters."
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

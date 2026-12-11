@@ -24,6 +24,8 @@ notebook:
     label: "How it fits the rest of the Bible"
     hint: "Optional. Does it quote or echo the Old Testament? Does the writer say the same thing elsewhere?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

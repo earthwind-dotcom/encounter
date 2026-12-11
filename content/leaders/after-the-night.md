@@ -23,6 +23,8 @@ from:
     href: /facilitate/group-kit
   - label: "Session 13, facilitation notes"
     href: /course/13
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## Ten minutes as a team

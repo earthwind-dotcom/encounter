@@ -28,6 +28,8 @@ related:
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }
   - { href: "/questions/angry-at-god", label: "Can I be angry at God?" }
 sessions: [12]
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 Maybe you prayed for someone to get better, and they didn't. Maybe you've prayed for years

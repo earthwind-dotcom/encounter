@@ -27,6 +27,8 @@ related:
   - { href: "/library/provenance/gospels", label: "Provenance: Who wrote the Gospels?" }
   - { href: "/questions/gospels-written-later", label: "Weren't the Gospels written decades later?" }
 sessions: [3]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 You've probably heard someone say it with total confidence: there's no real evidence Jesus

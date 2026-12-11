@@ -24,6 +24,8 @@ notebook:
     label: "Cómo encaja en el resto de la Biblia"
     hint: "Opcional. ¿Cita o hace eco del Antiguo Testamento? ¿El autor dice lo mismo en otra parte?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: d25203698ad0
 ---
 

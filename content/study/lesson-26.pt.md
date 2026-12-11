@@ -24,6 +24,8 @@ notebook:
     label: "O que muda agora que você sabe isso?"
     hint: "Um parágrafo curto: onde os primeiros ouvintes teriam se surpreendido, ou se ofendido?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 3d2e0f82e630
 ---
 

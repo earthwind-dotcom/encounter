@@ -12,6 +12,8 @@ nextStep: "One honest sentence a day."
 minutes: 30
 status: "published"
 source: "Session 08 — Why he was killed.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

@@ -24,6 +24,8 @@ from:
     href: /facilitate/gospel-plainly
   - label: "La charla de honestidad para quienes guían"
     href: /facilitate/group-kit
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 53350393bcf8
 ---
 

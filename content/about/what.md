@@ -5,6 +5,8 @@ ref: "the premise"
 eyebrow: "About 01 · The premise"
 lede: "What it's for, what it's trying not to be, and whose work it leans on."
 revised: "28 September 2026"
+published: 2026-09-28
+updated: 2026-11-29
 ---
 
 ## The premise

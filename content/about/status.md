@@ -5,6 +5,8 @@ ref: "honest status"
 eyebrow: "About 03 · Honest status"
 lede: "It seems only right to say which parts are real."
 revised: "10 December 2026"
+published: 2026-09-28
+updated: 2026-12-10
 ---
 
 ## Finished

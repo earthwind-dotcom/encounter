@@ -11,6 +11,8 @@ nextStep: "One week of not sending the sentence that would win and also wound."
 minutes: 25
 status: "published"
 source: "Session 06 — The hard teachings, did he mean it.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

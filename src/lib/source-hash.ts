@@ -38,6 +38,8 @@ export const NOT_TRANSLATED = new Set([
   'move',
   'langs',
   'revised',
+  'published',
+  'updated',
 ]);
 
 export const SOURCE_HASH_RE = /^[0-9a-f]{12}$/;

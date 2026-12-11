@@ -20,6 +20,8 @@ notebook:
     label: "One step"
     hint: "When will you pray it again, or who could you pray it for? A name or a day."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

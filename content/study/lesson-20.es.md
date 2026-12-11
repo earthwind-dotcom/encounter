@@ -24,6 +24,8 @@ notebook:
     label: "¿Qué cambia ahora que sabes esto?"
     hint: "Un párrafo corto: ¿cómo influyen el tipo de ley y su mundo en lo que significaba?"
     kind: long
+published: 2026-12-10
+updated: 2026-12-10
 source_hash: 56439495f209
 ---
 

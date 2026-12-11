@@ -27,6 +27,8 @@ notebook:
     label: "Preguntas que te dejó"
     hint: "Todo lo que no entendiste o quieres averiguar. Son las notas más útiles que vas a hacer."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 9d57607d5007
 ---
 

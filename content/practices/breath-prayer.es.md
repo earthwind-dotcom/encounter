@@ -13,6 +13,8 @@ sources:
 related:
   - { href: "/practices/silence-after-reading", label: "Práctica: Tres minutos después de leer" }
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: cbabd43c5af2
 ---
 

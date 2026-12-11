@@ -27,6 +27,8 @@ notebook:
     label: "Lo que te pide a ti"
     hint: "No una predicción que descifrar. ¿Dónde cae la misma acusación en tu semana, tu dinero, tu forma de adorar?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: ac0c55ba5804
 ---
 

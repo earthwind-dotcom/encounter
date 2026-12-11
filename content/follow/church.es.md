@@ -16,6 +16,8 @@ prompt:
   placeholder: "Cuando fui, noté…"
 sources:
   - "Scot McKnight y Laura Barringer, *A Church Called Tov* (Tyndale, 2020). Sobre cómo es una cultura de iglesia sana, y cómo reconocer la que no lo es."
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 91325f1968b4
 ---
 

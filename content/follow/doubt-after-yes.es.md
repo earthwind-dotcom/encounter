@@ -15,6 +15,8 @@ prompt:
   hint: "En una frase sencilla, tal como es. Nadie más puede verla."
   placeholder: "La pregunta a la que sigo volviendo es…"
 sources: []
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 632b0bf0d6d0
 ---
 

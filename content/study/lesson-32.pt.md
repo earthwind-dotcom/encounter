@@ -24,6 +24,8 @@ notebook:
     label: "O que muda agora que você sabe isso?"
     hint: "Um parágrafo curto: que linha soa diferente agora?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 7e2a317171f0
 ---
 

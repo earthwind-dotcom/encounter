@@ -2,6 +2,8 @@
 locked: true
 title: "The Gospel, Plainly"
 audience: facilitator
+published: 2026-09-28
+updated: 2026-11-29
 ---
 
 The plain-language presentation facilitators use, plus how to invite a response and how to

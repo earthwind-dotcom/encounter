@@ -5,6 +5,8 @@ ref: "review"
 eyebrow: "Acerca de 05 · Revisión"
 lede: "Cada página dice quién la ha revisado, en qué papel y cuándo. Hoy la respuesta honesta es que nadie todavía, y las páginas lo dicen."
 revised: "11 de diciembre de 2026"
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 3e3f4530a388
 ---
 

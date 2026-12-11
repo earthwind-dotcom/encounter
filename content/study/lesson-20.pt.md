@@ -24,6 +24,8 @@ notebook:
     label: "O que muda agora que você sabe isso?"
     hint: "Um parágrafo curto: como o tipo da lei e o mundo dela moldam o que ela significava?"
     kind: long
+published: 2026-12-10
+updated: 2026-12-10
 source_hash: 56439495f209
 ---
 

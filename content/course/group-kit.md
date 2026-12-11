@@ -1,5 +1,7 @@
 ---
 title: "The group night: a kit for a small team"
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 Everything a small team needs to run an Encounter group in a living room, a church hall or a coffee

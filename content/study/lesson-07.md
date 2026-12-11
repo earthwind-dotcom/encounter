@@ -18,6 +18,8 @@ notebook:
     label: "The key verse, and why"
     hint: "The sentence the whole passage turns on. It can be part of a verse or run across two."
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

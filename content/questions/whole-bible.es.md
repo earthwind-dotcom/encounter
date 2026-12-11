@@ -28,6 +28,8 @@ related:
   - { href: "/questions/contradictions", label: "¿No está la Biblia llena de contradicciones?" }
   - { href: "/library/reflections/frame", label: "Reflexión: Dios te habla dentro de tu marco" }
 sessions: [2]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: 11777b073b02
 ---
 

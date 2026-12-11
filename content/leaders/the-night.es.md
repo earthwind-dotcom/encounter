@@ -24,6 +24,8 @@ from:
     href: /facilitate/group-kit
   - label: "La hoja imprimible de la noche"
     href: /facilitate/group-kit/run-sheet
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 5e6e84759654
 ---
 

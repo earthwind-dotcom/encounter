@@ -15,6 +15,8 @@ prompt:
   hint: "Who can take it, what it means to them, what you should do the first time. Only you can see this."
   placeholder: "Before I take it, I'd want to ask…"
 sources: []
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## What it is

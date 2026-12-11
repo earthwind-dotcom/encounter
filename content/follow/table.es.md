@@ -15,6 +15,8 @@ prompt:
   hint: "Quién puede tomarla, qué significa para ellos, qué hacer la primera vez. Solo tú puedes ver esto."
   placeholder: "Antes de tomarla, querría preguntar…"
 sources: []
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 10e27b81d151
 ---
 

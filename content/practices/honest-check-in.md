@@ -13,6 +13,8 @@ sources:
 related:
   - { href: "/questions/church-hurt-me", label: "The church hurt me. Why would I go near this again?" }
   - { href: "/course/13", label: "Session 13: The church, why bother given the record" }
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## What it is

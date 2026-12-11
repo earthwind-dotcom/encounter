@@ -22,6 +22,8 @@ notebook:
     label: "Wrapping up"
     hint: "Two or three sentences pulling it together."
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

@@ -18,6 +18,8 @@ notebook:
     label: "How your passage fits, or bends, those features"
     hint: "A short paragraph: what does knowing the kind of writing change about how you read it?"
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

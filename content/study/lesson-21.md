@@ -24,6 +24,8 @@ notebook:
     label: "Where the rest of the Bible takes it"
     hint: "Optional. Do the prophets, Jesus or the letters pick up this value? Give the verses."
     kind: long
+published: 2026-12-10
+updated: 2026-12-10
 ---
 
 ## The idea

@@ -28,6 +28,8 @@ notebook:
     label: "Perguntas"
     hint: "Costumes, palavras ou castigos que você não entende. Marque com estrela as duas ou três que mais importam: são para o próximo passo."
     kind: long
+published: 2026-11-30
+updated: 2026-12-10
 source_hash: 4f4b3d6c070c
 ---
 

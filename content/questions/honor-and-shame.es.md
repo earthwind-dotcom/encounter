@@ -30,6 +30,8 @@ related:
   - { href: "/course/7", label: "Sesión 7: Por qué comía con la gente equivocada" }
   - { href: "/questions/us-and-them", label: "¿Dios divide a la gente entre nosotros y ellos?" }
 sessions: [4, 7]
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: 8563fad70ca2
 ---
 

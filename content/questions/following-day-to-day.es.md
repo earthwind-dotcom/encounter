@@ -29,6 +29,8 @@ related:
   - { href: "/facilitate/pathway/stage2", label: "Ritmo: cómo sigue un grupo después del curso" }
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
 sessions: [12, 13]
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: a0ed5dc21198
 ---
 

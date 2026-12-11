@@ -14,6 +14,8 @@ sources:
 related:
   - { href: "/questions/being-a-good-person", label: "Isn't Christianity basically about being a good person?" }
   - { href: "/practices/walk-back", label: "Practice: Walk back through your day" }
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## What it is

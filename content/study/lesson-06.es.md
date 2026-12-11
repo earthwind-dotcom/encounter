@@ -23,6 +23,8 @@ notebook:
     label: "Lo que muestra el esquema"
     hint: "¿Qué recibe énfasis? ¿Qué está en el centro? ¿Cómo avanza? ¿Por qué este orden?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 1bfe88c873bb
 ---
 

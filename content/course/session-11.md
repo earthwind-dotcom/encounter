@@ -11,6 +11,8 @@ nextStep: "Bring one doubt to the table next week."
 minutes: 20
 status: "published"
 source: "Session 11 — Can you follow him and still doubt.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

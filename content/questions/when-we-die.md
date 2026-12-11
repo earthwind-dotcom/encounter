@@ -30,6 +30,8 @@ related:
   - { href: "/library/provenance/rapture", label: "Provenance: Where the rapture came from" }
   - { href: "/questions/hell", label: "Will God send people to hell for not believing?" }
 sessions: [9]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 The picture most people carry is roughly this: when you die, your soul leaves your body and goes

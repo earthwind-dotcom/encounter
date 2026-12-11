@@ -33,6 +33,8 @@ related:
   - { href: "/library/reflections/dead-rise", label: "Reflection: The Dead Rise First" }
   - { href: "/questions/did-jesus-exist", label: "Did Jesus even exist?" }
 sessions: [9]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 This is the one that matters most. Paul, one of the earliest Christian writers, put it

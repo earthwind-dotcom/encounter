@@ -5,6 +5,8 @@ ref: "method & sources"
 eyebrow: "About 02 · Method & sources"
 lede: "Everything published here sits on top of a worksheet that took a great deal longer than the piece did."
 revised: "28 September 2026"
+published: 2026-09-28
+updated: 2026-12-10
 ---
 
 ## The sequence

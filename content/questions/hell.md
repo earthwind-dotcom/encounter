@@ -30,6 +30,8 @@ related:
   - { href: "/library/roots/aionios", label: "Roots: Eternal (aionios)" }
   - { href: "/library/reflections/life-age", label: "Reflection: The Life of the Age" }
 sessions: [7, 10]
+published: 2026-09-28
+updated: 2026-12-10
 ---
 
 For a lot of people, this is where Christianity lost them. Maybe you were told as a kid that

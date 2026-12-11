@@ -25,6 +25,8 @@ related:
   - { href: "/library/reflections/rule-breaks", label: "Reflection: When the Rule Breaks (Job 21)" }
   - { href: "/library/provenance/wisdom", label: "Provenance: When the rule breaks" }
 sessions: [8, 12]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 If you're asking this because something terrible has happened to you or someone you love,

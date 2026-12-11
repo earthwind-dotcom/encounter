@@ -27,6 +27,8 @@ related:
   - { href: "/questions/suffering", label: "Si Dios es bueno, ¿por qué hay tanto sufrimiento?" }
   - { href: "/library/reflections/psalm88", label: "Reflexión: El salmo que termina en la oscuridad" }
 sessions: [12]
+published: 2026-11-30
+updated: 2026-12-10
 source_hash: a9ad27112dc8
 ---
 

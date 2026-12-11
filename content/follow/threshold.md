@@ -10,6 +10,8 @@ prompt:
   label: "What would you want to ask before a step like this?"
   hint: "About baptism, a church, or anything on this page. Only you can see it. Bring it to a conversation, if and when you want one."
   placeholder: "Before I decide anything, I'd want to know…"
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## Who this is for

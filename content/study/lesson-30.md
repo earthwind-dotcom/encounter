@@ -24,6 +24,8 @@ notebook:
     label: "How it fits the larger book"
     hint: "Optional. Its neighbors, the part of the Psalms it sits in, or the story it's set inside."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

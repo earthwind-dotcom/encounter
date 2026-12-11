@@ -11,6 +11,8 @@ nextStep: "Write down your three best questions. Keep them. You'll come back to 
 minutes: 30
 status: "published"
 source: "Session 04 — The world he walked into.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

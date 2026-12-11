@@ -24,6 +24,8 @@ from:
     href: /facilitate/group-kit
   - label: "Sesión 1, notas para facilitar"
     href: /course/1
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 2e8110de3131
 ---
 

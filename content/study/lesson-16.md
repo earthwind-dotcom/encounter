@@ -28,6 +28,8 @@ notebook:
     label: "Questions"
     hint: "Customs you don't understand, gaps the story leaves, feelings it never names. Star the two or three that matter most."
     kind: long
+published: 2026-11-30
+updated: 2026-12-11
 ---
 
 ## The idea

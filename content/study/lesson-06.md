@@ -22,6 +22,8 @@ notebook:
     label: "What the outline shows"
     hint: "What gets emphasis? What's in the middle? How does it move? Why this order?"
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

@@ -10,6 +10,8 @@ nextStep: "Escribe tus tres mejores preguntas. Guárdalas. Vas a volver a ellas 
 minutes: 30
 status: "published"
 source: "Session 04 — The world he walked into.md"
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: 144322c98798
 ---
 

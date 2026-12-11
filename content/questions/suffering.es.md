@@ -25,6 +25,8 @@ related:
   - { href: "/library/reflections/rule-breaks", label: "Reflexión: Cuando la regla se rompe (Job 21)" }
   - { href: "/library/provenance/wisdom", label: "Provenance: Cuando la regla se rompe" }
 sessions: [8, 12]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: 9818f1f0cc95
 ---
 

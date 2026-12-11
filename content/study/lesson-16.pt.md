@@ -28,6 +28,8 @@ notebook:
     label: "Perguntas"
     hint: "Costumes que você não entende, lacunas que a história deixa, sentimentos que ela nunca nomeia. Marque com estrela as duas ou três que mais importam."
     kind: long
+published: 2026-11-30
+updated: 2026-12-11
 source_hash: 74069a92a886
 ---
 

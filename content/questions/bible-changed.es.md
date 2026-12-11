@@ -30,6 +30,8 @@ related:
   - { href: "/questions/gospels-written-later", label: "¿No se escribieron los Evangelios décadas después?" }
   - { href: "/course/1", label: "Sesión 1: ¿De dónde salieron estos documentos?" }
 sessions: [1]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: 3786e56ba25d
 ---
 

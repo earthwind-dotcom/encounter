@@ -26,6 +26,8 @@ related:
   - { href: "/questions/suffering", label: "If God is good, why is there so much suffering?" }
   - { href: "/library/reflections/psalm88", label: "Reflection: The Psalm That Ends in the Dark" }
 sessions: [12]
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 Maybe something happened that you can't forgive God for. Maybe you prayed and it went the

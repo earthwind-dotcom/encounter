@@ -30,6 +30,8 @@ notebook:
     label: "Questions"
     hint: "Customs you don't understand, history you'd need, anything unclear. Star the ones that matter most."
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

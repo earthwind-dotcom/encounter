@@ -32,6 +32,8 @@ related:
   - { href: "/questions/resurrection", label: "¿De verdad resucitó Jesús?" }
   - { href: "/course/3", label: "Sesión 3: ¿Quién fue Jesús, como hecho histórico?" }
 sessions: [3, 9]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: d0f7ce86f5bd
 ---
 

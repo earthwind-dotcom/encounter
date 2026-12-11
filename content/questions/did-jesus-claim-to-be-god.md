@@ -32,6 +32,8 @@ related:
   - { href: "/questions/resurrection", label: "Did the resurrection actually happen?" }
   - { href: "/course/3", label: "Session 3: Who was Jesus, as a matter of history?" }
 sessions: [3, 9]
+published: 2026-09-28
+updated: 2026-12-10
 ---
 
 You've probably heard it both ways. One friend says Jesus plainly claimed to be God, so he was
