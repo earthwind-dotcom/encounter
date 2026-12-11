@@ -171,7 +171,7 @@ export const HARM_STEPS: { title: L; body: L }[] = [
   {
     title: { en: 'We point you to real help first', es: 'Primero te llevamos a ayuda real', pt: 'Primeiro indicamos ajuda de verdade' },
     body: {
-      en: 'Emergency services if anyone is in danger, then people trained for what you’re facing. We aren’t a crisis service or counsellors.',
+      en: 'Emergency services if anyone is in danger, then people trained for what you’re facing. We aren’t a crisis service or counselors.',
       es: 'Servicios de emergencia si alguien está en peligro, y después personas preparadas para lo que estás viviendo. No somos un servicio de crisis ni consejeros.',
       pt: 'Serviços de emergência se alguém estiver em perigo, e depois pessoas preparadas para o que você está enfrentando. Não somos um serviço de crise nem conselheiros.',
     },

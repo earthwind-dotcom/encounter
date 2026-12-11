@@ -137,10 +137,10 @@ export default async function Safeguarding() {
                 <li key={r.key} className="border-t border-[var(--rule)] p-5 first:border-t-0">
                   <p className="text-ui font-medium leading-snug">{p(r.what)}</p>
                   {r.note && <p className="sans mt-1 text-small leading-relaxed text-[var(--ink-soft)]">{p(r.note)}</p>}
-                  <dl className="mt-4 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2">
+                  <dl className="well mt-4 divide-y divide-[var(--rule)] px-3.5">
                     {COLS.map((c) => (
-                      <div key={c} className="well flex flex-col gap-1.5 px-3 py-2.5">
-                        <dt className="sans text-micro text-[var(--faint)]">{p(COLUMNS[c])}</dt>
+                      <div key={c} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
+                        <dt className="sans text-small text-[var(--ink-soft)]">{p(COLUMNS[c])}</dt>
                         <dd className="m-0"><AccessMark a={r.cells[c]} lang={lang} /></dd>
                       </div>
                     ))}
