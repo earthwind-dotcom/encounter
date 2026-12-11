@@ -124,7 +124,9 @@ try {
   // 5. An unknown code is a real, friendly 404.
   const res = await guest.goto(`${BASE}/join/ZZZZZ9`);
   check(res?.status() === 404, 'an unknown code returns 404');
-  check(await guest.getByText('That group link didn’t work.').isVisible(), 'and says so plainly');
+  const heading = (await guest.getByRole('heading', { level: 1 }).first().innerText().catch(() => '')).trim();
+  if (heading !== 'That group link didn’t work.') console.log(`  the 404 page said: ${JSON.stringify((await guest.locator('body').innerText()).slice(0, 600))}`);
+  check(heading === 'That group link didn’t work.', 'and says so plainly');
 
   await leaderCtx.close();
   await guestCtx.close();
