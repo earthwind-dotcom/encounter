@@ -5,7 +5,7 @@ import { getLang } from '@/lib/lang';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { getDb } from '@/lib/db';
-import { EXAMPLE_PASSAGE, getLessons, isKindPart, lessonKey, MOVES as STEP_ORDER, STUDY_PARTS, type StudyPart } from '@/lib/study';
+import { EXAMPLE_PASSAGE, getLessons, isKindPart, isWholeStepPart, lessonKey, MOVES as STEP_ORDER, STUDY_PARTS, type StudyPart } from '@/lib/study';
 import { getSessions } from '@/lib/content';
 import { lastVisits, pickUp } from '@/lib/last-visited';
 import { currentIn, pathStates } from '@/lib/learner-home';
@@ -71,7 +71,7 @@ export default async function StudyPage() {
           locked: !canOpen(`/study/${l.n}`, !!user),
           inEnglish: lang !== 'en' && !l.translated ? t('inEnglish', lang) : undefined,
           num: l.pos,
-          tag: l.move ? `${pick(C.step, lang)} ${STEP_ORDER.indexOf(l.move) + 1} · ${pick(STUDY_PARTS[l.move], lang)}` : undefined,
+          tag: l.move ? `${pick(C.step, lang)} ${STEP_ORDER.indexOf(l.move) + 1} · ${pick(STUDY_PARTS[l.move], lang)}` : isWholeStepPart(l.part) ? pick(C.allSteps, lang) : undefined,
           time: `${l.minutes} ${pick(C.minRead, lang)}`,
           practice: l.step
             ? {
@@ -86,7 +86,7 @@ export default async function StudyPage() {
     }))
     .filter((p) => p.stops.length);
 
-  // The hero's counts come from the content: the method lessons (Parts 0 to 4) and the kinds-of-writing lessons (Parts 5 to 9).
+  // The hero's counts come from the content: the method lessons (Parts 0 to 4) and the kinds-of-writing lessons (Parts 5 to 10).
   const kindsN = lessons.filter((l) => isKindPart(l.part)).length;
   const methodN = total - kindsN;
   const word = (n: number, capital = false) => numberWord(n, lang, { feminine: true, capital });
@@ -100,9 +100,9 @@ export default async function StudyPage() {
         title={pick({ en: 'Read it slowly. Read it whole. Let it read you.', es: 'Léela despacio. Léela entera. Deja que te lea.', pt: 'Leia devagar. Leia inteira. Deixe que ela leia você.' }, lang)}
         dek={pick(
           {
-            en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. ${word(methodN, true)} lessons teach four steps, observe, investigate, interpret and reflect, with ${EXAMPLE_PASSAGE} as the worked example. Then ${word(kindsN)} more walk the same four steps through five kinds of writing: law, story, parable, poetry and letters. You do each step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
-            es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. ${word(methodN, true)} lecciones enseñan cuatro pasos, observar, investigar, interpretar y reflexionar, con Marcos 2:1–12 como ejemplo. Luego ${word(kindsN)} más recorren los mismos cuatro pasos en cinco tipos de escrito: la ley, la historia, la parábola, la poesía y las cartas. Tú haces cada paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
-            pt: `Como ler qualquer passagem da Bíblia nos termos dela, como leitores cuidadosos fazem há séculos. ${word(methodN, true)} lições ensinam quatro passos, observar, investigar, interpretar e refletir, com Marcos 2:1–12 como exemplo. Depois mais ${word(kindsN)} percorrem os mesmos quatro passos em cinco tipos de texto: a lei, a história, a parábola, a poesia e as cartas. Você faz cada passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
+            en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. ${word(methodN, true)} lessons teach four steps, observe, investigate, interpret and reflect, with ${EXAMPLE_PASSAGE} as the worked example. Then ${word(kindsN)} more walk the same four steps through the kinds of writing: law, story, parable, poetry, prophecy and apocalyptic, and letters. You do each step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
+            es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. ${word(methodN, true)} lecciones enseñan cuatro pasos, observar, investigar, interpretar y reflexionar, con Marcos 2:1–12 como ejemplo. Luego ${word(kindsN)} más recorren los mismos cuatro pasos en los tipos de escrito: la ley, la historia, la parábola, la poesía, la profecía y lo apocalíptico, y las cartas. Tú haces cada paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
+            pt: `Como ler qualquer passagem da Bíblia nos termos dela, como leitores cuidadosos fazem há séculos. ${word(methodN, true)} lições ensinam quatro passos, observar, investigar, interpretar e refletir, com Marcos 2:1–12 como exemplo. Depois mais ${word(kindsN)} percorrem os mesmos quatro passos nos tipos de texto: a lei, a história, a parábola, a poesia, a profecia e o apocalíptico, e as cartas. Você faz cada passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
           },
           lang,
         )}
@@ -121,7 +121,7 @@ export default async function StudyPage() {
                 ? [study ? `${pick(C.yourNotebook, lang)}: ${study.passage}` : pick({ en: 'One passage of your own, every step', es: 'Un pasaje propio, cada paso', pt: 'Uma passagem sua, cada passo' }, lang)]
                 : [
                     `${total} ${pick(C.lessons, lang)}`,
-                    pick({ en: 'Four steps, then five kinds of writing', es: 'Cuatro pasos y cinco tipos de escrito', pt: 'Quatro passos e cinco tipos de texto' }, lang),
+                    pick({ en: 'Four steps, then seven kinds of writing', es: 'Cuatro pasos y siete tipos de escrito', pt: 'Quatro passos e sete tipos de texto' }, lang),
                     pick({ en: 'No Greek needed', es: 'Sin griego', pt: 'Sem grego' }, lang),
                     pick({ en: 'Free', es: 'Gratis', pt: 'Grátis' }, lang),
                   ]

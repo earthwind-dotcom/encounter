@@ -150,6 +150,8 @@
   {"id": "lewis-1958-reflections-psalms", "author": "C. S. Lewis", "title": "Reflections on the Psalms", "year": "1958", "publisher": "Geoffrey Bles"},
   {"id": "alter-1981-narrative", "author": "Robert Alter", "title": "The Art of Biblical Narrative", "year": "1981", "publisher": "Basic Books"},
   {"id": "alter-1985-poetry", "author": "Robert Alter", "title": "The Art of Biblical Poetry", "year": "1985", "publisher": "Basic Books"},
+  {"id": "heschel-1962-prophets", "author": "Abraham Joshua Heschel", "title": "The Prophets", "year": "1962", "publisher": "Harper & Row"},
+  {"id": "collins-2016-apocalyptic-imagination", "author": "John J. Collins", "title": "The Apocalyptic Imagination: An Introduction to Jewish Apocalyptic Literature", "year": "2016", "publisher": "Eerdmans", "edition": "3", "aliases": ["The Apocalyptic Imagination"]},
   {"id": "sternberg-1985-poetics", "author": "Meir Sternberg", "title": "The Poetics of Biblical Narrative", "year": "1985", "publisher": "Indiana University Press"},
   {"id": "bruce-1988-canon", "author": "F. F. Bruce", "title": "The Canon of Scripture", "year": "1988", "publisher": "InterVarsity Press"},
   {"id": "habermas-licona-2004-case", "author": "Gary R. Habermas and Michael R. Licona", "title": "The Case for the Resurrection of Jesus", "year": "2004", "publisher": "Kregel"},

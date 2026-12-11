@@ -87,5 +87,5 @@ su nombre: "De día mandará el SEÑOR su misericordia, y de noche su canto esta
   permiso para actuar según ella.
 - **Dejarlo en el cuaderno.** Un poema escrito para orarse no ha hecho su trabajo hasta que lo oras.
 
-La última parte recorre los mismos cuatro pasos en una carta, el tipo de escrito detrás de la mayoría de
-los libros del Nuevo Testamento.
+La próxima parte lee a los profetas, que tomaron la ley y el poema y los convirtieron en una advertencia,
+y después una visión: dos lecciones, cada una con los cuatro pasos.

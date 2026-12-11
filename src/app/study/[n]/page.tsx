@@ -9,7 +9,7 @@ import { withLocks } from '@/lib/access';
 import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { completedKeys, noteVisit } from '@/lib/learner';
 import { getDb } from '@/lib/db';
-import { getLesson, getLessons, lessonKey, MOVES, STUDY_PARTS, studyModules } from '@/lib/study';
+import { getLesson, getLessons, isWholeStepPart, lessonKey, MOVES, STUDY_PARTS, studyModules } from '@/lib/study';
 import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
@@ -98,6 +98,12 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           <>
             <span aria-hidden="true" className="text-[var(--rule-strong)]"> · </span>
             <span>{`${pick(C.step, lang)} ${MOVES.indexOf(l.move) + 1} ${pick(C.of, lang)} ${MOVES.length}: ${pick(STUDY_PARTS[l.move], lang)}`}</span>
+          </>
+        )}
+        {!l.move && isWholeStepPart(l.part) && (
+          <>
+            <span aria-hidden="true" className="text-[var(--rule-strong)]"> · </span>
+            <span>{pick(C.allSteps, lang)}</span>
           </>
         )}
       </p>

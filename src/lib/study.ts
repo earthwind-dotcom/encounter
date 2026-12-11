@@ -17,9 +17,11 @@ import { englishChip } from './course-outline';
  * lesson (Mark 2:1–12) while the reader works their own passage in the notebook.
  *
  * Built on the method taught in Introduction to Biblical Languages and Exegesis at Life Pacific
- * College (fall 2017). Parts 5 to 9 carry the method into five kinds of writing (law, story, parable,
- * poetry, letters), each a short course of its own that walks the same four steps on that kind, starting
- * from the passages of Irwin's BIBL 230B and Romans projects (2018, 2020).
+ * College (fall 2017). Parts 5 to 10 carry the method into the kinds of writing (law, story, parable,
+ * poetry, prophecy and apocalyptic, letters), each a short course of its own that walks the same four
+ * steps on that kind, starting from the passages of Irwin's BIBL 230B and Romans projects (2018, 2020).
+ * Prophecy and apocalyptic (lessons 35 and 36, Amos 5 and Daniel 7) is two lessons that each walk all
+ * four steps.
  * The lessons are written fresh for Encounter; none of those courses' text
  * is reproduced.
  *
@@ -47,16 +49,27 @@ export const STUDY_PARTS = {
   story: { badge: '6', en: 'Story', es: 'La historia', pt: 'A história', q: { en: 'How does a story teach without telling you what to think?', es: '¿Cómo enseña una historia sin decirte qué pensar?', pt: 'Como uma história ensina sem dizer o que pensar?' } },
   parable: { badge: '7', en: 'Parable', es: 'La parábola', pt: 'A parábola', q: { en: 'What does a short story of Jesus do to the people who hear it?', es: '¿Qué le hace una historia corta de Jesús a quien la oye?', pt: 'O que uma história curta de Jesus faz com quem a ouve?' } },
   poetry: { badge: '8', en: 'Poetry', es: 'La poesía', pt: 'A poesia', q: { en: 'How do you read a prayer slowly enough to hear it?', es: '¿Cómo se lee una oración tan despacio que la puedas oír?', pt: 'Como ler uma oração devagar o bastante para ouvi-la?' } },
-  letter: { badge: '9', en: 'Letter', es: 'La carta', pt: 'A carta', q: { en: 'How do you read someone else’s mail?', es: '¿Cómo se lee el correo de otra persona?', pt: 'Como ler a correspondência de outra pessoa?' } },
+  // Added 2026-12-11 (F14): a short part of two lessons, each walking all four steps on one passage.
+  // It sits after Poetry because the prophets charge the people with breaking the law, in poems.
+  prophecy: { badge: '9', en: 'Prophecy and apocalyptic', es: 'Profecía y apocalíptica', pt: 'Profecia e apocalíptica', q: { en: 'Who is being warned, and why?', es: '¿A quién se advierte, y por qué?', pt: 'Quem está sendo advertido, e por quê?' } },
+  letter: { badge: '10', en: 'Letter', es: 'La carta', pt: 'A carta', q: { en: 'How do you read someone else’s mail?', es: '¿Cómo se lee el correo de otra persona?', pt: 'Como ler a correspondência de outra pessoa?' } },
 } as const;
 export type StudyPart = keyof typeof STUDY_PARTS;
 
 /** The four steps, in order. Parts 1 to 4 teach one each; every kind of writing walks all four. */
 export const MOVES = ['observe', 'investigate', 'interpret', 'reflect'] as const;
 export type Move = (typeof MOVES)[number];
-/** The parts that are a kind of writing (Parts 5 to 9). */
-export const KIND_PARTS = ['law', 'story', 'parable', 'poetry', 'letter'] as const satisfies readonly StudyPart[];
+/** The parts that are a kind of writing (Parts 5 to 10). */
+export const KIND_PARTS = ['law', 'story', 'parable', 'poetry', 'prophecy', 'letter'] as const satisfies readonly StudyPart[];
 export const isKindPart = (p: StudyPart) => (KIND_PARTS as readonly string[]).includes(p);
+/**
+ * Kinds taught as a short part: each lesson walks all four steps on one passage in one sitting, so its
+ * lessons have no `move` (Prophecy and apocalyptic: Amos 5, then Daniel 7).
+ */
+export const WHOLE_STEP_PARTS = ['prophecy'] as const satisfies readonly StudyPart[];
+export const isWholeStepPart = (p: StudyPart) => (WHOLE_STEP_PARTS as readonly string[]).includes(p);
+/** The kinds that walk the four steps one lesson at a time (Law, Story, Parable, Poetry, Letter). */
+export const STEPPED_KIND_PARTS = KIND_PARTS.filter((p) => !isWholeStepPart(p));
 
 type Meta = { title: string; question: string; step: string; doTime: string };
 /**
@@ -141,7 +154,8 @@ function readLesson(file: string, translated: boolean): Lesson {
  * then by number. Lessons 1 to 19 keep their numbers; each kind's first lesson (Observe) is its old
  * lesson (15 law, 16 story, 17 parable, 18 poetry, 19 letter), and the other three steps take new
  * numbers from 20 up (law 20 to 22, story 23 to 25, parable 26 to 28, poetry 29 to 31, letter 32 to
- * 34). So a lesson's number is its id, and `pos` is where it sits in the course.
+ * 34). Prophecy and apocalyptic, between Poetry and Letter, is 35 and 36. So a lesson's number is its
+ * id, and `pos` is where it sits in the course: adding a part never changes a saved key.
  */
 export function courseOrder<T extends { n: number; part: StudyPart; move?: Move }>(lessons: T[]): (T & { pos: number })[] {
   const parts = Object.keys(STUDY_PARTS);

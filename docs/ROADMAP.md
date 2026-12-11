@@ -222,6 +222,8 @@ https://claude.ai/artifact/2YdGdRbLpZiEsP8Tj7s7LE; the ideas log is `docs/LPU-ID
    investigate, interpret, reflect (Irwin, 2026-12-11): Parts 5 to 9, old lessons 15 to 19 kept as
    each kind's Observe, new lessons numbered 20 and up. Shipped one PR per kind: law #64, story #66,
    parable #69, poetry #72, letter last; the course now ends on Letter's reflect lesson (34).
+   Prophecy and apocalyptic (F14, 2026-12-11): a short Part 9 between Poetry and Letter (Letter is now
+   Part 10), two lessons that each walk all four steps on one passage: 35 Amos 5:18-24, 36 Daniel 7.
 3. **Group-night kit** for facilitators: gather, word, table, sending; roles and timings; a leader's
    honesty briefing; a room-and-sound checklist; a lament night. From Worship Theology and Design,
    the internship and Worship Tech. *PR #25.*
