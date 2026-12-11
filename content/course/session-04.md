@@ -29,8 +29,8 @@ What did his first hearers assume that we have to be told?
 **What we know**
 - Jesus was a first-century Galilean Jew speaking to first-century Jews under Roman occupation. Everything he says is aimed at people who already knew things we have to be told. *[consensus]*
 - Family property, honor and public reputation were not private matters. They belonged to the whole village. A son asking for his share early was doing something socially violent, whatever its exact legal status. *[consensus on the social world; the precise legal mechanics are less certain]*
-- An older man of standing running in public would have had to gather up his robe to do it. In that culture it cost him dignity in front of everyone watching. *[debated: a leading view, associated with Kenneth Bailey]*
-- The Pharisees were a serious renewal movement trying to help ordinary people live faithfully, not villains in a costume. Most of what the Gospels show Jesus arguing with them about is the kind of argument insiders have. *[consensus]*
+- An older man of standing running in public would have had to gather up his robe to do it. In that culture it cost him dignity in front of everyone watching. Kenneth Bailey, who taught in the Middle East for decades, made this reading famous. *[debated: many readers follow Bailey; others doubt that modern village life is a safe guide to the first century]*
+- The Pharisees were a serious renewal movement trying to help ordinary people live faithfully, not villains in a costume. Most of what the Gospels show Jesus arguing with them about is the kind of argument insiders have. *[strong majority: "not villains" is near-universal; how large and popular the movement was is still argued]*
 
 **Try this**
 Read one page of any of the four accounts of Jesus' life. Just one page. Write down every
@@ -71,14 +71,14 @@ ends with the older brother outside and no resolution.
 1. *Everything here is public.* In a village, family business was community business.
    Shame and honor were not feelings, they were currency. The younger son's request insults
    the father in front of everyone, and the father's response, twice, is to absorb a public
-   cost rather than defend his standing. *[consensus on honor and shame as the operating
-   social system]*
+   cost rather than defend his standing. *[strong majority: most scholars use the honor
+   and shame model; some think it explains less of Judea than claimed]*
 
 2. *The running.* An older man of position did not run. Doing it meant hiking up his robe
    and exposing his legs, which was undignified in front of the whole village. Kenneth
    Bailey argued that the father runs to reach his son before the village does, taking the
    humiliation onto himself. It is a beautiful reading, and it is one scholar's
-   reconstruction rather than a settled fact. Say which it is. *[debated: a leading view]*
+   reconstruction rather than a settled fact. Say which it is. *[debated: many follow Bailey; others doubt modern village life is a safe guide]*
 
 3. *A caution worth giving out loud.* Bailey built much of his reading on modern Middle
    Eastern village life, and other scholars have questioned whether that is a safe window
@@ -123,8 +123,8 @@ step, and it is what every serious reader does before interpreting.
 - Kenneth E. Bailey, *Jacob and the Prodigal* (InterVarsity Press, 2003).
 - Amy-Jill Levine, *Short Stories by Jesus: The Enigmatic Parables of a Controversial Rabbi* (HarperOne, 2014).
 - Klyne R. Snodgrass, *Stories with Intent: A Comprehensive Guide to the Parables of Jesus* (Eerdmans, 2008).
-- Bruce J. Malina, *The New Testament World: Insights from Cultural Anthropology* (Westminster John Knox Press).
-- Amy-Jill Levine and Marc Zvi Brettler, eds., *The Jewish Annotated New Testament* (Oxford University Press).
+- Bruce J. Malina, *The New Testament World: Insights from Cultural Anthropology*, 3rd ed. (Westminster John Knox Press, 2001).
+- Amy-Jill Levine and Marc Zvi Brettler, eds., *The Jewish Annotated New Testament*, 2nd ed. (Oxford University Press, 2017).
 
 Bailey's cultural reconstructions are widely repeated in sermons without their
 caveats; present them as his reading, not as background fact.

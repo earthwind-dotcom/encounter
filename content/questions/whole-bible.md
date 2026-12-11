@@ -60,7 +60,8 @@ person you can meet.
 
 Taking the Bible seriously means reading each part as the kind of writing it is. Psalms are
 poems. Proverbs are proverbs, not promises. Parables are true without being events. Genesis 1
-is a carefully built poem about who made the world and why. Revelation is coded resistance
+is a carefully built, rhythmic account of who made the world and why, written in the cosmology
+of its world. Revelation is coded resistance
 literature written to persecuted churches, not a newspaper from the future.
 
 "Literal" often just means "flat," and flat readings miss what the writers were actually

@@ -29,7 +29,8 @@ is expected to live?
 
 **What we know**
 - "Eye for an eye" in the Old Testament was a *limit* on revenge: no more than the harm done. *[consensus]*
-- A slap on the *right* cheek, from a right-handed person, is a backhand: an insult from a superior, meant to humiliate, not injure. *[strong majority]*
+- A slap on the *right* cheek is an insult, meant to humiliate, not injure. *[strong majority]*
+- From a right-handed person it would be a backhand, the way a superior struck an inferior. That reading of rank comes mainly from Walter Wink. *[debated: many readers accept it; others think it reads too much into the verse]*
 - The "shirt and coat" are inner and outer garments. The outer cloak was legally protected; you couldn't keep a poor person's cloak overnight (Exodus 22:26–27). *[consensus]*
 - "Forces you to go a mile" uses a technical word for a soldier requisitioning labour. Simon of Cyrene is "forced" with the same word to carry Jesus' cross (Matthew 27:32). *[consensus]*
 - Walter Wink read these as creative, nonviolent ways of refusing humiliation: neither hitting back nor rolling over. Many scholars accept the setting and debate how tactical Jesus meant it to be. *[debated]*
@@ -74,15 +75,15 @@ right hand): it can only be a backhand. The room will get it immediately.
 2. *The scenes are about humiliation, not injury.* A backhand on the right cheek was how a
    superior insulted an inferior. Turning the left cheek says, without a word: hit me as an
    equal, if you're going to. Being sued for your inner garment means you're a debtor with
-   nothing else; handing over the outer one too leaves you naked in court, which in that culture
-   shamed the onlooker more than the naked person, and exposes what the debt system is doing to
+   nothing else; handing over the outer one too leaves you naked in court, which, Walter Wink argues, in that
+   culture shamed the onlooker more than the naked person, and exposes what the debt system is doing to
    the poor. Soldiers could compel a civilian to carry gear for a limited distance; going a
    second mile takes the initiative back and puts the soldier in an awkward spot. *[strong majority: the social setting; the specific one-mile legal limit is less
    certain, so don't overstate it]*
 
 3. *Wink's "third way".* Walter Wink made this reading famous: neither fight nor flight but
    creative, nonviolent resistance that keeps your dignity and exposes the injustice. It has
-   been hugely influential. *[debated]* The pushback: some scholars (Luz, for example) think
+   been hugely influential. *[debated]* The pushback: some scholars think
    Wink makes the scenes more tactical than Matthew intended, and that "do not resist the
    evildoer" is at heart a renunciation of retaliation and personal vindication. Both readings
    agree on the core: no revenge, no mirroring the violence. They differ on how clever the
@@ -96,7 +97,7 @@ right hand): it can only be a backhand. The room will get it immediately.
 5. *Enemy-love is the point, and it's grounded in God.* The reason given is the character of
    God, who is generous to the good and the evil (5:45). This isn't strategy; it's family
    resemblance. And Jesus lived it: he didn't retaliate at his arrest and prayed for his
-   executioners (Luke 23:34). *[consensus on the text]*
+   executioners (Luke 23:34). *[debated: the prayer is missing from some of the earliest manuscripts; many scholars still think it is early]*
 
 **The practice, how to introduce it.** "We're not going to do anything with the anger
 tonight. We're just going to look at it. Pick one person. Five minutes. Notice what the urge

@@ -14,7 +14,7 @@ standing:
     claim: "'Sheol' in the Old Testament is mostly the grave or the realm of the dead, where everyone goes, not a place of punishment. Older translations blurred this."
   - label: debated
     claim: "What final judgment looks like. Three historic Christian views: eternal conscious punishment, conditional immortality (the lost cease to exist), and the hope that all will finally be restored."
-  - label: consensus
+  - label: our read
     claim: "Jesus' sharpest warnings about judgment were aimed mostly at the religious and the comfortable, not at curious outsiders."
   - label: our read
     claim: "Fear is a poor foundation for trust. We name judgment honestly and never use it as leverage."
@@ -47,8 +47,9 @@ earth) comes from medieval art and poetry more than from the Bible.
 - **Gehenna**, the word in most of Jesus' warnings, was a real place: the Valley of Hinnom, just
   outside Jerusalem, remembered as a place where children had once been sacrificed (Jeremiah
   7:31–32). Jesus used it as a vivid image of ruin.
-- **"Eternal"** in the New Testament translates *aionios*, which is about "the age to come" as
-  much as "lasting forever." It describes the quality of the coming age, not only its length.
+- **"Eternal"** in the New Testament translates *aionios*, a word tied to "the age to come." It
+  can describe the quality of that coming age as well as its length, so it isn't only a word for
+  "lasting forever." *[strong majority]*
 
 None of this makes judgment disappear. Jesus clearly warned about it. But it does mean the
 picture many of us were handed isn't simply "what the Bible says."

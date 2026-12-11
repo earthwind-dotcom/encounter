@@ -26,7 +26,7 @@ Quítale la iglesia. ¿Qué puede decir de verdad un historiador?
 
 **Dos personas de fuera lo mencionan**
 - **Tácito**, senador e historiador romano, escribe hacia el año 116 sobre cómo Nerón culpó a los cristianos del incendio de Roma en el 64: "Cristo, de quien viene el nombre, sufrió la pena máxima durante el reinado de Tiberio, a manos de uno de nuestros procuradores, Poncio Pilato." Es hostil. Llama al movimiento "una superstición sumamente dañina". *[consensus: que el pasaje es auténtico]*
-- **Josefo**, historiador judío que escribe en los años 90, menciona a Jesús dos veces. El pasaje más largo, tal como lo tenemos, trae añadidos cristianos evidentes. El más corto, que se refiere a "el hermano de Jesús, llamado Cristo, cuyo nombre era Santiago", es el más seguro de los dos. *[consensus: que Josefo escribió algo; en debate qué exactamente]*
+- **Josefo**, historiador judío que escribe en los años 90, menciona a Jesús dos veces. El pasaje más largo, tal como lo tenemos, trae añadidos cristianos evidentes. El más corto, que se refiere a "el hermano de Jesús, llamado Cristo, cuyo nombre era Santiago", es el más seguro de los dos. *[strong majority: la mayoría de los historiadores piensa que Josefo escribió algo en los dos lugares; una minoría pequeña piensa que el pasaje largo se añadió completo]*
 
 **Lo que casi todos los historiadores aceptan** *[consensus]*
 Jesús fue un judío de Galilea. Juan lo bautizó. Enseñaba con parábolas y dichos breves.
@@ -67,8 +67,8 @@ sorprendente, y menos que el credo". Las dos mitades importan.
 Mesa 30 · Invitación 2 · Cierre 3.
 
 **El texto, cómo leerlo.** Lee Marcos 1:9–11 en voz alta y luego di qué tiene de extraño.
-Marcos abre su libro con Jesús bautizado por otro, en un bautismo que los otros evangelios
-describen como de arrepentimiento. Es una manera incómoda de empezar un libro que sostiene
+Marcos abre su libro con Jesús bautizado por otro, en un bautismo que el mismo Marcos
+llama "un bautismo de arrepentimiento" (1:4). Es una manera incómoda de empezar un libro que sostiene
 que este hombre es el Hijo de Dios.
 
 Luego muéstrales cómo esa incomodidad se extiende por la tradición. Mateo conserva el
@@ -126,6 +126,7 @@ incómodo de lo que parece, y que hacerlo mal no es fallar.
 - *"Entonces los evangelios no son confiables."* Con cuidado aquí. "Moldeados con un propósito" no es "no confiables". Toda historia que se ha escrito está moldeada con un propósito.
 
 **Notas para facilitar.**
+- Tácito llama a Pilato procurador, el título que se usaba en la época del propio Tácito. La inscripción del mismo Pilato (la Piedra de Pilato, hallada en Cesarea) lo llama prefecto. Si alguien atento lo pregunta, esa es la respuesta.
 - En el cuarto hay dos personas opuestas. Una quiere que el caso histórico sea hermético y se inquietará al ver que no lo es. La otra espera que esté vacío y se inquietará al ver que no lo está. Háblales a las dos.
 - Resiste los reflejos apologéticos. La versión medida convence más que la máxima, y el grupo nota la diferencia.
 - Si alguien te pregunta qué piensas tú, responde, y márcalo como **nuestra lectura**.

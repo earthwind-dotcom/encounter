@@ -71,15 +71,14 @@ empiezan como principiantes.
 
 1. *Dos versiones, una oración.* La de Lucas es más corta; la de Mateo más completa y más
    litúrgica, con líneas que encajan en el culto comunitario. Muchos especialistas piensan que
-   Lucas conserva la extensión original y Mateo parte de la redacción original. En cualquier
-   caso, la iglesia primitiva la oraba, y le dio forma a su vida. *[debated: cuál está más cerca; consenso en que las dos
-   reflejan su uso]*
+   Lucas conserva la extensión original y Mateo parte de la redacción original. *[debated: cuál está más cerca de Jesús]*
+   En cualquier caso, la iglesia primitiva la oraba, y le dio forma a su vida. *[consensus]*
 
 2. *"Padre".* Joachim Jeremias sostuvo que el uso de *abba* por parte de Jesús era único e
    íntimo ("papito"). Eso se ha exagerado: los adultos también usaban *abba* con sus padres, y
-   no es lenguaje de bebé. Pero la manera directa y familiar de Jesús de dirigirse a Dios es
-   característica de él, y invitó a sus seguidores a entrar en ella. *[strong majority: sobre lo directo; la idea de "papito" hoy la
-   rechaza la mayoría de los especialistas]*
+   no es lenguaje de bebé. *[rejected: "abba significa papito"]* Pero la manera directa y
+   familiar de Jesús de dirigirse a Dios es característica de él, y invitó a sus seguidores a
+   entrar en ella. *[strong majority]*
 
 3. *Primero lo que le importa a Dios.* La primera mitad trata del nombre, el reino y la
    voluntad de Dios (la sesión 5 en una línea). Luego el pan de hoy, el perdón y la protección.
@@ -119,5 +118,5 @@ Luego pon a la gente en parejas para compartir.
 - James Barr, "'Abbā Isn't 'Daddy'", *Journal of Theological Studies* 39 (1988): 28–47.
 - Guigo II, *La escala de los monjes* (c. 1150).
 - Richard J. Foster, *Celebration of Discipline* (Harper & Row, 1978).
-- Dallas Willard, *The Spirit of the Disciplines* (HarperSanFrancisco, 1988).
+- Dallas Willard, *The Spirit of the Disciplines* (Harper & Row, 1988).
 - W. D. Davies y Dale C. Allison, *Matthew*, vol. 1, ICC (T&T Clark, 1988), sobre 6:9–13.

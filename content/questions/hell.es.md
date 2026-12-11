@@ -14,7 +14,7 @@ standing:
     claim: "'Seol' en el Antiguo Testamento es sobre todo la tumba o el lugar de los muertos, adonde va todo el mundo, no un lugar de castigo. Las traducciones antiguas lo confundieron."
   - label: debated
     claim: "Cómo es el juicio final. Tres visiones cristianas históricas: castigo consciente eterno, inmortalidad condicional (los perdidos dejan de existir), y la esperanza de que todos serán finalmente restaurados."
-  - label: consensus
+  - label: our read
     claim: "Las advertencias más duras de Jesús sobre el juicio iban dirigidas sobre todo a los religiosos y a los cómodos, no a los curiosos de afuera."
   - label: our read
     claim: "El miedo es un mal fundamento para la confianza. Nombramos el juicio con honestidad y nunca lo usamos como presión."
@@ -47,8 +47,9 @@ tierra) viene más del arte y la poesía medievales que de la Biblia.
 - **Gehena**, la palabra en la mayoría de las advertencias de Jesús, era un lugar real: el Valle de
   Hinom, justo afuera de Jerusalén, recordado como el lugar donde alguna vez se sacrificaron niños
   (Jeremías 7:31–32). Jesús lo usó como imagen vívida de la ruina.
-- **"Eterno"** en el Nuevo Testamento traduce *aionios*, que habla de "la era que viene" tanto como
-  de "lo que dura para siempre". Describe la calidad de la era por venir, no solo su duración.
+- **"Eterno"** en el Nuevo Testamento traduce *aionios*, una palabra ligada a "la era que viene".
+  Puede describir la calidad de esa era por venir además de su duración, así que no es solo una
+  palabra para "lo que dura para siempre". *[strong majority]*
 
 Nada de esto hace desaparecer el juicio. Jesús claramente advirtió sobre él. Pero sí significa que
 la imagen que a muchos nos dieron no es simplemente "lo que dice la Biblia".

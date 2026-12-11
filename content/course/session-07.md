@@ -69,15 +69,15 @@ deny the guests are sick. He says that's exactly why he's there.
 1. *Who tax collectors were.* In Galilee they worked for Herod Antipas's administration,
    collecting tolls and taxes, often as contractors who kept what they could squeeze above
    the quota. They were seen as collaborators with the occupying order and as dishonest. Levi
-   would have been rich and resented. *[strong majority; the details of the tax system are
-   debated, so keep it general]*
+   would have been resented, and may have done well out of it. *[strong majority: the broad picture; the tax
+   details are uncertain, so keep it general]*
 
 2. *Meals as statements.* Sharing a table meant accepting someone. Many groups in Jesus'
    time, the Pharisees among them, cared a great deal about purity at meals as a way of
-   living out holiness in ordinary life. That was a serious and admirable aim. Jesus'
-   practice flipped the logic: holiness wasn't protected by keeping the unclean away; it was
-   contagious in the other direction. *[consensus on meals as boundary markers; "contagious
-   holiness" is Craig Blomberg's phrase and a fair summary of a strong majority reading]*
+   living out holiness in ordinary life. That was a serious and admirable aim. *[consensus]*
+   Jesus' practice flipped the logic: holiness wasn't protected by keeping the unclean away; it
+   was contagious in the other direction. "Contagious holiness", the title of Craig Blomberg's
+   study, is a fair summary. *[strong majority]*
 
 3. *The reputation is historical.* "A glutton and a drunkard, a friend of tax collectors and
    sinners" (Matthew 11:19; Luke 7:34) is an insult. The early church wouldn't invent it.
@@ -87,7 +87,7 @@ deny the guests are sick. He says that's exactly why he's there.
    popular lay movement trying to keep Israel faithful. Jesus argued with them because he was
    close to them, not far away. Christian caricatures of Pharisees have fed centuries of
    contempt for Jews; don't repeat them. Amy-Jill Levine, a Jewish New Testament scholar, is
-   excellent on this. *[consensus among scholars; a common popular error]*
+   excellent on this. *[strong majority: that they weren't villains is near-universal; how popular and how lay they were is argued]*
 
 5. *Welcome first, then change.* E. P. Sanders argued that what scandalised people wasn't
    that Jesus called sinners to repent (everyone did that) but that he seemed to offer them

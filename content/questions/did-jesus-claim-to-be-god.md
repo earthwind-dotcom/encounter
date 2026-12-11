@@ -13,8 +13,8 @@ standing:
     claim: "In Mark, Matthew and Luke, Jesus never says 'I am God' outright. John's Gospel has the most explicit claims (for example John 8:58; 10:30; 20:28)."
   - label: strong majority
     claim: "Devotion to Jesus alongside God (prayer to him, hymns about him, calling him 'Lord') began very early, among Jewish believers, within the first two decades."
-  - label: consensus
-    claim: "Philippians 2:6–11 and 1 Corinthians 8:6, written in the 50s, already place Jesus within the identity of the one God of Israel."
+  - label: strong majority
+    claim: "Philippians 2:6–11 and 1 Corinthians 8:6, written in the 50s, already speak of Jesus in language Israel's Scriptures used for God. Scholars disagree on how to describe that: Richard Bauckham says they place Jesus within the identity of the one God; James Dunn and James McGrath read them as honoring God's exalted agent."
   - label: debated
     claim: "Whether Jesus understood himself as divine, and how much of John's portrait goes back to his own words."
   - label: our read

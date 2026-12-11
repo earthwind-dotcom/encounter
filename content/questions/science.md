@@ -53,7 +53,7 @@ back waters above the sky, it's describing the universe the way everyone in the 
 East pictured it. God spoke to people inside the picture of the world they already had.
 
 That's not a flaw you have to explain away. It's a clue about what kind of writing this is.
-Genesis 1 is a carefully built, poetic claim about *who* made the world and *why*: that it's a
+Genesis 1 is a carefully built, rhythmic claim about *who* made the world and *why*: that it's a
 gift, not a battlefield; that every human carries God's image; that the whole thing is
 headed for rest. Reading it as a science report is reading it badly, not faithfully.
 

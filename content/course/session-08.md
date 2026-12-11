@@ -80,8 +80,8 @@ Before Pilate?
    symbolic act pointing to its coming destruction and renewal, is the most likely immediate
    cause of his arrest. Passover packed Jerusalem with pilgrims; the authorities feared riots.
    One man causing a disturbance in the temple courts and speaking of its fall was a public
-   order problem. *[strong majority that the temple incident was the trigger; what exactly
-   Jesus meant by it is debated]*
+   order problem. *[strong majority: Paula Fredriksen, in the sources, is the best-known dissenter]*
+   What exactly Jesus meant by the action is debated. *[debated: a sign of the temple's fall, of its renewal, or a protest]*
 
 4. *Who was responsible.* The Gospels show a collaboration: temple leaders who saw Jesus as a
    danger, and a Roman governor who had the power to execute. How formal the Jewish hearing
@@ -92,7 +92,7 @@ Before Pilate?
    1965). *[rejected]*
 
 5. *Each Gospel tells it with its own emphasis.* Mark stresses abandonment ("My God, why have
-   you forsaken me?"). Luke stresses innocence and forgiveness ("Father, forgive them"). John
+   you forsaken me?"). Luke stresses innocence and forgiveness ("Father, forgive them", Luke 23:34, a line some early copies lack). John
    stresses control and completion ("It is finished"). Same event, different lenses. That
    matters for session 10. *[consensus]*
 
@@ -109,7 +109,7 @@ anger and doubt count.
 - *"The Jews killed Jesus."* Correct this clearly and kindly. Jesus and all his first
   followers were Jews. Rome executed him. Some temple leaders were involved; a crowd was
   involved. None of that makes a people guilty, then or now.
-- *"Maybe he was a failed rebel."* He refused armed revolt (Mark 14:48; session 6), and Rome
+- *"Maybe he was a failed rebel."* He refused armed revolt (Mark 14:48; Matthew 26:52, "Put your sword back"; session 6), and Rome
   didn't round up his followers, which it did with actual rebels. That suggests Pilate saw
   him as a nuisance, not a general.
 - *"Did he want to die?"* He prayed not to (Mark 14:36). He went anyway. That's different.

@@ -81,8 +81,8 @@ sacerdote? ¿Y ante Pilato?
    acto simbólico que apuntaba a su próxima destrucción y renovación, es la causa inmediata
    más probable de su arresto. La Pascua llenaba Jerusalén de peregrinos; las autoridades
    temían disturbios. Un hombre que causaba alboroto en los atrios del templo y hablaba de su
-   caída era un problema de orden público. *[strong majority: que el incidente del templo fue
-   el detonante; qué quiso decir Jesús exactamente está en debate]*
+   caída era un problema de orden público. *[strong majority: Paula Fredriksen, en las fuentes, es la disidente más conocida]*
+   Qué quiso decir Jesús exactamente con esa acción está en debate. *[debated: una señal de la caída del templo, de su renovación, o una protesta]*
 
 4. *Quién fue responsable.* Los evangelios muestran una colaboración: líderes del templo que
    veían a Jesús como un peligro, y un gobernador romano que tenía el poder de ejecutar. Qué
@@ -94,7 +94,7 @@ sacerdote? ¿Y ante Pilato?
    *[rejected]*
 
 5. *Cada evangelio lo cuenta con su propio énfasis.* Marcos subraya el abandono ("Dios mío,
-   ¿por qué me has abandonado?"). Lucas subraya la inocencia y el perdón ("Padre, perdónalos").
+   ¿por qué me has abandonado?"). Lucas subraya la inocencia y el perdón ("Padre, perdónalos", Lucas 23:34, una línea que falta en algunas copias antiguas).
    Juan subraya el control y el cumplimiento ("Todo está cumplido"). El mismo hecho, lentes
    distintos. Eso importa para la sesión 10. *[consensus]*
 
@@ -113,7 +113,7 @@ la duda cuentan.
   primeros seguidores eran judíos. Roma lo ejecutó. Algunos líderes del templo estuvieron
   involucrados; una multitud estuvo involucrada. Nada de eso hace culpable a un pueblo,
   entonces o ahora.
-- *"Quizá era un rebelde fracasado."* Rechazó la revuelta armada (Marcos 14:48; sesión 6), y
+- *"Quizá era un rebelde fracasado."* Rechazó la revuelta armada (Marcos 14:48; Mateo 26:52, "Vuelve a guardar tu espada"; sesión 6), y
   Roma no fue tras sus seguidores, como sí hacía con los rebeldes de verdad. Eso sugiere que
   Pilato lo veía como una molestia, no como un general.
 - *"¿Quería morir?"* Oró para no tener que hacerlo (Marcos 14:36). Fue de todos modos. Eso es

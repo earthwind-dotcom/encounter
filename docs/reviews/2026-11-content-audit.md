@@ -1,7 +1,9 @@
 # Course content audit: citations and claims, sessions 1 to 13 (English)
 
 Date: 2026-11-27. Scope: `content/course/session-01.md` to `session-13.md`, participant and facilitator parts.
-Report only. No content file and no `status` was changed. Every change below has to be mirrored in the
+Report only when written. No content file and no `status` was changed then. The **Status** column
+(added 2026-12-10) tracks each row to closure: open, fixed (with the commit or PR), or won't fix
+with a reason. Every change below has to be mirrored in the
 matching `.es.md` file (CONTRIBUTING.md), and Irwin and a pastor sign off.
 
 ## Summary
@@ -49,13 +51,17 @@ the course free of em dashes"). No action needed.
      strong majority...]`; s09 line 113 `[a real position, not a fudge]`.
    - Fix: `[one major view]` usually means `[debated: ...]` (when there is a named rival view) or
      `[strong majority]`. Move source names out of the brackets into the sentence ("Barth calls this...").
+   **Status:** fixed in #PR; `tests/content.test.ts` allows only the five, and
+   `tests/content-audit.test.ts` bans "a leading view" and mixed standings in label notes.
 2. **Labels wrapped across a line break**, which CONTRIBUTING.md says not to do: s02:80, 84, 95; s03:99;
    s04:72, 86, 93; s06:78, 92; s07:70, 77; s08:81; s10:88, 94; s12:78; s13:77. They currently render
    because the regex spans newlines, but the Spanish translation rule depends on them staying on one line.
+   **Status:** fixed; `tests/content.test.ts` keeps each label keyword on its bracket's line.
 3. **Luke 23:34 ("Father, forgive them")** is used in s06 and s08 without noting that it is missing from
    several of the earliest manuscripts (P75, Codex Vaticanus, first hand of Codex Bezae; see Metzger,
    *Textual Commentary*, on Luke 23:34). Session 1 teaches textual honesty, so add "(a line some early
-   copies lack)" in the facilitator notes.
+   copies lack)" in the facilitator notes. **Status:** fixed in #PR; `tests/content-audit.test.ts`
+   checks this and four other known variants.
 
 ## Session-by-session flags
 
@@ -68,13 +74,13 @@ https://openlibrary.org/isbn/1563383004); Irenaeus, *Against Heresies* 3.1.1 (na
 (argues for exactly four). Luke 1:1-4 NRSV quote is accurate. Mark 16:9-20 and John 7:53-8:11 are the right
 examples. Dating (70 to 100 CE, Mark first, Paul in the 50s) is correctly [consensus].
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 31, 75 | "No teaching of the church rests on a disputed reading. *[consensus]*" | A common claim, but Ehrman (one of the cited authors) argues the opposite in *Misquoting Jesus* (2005). Not consensus. | `[strong majority]`, or "No central Christian belief depends on a disputed verse" with `[strong majority]`. | Minor |
-| 32, 79 | `[one major view]` | Not one of the five labels. | `[strong majority]` (the "ancient historiography" reading of Luke is the mainstream view). | Minor |
-| 70 | `[consensus / debated]` | Renders as a Consensus badge with "/ debated" as a note: reads oddly. | Split into two labelled sentences. | Minor |
-| 81 | "Introduce the three confidence labels here" | There are five. | "Introduce the five confidence labels here." | Minor |
-| 89 | "it's all Chinese whispers" | British idiom with an ethnic tag; US readers may not know it. | "it's all a game of telephone." | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 31, 75 | "No teaching of the church rests on a disputed reading. *[consensus]*" | A common claim, but Ehrman (one of the cited authors) argues the opposite in *Misquoting Jesus* (2005). Not consensus. | `[strong majority]`, or "No central Christian belief depends on a disputed verse" with `[strong majority]`. | Minor | fixed in #PR |
+| 32, 79 | `[one major view]` | Not one of the five labels. | `[strong majority]` (the "ancient historiography" reading of Luke is the mainstream view). | Minor | fixed in #PR |
+| 70 | `[consensus / debated]` | Renders as a Consensus badge with "/ debated" as a note: reads oddly. | Split into two labelled sentences. | Minor | fixed in #PR |
+| 81 | "Introduce the three confidence labels here" | There are five. | "Introduce the five confidence labels here." | Minor | fixed in #PR |
+| 89 | "it's all Chinese whispers" | British idiom with an ethnic tag; US readers may not know it. | "it's all a game of telephone." | Minor | fixed in #PR |
 
 ### Session 02
 
@@ -85,14 +91,14 @@ there); Wright, *Scripture and the Authority of God*, rev. ed. (HarperOne, 2011)
 Again* (HarperSanFrancisco, 2001); Walton, *Lost World of Genesis One* (IVP Academic, 2009); Chicago Statement
 (1978). John 1:1, 14 and Luke 24:27 quotes match NRSV.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 80 | "Calvin said God 'lisps' to us the way a nurse talks to an infant. *[Enns, ...]*" | Quote is real but its source is Calvin, *Institutes* 1.13.1, not Enns, and Calvin is not in the source list. | Add "John Calvin, *Institutes of the Christian Religion* 1.13.1" to Sources. | Minor |
-| 22 | "**2 Timothy 3:16-17**: 'All scripture is inspired...'" | Heading says 16-17 but only verse 16 is quoted. | Change heading to 3:16. | Minor |
-| 88, 31 | "Genesis 1 is a tightly built poem" under "near consensus" | Most specialists call Genesis 1 elevated or structured prose narrative, not poetry. Walton (cited) reads it as an ancient cosmology text about function, not a poem. | "a tightly built, rhythmic text (seven days, forming then filling, a refrain)". | Minor |
-| 28-31, 70-96 | Ten non-standard labels | See cross-cutting issue 1. | Use the five labels; move source names out of brackets. | Minor |
-| 130 | *Luther's Works*, vol. 35 (Fortress Press) | No year. | (Muhlenberg/Fortress, 1960). | Minor |
-| 28-29 | "Scripture", "Trinity" in participant text | Church words used without a same-breath gloss (EDITORIAL "Plain"). | "Scripture (the Bible)". | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 80 | "Calvin said God 'lisps' to us the way a nurse talks to an infant. *[Enns, ...]*" | Quote is real but its source is Calvin, *Institutes* 1.13.1, not Enns, and Calvin is not in the source list. | Add "John Calvin, *Institutes of the Christian Religion* 1.13.1" to Sources. | Minor | fixed in #PR |
+| 22 | "**2 Timothy 3:16-17**: 'All scripture is inspired...'" | Heading says 16-17 but only verse 16 is quoted. | Change heading to 3:16. | Minor | fixed in #PR |
+| 88, 31 | "Genesis 1 is a tightly built poem" under "near consensus" | Most specialists call Genesis 1 elevated or structured prose narrative, not poetry. Walton (cited) reads it as an ancient cosmology text about function, not a poem. | "a tightly built, rhythmic text (seven days, forming then filling, a refrain)". | Minor | fixed in #PR |
+| 28-31, 70-96 | Ten non-standard labels | See cross-cutting issue 1. | Use the five labels; move source names out of brackets. | Minor | fixed in #PR (labels are canonical; facilitator notes keep source names on purpose) |
+| 130 | *Luther's Works*, vol. 35 (Fortress Press) | No year. | (Muhlenberg/Fortress, 1960). | Minor | fixed in #PR |
+| 28-29 | "Scripture", "Trinity" in participant text | Church words used without a same-breath gloss (EDITORIAL "Plain"). | "Scripture (the Bible)". | Minor | open |
 
 ### Session 03
 
@@ -105,12 +111,12 @@ France, *Mark*, NIGTC (Eerdmans, 2002). Mark 1:9-11 NRSV accurate. The Luke deta
 John's imprisonment, Luke 3:20-21) and John's Gospel not narrating it are correct. The "core facts" list is
 fairly marked [consensus].
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 69-70 | "in a baptism the other Gospels describe as being about repentance" | Mark itself says so (Mark 1:4), which is the stronger point. | "in a baptism Mark himself calls 'a baptism of repentance' (1:4)". | Minor |
-| 29 | "*[consensus that Josephus wrote something; debated exactly what]*" | A small but real minority (e.g. Ken Olson) argue the whole Testimonium is a later insertion. | `[strong majority: Josephus wrote something; debated: exactly what]`. | Minor |
-| 28 | "one of our procurators, Pontius Pilatus" | Accurate quote, but Pilate's own inscription (the Pilate Stone, Caesarea) calls him prefect. A sharp participant may raise it. | Facilitator note: "Tacitus uses the later title; Pilate's own inscription calls him prefect." | Minor |
-| 99 | `[the criteria were standard; see the caution below]` | Non-standard label. | `[strong majority: the criteria were standard for decades]`. | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 69-70 | "in a baptism the other Gospels describe as being about repentance" | Mark itself says so (Mark 1:4), which is the stronger point. | "in a baptism Mark himself calls 'a baptism of repentance' (1:4)". | Minor | fixed in #PR |
+| 29 | "*[consensus that Josephus wrote something; debated exactly what]*" | A small but real minority (e.g. Ken Olson) argue the whole Testimonium is a later insertion. | `[strong majority: Josephus wrote something; debated: exactly what]`. | Minor | fixed in #PR |
+| 28 | "one of our procurators, Pontius Pilatus" | Accurate quote, but Pilate's own inscription (the Pilate Stone, Caesarea) calls him prefect. A sharp participant may raise it. | Facilitator note: "Tacitus uses the later title; Pilate's own inscription calls him prefect." | Minor | fixed in #PR |
+| 99 | `[the criteria were standard; see the caution below]` | Non-standard label. | `[strong majority: the criteria were standard for decades]`. | Minor | fixed before this PR |
 
 ### Session 04
 
@@ -122,13 +128,13 @@ NRSV quotes accurate. "Who invited him to dinner repeatedly in Luke" checks out 
 Bailey's running-father reading is correctly presented as one scholar's view, and the Levine objection is a
 fair summary of her argument.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 124 | Malina, *The New Testament World* (Westminster John Knox Press) | No year or edition (EDITORIAL requires year). | 3rd ed., rev. and expanded (Westminster John Knox, 2001). | Minor |
-| 125 | Levine and Brettler, *The Jewish Annotated New Testament* (OUP) | No year. | 2nd ed. (Oxford University Press, 2017). | Minor |
-| 32, 93 | Pharisees "a serious renewal movement trying to help ordinary people live faithfully... *[consensus]*" | "Not villains" is consensus. Their exact program and influence are debated (Sanders vs. Neusner on table purity and how many lay followers they had). | `[strong majority]`, or keep consensus only on "not villains". | Minor |
-| 72 | "*[consensus on honor and shame as the operating social system]*" | The honor/shame model (Malina) is widely used but has real critics on how far it explains first-century Judea. | `[strong majority]`. | Minor |
-| 31, 79 | `[one major view, associated with Kenneth Bailey]` | Non-standard label. | `[debated: Bailey's reading; others doubt modern village life is a safe guide]`. | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 124 | Malina, *The New Testament World* (Westminster John Knox Press) | No year or edition (EDITORIAL requires year). | 3rd ed., rev. and expanded (Westminster John Knox, 2001). | Minor | fixed in #PR |
+| 125 | Levine and Brettler, *The Jewish Annotated New Testament* (OUP) | No year. | 2nd ed. (Oxford University Press, 2017). | Minor | fixed in #PR |
+| 32, 93 | Pharisees "a serious renewal movement trying to help ordinary people live faithfully... *[consensus]*" | "Not villains" is consensus. Their exact program and influence are debated (Sanders vs. Neusner on table purity and how many lay followers they had). | `[strong majority]`, or keep consensus only on "not villains". | Minor | fixed in #PR (participant); facilitator label kept: it rates Sanders's point, which is consensus |
+| 72 | "*[consensus on honor and shame as the operating social system]*" | The honor/shame model (Malina) is widely used but has real critics on how far it explains first-century Judea. | `[strong majority]`. | Minor | fixed in #PR |
+| 31, 79 | `[one major view, associated with Kenneth Bailey]` | Non-standard label. | `[debated: Bailey's reading; others doubt modern village life is a safe guide]`. | Minor | fixed in #PR |
 
 ### Session 05
 
@@ -138,11 +144,11 @@ Allison, *Matthew* vol. 1, ICC (T&T Clark, 1988); Pennington, *Sermon on the Mou
 Academic, 2017); Ignatius, *Spiritual Exercises*. Isaiah 52:7 "your God reigns", Luke 11:20 (close to RSV),
 Matthew 5:5 quoting Psalm 37:11, and Herod Antipas ruling Galilee are all correct.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 74-76 | "Matthew's 'kingdom of heaven' is the same thing in a more reverent Jewish idiom that avoids saying God's name directly... *[consensus]*" | Mislabelled, and contradicted by a source the session itself cites. Pennington's main academic work argues this "reverential circumlocution" view is wrong (Matthew uses "God" freely, including "kingdom of God" four times). Evidence: https://bakerpublishinggroup.com/books/heaven-and-earth-in-the-gospel-of-matthew/315640 | Keep "same reality, not a different place" as [consensus]; mark the "avoids God's name" explanation `[debated: older view; Pennington argues Matthew is contrasting heaven and earth]` and add Pennington, *Heaven and Earth in the Gospel of Matthew* (Brill, 2007; Baker, 2009). | Wrong |
-| 90-96, 111-112 | "Matthew and Luke each draw on a shared source... *[consensus that both edited a shared tradition]*" and "neither copied the other here; both shaped a common source" | The shared source (Q) is the majority view, but the Farrer hypothesis (Goodacre and others) holds that Luke used Matthew. Stating "neither copied the other" as fact overreaches. | `[strong majority]`; in the objection: "Most scholars think neither copied the other here..." | Minor |
-| 29 | "It appears far more often in his sayings than any other phrase." | Fine as a claim of centrality; "any other phrase" is hard to count. | "It is the theme he returns to most." | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 74-76 | "Matthew's 'kingdom of heaven' is the same thing in a more reverent Jewish idiom that avoids saying God's name directly... *[consensus]*" | Mislabelled, and contradicted by a source the session itself cites. Pennington's main academic work argues this "reverential circumlocution" view is wrong (Matthew uses "God" freely, including "kingdom of God" four times). Evidence: https://bakerpublishinggroup.com/books/heaven-and-earth-in-the-gospel-of-matthew/315640 | Keep "same reality, not a different place" as [consensus]; mark the "avoids God's name" explanation `[debated: older view; Pennington argues Matthew is contrasting heaven and earth]` and add Pennington, *Heaven and Earth in the Gospel of Matthew* (Brill, 2007; Baker, 2009). | Wrong | fixed in 3b50bda (27 Nov) |
+| 90-96, 111-112 | "Matthew and Luke each draw on a shared source... *[consensus that both edited a shared tradition]*" and "neither copied the other here; both shaped a common source" | The shared source (Q) is the majority view, but the Farrer hypothesis (Goodacre and others) holds that Luke used Matthew. Stating "neither copied the other" as fact overreaches. | `[strong majority]`; in the objection: "Most scholars think neither copied the other here..." | Minor | fixed in #PR |
+| 29 | "It appears far more often in his sayings than any other phrase." | Fine as a claim of centrality; "any other phrase" is hard to count. | "It is the theme he returns to most." | Minor | fixed in #PR |
 
 ### Session 06
 
@@ -153,13 +159,13 @@ Fourteen Triads of the Sermon on the Mount (Matthew 5:21-7:12)," *JBL* 122/2 (20
 Exodus 21:24, Leviticus 24:20, Deuteronomy 19:21 (eye for eye); Exodus 22:26-27 (cloak returned by sunset);
 Matthew 27:32 uses the same verb (*angareuō*) as 5:41; Matthew 5:45, 5:48 are correct.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 84-86 | "some scholars (Luz, for example) think Wink makes the scenes more tactical than Matthew intended" | Could not confirm that Luz's commentary engages Wink in these terms (search found Wink critics, not Luz's text). | Check Luz, *Matthew 1-7*, on 5:38-42 before printing; if it isn't there, name Hays (*Moral Vision*), who does discuss nonviolence, or say "some scholars" without a name. | Unverifiable |
-| 31 | Right-cheek backhand "*[strong majority]*" | That the slap is an insult, not an injury, is widely held (Davies and Allison). The specific backhand and status reading is Wink's and contested. | Split: insult `[strong majority]`; backhand-from-a-superior `[debated]`. | Minor |
-| 75-76 | "leaves you naked in court, which in that culture shamed the onlooker more than the naked person" | This is Wink's specific claim, but it sits under a strong-majority label. | Attribute to Wink in the sentence. | Minor |
-| 98 | "prayed for his executioners (Luke 23:34)" | Textually uncertain verse; see cross-cutting issue 3. | Add a short note. | Minor |
-| 134 | "Check the worksheet's 'citations-checked: partial' items" | Refers to a worksheet that isn't in the repo; a reader can't act on it. | Remove, or link the worksheet. | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 84-86 | "some scholars (Luz, for example) think Wink makes the scenes more tactical than Matthew intended" | Could not confirm that Luz's commentary engages Wink in these terms (search found Wink critics, not Luz's text). | Check Luz, *Matthew 1-7*, on 5:38-42 before printing; if it isn't there, name Hays (*Moral Vision*), who does discuss nonviolence, or say "some scholars" without a name. | Unverifiable | fixed in #PR (Luz's name dropped; not verified) |
+| 31 | Right-cheek backhand "*[strong majority]*" | That the slap is an insult, not an injury, is widely held (Davies and Allison). The specific backhand and status reading is Wink's and contested. | Split: insult `[strong majority]`; backhand-from-a-superior `[debated]`. | Minor | fixed in #PR |
+| 75-76 | "leaves you naked in court, which in that culture shamed the onlooker more than the naked person" | This is Wink's specific claim, but it sits under a strong-majority label. | Attribute to Wink in the sentence. | Minor | fixed in #PR |
+| 98 | "prayed for his executioners (Luke 23:34)" | Textually uncertain verse; see cross-cutting issue 3. | Add a short note. | Minor | fixed in #PR |
+| 134 | "Check the worksheet's 'citations-checked: partial' items" | Refers to a worksheet that isn't in the repo; a reader can't act on it. | Remove, or link the worksheet. | Minor | fixed before this PR |
 
 ### Session 07
 
@@ -169,11 +175,11 @@ Checks out: Sanders (1985); Blomberg, *Contagious Holiness: Jesus' Meals with Si
 (Pharisees warn him); Nicodemus at the burial (John 19:39; a Pharisee per John 3:1); Zacchaeus (Luke 19). The
 Sanders "sinners" thesis is correctly marked [debated].
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 77-78 | "'contagious holiness' is Craig Blomberg's phrase" | Blomberg used it as his 2005 book title, but the idea (holiness flowing outward, not impurity) is older and widely credited to Marcus Borg's work in the 1980s. I could not confirm who coined the phrase. Evidence: https://mitpressbookstore.mit.edu/book/9780830826209 (Blomberg's book), no coinage source found. | "'Contagious holiness', the title of Craig Blomberg's study, is a fair summary..." | Unverifiable |
-| 70 | "Levi would have been rich and resented." | Galilean toll collectors were often modest contractors, not wealthy (Meier, vol. 3, discusses this; the file itself says "check against Meier"). | "Levi would have been resented, and may have done well out of it." | Minor |
-| 85-88 | Pharisees "a popular lay movement... *[consensus among scholars]*" | How popular, and how lay, is debated (as in s04). | `[strong majority]`. | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 77-78 | "'contagious holiness' is Craig Blomberg's phrase" | Blomberg used it as his 2005 book title, but the idea (holiness flowing outward, not impurity) is older and widely credited to Marcus Borg's work in the 1980s. I could not confirm who coined the phrase. Evidence: https://mitpressbookstore.mit.edu/book/9780830826209 (Blomberg's book), no coinage source found. | "'Contagious holiness', the title of Craig Blomberg's study, is a fair summary..." | Unverifiable | fixed in #PR |
+| 70 | "Levi would have been rich and resented." | Galilean toll collectors were often modest contractors, not wealthy (Meier, vol. 3, discusses this; the file itself says "check against Meier"). | "Levi would have been resented, and may have done well out of it." | Minor | fixed in #PR |
+| 85-88 | Pharisees "a popular lay movement... *[consensus among scholars]*" | How popular, and how lay, is debated (as in s04). | `[strong majority]`. | Minor | fixed in #PR |
 
 ### Session 08
 
@@ -183,11 +189,11 @@ Wright (1996); *Nostra Aetate* §4 (1965), which does reject collective Jewish g
 7:11 (and Jeremiah 7:14 on the temple's fall); Mark 15:26 (the charge); Mark 15:34, John 19:30; Mark 14:36. The
 "[rejected]" label on "the Jews killed Jesus" is used exactly as intended.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 110 | "He refused armed revolt (Mark 14:48; session 6)" | Mark 14:48 is Jesus protesting being arrested "as though I were a bandit"; it implies, but doesn't show, refusal. | Cite Matthew 26:52 ("Put your sword back") or Luke 22:51 alongside it. | Minor |
-| 34, 81 | "temple incident was the trigger *[strong majority]*" | Defensible, but Fredriksen (cited) is a prominent dissenter: she doubts the temple action was the cause. | Add "(Fredriksen, cited below, disagrees)". | Minor |
-| 93 | "'Father, forgive them'" | Textually uncertain; see cross-cutting issue 3. | Short note. | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 110 | "He refused armed revolt (Mark 14:48; session 6)" | Mark 14:48 is Jesus protesting being arrested "as though I were a bandit"; it implies, but doesn't show, refusal. | Cite Matthew 26:52 ("Put your sword back") or Luke 22:51 alongside it. | Minor | fixed in #PR |
+| 34, 81 | "temple incident was the trigger *[strong majority]*" | Defensible, but Fredriksen (cited) is a prominent dissenter: she doubts the temple action was the cause. | Add "(Fredriksen, cited below, disagrees)". | Minor | fixed in #PR |
+| 93 | "'Father, forgive them'" | Textually uncertain; see cross-cutting issue 3. | Short note. | Minor | fixed in #PR |
 
 ### Session 09
 
@@ -200,13 +206,13 @@ Academic, 2010); Thiselton, NIGTC (Eerdmans, 2000); Yarbro Collins, Hermeneia (F
 ("That Jesus' followers... had resurrection experiences is, in my judgment, a fact. What the reality was that
 gave rise to the experiences I do not know"). The "within a few years" caution on the formula is good practice.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 109-112 | "Dale Allison has spent decades on this and remains openly unresolved... he shows a person can look at all of it carefully and not land." | Misdescribes a named scholar. In the 2021 book Allison says plainly "I believe that the disciples saw Jesus and that he saw them," and he judges the tomb probably empty. What he refuses to claim is that history alone can prove it. Evidence: https://www.churchtimes.co.uk/articles/2021/23-april/books-arts/book-reviews/the-resurrection-of-jesus-apologetics-polemics-history-by-dale-c-allison-jr ; preface quoted at https://ptsem.edu/?p=1196 | "Dale Allison has spent decades on this. He is a Christian who believes the disciples really saw Jesus, and he thinks the tomb was probably empty, but he argues that history alone can't settle it and that both the skeptical and the apologetic cases are often overstated." | Wrong |
-| 40, 88 | "that early list does not contain: no empty tomb... *[consensus that they are separate strands]*" | Many scholars (Wright, Hays, Allison) argue "he was buried... he was raised" implies an empty tomb. "Separate strands" is a strong majority working method, not consensus. | `[strong majority]`, plus: "though many think 'buried, then raised' assumes an empty tomb." | Minor |
-| 41 | "several of them died for it... *[consensus]*" | That they believed it is consensus. The deaths of particular apostles rest on later tradition of mixed strength (James son of Zebedee in Acts 12 and James the brother in Josephus are the solid ones). | Move the deaths into their own sentence with `[strong majority]`, or "some of them were later killed". | Minor |
-| 91-92 | "in Jerusalem, where the claim could be checked... *[consensus]*" | "Could be checked" is an apologetic inference, not part of the consensus list. | Drop the clause or label it `[our read]`. | Minor |
-| 104, 108, 113, 116 | `[one major view]`, `[a real position, not a fudge]` | Non-standard labels. | Use `[debated: ...]` once for the whole range, or `[our read]` for the Allison framing. | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 109-112 | "Dale Allison has spent decades on this and remains openly unresolved... he shows a person can look at all of it carefully and not land." | Misdescribes a named scholar. In the 2021 book Allison says plainly "I believe that the disciples saw Jesus and that he saw them," and he judges the tomb probably empty. What he refuses to claim is that history alone can prove it. Evidence: https://www.churchtimes.co.uk/articles/2021/23-april/books-arts/book-reviews/the-resurrection-of-jesus-apologetics-polemics-history-by-dale-c-allison-jr ; preface quoted at https://ptsem.edu/?p=1196 | "Dale Allison has spent decades on this. He is a Christian who believes the disciples really saw Jesus, and he thinks the tomb was probably empty, but he argues that history alone can't settle it and that both the skeptical and the apologetic cases are often overstated." | Wrong | fixed in 3b50bda (27 Nov) |
+| 40, 88 | "that early list does not contain: no empty tomb... *[consensus that they are separate strands]*" | Many scholars (Wright, Hays, Allison) argue "he was buried... he was raised" implies an empty tomb. "Separate strands" is a strong majority working method, not consensus. | `[strong majority]`, plus: "though many think 'buried, then raised' assumes an empty tomb." | Minor | open: PR 14 (content/hq-inline-labels) |
+| 41 | "several of them died for it... *[consensus]*" | That they believed it is consensus. The deaths of particular apostles rest on later tradition of mixed strength (James son of Zebedee in Acts 12 and James the brother in Josephus are the solid ones). | Move the deaths into their own sentence with `[strong majority]`, or "some of them were later killed". | Minor | open: PR 14 |
+| 91-92 | "in Jerusalem, where the claim could be checked... *[consensus]*" | "Could be checked" is an apologetic inference, not part of the consensus list. | Drop the clause or label it `[our read]`. | Minor | open: PR 14 |
+| 104, 108, 113, 116 | `[one major view]`, `[a real position, not a fudge]` | Non-standard labels. | Use `[debated: ...]` once for the whole range, or `[our read]` for the Allison framing. | Minor | fixed in #PR |
 
 ### Session 10
 
@@ -216,11 +222,11 @@ Revolution Began* (HarperOne, 2016); Anselm, *Cur Deus Homo* (c. 1098). Every pi
 verse: Mark 10:45 (and 10:35-45), Hebrews 9, Colossians 2:14 and 2:15, 2 Corinthians 5:18-21 and 5:19, 1 Peter
 2:21, Acts 8:32-35, Isaiah 52:13-53:12, Romans 3:21-26.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 137 | "Gustaf Aulén, *Christus Victor* (1931; English translation SPCK, 1931)." | Wrong original date. The Swedish original (*Den kristna försoningstanken*, from Uppsala lectures) appeared in 1930; A. G. Hebert's English translation is SPCK, 1931. Evidence: https://en.wikipedia.org/wiki/Gustaf_Aul%C3%A9n ; https://viaf.org/viaf/306889419 | "Gustaf Aulén, *Christus Victor: An Historical Study of the Three Main Types of the Idea of the Atonement*, trans. A. G. Hebert (SPCK, 1931; Swedish original 1930)." Then remove the line 141 note. | Wrong |
-| 50-51 | "Last session established that Jesus was executed, and session 9 that his followers said he rose." | Wrong cross-reference: the execution was session 8, and "last session" is session 9. | "Session 8 established that Jesus was executed, and last session that his followers said he rose." | Wrong |
-| 30, 77 | "No single 'theory' of the cross is the New Testament's own. *[consensus]*" | Many conservative scholars argue penal substitution is the New Testament's central model (e.g. Jeffery, Ovey and Sach, *Pierced for Our Transgressions*, 2007). | `[strong majority]`, and say some traditions hold one model to be central. | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 137 | "Gustaf Aulén, *Christus Victor* (1931; English translation SPCK, 1931)." | Wrong original date. The Swedish original (*Den kristna försoningstanken*, from Uppsala lectures) appeared in 1930; A. G. Hebert's English translation is SPCK, 1931. Evidence: https://en.wikipedia.org/wiki/Gustaf_Aul%C3%A9n ; https://viaf.org/viaf/306889419 | "Gustaf Aulén, *Christus Victor: An Historical Study of the Three Main Types of the Idea of the Atonement*, trans. A. G. Hebert (SPCK, 1931; Swedish original 1930)." Then remove the line 141 note. | Wrong | fixed in 3b50bda (27 Nov) |
+| 50-51 | "Last session established that Jesus was executed, and session 9 that his followers said he rose." | Wrong cross-reference: the execution was session 8, and "last session" is session 9. | "Session 8 established that Jesus was executed, and last session that his followers said he rose." | Wrong | fixed in 3b50bda (27 Nov) |
+| 30, 77 | "No single 'theory' of the cross is the New Testament's own. *[consensus]*" | Many conservative scholars argue penal substitution is the New Testament's central model (e.g. Jeffery, Ovey and Sach, *Pierced for Our Transgressions*, 2007). | `[strong majority]`, and say some traditions hold one model to be central. | Minor | fixed in #PR |
 
 ### Session 11
 
@@ -230,9 +236,9 @@ Kolodiejchuk (Doubleday, 2007); Luz, *Matthew 21-28*, Hermeneia (Augsburg Fortre
 28:17 (*distazō*), John 20:25, Psalm 13:1 and 13:5 are correctly quoted. Mother Teresa's letters do describe
 decades of feeling God's absence.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 72-73 | "Matthew Bates has argued this at length... *[strong majority]*" | The broad point (pistis includes trust and loyalty) is strong majority, as Morgan shows. Bates's specific "allegiance" thesis is debated. | Keep the label on the broad point; add "Bates's stronger version is debated". | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 72-73 | "Matthew Bates has argued this at length... *[strong majority]*" | The broad point (pistis includes trust and loyalty) is strong majority, as Morgan shows. Bates's specific "allegiance" thesis is debated. | Keep the label on the broad point; add "Bates's stronger version is debated". | Minor | fixed in #PR |
 
 ### Session 12
 
@@ -242,10 +248,10 @@ go; Guigo II, *Ladder of Monks* (12th century; the four steps are right); Foster
 (Harper & Row, 1978); Davies and Allison vol. 1 (1988). Matthew 6:9-13 and Luke 11:1-4 renderings are fair. The
 Jeremias/Barr correction is accurately told.
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 118 | Willard, *The Spirit of the Disciplines* (HarperSanFrancisco, 1988) | The 1988 first edition is Harper & Row, San Francisco; the HarperSanFrancisco imprint came with later printings (1990 on). Evidence: https://dwillard.org/books/spirit-of-the-disciplines | (Harper & Row, 1988). | Minor |
-| 78-79 | "*[strong majority on the directness; the 'daddy' claim is rejected by most scholars now]*" | A second claim buried in one label; "rejected" is a label of its own. | Two labels: `[strong majority]` on the directness and `[rejected]` on "abba means daddy". | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 118 | Willard, *The Spirit of the Disciplines* (HarperSanFrancisco, 1988) | The 1988 first edition is Harper & Row, San Francisco; the HarperSanFrancisco imprint came with later printings (1990 on). Evidence: https://dwillard.org/books/spirit-of-the-disciplines | (Harper & Row, 1988). | Minor | fixed in #PR |
+| 78-79 | "*[strong majority on the directness; the 'daddy' claim is rejected by most scholars now]*" | A second claim buried in one label; "rejected" is a label of its own. | Two labels: `[strong majority]` on the directness and `[rejected]` on "abba means daddy". | Minor | fixed in #PR |
 
 ### Session 13
 
@@ -255,11 +261,11 @@ McKnight and Barringer, *A Church Called Tov* (Tyndale, 2020); Fee, NICNT rev. e
 2:42-47, 1 Corinthians 12:22, and 1 Corinthians 11:17-22 are correct. "No buildings for about two centuries"
 is fair (the earliest known church, at Dura-Europos around 240, was a converted house).
 
-| Line | Quote | Problem | Suggested fix | Severity |
-|---|---|---|---|---|
-| 82-84 | "Tom Holland's *Dominion* traces how deeply Christian ideas... shaped the West... *[consensus]*" | That the church did harm and Christians also led reform is consensus. Holland's thesis is a popular, contested argument. | Keep [consensus] on the record; tag Holland `[debated]` or `[our read]`. | Minor |
-| 89 | "The vault's own principle applies" | Internal jargon: "the vault" means nothing to a facilitator outside the team. | "A principle this course holds: a decision with no community leads nowhere." | Minor |
-| 9 | `nextStep: ""` | Empty field; the next step lives in the body. | Fill it ("Come to one gathering of the wider church."), or confirm the app handles an empty value. | Minor |
+| Line | Quote | Problem | Suggested fix | Severity | Status |
+|---|---|---|---|---|---|
+| 82-84 | "Tom Holland's *Dominion* traces how deeply Christian ideas... shaped the West... *[consensus]*" | That the church did harm and Christians also led reform is consensus. Holland's thesis is a popular, contested argument. | Keep [consensus] on the record; tag Holland `[debated]` or `[our read]`. | Minor | fixed in #PR |
+| 89 | "The vault's own principle applies" | Internal jargon: "the vault" means nothing to a facilitator outside the team. | "A principle this course holds: a decision with no community leads nowhere." | Minor | fixed in #PR |
+| 9 | `nextStep: ""` | Empty field; the next step lives in the body. | Fill it ("Come to one gathering of the wider church."), or confirm the app handles an empty value. | Minor | won't fix: the course page hides an empty next step, and the practice already names it |
 
 ## Top five to fix first
 

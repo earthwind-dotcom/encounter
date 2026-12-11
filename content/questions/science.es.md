@@ -53,7 +53,7 @@ que detiene aguas por encima del cielo, está describiendo el universo como lo i
 el antiguo Cercano Oriente. Dios le habló a la gente dentro de la imagen del mundo que ya tenían.
 
 Eso no es un defecto que tengas que justificar. Es una pista sobre qué tipo de escritura es.
-Génesis 1 es una afirmación cuidadosa y poética sobre *quién* hizo el mundo y *por qué*: que es un
+Génesis 1 es una afirmación rítmica y cuidadosamente construida sobre *quién* hizo el mundo y *por qué*: que es un
 regalo, no un campo de batalla; que todo ser humano lleva la imagen de Dios; que todo va hacia el
 descanso. Leerlo como un informe científico es leerlo mal, no con fidelidad.
 

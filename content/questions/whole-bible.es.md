@@ -60,7 +60,8 @@ una persona a la que puedes conocer.
 
 Tomar en serio la Biblia significa leer cada parte como el tipo de escritura que es. Los Salmos son
 poemas. Los Proverbios son proverbios, no promesas. Las parábolas son verdaderas sin ser hechos.
-Génesis 1 es un poema cuidadosamente construido sobre quién hizo el mundo y por qué. Apocalipsis es
+Génesis 1 es un relato rítmico y cuidadosamente construido sobre quién hizo el mundo y por qué,
+escrito con la cosmología de su mundo. Apocalipsis es
 literatura de resistencia en clave, escrita para iglesias perseguidas, no un periódico del futuro.
 
 "Literal" muchas veces solo significa "plano", y las lecturas planas se pierden lo que los autores
