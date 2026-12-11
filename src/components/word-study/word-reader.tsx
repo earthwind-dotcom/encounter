@@ -8,8 +8,12 @@ import { NOTEBOOK_APPEND, type NotebookAppend } from '@/components/notebook/note
 import type { ReaderVerse, ReaderWord } from '@/lib/word-study';
 import { formatGloss, origAttrs } from '@/lib/word-segments';
 import '@/app/orig-fonts.css';
-import { bookName } from '@/lib/bible-books';
+import { BOOK_CODES, BOOK_NAMES, bookName } from '@/lib/bible-books';
 import { onTabListKey } from '@/lib/tab-keys';
+import { isLang, CONFIDENCE, type Lang } from '@/lib/i18n';
+import { AORIST_TIP, describeParsing } from '@/lib/parsing-labels';
+import { NOTE_KIND_HINT, NOTE_KINDS, type LexiconNote } from '@/lib/lexicon-note-copy';
+import { BookChart } from './book-chart';
 
 export interface WordReaderPassage {
   label: string;
@@ -75,6 +79,19 @@ export interface WordReaderLabels {
   indexLemma: string;
   homonym: string;
   homonymNote: string;
+  /** Plain-language parsing (F23): the heading of the plain line and the fold with the grammar terms. */
+  plainGrammar: string;
+  grammar: string;
+  /** A lexicon note (F25): heading and "See it in {verse}". */
+  watchOut: string;
+  noteVerse: string;
+  /** The per-book chart (F26). */
+  chartTitle: string;
+  chartSummary: string;
+  chartBook: string;
+  chartVerses: string;
+  chartAll: string;
+  chartHere: string;
 }
 
 /** Below this width the panel is a modal bottom sheet; at and above it, a side panel beside the text. */
@@ -87,7 +104,7 @@ interface Entry {
   homonyms?: { gloss: string; senses?: string[] }[]; indexLemma?: string; formOf?: VerbForm; forms?: VerbForm[]; combined?: number;
 }
 interface Use { label: string; book: string; chapter: number; verse: number; text: string; marks: [number, number][] }
-interface Lookup { entry: Entry; total: number; all: number; uses: Use[]; offset: number; family?: string | null }
+interface Lookup { entry: Entry; total: number; all: number; uses: Use[]; offset: number; family?: string | null; books?: [string, number][]; note?: LexiconNote | null }
 
 interface Pick { verse: number; seg: number }
 
@@ -455,6 +472,8 @@ function WordBody({
   labels: WordReaderLabels;
 }) {
   const word = words[wordIx];
+  const lang: Lang = isLang(passage.lang) ? passage.lang : 'en';
+  const grammar = word.parsing ? describeParsing(word.parsing, lang, { aramaic: word.aramaic }) : null;
   const [scope, setScope] = useState<'all' | 'book'>('all');
   const hebrew = !!word.strong?.startsWith('H');
   // "Look up λέγω" swaps the entry in place; the tapped word stays on the card above.
@@ -527,8 +546,22 @@ function WordBody({
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
           <span className="pill pill-accent mono !text-micro">{word.strong}</span>
           {word.aramaic && <span className="pill !text-micro">{labels.aramaic}</span>}
-          {word.parsing && <span className="sans text-micro text-[var(--ink-soft)]">{parsingText(word)}</span>}
         </div>
+        {grammar && (
+          <div className="mt-2.5">
+            <p className="sans m-0 text-small leading-snug text-[var(--ink)]">
+              <span className="sr-only">{labels.plainGrammar}: </span>
+              {grammar.plain}
+            </p>
+            <details className="group mt-1">
+              <summary className="sans inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-micro font-medium text-[var(--accent-ink)]">
+                <ChevronDown size={13} aria-hidden="true" className="transition-transform group-open:rotate-180 motion-reduce:transition-none" /> {labels.grammar}
+              </summary>
+              <p className="sans m-0 text-micro leading-relaxed text-[var(--ink-soft)]">{grammar.technical}</p>
+              {grammar.aorist && <p className="sans m-0 mt-1.5 text-micro leading-relaxed text-[var(--ink-soft)]">{AORIST_TIP[lang]}</p>}
+            </details>
+          </div>
+        )}
         {word.aramaic && <p className="sans m-0 mt-2.5 text-micro leading-relaxed text-[var(--ink-soft)]">{labels.aramaicNote}</p>}
       </div>
 
@@ -589,6 +622,19 @@ function WordBody({
             )}
           </section>
 
+          {/* A common misreading of this word, named and answered (F25). */}
+          {data.note && (
+            <aside className="ws-caution" aria-label={`${labels.watchOut}: ${NOTE_KINDS[data.note.kind][lang]}`}>
+              <p className="kicker m-0 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>{labels.watchOut} · {NOTE_KINDS[data.note.kind][lang]}</span>
+                <span className="conf" data-conf={data.note.label}>{CONFIDENCE[data.note.label][lang]}</span>
+              </p>
+              <p className="sans m-0 mt-1 text-micro leading-relaxed text-[var(--ink-soft)]">{NOTE_KIND_HINT[data.note.kind][lang]}</p>
+              <p className="m-0 mt-2 text-ui leading-snug">{data.note.text[lang]}</p>
+              <p className="sans m-0 mt-1.5 text-micro text-[var(--ink-soft)]">{labels.noteVerse} {localRef(data.note.verse, lang)}</p>
+            </aside>
+          )}
+
           {data.family && (
             <a href={`/study/families/${data.family}`} className="sans inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-[var(--accent-ink)] underline decoration-[var(--rule-strong)] underline-offset-2 hover:text-[var(--accent)]">
               {labels.family} <ArrowRight size={14} aria-hidden="true" />
@@ -612,7 +658,20 @@ function WordBody({
             {repeats > 1 && <span className="sans text-small text-[var(--ink-soft)]"><span aria-hidden="true" className="ws-same-swatch" /> {fill(labels.inPassage, repeats)}</span>}
           </div>
 
-          {/* 4. The word in use. */}
+          {/* 4. Where it's used, book by book (F26), then the verses. */}
+          {data.books && data.books.length > 1 && (
+            <section aria-label={labels.chartTitle}>
+              <p className="kicker m-0 mb-2">{labels.chartTitle}</p>
+              <BookChart
+                rows={data.books}
+                lang={lang}
+                here={passage.book}
+                labels={{ title: labels.chartTitle, summary: labels.chartSummary, book: labels.chartBook, verses: labels.chartVerses, all: labels.chartAll, here: labels.chartHere }}
+              />
+            </section>
+          )}
+
+          {/* The word in use. */}
           <section aria-label={fill(labels.usedIn, data.all)}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="kicker m-0">{fill(labels.usedIn, data.all)}</p>
@@ -664,10 +723,12 @@ function WordBody({
 
 const fill = (tpl: string, n: number) => tpl.replace('{n}', n.toLocaleString());
 
-/** Aramaic parsing: the BSB's "determinate" is what grammars call the emphatic state, Aramaic's "the". */
-const parsingText = (w: ReaderWord) => {
-  const p = w.parsing.replace(/ \| /g, ' + ');
-  return w.aramaic ? p.replace(/\bdeterminate\b/g, 'emphatic state (“the”)') : p;
+const BOOK_BY_NAME = new Map<string, string>(BOOK_NAMES.map((n, i) => [n, BOOK_CODES[i]]));
+/** A note's verse ("John 1:29") with the book named in the reader's language. */
+const localRef = (ref: string, lang: Lang) => {
+  const m = ref.match(/^(.+?) (\d+:\d+)$/);
+  const code = m ? BOOK_BY_NAME.get(m[1]) : undefined;
+  return m && code ? `${bookName(code, lang)} ${m[2]}` : ref;
 };
 
 /** Fills {name} slots in a translated sentence with text or elements. */

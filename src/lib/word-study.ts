@@ -154,6 +154,21 @@ export function getOccurrences(strong: string, { offset = 0, limit = 50 } = {}):
   return { total: keys.length, refs: keys.slice(offset, offset + limit).map(decode) };
 }
 
+/**
+ * How many verses use a word in each book, in canonical order, books without it left out (F26): the
+ * per-book chart in the word panel and on word-family pages. From the same concordance as the count.
+ */
+export function getBookCounts(strong: string): [book: string, verses: number][] {
+  const id = parseStrong(strong);
+  const keys = id ? load<Record<string, number[]>>(`concordance/${id.lang}.json`)?.[id.n] ?? [] : [];
+  const counts = new Map<number, number>();
+  for (const k of keys) {
+    const b = Math.floor(k / 1e6) - 1;
+    counts.set(b, (counts.get(b) ?? 0) + 1);
+  }
+  return [...counts].sort((a, b) => a[0] - b[0]).map(([b, n]) => [BOOK_CODES[b], n]);
+}
+
 // ---------------------------------------------------------------- reader and panel shapes
 
 /** One original word, as the reader's panel shows it. */

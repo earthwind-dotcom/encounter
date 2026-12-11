@@ -158,6 +158,21 @@ export const WordFamilyMeta = z.looseObject({
   source_hash: SourceHash,
 });
 
+/** The kinds of word-study mistake a lexicon note warns about (src/lib/lexicon-note-copy.ts names them). */
+export const LEXICON_NOTE_KINDS = ['root', 'totality', 'anachronism', 'distinction', 'outdated'] as const;
+
+/** content/lexicon-notes.json: short "watch out" notes shown in the tap-a-word panel (F25). */
+export const LexiconNotesSchema = z.array(
+  z.strictObject({
+    strong: z.array(Strong).min(1),
+    kind: z.enum(LEXICON_NOTE_KINDS),
+    label: z.enum(CONFIDENCE_KEYS),
+    /** The verse the note is tied to; it must use one of the note's words (tests/lexicon-notes.test.ts). */
+    verse: text,
+    text: z.strictObject({ en: text, es: text, pt: text }),
+  }),
+);
+
 export const FollowMeta = z.looseObject({
   title: text,
   kicker: z.string().optional(),
