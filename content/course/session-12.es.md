@@ -33,6 +33,7 @@ source: "Session 12 — Prayer, silence, and Scripture.md"
 **Lo que sabemos**
 - La versión de Lucas es más corta. Muchos especialistas piensan que está más cerca de la extensión original, y que la redacción de Mateo está más cerca de cómo se oraba en el culto. *[debated]*
 - Jesús llamaba a Dios "Padre" (en arameo, *abba*) de una manera directa, de familia. *[strong majority]*
+- Los primeros escritores cristianos dicen que el Espíritu de Dios se da a todo seguidor de Jesús, no solo a los líderes, y que el Espíritu es quien impulsa el clamor "*Abba*, Padre" (Hechos 2:17–18; Romanos 8:9, 15–16; Gálatas 4:6). *[consensus]*
 - La oración trata sobre todo de los propósitos de Dios (nombre, reino, voluntad) antes que de nuestras necesidades (pan, perdón, protección). *[consensus]*
 - "Deudas" es literal y moral a la vez: en el mundo de Jesús, la deuda era una realidad diaria que aplastaba. *[consensus]*
 - Prácticas como la *lectio divina* (lectura lenta) y el examen tienen siglos, y las ha usado gente común, no solo monjes. *[consensus]*
@@ -93,6 +94,15 @@ empiezan como principiantes.
    ninguna experiencia emocional. Los Salmos incluyen oraciones de silencio y de ausencia. Una
    práctica es como el ejercicio: casi todos los días no se siente gran cosa, y a lo largo de
    meses te cambia. *[my read]*
+
+6. *No oras solo.* Pablo dice que el Espíritu de Dios se da a todo el que pertenece a Jesús
+   (Romanos 8:9), que el Espíritu es quien impulsa el clamor "*Abba*, Padre" (Romanos 8:15–16;
+   Gálatas 4:6), y que cuando no sabemos qué pedir, el Espíritu ora en nosotros
+   (Romanos 8:26). Eso es lo que afirmaban los primeros cristianos. *[consensus]* El
+   Espíritu es Dios presente contigo ahora, así que un ritmo no es tú estirándote hacia un
+   Dios lejano. *[our read]* Lo que el Espíritu hace hoy, sobre todo dones como hablar
+   en lenguas y la sanidad, los cristianos lo leen de maneras distintas; la Pregunta difícil
+   "¿Qué es el Espíritu Santo?" presenta las posturas con justicia. *[debated: pentecostales y carismáticos, cesacionistas, y posturas intermedias]*
 
 **La práctica, cómo presentarla.** Reparte una tarjeta en blanco. "Vamos a diseñar tu ritmo
 ahora. Quince minutos, como máximo. Escoge de lo que ya probaste: silencio, el examen, una

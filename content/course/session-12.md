@@ -34,6 +34,7 @@ What would a daily rhythm with God actually look like, for someone like me?
 **What we know**
 - Luke's version is shorter. Many scholars think it's closer to the original length, and Matthew's wording closer to how it was prayed in worship. *[debated]*
 - Jesus called God "Father" (in Aramaic, *abba*) in a direct, family way. *[strong majority]*
+- The earliest Christian writers say God's Spirit is given to every follower of Jesus, not only to leaders, and that the Spirit is the one who prompts the cry "*Abba*, Father" (Acts 2:17–18; Romans 8:9, 15–16; Galatians 4:6). *[consensus]*
 - The prayer is mostly about God's purposes (name, kingdom, will) before our needs (bread, forgiveness, protection). *[consensus]*
 - "Debts" is literal and moral at once: in Jesus' world, debt was a crushing daily reality. *[consensus]*
 - Practices like *lectio divina* (slow reading) and the examen are centuries old and have been used by ordinary people, not only monks. *[consensus]*
@@ -91,6 +92,15 @@ innate. Everyone starts as a beginner.
 5. *Feeling nothing is normal.* Many people who pray faithfully go long stretches without
    emotional experience. The Psalms include prayers of silence and absence. A practice is like
    exercise: most days it doesn't feel like much, and over months it changes you. *[my read]*
+
+6. *You're not praying alone.* Paul says God's Spirit is given to everyone who belongs to
+   Jesus (Romans 8:9), that the Spirit is the one who prompts the cry "*Abba*, Father"
+   (Romans 8:15–16; Galatians 4:6), and that when we don't know what to pray, the Spirit
+   prays in us (Romans 8:26). That's what the earliest Christians claimed. *[consensus]* The
+   Spirit is God present with you now, so a rhythm isn't you reaching up to a distant God.
+   *[our read]* What the Spirit does today, especially gifts like speaking in tongues and
+   healing, Christians read differently; the Hard Question "What is the Holy Spirit?" lays
+   out the views fairly. *[debated: Pentecostal and charismatic, cessationist, and in between]*
 
 **The practice, how to introduce it.** Hand out a blank card. "We're going to design your
 rhythm now. Fifteen minutes, maximum. Pick from what you've tried: silence, the examen, one
