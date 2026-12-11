@@ -54,6 +54,13 @@ El valle de los huesos secos de Ezequiel habla primero de un pueblo, no de indiv
 En tiempos de Jesús, muchos judíos, entre ellos los fariseos pero no los saduceos, esperaban que Dios resucitara a los muertos en cuerpo al final de la historia. Esa es la esperanza que, según los primeros cristianos, ya había empezado, antes de tiempo, en un solo hombre. *[consensus]*
 :::
 
+:::check
+Los discípulos de Jesús creyeron sinceramente que lo habían visto vivo. | consensus | Que lo creyeron, tan rápido y con tanta fuerza que reorganizaron su vida alrededor de eso, no se discute en serio.
+La lista que cita Pablo en 1 Corintios 15 se remonta a pocos años después de la ejecución. | strong majority | La mayoría de los especialistas la fecha así de temprano, algo notable para una afirmación antigua.
+En el pensamiento judío de esa época, "resurrección" significaba un cuerpo levantado, no un fantasma ni un recuerdo. | strong majority | La mayoría de los especialistas lee así las fuentes.
+La creencia de los discípulos la causó que Jesús de verdad resucitó. | debated | La historia puede mostrar la creencia. Qué la causó es donde gente seria se separa.
+:::
+
 **Prueba esto**
 Escribe la carta a Dios que no vas a enviar. ¿Qué le preguntarías de verdad, si supieras que
 la está leyendo? Nadie más la ve.
@@ -63,6 +70,16 @@ la está leyendo? Nadie más la ve.
 1. ¿Qué te parece evidencia más fuerte, la lista tan temprana que cita Pablo o los relatos de la tumba vacía? ¿Por qué?
 2. Si los discípulos estaban sinceramente equivocados, ¿qué crees que vivieron?
 3. ¿Qué haría falta para moverte, en cualquiera de las dos direcciones?
+
+:::reflect what-would-move
+¿Qué haría falta para moverte, en cualquiera de las dos direcciones?
+
+Puedes cambiar esta respuesta cuando quieras. Nadie más la ve.
+:::
+
+:::deeper Dale C. Allison Jr., *The Resurrection of Jesus: Apologetics, Polemics, History* (T&T Clark, 2021)
+Allison es un historiador cuidadoso del cristianismo primitivo, y este libro toma uno por uno los argumentos de creyentes y escépticos. Fíjate qué pruebas cree que la historia puede pesar y cuáles no, y fíjate con qué claridad dice de qué no está seguro. Es un buen compañero para la pregunta de esta sesión, porque no va a decidir por ti. La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 Guarda la carta. Agrégale cosas durante la semana. Si quieres hablar con alguien sobre algo de esto,

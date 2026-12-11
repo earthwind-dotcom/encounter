@@ -35,6 +35,13 @@ nadie espera que se viva?
 - "Te obliga a caminar una milla" usa una palabra técnica para cuando un soldado requisaba trabajo. A Simón de Cirene lo "obligan", con la misma palabra, a cargar la cruz de Jesús (Mateo 27:32). *[consensus]*
 - Walter Wink leyó estas escenas como maneras creativas y no violentas de negarse a la humillación: ni devolver el golpe ni dejarse aplastar. Muchos especialistas aceptan el contexto y debaten qué tan táctico quiso ser Jesús. *[debated]*
 
+:::check
+"Ojo por ojo" era un límite a la venganza: no más que el daño recibido. | consensus | Los especialistas están de acuerdo en lo que hacía esa ley del Antiguo Testamento.
+Una bofetada en la mejilla derecha era un insulto, hecho para humillar más que para lastimar. | strong majority | La mayoría de los lectores está de acuerdo; una minoría lee la escena de otra manera.
+La bofetada era un revés, la manera en que un superior golpeaba a un inferior. | debated | Esa lectura de rango viene sobre todo de Walter Wink. Muchos la aceptan; otros piensan que le hace decir demasiado al versículo.
+"Te obliga a caminar una milla" usa la palabra para cuando un soldado requisaba trabajo. | consensus | Es la misma palabra que se usa cuando obligan a Simón de Cirene a cargar la cruz de Jesús.
+:::
+
 **Prueba esto**
 Nombra una relación en la que ahora mismo esté vivo el impulso de devolver el golpe. No
 actúes. Solo quédate con eso cinco minutos y fíjate qué quiere ese impulso.
@@ -45,6 +52,14 @@ actúes. Solo quédate con eso cinco minutos y fíjate qué quiere ese impulso.
 2. ¿Qué habrían significado estas escenas para gente que vivía bajo soldados romanos y tribunales de deudas?
 3. ¿En qué parte de tu vida se vería distinto "ni devolver el golpe ni dejarse aplastar" de lo que sueles hacer?
 4. Alguien dice: "Esto es una receta para que te pisoteen, y es un consejo peligroso para las víctimas de abuso." ¿Qué respondes?
+
+:::reflect neither
+¿En qué parte de tu vida se vería distinto "ni devolver el golpe ni dejarse aplastar" de lo que sueles hacer?
+:::
+
+:::deeper Walter Wink, *Engaging the Powers* (Fortress, 1992)
+Aquí es donde Wink expone la lectura de la mejilla, el manto y la milla en la que se apoya esta sesión: la "tercera vía" de Jesús, ni violenta ni pasiva. Léelo por el argumento y después pésalo, porque la sesión marca partes de él como en debate. Para una segunda voz, *The Moral Vision of the New Testament* de Richard Hays, también en las fuentes de esta sesión, pesa lo que todo el Nuevo Testamento dice sobre la violencia. La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 Durante una semana, no envíes la frase que ganaría la discusión y también heriría.

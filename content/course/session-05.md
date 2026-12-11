@@ -43,6 +43,13 @@ If you had to sum up what Jesus was on about, in one sentence, what would it be?
 Daniel 7 sees beast-like empires rise and fall, and then "one like a son of man" receives a kingdom that will never be destroyed. Jesus' favorite way of naming himself, "the Son of Man," and his answer at his trial (Mark 14:62) draw on this scene. How much of that link goes back to Jesus himself is argued. *[debated: many scholars think Jesus used the phrase with Daniel 7 in mind; others think the link was made by his followers]*
 :::
 
+:::check
+"The kingdom of God" was Jesus' main theme. | consensus | It's the theme he returns to most, and specialists of every kind agree.
+"The kingdom of God" means heaven, the place you go when you die. | rejected | It means God's rule: God putting the world right, and doing it here. His own prayer says "your kingdom come... on earth as in heaven."
+Jesus spoke of the kingdom as arriving now and still to come in full. | strong majority | Most scholars read him this way and call it "already and not yet."
+Luke's "Blessed are you who are poor" is closer to Jesus' own words than Matthew's "poor in spirit." | debated | Both Gospel writers shaped a shared tradition for their readers, and which wording is closer is argued.
+:::
+
 **Try this**
 The examen, an old practice from the 1500s. Tonight, walk back through your day slowly. Name
 one moment you're grateful for. Name one you'd do differently. That's it.
@@ -53,6 +60,14 @@ one moment you're grateful for. Name one you'd do differently. That's it.
 2. If you'd lived under an occupying army, how would "the kingdom of God has come near" have sounded?
 3. Read the two Beatitude lists again. Which one lands harder for you, and why?
 4. Someone says: "Jesus was a spiritual teacher; the political stuff got added later." What would you say?
+
+:::reflect beatitudes
+Read the two Beatitude lists again. Which one lands harder for you, and why?
+:::
+
+:::deeper N. T. Wright, *Jesus and the Victory of God* (Fortress, 1996)
+A long book, and one of the most influential on what "the kingdom of God" meant to Jesus' first hearers. Start with the part on Jesus' announcement of the kingdom. Look for how Wright reads it against Israel's hope that God would return as king and put things right, and keep in mind that this is one strong reading: other scholars in this session's sources, such as Sanders and Allison, weigh the evidence differently.
+:::
 
 **One next step**
 The examen, each night this week. Two minutes is enough.

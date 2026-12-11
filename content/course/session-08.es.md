@@ -37,6 +37,13 @@ source: "Session 08 — Why he was killed.md"
 - Tanto los líderes del templo como la autoridad romana tuvieron parte. Cuánta cada uno, y cómo fue la audiencia judía, está en debate. *[debated]*
 - "Los judíos mataron a Jesús", como acusación general, es falso, y se ha usado para justificar una violencia terrible contra el pueblo judío. *[rejected]*
 
+:::check
+A Jesús lo crucificó la autoridad romana bajo Poncio Pilato. | consensus | Las fuentes romanas y cristianas coinciden, y lo aceptan especialistas de todo el espectro.
+La acusación en la cruz, "El Rey de los judíos", es histórica. | strong majority | La mayoría de los historiadores lo piensa: es una acusación política, y la mayoría la toma como la real.
+Un alboroto en el templo fue muy probablemente el detonante. | strong majority | La mayoría de los historiadores lo piensa; una minoría pone el peso en otra parte.
+"Los judíos mataron a Jesús." | rejected | Como acusación general es falsa, y se ha usado para justificar una violencia terrible contra el pueblo judío. Los líderes del templo y Roma tuvieron parte, y cuánta cada uno se discute.
+:::
+
 **Prueba esto**
 Oración honesta. Una vez al día, dile a Dios en voz alta una frase verdadera. Aunque sea enojo.
 Aunque sea "no sé si estás ahí".
@@ -47,6 +54,25 @@ Aunque sea "no sé si estás ahí".
 2. ¿Por qué un acto religioso en el templo parecería una amenaza política para Roma?
 3. Marcos dedica un tercio de su libro a una sola semana. ¿Qué te dice eso de lo que él cree que importa?
 4. Alguien dice: "Solo estuvo en el lugar equivocado en el momento equivocado." ¿La evidencia respalda eso?
+
+:::reflect wrong-place
+Alguien dice: "Solo estuvo en el lugar equivocado en el momento equivocado." Por lo que has leído, ¿qué le responderías?
+:::
+
+:::deeper Paula Fredriksen, *Jesus of Nazareth, King of the Jews* (Knopf, 1999)
+Fredriksen es historiadora del judaísmo antiguo y del cristianismo primitivo, y este libro gira alrededor de un enigma: Roma crucificó a Jesús como alguien que pretendía ser rey, pero dejó en paz a sus seguidores. Fíjate cómo lo responde, y compara su explicación de lo que desató todo con la de esta sesión. Pesa la evidencia de otra manera que algunas de las otras fuentes, y ver por qué es justamente el punto. La edición citada está en inglés.
+:::
+
+:::lookback B
+Cuatro sesiones sobre quién era esta persona, en sus propios términos.
+
+- **El mensaje.** "El reino de Dios" era su tema principal: el reinado de Dios, poniendo el mundo en orden aquí, que ya llega y que todavía está por venir. *[consensus]*
+- **El camino.** Ni devolver el golpe ni dejarse aplastar: escenas breves y sorprendentes para formar una manera de ser, no un código legal.
+- **La mesa.** Comía con la gente equivocada, la bienvenida parece haber venido primero, y la fama se le quedó.
+- **La cruz.** Roma lo crucificó bajo Poncio Pilato, como rey, después de un alboroto en el templo. *[consensus]*
+
+Antes de la Parte C, vuelve a leer lo que escribiste. ¿Se ha movido algo?
+:::
 
 **Un siguiente paso**
 Una frase honesta a Dios, cada día de esta semana.

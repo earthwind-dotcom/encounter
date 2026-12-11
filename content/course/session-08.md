@@ -38,6 +38,13 @@ What actually got Jesus executed?
 - Temple leaders and Roman authority both played a part. How much each, and what the Jewish hearing was like, is debated. *[debated]*
 - "The Jews killed Jesus" as a blanket charge is wrong, and has been used to justify terrible violence against Jewish people. *[rejected]*
 
+:::check
+Jesus was crucified by Roman authority under Pontius Pilate. | consensus | Roman and Christian sources agree, and scholars across the whole range grant it.
+The charge on the cross, "The King of the Jews," is historical. | strong majority | Most historians think so: it's a political charge, and most take it as the real one.
+A disturbance at the temple was very probably the trigger. | strong majority | Most historians think so; a minority put the weight elsewhere.
+"The Jews killed Jesus." | rejected | As a blanket charge it's wrong, and it has been used to justify terrible violence against Jewish people. Temple leaders and Rome both played a part, and how much each is argued.
+:::
+
 **Try this**
 Honest prayer. Once a day, say one true sentence out loud to God. Even if it's anger. Even if
 it's "I don't know if you're there."
@@ -48,6 +55,25 @@ it's "I don't know if you're there."
 2. Why would a religious act at the temple look like a political threat to Rome?
 3. Mark spends a third of his book on one week. What does that tell you about what he thinks matters?
 4. Someone says: "He was just in the wrong place at the wrong time." Does the evidence support that?
+
+:::reflect wrong-place
+Someone says: "He was just in the wrong place at the wrong time." From what you've read, what would you say back?
+:::
+
+:::deeper Paula Fredriksen, *Jesus of Nazareth, King of the Jews* (Knopf, 1999)
+Fredriksen is a historian of ancient Judaism and early Christianity, and this book is built around a puzzle: Rome crucified Jesus as a would-be king, yet left his followers alone. Look for how she answers it, and compare her account of what set things off with this session's. She weighs the evidence differently from some of the other sources here, and seeing why is the point.
+:::
+
+:::lookback B
+Four sessions on who this person was, on his own terms.
+
+- **The message.** "The kingdom of God" was his main theme: God's rule, putting the world right here, already arriving and still to come. *[consensus]*
+- **The way.** Neither hit back nor roll over: short, startling scenes meant to train a way of being, not a legal code.
+- **The table.** He ate with the wrong people, the welcome seems to have come first, and the reputation stuck.
+- **The cross.** Rome crucified him under Pontius Pilate, as a king, after trouble at the temple. *[consensus]*
+
+Before Part C, read back over what you wrote. Has anything moved?
+:::
 
 **One next step**
 One honest sentence to God, every day this week.
