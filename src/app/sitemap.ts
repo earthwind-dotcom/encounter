@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getLibrary, getQuestion, getQuestions, getSession, LIBRARY_SECTIONS } from '@/lib/content';
 import { getPractice, getPractices } from '@/lib/practices';
-import { getFirstWeeks } from '@/lib/follow';
+import { getFirstWeeks, getFollowPiece } from '@/lib/follow';
 import { getFamilies, getFamily } from '@/lib/word-families';
 import { getLesson } from '@/lib/study';
 import { LANGS, type Lang } from '@/lib/i18n';
@@ -25,11 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...lib.colophon.articles.map((a) => `/about/${a.slug}`),
   ];
   return paths.flatMap((p) => {
-    if (!isLocalizable(p)) return [{ url: `${BASE}${p}` }];
+    if (!isLocalizable(p)) return [{ url: `${BASE}${p}`, ...lastModified(p, 'en') }];
     // Each edition gets its own entry, and every entry lists all of them (hreflang in the sitemap).
     const langs = editions(p);
     const languages = Object.fromEntries([...langs.map((l) => [HREFLANG[l], `${BASE}${lhref(l, p)}`]), ['x-default', `${BASE}${p}`]]);
-    return langs.map((l) => ({ url: `${BASE}${lhref(l, p)}`, alternates: { languages } }));
+    return langs.map((l) => ({ url: `${BASE}${lhref(l, p)}`, ...lastModified(p, l), alternates: { languages } }));
   });
 }
 
@@ -44,3 +44,25 @@ function editions(path: string): Lang[] {
   if ((m = /^\/study\/(\d+)$/.exec(path))) return has((l) => getLesson(Number(m![1]), l));
   return [...LANGS];
 }
+
+/**
+ * When a content page's meaning last changed, in that edition's language: its file's `updated`
+ * (F201; content files carry their dates because Railway builds have no git history). Hubs and
+ * app pages get none rather than a made-up date.
+ */
+function updatedOf(path: string, lang: Lang): string | null {
+  let m: RegExpExecArray | null;
+  if ((m = /^\/questions\/([^/]+)$/.exec(path))) return getQuestion(m[1], lang)?.updated ?? null;
+  if ((m = /^\/practices\/([^/]+)$/.exec(path))) return getPractice(m[1], lang)?.updated ?? null;
+  if ((m = /^\/study\/families\/([^/]+)$/.exec(path))) return getFamily(m[1], lang)?.updated ?? null;
+  if ((m = /^\/course\/(\d+)$/.exec(path))) return getSession(Number(m[1]), lang)?.updated ?? null;
+  if ((m = /^\/study\/(\d+)$/.exec(path))) return getLesson(Number(m[1]), lang)?.updated ?? null;
+  if ((m = /^\/follow\/(?:first-weeks\/)?([^/]+)$/.exec(path))) return getFollowPiece(m[1], lang)?.updated ?? null;
+  if ((m = /^\/about\/([^/]+)$/.exec(path))) return getLibrary().colophon.articles.find((a) => a.slug === m![1])?.updated ?? null;
+  return null;
+}
+
+const lastModified = (path: string, lang: Lang) => {
+  const d = updatedOf(path, lang);
+  return d ? { lastModified: d } : {};
+};

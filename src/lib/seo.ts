@@ -230,7 +230,16 @@ export interface ResourceLdInput {
   course: { name: string; path: string };
   /** False for a page a signed-out reader sees as a teaser. */
   free: boolean;
+  /** The text's own dates (YYYY-MM-DD, from its frontmatter). */
+  published?: string;
+  updated?: string;
 }
+
+/** datePublished and dateModified, only when the content file records them (F201). */
+export const datesLd = (published?: string, updated?: string): JsonLd => ({
+  ...(published ? { datePublished: published } : {}),
+  ...(updated ? { dateModified: updated } : {}),
+});
 
 /** A session or a lesson: one part of a course. */
 export function learningResourceLd(r: ResourceLdInput): JsonLd {
@@ -242,6 +251,7 @@ export function learningResourceLd(r: ResourceLdInput): JsonLd {
     url: at(r.lang, r.path),
     inLanguage: LD_LANG[r.lang],
     learningResourceType: 'Lesson',
+    ...datesLd(r.published, r.updated),
     timeRequired: isoMinutes(r.minutes),
     position: r.position,
     isAccessibleForFree: true,
@@ -288,6 +298,9 @@ export interface ArticleLdInput {
   reviews: ReviewLdInput[];
   /** The share card, absolute or site path. */
   image?: string;
+  /** The text's own dates (YYYY-MM-DD, from its frontmatter). */
+  published?: string;
+  updated?: string;
 }
 
 /**
@@ -303,6 +316,7 @@ export function articleLd(a: ArticleLdInput): JsonLd[] {
     name: a.headline,
     inLanguage: LD_LANG[a.lang],
     isPartOf: { '@id': WEBSITE_ID() },
+    ...datesLd(undefined, a.updated),
     ...(a.reviews.length
       ? {
           reviewedBy: a.reviews.map((r) => ({ '@type': 'Person', name: r.name })),
@@ -316,12 +330,13 @@ export function articleLd(a: ArticleLdInput): JsonLd[] {
     headline: a.headline.length > 110 ? `${a.headline.slice(0, 109)}…` : a.headline,
     description: a.description,
     inLanguage: LD_LANG[a.lang],
+    ...datesLd(a.published, a.updated),
     mainEntityOfPage: { '@id': at(a.lang, a.path) },
     author: { '@type': 'Person', '@id': AUTHOR_ID(), name: AUTHOR_NAME, url: canonicalUrl('/about/what') },
     publisher: { '@type': 'Organization', '@id': ORG_ID(), name: SITE_NAME, logo: { '@type': 'ImageObject', url: canonicalUrl('/icon.svg') } },
     isPartOf: { '@type': 'CollectionPage', '@id': at(a.lang, a.hub.path), name: a.hub.name },
     ...(a.image ? { image: a.image.startsWith('http') ? a.image : canonicalUrl(a.image) } : {}),
-    citation: a.citations.map(citationLd),
+    ...(a.citations.length ? { citation: a.citations.map(citationLd) } : {}),
   };
   return [page, article];
 }

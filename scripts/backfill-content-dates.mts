@@ -25,6 +25,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { sourceHash } from '../src/lib/source-hash.ts';
+import { withDates } from '../src/lib/content-dates.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const force = process.argv.includes('--force');
@@ -99,18 +100,6 @@ function libraryJsonHistory(id: string): Version[] {
     }
   }
   return versions;
-}
-
-/** Sets `published` and `updated` in the frontmatter, text only: nothing else in the file moves. */
-export function withDates(raw: string, published: string, updated: string): string {
-  const nl = raw.includes('\r\n') ? '\r\n' : '\n';
-  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);
-  if (!m) throw new Error('no frontmatter');
-  const lines = m[1].split(/\r?\n/).filter((l) => !/^(published|updated):/.test(l));
-  // Before source_hash when there is one, so the translation stamp stays last.
-  const at = lines.findIndex((l) => /^source_hash:/.test(l));
-  lines.splice(at < 0 ? lines.length : at, 0, `published: ${published}`, `updated: ${updated}`);
-  return `---${nl}${lines.join(nl)}${nl}---${m[2]}${raw.slice(m[0].length)}`;
 }
 
 const files: { file: string; kind: 'md' | 'library' }[] = [];

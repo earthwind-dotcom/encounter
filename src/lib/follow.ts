@@ -44,6 +44,9 @@ export interface FollowPiece {
   translated: boolean;
   /** True when this is a translation and its English changed after it was stamped (F240). */
   stale: boolean;
+  /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
+  published: string;
+  updated: string;
 }
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): FollowPiece {
@@ -64,6 +67,8 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Foll
     lang,
     translated,
     stale,
+    published: data.published,
+    updated: data.updated,
   };
 }
 

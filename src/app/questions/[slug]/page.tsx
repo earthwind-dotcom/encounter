@@ -69,6 +69,8 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
       hub: { name: hub, path: '/questions' },
       reviews: q.reviews.map((r) => ({ name: people.find((p) => p.id === r.who)?.name ?? r.who, date: r.date })),
       image: shareCardPath(lang, `/questions/${slug}`),
+      published: q.published,
+      updated: q.updated,
     }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/questions' }, { name: q.title, path: `/questions/${slug}` }], lang),
   );
@@ -83,7 +85,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         title={<span lang={q.lang}>{q.title}</span>}
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
-        <Byline reviews={q.reviews} lang={lang} className="mt-5" />
+        <Byline reviews={q.reviews} updated={q.updated} lang={lang} className="mt-5" />
         {!q.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
         {q.stale && <StaleNote lang={lang} />}
       </PageHeader>
@@ -134,7 +136,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
             </section>
           )}
 
-          <ReviewLedger reviews={q.reviews} lang={lang} textLang={q.lang} className="mt-10" />
+          <ReviewLedger reviews={q.reviews} published={q.published} updated={q.updated} lang={lang} textLang={q.lang} className="mt-10" />
           <ReadToEnd item={`question:${slug}`} />
           <SuggestEdit page={`/questions/${slug}`} lang={lang} />
 

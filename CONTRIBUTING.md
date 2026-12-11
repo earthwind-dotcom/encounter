@@ -27,6 +27,14 @@ No database to install: locally the app uses PGlite, an embedded Postgres, store
   twin's ids, notebook fields and steps, that links and bibliography ids resolve, and the em dash and
   label rules. `npm run check:content -- content/questions/hell.es.md` reports on one file. Each
   problem names the file, the line and the field.
+- **Dates on content.** Every content file carries `published:` and `updated:` (YYYY-MM-DD) in its
+  frontmatter; `npm run check:content` fails without them. A new file gets today's date in both.
+  Bump `updated` when you change what a page means (a claim, a label, a step, a source), not for a
+  typo, a comma or a link fix. Readers see it ("Updated Dec 10, 2026" in the byline, both dates at
+  the foot), and so do search engines (`dateModified` in the JSON-LD, `lastModified` in the
+  sitemap). A translation's dates are its own: bump the Spanish file's `updated` when you change the
+  Spanish. The dates live in the files because Railway builds have no git history; they were
+  backfilled once from git with `scripts/backfill-content-dates.mts`.
 - **Content changes are PRs too.** A second person reads every new Hard Question or session
   before it's marked reviewed.
 - **The content desk.** Admins see every content item at `/facilitate/content`: Spanish and
@@ -63,7 +71,8 @@ This is Next.js 16, which differs from older versions: `params` and `cookies()` 
 
 ## Adding a Hard Question
 
-1. Copy an existing file in `content/questions/`. Keep the frontmatter keys.
+1. Copy an existing file in `content/questions/`. Keep the frontmatter keys, and set `published:`
+   and `updated:` to today.
 2. Follow `docs/EDITORIAL.md`: plain voice, no em dashes, five labels only, real sources only,
    end with `## Where this leaves you`.
 3. `npm test` checks labels, em dashes, the open-door ending, and that every link resolves.

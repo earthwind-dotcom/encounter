@@ -148,7 +148,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
 
   const courseName = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
   const ld = ldGraph(
-    learningResourceLd({ path: `/course/${n}`, name: `${label(s)}: ${s.title}`, description: s.question, lang: textLang, minutes: s.minutes, position: n, course: { name: courseName, path: '/course' }, free: !gateFor(`/course/${n}`) }),
+    learningResourceLd({ path: `/course/${n}`, name: `${label(s)}: ${s.title}`, description: s.question, lang: textLang, minutes: s.minutes, position: n, course: { name: courseName, path: '/course' }, free: !gateFor(`/course/${n}`), published: s.published, updated: s.updated }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/course' }, { name: `${label(s)}: ${s.title}`, path: `/course/${n}` }], lang),
   );
   const sessionLabel = label(s);
@@ -195,7 +195,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             {!s.translated && <UntranslatedNote lang={lang} variant="chip" />}
           </>
         ),
-        byline: <Byline reviews={s.reviews} lang={lang} className="mt-3" />,
+        byline: <Byline reviews={s.reviews} updated={s.updated} lang={lang} className="mt-3" />,
         notes: (
           <>
             {!s.translated && <UntranslatedNote lang={lang} variant="full" />}
@@ -312,7 +312,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               <StoryTimeline key={i} lang={textLang} />
             ),
           )}
-          <ReviewLedger reviews={s.reviews} lang={lang} textLang={textLang} className="mt-12" />
+          <ReviewLedger reviews={s.reviews} published={s.published} updated={s.updated} lang={lang} textLang={textLang} className="mt-12" />
           <ReadToEnd item={key} />
           <SuggestEdit page={`/course/${n}`} lang={lang} />
         </>

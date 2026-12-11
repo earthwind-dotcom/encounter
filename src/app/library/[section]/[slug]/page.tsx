@@ -8,7 +8,10 @@ import { PageHeader } from '@/components/ui';
 import { JoinPanel } from '@/components/member-gate';
 import { LegacyArticle } from '@/components/legacy-article';
 import { noteVisit } from '@/lib/learner';
-import { seo } from '@/lib/seo';
+import { articleLd, breadcrumbLd, ldGraph, seo } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import type { Lang } from '@/lib/i18n';
+import type { LibraryArticle } from '@/lib/content';
 import { isGatedView } from '@/lib/seo-server';
 import { KNOWN, LIBRARY_ROUTE_SECTIONS } from '@/lib/known-paths';
 import { lhref } from '@/lib/lang-url';
@@ -36,6 +39,17 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
   return { title, description, ...seo(path, lang, { title, description, type: 'article', gated: await isGatedView(path) }) };
 }
 
+/** The article as structured data: its own dates, in the language the reader gets (English when it has no edition in theirs). */
+function articleData(a: LibraryArticle, section: string, label: string, lang: Lang) {
+  const path = `/library/${section}/${a.slug}`;
+  const textLang: Lang = a.langs.includes(lang) ? lang : 'en';
+  const headline = pick(a.title, textLang);
+  return ldGraph(
+    articleLd({ path, headline, description: a.text.slice(0, 160), lang: textLang, citations: [], hub: { name: label, path: `/library/${section}` }, reviews: [], published: a.published, updated: a.updated }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: label, path: `/library/${section}` }, { name: headline, path }], lang),
+  );
+}
+
 export default async function LibraryArticlePage({ params }: { params: Promise<{ section: string; slug: string }> }) {
   const { section, slug } = await params;
   if (!(SECTIONS as readonly string[]).includes(section)) notFound();
@@ -48,6 +62,7 @@ export default async function LibraryArticlePage({ params }: { params: Promise<{
     if (!a) notFound();
     return (
       <div className="shell max-w-4xl">
+        <JsonLd data={articleData(a, section, label, lang)} />
         <PageHeader crumb={{ href: lhref(lang, `/library/${section}`), label: `${t('navLibrary', lang)} · ${label}` }} kicker={`${label} ${a.n}`} title={pick(a.title, lang)} dek={a.ref} />
         <div className="paper rise rise-1 relative mt-10 overflow-hidden !rounded-surface p-6 sm:p-10">
           <p className="max-w-[var(--measure)] text-body leading-relaxed text-[var(--ink-soft)]">{libraryExcerpt(a, lang, 480)}</p>
@@ -64,8 +79,11 @@ export default async function LibraryArticlePage({ params }: { params: Promise<{
     );
   }
   // Remembered for the member home's Explore row (only articles that exist).
-  if (user && section !== 'wonder' && getLibraryArticle(section, slug)) await noteVisit(user.id, `library:${section}/${slug}`);
+  const article = getLibraryArticle(section, slug);
+  if (user && section !== 'wonder' && article) await noteVisit(user.id, `library:${section}/${slug}`);
   return (
+    <>
+    {article && <JsonLd data={articleData(article, section, label, lang)} />}
     <LegacyArticle
       section={section}
       base={`/library/${section}`}
@@ -75,5 +93,6 @@ export default async function LibraryArticlePage({ params }: { params: Promise<{
       lang={lang}
       track={section !== 'wonder'}
     />
+    </>
   );
 }

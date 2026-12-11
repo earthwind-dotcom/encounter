@@ -5,7 +5,7 @@ import { cache } from 'react';
 import { readContentFile } from './frontmatter';
 import { PracticeMeta } from './schemas';
 import type { Lang } from './i18n';
-import { citeLines } from './bibliography';
+import { citedWorks, citeLines, type BibEntry } from './bibliography';
 import { parseReviews, type Review } from './reviews';
 
 /**
@@ -58,6 +58,8 @@ export interface Practice {
   time: string;
   passage: string;
   sources: string[];
+  /** The works in `sources`, as content/bibliography.json records them (for the Article's citations). */
+  works: BibEntry[];
   related: { href: string; label: string }[];
   body: string;
   lang: Lang;
@@ -66,6 +68,9 @@ export interface Practice {
   stale: boolean;
   /** The review ledger (src/lib/reviews.ts). */
   reviews: Review[];
+  /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
+  published: string;
+  updated: string;
 }
 
 export const practiceKey = (slug: string) => `practice:${slug}`;
@@ -81,12 +86,15 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Prac
     time: String(data.time ?? ''),
     passage: String(data.passage ?? ''),
     sources: citeLines(data.sources, lang),
+    works: citedWorks(data.sources),
     related: data.related ?? [],
     body: localizeHeadings(content.trim(), lang),
     lang,
     translated,
     stale,
     reviews: parseReviews(data.reviews),
+    published: data.published,
+    updated: data.updated,
   };
 }
 

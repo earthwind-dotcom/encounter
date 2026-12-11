@@ -38,6 +38,9 @@ export interface WordFamily {
   stale: boolean;
   /** The review ledger (src/lib/reviews.ts). */
   reviews: Review[];
+  /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
+  published: string;
+  updated: string;
 }
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): WordFamily {
@@ -56,6 +59,8 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Word
     translated,
     stale,
     reviews: parseReviews(data.reviews),
+    published: data.published,
+    updated: data.updated,
   };
 }
 

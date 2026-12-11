@@ -65,6 +65,9 @@ export interface LibraryArticle {
   langs: Lang[];
   html: string;
   text: string;
+  /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
+  published: string;
+  updated: string;
 }
 export interface LibrarySection {
   note: Localized;
@@ -236,7 +239,7 @@ function readLibraryArticle(section: string, f: string): { order: number; articl
   const file = path.join(LIBRARY, section, f);
   const { data, content } = readContentFile(file, LibraryArticleMeta);
   const html = content.trim();
-  return { order: data.order, article: { id: data.id, slug: f.replace(/\.html$/, ''), n: data.n, title: data.title, ref: data.ref, langs: data.langs, html, text: libraryText(html) } };
+  return { order: data.order, article: { id: data.id, slug: f.replace(/\.html$/, ''), n: data.n, title: data.title, ref: data.ref, langs: data.langs, html, text: libraryText(html), published: data.published, updated: data.updated } };
 }
 
 /** The Library: sections in content/library/sections.json order, articles by their `order`. */
@@ -296,6 +299,9 @@ export interface Session {
   stale: boolean;
   /** The review ledger (src/lib/reviews.ts); empty until a person has checked the session. */
   reviews: Review[];
+  /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
+  published: string;
+  updated: string;
 }
 
 export interface LessonMedia {
@@ -314,7 +320,7 @@ export const readingMinutes = (md: string) => Math.max(1, Math.round(md.replace(
 function readSession(file: string, translated: boolean): Session {
   const { data, content, stale } = readContentFile(file, SessionMeta);
   const [, participant = '', facilitator = ''] = content.split(/<!-- (?:participant|facilitator) -->/);
-  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'stale' | 'minutes' | 'reviews'>;
+  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'stale' | 'minutes' | 'reviews' | 'published' | 'updated'>;
   return {
     ...meta,
     title: smartQuotes(String(meta.title ?? '')),
@@ -327,6 +333,8 @@ function readSession(file: string, translated: boolean): Session {
     translated,
     stale,
     reviews: parseReviews(data.reviews),
+    published: data.published,
+    updated: data.updated,
   };
 }
 
@@ -388,6 +396,9 @@ export interface Question {
   stale: boolean;
   /** Who has checked this answer (content/reviewers.json); empty until someone has. Replaces the old `reviewed: true` flag. */
   reviews: Review[];
+  /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
+  published: string;
+  updated: string;
 }
 
 function readQuestion(file: string, slug: string, lang: Lang, translated: boolean): Question {
@@ -409,6 +420,8 @@ function readQuestion(file: string, slug: string, lang: Lang, translated: boolea
     translated,
     stale,
     reviews: parseReviews(data.reviews),
+    published: data.published,
+    updated: data.updated,
   };
 }
 
