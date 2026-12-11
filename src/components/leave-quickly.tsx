@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { DoorOpen, EyeOff } from 'lucide-react';
 import { pick, type Lang } from '@/lib/i18n';
 import { doubleEscape, LEAVE_COPY, LEAVE_URL } from '@/lib/leave-quickly';
@@ -9,10 +10,14 @@ const leave = () => window.location.replace(LEAVE_URL);
 
 /**
  * The fixed "Leave quickly" button (see src/lib/leave-quickly.ts). Small, always in the same
- * corner, reachable by keyboard, and Esc pressed twice does the same thing.
+ * corner, reachable by keyboard, and Esc pressed twice does the same thing. Portaled to <body>:
+ * an animated or blurred ancestor (PageHeader's rise) would otherwise trap position: fixed.
  */
 export function LeaveQuickly({ lang }: { lang: Lang }) {
   const esc = useRef(doubleEscape());
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- document.body exists only after hydration
+  useEffect(() => setHost(document.body), []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -21,12 +26,14 @@ export function LeaveQuickly({ lang }: { lang: Lang }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  return (
+  if (!host) return null;
+  return createPortal(
     <button type="button" onClick={leave} className="leave-quickly no-print" aria-describedby="leave-quickly-hint" title={pick(LEAVE_COPY.hint, lang)}>
       <DoorOpen size={16} aria-hidden="true" />
       <span>{pick(LEAVE_COPY.button, lang)}</span>
       <span id="leave-quickly-hint" className="sr-only">{pick(LEAVE_COPY.hint, lang)}</span>
-    </button>
+    </button>,
+    host,
   );
 }
 

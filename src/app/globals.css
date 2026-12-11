@@ -1190,6 +1190,8 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .behind-box { background: #fff; border-color: #ccc; break-inside: avoid; }
   .story-act { break-inside: avoid; }
 }
+}
+
 /* ---------- Leave quickly (src/components/leave-quickly.tsx) ----------
    Small and always in the same corner. Solid ink so it reads at a glance over any page, in light
    and dark. --bottom-chrome lets a fixed bottom bar (a phone tab bar) lift it clear. */
