@@ -1,11 +1,14 @@
 import { LoadingLabel } from '@/components/app-states/app-states';
 
 /**
- * The loading state for member pages (account, notebook, word study, the facilitators' groups): shown
+ * The loading state for member pages (account, notebook, word study): shown
  * the moment a tap starts loading a page that reads the database: a thin dawn bar under the
  * header and the shape of a page, so nothing feels dead on a slow connection. The bar holds still
  * under reduced motion.
  */
+// Not on /facilitate/groups: in a production build (Next 16.2) a server action that revalidates a page
+// under a loading boundary never finished on the client, so every leader's button stayed busy and the
+// page never showed the change. /account has the same boundary and the same symptom (join by code).
 export function PageLoading() {
   return (
     <div className="shell pb-16 pt-12" role="status" aria-live="polite" aria-busy="true">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useEffect, useRef, useState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Check } from 'lucide-react';
 import type { FormState } from '@/app/actions';
 
@@ -19,7 +20,7 @@ export function GroupForm({
   label,
 }: {
   action: Action;
-  children: (pending: boolean) => React.ReactNode;
+  children: React.ReactNode;
   saved?: string;
   className?: string;
   reset?: boolean;
@@ -30,9 +31,13 @@ export function GroupForm({
   useEffect(() => {
     if (state?.ok && reset) ref.current?.reset();
   }, [state, reset]);
+  // Marks the form as live (hydrated), so a browser check doesn't tap it before React has it.
+  useEffect(() => {
+    if (ref.current) ref.current.dataset.ready = '1';
+  }, []);
   return (
     <form ref={ref} action={run} className={className} aria-label={label}>
-      {children(pending)}
+      {children}
       <span aria-live="polite" className="contents">
         {state?.error && <p className="error mt-2 w-full basis-full" role="alert">{state.error}</p>}
         {state?.ok && saved && !pending && (
@@ -40,6 +45,16 @@ export function GroupForm({
         )}
       </span>
     </form>
+  );
+}
+
+/** A submit button that shows it's busy while its form is saving. */
+export function SubmitButton({ children, className = 'btn min-h-11', label }: { children: React.ReactNode; className?: string; label?: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <button className={className} aria-disabled={pending || undefined} aria-label={label} onClick={(e) => pending && e.preventDefault()}>
+      {children}
+    </button>
   );
 }
 

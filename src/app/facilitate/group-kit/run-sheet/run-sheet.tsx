@@ -142,7 +142,7 @@ export function RunSheet({
         {s.tableQuestions.length > 0 && (
           <section className="mt-7">
             <h3 className="kicker m-0">{copy.tableQs}</h3>
-            <ol className="sheet-questions m-0 mt-2 pl-5 text-ui leading-relaxed">
+            <ol className="sheet-questions m-0 mt-2 list-decimal pl-5 text-ui leading-relaxed">
               {s.tableQuestions.map((q) => <li key={q}>{q}</li>)}
             </ol>
           </section>

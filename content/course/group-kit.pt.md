@@ -21,6 +21,8 @@ casa com algo para experimentar.
 | **Mesa** | 25 min | Grupos menores de três ou quatro, ou o grupo todo se for pequeno. As perguntas mais difíceis da sessão, ou a prática da semana. |
 | **Envio** | 10 min | A prática da semana, em uma frase. Um pequeno próximo passo. Agradecer às pessoas e terminar no horário. |
 
+Além disso, o guia de cada sessão tem o seu próprio roteiro, com a refeição, a explicação e o convite cronometrados, e ele é mais longo: de 105 a 115 minutos. Se vocês seguirem o guia, contem com isso. O [roteiro da noite](/facilitate/group-kit/run-sheet) usa os tempos de cada sessão, então imprimam para a noite que vão conduzir.
+
 Terminem quando disseram que terminariam. As pessoas voltam para grupos que respeitam a noite delas.
 
 ### A pergunta fácil

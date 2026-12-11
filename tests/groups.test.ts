@@ -129,7 +129,9 @@ describe('the group night, read from each session’s own guide (F119)', () => {
         const r = parseRunOfShow(s.facilitator);
         expect(r, `${lang} session ${s.n}`).not.toBeNull();
         expect(r!.parts.every((p) => p.key), `${lang} session ${s.n} parts all known`).toBe(true);
-        expect(r!.total, `${lang} session ${s.n} total`).toBeGreaterThanOrEqual(90);
+        // The group kit tells leaders the guides run 105 to 115 minutes; keep the two in step.
+        expect(r!.total, `${lang} session ${s.n} total`).toBeGreaterThanOrEqual(105);
+        expect(r!.total, `${lang} session ${s.n} total`).toBeLessThanOrEqual(115);
       }
     }
   });

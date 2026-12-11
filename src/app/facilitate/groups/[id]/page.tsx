@@ -32,7 +32,7 @@ import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
 import { CopyLink } from '@/components/copy-link';
-import { ConfirmButton, GroupForm } from '@/components/group-tools';
+import { ConfirmButton, GroupForm, SubmitButton } from '@/components/group-tools';
 import {
   addCoLeaderAction,
   attendanceAction,
@@ -93,7 +93,7 @@ const C = {
   scheduleHint: { en: 'One session a week, in order. Skip a week and every later session moves on by a week.', es: 'Una sesión por semana, en orden. Si saltas una semana, las siguientes se corren una semana.', pt: 'Uma sessão por semana, em ordem. Pule uma semana e as seguintes avançam uma semana.' },
   first: { en: 'First meeting on or after', es: 'Primera reunión a partir del', pt: 'Primeiro encontro a partir de' },
   day: { en: 'Meets on', es: 'Se reúne el', pt: 'Reúne-se' },
-  sameDay: { en: 'That date’s weekday', es: 'El día de esa fecha', pt: 'O dia dessa data' },
+  sameDay: { en: 'Date’s weekday', es: 'Día de la fecha', pt: 'Dia da data' },
   time: { en: 'Time', es: 'Hora', pt: 'Horário' },
   place: { en: 'Place', es: 'Lugar', pt: 'Local' },
   placeEg: { en: 'Fellowship hall', es: 'Salón de la iglesia', pt: 'Salão da igreja' },
@@ -327,9 +327,8 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
             {members.length === 0 ? (
               <p className="well mt-4 p-4 text-ui text-[var(--ink-soft)]">{tx('comingNone')}</p>
             ) : (
-              <GroupForm key={`reg-${regN}-${regRows.length}-${presentIds.size}`} action={attendanceAction.bind(null, id)} saved={tx('savedRegister')} className="mt-4 flex flex-wrap items-center gap-3" label={`${tx('register')}: ${tx('session')} ${regN}`}>
-                {(pending) => (
-                  <>
+              <GroupForm key={`reg-${regN}`} action={attendanceAction.bind(null, id)} saved={tx('savedRegister')} className="mt-4 flex flex-wrap items-center gap-3" label={`${tx('register')}: ${tx('session')} ${regN}`}>
+                <>
                     <input type="hidden" name="session_n" value={regN} />
                     <fieldset className="well m-0 w-full basis-full p-1.5">
                       <legend className="sr-only">{tx('session')} {regN}{regMeeting ? `, ${formatMeetingDate(regMeeting.date, lang)}` : ''}</legend>
@@ -345,9 +344,8 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
                         </label>
                       ))}
                     </fieldset>
-                    <button className="btn min-h-11" disabled={pending}><ClipboardCheck size={16} aria-hidden="true" /> {tx('saveRegister')}</button>
-                  </>
-                )}
+                    <SubmitButton className="btn min-h-11"><ClipboardCheck size={16} aria-hidden="true" /> {tx('saveRegister')}</SubmitButton>
+                </>
               </GroupForm>
             )}
             {care.size > 0 && (
@@ -399,8 +397,7 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
             <h2 id="sched-h" className="m-0 flex items-center gap-2 text-title font-medium"><CalendarDays size={19} className="text-[var(--accent)]" aria-hidden="true" /> {tx('schedule')}</h2>
             <p className="sans m-0 mt-2 text-small text-[var(--ink-soft)]">{tx('scheduleHint')}</p>
             <GroupForm action={scheduleAction.bind(null, id)} saved={tx('savedSchedule')} className="mt-4 grid gap-3 sm:grid-cols-2" label={tx('schedule')}>
-              {(pending) => (
-                <>
+              <>
                   <label className="field !mb-0"><span>{tx('first')}</span><input className="input min-h-11" type="date" name="starts_on" defaultValue={cohort.starts_on ?? ''} required /></label>
                   <label className="field !mb-0">
                     <span>{tx('day')}</span>
@@ -411,9 +408,8 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
                   </label>
                   <label className="field !mb-0"><span><Clock size={12} className="mr-1 inline" aria-hidden="true" />{tx('time')}</span><input className="input min-h-11" type="time" name="meets_at" defaultValue={cohort.meets_at ?? ''} /></label>
                   <label className="field !mb-0"><span><MapPin size={12} className="mr-1 inline" aria-hidden="true" />{tx('place')}</span><input className="input min-h-11" name="place" maxLength={120} defaultValue={cohort.place ?? ''} placeholder={tx('placeEg')} /></label>
-                  <div className="sm:col-span-2"><button className="btn min-h-11" disabled={pending}>{tx('saveSchedule')}</button></div>
-                </>
-              )}
+                  <div className="sm:col-span-2"><SubmitButton className="btn min-h-11">{tx('saveSchedule')}</SubmitButton></div>
+              </>
             </GroupForm>
 
             {timeline.length > 0 && (
@@ -434,11 +430,9 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
                       </span>
                       {row.date >= today && (
                         <GroupForm action={skipWeekAction.bind(null, id, row.date, row.kind === 'meet')} className="justify-self-end">
-                          {(pending) => (
-                            <button className="btn btn-ghost btn-sm min-h-11" disabled={pending} aria-label={`${row.kind === 'meet' ? tx('skipLabel') : tx('unskipLabel')} ${formatMeetingDate(row.date, lang, { day: 'numeric', month: 'long' })}`}>
+                            <SubmitButton className="btn btn-ghost btn-sm min-h-11" label={`${row.kind === 'meet' ? tx('skipLabel') : tx('unskipLabel')} ${formatMeetingDate(row.date, lang, { day: 'numeric', month: 'long' })}`}>
                               {row.kind === 'meet' ? tx('skip') : tx('unskip')}
-                            </button>
-                          )}
+                            </SubmitButton>
                         </GroupForm>
                       )}
                       {row.date < today && <span />}
@@ -511,16 +505,14 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
             </ul>
             {owner && (
               <GroupForm action={addCoLeaderAction.bind(null, id)} saved={tx('added')} reset className="mt-5 flex flex-wrap items-end gap-3" label={tx('addCo')}>
-                {(pending) => (
-                  <>
+                <>
                     <label className="field !mb-0 min-w-0 flex-1 basis-56">
                       <span>{tx('addCo')}</span>
                       <input className="input min-h-11" type="email" name="email" required autoComplete="off" placeholder={tx('email')} aria-describedby="addco-hint" />
                     </label>
-                    <button className="btn btn-ghost min-h-11" disabled={pending}><UserPlus size={15} aria-hidden="true" /> {tx('add')}</button>
+                    <SubmitButton className="btn btn-ghost min-h-11"><UserPlus size={15} aria-hidden="true" /> {tx('add')}</SubmitButton>
                     <p id="addco-hint" className="sans m-0 basis-full text-micro leading-relaxed text-[var(--faint)]">{tx('addCoHint')}</p>
-                  </>
-                )}
+                </>
               </GroupForm>
             )}
           </section>
