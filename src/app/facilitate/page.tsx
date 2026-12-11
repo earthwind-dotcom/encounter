@@ -179,7 +179,7 @@ export default async function Facilitate() {
         <section className="paper mt-12 p-5 sm:p-7" aria-labelledby="people">
           <h2 id="people" className="flex items-center gap-2.5 text-title font-medium"><ShieldCheck size={19} className="text-[var(--accent)]" /> {c('people')}</h2>
           <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('rolesNote')}</p>
-          <div className="mt-5 overflow-x-auto">
+          <div className="relative mt-5 overflow-x-auto">
             <table className="sans w-full border-collapse text-small">
               <thead>
                 <tr className="text-left text-micro text-[var(--faint)]">
