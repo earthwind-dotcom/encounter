@@ -4,13 +4,13 @@ part: letter
 move: observe
 title: "Leer una carta: ¿qué pregunta está respondiendo?"
 question: "Estás leyendo el correo de otra persona. ¿Qué preguntaban?"
-step: "Leer una carta"
+step: "Observar una carta"
 doTime: "60 min con tu pasaje"
 example: "Romanos 6:1–14"
 notebook:
   - id: letter-passage
     label: "¿Qué pasaje de una carta estás leyendo?"
-    hint: "Romanos 6:1-14, Gálatas 5:13-26, Filipenses 2:1-11, 1 Corintios 13 y 1 Juan 4:7-21 funcionan bien."
+    hint: "Romanos 6:1-14, Gálatas 5:13-26, Filipenses 2:1-11, 1 Corintios 13 y 1 Juan 4:7-21 funcionan bien. Lo llevarás por los cuatro pasos."
     kind: line
   - id: letter-situation
     label: "¿Qué estaba pasando con las personas a quienes se escribió?"
@@ -24,6 +24,10 @@ notebook:
     label: "Sigue el argumento"
     hint: "Marca cada por lo tanto, porque, pero, para que. Una línea por cada paso del razonamiento."
     kind: outline
+  - id: letter-questions
+    label: "Preguntas"
+    hint: "Palabras, personas, costumbres o pasos del argumento que no entiendes. Marca con estrella las dos o tres que más importan."
+    kind: long
 ---
 
 ## La idea
@@ -35,6 +39,11 @@ partir de la carta misma.
 
 La pregunta más útil que puedes hacerle a un pasaje de una carta es: **¿qué pregunta está
 respondiendo?** Cuando puedes decir eso, el pasaje casi siempre se abre.
+
+Esta última parte del curso recorre los cuatro pasos con un pasaje de una carta: **observarlo** (esta
+lección), **investigar** la ciudad y la gente a la que llegó, **interpretar** su punto dentro de toda la
+carta, y luego **reflexionar** sobre lo que te pide. Hoy es para seguir el hilo: la pregunta, el
+argumento, las palabras que conectan.
 
 ## Qué buscar en una carta
 
@@ -55,8 +64,8 @@ respondiendo?** Cuando puedes decir eso, el pasaje casi siempre se abre.
 3. **Encuentra la pregunta que responde tu pasaje.** Escríbela en una frase.
 4. **Sigue el argumento.** Marca cada palabra de conexión y escribe el razonamiento como una lista de
    pasos.
-5. **Separa lo que era para ellos de lo que llega hasta ti.** Muchas veces la pregunta sigue en pie
-   aunque la situación ya no.
+5. **Escribe tus preguntas,** sobre los lectores, las palabras y el argumento. Separar lo que era solo
+   para ellos de lo que llega hasta ti es el paso 4.
 
 ## Ejemplo resuelto: Romanos 6:1-14
 
@@ -87,15 +96,12 @@ sino algo así como un poder que te puede esclavizar. El capítulo termina: "la 
 muerte, mientras que la dádiva de Dios es vida eterna en Cristo Jesús, nuestro Señor" (6:23). La paga
 se gana. Un regalo, no.
 
-**Lo que era para ellos, y lo que llega hasta ti.** Es posible que los cristianos de Roma hubieran oído
-rumores de que el mensaje de Pablo hacía que el mal ya no importara (él menciona esa acusación en 3:8).
-Esa situación es de ellos. La pregunta no. Cualquiera que oye "eres aceptado antes de haberte puesto en
-orden" tarde o temprano pregunta: ¿entonces importa cómo vivo? La respuesta de Pablo es que la gracia
-no es una trampa legal. Es una vida nueva a la que te han traído, y vives a partir de ella, no hacia
-ella.
-
-**En una frase.** Ser aceptado gratuitamente por Dios no hace que el mal sea seguro; te convierte en
-alguien que ha muerto a su reclamo y ha sido levantado a una vida nueva.
+**Preguntas** (las que tienen estrella importan más)
+- ⭐ ¿Por qué alguien pensaría que la gracia significa que puedes seguir pecando? ¿Alguien lo decía?
+  (3:8)
+- ⭐ ¿Qué significa haber "muerto al pecado" (6:2) si quienes confían en Jesús todavía hacen el mal?
+- ¿Cómo era el bautismo en las iglesias de Pablo, y por qué lo relaciona con una sepultura (6:4)?
+- ¿Quiénes formaban las iglesias de Roma?
 
 Esta lección nació de unas hojas de investigación sobre Romanos escritas para un curso de Romanos en
 Life Pacific en 2020, reescritas para Encounter. El conteo de palabras se verificó con el texto griego
@@ -113,14 +119,3 @@ que está detrás del estudio de palabras de este sitio.
 
 Para ir más lejos: Douglas J. Moo, *The Epistle to the Romans* (Eerdmans, 1996), un comentario completo,
 y E. Randolph Richards, *Paul and First-Century Letter Writing* (IVP, 2004).
-
-## Dónde te deja esto
-
-Ya leíste cinco tipos de escritos como estaban pensados para leerse: una ley, una historia, una
-parábola, un poema y una carta. Juntos dicen algo que la Biblia dice en todas partes. El rescate viene
-primero. El poder se ve y se nombra. A los perdidos se les busca y a los encontrados se les celebra. A
-la gente se le escucha desde el fondo del mar. Y la aceptación es un regalo que cambia cómo vives.
-
-No tienes que decidir hoy qué piensas de todo esto. Si quieres ir más lejos, [El
-Curso](/course) sigue a Jesús sesión por sesión, y si te gustaría [hablar con alguien](/talk), una
-persona real lee cada mensaje. De cualquier forma, elige un pasaje de un tipo nuevo y sigue leyendo.
