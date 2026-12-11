@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpen, BookOpenText, CornerDownLeft, GraduationCap, HelpCircle, Home, Info, Languages, Library, Loader2, LockKeyhole, MessageCircle, NotebookPen, Search, User, Users, WifiOff, Sprout } from 'lucide-react';
+import { ArrowRight, BookOpen, BookOpenText, CornerDownLeft, GraduationCap, HelpCircle, Home, Info, Languages, Library, Loader2, LockKeyhole, MessageCircle, NotebookPen, Search, Settings, User, Users, WifiOff, Sprout } from 'lucide-react';
 import { canOpen } from '@/lib/access';
 import { pick, type Lang } from '@/lib/i18n';
 
@@ -124,7 +124,8 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
     '/library': <Library size={16} />,
     '/about': <Info size={16} />,
     '/talk': <MessageCircle size={16} />,
-    '/account': <User size={16} />,
+    '/account': <Settings size={16} />,
+    '/you': <User size={16} />,
     '/study': <BookOpenText size={16} />,
     '/practices': <Sprout size={16} />,
     '/study/words': <Languages size={16} />,

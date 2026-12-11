@@ -11,7 +11,7 @@ export const isReaderRoute = (path: string) => /^\/(course|study)\/\d+\/?$/.test
 export const isLearnRoute = (path: string) => /^\/(course|practices)(\/|$)/.test(path) || /^\/study(\/(\d+|complete))?\/?$/.test(path);
 /** Bible: the passage reader / word study and the word families. */
 export const isBibleRoute = (path: string) => /^\/study\/(words|families)(\/|$)/.test(path);
-const YOU_ROUTES = ['/account', '/study/notebook', '/facilitate', '/signin', '/signup', '/talk', '/forgot'];
+const YOU_ROUTES = ['/you', '/account', '/study/notebook', '/facilitate', '/signin', '/signup', '/talk', '/forgot'];
 /** You: the member's own pages, and the doors in (sign in, create account, talk). */
 export const isYouRoute = (path: string) => YOU_ROUTES.some((r) => isCurrentPath(path, r));
 
