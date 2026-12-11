@@ -26,6 +26,8 @@ related:
   - { href: "/library/reflections/church-shape", label: "Reflexión: Cuando la iglesia cambió de forma" }
   - { href: "/talk", label: "Habla con alguien" }
 sessions: [13]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: 3ad33b9e8760
 ---
 

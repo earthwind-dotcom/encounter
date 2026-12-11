@@ -20,6 +20,8 @@ notebook:
     label: "One step"
     hint: "One specific thing, with a name or a day attached. Or one honest sentence to say to God."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

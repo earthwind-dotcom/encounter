@@ -13,6 +13,8 @@ sources:
 related:
   - { href: "/questions/church-hurt-me", label: "La iglesia me lastimó. ¿Por qué me acercaría otra vez?" }
   - { href: "/course/13", label: "Sesión 13: La iglesia, ¿para qué, con este historial?" }
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: 645ffe61e50e
 ---
 

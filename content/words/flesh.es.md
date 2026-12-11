@@ -27,6 +27,8 @@ sources:
     note: "sobre Gálatas 5."
   - "Datos de palabras: alineación de la Berean Standard Bible y léxicos de STEPBible (CC BY 4.0), como en el estudio de palabras de este sitio."
 
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: eabdab02a111
 ---
 

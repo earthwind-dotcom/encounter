@@ -28,6 +28,8 @@ notebook:
     label: "Questions"
     hint: "Words, places, customs or lines you don't understand. Star the two or three that matter most."
     kind: long
+published: 2026-11-30
+updated: 2026-12-11
 ---
 
 ## The idea

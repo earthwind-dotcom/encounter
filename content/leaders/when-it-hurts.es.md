@@ -24,6 +24,8 @@ from:
     href: /facilitate/group-kit
   - label: "Habla con alguien"
     href: /talk
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: b2a08a47978d
 ---
 

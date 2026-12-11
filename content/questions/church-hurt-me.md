@@ -26,6 +26,8 @@ related:
   - { href: "/library/reflections/church-shape", label: "Reflection: When the Church Changed Shape" }
   - { href: "/talk", label: "Talk to someone" }
 sessions: [13]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 If a church hurt you, you're not being dramatic and you're not being "bitter." Maybe you were

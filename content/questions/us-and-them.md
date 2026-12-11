@@ -29,6 +29,8 @@ related:
   - { href: "/questions/church-hurt-me", label: "The church hurt me. Why would I go near this again?" }
   - { href: "/questions/hell", label: "Will God send people to hell for not believing?" }
 sessions: [7]
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 Maybe you've seen Christians draw hard lines: saved and lost, clean and dirty, our kind and

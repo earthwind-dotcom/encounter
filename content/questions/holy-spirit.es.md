@@ -30,6 +30,8 @@ related:
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }
   - { href: "/questions/unanswered-prayer", label: "¿Y si oro y no pasa nada?" }
 sessions: [12, 13]
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: 5e10e2493d1a
 ---
 

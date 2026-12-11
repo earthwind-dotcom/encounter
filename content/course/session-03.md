@@ -12,6 +12,8 @@ nextStep: "Two more five-minute sittings this week."
 minutes: 20
 status: "published"
 source: "Session 03 — Who was Jesus as a matter of history.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

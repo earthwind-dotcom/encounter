@@ -12,6 +12,8 @@ invitation: "Si esto pasó, no es información neutral. El facilitador lo dice c
 minutes: 35
 status: "published"
 source: "Session 09 — The resurrection, the evidence and the claim.md"
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: 6d5f224aeaf3
 ---
 

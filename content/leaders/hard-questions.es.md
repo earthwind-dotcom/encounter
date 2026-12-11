@@ -24,6 +24,8 @@ from:
     href: /facilitate/group-kit
   - label: "Preguntas Difíciles"
     href: /questions
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 58e8c19a3718
 ---
 

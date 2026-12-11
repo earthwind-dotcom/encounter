@@ -30,6 +30,8 @@ sources:
   - ref: bailey-1992-finding-the-lost
   - "Dados das palavras: alinhamento da Berean Standard Bible e léxicos do STEPBible (CC BY 4.0), como no estudo de palavras deste site."
 
+published: 2026-11-30
+updated: 2026-12-10
 source_hash: 9280bde6f44a
 ---
 

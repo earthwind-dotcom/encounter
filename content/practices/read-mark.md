@@ -15,6 +15,8 @@ sources:
 related:
   - { href: "/study/2", label: "Reading the Bible Well: Read the whole book first" }
   - { href: "/questions/gospels-written-later", label: "Weren't the Gospels written decades later?" }
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## What it is

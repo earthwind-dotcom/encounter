@@ -126,6 +126,9 @@ export interface Lesson {
   stale: boolean;
   /** The review ledger (src/lib/reviews.ts); empty until a person has checked the lesson. */
   reviews: Review[];
+  /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
+  published: string;
+  updated: string;
 }
 
 export const lessonKey = (n: number) => `study:${n}`;
@@ -149,6 +152,8 @@ function readLesson(file: string, translated: boolean): Lesson {
     translated,
     stale,
     reviews: parseReviews(data.reviews),
+    published: data.published,
+    updated: data.updated,
   };
 }
 

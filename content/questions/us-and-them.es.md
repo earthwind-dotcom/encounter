@@ -29,6 +29,8 @@ related:
   - { href: "/questions/church-hurt-me", label: "La iglesia me lastimó. ¿Por qué me acercaría otra vez?" }
   - { href: "/questions/hell", label: "¿Mandará Dios a la gente al infierno por no creer?" }
 sessions: [7]
+published: 2026-11-30
+updated: 2026-12-10
 source_hash: f10effa66256
 ---
 

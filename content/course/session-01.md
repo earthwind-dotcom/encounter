@@ -12,6 +12,8 @@ nextStep: "Carry that first impression into the week; notice if it shifts."
 minutes: 20
 status: "published"
 source: "Session 01 — Where did these documents come from.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

@@ -14,6 +14,8 @@ sources:
 related:
   - { href: "/questions/being-a-good-person", label: "¿No se trata el cristianismo de ser buena persona para ir al cielo?" }
   - { href: "/practices/walk-back", label: "Práctica: Vuelve a recorrer tu día" }
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: b1046d78c45b
 ---
 

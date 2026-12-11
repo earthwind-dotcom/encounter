@@ -27,6 +27,8 @@ notebook:
     label: "What it asks of you"
     hint: "Not a prediction to decode. Where does the same charge land in your week, your money, your worship?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

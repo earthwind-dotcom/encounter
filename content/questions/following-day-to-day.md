@@ -29,6 +29,8 @@ related:
   - { href: "/facilitate/pathway/stage2", label: "Rhythm: how a group keeps going after the course" }
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }
 sessions: [12, 13]
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 Maybe you're interested, but you can't picture it. Do you have to start going to church three

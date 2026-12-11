@@ -82,8 +82,8 @@ describe('the pieces (content/leaders)', () => {
 
   it('adds no phone numbers and points disclosures to real help (/talk, or /safeguarding once it exists)', () => {
     const safe = existsSync(path.join(ROOT, 'src/app/safeguarding/page.tsx')) ? '/safeguarding' : '/talk';
-    // source_hash (F240) is a translation's bookkeeping hash, not text a reader sees.
-    for (const f of files) expect(read(`content/leaders/${f}`).replace(/^source_hash: .*$/m, ''), f).not.toMatch(/\d{3,}/);
+    // source_hash (F240) and the published/updated dates (F201) are bookkeeping, not text a reader sees.
+    for (const f of files) expect(read(`content/leaders/${f}`).replace(/^(source_hash|published|updated): .*$/gm, ''), f).not.toMatch(/\d{3,}/);
     for (const l of ['en', 'es'] as const) {
       const hurt = getFirstNight(l).find((p) => p.slug === 'when-it-hurts')!;
       expect(hurt.body, l).toContain(`](${safe})`);

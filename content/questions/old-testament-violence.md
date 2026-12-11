@@ -32,6 +32,8 @@ related:
   - { href: "/library/reflections/verse-bent", label: "Reflection: The Verse They Bent" }
   - { href: "/questions/contradictions", label: "Isn't the Bible full of contradictions?" }
 sessions: [2]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 If you've read Joshua, or the end of Psalm 137, you know. There are passages in the Bible where

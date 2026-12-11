@@ -24,6 +24,8 @@ notebook:
     label: "Un paso"
     hint: "Una cosa concreta, con un nombre o un día."
     kind: long
+published: 2026-12-10
+updated: 2026-12-10
 source_hash: f61b8ef3bde9
 ---
 

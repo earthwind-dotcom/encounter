@@ -26,6 +26,8 @@ notebook:
     label: "Questions it raised"
     hint: "Anything you didn't understand or want to find out. These are the most useful notes you'll make."
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

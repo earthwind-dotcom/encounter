@@ -24,6 +24,8 @@ notebook:
     label: "What it does in its book"
     hint: "Optional. How does this story move the larger story along? What would be missing without it?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

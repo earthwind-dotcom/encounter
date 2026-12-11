@@ -13,6 +13,8 @@ sources:
 related:
   - { href: "/practices/breath-prayer", label: "Práctica: Una frase, dicha en una respiración" }
   - { href: "/study/1", label: "Leer bien la Biblia: ¿Para qué leer despacio?" }
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: e4015776db90
 ---
 

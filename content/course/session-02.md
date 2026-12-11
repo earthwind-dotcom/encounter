@@ -11,6 +11,8 @@ nextStep: "When you read this week, ask first \"what kind of writing is this?\" 
 minutes: 25
 status: "published"
 source: "Session 02 — In what sense is this Gods word.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

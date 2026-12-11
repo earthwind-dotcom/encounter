@@ -24,6 +24,8 @@ notebook:
     label: "What changes once you know this?"
     hint: "A short paragraph: where would the first hearers have been surprised, or offended?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

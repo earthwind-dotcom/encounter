@@ -30,6 +30,8 @@ related:
   - { href: "/library/reflections/luke-checked", label: "Reflexión: Lucas investigó" }
   - { href: "/course/1", label: "Sesión 1: ¿De dónde salieron estos documentos?" }
 sessions: [1]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: 71bf441afd70
 ---
 

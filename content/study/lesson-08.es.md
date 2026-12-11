@@ -19,6 +19,8 @@ notebook:
     label: "Estudio largo: qué significa aquí"
     hint: "Un párrafo corto: su gama de significados, cómo se usaba normalmente, cómo se usa en tu pasaje, y por qué eso importa."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 5d0915b913a4
 ---
 

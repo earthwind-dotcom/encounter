@@ -19,6 +19,8 @@ notebook:
     label: "Dónde coinciden y dónde no"
     hint: "¿Sus diferencias tocan el punto principal? ¿Quién argumenta mejor, y por qué?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 5b1c424be8b3
 ---
 

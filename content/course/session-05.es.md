@@ -11,6 +11,8 @@ nextStep: "El examen cada noche de esta semana."
 minutes: 30
 status: "published"
 source: "Session 05 — His actual message, the kingdom of God.md"
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: d4ee53d37b7a
 ---
 

@@ -11,6 +11,8 @@ sources: []
 related:
   - { href: "/practices/lament", label: "Practice: Tell God the truth about how bad it is" }
   - { href: "/practices/silence-after-reading", label: "Practice: Three minutes after you read" }
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## What it is

@@ -24,6 +24,8 @@ notebook:
     label: "Para onde o resto da Bíblia a leva"
     hint: "Opcional. Os profetas, Jesus ou as cartas retomam este valor? Dê os versículos."
     kind: long
+published: 2026-12-10
+updated: 2026-12-10
 source_hash: f0b02d10cc5a
 ---
 

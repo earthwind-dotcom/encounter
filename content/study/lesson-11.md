@@ -18,6 +18,8 @@ notebook:
     label: "Where they agree and disagree"
     hint: "Do their differences touch the main point? Whose case is stronger, and why?"
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

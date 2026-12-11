@@ -16,6 +16,8 @@ related:
   - { href: "/questions/suffering", label: "Se Deus é bom, por que existe tanto sofrimento?" }
   - { href: "/questions/doubt", label: "Dá para seguir Jesus e ainda ter dúvidas?" }
   - { href: "/library/reflections/psalm88", label: "Reflexão: O salmo que termina no escuro" }
+published: 2026-11-30
+updated: 2026-12-10
 source_hash: c8995be77653
 ---
 

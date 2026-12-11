@@ -17,6 +17,8 @@ notebook:
   - id: start-hope
     label: "What do you hope to understand?"
     kind: line
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

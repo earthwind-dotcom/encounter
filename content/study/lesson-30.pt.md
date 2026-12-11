@@ -24,6 +24,8 @@ notebook:
     label: "Como ele se encaixa no livro maior"
     hint: "Opcional. Seus vizinhos, a parte dos Salmos onde ele está, ou a história dentro da qual aparece."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: a2dc367c7b78
 ---
 

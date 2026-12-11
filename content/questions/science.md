@@ -29,6 +29,8 @@ related:
   - { href: "/library/reflections/whose-world", label: "Reflection: Whose World Is This" }
   - { href: "/library/reflections/frame", label: "Reflection: God Speaks Into Your Frame" }
 sessions: [2]
+published: 2026-09-28
+updated: 2026-12-10
 ---
 
 The story most of us absorbed goes something like this: religion used to explain the world,

@@ -18,6 +18,8 @@ sources:
   - "English Language Liturgical Consultation (ELLC), *Praying Together* (1988). The shared English text of the Creed printed here, used across many churches."
   - "J. N. D. Kelly, *Early Christian Creeds* (3rd ed., Longman, 1972). The standard history of how the creeds took shape."
   - "Ben Myers, *The Apostles' Creed: A Guide to the Ancient Catechism* (Lexham Press, 2018). Short chapters, one line at a time."
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## What it is

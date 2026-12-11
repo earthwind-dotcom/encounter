@@ -28,6 +28,8 @@ notebook:
     label: "Questions"
     hint: "Customs, words or penalties you don't understand. Star the two or three that matter most: they're for the next step."
     kind: long
+published: 2026-11-30
+updated: 2026-12-10
 ---
 
 ## The idea

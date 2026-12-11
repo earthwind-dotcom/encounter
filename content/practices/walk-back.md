@@ -15,6 +15,8 @@ sources:
 related:
   - { href: "/practices/sabbath-hour", label: "Practice: An hour when you produce nothing" }
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## What it is

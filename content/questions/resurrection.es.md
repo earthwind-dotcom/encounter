@@ -33,6 +33,8 @@ related:
   - { href: "/library/reflections/dead-rise", label: "Reflexión: Los muertos resucitan primero" }
   - { href: "/questions/did-jesus-exist", label: "¿De verdad existió Jesús?" }
 sessions: [9]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: fbe2e33aefed
 ---
 

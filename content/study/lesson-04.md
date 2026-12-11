@@ -18,6 +18,8 @@ notebook:
     label: "Where the two lists meet, and where you're weakest"
     hint: "Which items are on both lists? Which ones do you understand least?"
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

@@ -11,6 +11,8 @@ nextStep: "Dos ratos más de cinco minutos esta semana."
 minutes: 20
 status: "published"
 source: "Session 03 — Who was Jesus as a matter of history.md"
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: c86f751a98a7
 ---
 

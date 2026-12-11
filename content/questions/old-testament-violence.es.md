@@ -32,6 +32,8 @@ related:
   - { href: "/library/reflections/verse-bent", label: "Reflexión: El versículo que torcieron" }
   - { href: "/questions/contradictions", label: "¿No está la Biblia llena de contradicciones?" }
 sessions: [2]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: c802191c83a0
 ---
 

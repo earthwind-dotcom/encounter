@@ -24,6 +24,8 @@ notebook:
     label: "O que ela faz no seu livro"
     hint: "Opcional. Como esta história faz a história maior avançar? O que faltaria sem ela?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 01d03ffe690f
 ---
 

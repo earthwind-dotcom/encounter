@@ -13,6 +13,8 @@ sources:
 related:
   - { href: "/practices/breath-prayer", label: "Prática: Uma frase, dita numa respiração" }
   - { href: "/study/1", label: "Ler bem a Bíblia: Por que ler devagar?" }
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: e4015776db90
 ---
 

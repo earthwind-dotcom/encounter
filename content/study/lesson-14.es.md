@@ -27,6 +27,8 @@ notebook:
     label: "Si lo fueras a compartir"
     hint: "Opcional. Dos o tres preguntas que le harías a un amigo o a un grupo para mandarlos de vuelta al pasaje."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 8c53ba856b02
 ---
 

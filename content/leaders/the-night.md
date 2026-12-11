@@ -24,6 +24,8 @@ from:
     href: /facilitate/group-kit
   - label: "The printable run sheet"
     href: /facilitate/group-kit/run-sheet
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The shape

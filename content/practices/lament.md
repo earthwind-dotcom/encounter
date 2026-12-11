@@ -16,6 +16,8 @@ related:
   - { href: "/questions/suffering", label: "If God is good, why is there so much suffering?" }
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }
   - { href: "/library/reflections/psalm88", label: "Reflection: The Psalm That Ends in the Dark" }
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## What it is

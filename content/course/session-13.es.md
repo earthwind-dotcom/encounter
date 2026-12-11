@@ -11,6 +11,8 @@ invitation: "El curso ha hecho la pregunta todo el tiempo; aquí se le plantea c
 minutes: 25
 status: "published"
 source: "Session 13 — The church, why bother given the record.md"
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: 949b39ecc040
 ---
 

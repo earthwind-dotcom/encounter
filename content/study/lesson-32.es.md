@@ -24,6 +24,8 @@ notebook:
     label: "¿Qué cambia ahora que sabes esto?"
     hint: "Un párrafo corto: ¿qué línea suena distinta ahora?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 7e2a317171f0
 ---
 

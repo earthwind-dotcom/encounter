@@ -39,6 +39,13 @@ const isoDate = z
   .union([z.date().transform((d) => d.toISOString().slice(0, 10)), z.string()])
   .refine((s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)), 'must be a date, YYYY-MM-DD');
 
+/**
+ * When a page first went up and when its meaning last changed (F201). Every content file carries
+ * both, because Railway builds have no git history to read them from. Bump `updated` when you change
+ * what a page says, not for a typo (CONTRIBUTING.md). A translation's dates are its own.
+ */
+export const DATES = { published: isoDate, updated: isoDate };
+
 /** An internal link: a path on this site, or an absolute https URL. */
 export const Href = z.string().refine((h) => h.startsWith('/') || /^https:\/\//.test(h), 'must start with / or https://');
 export const Related = z.strictObject({ href: Href, label: text });
@@ -82,11 +89,12 @@ export const SessionMeta = z.looseObject({
   source: z.string().optional(),
   locked: z.boolean().optional(),
   reviews: Reviews,
+  ...DATES,
   source_hash: SourceHash,
 });
 
 /** Facilitator documents beside the sessions (gospel-plainly, group-kit). */
-export const CourseDocMeta = z.looseObject({ title: text, audience: z.string().optional(), locked: z.boolean().optional(), source_hash: SourceHash });
+export const CourseDocMeta = z.looseObject({ title: text, audience: z.string().optional(), locked: z.boolean().optional(), ...DATES, source_hash: SourceHash });
 
 export const NotebookFieldSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'must be lowercase letters, digits and dashes'),
@@ -108,6 +116,7 @@ export const LessonMeta = z
     example: text.optional(),
     media: Media.optional(),
     reviews: Reviews,
+    ...DATES,
     source_hash: SourceHash,
   })
   .superRefine((l, ctx) => {
@@ -130,6 +139,7 @@ export const QuestionMeta = z
     reviewed: z.boolean().optional(),
     status: z.enum(QUESTION_STATUS).optional(),
     reviews: Reviews,
+    ...DATES,
     source_hash: SourceHash,
   });
 
@@ -143,6 +153,7 @@ export const PracticeMeta = z.looseObject({
   sources: z.array(CiteItem).optional(),
   related: z.array(Related).optional(),
   reviews: Reviews,
+  ...DATES,
   source_hash: SourceHash,
 });
 
@@ -155,6 +166,7 @@ export const WordFamilyMeta = z.looseObject({
   verses: z.array(z.strictObject({ ref: text, strong: Strong })),
   sources: z.array(CiteItem).optional(),
   reviews: Reviews,
+  ...DATES,
   source_hash: SourceHash,
 });
 
@@ -184,6 +196,7 @@ export const FollowMeta = z.looseObject({
   prompt: z.strictObject({ label: text, hint: z.string().optional(), placeholder: z.string().optional() }).optional(),
   sources: z.array(CiteItem).optional(),
   reviews: Reviews,
+  ...DATES,
   source_hash: SourceHash,
 });
 
@@ -202,6 +215,7 @@ export const LeaderMeta = z.strictObject({
   try: z.strictObject({ title: text, body: text, href: Href, link: text }),
   from: z.array(Related).min(1),
   reviews: Reviews,
+  ...DATES,
   source_hash: SourceHash,
 });
 
@@ -213,6 +227,7 @@ export const AboutMeta = z.looseObject({
   lede: z.string().optional(),
   revised: z.string().optional(),
   reviews: Reviews,
+  ...DATES,
   source_hash: SourceHash,
 });
 
@@ -227,6 +242,7 @@ export const LibraryArticleMeta = z.strictObject({
   ref: z.string(),
   langs: z.array(z.enum(LANG_KEYS)).min(1),
   reviews: Reviews,
+  ...DATES,
 });
 export const LibrarySectionsSchema = z.array(z.strictObject({ id: z.enum(LIBRARY_SECTION_KEYS), note: z.partialRecord(z.enum(LANG_KEYS), z.string()) }));
 

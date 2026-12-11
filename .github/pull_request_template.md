@@ -11,6 +11,7 @@ Skip this section if the PR touches no file under `content/`.
 - [ ] **Translations stamped.** Each translation I checked against its English is stamped (`npm run i18n:stamp -- <file>`).
 - [ ] **Only the five confidence labels:** consensus, strong majority, debated, our read, rejected. No sixth.
 - [ ] **Sources verified.** Every new citation is a real, published work in `content/bibliography.json`, checked against the publisher, a library or the journal. Nothing invented; anything I couldn't verify is dropped and named below.
+- [ ] **Dates.** A new file has `published:` and `updated:` (today). I bumped `updated` on each file whose meaning changed, not for a typo or a link fix (a translation's `updated` is its own).
 - [ ] **No em dashes** anywhere.
 - [ ] **Pastoral topic?** Sexuality and gender, abuse, suicide, or specific churches or leaders: this PR needs a pastor's sign-off before it merges (say who below).
 - [ ] `npm run check:content` and `npm test` pass.

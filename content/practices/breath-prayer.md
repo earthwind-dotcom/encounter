@@ -13,6 +13,8 @@ sources:
 related:
   - { href: "/practices/silence-after-reading", label: "Practice: Three minutes after you read" }
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## What it is

@@ -31,6 +31,8 @@ import { SOURCE_HASH_RE, sourceHash } from './source-hash.ts';
  *   - links: every internal href in frontmatter, Markdown and Library HTML goes to a real page
  *   - sources: every bibliography key exists, every review names a registered reviewer and role
  *   - the house rules a translator can trip on: no em dashes, only the five confidence labels
+ *   - dates (F201): every file has `published` and `updated` (YYYY-MM-DD), updated never before
+ *     published, neither in the future
  *   - staleness (F240): a twin whose English changed since its `source_hash` was stamped is listed
  *     as a warning, never a failure, so a translator can see what lags without blocking a PR
  * Pure (node:fs, gray-matter, zod), so the CLI and tests/check-content.test.ts share it.
@@ -173,7 +175,17 @@ export function knownRoutes(root: string, params: Record<string, Set<string>>): 
   };
 }
 
-export function checkContent(root: string): Report {
+/**
+ * `updated` can't come before `published`, and neither can be in the future (a day of slack for
+ * time zones). Missing or malformed dates are the schema's job (src/lib/schemas.ts DATES).
+ */
+export function datesProblem(published: string, updated: string, today: string, report: (message: string) => void) {
+  if (updated < published) report(`updated: ${updated} is before published (${published})`);
+  const tomorrow = new Date(Date.parse(today) + 86_400_000).toISOString().slice(0, 10);
+  for (const [k, v] of [['published', published], ['updated', updated]] as const) if (v > tomorrow) report(`${k}: ${v} is in the future`);
+}
+
+export function checkContent(root: string, today = new Date().toISOString().slice(0, 10)): Report {
   const errors: Problem[] = [];
   const notes: Problem[] = [];
   const warnings: Problem[] = [];
@@ -221,7 +233,11 @@ export function checkContent(root: string): Report {
         const where = issue.path.length ? issue.path.map(String).join('.') : '(top level)';
         err(d.file, `${where}: ${issue.message}`, lineOf(d.raw, issue.path[0] as string | undefined));
       }
-    } else valid.set(d.file, r.data as Data);
+    } else {
+      valid.set(d.file, r.data as Data);
+      const { published, updated } = r.data as { published: string; updated: string };
+      datesProblem(published, updated, today, (m) => err(d.file, m, lineOf(d.raw, 'updated')));
+    }
     for (const k of unknownKeys(schema, d.data)) notes.push({ file: d.file, line: lineOf(d.raw, k), message: `"${k}" isn't a known field (allowed, but check the spelling)` });
   }
 
@@ -231,6 +247,7 @@ export function checkContent(root: string): Report {
   for (const a of lib.docs) {
     const r = LibraryArticleMeta.safeParse(a.data);
     if (!r.success) for (const issue of r.error.issues) err(a.file, `${issue.path.map(String).join('.') || '(top level)'}: ${issue.message}`, lineOf(a.raw, issue.path[0] as string | undefined));
+    else datesProblem(r.data.published, r.data.updated, today, (m) => err(a.file, m, lineOf(a.raw, 'updated')));
     const id = String(a.data.id ?? '');
     if (libIds.has(id)) err(a.file, `id "${id}" is also used by ${libIds.get(id)}`);
     libIds.set(id, a.file);

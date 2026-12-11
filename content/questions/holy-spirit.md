@@ -30,6 +30,8 @@ related:
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }
   - { href: "/questions/unanswered-prayer", label: "What if I pray and nothing happens?" }
 sessions: [12, 13]
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 "Holy Spirit" can sound like the strangest part of Christianity. For some people it brings to

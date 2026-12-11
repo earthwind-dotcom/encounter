@@ -11,6 +11,8 @@ invitation: "La oferta debajo de todas las imágenes es la misma: tus faltas y s
 minutes: 35
 status: "published"
 source: "Session 10 — What his death was meant to mean.md"
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: 0bd5bde128ea
 ---
 

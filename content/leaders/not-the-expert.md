@@ -23,6 +23,8 @@ from:
     href: /facilitate/group-kit
   - label: "Session 1, facilitation notes"
     href: /course/1
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## Your job is not to know everything

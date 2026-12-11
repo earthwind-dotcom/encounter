@@ -28,6 +28,8 @@ related:
   - { href: "/course/5", label: "Session 5: His actual message, the kingdom of God" }
   - { href: "/course/10", label: "Session 10: What his death was meant to mean" }
 sessions: [5, 10]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 Ask most people what Christianity is about and you'll hear some version of this: be good,

@@ -96,7 +96,7 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
 
   const courseName = pick(C.course, lang);
   const ld = ldGraph(
-    learningResourceLd({ path: `/study/${n}`, name: `${label(l)}: ${l.title}`, description: l.question, lang: textLang, minutes: l.minutes, position: l.pos, course: { name: courseName, path: '/study' }, free: !gateFor(`/study/${n}`) }),
+    learningResourceLd({ path: `/study/${n}`, name: `${label(l)}: ${l.title}`, description: l.question, lang: textLang, minutes: l.minutes, position: l.pos, course: { name: courseName, path: '/study' }, free: !gateFor(`/study/${n}`), published: l.published, updated: l.updated }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/study' }, { name: `${label(l)}: ${l.title}`, path: `/study/${n}` }], lang),
   );
   const lessonLabel = label(l);
@@ -151,7 +151,7 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
             {!l.translated && <UntranslatedNote lang={lang} variant="chip" />}
           </>
         ),
-        byline: <Byline reviews={l.reviews} lang={lang} className="mt-3" />,
+        byline: <Byline reviews={l.reviews} updated={l.updated} lang={lang} className="mt-3" />,
         notes: (
           <>
             {!l.translated && <UntranslatedNote lang={lang} variant="full" />}
@@ -208,7 +208,7 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
       sheet={
         <>
           <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
-          <ReviewLedger reviews={l.reviews} lang={lang} textLang={textLang} className="mt-12" />
+          <ReviewLedger reviews={l.reviews} published={l.published} updated={l.updated} lang={lang} textLang={textLang} className="mt-12" />
           <ReadToEnd item={key} />
           <SuggestEdit page={`/study/${n}`} lang={lang} />
         </>

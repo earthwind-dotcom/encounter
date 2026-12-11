@@ -1,5 +1,7 @@
 ---
 title: "La noche de grupo: un kit para un equipo pequeño"
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: c6ada5bdfdeb
 ---
 

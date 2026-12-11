@@ -12,6 +12,8 @@ invitation: "The offer underneath all the images is the same: your wrongs and th
 minutes: 35
 status: "published"
 source: "Session 10 — What his death was meant to mean.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

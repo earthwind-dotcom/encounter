@@ -24,6 +24,8 @@ related:
   - { href: "/course/11", label: "Session 11: Can you follow him and still doubt?" }
   - { href: "/questions/wishful-thinking", label: "Isn't faith just wishful thinking?" }
 sessions: [11]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 Maybe you'd like to believe, but you can't make the questions go away. Maybe you used to be

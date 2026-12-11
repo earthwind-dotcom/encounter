@@ -23,6 +23,8 @@ related:
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }
   - { href: "/questions/resurrection", label: "Did the resurrection actually happen?" }
 sessions: [11]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 Freud's version is the famous one: we're scared and small, so we invent a big father in the sky

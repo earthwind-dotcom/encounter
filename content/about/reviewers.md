@@ -5,6 +5,8 @@ ref: "review"
 eyebrow: "About 05 · Review"
 lede: "Every page says who has checked it, in what role, and when. Right now the honest answer is nobody yet, and the pages say so."
 revised: "11 December 2026"
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 A page can be carefully sourced and still be wrong, and the person who wrote it is the last one to

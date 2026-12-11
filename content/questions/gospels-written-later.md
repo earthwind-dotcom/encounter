@@ -30,6 +30,8 @@ related:
   - { href: "/library/reflections/luke-checked", label: "Reflection: Luke Checked" }
   - { href: "/course/1", label: "Session 1: Where did these documents come from?" }
 sessions: [1]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 This is one of the first things people learn in an intro religion class, and it can land like

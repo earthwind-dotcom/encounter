@@ -33,6 +33,8 @@ sources:
     note: "el estudio clásico de hesed como la conducta que pide una relación."
   - "Datos de palabras: alineación de la Berean Standard Bible y léxicos de STEPBible (CC BY 4.0), como en el estudio de palabras de este sitio."
 
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: b7f4fea4db83
 ---
 

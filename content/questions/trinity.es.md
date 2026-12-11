@@ -28,6 +28,8 @@ related:
   - { href: "/questions/did-jesus-claim-to-be-god", label: "¿De verdad Jesús afirmó alguna vez ser Dios?" }
   - { href: "/course/3", label: "Sesión 3: ¿Quién fue Jesús, como hecho histórico?" }
 sessions: [3]
+published: 2026-11-30
+updated: 2026-12-10
 source_hash: 39c269023af9
 ---
 

@@ -27,6 +27,8 @@ related:
   - { href: "/library/provenance/gospels", label: "Provenance: ¿Quién escribió los Evangelios?" }
   - { href: "/questions/gospels-written-later", label: "¿No se escribieron los Evangelios décadas después?" }
 sessions: [3]
+published: 2026-09-28
+updated: 2026-09-28
 source_hash: 8a5dabe507ba
 ---
 

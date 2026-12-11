@@ -29,6 +29,8 @@ related:
   - { href: "/course/5", label: "Sesión 5: Su mensaje real, el reino de Dios" }
   - { href: "/course/10", label: "Sesión 10: Lo que su muerte quería decir" }
 sessions: [5, 10]
+published: 2026-09-28
+updated: 2026-09-28
 source_hash: 139c43f2dd89
 ---
 

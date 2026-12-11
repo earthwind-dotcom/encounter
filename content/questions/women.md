@@ -31,6 +31,8 @@ related:
   - { href: "/questions/us-and-them", label: "Does God sort people into us and them?" }
   - { href: "/questions/church-hurt-me", label: "The church hurt me. Why would I go near this again?" }
 sessions: [9]
+published: 2026-11-30
+updated: 2026-12-11
 ---
 
 Maybe you grew up in a church where women couldn't speak from the front. Maybe you've heard

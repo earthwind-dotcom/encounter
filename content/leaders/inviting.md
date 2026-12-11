@@ -24,6 +24,8 @@ from:
     href: /facilitate/gospel-plainly
   - label: "The leader's honesty briefing"
     href: /facilitate/group-kit
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## Inviting someone to the group

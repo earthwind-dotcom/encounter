@@ -30,6 +30,8 @@ related:
   - { href: "/library/provenance/rapture", label: "Provenance: De dónde salió el rapto" }
   - { href: "/questions/hell", label: "¿Mandará Dios a la gente al infierno por no creer?" }
 sessions: [9]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: c62ae6eca135
 ---
 

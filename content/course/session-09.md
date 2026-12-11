@@ -13,6 +13,8 @@ invitation: "If this happened, it's not neutral information. The facilitator nam
 minutes: 35
 status: "published"
 source: "Session 09 — The resurrection, the evidence and the claim.md"
+published: 2026-09-28
+updated: 2026-12-11
 ---
 
 <!-- participant -->

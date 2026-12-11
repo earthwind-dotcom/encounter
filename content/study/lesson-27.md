@@ -24,6 +24,8 @@ notebook:
     label: "What it says about God's kingdom"
     hint: "Optional. Many parables start 'the Kingdom of Heaven is like...'. What does this one say God's reign is like?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

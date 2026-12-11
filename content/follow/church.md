@@ -15,6 +15,8 @@ prompt:
   placeholder: "When I went, I noticed…"
 sources:
   - "Scot McKnight and Laura Barringer, *A Church Called Tov* (Tyndale, 2020). On what a healthy church culture looks like, and how to recognize the unhealthy kind."
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## Why a church at all

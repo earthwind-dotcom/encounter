@@ -25,6 +25,8 @@ related:
   - { href: "/questions/hell", label: "¿Mandará Dios a la gente al infierno por no creer?" }
   - { href: "/questions/being-a-good-person", label: "¿No se trata el cristianismo de ser buena persona?" }
 sessions: [5, 9]
+published: 2026-09-28
+updated: 2026-09-28
 source_hash: 77c9caff7b2c
 ---
 

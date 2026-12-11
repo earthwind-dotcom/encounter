@@ -22,6 +22,8 @@ notebook:
     label: "What changes once you know this?"
     hint: "A short paragraph: how does the background shape what the passage meant?"
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea

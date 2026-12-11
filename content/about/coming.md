@@ -5,6 +5,8 @@ ref: "not yet"
 eyebrow: "About 04 · Not yet"
 lede: "The work that's planned, described honestly, so nothing here has to pretend it's further along than it is."
 revised: "28 September 2026"
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 ## A second reader for everything

@@ -23,6 +23,8 @@ notebook:
     label: "Para cerrar"
     hint: "Dos o tres frases que lo junten todo."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 371464a9a1a7
 ---
 

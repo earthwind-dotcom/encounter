@@ -27,6 +27,8 @@ notebook:
     label: "O que ela pede de você"
     hint: "Não uma previsão para decifrar. Onde a mesma acusação cai na sua semana, no seu dinheiro, no seu jeito de adorar?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: ac0c55ba5804
 ---
 

@@ -19,6 +19,8 @@ notebook:
     label: "Lo que muestra la lógica"
     hint: "¿Qué añade el razonamiento del pasaje que el esquema no mostraba?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 50f6094b82c0
 ---
 

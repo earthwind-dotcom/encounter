@@ -20,6 +20,8 @@ notebook:
     label: "Um passo"
     hint: "Uma coisa concreta, com um nome ou um dia. Ou uma frase honesta para dizer a Deus."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 31c5d7036c20
 ---
 

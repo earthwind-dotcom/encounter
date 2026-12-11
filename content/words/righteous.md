@@ -34,6 +34,8 @@ sources:
   - ref: dunn-1998-paul
   - "Word data: Berean Standard Bible alignment and STEPBible lexicons (CC BY 4.0), as in the word study on this site."
 
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## The family

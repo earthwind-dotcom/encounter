@@ -30,6 +30,8 @@ related:
   - { href: "/library/roots/aionios", label: "Roots: Eterno (aionios)" }
   - { href: "/library/reflections/life-age", label: "Reflexión: La vida de la era" }
 sessions: [7, 10]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: ea29d2f26411
 ---
 

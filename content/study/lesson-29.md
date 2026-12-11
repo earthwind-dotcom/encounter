@@ -24,6 +24,8 @@ notebook:
     label: "What changes once you know this?"
     hint: "A short paragraph: which line sounds different now?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The idea

@@ -120,6 +120,25 @@ describe('the sitemap', () => {
     expect(new Set(urls).size).toBe(urls.length);
     vi.unstubAllEnvs();
   });
+
+  it("gives each content page its own edition's updated date as lastModified, and app pages none", async () => {
+    vi.stubEnv('SITE_URL', 'https://encounter.example');
+    vi.resetModules();
+    const { default: sitemap } = await import('@/app/sitemap');
+    const { getQuestion, getSession } = await import('@/lib/content');
+    const { getPractice } = await import('@/lib/practices');
+    const map = sitemap();
+    const at = (u: string) => map.find((e) => e.url === `https://encounter.example${u}`);
+    expect(at('/questions/hell')?.lastModified).toBe(getQuestion('hell', 'en')!.updated);
+    expect(at('/es/questions/hell')?.lastModified).toBe(getQuestion('hell', 'es')!.updated);
+    expect(at('/course/1')?.lastModified).toBe(getSession(1, 'en')!.updated);
+    expect(at('/practices/lament')?.lastModified).toBe(getPractice('lament', 'en')!.updated);
+    for (const u of ['/', '/questions', '/talk', '/privacy']) expect(at(u), u).not.toHaveProperty('lastModified');
+    const dated = map.filter((e) => e.lastModified);
+    expect(dated.length).toBeGreaterThan(40);
+    for (const e of dated) expect(String(e.lastModified), e.url).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    vi.unstubAllEnvs();
+  });
 });
 
 describe('the proxy', () => {

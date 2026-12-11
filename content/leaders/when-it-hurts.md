@@ -24,6 +24,8 @@ from:
     href: /facilitate/group-kit
   - label: "Talk to someone"
     href: /talk
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## Most of the time: thank them

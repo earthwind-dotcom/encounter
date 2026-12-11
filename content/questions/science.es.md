@@ -29,6 +29,8 @@ related:
   - { href: "/library/reflections/whose-world", label: "Reflexión: ¿De quién es este mundo?" }
   - { href: "/library/reflections/frame", label: "Reflexión: Dios te habla dentro de tu marco" }
 sessions: [2]
+published: 2026-09-28
+updated: 2026-12-10
 source_hash: b975d64b7b86
 ---
 

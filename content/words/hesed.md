@@ -33,6 +33,8 @@ sources:
     note: "the classic study of hesed as conduct a relationship calls for."
   - "Word data: Berean Standard Bible alignment and STEPBible lexicons (CC BY 4.0), as in the word study on this site."
 
+published: 2026-12-11
+updated: 2026-12-11
 ---
 
 ## The family

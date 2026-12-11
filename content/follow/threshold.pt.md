@@ -10,6 +10,8 @@ prompt:
   label: "O que você gostaria de perguntar antes de um passo assim?"
   hint: "Sobre o batismo, uma igreja ou qualquer coisa desta página. Só você pode ver. Leve para uma conversa, se e quando quiser ter uma."
   placeholder: "Antes de decidir qualquer coisa, eu gostaria de saber…"
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 8ce288465cfc
 ---
 

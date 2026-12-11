@@ -24,6 +24,8 @@ related:
   - { href: "/questions/hell", label: "Will God send people to hell for not believing?" }
   - { href: "/questions/being-a-good-person", label: "Isn't Christianity about being a good person?" }
 sessions: [5, 9]
+published: 2026-09-28
+updated: 2026-09-28
 ---
 
 There's a well-known story about blind men touching an elephant. One feels the trunk and says

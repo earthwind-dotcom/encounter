@@ -20,6 +20,8 @@ notebook:
     label: "Un paso"
     hint: "¿Cuándo lo volverás a orar, o por quién podrías orarlo? Un nombre o un día."
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: 883a9206f1ef
 ---
 

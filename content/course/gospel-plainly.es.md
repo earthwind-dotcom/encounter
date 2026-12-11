@@ -1,6 +1,8 @@
 ---
 title: "El evangelio, en claro"
 audience: facilitator
+published: 2026-09-28
+updated: 2026-11-29
 source_hash: 2b750cd7d525
 ---
 

@@ -13,6 +13,8 @@ sources:
 related:
   - { href: "/practices/breath-prayer", label: "Practice: One sentence, said on a breath" }
   - { href: "/study/1", label: "Reading the Bible Well: Why read slowly at all?" }
+published: 2026-11-30
+updated: 2026-11-30
 ---
 
 ## What it is

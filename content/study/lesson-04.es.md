@@ -19,6 +19,8 @@ notebook:
     label: "Dónde se cruzan las dos listas, y dónde te falta más"
     hint: "¿Qué puntos están en las dos listas? ¿Cuáles entiendes menos?"
     kind: long
+published: 2026-12-11
+updated: 2026-12-11
 source_hash: d18e86637621
 ---
 

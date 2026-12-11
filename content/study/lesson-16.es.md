@@ -28,6 +28,8 @@ notebook:
     label: "Preguntas"
     hint: "Costumbres que no entiendes, huecos que deja la historia, sentimientos que nunca nombra. Marca con estrella las dos o tres que más importan."
     kind: long
+published: 2026-11-30
+updated: 2026-12-11
 source_hash: 74069a92a886
 ---
 

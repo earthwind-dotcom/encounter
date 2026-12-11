@@ -10,6 +10,8 @@ nextStep: "Sigue tu ritmo una semana y fíjate en qué se rompió."
 minutes: 20
 status: "published"
 source: "Session 12 — Prayer, silence, and Scripture.md"
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: c64397b6fce9
 ---
 

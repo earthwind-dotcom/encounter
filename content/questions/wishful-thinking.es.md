@@ -23,6 +23,8 @@ related:
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
   - { href: "/questions/resurrection", label: "¿De verdad resucitó Jesús?" }
 sessions: [11]
+published: 2026-09-28
+updated: 2026-09-28
 source_hash: a6161f54a1db
 ---
 

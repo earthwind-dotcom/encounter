@@ -27,6 +27,8 @@ related:
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
   - { href: "/questions/angry-at-god", label: "¿Puedo estar enojado con Dios?" }
 sessions: [12]
+published: 2026-11-30
+updated: 2026-11-30
 source_hash: bcca39b8df08
 ---
 

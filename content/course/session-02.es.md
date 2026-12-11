@@ -10,6 +10,8 @@ nextStep: "Cuando leas esta semana, pregunta primero \"¿qué tipo de escrito es
 minutes: 25
 status: "published"
 source: "Session 02 — In what sense is this Gods word.md"
+published: 2026-09-28
+updated: 2026-12-11
 source_hash: cd54a3a0c903
 ---
 

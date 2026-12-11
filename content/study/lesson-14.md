@@ -26,6 +26,8 @@ notebook:
     label: "If you were to share it"
     hint: "Optional. Two or three questions you'd ask a friend or a group to send them into the passage."
     kind: long
+published: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## The idea
