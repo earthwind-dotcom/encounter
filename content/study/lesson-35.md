@@ -59,8 +59,8 @@ on one prophecy, in one sitting.
 - **The audience.** Who is being spoken to: Israel in the north, Judah in the south, the king, the
   priests, the rich, the nations around them? Name them.
 - **The charge.** Prophets often sound like a prosecutor in court. They name the crime, give the
-  evidence, and announce the sentence. *[strong majority: scholars debate how closely the prophets
-  follow a set "covenant lawsuit" form, but the courtroom language is clear]*
+  evidence, and announce the sentence. *[strong majority: the courtroom language is clear; how
+  closely the prophets follow a set "covenant lawsuit" form is less certain]*
 - **The evidence.** It's nearly always concrete: bribes, unfair scales, debt slavery, sacrifices
   offered by people who cheat their workers.
 - **Judgment and hope.** Most prophetic books hold both. A warning of what will happen, and a promise

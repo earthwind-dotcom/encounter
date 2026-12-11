@@ -58,8 +58,8 @@ reflexionar) con una sola profecía, de una sentada.
 - **El público.** ¿A quién se habla: a Israel en el norte, a Judá en el sur, al rey, a los sacerdotes, a
   los ricos, a las naciones vecinas? Nómbralos.
 - **La acusación.** Los profetas a menudo suenan como un fiscal en un juicio. Nombran el delito, dan las
-  pruebas y anuncian la sentencia. *[strong majority: los especialistas discuten si los profetas siguen
-  una forma fija de "pleito del pacto", pero el lenguaje de tribunal es claro]*
+  pruebas y anuncian la sentencia. *[strong majority: el lenguaje de tribunal es claro; qué tan de
+  cerca siguen los profetas una forma fija de "pleito del pacto" es menos seguro]*
 - **Las pruebas.** Casi siempre son concretas: sobornos, balanzas tramposas, esclavitud por deudas,
   sacrificios ofrecidos por gente que estafa a sus trabajadores.
 - **Juicio y esperanza.** Casi todos los libros proféticos tienen las dos cosas. Una advertencia de lo
@@ -97,8 +97,8 @@ Luego Dios habla en primera persona, y las palabras se endurecen:
 Fiestas, asambleas, holocaustos, ofrendas de grano, ofrendas de paz, canciones, arpas: cada parte del
 culto queda rechazada (5:21-23). Luego el giro, sobre una sola palabra, "pero":
 
-> Pero que corra el derecho como un río, y la justicia como un torrente que nunca se seca. (5:24;
-> traducción de trabajo)
+> Pero que corra el derecho como un río, y la justicia como un torrente que nunca se seca.
+> (5:24; traducción de trabajo)
 
 **Las repeticiones.** "El día del SEÑOR" tres veces (5:18, 20). "Tinieblas, y no luz" dos veces. Tres
 rechazos seguidos: "no los aceptaré", "ni miraré", "no escucharé" (5:22-23). El pasaje amontona

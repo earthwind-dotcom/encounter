@@ -102,10 +102,12 @@ explicação do capítulo, a figura humana e o povo fiel de Deus andam juntos: o
 eles. *[strong majority]*
 
 **Investigue.** Daniel 2:4 a 7:28 está escrito em aramaico, não em hebraico. *[consensus]* As histórias
-da primeira metade se passam na Babilônia e na Pérsia no século VI a.C. Quando as visões foram escritas é
+da primeira metade se passam na Babilônia e na Pérsia no século VI a.C. Os especialistas não concordam sobre quando as visões foram escritas.
 *[debated: a maioria dos especialistas críticos data as visões da década de 160 a.C., quando o rei grego
 Antíoco IV proibiu o culto judaico, e lê o chifre pequeno como ele; muitos especialistas tradicionais
-datam o livro do século VI a.C., como ele mesmo se apresenta]*. Quais quatro impérios as feras
+datam o livro do século VI a.C., como ele mesmo se apresenta]*
+
+Quais quatro impérios as feras
 representam depende dessa escolha (Babilônia, Média, Pérsia e Grécia, ou Babilônia, Medo-Pérsia, Grécia
 e Roma). *[debated]*
 

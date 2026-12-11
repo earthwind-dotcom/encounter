@@ -81,7 +81,7 @@ describe('Reading the Bible Well: content', () => {
     }
   });
   it('makes each kind of writing a part that walks the four steps in order, starting from its old lesson', () => {
-    const first = { law: 15, story: 16, parable: 17, poetry: 18, letter: 19 } as const;
+    const first: Record<(typeof STEPPED_KIND_PARTS)[number], number> = { law: 15, story: 16, parable: 17, poetry: 18, letter: 19 };
     for (const k of STEPPED_KIND_PARTS) {
       const inPart = lessons.filter((l) => l.part === k);
       // Its old lesson stays its first, Observe, so links and saved progress keep working.
@@ -145,6 +145,7 @@ describe('Reading the Bible Well: content', () => {
   it('reads the prophets in a short part between Poetry and Letter: Amos (35), then Daniel 7 (36)', () => {
     // F14: new ids from 35, so no saved key (study:NN) or field id changes meaning.
     expect(KIND_PARTS).toContain('prophecy');
+    expect([...STEPPED_KIND_PARTS].sort()).toEqual(KIND_PARTS.filter((k) => !isWholeStepPart(k)).sort());
     const parts = Object.keys(STUDY_PARTS);
     expect(parts.indexOf('prophecy')).toBe(parts.indexOf('poetry') + 1);
     expect(parts.indexOf('letter')).toBe(parts.indexOf('prophecy') + 1);

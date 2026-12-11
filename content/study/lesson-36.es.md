@@ -104,10 +104,12 @@ la propia explicación del capítulo, la figura humana y el pueblo fiel de Dios 
 da a él se les da a ellos. *[strong majority]*
 
 **Investiga.** Daniel 2:4 a 7:28 está escrito en arameo, no en hebreo. *[consensus]* Las historias de la
-primera mitad se sitúan en Babilonia y Persia en el siglo VI a. C. Cuándo se escribieron las visiones es
+primera mitad se sitúan en Babilonia y Persia en el siglo VI a. C. Los especialistas no se ponen de acuerdo sobre cuándo se escribieron las visiones.
 *[debated: la mayoría de los especialistas críticos fechan las visiones en la década de 160 a. C., cuando
 el rey griego Antíoco IV prohibió el culto judío, y leen el cuerno pequeño como él; muchos especialistas
-tradicionales fechan el libro en el siglo VI a. C., como él mismo se presenta]*. Qué cuatro imperios
+tradicionales fechan el libro en el siglo VI a. C., como él mismo se presenta]*
+
+Qué cuatro imperios
 representan las bestias depende de esa elección (Babilonia, Media, Persia y Grecia, o Babilonia,
 Medo-Persia, Grecia y Roma). *[debated]*
 

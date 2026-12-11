@@ -104,10 +104,12 @@ saints of the Most High" (7:27). In the chapter's own explanation, the human fig
 people belong together: what is given to him is given to them. *[strong majority]*
 
 **Investigate.** Daniel 2:4 to 7:28 is written in Aramaic, not Hebrew. *[consensus]* The stories in
-the first half are set in Babylon and Persia in the 500s BC. When the visions were written is
+the first half are set in Babylon and Persia in the 500s BC. Scholars disagree about when the visions were written.
 *[debated: most critical scholars date the visions to the 160s BC, when the Greek king Antiochus IV
 banned Jewish worship, and read the little horn as him; many traditional scholars date the book to the
-500s BC, as it presents itself]*. Which four empires the beasts stand for depends on that choice
+500s BC, as it presents itself]*
+
+Which four empires the beasts stand for depends on that choice
 (Babylon, Media, Persia and Greece, or Babylon, Medo-Persia, Greece and Rome). *[debated]*
 
 Notice what both readings share. Either way, the chapter was given to people living under an empire

@@ -69,7 +69,7 @@ export const isKindPart = (p: StudyPart) => (KIND_PARTS as readonly string[]).in
 export const WHOLE_STEP_PARTS = ['prophecy'] as const satisfies readonly StudyPart[];
 export const isWholeStepPart = (p: StudyPart) => (WHOLE_STEP_PARTS as readonly string[]).includes(p);
 /** The kinds that walk the four steps one lesson at a time (Law, Story, Parable, Poetry, Letter). */
-export const STEPPED_KIND_PARTS = KIND_PARTS.filter((p) => !isWholeStepPart(p));
+export const STEPPED_KIND_PARTS = ['law', 'story', 'parable', 'poetry', 'letter'] as const satisfies readonly (typeof KIND_PARTS)[number][];
 
 type Meta = { title: string; question: string; step: string; doTime: string };
 /**

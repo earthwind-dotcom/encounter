@@ -59,8 +59,8 @@ refletir) com uma única profecia, de uma vez só.
 - **O público.** Com quem se fala: Israel no norte, Judá no sul, o rei, os sacerdotes, os ricos, as
   nações vizinhas? Dê nome a eles.
 - **A acusação.** Os profetas muitas vezes soam como um promotor num tribunal. Dão nome ao crime,
-  apresentam as provas e anunciam a sentença. *[strong majority: os especialistas discutem se os
-  profetas seguem uma forma fixa de "processo da aliança", mas a linguagem de tribunal é clara]*
+  apresentam as provas e anunciam a sentença. *[strong majority: a linguagem de tribunal é clara; o quanto
+  os profetas seguem uma forma fixa de "processo da aliança" é menos certo]*
 - **As provas.** Quase sempre são concretas: subornos, balanças desonestas, escravidão por dívida,
   sacrifícios oferecidos por gente que engana os próprios trabalhadores.
 - **Juízo e esperança.** Quase todos os livros proféticos têm as duas coisas. Uma advertência do que vai
@@ -98,8 +98,8 @@ Depois Deus fala na primeira pessoa, e as palavras endurecem:
 Festas, assembleias, holocaustos, ofertas de cereal, ofertas de paz, canções, harpas: cada parte do culto
 é recusada (5:21-23). Então a virada, numa só palavra, "mas":
 
-> Mas que o direito corra como um rio, e a justiça como um ribeiro que nunca seca. (5:24; tradução de
-> trabalho)
+> Mas que o direito corra como um rio, e a justiça como um ribeiro que nunca seca.
+> (5:24; tradução de trabalho)
 
 **As repetições.** "O dia do SENHOR" três vezes (5:18, 20). "Trevas, e não luz" duas vezes. Três recusas
 seguidas: "não as aceitarei", "nem olharei", "não ouvirei" (5:22-23). A passagem empilha recusas e
