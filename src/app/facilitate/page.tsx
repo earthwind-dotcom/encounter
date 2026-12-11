@@ -7,7 +7,7 @@ import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { BookHeart, Footprints, Inbox, Route, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
+import { BarChart3, BookHeart, Footprints, Inbox, Route, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
 
@@ -25,6 +25,8 @@ const COPY = {
   course: { en: 'Course', es: 'Curso', pt: 'Curso' },
   groups: { en: 'Groups →', es: 'Grupos →', pt: 'Grupos →' },
   guide: { en: 'Guide', es: 'Guía', pt: 'Guia' },
+  measuresKicker: { en: 'Admin', es: 'Admin', pt: 'Admin' },
+  measures: { en: 'Honest measures →', es: 'Medidas honestas →', pt: 'Medidas honestas →' },
   kit: { en: 'The group night kit →', es: 'Kit para la noche de grupo →', pt: 'Kit da noite de grupo →' },
   gospel: { en: 'The Gospel, Plainly →', es: 'El evangelio, en claro →', pt: 'O evangelho, com clareza →' },
   noMessages: { en: 'No messages yet.', es: 'Todavía no hay mensajes.', pt: 'Ainda não há mensagens.' },
@@ -113,6 +115,12 @@ export default async function Facilitate() {
           <IconTile><Route size={19} /></IconTile>
           <span className="flex-1"><span className="kicker">{c('guide')}</span><span className="block font-medium">{pick(GROUP_VERSION, lang)} →</span></span>
         </Link>
+        {me.role === 'admin' && (
+          <Link href="/facilitate/measures" className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
+            <IconTile><BarChart3 size={19} /></IconTile>
+            <span className="flex-1"><span className="kicker">{c('measuresKicker')}</span><span className="block font-medium">{c('measures')}</span></span>
+          </Link>
+        )}
       </div>
 
       <ul className="mt-10 list-none space-y-4 p-0">

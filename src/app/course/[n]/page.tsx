@@ -18,6 +18,7 @@ import { promoteLeadLabels, withToc } from '@/lib/toc';
 import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, Lock, LogIn, MessageCircle, NotebookPen, PencilLine, Sprout, Users, Waves } from 'lucide-react';
 import { marginGlosses, marginLabels, STEP_WORD } from '@/lib/annotate';
 import { LessonReader } from '@/components/lms/lesson-reader';
+import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
 import { behindId, depthIds, readerEntries } from '@/lib/reader-entries';
 import { READER, readerLabels } from '@/lib/reader-copy';
 import { LessonMedia } from '@/components/lms/lesson-media';
@@ -267,6 +268,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             : undefined
         }
       >
+        <MeasureOnce event="session_started" item={key} />
         <div className="space-y-6">
           {headBlock}
           {askBlock}
@@ -334,6 +336,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 ),
               )}
               <ReviewLedger reviews={s.reviews} lang={lang} textLang={textLang} className="mt-12" />
+              <ReadToEnd item={key} />
             </div>
           </div>
 

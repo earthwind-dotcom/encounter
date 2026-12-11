@@ -12,6 +12,7 @@ import { ArrowRight, BookMarked, MessageCircle, Scale, Zap } from 'lucide-react'
 import { EvidenceBar, IconTile, PageHeader } from '@/components/ui';
 import { ReadingProgress } from '@/components/reading';
 import { ReviewLedger } from '@/components/review-ledger';
+import { ReadToEnd } from '@/components/measure-beacon';
 import { marginLabels } from '@/lib/annotate';
 import { LearnerTools } from '@/components/learner-tools';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
@@ -109,6 +110,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           )}
 
           <ReviewLedger reviews={q.reviews} lang={lang} textLang={q.lang} className="mt-10" />
+          <ReadToEnd item={`question:${slug}`} />
 
           <QuestionSessions sessions={q.sessions.map((n) => getSession(n, lang)).filter((x) => x !== null)} lang={lang} signedIn={tools.signedIn} />
 

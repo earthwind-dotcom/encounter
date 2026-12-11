@@ -138,3 +138,20 @@ export function stepWindow(steps: { id: string; text: string }[], at: { id: stri
 export function currentIn(target: { mode: string; track?: string; n?: number }, track: 'course' | 'study'): number | null {
   return (target.mode === 'resume' || target.mode === 'next') && target.track === track && typeof target.n === 'number' ? target.n : null;
 }
+
+/**
+ * The private in-app nudge on the member home (decision P8, F111): "You read Session 3 last week;
+ * this week's practice is ...". Only inside the app, never by email or notification, and only
+ * when the person has been away a couple of days, so it reads as a welcome back, not a nag.
+ * `key` is what the dismiss button remembers in the browser: a new finished session brings it back.
+ */
+export type NudgeWhen = 'days' | 'lastWeek' | 'while';
+export interface HomeNudge { key: string; lastN: number; days: number; when: NudgeWhen; nextN: number | null }
+
+export function homeNudge(last: { n: number; day: string } | null, nextN: number | null, today: string, maxDays = 45): HomeNudge | null {
+  if (!last || !/^\d{4}-\d{2}-\d{2}/.test(last.day)) return null;
+  const days = daysBetween(last.day.slice(0, 10), today);
+  if (days < 2 || days > maxDays) return null;
+  const when: NudgeWhen = days < 7 ? 'days' : days < 14 ? 'lastWeek' : 'while';
+  return { key: `${last.n}:${last.day.slice(0, 10)}`, lastN: last.n, days, when, nextN };
+}
