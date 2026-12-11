@@ -200,9 +200,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
             {s.status === 'outline' && <span className="pill">{pick({ en: 'Outline', es: 'Esquema', pt: 'Esboço' }, lang)}</span>}
           </p>
+          <Byline reviews={s.reviews} lang={lang} className="mt-3" />
         </div>
       </div>
-      <Byline reviews={s.reviews} lang={lang} className="mt-4" />
       {!s.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
       {s.stale && <StaleNote lang={lang} className="article mt-4" />}
     </header>

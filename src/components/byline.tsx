@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { pick, type Lang } from '@/lib/i18n';
 import { AUTHOR } from '@/components/author-note';
@@ -12,6 +12,9 @@ export const BYLINE_COPY = {
   method: { en: 'How we label confidence', es: 'Cómo indicamos la certeza', pt: 'Como indicamos a certeza' },
 } satisfies Record<string, L10n>;
 
+/** The 28px portrait as a plain <img>, sized by the image optimizer (getImageProps runs on the server). */
+const avatar = () => getImageProps({ src: AUTHOR.photo, alt: '', width: 28, height: 28 }).props;
+
 /**
  * Who wrote the page and who has checked it, under the title (F201, F197): the author's name,
  * linked to who he is; the newest entry of the review ledger, or plainly that no scholar has
@@ -22,17 +25,17 @@ export function Byline({ reviews, lang, className = '' }: { reviews: Review[]; l
   const latest = reviews[0];
   const person = latest && getRegister().people.find((p) => p.id === latest.who);
   return (
-    <p className={`byline sans m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small leading-snug text-[var(--ink-soft)] ${className}`} data-reviewed={latest ? 'yes' : 'no'}>
+    <p className={`byline sans m-0 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small sm:gap-x-2.5 leading-snug text-[var(--ink-soft)] ${className}`} data-reviewed={latest ? 'yes' : 'no'}>
       <span className="inline-flex items-center gap-2">
-        <span className="relative block h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1 ring-[var(--rule-strong)]">
-          <Image src={AUTHOR.photo} alt="" fill sizes="28px" className="object-cover" style={{ objectPosition: '50% 28%' }} />
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+        <img {...avatar()} className="block h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-[var(--rule-strong)]" style={{ objectPosition: '50% 28%' }} />
         <span>
           {pick(BYLINE_COPY.by, lang)}{' '}
           <Link href="/about/what" rel="author" className="font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">{AUTHOR.name}</Link>
         </span>
       </span>
-      <span aria-hidden="true" className="text-[var(--rule-strong)]">·</span>
+      {/* On a phone the items wrap: the dots only separate them on one line. */}
+      <span aria-hidden="true" className="hidden text-[var(--rule-strong)] sm:inline">·</span>
       {latest ? (
         <span>
           {pick(BYLINE_COPY.reviewed, lang)} {person?.name ?? latest.who}, <time dateTime={latest.date}>{reviewMonth(latest.date, lang)}</time>
@@ -40,7 +43,7 @@ export function Byline({ reviews, lang, className = '' }: { reviews: Review[]; l
       ) : (
         <Link href="/about/reviewers" className="text-inherit hover:text-[var(--accent-ink)]">{pick(BYLINE_COPY.none, lang)}</Link>
       )}
-      <span aria-hidden="true" className="text-[var(--rule-strong)]">·</span>
+      <span aria-hidden="true" className="hidden text-[var(--rule-strong)] sm:inline">·</span>
       <Link href="/about/method" className="text-[var(--accent-ink)] hover:text-[var(--ink)]">{pick(BYLINE_COPY.method, lang)}</Link>
     </p>
   );

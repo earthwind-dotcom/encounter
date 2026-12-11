@@ -128,9 +128,9 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> {l.step}</span>
             {done.has(key) && <span className="pill pill-ok">{pick(C.completed, lang)}</span>}
           </p>
+          <Byline reviews={l.reviews} lang={lang} className="mt-3" />
         </div>
       </div>
-      <Byline reviews={l.reviews} lang={lang} className="mt-4" />
       {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
       {l.stale && <StaleNote lang={lang} className="article mt-4" />}
     </header>
