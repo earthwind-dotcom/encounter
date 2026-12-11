@@ -20,11 +20,14 @@ export function PhotoFrame({
   position = '50% 50%',
   inLink = false,
   lang,
+  quality,
   children,
 }: {
   photo?: Photo;
   className?: string;
   priority?: boolean;
+  /** 60 for a short banner strip under a shade, where 75 costs bytes nobody sees (next.config.ts qualities). */
+  quality?: 60 | 75;
   sizes?: string;
   /** object-position, to keep the subject in a tight crop. */
   position?: string;
@@ -37,7 +40,7 @@ export function PhotoFrame({
   return (
     <figure className={`photo-frame relative m-0 overflow-hidden ${className}`}>
       {photo ? (
-        <Image src={photo.src} alt={photo.alt} fill {...lcp(priority)} sizes={sizes} className="photo-img object-cover" style={{ objectPosition: position }} />
+        <Image src={photo.src} alt={photo.alt} fill {...lcp(priority)} quality={quality} sizes={sizes} className="photo-img object-cover" style={{ objectPosition: position }} />
       ) : (
         <div aria-hidden="true" className="photo-fallback absolute inset-0" />
       )}

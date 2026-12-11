@@ -132,7 +132,7 @@ export default async function QuestionsPage() {
       <JsonLd data={ld} />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-start lg:gap-12">
         <PageHeader kicker={t('navQuestions', lang)} title={pick({ en: 'Ask the hard ones.', es: 'Pregunta lo difícil.', pt: 'Pergunte o difícil.' }, lang)} dek={pick(intro, lang)} />
-        <PhotoFrame photo={PHOTOS.questionsPage} priority className="rise rise-2 h-[180px] !rounded-surface sm:h-[240px] lg:mt-16 lg:h-[300px]" sizes="(min-width: 1024px) 520px, 100vw">
+        <PhotoFrame photo={PHOTOS.questionsPage} priority quality={60} className="rise rise-2 h-[180px] !rounded-surface sm:h-[240px] lg:mt-16 lg:h-[300px]" sizes="(min-width: 1024px) 520px, 100vw">
           <span aria-hidden="true" className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgb(0_0_0/.62),rgb(0_0_0/.2)_60%,transparent)]" />
           <p className="absolute bottom-5 left-6 right-6 z-[2] m-0 max-w-[30ch] text-balance text-title italic leading-snug text-white [text-shadow:0_2px_14px_rgb(0_0_0/.5)]">
             {pick({ en: 'Doubt was never a disqualifier. Bring all of it.', es: 'La duda nunca descalificó a nadie. Trae todo.', pt: 'A dúvida nunca desqualificou ninguém. Traga tudo.' }, lang)}

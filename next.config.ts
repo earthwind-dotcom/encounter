@@ -32,8 +32,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   // AVIF first (about 20 to 30 percent smaller than WebP for these photos), WebP for browsers
-  // without it; optimized photos stay cached for 30 days instead of 4 hours (F204).
-  images: { formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2592000 },
+  // without it; optimized photos stay cached for 30 days instead of 4 hours (F204). Quality 60 is
+  // for the short banner strips (the /questions and course-path photos), 75 for everything else.
+  images: { formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2592000, qualities: [60, 75] },
   serverExternalPackages: ['@electric-sql/pglite'],
   poweredByHeader: false,
   devIndicators: { position: 'bottom-right' },

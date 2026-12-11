@@ -49,6 +49,7 @@ describe('images', () => {
   it('serves AVIF, then WebP, cached for 30 days', () => {
     expect(config.images?.formats).toEqual(['image/avif', 'image/webp']);
     expect(config.images?.minimumCacheTTL).toBe(2592000);
+    expect(config.images?.qualities).toEqual([60, 75]);
   });
 
   it('the first photo on home and /questions is preloaded at high priority', () => {
