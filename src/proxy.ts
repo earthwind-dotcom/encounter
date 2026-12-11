@@ -44,7 +44,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
   const { lang, path, prefixed } = splitLang(pathname);
-  if (prefixed && !isLocalizable(path) && !path.endsWith('/opengraph-image') && isGet) {
+  if (prefixed && !isLocalizable(path) && isGet) {
     const url = request.nextUrl.clone();
     url.pathname = path;
     return NextResponse.redirect(url, 308);
@@ -67,7 +67,7 @@ export async function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.delete(LANG_HEADER);
   if (prefixed) headers.set(LANG_HEADER, lang);
-  else if (isLocalizable(path) || path.endsWith('/opengraph-image')) headers.set(LANG_HEADER, 'en');
+  else if (isLocalizable(path)) headers.set(LANG_HEADER, 'en');
 
   if (isDocument) {
     let kind = null;

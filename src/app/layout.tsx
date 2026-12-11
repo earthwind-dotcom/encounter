@@ -8,7 +8,7 @@ import { getLang } from '@/lib/lang';
 import { HTML_LANG, t } from '@/lib/i18n';
 import { getCurrentUser } from '@/lib/session';
 import { siteUrl } from '@/lib/site';
-import { HOME_TITLE, OG_LOCALE, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo';
+import { HOME_TITLE, OG_LOCALE, SITE_DESCRIPTION, SITE_NAME, shareImage } from '@/lib/seo';
 import { DraftJanitor } from '@/components/draft-janitor';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
@@ -28,12 +28,14 @@ const FONT_PRELOADS = ['/fonts/newsreader-latin.woff2', '/fonts/geist-latin.woff
  */
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
+  // The home card in the reader's language, for pages that don't call seo() (which sets its own).
+  const image = shareImage(lang, '/', HOME_TITLE[lang]);
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: HOME_TITLE[lang], template: '%s · Encounter' },
     description: SITE_DESCRIPTION[lang],
-    openGraph: { siteName: SITE_NAME, type: 'website', locale: OG_LOCALE[lang] },
-    twitter: { card: 'summary_large_image' },
+    openGraph: { siteName: SITE_NAME, type: 'website', locale: OG_LOCALE[lang], images: [image] },
+    twitter: { card: 'summary_large_image', images: [image] },
     // Added to a home screen, it opens full-screen under its own name (manifest.ts).
     appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'default' },
   };

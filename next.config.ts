@@ -53,11 +53,9 @@ const nextConfig: NextConfig = {
       { source: '/:path*', headers: securityHeaders },
       // Self-hosted fonts (src/app/fonts.css): a file is never changed in place, so cache it for a year.
       { source: '/fonts/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
-      // Share cards (src/lib/og.tsx): the URL carries a content hash, and unfurlers refetch often (F199).
-      ...['/opengraph-image', '/:section/:slug/opengraph-image'].map((source) => ({
-        source,
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
-      })),
+      // Share cards (/og/<lang>/<card>, src/lib/og.tsx): unfurlers refetch often (F199); a day, then
+      // a week of stale-while-revalidate, so a retitled page's card catches up within a day.
+      { source: '/og/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
     ];
   },
 };

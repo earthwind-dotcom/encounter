@@ -2,6 +2,7 @@ import 'server-only';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
+import type { Lang } from './i18n';
 
 /**
  * The share card: what a link to Encounter looks like in iMessage, WhatsApp, Instagram DMs,
@@ -11,7 +12,7 @@ import { ImageResponse } from 'next/og';
  *
  * Fonts and the photo are vendored in /assets/og (Newsreader and Geist are OFL; WOFF because
  * the renderer can't read WOFF2) so a build never depends on a font CDN being up.
- * Cards are rendered once at build time and cached.
+ * Cards are rendered once at build time and cached, one per page and language (src/lib/og-cards.ts).
  *
  * The renderer draws a PNG, about 820 KB for a photo card: over WhatsApp's preview limit (about
  * 300 KB), so the thumbnail was often dropped. Each card is re-encoded as a JPEG (F199), around a
@@ -21,7 +22,7 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_TYPE = 'image/jpeg';
 /** JPEG quality for the cards: high enough that the headline edges stay clean. */
 export const OG_QUALITY = 85;
-/** Unfurlers refetch cards often; the URL carries a content hash, so a day is safe (next.config.ts sets the same). */
+/** Unfurlers refetch cards often: a day, then a week stale-while-revalidate (next.config.ts sets the same for /og). */
 export const OG_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
 
 const ASSETS = path.join(process.cwd(), 'assets/og');
@@ -44,7 +45,19 @@ export interface CardText {
   title: string;
   /** One line under the headline. Trimmed to fit. */
   line?: string;
+  /** The card's language: the photo credit and the address follow it. Default English. */
+  lang?: Lang;
 }
+
+/** The photo credit printed on every card (CC BY 2.0 asks for it), in the card's language. */
+export const CARD_CREDIT: Record<Lang, string> = {
+  en: 'Sea of Galilee at dawn · Photo: Grant Barclay, CC BY 2.0',
+  es: 'Mar de Galilea al amanecer · Foto: Grant Barclay, CC BY 2.0',
+  pt: 'Mar da Galileia ao amanhecer · Foto: Grant Barclay, CC BY 2.0',
+};
+
+/** The address in the pill: the language's edition, so a Spanish card says where it leads. */
+export const cardAddress = (lang: Lang = 'en') => `encounter.understaffed.tech${lang === 'en' ? '' : `/${lang}`}`;
 
 /** Headline size steps down as the title gets longer, so a long question still fits in three lines. */
 function titleSize(t: string) {
@@ -90,7 +103,7 @@ export async function shareCard(text: CardText): Promise<Response> {
 }
 
 /** The card as the renderer draws it (PNG). */
-export async function renderCard({ kicker, title: rawTitle, line: rawLine }: CardText) {
+export async function renderCard({ kicker, title: rawTitle, line: rawLine, lang = 'en' }: CardText) {
   const title = curly(rawTitle);
   const line = rawLine ? curly(rawLine) : undefined;
   const [photo, serif, serifItalic, sans, sansBold] = await Promise.all([
@@ -164,10 +177,10 @@ export async function renderCard({ kicker, title: rawTitle, line: rawLine }: Car
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 21, fontWeight: 500, color: CREAM }}>
               <div style={{ display: 'flex', padding: '9px 18px', borderRadius: 999, border: '1.5px solid rgba(251, 244, 234, 0.38)', background: 'rgba(251, 244, 234, 0.1)' }}>
-                encounter.understaffed.tech
+                {cardAddress(lang)}
               </div>
             </div>
-            <div style={{ fontSize: 13, color: 'rgba(251, 244, 234, 0.62)', letterSpacing: 0.2 }}>Sea of Galilee at dawn · Photo: Grant Barclay, CC BY 2.0</div>
+            <div style={{ fontSize: 13, color: 'rgba(251, 244, 234, 0.62)', letterSpacing: 0.2 }}>{CARD_CREDIT[lang]}</div>
           </div>
         </div>
       </div>

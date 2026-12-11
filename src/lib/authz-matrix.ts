@@ -132,6 +132,7 @@ export const ROUTE_MATRIX = {
   'GET /api/words': PUBLIC,
   'GET /auth/google': PUBLIC,
   'GET /auth/google/callback': PUBLIC,
+  'GET /og/[lang]/[...card]': PUBLIC,
   // a preview for visitors, in full for members (src/lib/access.ts)
   '/course/[n]': PREVIEW,
   '/study/[n]': PREVIEW,

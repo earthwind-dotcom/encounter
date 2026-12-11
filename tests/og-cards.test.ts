@@ -1,16 +1,28 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { OG_CACHE, OG_SIZE, OG_TYPE, renderCard, shareCard } from '@/lib/og';
-import { getQuestions } from '@/lib/content';
+import { OG_CACHE, OG_SIZE, OG_TYPE, renderCard, shareCard, type CardText } from '@/lib/og';
+import { cardParams, cardText } from '@/lib/og-cards';
+import { LANGS } from '@/lib/i18n';
 
 // F199: share cards were ~820 KB PNGs, over WhatsApp's ~300 KB preview limit. They are JPEGs now.
+// F229: one card per page and language, at /og/<lang>/<card>.
 const LIMIT = 150 * 1024;
 
-const longest = getQuestions('en').reduce((a, b) => ((b.title + b.short).length > (a.title + a.short).length ? b : a));
-const CARDS = {
-  home: { kicker: 'An honest path to meeting Jesus', title: 'You probably think you know who *Jesus* is.', line: 'Real scholarship, in plain words. Your hardest questions welcome.' },
-  question: { kicker: 'A hard question, answered straight', title: longest.title, line: longest.short },
+/** The longest card of each language: the worst case for size (most text, most edges). */
+const longest = (lang: (typeof LANGS)[number]) =>
+  cardParams()
+    .filter((p) => p.lang === lang)
+    .map((p) => cardText(lang, p.card)!)
+    .reduce((a, b) => ((b.title + (b.line ?? '')).length > (a.title + (a.line ?? '')).length ? b : a));
+
+const CARDS: Record<string, CardText> = {
+  home: { ...cardText('en', ['home'])!, lang: 'en' },
+  'home es': { ...cardText('es', ['home'])!, lang: 'es' },
+  'home pt': { ...cardText('pt', ['home'])!, lang: 'pt' },
+  'longest en': { ...longest('en'), lang: 'en' },
+  'longest es': { ...longest('es'), lang: 'es' },
+  'longest pt': { ...longest('pt'), lang: 'pt' },
 };
 
 describe('share cards', () => {
@@ -31,17 +43,11 @@ describe('share cards', () => {
     });
   }
 
-  it('every opengraph-image route declares the JPEG type and uses shareCard', () => {
+  it('no opengraph-image file is left: it cannot see the /es or /pt address, so it would always be English', () => {
     const APP = path.resolve(__dirname, '../src/app');
     const files = (dir: string): string[] =>
-      readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? files(path.join(dir, d.name)) : d.name === 'opengraph-image.tsx' ? [path.join(dir, d.name)] : []));
-    const routes = files(APP);
-    expect(routes.length).toBeGreaterThanOrEqual(5);
+      readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? files(path.join(dir, d.name)) : /^(opengraph|twitter)-image\./.test(d.name) ? [path.join(dir, d.name)] : []));
+    expect(files(APP)).toEqual([]);
     expect(OG_TYPE).toBe('image/jpeg');
-    for (const f of routes) {
-      const src = readFileSync(f, 'utf8');
-      expect(src, f).toMatch(/contentType = OG_TYPE/);
-      expect(src, f).toMatch(/shareCard\(/);
-    }
   });
 });
