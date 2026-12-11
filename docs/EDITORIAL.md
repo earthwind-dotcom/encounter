@@ -69,7 +69,9 @@ reviews:
 `role` one of the register's roles that person holds: `scholar`, `sources`, `pastoral`, `language`.
 A page with no entry says "Not yet reviewed by a scholar". Only a named person's review goes in the
 ledger: tests and AI critique (such as the 2026-12-09 critic panel) are not reviews. The old
-`reviewed: true` flag is retired. **As of 2026-12-11 nobody is named and no page is reviewed.**
+`reviewed: true` flag is retired. **Nobody is named yet, so no page is reviewed** (true on
+2026-12-11). The content desk at `/facilitate/content` (admins) shows the current state of every
+page, so this line doesn't have to.
 Naming a reviewer, and whether names are public, is Irwin's call.
 
 ## Pastoral guardrails

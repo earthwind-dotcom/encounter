@@ -29,6 +29,11 @@ No database to install: locally the app uses PGlite, an embedded Postgres, store
   problem names the file, the line and the field.
 - **Content changes are PRs too.** A second person reads every new Hard Question or session
   before it's marked reviewed.
+- **The content desk.** Admins see every content item at `/facilitate/content`: Spanish and
+  Portuguese present, behind or missing, the review ledger, word counts and open suggestions from
+  readers ("Suggest an edit" on each page, reviewed at `/facilitate/suggestions`). Filter it to
+  what needs you. The PR template carries the content checklist; the issue templates
+  "Content correction" and "Translation review" are for people who work in GitHub.
 - **Two people, two agents.** If you and someone else are both working, pull `main` before you
   start, work on your own branch, and rebase before opening the PR. Avoid both editing the same
   content file at once; say in the PR description which files you're taking.
@@ -39,7 +44,7 @@ No database to install: locally the app uses PGlite, an embedded Postgres, store
 content/            everything published (Markdown + JSON)
   questions/        Hard Questions; <slug>.es.md for Spanish
   course/           the 13 sessions; participant and facilitator parts
-  study/            Reading the Bible Well: 14 lessons, notebook fields in frontmatter
+  study/            Reading the Bible Well: 36 lessons, notebook fields in frontmatter
   library/          the imported Marginalia articles, one HTML file each (<section>/<slug>.html)
 src/app/            routes (Next.js 16 App Router)
 src/lib/            db, auth, content loading, i18n
@@ -62,7 +67,8 @@ This is Next.js 16, which differs from older versions: `params` and `cookies()` 
 2. Follow `docs/EDITORIAL.md`: plain voice, no em dashes, five labels only, real sources only,
    end with `## Where this leaves you`.
 3. `npm test` checks labels, em dashes, the open-door ending, and that every link resolves.
-4. Leave `reviewed` unset. The reviewer sets `reviewed: true`.
+4. Leave the `reviews:` ledger empty. A named reviewer adds their own entry (see `docs/EDITORIAL.md`,
+   "The review ledger").
 
 ## Translations
 

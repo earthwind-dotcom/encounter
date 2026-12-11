@@ -286,7 +286,11 @@ counted, and `tests/measures.test.ts` fails if they ever are. Admins read it at 
 - **Next.js 16 + Postgres on Railway**: same stack as the other projects, one deploy, auto-deploy
   from `main`. PGlite (embedded Postgres) locally so no one needs a database installed.
 - **Content in the repo as Markdown and JSON**, not a CMS, for now. Editors are few and
-  technical; git gives review and history. Revisit when non-technical writers join.
+  technical; git gives review and history. *Revisited 2026-12-11 (F243):* people without GitHub
+  take part in the app instead: "Suggest an edit" on every content page (stored in Postgres,
+  reviewed at `/facilitate/suggestions`) and the admin content desk at `/facilitate/content`
+  (translations present, behind or missing; review ledger; open suggestions). The text itself still
+  changes only in a pull request.
 - **No auth vendor.** scrypt passwords, hashed session tokens, rate-limited sign-in.
   *Added 2026-11-29 (Irwin):* Sign in with Google, as plain OpenID Connect (code flow + PKCE) in
   `src/lib/google.ts`, no library or hosted service. Google only for now; Apple and Facebook were
