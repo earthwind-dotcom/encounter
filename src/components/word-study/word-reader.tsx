@@ -10,7 +10,7 @@ import { formatGloss, origAttrs } from '@/lib/word-segments';
 import '@/app/orig-fonts.css';
 import { BOOK_CODES, BOOK_NAMES, bookName } from '@/lib/bible-books';
 import { onTabListKey } from '@/lib/tab-keys';
-import { isLang, CONFIDENCE, type Lang } from '@/lib/i18n';
+import { isLang, CONF_PREFIX, CONFIDENCE, type Lang } from '@/lib/i18n';
 import { AORIST_TIP, describeParsing } from '@/lib/parsing-labels';
 import { NOTE_KIND_HINT, NOTE_KINDS, type LexiconNote } from '@/lib/lexicon-note-copy';
 import { BookChart } from './book-chart';
@@ -554,7 +554,7 @@ function WordBody({
               {grammar.plain}
             </p>
             <details className="group mt-1">
-              <summary className="sans inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-micro font-medium text-[var(--accent-ink)]">
+              <summary className="sans inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-micro font-medium text-[var(--accent-ink)]">
                 <ChevronDown size={13} aria-hidden="true" className="transition-transform group-open:rotate-180 motion-reduce:transition-none" /> {labels.grammar}
               </summary>
               <p className="sans m-0 text-micro leading-relaxed text-[var(--ink-soft)]">{grammar.technical}</p>
@@ -627,7 +627,7 @@ function WordBody({
             <aside className="ws-caution" aria-label={`${labels.watchOut}: ${NOTE_KINDS[data.note.kind][lang]}`}>
               <p className="kicker m-0 flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span>{labels.watchOut} · {NOTE_KINDS[data.note.kind][lang]}</span>
-                <span className="conf" data-conf={data.note.label}>{CONFIDENCE[data.note.label][lang]}</span>
+                <span className="conf" data-conf={data.note.label}><span className="sr-only">{CONF_PREFIX[lang]}</span>{CONFIDENCE[data.note.label][lang]}<span className="sr-only">. </span></span>
               </p>
               <p className="sans m-0 mt-1 text-micro leading-relaxed text-[var(--ink-soft)]">{NOTE_KIND_HINT[data.note.kind][lang]}</p>
               <p className="m-0 mt-2 text-ui leading-snug">{data.note.text[lang]}</p>

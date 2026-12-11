@@ -27,6 +27,7 @@ notebook:
     label: "Lo que te pide a ti"
     hint: "¿Qué se parece a la bestia en tu mundo, y qué parece humano? ¿Qué sería vivir como si la sala del trono fuera real?"
     kind: long
+source_hash: b35e4b14267a
 ---
 
 ## La idea

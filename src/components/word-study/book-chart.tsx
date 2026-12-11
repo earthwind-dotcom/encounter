@@ -71,7 +71,7 @@ export function BookChart({ rows, lang, here, labels, className = '' }: { rows: 
       {table(top, labels.summary, false)}
       {rows.length > top.length && (
         <details className="group mt-2">
-          <summary className="sans flex min-h-10 cursor-pointer list-none items-center gap-2 text-small font-medium text-[var(--accent-ink)]">
+          <summary className="sans flex min-h-11 cursor-pointer list-none items-center gap-2 text-small font-medium text-[var(--accent-ink)]">
             <ChevronDown size={15} aria-hidden="true" className="transition-transform group-open:rotate-180 motion-reduce:transition-none" /> {labels.all.replace('{n}', String(rows.length))}
           </summary>
           <div className="mt-2">{table(rows, labels.all.replace('{n}', String(rows.length)), true)}</div>

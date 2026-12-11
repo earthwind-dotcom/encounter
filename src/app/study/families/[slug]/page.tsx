@@ -133,7 +133,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
                       <span className="block text-ui leading-relaxed">
                         {runs(v.text, v.marks).map((r, k) => (r.on ? <mark key={k} className="family-mark">{r.s}</mark> : <span key={k}>{r.s}</span>))}
                       </span>
-                      <Link href={v.studyHref} className="sans mt-1.5 inline-flex items-center gap-1.5 text-small text-[var(--accent-ink)]">
+                      <Link href={v.studyHref} className="sans mt-1 inline-flex min-h-11 items-center gap-1.5 text-small text-[var(--accent-ink)]">
                         {pick(F.open, lang)} <ArrowRight size={13} aria-hidden="true" />
                         {!canOpen(v.studyHref, !!user) && <> <FreeAccountTag lang={lang} /></>}
                       </Link>

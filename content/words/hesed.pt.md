@@ -33,6 +33,7 @@ sources:
     note: "o estudo clássico de hesed como a conduta que uma relação pede."
   - "Dados das palavras: alinhamento da Berean Standard Bible e léxicos do STEPBible (CC BY 4.0), como no estudo de palavras deste site."
 
+source_hash: b7f4fea4db83
 ---
 
 ## A família
