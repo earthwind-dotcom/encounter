@@ -62,7 +62,7 @@ describe('word-study data', () => {
         }
     });
     expect(words).toBeGreaterThan(400_000);
-  });
+  }, 120_000); // scans every word in the Bible: slow when CI or parallel builds load the machine
 });
 
 describe('word-study lookups', () => {
