@@ -21,7 +21,8 @@
     "check:finish": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-finish.mts",
     "e2e:home": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-learner-home.mts",
     "e2e:path": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-course-path.mts",
-    "check:shell": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-shell.mts"
+    "check:shell": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-shell.mts",
+    "check:join": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-join.mts"
   },
   "engines": {
     "node": "22.x"
@@ -46,6 +47,7 @@
     "axe-core": "^4.13.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.2.12",
+    "jsqr": "^1.4.0",
     "playwright": "1.63.0",
     "railway": "3.16.0",
     "tailwindcss": "^4.3.3",

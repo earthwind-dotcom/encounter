@@ -217,7 +217,7 @@ describe('library import', () => {
     for (const s of Object.values(lib)) {
       for (const a of s.articles) {
         expect(a.html, a.id).not.toMatch(/href="#[a-z]+\//);
-        for (const m of a.html.matchAll(/href="(\/[^"#]*)"/g)) expect(routes.has(m[1]), `${a.id} -> ${m[1]}`).toBe(true);
+        for (const m of a.html.matchAll(/href="(\/[^"#]*)"/g)) expect(routes.has(m[1].split('?')[0]), `${a.id} -> ${m[1]}`).toBe(true);
       }
     }
   });

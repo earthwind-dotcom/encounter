@@ -95,6 +95,10 @@ export function unlockCopy(next: string | null, lang: Lang, title?: string): { h
   }
   const gate = gateFor(next);
   if (!gate) {
+    // From a group's join link (/join/CODE): the account comes first, then one tap to join.
+    if (/^\/join\/[^/]+$/.test(path)) {
+      return { heading: pick({ en: 'Make your free account, then join your group', es: 'Crea tu cuenta gratis y luego únete a tu grupo', pt: 'Crie sua conta grátis e depois entre no seu grupo' }, lang), back: back(pick({ en: 'the invitation', es: 'la invitación', pt: 'o convite' }, lang)) };
+    }
     if (path === '/library' || path.startsWith('/library/')) {
       return { heading: pick({ en: 'The Library is free with an account', es: 'La biblioteca es gratis con una cuenta', pt: 'A biblioteca é grátis com uma conta' }, lang), back: back(pick({ en: 'the Library', es: 'la biblioteca', pt: 'a biblioteca' }, lang)) };
     }

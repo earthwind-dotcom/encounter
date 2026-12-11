@@ -9,19 +9,35 @@ import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { Archive, ArchiveRestore, CalendarDays, Check, Users } from 'lucide-react';
 import { IconTile, PageHeader } from '@/components/ui';
+import { QrCode } from '@/components/qr-code';
+import { CopyLink } from '@/components/copy-link';
+import { joinUrl } from '@/lib/join';
+import { siteUrl } from '@/lib/site';
+import Link from 'next/link';
+import { Printer } from 'lucide-react';
 
 const COPY = {
   groups: { en: 'Groups', es: 'Grupos', pt: 'Grupos' },
   intro: {
-    en: 'A group is a table working through the course together. Give people the code; they join from their own page. You’ll see which sessions each person has marked done, so you know who to check in with. You will never see their notes or where they are with following Jesus. That stays theirs.',
-    es: 'Un grupo es una mesa que hace el curso junta. Dale el código a la gente; se unen desde su propia página. Verás qué sesiones marcó como hechas cada persona, para saber con quién conviene hablar. Nunca verás sus notas ni dónde están en cuanto a seguir a Jesús. Eso es de ellos.',
-    pt: 'Um grupo é uma mesa que faz o curso junta. Passe o código para as pessoas; elas entram pela própria página. Você verá quais sessões cada pessoa marcou como feitas, para saber com quem conversar. Nunca verá as notas delas nem onde estão em relação a seguir Jesus. Isso é delas.',
+    en: 'A group is a table working through the course together. Share the join link, or put the table card with its QR code on the table; people can also type the code on their own page. You’ll see which sessions each person has marked done, so you know who to check in with. You will never see their notes or where they are with following Jesus. That stays theirs.',
+    es: 'Un grupo es una mesa que hace el curso junta. Comparte el enlace para unirse, o pon en la mesa la tarjeta con su código QR; también pueden escribir el código en su propia página. Verás qué sesiones marcó como hechas cada persona, para saber con quién conviene hablar. Nunca verás sus notas ni dónde están en cuanto a seguir a Jesús. Eso es de ellos.',
+    pt: 'Um grupo é uma mesa que faz o curso junta. Compartilhe o link para entrar, ou coloque na mesa o cartão com o código QR; as pessoas também podem digitar o código na própria página. Você verá quais sessões cada pessoa marcou como feitas, para saber com quem conversar. Nunca verá as notas delas nem onde estão em relação a seguir Jesus. Isso é delas.',
   },
   none: { en: 'No groups yet.', es: 'Todavía no hay grupos.', pt: 'Ainda não há grupos.' },
   code: { en: 'Code', es: 'Código', pt: 'Código' },
   starts: { en: 'starts', es: 'empieza', pt: 'começa' },
   ledBy: { en: 'led by', es: 'dirigido por', pt: 'conduzido por' },
-  empty: { en: 'Nobody has joined yet. Share the code at your first meal.', es: 'Nadie se ha unido todavía. Comparte el código en la primera comida.', pt: 'Ninguém entrou ainda. Compartilhe o código na primeira refeição.' },
+  empty: { en: 'Nobody has joined yet. Share the link or the table card at your first meal.', es: 'Nadie se ha unido todavía. Comparte el enlace o la tarjeta de mesa en la primera comida.', pt: 'Ninguém entrou ainda. Compartilhe o link ou o cartão de mesa na primeira refeição.' },
+  invite: { en: 'Join link', es: 'Enlace para unirse', pt: 'Link para entrar' },
+  inviteP: {
+    en: 'Scan it or tap it to join. It shows the group’s name, your first name, and what you can and can’t see. Nothing else.',
+    es: 'Se escanea o se toca para unirse. Muestra el nombre del grupo, tu nombre de pila y lo que puedes y no puedes ver. Nada más.',
+    pt: 'Basta escanear ou tocar para entrar. Mostra o nome do grupo, seu primeiro nome e o que você pode e não pode ver. Nada mais.',
+  },
+  copy: { en: 'Copy link', es: 'Copiar enlace', pt: 'Copiar link' },
+  copied: { en: 'Copied', es: 'Copiado', pt: 'Copiado' },
+  card: { en: 'Print table card', es: 'Imprimir tarjeta de mesa', pt: 'Imprimir cartão de mesa' },
+  qrLabel: { en: 'QR code for the join link', es: 'Código QR del enlace para unirse', pt: 'Código QR do link para entrar' },
   person: { en: 'Person', es: 'Persona', pt: 'Pessoa' },
   reopen: { en: 'Reopen group', es: 'Reabrir grupo', pt: 'Reabrir grupo' },
   archive: { en: 'Archive group', es: 'Archivar grupo', pt: 'Arquivar grupo' },
@@ -72,6 +88,20 @@ export default async function Groups() {
                 <span className="mono text-body font-medium tracking-[.25em] text-[var(--accent)]">{c.code}</span>
               </div>
             </div>
+            {!c.archived && (
+              <div className="well mt-5 grid items-center gap-4 p-4 sm:grid-cols-[auto_1fr] sm:gap-6">
+                <QrCode value={joinUrl(siteUrl(), c.code)} label={`${pick(COPY.qrLabel, lang)}: ${c.name}`} className="h-28 w-28 rounded-[10px] ring-1 ring-[var(--rule)]" />
+                <div className="min-w-0">
+                  <p className="kicker">{pick(COPY.invite, lang)}</p>
+                  <p className="mono mt-1.5 break-all text-small text-[var(--ink)]">{joinUrl(siteUrl(), c.code)}</p>
+                  <p className="sans mt-1.5 text-small leading-snug text-[var(--ink-soft)]">{pick(COPY.inviteP, lang)}</p>
+                  <p className="mt-3 flex flex-wrap gap-2">
+                    <CopyLink value={joinUrl(siteUrl(), c.code)} label={pick(COPY.copy, lang)} done={pick(COPY.copied, lang)} />
+                    <Link href={`/facilitate/groups/${c.id}/card`} className="btn btn-ghost btn-sm"><Printer size={14} aria-hidden="true" /> {pick(COPY.card, lang)}</Link>
+                  </p>
+                </div>
+              </div>
+            )}
             {members.length === 0 ? (
               <p className="well mt-5 p-4 text-ui text-[var(--ink-soft)]">{pick(COPY.empty, lang)}</p>
             ) : (

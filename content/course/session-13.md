@@ -127,7 +127,8 @@ Then close with thanks, and let people stay and talk.
   night ends. Ask, then listen. Don't argue. Don't count.
 - For a "yes": pray with them if they want, connect them to Stage 3, and make sure they have a
   person, not just a programme.
-- For a "not yet" or "no": thank them, mean it, and invite them to Stage 2 or the open Q&A night.
+- For a "not yet" or "no": thank them, mean it, and invite them to Stage 2, or to an open Q&A
+  night if your church runs one.
 - Never share anyone's answer with anyone else without their permission.
 
 **Sources.**

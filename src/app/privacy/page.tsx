@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { GROUP_PRIVACY } from '@/lib/join';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
@@ -44,11 +45,7 @@ const COPY = {
     pt: 'O Google nos informa seu nome, seu e-mail e um número que identifica sua conta do Google, para reconhecermos você da próxima vez. Não pedimos mais nada. Nunca vemos sua senha do Google, seus contatos, seus arquivos nem nada da sua conta do Google, e o Google não fica sabendo o que você lê aqui. Você pode desconectá-lo pela sua página.',
   },
   group: { en: 'If you join a group', es: 'Si te unes a un grupo', pt: 'Se você entrar em um grupo' },
-  groupP: {
-    en: 'The group’s facilitator can see your name and which course sessions you’ve marked done. Not your notes, and not your answer to where you are with following Jesus. You can leave a group at any time from your page.',
-    es: 'El facilitador del grupo puede ver tu nombre y qué sesiones del curso marcaste como hechas. No tus notas, ni tu respuesta sobre dónde estás en cuanto a seguir a Jesús. Puedes salir de un grupo cuando quieras desde tu página.',
-    pt: 'O facilitador do grupo pode ver seu nome e quais sessões do curso você marcou como feitas. Não suas notas, nem sua resposta sobre onde você está em relação a seguir Jesus. Você pode sair de um grupo quando quiser pela sua página.',
-  },
+  groupP: GROUP_PRIVACY,
   message: { en: 'If you send a message', es: 'Si envías un mensaje', pt: 'Se você enviar uma mensagem' },
   messageP: {
     en: 'We keep your name, how to reach you, and what you wrote, so someone can reply. Only the people who answer messages can see them.',

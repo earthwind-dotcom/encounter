@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ASK_ABOUT_GROUP } from '@/lib/join';
 import { notFound } from 'next/navigation';
 import { getLang } from '@/lib/lang';
 import { getSession, getSessions, questionsForSession, renderMarkdown, UNITS } from '@/lib/content';
@@ -367,7 +368,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-3">
                 {[
                   { href: '/study', icon: <NotebookPen size={18} />, title: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang), body: withCounts(pick({ en: '{Lessons} lessons on reading any passage for yourself, with a notebook that keeps your work.', es: '{Lessons} lecciones para leer cualquier pasaje por tu cuenta, con un cuaderno que guarda tu trabajo.', pt: '{Lessons} lições para ler qualquer passagem por conta própria, com um caderno que guarda seu trabalho.' }, lang), lang) },
-                  { href: '/talk', icon: <Users size={18} />, title: pick({ en: 'Do it with a group', es: 'Hazlo con un grupo', pt: 'Faça com um grupo' }, lang), body: pick({ en: 'Groups meet weekly, often over a meal. Ask us about one near you.', es: 'Los grupos se reúnen cada semana, muchas veces alrededor de una comida. Pregúntanos por uno cerca de ti.', pt: 'Os grupos se reúnem toda semana, muitas vezes ao redor de uma refeição. Pergunte-nos sobre um perto de você.' }, lang) },
+                  { href: ASK_ABOUT_GROUP, icon: <Users size={18} />, title: pick({ en: 'Do it with a group', es: 'Hazlo con un grupo', pt: 'Faça com um grupo' }, lang), body: pick({ en: 'Some churches run this course as a weekly group, often over a meal. Ask us whether there is one near you.', es: 'Algunas iglesias hacen este curso como un grupo semanal, muchas veces alrededor de una comida. Pregúntanos si hay uno cerca de ti.', pt: 'Algumas igrejas fazem este curso como um grupo semanal, muitas vezes ao redor de uma refeição. Pergunte-nos se há um perto de você.' }, lang) },
                   { href: '/talk', icon: <MessageCircle size={18} />, title: t('navTalk', lang), body: pick({ en: 'Questions, doubts, or a decision you want to say out loud. A real person reads every message.', es: 'Preguntas, dudas o una decisión que quieres decir en voz alta. Una persona real lee cada mensaje.', pt: 'Perguntas, dúvidas ou uma decisão que você quer dizer em voz alta. Uma pessoa real lê cada mensagem.' }, lang) },
                 ].map((x) => (
                   <li key={x.title}>
