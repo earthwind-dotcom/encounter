@@ -1,9 +1,10 @@
 import type { Db } from './db';
 import { isLang, type Lang } from './i18n';
+import { COURSE_IDS, COURSE_KEY, courseHref, courseKey, parseCourseKey, type CourseId } from './courses';
 
 /**
- * Where a member left off. Two slots per person: the last course session or study lesson they
- * opened (with the step they were reading), and the last Library article. The pages write it
+ * Where a member left off. Two slots per person: the last lesson of any registered course
+ * (src/lib/courses.ts) they opened (with the step they were reading), and the last Library article. The pages write it
  * (on render, and as the lit step changes); the member home reads it for "Pick up where you left off".
  * Private to the person; no facilitator or group ever sees it.
  */
@@ -23,7 +24,6 @@ export interface LastVisit {
   updatedAt: string;
 }
 
-const LESSON_KEY = /^(course|study):([1-9]\d{0,2})$/;
 const LIBRARY_KEY = /^library:[a-z0-9-]{1,40}\/[a-z0-9-]{1,120}$/;
 const STEP_ID = /^[a-z0-9][a-z0-9-]{0,80}$/;
 export const MAX_STEP_LABEL = 120;
@@ -31,7 +31,7 @@ export const MAX_STEP_LABEL = 120;
 /** Which slot an item key belongs in, or null when it isn't something we keep a place for. */
 export function kindOf(itemKey: unknown): VisitKind | null {
   if (typeof itemKey !== 'string') return null;
-  if (LESSON_KEY.test(itemKey)) return 'lesson';
+  if (COURSE_KEY.test(itemKey)) return 'lesson';
   if (LIBRARY_KEY.test(itemKey)) return 'library';
   return null;
 }
@@ -102,10 +102,11 @@ export async function lastVisits(db: Db, userId: number): Promise<Partial<Record
   return out;
 }
 
-export type Track = 'course' | 'study';
+/** A course in the registry: 'course' or 'study' today. */
+export type Track = CourseId;
 export const itemHref = (itemKey: string) => {
-  const m = itemKey.match(LESSON_KEY);
-  if (m) return `/${m[1]}/${m[2]}`;
+  const k = parseCourseKey(itemKey);
+  if (k) return courseHref(k.course, k.n);
   return itemKey.startsWith('library:') ? `/${itemKey.replace(':', '/')}` : '/';
 };
 
@@ -132,36 +133,39 @@ export const trackOrder = (items: TrackItems): readonly number[] =>
   typeof items === 'number' ? Array.from({ length: items }, (_, i) => i + 1) : items;
 
 export function pickUp(last: LastVisit | undefined, done: Set<string>, totals: Record<Track, TrackItems>): PickUp {
-  const items = { course: trackOrder(totals.course), study: trackOrder(totals.study) };
+  const items = Object.fromEntries(COURSE_IDS.map((c) => [c, trackOrder(totals[c])])) as Record<Track, readonly number[]>;
   // The first item not done, walking on from `after` (an item number) in course order, then wrapping round.
   const firstOpen = (track: Track, after?: number) => {
     const list = items[track];
     const from = after === undefined ? 0 : list.indexOf(after) + 1;
-    for (const n of [...list.slice(from), ...list.slice(0, from)]) if (!done.has(`${track}:${n}`)) return n;
+    for (const n of [...list.slice(from), ...list.slice(0, from)]) if (!done.has(courseKey(track, n))) return n;
     return null;
   };
-  const next = (track: Track, n: number): PickUp => ({ mode: 'next', itemKey: `${track}:${n}`, track, n, href: `/${track}/${n}` });
-  const m = last?.itemKey.match(LESSON_KEY);
-  if (last && m) {
-    const track = m[1] as Track;
-    const n = Number(m[2]);
+  const next = (track: Track, n: number): PickUp => ({ mode: 'next', itemKey: courseKey(track, n), track, n, href: courseHref(track, n) });
+  const k = last ? parseCourseKey(last.itemKey) : null;
+  if (last && k) {
+    const { course: track, n } = k;
     const known = items[track].includes(n);
     if (known && !done.has(last.itemKey)) {
-      const href = `/${track}/${n}${last.step ? `#${last.step.id}` : ''}`;
+      const href = `${courseHref(track, n)}${last.step ? `#${last.step.id}` : ''}`;
       return { mode: 'resume', itemKey: last.itemKey, track, n, step: last.step, href };
     }
     // A visit to an item that no longer exists walks on from the last one.
     const same = firstOpen(track, known ? n : items[track].at(-1));
     if (same) return next(track, same);
-    const other: Track = track === 'course' ? 'study' : 'course';
-    const o = firstOpen(other);
-    return o ? next(other, o) : { mode: 'finished' };
+    // Then the other courses, in registry order.
+    for (const other of COURSE_IDS) {
+      if (other === track) continue;
+      const o = firstOpen(other);
+      if (o) return next(other, o);
+    }
+    return { mode: 'finished' };
   }
-  const started = (track: Track) => [...done].some((k) => k.startsWith(`${track}:`) && LESSON_KEY.test(k));
-  if (!started('course') && !started('study')) return { mode: 'start' };
-  // Prefer the course they have been working in; the course first when it's both.
-  const order: Track[] = started('course') ? ['course', 'study'] : ['study', 'course'];
-  for (const track of order) {
+  const started = (track: Track) => [...done].some((key) => parseCourseKey(key)?.course === track);
+  const begun = COURSE_IDS.filter(started);
+  if (!begun.length) return { mode: 'start' };
+  // Prefer a course they have been working in (registry order when it's several), then the rest.
+  for (const track of [...begun, ...COURSE_IDS.filter((c) => !begun.includes(c))]) {
     const n = firstOpen(track);
     if (n) return next(track, n);
   }

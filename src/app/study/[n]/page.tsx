@@ -1,35 +1,32 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BookOpen, Clock, HelpCircle, NotebookPen, Timer } from 'lucide-react';
+import { BookOpen, Clock, NotebookPen, Timer } from 'lucide-react';
 import { getLang } from '@/lib/lang';
 import { renderMarkdown } from '@/lib/content';
 import { pageAccess } from '@/lib/session';
 import { gateFor, withLocks } from '@/lib/access';
-import { JoinPanel, StepsPreview } from '@/components/member-gate';
+import { JoinPanel } from '@/components/member-gate';
 import { completedKeys, noteVisit } from '@/lib/learner';
 import { getDb } from '@/lib/db';
 import { getLesson, getLessons, isWholeStepPart, lessonKey, MOVES, STUDY_PARTS, studyModules } from '@/lib/study';
 import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
-import { marginLabels, STEP_WORD } from '@/lib/annotate';
-import { LessonReader } from '@/components/lms/lesson-reader';
+import { marginLabels } from '@/lib/annotate';
+import { LessonPage } from '@/components/lms/lesson-page';
 import { readerEntries } from '@/lib/reader-entries';
 import { READER, readerLabels as readerCopy } from '@/lib/reader-copy';
-import { LessonComplete } from '@/components/lms/lesson-complete';
 import { WordReader } from '@/components/word-study/word-reader';
-import { PrintButton } from '@/components/lms/print-button';
 import { NotebookFields } from '@/components/notebook/notebook-fields';
 import { autosaveLabels } from '@/lib/autosave-copy';
 import { PassagePicker } from '@/components/notebook/passage-picker';
-import { STUDY_COPY as C } from '../copy';
+import { STUDY_COPY as C, studyLessonLabels } from '../copy';
 import { localizeRef } from '@/lib/bible';
 import { readerLabels, readerPassage } from '../word-reader-data';
 import { breadcrumbLd, ldGraph, learningResourceLd, editionsOf, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { Byline } from '@/components/byline';
-import { BAR } from '@/lib/finish';
 import { isGatedView } from '@/lib/seo-server';
 import { ReviewLedger } from '@/components/review-ledger';
 import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
@@ -37,6 +34,8 @@ import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
+import { COURSES } from '@/lib/courses';
+import { saveNote, saveStep, toggleProgress } from '@/app/actions';
 
 export function generateStaticParams() {
   return KNOWN.lessons.params();
@@ -59,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
 /** The lessons about words open the passage in word-study mode. */
 const WORD_LESSONS = new Set([7, 8]);
 
-export default async function LessonPage({ params }: { params: Promise<{ n: string }> }) {
+export default async function StudyLessonRoute({ params }: { params: Promise<{ n: string }> }) {
   const n = Number((await params).n);
   const lang = await getLang();
   const l = getLesson(n, lang);
@@ -99,72 +98,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
     learningResourceLd({ path: `/study/${n}`, name: `${label(l)}: ${l.title}`, description: l.question, lang: textLang, minutes: l.minutes, position: l.pos, course: { name: courseName, path: '/study' }, free: !gateFor(`/study/${n}`) }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/study' }, { name: `${label(l)}: ${l.title}`, path: `/study/${n}` }], lang),
   );
-  const headBlock = (
-    <header className="rise">
-      <p className="kicker lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
-        <Link href={lhref(lang, '/study')} className="kicker kicker-accent hidden hover:text-[var(--ink)] lg:inline">{pick(C.course, lang)}</Link>
-        <span aria-hidden="true" className="hidden text-[var(--rule-strong)] lg:inline">/</span>
-        <span className="kicker-accent sm:hidden">{label(l)} · </span>
-        <span>{pick(STUDY_PARTS[l.part], lang)}</span>
-        {l.move && (
-          <>
-            <span aria-hidden="true" className="text-[var(--rule-strong)]"> · </span>
-            <span>{`${pick(C.step, lang)} ${MOVES.indexOf(l.move) + 1} ${pick(C.of, lang)} ${MOVES.length}: ${pick(STUDY_PARTS[l.move], lang)}`}</span>
-          </>
-        )}
-        {!l.move && isWholeStepPart(l.part) && (
-          <>
-            <span aria-hidden="true" className="text-[var(--rule-strong)]"> · </span>
-            <span>{pick(C.allSteps, lang)}</span>
-          </>
-        )}
-      </p>
-      <div className="mt-3 flex items-start gap-5 sm:mt-5">
-        <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(l.pos).padStart(2, '0')}</span>
-        <div className="min-w-0">
-          <h1 lang={lang} className="page-title max-w-[24ch]">{l.title}</h1>
-          <p className="sans mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:mt-4 text-small text-[var(--ink-soft)]">
-            <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {l.minutes} {pick(C.minRead, lang)}</span>
-            {l.doTime && <span className="inline-flex items-center gap-1.5"><Timer size={14} /> {l.doTime}</span>}
-            <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> {l.step}</span>
-            {done.has(key) && <span className="pill pill-ok">{pick(C.completed, lang)}</span>}
-          </p>
-          <Byline reviews={l.reviews} lang={lang} className="mt-3" />
-        </div>
-      </div>
-      {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
-      {l.stale && <StaleNote lang={lang} className="article mt-4" />}
-    </header>
-  );
-  const askBlock = (
-    <div className="ask rise rise-1">
-      <p className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {pick(C.question, lang)}</p>
-      <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]">{l.question}</p>
-    </div>
-  );
-
-  if (locked) {
-    return (
-      <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
-        <JsonLd data={ld} />
-        <div className="mx-auto max-w-[52rem] space-y-6">
-          {headBlock}
-          {askBlock}
-          <StepsPreview steps={toc} label={pick(C.inThisLesson, lang)} textLang={textLang} />
-          <JoinPanel
-            lang={lang}
-            next={`/study/${n}`}
-            title={`${pick(C.lesson, lang)} ${l.pos} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
-            body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
-          />
-          <p className="sans text-center text-small text-[var(--ink-soft)]">
-            <Link href={lhref(lang, '/study/1')} className="hit">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
-          </p>
-        </div>
-      </article>
-    );
-  }
-
+  const lessonLabel = label(l);
+  const labels = studyLessonLabels(lang, !next);
   const readerEntriesList = readerEntries({
     read: passages.length ? { id: 'passage', text: pick(C.readText, lang) } : undefined,
     toc,
@@ -174,50 +109,110 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   const rl = readerCopy(lang, 'lesson');
 
   return (
-    <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
-        <JsonLd data={ld} />
-      <LessonReader
-        entries={readerEntriesList}
-        head={`${label(l)} ${pick(C.of, lang)} ${all.length}`}
-        part={part && { title: `${part.badge} · ${part.title}`, count: `${part.lessons.filter((x) => x.done).length}/${part.lessons.length}`, lessons: part.lessons, currentId: key }}
-        labels={{ ...rl, notebook: l.notebook.length && study ? rl.notebook : undefined }}
-        itemKey={key}
-        lang={lang}
-        userId={user?.id ?? null}
-        initialNote={note}
-        lessonDone={done.has(key)}
-        prev={prev && { href: `/study/${prev.n}`, label: label(prev) }}
-        next={next && { href: `/study/${next.n}`, label: label(next) }}
-        allHref="/study"
-        returnTo={`/study/${n}`}
-        textLang={textLang}
-      >
-        <MeasureOnce event="lesson_started" item={key} />
-        <div className="space-y-5 sm:space-y-6">
-          {headBlock}
-          {askBlock}
-
-          <div id="passage" className="scroll-mt-36">
-            <WordReader
-              passages={passages}
-              labels={readerLabels(lang, { title: pick(C.readText, lang), readAll: pick(C.readAll, lang), fold: pick(C.fold, lang) })}
-              defaultMode={WORD_LESSONS.has(n) ? 'study' : 'read'}
-              studyId={study?.id ?? null}
-              startHref="/study/notebook"
-              textLang={textLang}
-            />
-          </div>
-
-          {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
-          <div className="annotated">
-            <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
-              <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
-              <ReviewLedger reviews={l.reviews} lang={lang} textLang={textLang} className="mt-12" />
-              <ReadToEnd item={key} />
-              <SuggestEdit page={`/study/${n}`} lang={lang} />
-            </div>
-          </div>
-
+    <LessonPage
+      lang={lang}
+      itemKey={key}
+      textLang={textLang}
+      returnTo={`/study/${n}`}
+      locked={locked}
+      ld={<JsonLd data={ld} />}
+      labels={labels}
+      header={{
+        home: { href: '/study', label: pick(C.course, lang) },
+        label: lessonLabel,
+        kicker: (
+          <>
+            <span>{pick(STUDY_PARTS[l.part], lang)}</span>
+            {l.move && (
+              <>
+                <span aria-hidden="true" className="text-[var(--rule-strong)]"> · </span>
+                <span>{`${pick(C.step, lang)} ${MOVES.indexOf(l.move) + 1} ${pick(C.of, lang)} ${MOVES.length}: ${pick(STUDY_PARTS[l.move], lang)}`}</span>
+              </>
+            )}
+            {!l.move && isWholeStepPart(l.part) && (
+              <>
+                <span aria-hidden="true" className="text-[var(--rule-strong)]"> · </span>
+                <span>{pick(C.allSteps, lang)}</span>
+              </>
+            )}
+          </>
+        ),
+        numeral: l.pos,
+        title: l.title,
+        // The title is in the reader's language even before the lesson is (LESSON_META in src/lib/study.ts).
+        titleLang: lang,
+        meta: (
+          <>
+            <span className="inline-flex items-center gap-1.5"><Clock size={14} aria-hidden="true" /> {l.minutes} {pick(C.minRead, lang)}</span>
+            {l.doTime && <span className="inline-flex items-center gap-1.5"><Timer size={14} aria-hidden="true" /> {l.doTime}</span>}
+            <span className="inline-flex items-center gap-1.5"><BookOpen size={14} aria-hidden="true" /> {l.step}</span>
+            {done.has(key) && <span className="pill pill-ok">{pick(C.completed, lang)}</span>}
+          </>
+        ),
+        byline: <Byline reviews={l.reviews} lang={lang} className="mt-3" />,
+        notes: (
+          <>
+            {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+            {l.stale && <StaleNote lang={lang} className="article mt-4" />}
+          </>
+        ),
+      }}
+      question={{ text: l.question }}
+      steps={toc}
+      gate={{
+        startHref: '/study/1',
+        join: (
+          <JoinPanel
+            lang={lang}
+            next={`/study/${n}`}
+            title={`${pick(C.lesson, lang)} ${l.pos} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
+            body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
+          />
+        ),
+      }}
+      reader={{
+        entries: readerEntriesList,
+        head: `${lessonLabel} ${pick(C.of, lang)} ${all.length}`,
+        part: part && { title: `${part.badge} · ${part.title}`, count: `${part.lessons.filter((x) => x.done).length}/${part.lessons.length}`, lessons: part.lessons, currentId: key },
+        labels: { ...rl, notebook: l.notebook.length && study ? rl.notebook : undefined },
+        userId: user?.id ?? null,
+        initialNote: note,
+        lessonDone: done.has(key),
+        prev: prev && { href: `/study/${prev.n}`, label: label(prev) },
+        next: next && { href: `/study/${next.n}`, label: label(next) },
+        allHref: '/study',
+        actions: { saveNote, saveStep },
+      }}
+      complete={{
+        signedIn: !!user,
+        initialDone: done.has(key),
+        prev: prev && { href: `/study/${prev.n}`, title: prev.title, label: label(prev) },
+        next: next && { href: `/study/${next.n}`, title: next.title, label: label(next), question: next.question },
+        lessonLabel,
+        finishHref: COURSES.study.finishHref,
+        toggle: toggleProgress,
+      }}
+      beacon={<MeasureOnce event="lesson_started" item={key} />}
+      passage={
+        <WordReader
+          passages={passages}
+          labels={readerLabels(lang, { title: pick(C.readText, lang), readAll: pick(C.readAll, lang), fold: pick(C.fold, lang) })}
+          defaultMode={WORD_LESSONS.has(n) ? 'study' : 'read'}
+          studyId={study?.id ?? null}
+          startHref="/study/notebook"
+          textLang={textLang}
+        />
+      }
+      sheet={
+        <>
+          <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
+          <ReviewLedger reviews={l.reviews} lang={lang} textLang={textLang} className="mt-12" />
+          <ReadToEnd item={key} />
+          <SuggestEdit page={`/study/${n}`} lang={lang} />
+        </>
+      }
+      after={
+        <>
           {l.notebook.length > 0 && !user && (
             <JoinPanel
               id="notebook"
@@ -263,39 +258,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             </section>
           )}
 
-          <LessonComplete
-            itemKey={key}
-            signedIn={!!user}
-            initialDone={done.has(key)}
-            prev={prev && { href: `/study/${prev.n}`, title: prev.title, label: label(prev) }}
-            next={next && { href: `/study/${next.n}`, title: next.title, label: label(next), question: next.question }}
-            lessonLabel={label(l)}
-            finishHref="/study/complete"
-            returnTo={`/study/${n}`}
-            labels={{
-              complete: pick(next ? C.markComplete : C.completeLast, lang),
-              completeContinue: pick(C.completeContinue, lang),
-              completed: pick(C.completed, lang),
-              undo: pick(C.completed, lang),
-              signInToTrack: pick(C.signIn, lang),
-              endOf: pick(C.endOf, lang),
-              finished: pick(C.finished, lang),
-              finishedHint: pick(C.finishedHint, lang),
-              next: pick(C.next, lang),
-              prev: pick(C.prev, lang),
-              saveError: pick(C.progressError, lang),
-              retry: pick(C.retry, lang),
-              finishLabel: pick(C.finishLabel, lang),
-              nextStep: pick(BAR.nextStep, lang),
-              finish: pick(BAR.finish, lang),
-            }}
-          />
-
-          <p className="no-print text-center">
-            <PrintButton label={pick(C.print, lang)} />
-          </p>
-        </div>
-      </LessonReader>
-    </article>
+        </>
+      }
+    />
   );
 }

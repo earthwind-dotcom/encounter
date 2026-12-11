@@ -1,4 +1,5 @@
 import { trackOrder, type TrackItems } from './last-visited';
+import { COURSE_IDS, parseCourseKey, type CourseId } from './courses';
 
 /**
  * The numbers behind the member home: progress rings, the journey map's node states, and the
@@ -32,20 +33,17 @@ export function isFirstVisit(done: { size: number }, written: number): boolean {
 }
 
 /**
- * Both tracks' progress. Only keys for items that exist count (a stale `course:99` doesn't), and
- * only the two lesson tracks (practices and questions marked done don't inflate the rings).
+ * Every course's progress (src/lib/courses.ts). Only keys for items that exist count (a stale `course:99` doesn't), and
+ * only the courses' lessons (practices and questions marked done don't inflate the rings).
  */
-export function homeProgress(done: Iterable<string>, totals: { course: TrackItems; study: TrackItems }): { course: Ring; study: Ring } {
-  const items = { course: new Set(trackOrder(totals.course)), study: new Set(trackOrder(totals.study)) };
-  const count = (track: 'course' | 'study') => {
-    let n = 0;
-    for (const k of done) {
-      const m = k.match(/^(course|study):(\d+)$/);
-      if (m && m[1] === track && items[track].has(Number(m[2]))) n++;
-    }
-    return n;
-  };
-  return { course: ring(count('course'), items.course.size), study: ring(count('study'), items.study.size) };
+export function homeProgress(done: Iterable<string>, totals: Record<CourseId, TrackItems>): Record<CourseId, Ring> {
+  const items = Object.fromEntries(COURSE_IDS.map((c) => [c, new Set(trackOrder(totals[c]))])) as Record<CourseId, Set<number>>;
+  const counts = Object.fromEntries(COURSE_IDS.map((c) => [c, 0])) as Record<CourseId, number>;
+  for (const k of done) {
+    const key = parseCourseKey(k);
+    if (key && items[key.course].has(key.n)) counts[key.course]++;
+  }
+  return Object.fromEntries(COURSE_IDS.map((c) => [c, ring(counts[c], items[c].size)])) as Record<CourseId, Ring>;
 }
 
 export type NodeState = 'done' | 'here' | 'ahead';

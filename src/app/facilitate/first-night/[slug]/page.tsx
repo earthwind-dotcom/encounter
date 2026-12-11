@@ -81,6 +81,7 @@ export default async function FirstNightPiece({ params }: { params: Promise<{ sl
       <div className="glass no-print mt-10 rounded-surface p-4 sm:p-5">
         <JourneyTrack
           lang={lang}
+          status={{ done: t('statusDone', lang), next: t('statusNext', lang) }}
           label={pick(FN.label, lang)}
           nextId={slug}
           modules={[

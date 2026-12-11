@@ -6,6 +6,7 @@ import { Marked } from 'marked';
 import { getLang } from '@/lib/lang';
 import { renderMarkdown } from '@/lib/content';
 import { pick, t } from '@/lib/i18n';
+import { logPractice } from '@/app/actions';
 import { withCounts } from '@/lib/counts';
 import { withToc } from '@/lib/toc';
 import { learnerState } from '@/lib/learner';
@@ -95,7 +96,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
             <h2 id="checkin" className="kicker kicker-accent flex items-center gap-2"><Sprout size={14} aria-hidden="true" /> {pick(P.checkin, lang)}</h2>
             {user ? (
               <>
-                <PracticeCheckin itemKey={key} days={days} labels={{ did: pick(P.did, lang), didToday: pick(P.didToday, lang), streak: pick(P.streak, lang), week: pick(P.week, lang) }} />
+                <PracticeCheckin itemKey={key} days={days} log={logPractice} labels={{ did: pick(P.did, lang), didToday: pick(P.didToday, lang), streak: pick(P.streak, lang), week: pick(P.week, lang) }} />
                 <p className="sans mt-3 text-small text-[var(--faint)]">{pick(P.checkinNote, lang)}</p>
               </>
             ) : (

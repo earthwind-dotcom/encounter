@@ -24,6 +24,10 @@ import { StageAsk } from '@/components/stage-ask';
 import { HomeNudgeCard } from '@/components/home/home-nudge';
 import { RHYTHM_HREF, STAGE_NAMES } from '@/lib/follow-copy';
 import { lhref } from '@/lib/lang-url';
+import { COURSE_IDS, COURSES, courseKey, coursePrefix, parseCourseKey } from '@/lib/courses';
+import { courseOrders } from '@/lib/courses-content';
+import { lastDone, recentAnswers, recentNotes, stageOf } from '@/lib/repo';
+import { logPractice } from '@/app/actions';
 
 const H = {
   welcomeBack: { en: 'Welcome back, {name}.', es: 'Qué bueno verte, {name}.', pt: 'Que bom ver você, {name}.' },
@@ -52,8 +56,6 @@ const H = {
   allSessions: { en: 'All sessions', es: 'Todas las sesiones', pt: 'Todas as sessões' },
   allLessons: { en: 'All lessons', es: 'Todas las lecciones', pt: 'Todas as lições' },
   of: { en: 'of', es: 'de', pt: 'de' },
-  sessionsDone: { en: 'sessions done', es: 'sesiones hechas', pt: 'sessões feitas' },
-  lessonsDone: { en: 'lessons done', es: 'lecciones hechas', pt: 'lições feitas' },
   wordsTitle: { en: 'Look up the words', es: 'Busca las palabras', pt: 'Procure as palavras' },
   wordsBody: {
     en: 'Type a passage to read it word by word, with the Greek or Hebrew underneath.',
@@ -167,34 +169,24 @@ interface Jotting {
 export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   const c = (k: keyof typeof H) => pick(H[k], lang);
   const db = await getDb();
-  const [done, visits, notes, answers, study, groups, pdays, stageRows, lastRows] = await Promise.all([
+  const [done, visits, notes, answers, study, groups, pdays, stage, last] = await Promise.all([
     completedKeys(user.id),
     lastVisits(db, user.id),
-    db.query<{ item_key: string; body: string; updated_at: string }>(
-      'SELECT item_key, body, updated_at::text FROM notes WHERE user_id = $1 ORDER BY updated_at DESC LIMIT 3',
-      [user.id],
-    ),
-    db.query<{ field: string; body: string; updated_at: string; passage: string; study_id: number }>(
-      `SELECT e.field, e.body, e.updated_at::text, s.passage, s.id AS study_id FROM notebook_entries e
-         JOIN notebook_studies s ON s.id = e.study_id WHERE s.user_id = $1 ORDER BY e.updated_at DESC LIMIT 3`,
-      [user.id],
-    ),
+    recentNotes(db, user.id, 3),
+    recentAnswers(db, user.id, 3),
     currentStudy(db, user.id),
     cohortsForMember(db, user.id),
     practiceDays(user.id),
     // Only whether it was answered, to decide whether to offer the private question. Never shown.
-    db.query<{ stage: string }>('SELECT stage FROM journey_stage WHERE user_id = $1', [user.id]),
-    db.query<{ day: string; item_key: string }>(
-      `SELECT item_key, (completed_at AT TIME ZONE 'UTC')::date::text AS day FROM progress
-        WHERE user_id = $1 AND item_key LIKE 'course:%' ORDER BY completed_at DESC LIMIT 1`,
-      [user.id],
-    ),
+    stageOf(db, user.id),
+    lastDone(db, user.id, coursePrefix('course')),
   ]);
 
   const sessions = getSessions(lang);
   const lessons = getLessons(lang);
-  const target = pickUp(visits.lesson, done, { course: sessions.length, study: lessons.map((l) => l.n) });
-  const rings = homeProgress(done, { course: sessions.length, study: lessons.map((l) => l.n) });
+  const orders = courseOrders(lang);
+  const target = pickUp(visits.lesson, done, orders);
+  const rings = homeProgress(done, orders);
 
   // The journey map: "here" follows the Continue card when it points into the course.
   const current = target.mode === 'resume' || target.mode === 'next' ? (target.track === 'course' ? target.n : null) : null;
@@ -233,7 +225,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
 
   // This week: the practice from the latest session they've finished that has one, their
   // group's next night, and the day to come back (in the app only, decision P8).
-  const practiced = [...sessions].reverse().find((s) => done.has(`course:${s.n}`) && s.practice);
+  const practiced = [...sessions].reverse().find((s) => done.has(courseKey('course', s.n)) && s.practice);
   const practicedGuide = practiced?.practiceSlug ? getPractice(practiced.practiceSlug, lang) : null;
   const today = new Date().toISOString().slice(0, 10);
   const group = groups.find((g) => !g.archived) ?? null;
@@ -241,7 +233,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   // belong to a course session, so the course line below doesn't name them.
   const groupNight = group ? nextGroupNight(group.starts_on, today, group.course === 'study' ? lessons.length : sessions.length) : null;
   const courseNight = group?.course === 'study' ? null : groupNight;
-  const backOn = comeBackOn(lastRows[0]?.day ?? null, courseNight, today);
+  const backOn = comeBackOn(last?.day ?? null, courseNight, today);
   const backLine = hereN
     ? courseNight
       ? c('bringIt').replace('{day}', fmtDay(courseNight, lang)).replace('{n}', String(hereN))
@@ -251,12 +243,12 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
     : null;
 
   // The private nudge: where they were, this week's practice, what's next. In the app only (P8).
-  const lastN = Number(lastRows[0]?.item_key?.split(':')[1]) || null;
-  const nudge = homeNudge(lastN && lastRows[0] ? { n: lastN, day: lastRows[0].day } : null, hereN, today);
+  const lastN = parseCourseKey(last?.item_key)?.n ?? null;
+  const nudge = homeNudge(lastN && last ? { n: lastN, day: last.day } : null, hereN, today);
   const nudgePractice = practicedGuide ? { title: practicedGuide.title, href: `/practices/${practicedGuide.slug}` } : practiced ? { title: null, href: `/course/${practiced.n}#practice` } : null;
 
   const practiceCount = getPractices(lang).length;
-  const askStage = done.has('course:1') && !stageRows[0];
+  const askStage = done.has(courseKey('course', 1)) && !stage;
   // "Welcome" until they finish something or write something; opening Session 1 isn't enough (F168).
   const isNew = isFirstVisit(done, jottings.length);
   const library = visits.library ? describeItem(visits.library.itemKey, lang) : null;
@@ -281,8 +273,9 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
         <section className="paper rise rise-2 flex flex-col p-5 sm:p-6" aria-labelledby="progress-h">
           <h2 id="progress-h" className="kicker">{c('progress')}</h2>
           <div className="mt-3 grid grid-cols-2 gap-1 lg:flex-1 lg:grid-cols-1 lg:content-around lg:gap-4">
-            <ProgressRing ring={rings.course} name={c('courseName')} unit={c('sessionsDone')} of={c('of')} href={lhref(lang, '/course')} />
-            <ProgressRing ring={rings.study} name={c('studyName')} unit={c('lessonsDone')} of={c('of')} href={lhref(lang, '/study')} tone="ok" />
+            {COURSE_IDS.map((id) => (
+              <ProgressRing key={id} ring={rings[id]} name={pick(COURSES[id].labels.name, lang)} unit={pick(COURSES[id].labels.unitsDone, lang)} of={c('of')} href={lhref(lang, COURSES[id].basePath)} tone={COURSES[id].tone} />
+            ))}
           </div>
           <p className="sans mt-auto pt-4 text-micro leading-relaxed text-[var(--faint)]">{c('progressNote')}</p>
         </section>
@@ -300,7 +293,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
                   {c('fromSession')} <Link href={lhref(lang, `/course/${practiced.n}#practice`)}>{t('session', lang).toLowerCase()} {practiced.n}</Link>
                   {practicedGuide && <> · <Link href={lhref(lang, `/practices/${practicedGuide.slug}`)}>{practicedGuide.title}</Link></>}
                 </p>
-                <PracticeCheckin itemKey={`course:${practiced.n}`} days={pdays} labels={{ did: c('did'), didToday: c('didToday'), streak: c('streak'), week: c('week') }} />
+                <PracticeCheckin itemKey={courseKey('course', practiced.n)} days={pdays} log={logPractice} labels={{ did: c('did'), didToday: c('didToday'), streak: c('streak'), week: c('week') }} />
               </>
             ) : (
               <p className="sans mt-2.5 max-w-[60ch] text-ui leading-relaxed text-[var(--ink-soft)]">{c('firstPractice')}</p>

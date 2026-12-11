@@ -223,7 +223,7 @@ export default async function Home() {
             <Link href={lhref(lang, '/course')} className="btn mt-7">{c('startHere')} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <div className="min-w-0 self-center">
-            <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={user ? sessionKey(nextSession.n) : undefined} label={c('courseTitle')} lockedLabel={t('freeAccount', lang)} lang={lang} />
+            <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={user ? sessionKey(nextSession.n) : undefined} label={c('courseTitle')} lockedLabel={t('freeAccount', lang)} status={{ done: t('statusDone', lang), next: t('statusNext', lang) }} lang={lang} />
             <Link href={lhref(lang, `/course/${nextSession.n}`)} className="ruled-row group mt-7 flex items-center gap-4 border-y border-[var(--rule-strong)] px-1 py-4 text-[var(--ink)]">
               <span className="lesson-numeral !text-heading">{String(nextSession.n).padStart(2, '0')}</span>
               <span className="min-w-0 flex-1">

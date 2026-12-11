@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, CheckCircle2, Circle, Loader2, LogIn, PartyPopper, RotateCcw } from 'lucide-react';
-import { toggleProgress } from '@/app/actions';
 import { publishLessonState } from './lesson-state';
+import type { ToggleProgress } from './types';
 import { completionAction, DONE_STATE_MS, progressSaved } from '@/lib/completion';
 import { atLastStep, requestStep, subscribeStep, type StepPosition } from './step-signal';
 import { useLhref } from '@/components/lang-context';
@@ -18,7 +18,7 @@ interface Neighbor {
   question?: string;
 }
 
-interface Labels {
+export interface LessonCompleteLabels {
   complete: string;
   completeContinue: string;
   completed: string;
@@ -59,6 +59,7 @@ export function LessonComplete({
   returnTo,
   labels,
   extra,
+  toggle,
 }: {
   itemKey: string;
   signedIn: boolean;
@@ -68,9 +69,11 @@ export function LessonComplete({
   lessonLabel: string;
   finishHref: string;
   returnTo: string;
-  labels: Labels;
+  labels: LessonCompleteLabels;
   /** Something optional to offer at the end of this lesson (Session 1 asks the faith-status question). */
   extra?: React.ReactNode;
+  /** The host's "mark done" (a server action): answers with the saved state. */
+  toggle: ToggleProgress;
 }) {
   const lh = useLhref();
   const [done, setDone] = useState(initialDone);
@@ -117,7 +120,7 @@ export function LessonComplete({
   const save = async (value: boolean) => {
     try {
       // toggleProgress answers with the saved state; false on "mark done" means it didn't save.
-      const ok = progressSaved(value, await toggleProgress(itemKey, value));
+      const ok = progressSaved(value, await toggle(itemKey, value));
       if (!ok) throw new Error('not saved');
       setFailed(false);
       setDone(value);

@@ -1,14 +1,28 @@
 import Link from 'next/link';
 import { Check, LockKeyhole } from 'lucide-react';
-import type { OutlineModule } from './types';
-import { t as tr, type Lang } from '@/lib/i18n';
+import type { Lang, OutlineModule } from './types';
 import { lhref } from '@/lib/lang-url';
 
 /**
  * The whole course as one path: a node per lesson, grouped by module, filled as you go, with
  * the next lesson glowing. One row on wide screens; one row per module on phones.
  */
-export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' }: { modules: OutlineModule[]; nextId?: string; label: string; lockedLabel?: string; lang?: Lang }) {
+export function JourneyTrack({
+  modules,
+  nextId,
+  label,
+  lockedLabel,
+  status,
+  lang = 'en',
+}: {
+  modules: OutlineModule[];
+  nextId?: string;
+  label: string;
+  lockedLabel?: string;
+  /** The words a screen reader hears after a node's title: ", done" / ", up next". */
+  status: { done: string; next: string };
+  lang?: Lang;
+}) {
   return (
     <nav aria-label={label} className="journey">
       <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-5 p-0 md:flex md:gap-0">
@@ -34,7 +48,7 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' 
                       <Link
                         href={lhref(lang, l.href)}
                         // Status in words, not only colour: "01 Title, done" / ", up next".
-                        aria-label={`${String(l.n).padStart(2, '0')} ${l.title}${l.done ? `, ${tr('statusDone', lang)}` : isNext ? `, ${tr('statusNext', lang)}` : ''}${l.locked && lockedLabel ? ` · ${lockedLabel}` : ''}`}
+                        aria-label={`${String(l.n).padStart(2, '0')} ${l.title}${l.done ? `, ${status.done}` : isNext ? `, ${status.next}` : ''}${l.locked && lockedLabel ? ` · ${lockedLabel}` : ''}`}
                         aria-current={isNext ? 'step' : undefined}
                         title={l.title}
                         className={`journey-node group relative z-[1] grid h-7 w-7 shrink-0 text-micro min-[360px]:h-9 min-[360px]:w-9 min-[360px]:text-micro sm:h-11 sm:w-11 place-items-center rounded-full border-2 font-semibold transition-transform duration-300 hover:scale-110 focus-visible:scale-110 ${

@@ -1,3 +1,15 @@
+/** A page language. The host's own list must match it (tests/lms-boundary.test.ts checks). */
+export type Lang = 'en' | 'es' | 'pt';
+
+/**
+ * Persistence the host provides, passed into the components as props (server actions in a Next
+ * host). Each answers with the saved state: false when it didn't save (signed out, a bad key).
+ */
+export type ToggleProgress = (itemKey: string, done: boolean) => Promise<boolean>;
+export type LogPractice = (itemKey: string, day: string, on: boolean) => Promise<boolean>;
+export type SaveNote = (itemKey: string, body: string) => Promise<boolean>;
+export type SaveStep = (itemKey: string, step: { id: string; index: number; label: string; lang: string }) => Promise<boolean>;
+
 /**
  * The shapes the LMS components work with. They know nothing about Encounter's content
  * (sessions, units, languages): a page maps its own content into these and passes labels in,

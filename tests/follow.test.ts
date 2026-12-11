@@ -10,6 +10,7 @@ import { gateFor } from '@/lib/access';
 import { GROUP_PATHWAY_SLUGS, OFFER_HREF, OFFER_NAME } from '@/lib/routes';
 import { describeItem } from '@/lib/describe-item';
 import { getQuestions } from '@/lib/content';
+import { isItemKey } from '@/lib/courses';
 import { getPractice } from '@/lib/practices';
 import { isLearnRoute } from '@/lib/shell-routes';
 import { LANGS } from '@/lib/i18n';
@@ -126,10 +127,9 @@ describe('Rhythm is built from what exists (F40)', () => {
     }
   });
   it('keeps its notebook fields in the notebook, under keys saveNote accepts', () => {
-    const actions = read('src/app/actions.ts');
-    const re = new RegExp(actions.match(/const ITEM_KEY = \/(.+)\/;/)![1]);
+    expect(read('src/app/actions.ts')).toMatch(/!isItemKey\(itemKey\)/);
     for (const k of [THRESHOLD_KEY, SERVE_KEY]) {
-      expect(re.test(k), k).toBe(true);
+      expect(isItemKey(k), k).toBe(true);
       const d = describeItem(k, 'es');
       expect(d.href.startsWith(k === SERVE_KEY ? RHYTHM_HREF : THRESHOLD_HREF), k).toBe(true);
       expect(d.title).not.toBe(k);

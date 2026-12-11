@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore, useTransition } from 'react';
 import { Check, Flame } from 'lucide-react';
-import { logPractice } from '@/app/actions';
+import type { LogPractice } from './types';
 import { publishLessonState } from './lesson-state';
 
 /** Today's date on the reader's own calendar, as YYYY-MM-DD. */
@@ -27,7 +27,7 @@ export function streakOf(days: Set<string>, today: string): number {
 }
 
 /** "I did it today" on a lesson's practice card, with the last seven days as dots. */
-export function PracticeCheckin({ itemKey, days, labels }: { itemKey: string; days: string[]; labels: { did: string; didToday: string; streak: string; week: string } }) {
+export function PracticeCheckin({ itemKey, days, labels, log }: { itemKey: string; days: string[]; labels: { did: string; didToday: string; streak: string; week: string }; /** The host's check-in (a server action): answers with the saved state. */ log: LogPractice }) {
   const today = useToday();
   const [set, setSet] = useState(() => new Set(days));
   const [pending, start] = useTransition();
@@ -37,7 +37,7 @@ export function PracticeCheckin({ itemKey, days, labels }: { itemKey: string; da
 
   const toggle = () =>
     start(async () => {
-      const result = await logPractice(itemKey, today, !on);
+      const result = await log(itemKey, today, !on);
       if (result) publishLessonState({ itemKey, practised: true });
       setSet((s) => {
         const n = new Set(s);

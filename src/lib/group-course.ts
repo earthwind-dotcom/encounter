@@ -1,38 +1,30 @@
 import type { Lang } from './i18n';
+import { COURSE_IDS, COURSES, coursePrefix, isCourseId, type CourseId } from './courses';
 
 /**
- * The courses a group can run (F113 F186): The Course (13 sessions, progress keys `course:N`) or
- * Reading the Bible Well (the study lessons, `study:N`). One entry per course; cohorts.course holds
- * the id (migration 15). Pure data, so client components, tests and the authz matrix can read it.
- * The content side (each course's sessions or lessons, in course order) is src/lib/group-units.ts.
+ * The courses a group can run (F113 F186): every course in the registry (src/lib/courses.ts), so a
+ * new course is one a group can pick with no change here. cohorts.course holds the id (migration 15).
+ * Pure data, so client components, tests and the authz matrix can read it. The content side (each
+ * course's sessions or lessons, in course order) is src/lib/group-units.ts.
  */
-export const GROUP_COURSES = {
-  course: {
-    prefix: 'course',
-    name: { en: 'The Course', es: 'El curso', pt: 'O curso' },
-    short: { en: '{n} sessions on who Jesus is', es: '{n} sesiones sobre quién es Jesús', pt: '{n} sessões sobre quem é Jesus' },
-    unit: { en: 'Session', es: 'Sesión', pt: 'Sessão' },
-    units: { en: 'sessions', es: 'sesiones', pt: 'sessões' },
-  },
-  study: {
-    prefix: 'study',
-    name: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
-    short: { en: '{n} lessons on reading a passage for yourself', es: '{n} lecciones para leer un pasaje por tu cuenta', pt: '{n} lições para ler uma passagem por conta própria' },
-    unit: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
-    units: { en: 'lessons', es: 'lecciones', pt: 'lições' },
-  },
-} as const satisfies Record<string, { prefix: string; name: Record<Lang, string>; short: Record<Lang, string>; unit: Record<Lang, string>; units: Record<Lang, string> }>;
-
-export type GroupCourse = keyof typeof GROUP_COURSES;
-export const GROUP_COURSE_IDS = Object.keys(GROUP_COURSES) as GroupCourse[];
+export type GroupCourse = CourseId;
+export const GROUP_COURSE_IDS: readonly GroupCourse[] = COURSE_IDS;
 export const DEFAULT_GROUP_COURSE: GroupCourse = 'course';
 
-export const isGroupCourse = (v: unknown): v is GroupCourse => typeof v === 'string' && (GROUP_COURSE_IDS as string[]).includes(v);
+/** Each course's progress prefix and the words the group pages use for it, read from the registry. */
+export const GROUP_COURSES = Object.fromEntries(
+  COURSE_IDS.map((c) => {
+    const { keyPrefix, labels } = COURSES[c];
+    return [c, { prefix: keyPrefix, name: labels.name, short: labels.short, unit: labels.unit, units: labels.units }];
+  }),
+) as Record<GroupCourse, { prefix: string; name: Record<Lang, string>; short: Record<Lang, string>; unit: Record<Lang, string>; units: Record<Lang, string> }>;
+
+export const isGroupCourse = (v: unknown): v is GroupCourse => isCourseId(v);
 /** Any stored or posted value, made safe: unknown values fall back to The Course. */
 export const asGroupCourse = (v: unknown): GroupCourse => (isGroupCourse(v) ? v : DEFAULT_GROUP_COURSE);
 
 /** The progress key prefix a group's grid reads: `course:` or `study:`. */
-export const progressPrefix = (c: GroupCourse) => `${GROUP_COURSES[c].prefix}:`;
+export const progressPrefix = (c: GroupCourse) => coursePrefix(c);
 
 /** The number in a progress key of this course ('study:20' → 20), or null for another course's key. */
 export function unitNumber(c: GroupCourse, itemKey: string): number | null {
