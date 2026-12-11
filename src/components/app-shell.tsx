@@ -214,6 +214,11 @@ export function YouButton({ name, label }: { name: string | null; label: string 
   );
 }
 
+/** Renders its children everywhere but the home page (the member home has its own Continue card). */
+export function NotOnHome({ children }: { children: React.ReactNode }) {
+  return usePathname() === '/' ? null : <>{children}</>;
+}
+
 /** On a lesson page, the phone top bar points back to the course it belongs to. */
 export function ReaderBack({ labels }: { labels: ShellLabels['back'] }) {
   const path = usePathname();

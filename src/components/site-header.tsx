@@ -12,7 +12,7 @@ import { NavLinks } from './nav-links';
 import { CommandPalette } from './command-palette';
 import { ScrollChrome } from './scroll-chrome';
 import { AccountMenu, type AccountMenuItem } from './account-menu';
-import { LearnMenu, ReaderBack, TabBar, YouButton, type ContinueTarget, type LearnTrack, type ShellLabels, type YouLink } from './app-shell';
+import { LearnMenu, NotOnHome, ReaderBack, TabBar, YouButton, type ContinueTarget, type LearnTrack, type ShellLabels, type YouLink } from './app-shell';
 
 /** The brand mark: the favicon's "E", lit like the dawn behind it. */
 export function Mark({ size = 30 }: { size?: number }) {
@@ -214,11 +214,13 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
               {user ? (
                 <>
                   {resume && (
-                    <Link href={resume.href} className="btn btn-sm ml-1 hidden whitespace-nowrap lg:inline-flex" title={resume.detail} aria-label={`${resume.label}: ${resume.detail}`}>
-                      {resume.label === c('continue') ? <Play size={12} fill="currentColor" aria-hidden="true" /> : null}
-                      {resume.label}
-                      {resume.label === c('continue') ? null : <ArrowRight size={14} aria-hidden="true" />}
-                    </Link>
+                    <NotOnHome>
+                      <Link href={resume.href} data-header-continue="" className="btn btn-sm ml-1 hidden whitespace-nowrap lg:inline-flex" title={resume.detail} aria-label={`${resume.label}: ${resume.detail}`}>
+                        {resume.label === c('continue') ? <Play size={12} fill="currentColor" aria-hidden="true" /> : null}
+                        {resume.label}
+                        {resume.label === c('continue') ? null : <ArrowRight size={14} aria-hidden="true" />}
+                      </Link>
+                    </NotOnHome>
                   )}
                   <div className="hidden lg:block">
                     <AccountMenu name={user.name} email={user.email} items={yours} label={t('accountMenu', lang)} signOutLabel={t('signOut', lang)} />

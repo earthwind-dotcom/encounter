@@ -8,6 +8,7 @@
  * - Every tab target, and every link in the Learn and You sheets, answers 200.
  * - Talk to someone is one tap away on every width, signed out too.
  * - Learn opens and closes from the keyboard (Enter / Space / Escape, focus returns to the button).
+ * - Members see the header Continue everywhere except home (which has its own Continue card).
  * - The bar never covers the end of a page or a form's submit button.
  * - The desktop header fits at 1024 and 1280 in EN, ES and PT, signed out and in.
  *
@@ -123,6 +124,12 @@ async function desktop(page: Page, who: string) {
   for (const href of [...links, '/study/words', '/questions', '/library']) {
     const s = await status(page, href!);
     expect(s === 200, `${who} 1280: ${href} answered ${s}`);
+  }
+  // Members: the header's Continue is there on every page but home, which has its own Continue card.
+  if (who === 'signed in') {
+    expect((await page.locator('header [data-header-continue]').count()) === 0, 'signed in 1280 /: the header Continue should be hidden on home');
+    await page.goto(BASE + '/questions', { waitUntil: 'load' });
+    expect(await page.locator('header [data-header-continue]').isVisible(), 'signed in 1280 /questions: the header Continue should show');
   }
   // The lesson page at desktop width: no tab bar either.
   await page.goto(BASE + '/course/1', { waitUntil: 'load' });
