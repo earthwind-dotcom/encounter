@@ -47,5 +47,11 @@ const label = await node1.locator('a').getAttribute('aria-label');
 if (!label?.endsWith(', done')) fail(`Session 1's node says "${label}"`);
 if ((await page.locator('.journey-map ol.lg\\:flex li[data-session="2"]').getAttribute('data-state')) !== 'here') fail('Session 2 is not "here"');
 
+// The Continue card lists the next session's steps, each linking into it.
+const stepLinks = page.locator('nav[aria-labelledby="steps-h"] a');
+const nSteps = await stepLinks.count();
+if (nSteps < 1 || nSteps > 5) fail(`the Continue card lists ${nSteps} steps`);
+if (!(await stepLinks.first().getAttribute('href'))?.startsWith('/course/2#')) fail('step links do not point into Session 2');
+
 await browser.close();
 console.log('e2e:home passed: 0/13 for a new member, 1/13 and Session 1 done after finishing it.');

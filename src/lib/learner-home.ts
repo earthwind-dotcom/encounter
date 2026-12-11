@@ -79,3 +79,28 @@ export function comeBackOn(lastFinished: string | null, groupNight: string | nul
   const day = addDays(lastFinished.slice(0, 10), 7);
   return day > today ? day : null;
 }
+
+export type StepState = 'done' | 'here' | 'todo';
+export interface StepRow {
+  id: string;
+  text: string;
+  /** Position in the whole session, from 0. */
+  index: number;
+  state: StepState;
+}
+
+/**
+ * The Continue card's "In this session" list: at most `max` steps, a window that keeps the step
+ * they were on in view (one step of context before it). Steps before theirs are ticked; with no
+ * recorded step (or one that no longer matches) nothing is ticked and the list starts at step one.
+ */
+export function stepWindow(steps: { id: string; text: string }[], at: { id: string; index: number } | null, max = 5): { rows: StepRow[]; total: number } {
+  const byId = at ? steps.findIndex((s) => s.id === at.id) : -1;
+  const cur = byId >= 0 ? byId : at && at.index < steps.length ? at.index : -1;
+  const start = cur < 0 ? 0 : Math.max(0, Math.min(cur - 1, steps.length - max));
+  const rows = steps.slice(start, start + max).map((s, i) => {
+    const index = start + i;
+    return { id: s.id, text: s.text, index, state: (cur < 0 ? 'todo' : index < cur ? 'done' : index === cur ? 'here' : 'todo') as StepState };
+  });
+  return { rows, total: steps.length };
+}

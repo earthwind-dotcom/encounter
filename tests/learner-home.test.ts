@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, comeBackOn, homeProgress, journeyStates, nextGroupNight } from '@/lib/learner-home';
+import { addDays, comeBackOn, homeProgress, journeyStates, nextGroupNight, stepWindow } from '@/lib/learner-home';
 
 /** The member home's numbers: rings, journey nodes, and the "this week" dates. */
 const totals = { course: 13, study: 19 };
@@ -69,5 +69,25 @@ describe('learner home: this week', () => {
     expect(comeBackOn('2026-12-01', null, '2026-12-10')).toBeNull();
     expect(comeBackOn(null, null, '2026-12-10')).toBeNull();
     expect(comeBackOn('2026-12-08', '2026-12-17', '2026-12-10')).toBe('2026-12-17');
+  });
+});
+
+describe('learner home: steps on the Continue card', () => {
+  const steps = Array.from({ length: 9 }, (_, i) => ({ id: `s${i}`, text: `Step ${i + 1}` }));
+  it('starts at step one with nothing ticked when no step is known', () => {
+    const w = stepWindow(steps, null);
+    expect(w.total).toBe(9);
+    expect(w.rows.map((r) => r.index)).toEqual([0, 1, 2, 3, 4]);
+    expect(w.rows.every((r) => r.state === 'todo')).toBe(true);
+  });
+  it('keeps the current step in view, with one before it, and ticks the earlier ones', () => {
+    const w = stepWindow(steps, { id: 's4', index: 4 });
+    expect(w.rows.map((r) => r.index)).toEqual([3, 4, 5, 6, 7]);
+    expect(w.rows.map((r) => r.state)).toEqual(['done', 'here', 'todo', 'todo', 'todo']);
+  });
+  it('never runs past the end, and finds the step by id first', () => {
+    expect(stepWindow(steps, { id: 's8', index: 0 }).rows.map((r) => r.index)).toEqual([4, 5, 6, 7, 8]);
+    expect(stepWindow(steps, { id: 'gone', index: 2 }).rows.find((r) => r.state === 'here')?.index).toBe(2);
+    expect(stepWindow(steps.slice(0, 3), { id: 's1', index: 1 }).rows.map((r) => r.state)).toEqual(['done', 'here', 'todo']);
   });
 });
