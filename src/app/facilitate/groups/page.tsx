@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
-import { requireFacilitator } from '@/lib/session';
+import { requireGroupLeader } from '@/lib/session';
+import { canFacilitate } from '@/lib/auth';
+import { cohortSkips } from '@/lib/cohorts';
+import { buildSchedule, formatClock, formatMeetingDate, nextMeeting, todayIn } from '@/lib/schedule';
 import { getDb } from '@/lib/db';
 import { cohortProgress, cohortsForFacilitator } from '@/lib/cohorts';
 import { getSessions } from '@/lib/content';
@@ -7,7 +10,7 @@ import { archiveCohortAction } from '@/app/actions';
 import { CreateCohortForm } from '@/components/cohort-forms';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { Archive, ArchiveRestore, CalendarDays, Check, Users } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowRight, CalendarDays, Check, Users } from 'lucide-react';
 import { IconTile, PageHeader } from '@/components/ui';
 import { QrCode } from '@/components/qr-code';
 import { CopyLink } from '@/components/copy-link';
@@ -19,9 +22,9 @@ import { Printer } from 'lucide-react';
 const COPY = {
   groups: { en: 'Groups', es: 'Grupos', pt: 'Grupos' },
   intro: {
-    en: 'A group is a table working through the course together. Share the join link, or put the table card with its QR code on the table; people can also type the code on their own page. You’ll see which sessions each person has marked done, so you know who to check in with. You will never see their notes or where they are with following Jesus. That stays theirs.',
-    es: 'Un grupo es una mesa que hace el curso junta. Comparte el enlace para unirse, o pon en la mesa la tarjeta con su código QR; también pueden escribir el código en su propia página. Verás qué sesiones marcó como hechas cada persona, para saber con quién conviene hablar. Nunca verás sus notas ni dónde están en cuanto a seguir a Jesús. Eso es de ellos.',
-    pt: 'Um grupo é uma mesa que faz o curso junta. Compartilhe o link para entrar, ou coloque na mesa o cartão com o código QR; as pessoas também podem digitar o código na própria página. Você verá quais sessões cada pessoa marcou como feitas, para saber com quem conversar. Nunca verá as notas delas nem onde estão em relação a seguir Jesus. Isso é delas.',
+    en: 'A group is a table working through the course together. Share the join link, or put the table card with its QR code on the table; people can also type the code on their own page. You’ll see which sessions each person has marked done, and you can keep a register of who came, which only the group’s leaders see, so you know who to check in with. You will never see their notes or where they are with following Jesus. That stays theirs.',
+    es: 'Un grupo es una mesa que hace el curso junta. Comparte el enlace para unirse, o pon en la mesa la tarjeta con su código QR; también pueden escribir el código en su propia página. Verás qué sesiones marcó como hechas cada persona, y puedes llevar una lista de quién vino, que solo ven quienes dirigen el grupo, para saber con quién conviene hablar. Nunca verás sus notas ni dónde están en cuanto a seguir a Jesús. Eso es de ellos.',
+    pt: 'Um grupo é uma mesa que faz o curso junta. Compartilhe o link para entrar, ou coloque na mesa o cartão com o código QR; as pessoas também podem digitar o código na própria página. Você verá quais sessões cada pessoa marcou como feitas, e pode manter uma lista de quem veio, que só quem conduz o grupo vê, para saber com quem conversar. Nunca verá as notas delas nem onde estão em relação a seguir Jesus. Isso é delas.',
   },
   none: { en: 'No groups yet.', es: 'Todavía no hay grupos.', pt: 'Ainda não há grupos.' },
   code: { en: 'Code', es: 'Código', pt: 'Código' },
@@ -42,6 +45,9 @@ const COPY = {
   reopen: { en: 'Reopen group', es: 'Reabrir grupo', pt: 'Reabrir grupo' },
   archive: { en: 'Archive group', es: 'Archivar grupo', pt: 'Arquivar grupo' },
   done: { en: 'done', es: 'hecha', pt: 'feita' },
+  open: { en: 'Tonight, attendance and schedule', es: 'Esta noche, asistencia y calendario', pt: 'Hoje à noite, presença e calendário' },
+  nextUp: { en: 'Next: Session', es: 'Próxima: sesión', pt: 'Próximo: sessão' },
+  coleads: { en: 'You co-lead this group', es: 'Eres colíder de este grupo', pt: 'Você é colíder deste grupo' },
 } satisfies Record<string, Record<Lang, string>>;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -50,10 +56,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 
 export default async function Groups() {
-  const me = await requireFacilitator();
+  const me = await requireGroupLeader();
   const db = await getDb();
   const cohorts = await cohortsForFacilitator(db, me);
   const progress = await Promise.all(cohorts.map((c) => cohortProgress(db, c.id)));
+  const skips = await Promise.all(cohorts.map((c) => cohortSkips(db, c.id)));
+  const today = todayIn();
   const lang = await getLang();
   const tx = (k: keyof typeof COPY) => pick(COPY[k], lang);
   const sessions = getSessions(lang);
@@ -61,7 +69,7 @@ export default async function Groups() {
   return (
     <div className="shell">
       <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={tx('groups')} title={tx('groups')} dek={tx('intro')} />
-      <div className="mt-8"><CreateCohortForm lang={lang} /></div>
+      {canFacilitate(me) && <div className="mt-8"><CreateCohortForm lang={lang} /></div>}
 
       {cohorts.length === 0 && (
         <div className="paper mt-8 flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
@@ -71,6 +79,8 @@ export default async function Groups() {
       )}
       {cohorts.map((c, i) => {
         const members = progress[i];
+        const next = nextMeeting(buildSchedule({ startsOn: c.starts_on, weekday: c.meets_weekday, skips: skips[i], count: sessions.length }).meetings, today);
+        const nextTitle = next ? sessions.find((s) => s.n === next.n)?.title : null;
         const pct = members.length ? Math.round((members.reduce((n, m) => n + m.done.length, 0) / (members.length * sessions.length)) * 100) : 0;
         return (
           <section key={c.id} className={`paper mt-6 p-5 sm:p-7 ${c.archived ? 'opacity-60' : ''}`} aria-labelledby={`g-${c.id}`}>
@@ -81,7 +91,14 @@ export default async function Groups() {
                   <span>{members.length} {members.length === 1 ? pick({ en: 'person', es: 'persona', pt: 'pessoa' }, lang) : pick({ en: 'people', es: 'personas', pt: 'pessoas' }, lang)}</span>
                   {c.starts_on && <span className="inline-flex items-center gap-1"><CalendarDays size={13} /> {pick(COPY.starts, lang)} {c.starts_on}</span>}
                   {me.role === 'admin' && c.facilitator_name && <span>{pick(COPY.ledBy, lang)} {c.facilitator_name}</span>}
+                  {c.coleads && <span>{pick(COPY.coleads, lang)}</span>}
                 </p>
+                {next && !c.archived && (
+                  <p className="sans mt-2 text-small font-medium text-[var(--accent-ink)]">
+                    {pick(COPY.nextUp, lang)} {next.n}, {formatMeetingDate(next.date, lang)}{c.meets_at ? `, ${formatClock(c.meets_at, lang)}` : ''}{nextTitle ? ` · ${nextTitle}` : ''}
+                  </p>
+                )}
+                <Link href={`/facilitate/groups/${c.id}`} className="btn btn-sm mt-3 min-h-11">{pick(COPY.open, lang)} <ArrowRight size={14} aria-hidden="true" /></Link>
               </div>
               <div className="well flex items-center gap-3 px-4 py-2.5">
                 <span className="kicker">{tx('code')}</span>

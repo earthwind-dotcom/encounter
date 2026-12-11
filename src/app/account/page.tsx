@@ -60,9 +60,9 @@ const COPY = {
   with: { en: 'with', es: 'con', pt: 'com' },
   leave: { en: 'Leave', es: 'Salir', pt: 'Sair' },
   facSees: {
-    en: 'Your facilitator will see which sessions you’ve marked done, so they know how you’re getting on. Never your notes, and never your answer to the private question.',
-    es: 'Tu facilitador verá qué sesiones marcaste como hechas, para saber cómo vas. Nunca tus notas, y nunca tu respuesta a la pregunta privada.',
-    pt: 'Seu facilitador verá quais sessões você marcou como feitas, para saber como você está indo. Nunca suas notas, e nunca sua resposta à pergunta privada.',
+    en: 'Your group’s leaders will see which sessions you’ve marked done and whether you came to each meeting, so they know how you’re getting on. Only they see that. Never your notes, and never your answer to the private question.',
+    es: 'Quienes dirigen tu grupo verán qué sesiones marcaste como hechas y si viniste a cada reunión, para saber cómo vas. Solo ellos lo ven. Nunca tus notas, y nunca tu respuesta a la pregunta privada.',
+    pt: 'Quem conduz seu grupo verá quais sessões você marcou como feitas e se você veio a cada encontro, para saber como você está indo. Só eles veem isso. Nunca suas notas, e nunca sua resposta à pergunta privada.',
   },
   facilitating: { en: 'Facilitating', es: 'Facilitar', pt: 'Facilitar' },
   facilitatingHint: { en: 'Your groups, requests to talk, and the guides.', es: 'Tus grupos, las solicitudes para hablar y las guías.', pt: 'Seus grupos, os pedidos de conversa e os guias.' },

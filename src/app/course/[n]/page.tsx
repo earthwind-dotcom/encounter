@@ -37,6 +37,7 @@ import { seo } from '@/lib/seo';
 import { OFFER_HREF } from '@/lib/routes';
 import { FOLLOW, FOLLOW_HREF, RHYTHM_HREF, STAGE_NAMES } from '@/lib/follow-copy';
 import { getDb } from '@/lib/db';
+import { leadsAnyGroup } from '@/lib/cohorts';
 import { autosaveLabels } from '@/lib/autosave-copy';
 import { BAR, FIRST_IMPRESSION_KEY, firstImpression, IMPRESSION } from '@/lib/finish';
 import { ReflectionField } from '@/components/reflection-field';
@@ -102,8 +103,10 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
   return { title, description: s.question, ...seo(path, lang, { title, description: s.question, type: 'article', gated: await isGatedView(path) }) };
 }
 
-export default async function SessionPage({ params }: { params: Promise<{ n: string }> }) {
+export default async function SessionPage({ params, searchParams }: { params: Promise<{ n: string }>; searchParams: Promise<{ guide?: string }> }) {
   const n = Number((await params).n);
+  // A group's Tonight card links here with ?guide=1: the leader's guide opens and is scrolled to.
+  const openGuide = (await searchParams).guide === '1';
   const lang = await getLang();
   const s = getSession(n, lang);
   if (!s) notFound();
@@ -114,7 +117,8 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const next = all.find((x) => x.n === n + 1);
   // Session 1 is open to anyone; the rest show their title, question and outline above the gate.
   const { user, locked } = await pageAccess(`/course/${n}`);
-  const facilitator = canFacilitate(user);
+  // Co-leaders a group leader added (any role) see the leader's guide too.
+  const facilitator = canFacilitate(user) || (!!user && (await leadsAnyGroup(await getDb(), user)));
   const key = sessionKey(n);
   const [tools, done, pdays, stageSet] = await Promise.all([
     locked ? Promise.resolve(null) : learnerState(key, lang),
@@ -435,7 +439,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           )}
 
           {facilitator && s.facilitator && (
-            <details className="paper group p-5 sm:p-7">
+            <details id="facilitator" open={openGuide || undefined} className="paper group scroll-mt-24 p-5 sm:p-7">
               <summary className="sans flex cursor-pointer list-none items-center gap-3 font-medium text-[var(--accent)]">
                 <Users size={17} /> {pick({ en: 'Facilitator guide', es: 'Guía para facilitadores', pt: 'Guia do facilitador' }, lang)}
                 <ChevronDown size={16} className="ml-auto transition-transform group-open:rotate-180" />

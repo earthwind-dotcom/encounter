@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { requireFacilitator, requireMember } from '@/lib/session';
+import { requireGroupLeader, requireMember } from '@/lib/session';
+import { parseRunOfShow, partCopy, tableQuestions } from '@/lib/group-night';
+import { isClockTime, isIsoDate } from '@/lib/schedule';
 import { getSessions } from '@/lib/content';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
@@ -16,9 +18,9 @@ function copyFor(lang: Lang): SheetCopy {
   const p = (o: { en: string; es: string; pt: string }) => pick(o, lang);
   return {
     intro: p({
-      en: 'Pick the session and the start time. The clock times follow the kit’s shape. Write in who does what, then print one copy for each person on the team.',
-      es: 'Elige la sesión y la hora de inicio. Los horarios siguen la forma del kit. Escribe quién hace qué y luego imprime una copia para cada persona del equipo.',
-      pt: 'Escolha a sessão e o horário de início. Os horários seguem o formato do kit. Escreva quem faz o quê e imprima uma cópia para cada pessoa da equipe.',
+      en: 'Pick the session and the start time. The parts and clock times come from that session’s own run of show in the leader’s guide. Write in who does what, then print one copy for each person on the team.',
+      es: 'Elige la sesión y la hora de inicio. Las partes y los horarios salen del orden de la sesión en la guía para facilitar. Escribe quién hace qué y luego imprime una copia para cada persona del equipo.',
+      pt: 'Escolha a sessão e o horário de início. As partes e os horários vêm do roteiro da própria sessão no guia de quem conduz. Escreva quem faz o quê e imprima uma cópia para cada pessoa da equipe.',
     }),
     print: p({ en: 'Print the sheet', es: 'Imprimir la hoja', pt: 'Imprimir o roteiro' }),
     session: p({ en: 'Session', es: 'Sesión', pt: 'Sessão' }),
@@ -28,12 +30,10 @@ function copyFor(lang: Lang): SheetCopy {
     nightTitle: p({ en: 'Encounter group night', es: 'Noche de grupo de Encounter', pt: 'Noite de grupo do Encounter' }),
     passage: p({ en: 'Passage', es: 'Pasaje', pt: 'Passagem' }),
     min: 'min',
-    parts: [
-      { mins: 20, name: p({ en: 'Gather', es: 'Reunirse', pt: 'Acolher' }), what: p({ en: 'Welcome at the door, food or drinks, names. One easy question for everyone.', es: 'Bienvenida en la puerta, comida o bebida, nombres. Una pregunta fácil para todos.', pt: 'Boas-vindas na porta, comida ou bebida, nomes. Uma pergunta fácil para todos.' }) },
-      { mins: 35, name: p({ en: 'Word', es: 'Palabra', pt: 'Palavra' }), what: p({ en: 'Read the passage aloud. The session talk. Three to five minutes of silence. Two or three of the session’s questions.', es: 'Leer el pasaje en voz alta. La charla de la sesión. De tres a cinco minutos de silencio. Dos o tres preguntas de la sesión.', pt: 'Ler a passagem em voz alta. A palestra da sessão. De três a cinco minutos de silêncio. Duas ou três perguntas da sessão.' }) },
-      { mins: 25, name: p({ en: 'Table', es: 'Mesa', pt: 'Mesa' }), what: p({ en: 'Groups of three or four. The harder questions, or the practice for the week.', es: 'Grupos de tres o cuatro. Las preguntas más difíciles, o la práctica de la semana.', pt: 'Grupos de três ou quatro. As perguntas mais difíceis, ou a prática da semana.' }) },
-      { mins: 10, name: p({ en: 'Sending', es: 'Envío', pt: 'Envio' }), what: p({ en: 'The practice in one sentence. One small next step. Thank people and finish on time.', es: 'La práctica en una frase. Un pequeño paso siguiente. Dar las gracias y terminar a tiempo.', pt: 'A prática em uma frase. Um pequeno próximo passo. Agradecer e terminar no horário.' }) },
-    ],
+    question: p({ en: 'Tonight’s question', es: 'La pregunta de la noche', pt: 'A pergunta da noite' }),
+    tableQs: p({ en: 'At the table', es: 'En la mesa', pt: 'Na mesa' }),
+    total: p({ en: 'in all', es: 'en total', pt: 'no total' }),
+    finish: p({ en: 'Finish', es: 'Fin', pt: 'Fim' }),
     practice: p({ en: 'This week’s practice', es: 'La práctica de la semana', pt: 'A prática da semana' }),
     nextStep: p({ en: 'One small next step', es: 'Un pequeño paso siguiente', pt: 'Um pequeno próximo passo' }),
     rolesTitle: p({ en: 'Who does what', es: 'Quién hace qué', pt: 'Quem faz o quê' }),
@@ -68,16 +68,38 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** A printable one-page plan for one group night, built from the group night kit. */
-export default async function RunSheetPage() {
+export default async function RunSheetPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   await requireMember('/facilitate/group-kit/run-sheet');
-  await requireFacilitator();
+  await requireGroupLeader('/facilitate/group-kit/run-sheet');
   const lang = await getLang();
-  const sessions = getSessions(lang).map((s) => ({ n: s.n, title: s.title, passage: s.passage, practice: s.practice, nextStep: s.nextStep }));
+  const sessions = getSessions(lang).map((s) => {
+    const run = parseRunOfShow(s.facilitator);
+    return {
+      n: s.n,
+      title: s.title,
+      passage: s.passage,
+      practice: s.practice,
+      nextStep: s.nextStep,
+      question: s.question,
+      tableQuestions: tableQuestions(s.participant),
+      parts: (run?.parts ?? []).map((part) => ({ ...partCopy(part, lang), mins: part.mins })),
+      note: run?.note ?? '',
+    };
+  });
+  // A group's Tonight card opens the sheet already set: ?n=4&date=2027-01-14&start=19:00&place=…
+  const q = await searchParams;
+  const n = Number(q.n);
+  const preset = {
+    n: sessions.some((s) => s.n === n) ? n : undefined,
+    date: isIsoDate(q.date) ? q.date : undefined,
+    start: isClockTime(q.start) ? q.start : undefined,
+    place: typeof q.place === 'string' ? q.place.slice(0, 120) : undefined,
+  };
   return (
     <div className="shell">
       <PageHeader className="no-print" crumb={{ href: '/facilitate/group-kit', label: pick(T.kit, lang) }} kicker={pick(T.kicker, lang)} title={pick(T.title, lang)} />
       <div className="rise rise-1 mt-8">
-        <RunSheet sessions={sessions} copy={copyFor(lang)} />
+        <RunSheet sessions={sessions} copy={copyFor(lang)} preset={preset} lang={lang} />
       </div>
     </div>
   );
