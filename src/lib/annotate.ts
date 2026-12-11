@@ -22,6 +22,17 @@ export function marginLabels(html: string): string {
   });
 }
 
+/**
+ * The guide's "Kind of writing" line (an italic paragraph of its own, "*Kind of writing: a headline.
+ * ...*") becomes a gloss: in the margin beside the text it describes on wide screens, a small ruled
+ * aside inline on phones (critic panel F137). The label keeps the guide's own words and language.
+ */
+export function marginGlosses(html: string): string {
+  return html.replace(/<p><em>((?:Kind|Kinds) of writing|Tipos? de escrito|Tipos? de texto|Gêneros?(?: literários?)?):\s*([\s\S]*?)<\/em><\/p>/g, (_w, k: string, body: string) =>
+    `<p class="margin-gloss"><span class="gloss-k">${k}</span>${body.trim()}</p>`,
+  );
+}
+
 const KEYS = Object.keys(CONFIDENCE) as (keyof typeof CONFIDENCE)[];
 const LEGACY_LABEL = /\s*\[(consensus|strong majority|debated|our read|rejected)\]\s*/i;
 

@@ -12,6 +12,8 @@ interface Neighbor {
   href: string;
   title: string;
   label: string;
+  /** The next lesson's question, shown on the end card so you see what you're moving on to. */
+  question?: string;
 }
 
 interface Labels {
@@ -154,7 +156,7 @@ export function LessonComplete({
 
   return (
     <>
-      <section ref={card} className="paper no-print relative overflow-hidden !rounded-surface p-6 sm:p-8" aria-label={labels.endOf}>
+      <section ref={card} id="end" className="paper no-print relative scroll-mt-36 overflow-hidden !rounded-surface p-6 sm:p-8" aria-label={labels.endOf}>
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,var(--accent-glow),transparent)] blur-2xl" />
         <div className="relative flex flex-wrap items-center gap-5">
           <span
@@ -207,6 +209,14 @@ export function LessonComplete({
             </p>
           )}
         </div>
+        {next?.question && (
+          // The next session as a card: its number and its question, so the reader knows what they're
+          // walking into. The button above is the way on (it marks this one done first).
+          <div className="end-next relative mt-6 border-t border-[var(--rule)] pt-5" data-end-next="">
+            <p className="kicker">{next.label}</p>
+            <p className="mt-2 max-w-[44ch] text-body italic leading-snug text-[var(--ink-soft)]">{next.question}</p>
+          </div>
+        )}
         {extra && <div className="relative mt-7 border-t border-[var(--rule)] pt-6">{extra}</div>}
         {/* Completion is announced, not only shown. */}
         <p role="status" aria-live="polite" className="sr-only">{announce}</p>

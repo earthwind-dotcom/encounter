@@ -36,3 +36,15 @@ export interface LessonStep {
   id: string;
   text: string;
 }
+
+/** One stop on the step rail: a section of the lesson, in page order. */
+export interface ReaderEntry {
+  /** The id of the element on the page it jumps to. */
+  id: string;
+  text: string;
+  kind: 'read' | 'step' | 'write' | 'practice' | 'questions' | 'end';
+  /** For the guide's own steps: their index among the lesson's steps (what "pick up where you left off" saves). */
+  step?: number;
+  /** Boxes inside this step ("Behind this"), listed under it. */
+  subs?: { id: string; text: string }[];
+}

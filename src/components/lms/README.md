@@ -7,7 +7,7 @@ languages or copy: a page maps its own content into the shapes in `types.ts` and
 | Component | What it does |
 |---|---|
 | `CourseOutline` | Rail beside a lesson: modules, lessons, ticks, progress bar. Collapses to a panel on phones. Pass `key={currentId}`. |
-| `LessonSteps` | The lesson's `<h2>` sections as a sticky row of steps, lit as you scroll. Feed it `withToc()` output. |
+| `LessonReader` | The lesson reader's frame (L4): a step rail (sticky on desktop; a row in the top bar plus a sheet on phones) lit by scroll-spy, docked autosaving notes, and j/k between steps. Feed it `readerEntries()` (src/lib/reader-entries.ts). |
 | `LessonMedia` | Video or audio talk: native controls, captions track, resume where you stopped (localStorage), speed, `onMostlyDone` at 90%. |
 | `LessonComplete` | End-of-lesson panel: one action ("Done, next lesson", then "Next: <title>"); moves on only after a confirmed save and announces it. A phone bar with prev / the same action / next, which hides while the end card is on screen, while scrolling down and while typing. |
 | `step-signal.ts` | Tells the phone bar which step the reader is on: its centre button reads "Next step" (jumps to the next step) until the last step, then "Finish". Finishing shows a done state for `DONE_STATE_MS` (650ms) before moving on, the last lesson to the host's `finishHref`. |

@@ -14,13 +14,12 @@ import { completedKeys, learnerState, noteVisit } from '@/lib/learner';
 import { courseModules, sessionKey } from '@/lib/course-outline';
 import { numberWord, passageNote, pick, sessionTime, t } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
-import { LearnerTools } from '@/components/learner-tools';
 import { promoteLeadLabels, withToc } from '@/lib/toc';
 import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, Lock, LogIn, MessageCircle, NotebookPen, PencilLine, Sprout, Users } from 'lucide-react';
-import { ReadingProgress } from '@/components/reading';
-import { marginLabels, STEP_WORD } from '@/lib/annotate';
-import { CourseOutline } from '@/components/lms/course-outline';
-import { LessonSteps } from '@/components/lms/lesson-steps';
+import { marginGlosses, marginLabels, STEP_WORD } from '@/lib/annotate';
+import { LessonReader } from '@/components/lms/lesson-reader';
+import { behindId, readerEntries } from '@/lib/reader-entries';
+import { READER, readerLabels } from '@/lib/reader-copy';
 import { LessonMedia } from '@/components/lms/lesson-media';
 import { LessonComplete } from '@/components/lms/lesson-complete';
 import { PrintButton } from '@/components/lms/print-button';
@@ -154,62 +153,95 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const raises = questionsForSession(n, lang);
   const guide = s.practiceSlug ? getPractice(s.practiceSlug, lang) : null;
 
-  return (
-    <article className="shell pb-28 pt-8 lg:pb-10">
-      <ReadingProgress />
-      <div className="grid gap-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-10">
-        <aside className="no-print lg:sticky lg:top-24 lg:self-start">
-          <CourseOutline
-            key={key}
-            modules={modules}
-            currentId={key}
-            labels={{ outline: pick(L.outline, lang), done: pick(L.done, lang), of: pick(L.of, lang), minutes: pick(L.min, lang), show: pick(L.show, lang), hide: pick(L.hide, lang), locked: t('freeAccountNeeded', lang) }}
+  const headBlock = (
+    <header className="rise">
+      <p className="kicker lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
+        <Link href="/course" className="kicker kicker-accent hidden hover:text-[var(--ink)] lg:inline">{t('navCourse', lang)}</Link>
+        <span aria-hidden="true" className="hidden text-[var(--rule-strong)] lg:inline">/</span>
+        <span className="kicker-accent sm:hidden">{label(s)} · </span>
+        <span>{pick(UNIT, lang)} {s.unit}<span className="hidden sm:inline"> · {pick(UNITS[s.unit], lang)}</span></span>
+      </p>
+      <div className="mt-3 flex items-start gap-5 sm:mt-5">
+        <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
+        <div className="min-w-0">
+          <h1 className="page-title max-w-[24ch]" lang={textLang}>{s.title}</h1>
+          <p className="sans mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-[var(--ink-soft)] sm:mt-4">
+            <span className="inline-flex items-center gap-1.5"><Clock size={14} aria-hidden="true" /> {sessionTime(s.minutes, lang, !!s.practice)}</span>
+            <span className="inline-flex items-center gap-1.5"><BookOpen size={14} aria-hidden="true" /> <span dangerouslySetInnerHTML={{ __html: inline.parseInline(s.passage.replace(/\.$/, '')) as string }} /></span>
+            {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
+            {s.status === 'outline' && <span className="pill">{pick({ en: 'Outline', es: 'Esquema', pt: 'Esboço' }, lang)}</span>}
+          </p>
+        </div>
+      </div>
+      {!s.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+    </header>
+  );
+  const askBlock = (
+    <div className="ask rise rise-1">
+      <p className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {pick({ en: 'The question', es: 'La pregunta', pt: 'A pergunta' }, lang)}</p>
+      <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]" lang={textLang}>{s.question}</p>
+    </div>
+  );
+
+  if (locked) {
+    return (
+      <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
+        <div className="mx-auto max-w-[52rem] space-y-6">
+          {headBlock}
+          {askBlock}
+          <StepsPreview steps={toc} label={pick(L.steps, lang)} />
+          <JoinPanel
+            lang={lang}
+            next={`/course/${n}`}
+            title={`${pick(SESSION, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
+            body={pick({ en: 'Session 1 is open to anyone. A free account opens the other twelve, keeps your place, and holds private notes nobody else can read. No mailing list.', es: 'La sesión 1 está abierta para todos. Una cuenta gratis abre las otras doce, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'A sessão 1 é aberta a todos. Uma conta grátis abre as outras doze, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
           />
-        </aside>
+          <SessionQuestions questions={raises} lang={lang} />
+          <p className="sans text-center text-small text-[var(--ink-soft)]">
+            <Link href="/course/1">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
+          </p>
+        </div>
+      </article>
+    );
+  }
 
-        <div className="min-w-0 space-y-6">
-          <div className="rise pt-2">
-            <p className="kicker flex flex-wrap items-center gap-2">
-              <Link href="/course" className="kicker kicker-accent hover:text-[var(--ink)]">{t('navCourse', lang)}</Link>
-              <span aria-hidden="true" className="text-[var(--rule-strong)]">/</span>
-              <span>{pick(UNIT, lang)} {s.unit} · {pick(UNITS[s.unit], lang)}</span>
-            </p>
-            <div className="mt-5 flex items-start gap-5">
-              <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
-              <div className="min-w-0">
-                <h1 className="page-title max-w-[24ch]" lang={textLang}>{s.title}</h1>
-                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
-                  <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {sessionTime(s.minutes, lang, !!s.practice)}</span>
-                  <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> <span dangerouslySetInnerHTML={{ __html: inline.parseInline(s.passage.replace(/\.$/, '')) as string }} /></span>
-                  {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
-                  {s.status === 'outline' && <span className="pill">{pick({ en: 'Outline', es: 'Esquema', pt: 'Esboço' }, lang)}</span>}
-                </p>
-              </div>
-            </div>
-            {!s.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
-          </div>
+  // The reader's rail: the text, the guide's steps with their "Behind this" boxes, then what follows the guide.
+  const entries = readerEntries({
+    read: passages.length ? { id: 'passage', text: pick(READER.read, lang) } : undefined,
+    toc,
+    blocks,
+    after: [
+      ...(n === 1 ? [{ id: 'first-impression', text: pick(READER.firstImpression, lang), kind: 'write' as const }] : []),
+      ...(s.practice || nextStep ? [{ id: 'practice', text: pick(READER.practice, lang), kind: 'practice' as const }] : []),
+      ...(raises.length ? [{ id: 'questions', text: pick(READER.questions, lang), kind: 'questions' as const }] : []),
+    ],
+    end: { id: 'end', text: pick(done.has(key) ? READER.doneSession : READER.endSession, lang) },
+  });
+  const part = modules.find((m) => m.lessons.some((l) => l.id === key));
+  let behind = 0;
 
-          <div className="ask rise rise-1">
-            <p className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {pick({ en: 'The question', es: 'La pregunta', pt: 'A pergunta' }, lang)}</p>
-            <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]" lang={textLang}>{s.question}</p>
-          </div>
+  return (
+    <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
+      <LessonReader
+        entries={entries}
+        head={`${label(s)} ${pick(L.of, lang)} ${all.length}`}
+        part={part && { title: `${pick(UNIT, lang)} ${part.badge} · ${part.title}`, count: `${part.lessons.filter((l) => l.done).length}/${part.lessons.length}`, lessons: part.lessons, currentId: key }}
+        labels={readerLabels(lang, 'session')}
+        itemKey={key}
+        lang={lang}
+        userId={user?.id ?? null}
+        initialNote={tools?.initialNote ?? ''}
+        lessonDone={done.has(key)}
+        prev={prev && { href: `/course/${prev.n}`, label: label(prev) }}
+        next={next && { href: `/course/${next.n}`, label: label(next) }}
+        allHref="/course"
+        returnTo={`/course/${n}`}
+        textLang={textLang}
+      >
+        <div className="space-y-6">
+          {headBlock}
+          {askBlock}
 
-          {locked ? (
-            <>
-              <StepsPreview steps={toc} label={pick(L.steps, lang)} />
-              <JoinPanel
-                lang={lang}
-                next={`/course/${n}`}
-                title={`${pick(SESSION, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
-                body={pick({ en: 'Session 1 is open to anyone. A free account opens the other twelve, keeps your place, and holds private notes nobody else can read. No mailing list.', es: 'La sesión 1 está abierta para todos. Una cuenta gratis abre las otras doce, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'A sessão 1 é aberta a todos. Uma conta grátis abre as outras doze, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
-              />
-              <SessionQuestions questions={raises} lang={lang} />
-              <p className="sans text-center text-small text-[var(--ink-soft)]">
-                <Link href="/course/1">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
-              </p>
-            </>
-          ) : (
-          <>
           {s.media && (
             <LessonMedia
               kind={s.media.kind}
@@ -222,26 +254,25 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             />
           )}
 
-          <PassageReader
-            passages={passages}
-            labels={{
-              title: pick({ en: 'Read the text', es: 'Lee el texto', pt: 'Leia o texto' }, lang),
-              translation: 'World English Bible',
-              readAll: pick({ en: 'Read all', es: 'Leer todo', pt: 'Ler tudo' }, lang),
-              fold: pick({ en: 'Fold', es: 'Mostrar menos', pt: 'Recolher' }, lang),
-              note: passageNote(lang, s.translated),
-            }}
-          />
-
-          {studyRef && (
-            <p className="sans -mt-2 text-small">
-              <Link href={`/study/words?ref=${encodeURIComponent(studyRef)}`} className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-ink)]">
-                <Languages size={15} aria-hidden="true" /> {pick(L.studyPassage, lang)}
-              </Link>
-            </p>
-          )}
-
-          <LessonSteps steps={toc} label={pick(L.steps, lang)} track={user ? { itemKey: key, lang } : undefined} />
+          <div id="passage" className="scroll-mt-36">
+            <PassageReader
+              passages={passages}
+              labels={{
+                title: pick(READER.read, lang),
+                translation: 'World English Bible',
+                readAll: pick({ en: 'Read all', es: 'Leer todo', pt: 'Ler tudo' }, lang),
+                fold: pick({ en: 'Fold', es: 'Mostrar menos', pt: 'Recolher' }, lang),
+                note: passageNote(lang, s.translated),
+              }}
+            />
+            {studyRef && (
+              <p className="sans mt-3 text-small">
+                <Link href={`/study/words?ref=${encodeURIComponent(studyRef)}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-[var(--accent-ink)]">
+                  <Languages size={15} aria-hidden="true" /> {pick(L.studyPassage, lang)}
+                </Link>
+              </p>
+            )}
+          </div>
 
           {s.status === 'outline' && (
             <p className="sans flex items-start gap-3 rounded-control border border-dashed border-[var(--rule-strong)] bg-[var(--glass-inner-2)] p-4 text-small leading-relaxed text-[var(--ink-soft)]">
@@ -252,15 +283,15 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             </p>
           )}
 
-          {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
+          {/* The guide on paper; step markers, evidence labels and glosses sit in its margin when there's room. */}
           <div className="annotated">
             <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
               {blocks.map((b, i) =>
                 b.kind === 'html' ? (
                   // Later runs carry on the step count of the first (`.prose-cont` in globals.css).
-                  <div key={i} className={`prose lesson-prose${i ? ' prose-cont' : ''}`} lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(b.html) }} />
+                  <div key={i} className={`prose lesson-prose${i ? ' prose-cont' : ''}`} lang={textLang} dangerouslySetInnerHTML={{ __html: marginGlosses(marginLabels(b.html)) }} />
                 ) : b.kind === 'behind' ? (
-                  <BehindThis key={i} title={b.title} refs={b.refs} html={b.html} lang={lang} textLang={textLang} translated={s.translated} />
+                  <BehindThis key={i} id={behindId(behind++)} title={b.title} refs={b.refs} html={b.html} lang={lang} textLang={textLang} translated={s.translated} />
                 ) : (
                   <StoryTimeline key={i} lang={textLang} />
                 ),
@@ -336,7 +367,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             </section>
           )}
 
-          <SessionQuestions questions={raises} lang={lang} />
+          <div id="questions" className="scroll-mt-36">
+            <SessionQuestions questions={raises} lang={lang} />
+          </div>
 
           {s.invitation && (
             <section className="paper relative overflow-hidden rounded-surface p-6 sm:p-9" aria-labelledby="invite">
@@ -387,9 +420,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             </section>
           )}
 
-          {tools && tools.signedIn ? (
-            <LearnerTools {...tools} returnTo={`/course/${n}`} progress={false} />
-          ) : (
+          {!user && (
             <JoinPanel
               lang={lang}
               next={`/course/${n}`}
@@ -413,7 +444,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             signedIn={!!user}
             initialDone={done.has(key)}
             prev={prev && { href: `/course/${prev.n}`, title: prev.title, label: label(prev) }}
-            next={next && { href: `/course/${next.n}`, title: next.title, label: label(next) }}
+            next={next && { href: `/course/${next.n}`, title: next.title, label: label(next), question: next.question }}
             lessonLabel={label(s)}
             finishHref="/course/complete"
             returnTo={`/course/${n}`}
@@ -440,10 +471,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           <p className="no-print text-center">
             <PrintButton label={pick(L.print, lang)} />
           </p>
-          </>
-          )}
         </div>
-      </div>
+      </LessonReader>
     </article>
   );
 }
+

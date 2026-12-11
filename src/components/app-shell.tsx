@@ -180,12 +180,12 @@ export function LearnMenu({ label, tracks }: { label: string; tracks: LearnTrack
 /* ------------------------------------------------------------------ phone: sheets */
 
 /** A bottom sheet as a native modal <dialog>: focus trap, Escape and the top layer come from the browser. */
-function Sheet({ id, label, closeLabel, children }: { id: string; label: string; closeLabel: string; children: React.ReactNode }) {
+export function Sheet({ id, label, closeLabel, children, className = '' }: { id: string; label: string; closeLabel: string; children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const path = usePathname();
   useEffect(() => ref.current?.close(), [path]);
   return (
-    <dialog id={id} ref={ref} aria-label={label} className="sheet" onClick={(e) => e.target === ref.current && ref.current?.close()}>
+    <dialog id={id} ref={ref} aria-label={label} className={`sheet ${className}`} onClick={(e) => e.target === ref.current && ref.current?.close()}>
       <div className="sheet-body">
         <span aria-hidden="true" className="sheet-handle" />
         <div className="flex items-center justify-between pb-1 pl-6 pr-3 pt-2">
@@ -200,7 +200,7 @@ function Sheet({ id, label, closeLabel, children }: { id: string; label: string;
   );
 }
 
-const openSheet = (id: string) => (document.getElementById(id) as HTMLDialogElement | null)?.showModal();
+export const openSheet = (id: string) => (document.getElementById(id) as HTMLDialogElement | null)?.showModal();
 /** Closes the open sheet when the link points at the page you're already on (no navigation happens). */
 const closeIfHere = (path: string, href: string, id: string) => {
   if (isCurrent(path, href.split(/[?#]/)[0])) (document.getElementById(id) as HTMLDialogElement | null)?.close();

@@ -17,12 +17,12 @@ const L = {
  * rendered Markdown from the session file; the references are read with the same passage reader
  * as the session's own text.
  */
-export function BehindThis({ title, refs, html, lang, textLang, translated }: { title: string; refs: string; html: string; lang: Lang; textLang: Lang; translated: boolean }) {
+export function BehindThis({ id, title, refs, html, lang, textLang, translated }: { id?: string; title: string; refs: string; html: string; lang: Lang; textLang: Lang; translated: boolean }) {
   const passages = parseRefs(refs)
     .map((r) => ({ label: refLabel(r, lang), verses: getPassage(r) }))
     .filter((p) => p.verses.length);
   return (
-    <aside className="behind-box" aria-label={`${pick(L.kicker, textLang)}: ${title}`}>
+    <aside id={id} className="behind-box" aria-label={`${pick(L.kicker, textLang)}: ${title}`}>
       <p className="kicker kicker-accent flex flex-wrap items-center gap-x-2 gap-y-1">
         <ScrollText size={14} aria-hidden="true" /> {pick(L.kicker, textLang)}
         <span aria-hidden="true" className="text-[var(--rule-strong)]">/</span>
