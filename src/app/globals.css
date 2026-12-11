@@ -367,6 +367,8 @@ a:hover { color: var(--ink); }
   padding: .55rem .9rem; border-radius: var(--radius-sm); border: 1px solid var(--rule); background: var(--glass-inner-2);
 }
 .pill-ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+.pill-warn { color: var(--ink); background: color-mix(in srgb, var(--gold) 22%, transparent); border-color: transparent; }
+.pill-danger { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: transparent; }
 
 .field { display: block; margin-bottom: 1.1rem; }
 .field span { display: block; font-family: var(--sans); font-size: var(--text-micro); font-weight: 550; color: var(--ink-soft); margin-bottom: .4rem; }

@@ -59,9 +59,9 @@ const COPY = {
   },
   message: { en: 'If you send a message', es: 'Si envías un mensaje', pt: 'Se você enviar uma mensagem' },
   messageP: {
-    en: 'We keep your name, how to reach you, and what you wrote, so someone can reply. Only the people who answer messages can see them.',
-    es: 'Guardamos tu nombre, cómo contactarte y lo que escribiste, para que alguien pueda responderte. Solo las personas que responden los mensajes pueden verlos.',
-    pt: 'Guardamos seu nome, como falar com você e o que você escreveu, para que alguém possa responder. Só as pessoas que respondem às mensagens podem vê-las.',
+    en: 'We keep your name, how to reach you, and what you wrote, so someone can reply. Only Irwin can read messages; group leaders and facilitators can’t. When a message arrives he gets an email saying only its topic and language, never your name or what you wrote.',
+    es: 'Guardamos tu nombre, cómo contactarte y lo que escribiste, para que alguien pueda responderte. Solo Irwin puede leer los mensajes; los líderes de grupo y los facilitadores no. Cuando llega un mensaje, él recibe un correo que dice solo el tema y el idioma, nunca tu nombre ni lo que escribiste.',
+    pt: 'Guardamos seu nome, como falar com você e o que você escreveu, para que alguém possa responder. Só o Irwin pode ler as mensagens; líderes de grupo e facilitadores não. Quando chega uma mensagem, ele recebe um e-mail dizendo só o tema e o idioma, nunca seu nome nem o que você escreveu.',
   },
   suggest: { en: 'If you suggest an edit', es: 'Si sugieres una corrección', pt: 'Se você sugerir uma correção' },
   suggestP: {

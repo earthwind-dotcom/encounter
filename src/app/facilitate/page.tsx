@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FIRST_NIGHT_HREF, FN } from '@/lib/first-night-copy';
 import { requireFacilitator } from '@/lib/session';
+import { canReadTalk } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
@@ -35,10 +36,18 @@ const COPY = {
   general: { en: 'general', es: 'general', pt: 'geral' },
   people: { en: 'People and roles', es: 'Personas y roles', pt: 'Pessoas e papéis' },
   rolesNote: {
-    en: 'Facilitators can read conversation requests and facilitator guides. They cannot read anyone’s notes.',
-    es: 'Los facilitadores pueden leer las solicitudes de conversación y las guías para facilitadores. No pueden leer las notas de nadie.',
-    pt: 'Facilitadores podem ler os pedidos de conversa e os guias do facilitador. Não podem ler as notas de ninguém.',
+    en: 'Facilitators can read the facilitator guides and run their own groups. Only admins read Talk messages. Nobody can read anyone’s notes.',
+    es: 'Los facilitadores pueden leer las guías para facilitadores y dirigir sus propios grupos. Solo los administradores leen los mensajes de Habla con alguien. Nadie puede leer las notas de nadie.',
+    pt: 'Facilitadores podem ler os guias do facilitador e conduzir seus próprios grupos. Só administradores leem as mensagens do Fale com alguém. Ninguém pode ler as notas de ninguém.',
   },
+  guides: { en: 'Guides and groups', es: 'Guías y grupos', pt: 'Guias e grupos' },
+  facIntro: {
+    en: 'Your groups and the guides for running a night. Messages people send through Talk go only to Irwin, so private stories stay private.',
+    es: 'Tus grupos y las guías para dirigir una noche. Los mensajes que la gente envía por Habla con alguien le llegan solo a Irwin, para que las historias privadas sigan siendo privadas.',
+    pt: 'Seus grupos e os guias para conduzir uma noite. As mensagens que as pessoas enviam pelo Fale com alguém vão só para o Irwin, para que histórias pessoais continuem privadas.',
+  },
+  safetyFirst: { en: 'check for safety first', es: 'primero revisa su seguridad', pt: 'primeiro veja se está em segurança' },
+  waitingFor: { en: 'waiting', es: 'esperando', pt: 'aguardando' },
   name: { en: 'Name', es: 'Nombre', pt: 'Nome' },
   email: { en: 'Email', es: 'Correo', pt: 'E-mail' },
   role: { en: 'Role', es: 'Rol', pt: 'Papel' },
@@ -67,7 +76,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 
-interface Req { id: number; name: string; contact: string; topic: string; message: string; lang: string; status: string; created_at: Date }
+interface Req { id: number; name: string; contact: string; topic: string; message: string; lang: string; status: string; created_at: Date; replied_at: Date | null }
+
+/** Hours a message has waited without a reply. */
+const hoursWaiting = (d: Date, now = Date.now()) => Math.max(0, Math.floor((now - new Date(d).getTime()) / 3_600_000));
+const PINNED = new Set(['hurt', 'follow']);
 interface U { id: number; name: string; email: string; role: string; created_at: Date }
 
 export default async function Facilitate() {
@@ -75,15 +88,20 @@ export default async function Facilitate() {
   const lang = await getLang();
   const c = (k: keyof typeof COPY) => pick(COPY[k], lang);
   const db = await getDb();
+  const admin = canReadTalk(me);
+  // Talk messages and the stage counts are for admins only: a table leader might know, or be,
+  // the person a message is about.
   const [requests, users, [counts]] = await Promise.all([
-    db.query<Req>(`SELECT id, name, contact, topic, message, lang, status, created_at FROM conversation_requests
-                   ORDER BY (status = 'new') DESC, created_at DESC LIMIT 100`),
+    admin
+      ? db.query<Req>(`SELECT id, name, contact, topic, message, lang, status, created_at, replied_at FROM conversation_requests
+                   ORDER BY (status = 'new') DESC, (status = 'new' AND topic IN ('hurt', 'follow')) DESC, created_at DESC LIMIT 100`)
+      : Promise.resolve([] as Req[]),
     me.role === 'admin' ? db.query<U>('SELECT id, name, email, role, created_at FROM users ORDER BY created_at DESC LIMIT 200') : Promise.resolve([] as U[]),
     // Aggregate only. Individual stages are private to each person.
-    db.query<{ users: number; ready: number; following: number }>(`SELECT
+    admin ? db.query<{ users: number; ready: number; following: number }>(`SELECT
         (SELECT count(*)::int FROM users) AS users,
         (SELECT count(*)::int FROM journey_stage WHERE stage = 'ready') AS ready,
-        (SELECT count(*)::int FROM journey_stage WHERE stage = 'following') AS following`),
+        (SELECT count(*)::int FROM journey_stage WHERE stage = 'following') AS following`) : Promise.resolve([{ users: 0, ready: 0, following: 0 }]),
   ]);
   const fmt = (d: Date) => new Date(d).toLocaleString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -92,14 +110,16 @@ export default async function Facilitate() {
 
   return (
     <div className="shell">
-      <PageHeader kicker={t('desk', lang)} title={c('conversations')} dek={c('intro')}><p className="sans mt-4"><Link href={lhref(lang, FIRST_NIGHT_HREF)} className="inline-flex min-h-11 items-center text-ui font-medium" data-first-night>{pick(FN.deskLine, lang)} →</Link></p></PageHeader>
+      <PageHeader kicker={t('desk', lang)} title={admin ? c('conversations') : c('guides')} dek={admin ? c('intro') : c('facIntro')}><p className="sans mt-4"><Link href={lhref(lang, FIRST_NIGHT_HREF)} className="inline-flex min-h-11 items-center text-ui font-medium" data-first-night>{pick(FN.deskLine, lang)} →</Link></p></PageHeader>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label={c('waiting')} value={fresh} icon={<Inbox size={19} />} />
-        <Stat label={c('accounts')} value={counts.users} icon={<UsersRound size={19} />} />
-        <Stat label={c('sayReady')} value={counts.ready} icon={<Sunrise size={19} />} />
-        <Stat label={c('sayFollowing')} value={counts.following} icon={<Footprints size={19} />} />
-      </div>
+      {admin && (
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Stat label={c('waiting')} value={fresh} icon={<Inbox size={19} />} />
+          <Stat label={c('accounts')} value={counts.users} icon={<UsersRound size={19} />} />
+          <Stat label={c('sayReady')} value={counts.ready} icon={<Sunrise size={19} />} />
+          <Stat label={c('sayFollowing')} value={counts.following} icon={<Footprints size={19} />} />
+        </div>
+      )}
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Link href={lhref(lang, '/facilitate/groups')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]">
           <IconTile><Users size={19} /></IconTile>
@@ -131,7 +151,7 @@ export default async function Facilitate() {
         )}
       </div>
 
-      <ul className="mt-10 list-none space-y-4 p-0">
+      {admin && <ul className="mt-10 list-none space-y-4 p-0">
         {requests.length === 0 && (
           <li className="paper flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
             <IconTile><Inbox size={19} /></IconTile>
@@ -149,7 +169,12 @@ export default async function Facilitate() {
               </div>
               <div className="sans flex flex-wrap items-center gap-1.5">
                 <span className={`pill ${r.status === 'new' ? 'pill-accent' : r.status === 'replied' ? 'pill-ok' : ''}`}>{pick(STATUS[r.status as keyof typeof STATUS], lang) || r.status}</span>
-                <span className="pill">{r.topic || c('general')}</span>
+                {r.status === 'new' && (() => {
+                  const h = hoursWaiting(r.created_at);
+                  return <span className={`pill ${h >= 48 ? 'pill-danger' : h >= 24 ? 'pill-warn' : ''}`} data-age={h}>{c('waitingFor')} {h < 1 ? '<1h' : h < 24 ? `${h}h` : `${Math.floor(h / 24)}d ${h % 24}h`}</span>;
+                })()}
+                <span className={`pill ${PINNED.has(r.topic) ? 'pill-accent' : ''}`}>{r.topic || c('general')}</span>
+                {r.topic === 'hurt' && r.status === 'new' && <Link href="/talk#crisis-help" className="pill pill-danger">{c('safetyFirst')}</Link>}
                 <span className="pill uppercase">{r.lang}</span>
                 <span className="text-micro text-[var(--faint)]">{fmt(r.created_at)}</span>
               </div>
@@ -166,9 +191,9 @@ export default async function Facilitate() {
             </div>
           </li>
         ))}
-      </ul>
+      </ul>}
 
-      {me.role === 'admin' && (
+      {admin && (
         <section className="paper mt-12 p-5 sm:p-7" aria-labelledby="people">
           <h2 id="people" className="flex items-center gap-2.5 text-title font-medium"><ShieldCheck size={19} className="text-[var(--accent)]" /> {c('people')}</h2>
           <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('rolesNote')}</p>

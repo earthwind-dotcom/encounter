@@ -22,6 +22,7 @@ import {
   signupSameAnswer,
   throttle,
   unlinkGoogle,
+  canReadTalk,
 } from '@/lib/auth';
 import { clientIpFrom } from '@/lib/client-ip';
 import { isDeleteConfirmation } from '@/lib/delete-confirm';
@@ -346,13 +347,21 @@ export async function requestConversation(_: FormState, form: FormData): Promise
     'INSERT INTO conversation_requests (user_id, name, contact, topic, message, lang) VALUES ($1, $2, $3, $4, $5, $6)',
     [user?.id ?? null, parsed.data.name, parsed.data.contact, parsed.data.topic, parsed.data.message, isLang(lang) ? lang : 'en'],
   );
+  // Fire and forget: the person sees "sent" whether or not the alert email goes out.
+  const { notifyNewTalk } = await import('@/lib/talk-notify');
+  void notifyNewTalk({ topic: parsed.data.topic, lang: isLang(lang) ? lang : 'en' }).catch((err) => console.error('[talk] notify failed', err));
   return { ok: true };
 }
 
 export async function setRequestStatus(id: number, status: 'new' | 'replied' | 'closed') {
   const user = await getCurrentUser();
-  if (!user || (user.role !== 'facilitator' && user.role !== 'admin')) return;
-  await (await getDb()).query('UPDATE conversation_requests SET status = $1 WHERE id = $2', [status, id]);
+  if (!canReadTalk(user)) return;
+  await (await getDb()).query(
+    `UPDATE conversation_requests SET status = $1,
+       replied_at = CASE WHEN $1 = 'replied' THEN COALESCE(replied_at, now()) ELSE replied_at END
+     WHERE id = $2`,
+    [status, id],
+  );
   revalidatePath('/facilitate');
 }
 

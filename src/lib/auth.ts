@@ -186,6 +186,8 @@ export async function deleteSession(db: Db, token: string | undefined | null): P
 }
 
 export const canFacilitate = (user: Pick<User, 'role'> | null) => user?.role === 'facilitator' || user?.role === 'admin';
+/** Talk messages can hold disclosures of harm, sometimes by someone in a church: admins only, never table leaders. */
+export const canReadTalk = (user: Pick<User, 'role'> | null) => user?.role === 'admin';
 
 /**
  * Brute-force brake, three counters:
