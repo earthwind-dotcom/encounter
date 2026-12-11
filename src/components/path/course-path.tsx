@@ -47,11 +47,15 @@ export interface PathPart {
   stops: PathStop[];
 }
 
-export type PathKind = 'course' | 'study';
+/** A course (sessions), a study course (lessons), or a short track (steps), such as the leaders' first night. */
+export type PathKind = 'course' | 'study' | 'track';
 
 const L = {
   session: { en: 'Session', es: 'Sesión', pt: 'Sessão' },
   lesson: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
+  step: { en: 'Step', es: 'Paso', pt: 'Passo' },
+  steps: { en: 'steps', es: 'pasos', pt: 'passos' },
+  stepOne: { en: 'step', es: 'paso', pt: 'passo' },
   sessions: { en: 'sessions', es: 'sesiones', pt: 'sessões' },
   lessons: { en: 'lessons', es: 'lecciones', pt: 'lições' },
   lessonOne: { en: 'lesson', es: 'lección', pt: 'lição' },
@@ -143,7 +147,7 @@ function Rail({ done, from, to }: { done?: boolean; from?: 'badge'; to?: 'node' 
 }
 
 function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind: PathKind; member: boolean; started: boolean; lang: Lang }) {
-  const unit = pick(kind === 'course' ? L.session : L.lesson, lang);
+  const unit = pick(kind === 'course' ? L.session : kind === 'track' ? L.step : L.lesson, lang);
   const cta = member && started ? pick(L.continue, lang) : pick(L.begin, lang);
   const PIcon = stop.practice?.icon === 'notebook' ? NotebookPen : Sprout;
   return (
@@ -204,7 +208,7 @@ function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind:
 }
 
 function Stop({ stop, kind, member, lang, quiet }: { stop: PathStop; kind: PathKind; member: boolean; lang: Lang; quiet?: boolean }) {
-  const unit = pick(kind === 'course' ? L.session : L.lesson, lang);
+  const unit = pick(kind === 'course' ? L.session : kind === 'track' ? L.step : L.lesson, lang);
   return (
     <li id={`stop-${stop.n}`} data-stop={stop.n} data-state={member ? stop.state : stop.locked ? 'locked' : 'open'} className="path-row relative">
       <Rail done={member && stop.state === 'done'} />
@@ -255,7 +259,8 @@ export function CoursePath({
   // A visitor's lock marker says "Free account" once, on the first stop that needs one; the rest show the lock.
   const firstLocked = member ? undefined : all.find((s) => s.locked)?.n;
   const allDone = member && all.length > 0 && all.every((s) => s.state === 'done');
-  const unitPlural = (n: number) => (kind === 'course' ? pick(L.sessions, lang) : n === 1 ? pick(L.lessonOne, lang) : pick(L.lessons, lang));
+  const unitPlural = (n: number) =>
+    kind === 'course' ? pick(L.sessions, lang) : kind === 'track' ? pick(n === 1 ? L.stepOne : L.steps, lang) : n === 1 ? pick(L.lessonOne, lang) : pick(L.lessons, lang);
 
   return (
     <nav aria-label={label} className="course-path">

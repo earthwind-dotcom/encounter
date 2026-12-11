@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { FIRST_NIGHT_HREF, FN } from '@/lib/first-night-copy';
 import { requireFacilitator } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { setRequestStatus, setRole } from '@/app/actions';
@@ -87,7 +88,7 @@ export default async function Facilitate() {
 
   return (
     <div className="shell">
-      <PageHeader kicker={t('desk', lang)} title={c('conversations')} dek={c('intro')} />
+      <PageHeader kicker={t('desk', lang)} title={c('conversations')} dek={c('intro')}><p className="sans mt-4"><Link href={FIRST_NIGHT_HREF} className="inline-flex min-h-11 items-center text-ui font-medium" data-first-night>{pick(FN.deskLine, lang)} →</Link></p></PageHeader>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={c('waiting')} value={fresh} icon={<Inbox size={19} />} />

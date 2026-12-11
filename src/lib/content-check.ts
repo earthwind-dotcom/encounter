@@ -8,6 +8,7 @@ import {
   CourseDocMeta,
   describeIssues,
   FollowMeta,
+  LeaderMeta,
   LessonMeta,
   LibraryArticleMeta,
   LibrarySectionsSchema,
@@ -64,6 +65,7 @@ const MD_DIRS = {
   practices: PracticeMeta,
   words: WordFamilyMeta,
   follow: FollowMeta,
+  leaders: LeaderMeta,
   about: AboutMeta,
 } as const;
 type MdDir = keyof typeof MD_DIRS;
@@ -237,6 +239,7 @@ export function checkContent(root: string): Report {
     practices: ['order', 'kind'],
     words: ['order'],
     follow: ['order', 'track'],
+    leaders: ['order', 'track', 'part', 'minutes'],
     about: ['n'],
   };
   for (const d of docs.filter((x) => x.lang !== 'en')) {
@@ -267,6 +270,12 @@ export function checkContent(root: string): Report {
       const hrefs = (x: Data) => ((x.related ?? []) as { href?: string }[]).map((r) => r.href);
       if (!same(hrefs(en.data), hrefs(d.data))) err(d.file, `related: links ${hrefs(d.data).join(', ')} here, ${hrefs(en.data).join(', ')} in ${enFile}`, lineOf(d.raw, 'related'));
     }
+    if (d.dir === 'leaders') {
+      const links = (x: Data) => [(x.try as { href?: string } | undefined)?.href, ...((x.from ?? []) as { href?: string }[]).map((f) => f.href)];
+      if (!same(links(en.data), links(d.data))) err(d.file, `try/from: links ${links(d.data).join(', ')} here, ${links(en.data).join(', ')} in ${enFile}`, lineOf(d.raw, 'from'));
+      const n = (x: Data) => (Array.isArray(x.checklist) ? x.checklist.length : 0);
+      if (n(en.data) !== n(d.data)) err(d.file, `checklist: ${n(d.data)} items here, ${n(en.data)} in ${enFile}`, lineOf(d.raw, 'checklist'));
+    }
     if (d.dir === 'words') {
       const ws = (x: Data) => [((x.words ?? []) as { strong?: string }[]).map((w) => w.strong), x.verses];
       if (!same(ws(en.data), ws(d.data))) err(d.file, `words/verses: the Strong's numbers and verses differ from ${enFile}`, lineOf(d.raw, 'words'));
@@ -286,6 +295,7 @@ export function checkContent(root: string): Report {
     '/practices/[slug]': new Set(en('practices').map((d) => d.slug)),
     '/study/families/[slug]': new Set(en('words').map((d) => d.slug)),
     '/follow/first-weeks/[slug]': new Set(en('follow').filter((d) => d.data.track === 'first-weeks').map((d) => d.slug)),
+    '/facilitate/first-night/[slug]': new Set(en('leaders').filter((d) => d.data.track === 'first-night').map((d) => d.slug)),
     '/course/[n]': sessionNs,
     '/study/[n]': lessonNs,
     '/about/[slug]': new Set([...en('about').map((d) => d.slug), ...libSlugs('colophon')]),
@@ -305,6 +315,11 @@ export function checkContent(root: string): Report {
   };
   for (const d of docs) {
     for (const r of (Array.isArray(d.data.related) ? d.data.related : []) as { href?: unknown }[]) if (typeof r?.href === 'string') checkHref(d.file, r.href, lineOf(d.raw, 'related'));
+    if (d.dir === 'leaders') {
+      const t = d.data.try as { href?: unknown } | undefined;
+      if (typeof t?.href === 'string') checkHref(d.file, t.href, lineOf(d.raw, 'try'));
+      for (const f of (Array.isArray(d.data.from) ? d.data.from : []) as { href?: unknown }[]) if (typeof f?.href === 'string') checkHref(d.file, f.href, lineOf(d.raw, 'from'));
+    }
     const fmEnd = d.raw.length - d.body.length;
     for (const m of prose(d.body).matchAll(/\]\((\/[^)\s]*)/g)) checkHref(d.file, m[1], lineAt(d.raw, fmEnd + d.body.indexOf(m[1])));
     if (d.dir === 'course' && typeof d.data.practiceSlug === 'string' && !params['/practices/[slug]'].has(d.data.practiceSlug))
