@@ -14,7 +14,7 @@ const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:layout runs against a local server only, not ${BASE}`);
 
 const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/questions/trinity', '/questions/us-and-them', '/course', '/course/pathway/offer', '/study', '/practices', '/practices/lament', '/study/families', '/study/families/compassion', '/study/families/righteous', '/library', '/about', '/about/what', '/talk', '/signup', '/signin', '/forgot', '/privacy', '/does-not-exist'];
-const MEMBER = ['/', '/account', '/questions/bible-changed', '/course/1', '/facilitate/gospel-plainly', '/facilitate/group-kit', '/facilitate/group-kit/run-sheet', '/facilitate/pathway/overview', '/study', '/study/3', '/study/8', '/practices/read-mark', '/study/notebook', '/study/words?ref=Psalm%2023', '/library/reflections', '/library/reflections/meek', '/library/roots', '/facilitate', '/search?q=forgive'];
+const MEMBER = ['/', '/account', '/questions/bible-changed', '/course/1', '/course/4', '/course/5', '/course/10', '/facilitate/gospel-plainly', '/facilitate/group-kit', '/facilitate/group-kit/run-sheet', '/facilitate/pathway/overview', '/study', '/study/3', '/study/8', '/practices/read-mark', '/study/notebook', '/study/words?ref=Psalm%2023', '/library/reflections', '/library/reflections/meek', '/library/roots', '/facilitate', '/search?q=forgive'];
 const WIDTHS = [320, 390];
 
 async function overflow(page: Page) {

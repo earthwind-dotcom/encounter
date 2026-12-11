@@ -7,7 +7,7 @@ question: "¿Por qué los cristianos dicen que una ejecución del siglo I me imp
 passage: "Marcos 10:45; Romanos 3:21–26; Isaías 52:13–53:12."
 practice: "Nombra una cosa que cargas y que no logras soltar. Escríbela en un papel."
 nextStep: "Guarda el papel. La sesión 11 vuelve a él."
-invitation: "La oferta debajo de todas las imágenes es la misma: lo que cargas y no puedes soltar, él lo toma. Repasa brevemente El evangelio, en claro y pregunta, con claridad, si alguien quiere entregárselo esta noche."
+invitation: "La oferta debajo de todas las imágenes es la misma: tus faltas y su peso delante de Dios, y todo lo demás que cargas y no puedes soltar, él lo toma. Repasa brevemente El evangelio, en claro y pregunta, con claridad, si alguien quiere entregárselo esta noche."
 status: "published"
 source: "Session 10 — What his death was meant to mean.md"
 ---
@@ -33,7 +33,18 @@ Si Jesús mismo pronunció la frase del rescate está en debate. *[debated: much
 - Los primeros cristianos leyeron Isaías 53 a la luz de la muerte de Jesús desde muy temprano. *[strong majority]*
 - Si Jesús mismo se basó en ese texto es otra cuestión. *[debated: algunos especialistas piensan que sí; otros piensan que sus seguidores hicieron la conexión]*
 - Las imágenes vienen del templo, del mercado, del tribunal y del campo de batalla: los lugares donde la gente de ese mundo sabía lo que era quedar libre, perdonado o puesto en orden. *[consensus]*
-- Todas las imágenes apuntan a una sola oferta. Lo que cargas y no puedes soltar, él lo toma. *[our read]*
+- Todas las imágenes apuntan a una sola oferta. Tus faltas, y su peso delante de Dios, y todo lo demás que cargas y no puedes soltar: él lo toma, y te pone en paz con Dios. *[our read]*
+
+
+:::behind El sacrificio en su propio mundo | Éxodo 12:13; Levítico 16:20–22; Éxodo 6:6
+A oídos de hoy, un sacrificio puede sonar a sobornar a un dios enojado. En las propias Escrituras de Israel funciona al revés: es Dios quien da el medio, para que el mal hecho se pueda atender y él pueda seguir viviendo en medio de su pueblo. En la primera Pascua, la sangre en los marcos de las puertas señala las casas que Dios pasa de largo la noche en que saca a Israel de la esclavitud (Éxodo 12:13). En el Día de la Expiación, una vez purificado el santuario, el sacerdote pone las faltas del pueblo sobre un segundo macho cabrío, y este se las lleva al desierto (Levítico 16:20–22). Detrás de todo está la promesa de Dios en Éxodo 6:6, "Yo los rescataré", y la Biblia griega que leían los primeros cristianos usa ahí la misma familia de palabras que el "rescate" de Marcos. *[strong majority]*
+
+Cómo se aplican estas imágenes a la muerte de Jesús es donde las tradiciones cristianas difieren, y el Nuevo Testamento las usa todas. *[debated: cuál imagen, si alguna, debería ser la central]*
+:::
+
+:::behind La copa y el pacto | Éxodo 24:8; Marcos 14:24
+En el monte Sinaí, Moisés rocía sangre sobre el pueblo y dice: "Esta es la sangre del pacto", y así sella el lazo entre Dios e Israel (Éxodo 24:8). En su última cena, Jesús toma una copa y dice: "Esta es mi sangre del pacto, que se derrama por muchos" (Marcos 14:24; algunas copias posteriores agregan "nuevo"). Las palabras evocan el Sinaí a propósito: la muerte que está por enfrentar abre un pacto, un lazo entre Dios y las personas. *[strong majority]*
+:::
 
 **Prueba esto**
 Nombra una cosa que cargas y que no logras soltar. Escríbela en un papel. Guarda el papel.

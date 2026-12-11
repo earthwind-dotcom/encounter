@@ -1,4 +1,5 @@
 import 'server-only';
+import { directivesAsText } from './lesson-blocks';
 import { getLibrary, getQuestions, getSessions, labelsAsText, LIBRARY_SECTIONS, type LibraryKey } from './content';
 import { GROUP_VERSION } from './access';
 import { pathwayHref, PUBLIC_PATHWAY_SLUG } from './routes';
@@ -65,7 +66,7 @@ function corpus(lang: Lang): Doc[] {
     docs.push({ href: `/questions/${q.slug}`, section: pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang), title: q.title, text: strip(labelsAsText(`${q.short} ${q.body} ${q.standing.map((s) => s.claim).join(' ')}`, lang)), weight: 3 });
   }
   for (const s of getSessions(lang)) {
-    docs.push({ href: `/course/${s.n}`, section: `${pick({ en: 'Session', es: 'Sesión', pt: 'Sessão' }, lang)} ${s.n}`, title: s.title, text: strip(labelsAsText(`${s.question} ${s.passage} ${s.participant}`, s.translated ? lang : 'en')), weight: 2 });
+    docs.push({ href: `/course/${s.n}`, section: `${pick({ en: 'Session', es: 'Sesión', pt: 'Sessão' }, lang)} ${s.n}`, title: s.title, text: strip(labelsAsText(`${s.question} ${s.passage} ${directivesAsText(s.participant)}`, s.translated ? lang : 'en')), weight: 2 });
   }
   for (const l of getLessons(lang)) {
     docs.push({ href: `/study/${l.n}`, section: `${pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)} ${l.n}`, title: l.title, text: strip(labelsAsText(`${l.question} ${l.step} ${l.body}`, lang)), weight: 2 });

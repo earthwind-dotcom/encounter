@@ -44,6 +44,15 @@ What exactly are we being asked to believe, and on what basis?
 - What caused that belief is disputed, and this is where serious people separate. *[debated]*
 - In the Jewish thought of that time, "resurrection" did not mean a ghost, and it did not mean "his memory lives on." It meant bodies, and it was expected at the end of history, for everyone at once. One person raised on their own, in the middle of time, is not what anyone was waiting for. *[strong majority]*
 
+
+:::behind Where the hope of resurrection came from | Daniel 12:2; Ezekiel 37:11–14
+Most of the Hebrew Bible says little about life after death. Daniel 12:2 is the clearest exception: "Many of those who sleep in the dust of the earth will awake, some to everlasting life." *[consensus]*
+
+Ezekiel's valley of dry bones is first about a people, not individuals. The bones are "the whole house of Israel," cut off in exile, and God promises, "I will open your graves" and bring them home. The full vision runs from 37:1 to 37:14; the verses here are the ones that explain it. *[consensus]*
+
+By Jesus' day many Jews, the Pharisees among them though not the Sadducees, expected God to raise the dead bodily at the end of history. That is the hope the first Christians said had already begun, early, in one man. *[consensus]*
+:::
+
 **Try this**
 Write the letter to God you will not send. What would you actually ask, if you knew he was
 reading it? Nobody else sees this.

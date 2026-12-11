@@ -30,8 +30,16 @@ Si tuvieras que resumir en una frase de qué se trataba lo de Jesús, ¿qué dir
 - "Reino de Dios" era el tema principal de Jesús. Es el tema al que más vuelve. *[consensus]*
 - No significa un lugar al que vas cuando te mueres. Significa el reinado de Dios: Dios poniendo el mundo en orden, y haciéndolo aquí. La oración que enseñó dice "venga tu reino... en la tierra como en el cielo". *[consensus]*
 - Para gente que vivía bajo la ocupación romana, "reino" era lenguaje político. Ya había un reino gobernando su vida. *[consensus]*
+- "Cristo" no es el apellido de Jesús. Es la palabra griega para Mesías, una palabra hebrea que significa "ungido": el rey que, según los profetas de Israel, Dios iba a enviar. Llamar "Cristo" a Jesús es llamarlo ese rey. *[consensus]*
 - Jesús hablaba del reino como algo que llega ahora (en lo que él hacía) y que todavía está por venir en plenitud. Los especialistas lo llaman "ya, pero todavía no". *[strong majority]*
 - Lucas dice "Dichosos ustedes los pobres". Mateo dice "Dichosos los pobres en espíritu". Los dos evangelistas dieron forma a una tradición compartida para sus propios lectores. Cuál redacción está más cerca de las palabras de Jesús está en debate. *[debated]*
+
+
+:::behind La esperanza detrás de su anuncio | Salmo 96:10; Daniel 7:13–14; Isaías 52:7
+"El reino de Dios ya está cerca" no era una idea nueva. Los cantos y los profetas de Israel llevaban siglos diciendo que Dios es rey, y que un día reinaría a la vista de todos y pondría el mundo en orden. El Salmo 96 les dice a las naciones: "El Señor reina", y promete que juzgará a los pueblos con justicia. Isaías 52:7 imagina a un mensajero que cruza los montes corriendo con buenas noticias: "¡Tu Dios reina!". La Biblia griega que leían los primeros seguidores de Jesús usa para la noticia de ese mensajero la misma familia de palabras de la que viene "evangelio". *[consensus]*
+
+Daniel 7 ve surgir y caer imperios como bestias, y luego "uno como un hijo de hombre" recibe un reino que nunca será destruido. La manera favorita de Jesús de nombrarse a sí mismo, "el Hijo del Hombre", y su respuesta en el juicio (Marcos 14:62) se apoyan en esta escena. Cuánto de esa conexión viene del propio Jesús se discute. *[debated: muchos especialistas piensan que Jesús usó la frase pensando en Daniel 7; otros piensan que la conexión la hicieron sus seguidores]*
+:::
 
 **Prueba esto**
 El examen, una práctica antigua del siglo XVI. Esta noche recorre tu día hacia atrás, despacio.

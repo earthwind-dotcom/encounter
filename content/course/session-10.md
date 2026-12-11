@@ -8,7 +8,7 @@ question: "Why do Christians say a first-century execution matters for me?"
 passage: "Mark 10:45; Romans 3:21–26; Isaiah 52:13–53:12."
 practice: "Name one thing you carry that you can't seem to put down. Write it on paper."
 nextStep: "Hold onto the paper. Session 11 comes back to it."
-invitation: "The offer underneath all the images is the same: what you carry and can't put down, he'll take. Restate The Gospel, Plainly briefly and ask, plainly, whether anyone wants to hand it over tonight."
+invitation: "The offer underneath all the images is the same: your wrongs and their weight before God, and whatever else you carry and can't put down, he'll take. Restate The Gospel, Plainly briefly and ask, plainly, whether anyone wants to hand it over tonight."
 status: "published"
 source: "Session 10 — What his death was meant to mean.md"
 ---
@@ -34,7 +34,18 @@ Whether Jesus spoke the ransom line himself is debated. *[debated: many scholars
 - The first Christians read Isaiah 53 in the light of Jesus' death very early. *[strong majority]*
 - Whether Jesus himself drew on it is another matter. *[debated: some scholars think he did; others think his followers made the link]*
 - The images borrow from the temple, the marketplace, the law court and the battlefield: the places where people of that world knew what it meant to be freed, forgiven or put right. *[consensus]*
-- All the images point to one offer. What you carry and can't put down, he'll take. *[our read]*
+- All the images point to one offer. Your wrongs, and their weight before God, and whatever else you carry and can't put down: he'll take it, and put you right with God. *[our read]*
+
+
+:::behind Sacrifice in its own world | Exodus 12:13; Leviticus 16:20–22; Exodus 6:6
+To modern ears, sacrifice can sound like paying off an angry god. In Israel's own scriptures it works the other way round: God is the one who gives the means, so that wrongs can be dealt with and he can keep living among his people. At the first Passover, the blood on the doorframes marks the homes God passes over on the night he frees Israel from slavery (Exodus 12:13). On the Day of Atonement, once the sanctuary has been cleansed, the priest lays the people's wrongs on a second goat, and it carries them away into the wilderness (Leviticus 16:20–22). Behind it all is God's promise in Exodus 6:6, "I will redeem you," and the Greek Bible the first Christians read uses the same word family there as Mark's "ransom." *[strong majority]*
+
+How these pictures apply to Jesus' death is where Christian traditions differ, and the New Testament uses all of them. *[debated: which picture, if any, should be central]*
+:::
+
+:::behind The cup and the covenant | Exodus 24:8; Mark 14:24
+At Mount Sinai, Moses sprinkles blood on the people and says, "This is the blood of the covenant," sealing the bond between God and Israel (Exodus 24:8). At his last meal, Jesus takes a cup and says, "This is my blood of the covenant, which is poured out for many" (Mark 14:24; some later copies add "new"). The words deliberately echo Sinai: the death he is about to die opens a covenant, a bond between God and people. *[strong majority]*
+:::
 
 **Try this**
 Name one thing you carry that you can't seem to put down. Write it on a piece of paper. Keep

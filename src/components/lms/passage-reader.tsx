@@ -12,7 +12,21 @@ export interface ReaderPassage {
  * The lesson's primary text, read in place. One tab per passage; long passages open folded with
  * a fade and a "read all" button. Verse numbers are small and skippable.
  */
-export function PassageReader({ passages, labels, textLang = 'en' }: { passages: ReaderPassage[]; labels: { title: string; translation: string; readAll: string; fold: string; note?: string }; textLang?: string }) {
+export function PassageReader({
+  passages,
+  labels,
+  textLang = 'en',
+  inset = false,
+  headingLevel = 2,
+}: {
+  passages: ReaderPassage[];
+  labels: { title: string; translation: string; readAll: string; fold: string; note?: string };
+  textLang?: string;
+  /** Sits inside another surface (a "Behind this" box): no paper of its own, tighter padding. */
+  inset?: boolean;
+  /** 3 or 4 when the reader sits under other headings, so the page outline stays right. */
+  headingLevel?: 2 | 3 | 4;
+}) {
   const [tab, setTab] = useState(0);
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -20,16 +34,18 @@ export function PassageReader({ passages, labels, textLang = 'en' }: { passages:
   const p = passages[Math.min(tab, passages.length - 1)];
   const long = p.verses.length > 8;
   const multiChapter = p.verses.some((v) => v.chapter !== p.verses[0].chapter);
+  const Heading = (['h2', 'h3', 'h4'] as const)[headingLevel - 2];
+  const pad = inset ? 'px-4 sm:px-5' : 'px-5 sm:px-7';
 
   return (
-    <section className="paper passage !rounded-surface" aria-labelledby={`${id}-h`}>
-      <header className="flex flex-wrap items-center gap-3 border-b border-[var(--rule)] px-5 py-4 sm:px-7">
+    <section className={inset ? 'passage passage-inset rounded-control' : 'paper passage !rounded-surface'} aria-labelledby={`${id}-h`}>
+      <header className={`flex flex-wrap items-center gap-3 border-b border-[var(--rule)] ${pad} ${inset ? 'py-3' : 'py-4'}`}>
         <BookOpen size={16} className="text-[var(--accent)]" />
-        <h2 id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</h2>
+        <Heading id={`${id}-h`} className="kicker kicker-accent m-0">{labels.title}</Heading>
         <span className="sans ml-auto text-micro text-[var(--faint)]">{labels.translation}</span>
       </header>
       {passages.length > 1 && (
-        <div role="tablist" aria-label={labels.title} className="scrollbar-none flex gap-1.5 overflow-x-auto px-5 pt-4 sm:px-7">
+        <div role="tablist" aria-label={labels.title} className={`scrollbar-none flex gap-1.5 overflow-x-auto pt-4 ${pad}`}>
           {passages.map((x, i) => (
             <button
               key={x.label}
@@ -48,7 +64,7 @@ export function PassageReader({ passages, labels, textLang = 'en' }: { passages:
           ))}
         </div>
       )}
-      <div id={`${id}-panel`} role={passages.length > 1 ? 'tabpanel' : undefined} className="px-5 pb-5 pt-4 sm:px-7 sm:pb-7">
+      <div id={`${id}-panel`} role={passages.length > 1 ? 'tabpanel' : undefined} className={`pt-4 ${pad} ${inset ? 'pb-4 sm:pb-5' : 'pb-5 sm:pb-7'}`}>
         <p className="mb-3 text-ui font-medium">{p.label}</p>
         <div className={`relative ${long && !open ? 'max-h-[260px] overflow-hidden' : ''}`}>
           <p lang={textLang} className="passage-text m-0 max-w-[var(--measure)] text-body leading-[1.85]">

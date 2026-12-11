@@ -24,6 +24,9 @@ import { LessonComplete } from '@/components/lms/lesson-complete';
 import { PrintButton } from '@/components/lms/print-button';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { PassageReader } from '@/components/lms/passage-reader';
+import { BehindThis } from '@/components/behind-this';
+import { StoryTimeline } from '@/components/story-timeline';
+import { splitLessonBlocks } from '@/lib/lesson-blocks';
 import { getPassage, parseRefs, refLabel } from '@/lib/bible';
 import { practiceDays } from '@/lib/practice';
 import { hasStage } from '@/lib/learner';
@@ -121,6 +124,8 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
     /^(the question|la pregunta|a pergunta)$/i.test(h.trim()) ? '' : whole,
   );
   const { html, toc } = withToc(body);
+  // "Behind this" boxes and the six-act story sit between runs of the guide (see lib/lesson-blocks).
+  const blocks = splitLessonBlocks(html);
   // The primary text, read in place. Refs come from the English frontmatter; labels name the book in the reader's language.
   const passages = parseRefs(getSession(n, 'en')?.passage ?? s.passage).map((r) => ({ label: refLabel(r, lang), verses: getPassage(r) })).filter((p) => p.verses.length);
   const label = (x: typeof s) => `${pick(SESSION, lang)} ${x.n}`;
@@ -236,7 +241,16 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
           <div className="annotated">
             <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
-              <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+              {blocks.map((b, i) =>
+                b.kind === 'html' ? (
+                  // Later runs carry on the step count of the first (`.prose-cont` in globals.css).
+                  <div key={i} className={`prose lesson-prose${i ? ' prose-cont' : ''}`} lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(b.html) }} />
+                ) : b.kind === 'behind' ? (
+                  <BehindThis key={i} title={b.title} refs={b.refs} html={b.html} lang={lang} textLang={textLang} translated={s.translated} />
+                ) : (
+                  <StoryTimeline key={i} lang={textLang} />
+                ),
+              )}
             </div>
           </div>
 

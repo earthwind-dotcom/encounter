@@ -32,6 +32,8 @@ What did his first hearers assume that we have to be told?
 - An older man of standing running in public would have had to gather up his robe to do it. In that culture it cost him dignity in front of everyone watching. Kenneth Bailey, who taught in the Middle East for decades, made this reading famous. *[debated: many readers follow Bailey; others doubt that modern village life is a safe guide to the first century]*
 - The Pharisees were a serious renewal movement trying to help ordinary people live faithfully, not villains in a costume. Most of what the Gospels show Jesus arguing with them about is the kind of argument insiders have. *[strong majority: "not villains" is near-universal; how large and popular the movement was is still argued]*
 
+:::timeline
+
 **Try this**
 Read one page of any of the four accounts of Jesus' life. Just one page. Write down every
 question it raises for you, including the ones that feel stupid or hostile. Do not try to
@@ -125,6 +127,7 @@ step, and it is what every serious reader does before interpreting.
 - Klyne R. Snodgrass, *Stories with Intent: A Comprehensive Guide to the Parables of Jesus* (Eerdmans, 2008).
 - Bruce J. Malina, *The New Testament World: Insights from Cultural Anthropology*, 3rd ed. (Westminster John Knox Press, 2001).
 - Amy-Jill Levine and Marc Zvi Brettler, eds., *The Jewish Annotated New Testament*, 2nd ed. (Oxford University Press, 2017).
+- Craig G. Bartholomew and Michael W. Goheen, *The Drama of Scripture: Finding Our Place in the Biblical Story* (Baker Academic, 2004). The six-act way of telling the whole story used in the participant guide.
 
 Bailey's cultural reconstructions are widely repeated in sermons without their
 caveats; present them as his reading, not as background fact.

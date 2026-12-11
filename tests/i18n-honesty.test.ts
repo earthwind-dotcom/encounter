@@ -83,7 +83,9 @@ describe('the course passage note', () => {
     expect(page).toContain('passageNote(lang, s.translated)');
     // The page chrome is in the page language; only the guide's text carries its own lang.
     expect(page).not.toMatch(/<article[^>]*lang=\{textLang\}/);
-    expect(page).toMatch(/className="prose lesson-prose" lang=\{textLang\}/);
+    // The guide is cut into runs around its blocks (lib/lesson-blocks); each run carries the lang.
+    expect(page).toMatch(/className=\{`prose lesson-prose[^`]*`\} lang=\{textLang\}/);
+    expect(read(path.join(ROOT, 'src/components/behind-this.tsx'))).toContain('passageNote(lang, translated)');
   });
 });
 

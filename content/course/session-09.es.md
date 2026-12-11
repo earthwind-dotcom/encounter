@@ -44,6 +44,15 @@ source: "Session 09 — The resurrection, the evidence and the claim.md"
 - Qué causó esa creencia sí se discute, y aquí es donde gente seria se separa. *[debated]*
 - En el pensamiento judío de esa época, "resurrección" no significaba un fantasma, y no significaba "su recuerdo sigue vivo". Significaba cuerpos, y se esperaba al final de la historia, para todos a la vez. Una sola persona resucitada por su cuenta, a mitad del tiempo, no era lo que nadie estaba esperando. *[strong majority]*
 
+
+:::behind De dónde vino la esperanza de la resurrección | Daniel 12:2; Ezequiel 37:11–14
+Casi toda la Biblia hebrea dice poco sobre la vida después de la muerte. Daniel 12:2 es la excepción más clara: "Muchos de los que duermen en el polvo de la tierra despertarán, unos para vida eterna". *[consensus]*
+
+El valle de los huesos secos de Ezequiel habla primero de un pueblo, no de individuos. Los huesos son "toda la casa de Israel", cortada de su tierra en el exilio, y Dios promete: "Voy a abrir sus tumbas" y llevarlos de regreso a casa. La visión completa va de 37:1 a 37:14; los versículos de aquí son los que la explican. *[consensus]*
+
+En tiempos de Jesús, muchos judíos, entre ellos los fariseos pero no los saduceos, esperaban que Dios resucitara a los muertos en cuerpo al final de la historia. Esa es la esperanza que, según los primeros cristianos, ya había empezado, antes de tiempo, en un solo hombre. *[consensus]*
+:::
+
 **Prueba esto**
 Escribe la carta a Dios que no vas a enviar. ¿Qué le preguntarías de verdad, si supieras que
 la está leyendo? Nadie más la ve.
