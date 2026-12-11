@@ -583,6 +583,14 @@ kbd {
 @keyframes journey-glow { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow), 0 10px 24px -10px var(--accent-glow); } 50% { box-shadow: 0 0 0 9px transparent, 0 10px 24px -10px var(--accent-glow); } }
 .journey-next { animation: journey-glow 2.6s var(--ease) infinite; }
 .journey-node .journey-tip { z-index: 5; }
+/* Member home: the vertical journey rail on phones, and progress rings that sweep in once. */
+.journey-rail::before {
+  content: ""; position: absolute; left: 12.5px; top: 22px; bottom: 22px; width: 3px; border-radius: 3px;
+  background: var(--rule-strong);
+}
+@keyframes ring-in { from { opacity: 0; transform: rotate(-70deg); } to { opacity: 1; transform: none; } }
+.ring-arc { transform-box: view-box; transform-origin: 50% 50%; animation: ring-in .9s var(--ease) .15s both; }
+.ring-link:hover { background: var(--glass-inner-2); }
 @media print {
   .lesson-prose h2::before { display: none; }
   .lesson-numeral { color: #000; background: none; }
