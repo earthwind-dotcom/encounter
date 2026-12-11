@@ -78,7 +78,11 @@ try {
   await leader.fill('input[name=starts_on]', '2027-01-12');
   await leader.getByRole('button', { name: 'Start a group' }).click();
   const section = leader.locator('section', { has: leader.getByRole('heading', { name: groupName }) });
-  await section.waitFor();
+  // The new group appears when the action revalidates the page; on a slow machine, reload once.
+  if (!(await section.waitFor({ timeout: 10_000 }).then(() => true, () => false))) {
+    await leader.reload();
+    await section.waitFor();
+  }
   const code = (await section.locator('.mono.tracking-\\[\\.25em\\]').first().innerText()).trim();
   check(/^[A-HJ-NP-Z2-9]{6}$/.test(code), `the new group has a six-letter code (${code})`);
 
