@@ -20,13 +20,24 @@ export interface FollowPrompt {
   hint: string;
   placeholder: string;
 }
+export interface FollowPractice {
+  title: string;
+  body: string;
+}
+/** The short new-follower track (F41 F35): the Creed, the Table, a healthy church, doubt after yes. */
+export const FIRST_WEEKS = 'first-weeks';
+
 export interface FollowPiece {
   slug: string;
+  /** 'first-weeks' for the new-follower track; empty for a page that stands on its own (Threshold). */
+  track: string;
   order: number;
   kicker: string;
   title: string;
   short: string;
   prompt: FollowPrompt | null;
+  practice: FollowPractice | null;
+  sources: string[];
   body: string;
   lang: Lang;
   translated: boolean;
@@ -35,13 +46,17 @@ export interface FollowPiece {
 function read(file: string, slug: string, lang: Lang, translated: boolean): FollowPiece {
   const { data, content } = matter(readFileSync(file, 'utf8'));
   const p = data.prompt as Partial<FollowPrompt> | undefined;
+  const pr = data.practice as Partial<FollowPractice> | undefined;
   return {
     slug,
+    track: String(data.track ?? ''),
     order: Number(data.order ?? 99),
     kicker: String(data.kicker ?? ''),
     title: String(data.title),
     short: String(data.short ?? '').trim(),
     prompt: p?.label ? { label: String(p.label), hint: String(p.hint ?? ''), placeholder: String(p.placeholder ?? '') } : null,
+    practice: pr?.title ? { title: String(pr.title), body: String(pr.body ?? '') } : null,
+    sources: (data.sources ?? []) as string[],
     body: content.trim(),
     lang,
     translated,
@@ -62,6 +77,11 @@ export const getFollowPieces = cache((lang: Lang = 'en'): FollowPiece[] => {
 });
 
 export const getFollowPiece = (slug: string, lang: Lang = 'en') => getFollowPieces(lang).find((p) => p.slug === slug) ?? null;
+
+/** The new-follower track, in order. */
+export const getFirstWeeks = (lang: Lang = 'en') => getFollowPieces(lang).filter((p) => p.track === FIRST_WEEKS);
+/** The private notebook key for a piece's prompt. */
+export const pieceKey = (slug: string) => `follow:${slug}`;
 
 /** The signed-in reader's private note under a fixed key, for a notebook field on these pages. */
 export async function followNote(itemKey: string): Promise<{ userId: number | null; note: string }> {
