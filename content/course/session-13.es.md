@@ -35,6 +35,13 @@ source: "Session 13 — The church, why bother given the record.md"
 - Las cartas de Pablo se escribieron, en su mayoría, a iglesias que estaban fallando en algo. El desorden no es nuevo. *[consensus]*
 - No puedes seguir a Jesús solo por mucho tiempo. No porque la iglesia sea impresionante, sino porque él hizo de su pueblo un cuerpo. *[our read]*
 
+:::check
+"Iglesia" (ekklēsia) significaba una reunión de personas, no un edificio ni una institución. | consensus | Los especialistas coinciden en lo que significaba la palabra.
+Los primeros cristianos eran conocidos por cuidar a los pobres, a los enfermos y a los abandonados. | consensus | Los especialistas coinciden en esta imagen de las primeras comunidades.
+La iglesia también ha hecho mucho daño: abuso, violencia, racismo y encubrimientos. | consensus | Es historia documentada, y el curso lo dice claramente.
+No puedes seguir a Jesús solo por mucho tiempo, porque él hizo de su pueblo un cuerpo. | our read | Es el juicio propio del curso, y se presenta como nuestro.
+:::
+
 **Prueba esto**
 Ve a una reunión de la iglesia más amplia, como observador, sin expectativas. Fíjate en lo que
 notas.
@@ -45,6 +52,23 @@ notas.
 2. En 1 Corintios 12, ¿qué dice Pablo de las partes del cuerpo que parecen más débiles?
 3. ¿Cómo tendría que ser una iglesia para que confiaras en ella?
 4. Alguien dice: "Puedo seguir a Jesús por mi cuenta; no necesito religión organizada." ¿Qué hay de cierto en eso, y qué falta?
+
+:::reflect trust-church
+¿Cómo tendría que ser una iglesia para que confiaras en ella?
+:::
+
+:::deeper Scot McKnight y Laura Barringer, *A Church Called Tov* (Tyndale, 2020)
+*Tov* es la palabra hebrea para "bueno". Este libro trata de qué hace buena la cultura de una iglesia y qué la vuelve dañina, y se escribió a raíz de escándalos reales en iglesias. Fíjate en las señales de una iglesia sana y en las alertas de una tóxica, y compara con ellas cualquier iglesia que visites. Si una iglesia te ha lastimado, no tienes que cargar eso a solas: [una persona real lee cada mensaje](/talk). La edición citada está en inglés.
+:::
+
+:::lookback D
+Dos sesiones sobre cómo podría verse una vida siguiendo a Jesús.
+
+- **El ritmo.** Una oración que pone los propósitos de Dios antes que nuestras necesidades, y prácticas antiguas que gente común ha guardado durante siglos. *[consensus]*
+- **El pueblo.** Una reunión, no un edificio: desordenada desde el principio, capaz de hacer daño real, y aun así el cuerpo que él formó.
+
+Este es el final de la última parte. [Termina bien](/course/complete) mira contigo todo el curso, empezando por tu primera impresión de Marcos 1.
+:::
 
 **Un siguiente paso**
 En algún momento de esta semana, pregúntate: "¿Dónde estoy en cuanto a seguir a Jesús?" Toda

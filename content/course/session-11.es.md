@@ -35,6 +35,13 @@ source: "Session 11 — Can you follow him and still doubt.md"
 - La duda y la confianza conviven a lo largo de los Salmos, que Jesús oraba. *[consensus]*
 - La certeza no es el requisito de entrada. La confianza sí lo es, y la confianza puede ser pequeña. *[our read]*
 
+:::check
+Los evangelios registran la duda entre los seguidores más cercanos de Jesús, incluso después de la resurrección. | consensus | Pudieron haberla dejado fuera. No lo hicieron, y los especialistas coinciden en que está ahí.
+La palabra griega para fe, pistis, significa confianza, fidelidad y lealtad, no solo creer datos. | strong majority | La mayoría de los especialistas lee así la palabra.
+En Mateo 28, a los que dudaron se les envía con todos los demás. | consensus | Es sencillamente lo que dice el texto: los que dudan reciben la misma misión en los versículos siguientes.
+La certeza no es el requisito de entrada. La confianza sí lo es, y puede ser pequeña. | our read | Es el juicio propio del curso, y se presenta como nuestro.
+:::
+
 **Prueba esto**
 Escribe tus dudas vivas, con claridad y en concreto. No para resolverlas. Para verlas. Luego
 toma el papel de la semana pasada (lo que cargas) y léelo junto a ellas.
@@ -45,6 +52,24 @@ toma el papel de la semana pasada (lo que cargas) y léelo junto a ellas.
 2. ¿Por qué los evangelistas conservarían "pero algunos dudaron" en su historia?
 3. Si fe significa más confianza y lealtad que certeza, ¿qué cambia para ti?
 4. Alguien dice: "Si todavía tienes dudas, no eres un verdadero creyente." ¿Es cierto?
+
+:::reflect trust-loyalty
+Si fe significa más confianza y lealtad que certeza, ¿qué cambia para ti?
+:::
+
+:::deeper Peter Enns, *The Sin of Certainty* (HarperOne, 2016)
+Enns escribe, en parte desde su propia vida, para personas a quienes les dijeron que la fe significa estar seguro. Fíjate en su argumento de que la Biblia está llena de personas que confiaron en Dios sin certeza, y fíjate dónde estás de acuerdo y dónde le discutirías. Para la palabra misma, las fuentes de esta sesión también incluyen el estudio académico de Teresa Morgan sobre *pistis*, *Roman Faith and Christian Faith*. La edición citada está en inglés.
+:::
+
+:::lookback C
+Tres sesiones sobre lo que de verdad afirman los cristianos.
+
+- **La base.** Sus seguidores creyeron sinceramente que lo habían visto vivo, muy temprano. Qué causó esa creencia es donde gente seria se separa.
+- **La cruz.** El Nuevo Testamento usa varias imágenes para lo que hizo su muerte: un rescate, un sacrificio, una victoria, una deuda cancelada. *[consensus]*
+- **La duda.** Los evangelios la dejan en la historia. La certeza no es el requisito de entrada; la confianza sí, y puede ser pequeña. *[our read]*
+
+Antes de la Parte D, vuelve a leer lo que escribiste. ¿Se ha movido algo?
+:::
 
 **Un siguiente paso**
 Escribe una duda, si quieres. Guárdala. Vas a volver a ella.

@@ -36,6 +36,13 @@ Is following Jesus a solo thing, or not? And if not, why would I trust a church?
 - Paul's letters were mostly written to churches that were failing in some way. The mess isn't new. *[consensus]*
 - You can't follow Jesus alone for long. Not because the church is impressive, but because he made his people a body. *[our read]*
 
+:::check
+"Church" (ekklēsia) meant a gathering of people, not a building or an institution. | consensus | Specialists agree on what the word meant.
+The earliest Christians were known for caring for the poor, the sick and the abandoned. | consensus | Specialists agree on this picture of the earliest communities.
+The church has also done great harm: abuse, violence, racism and cover-ups. | consensus | That's documented history, and the course says so plainly.
+You can't follow Jesus alone for long, because he made his people a body. | our read | This is the course's own judgment, offered as ours.
+:::
+
 **Try this**
 Come to one gathering of the wider church, as an observer, with no expectations. Notice what
 you notice.
@@ -46,6 +53,23 @@ you notice.
 2. In 1 Corinthians 12, what does Paul say about the parts of the body that seem weaker?
 3. What would a church have to be like for you to trust it?
 4. Someone says: "I can follow Jesus on my own; I don't need organised religion." What's true in that, and what's missing?
+
+:::reflect trust-church
+What would a church have to be like for you to trust it?
+:::
+
+:::deeper Scot McKnight and Laura Barringer, *A Church Called Tov* (Tyndale, 2020)
+*Tov* is the Hebrew word for "good." This book is about what makes a church culture good, and what makes one harmful, written in the wake of real church scandals. Look for the marks of a healthy church and the warning signs of a toxic one, and hold any church you visit up to them. If a church has hurt you, you don't have to work through that alone: [a real person reads every message](/talk).
+:::
+
+:::lookback D
+Two sessions on what a life following Jesus might look like.
+
+- **The rhythm.** A prayer that puts God's purposes before our needs, and old practices that ordinary people have kept for centuries. *[consensus]*
+- **The people.** A gathering, not a building: messy from the start, capable of real harm, and still the body he made.
+
+This is the end of the last part. [Finish well](/course/complete) looks back over the whole course with you, starting from your first impression of Mark 1.
+:::
 
 **One next step**
 Sometime this week, ask yourself: "Where am I with following Jesus?" Every honest answer is

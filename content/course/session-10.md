@@ -48,6 +48,13 @@ How these pictures apply to Jesus' death is where Christian traditions differ, a
 At Mount Sinai, Moses sprinkles blood on the people and says, "This is the blood of the covenant," sealing the bond between God and Israel (Exodus 24:8). At his last meal, Jesus takes a cup and says, "This is my blood of the covenant, which is poured out for many" (Mark 14:24; some later copies add "new"). The words deliberately echo Sinai: the death he is about to die opens a covenant, a bond between God and people. *[strong majority]*
 :::
 
+:::check
+The New Testament uses several pictures for what Jesus' death did. | consensus | A ransom paid, a sacrifice offered, a victory won, an example of love, a debt cancelled, enemies reconciled: specialists agree they are all there.
+No single theory of the cross is spelled out in the New Testament itself. | strong majority | The formal theories came centuries later. Some traditions, many Reformed churches among them, hold that one picture, Jesus bearing our penalty in our place, is the center.
+Jesus himself drew on Isaiah 53 to explain his death. | debated | His first followers read it that way very early. Whether Jesus made the link himself is argued.
+All the pictures point to one offer: he'll take what you carry and put you right with God. | our read | This is the course's own judgment, and it's offered as ours.
+:::
+
 **Try this**
 Name one thing you carry that you can't seem to put down. Write it on a piece of paper. Keep
 the paper.
@@ -58,6 +65,14 @@ the paper.
 2. Which of the pictures (ransom, sacrifice, victory, reconciliation, forgiveness of debt) makes most sense to you? Which makes least?
 3. Why would the New Testament need more than one picture?
 4. Someone says: "A God who needs blood to forgive isn't a God I could love." What would you say?
+
+:::reflect pictures
+Which of the pictures (ransom, sacrifice, victory, reconciliation, forgiveness of debt) makes most sense to you? Which makes least?
+:::
+
+:::deeper Fleming Rutledge, *The Crucifixion: Understanding the Death of Jesus Christ* (Eerdmans, 2015)
+A long, careful book that works through the New Testament's pictures of the cross one by one, instead of choosing a single theory. Look for how she keeps several of them in view at once, and for what she says about why the cross had to be this kind of death. For the strongest case that one picture, Jesus bearing our penalty in our place, is the center, this session's sources also list John Stott's *The Cross of Christ*.
+:::
 
 **One next step**
 Hold on to the paper. Session 11 comes back to it.

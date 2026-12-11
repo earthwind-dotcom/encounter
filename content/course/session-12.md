@@ -39,6 +39,13 @@ What would a daily rhythm with God actually look like, for someone like me?
 - "Debts" is literal and moral at once: in Jesus' world, debt was a crushing daily reality. *[consensus]*
 - Practices like *lectio divina* (slow reading) and the examen are centuries old and have been used by ordinary people, not only monks. *[consensus]*
 
+:::check
+Jesus called God "Father" (in Aramaic, abba) in a direct, family way. | strong majority | Most scholars agree. One article on this session's list is titled "'Abbā Isn't 'Daddy'," a reminder not to make the word cuter than it is.
+The prayer puts God's purposes (name, kingdom, will) before our needs. | consensus | It's plain in both versions, and specialists agree.
+Luke's shorter version is closer to the prayer's original length. | debated | Many scholars think so, and that Matthew's wording is closer to how it was prayed in worship. Others read it differently.
+"Debts" in the prayer is literal and moral at once. | consensus | In Jesus' world, debt was a crushing daily reality.
+:::
+
 **Try this**
 Design a daily rhythm of fifteen minutes that you'll actually keep. Small enough to be boring.
 For example: five minutes of silence, five minutes reading a few verses of Mark slowly, the
@@ -50,6 +57,20 @@ Lord's Prayer, and the examen at night.
 2. What does the order of the requests teach about what prayer is?
 3. Which line of the prayer is hardest for you to say honestly?
 4. Someone says: "I tried praying and felt nothing." What would you say to them?
+
+:::reflect hardest-line
+Which line of the prayer is hardest for you to say honestly?
+:::
+
+:::reflect rhythm
+Write down the rhythm you'll try this week: what you'll do, when, and where. Small enough to be boring.
+
+The practices you've tried in this course are listed at the end of each part. Pick from those if it helps.
+:::
+
+:::deeper Richard J. Foster, *Celebration of Discipline* (Harper & Row, 1978)
+A classic guide to the old practices of prayer and attention (meditation, prayer, fasting, study, simplicity, solitude and more), written for ordinary people rather than monks. Read the chapters on prayer and meditation first. Look for one practice to add to your fifteen minutes, not all of them: Foster's own point is that these are ways to make room for God, not a list to complete.
+:::
 
 **One next step**
 Run your rhythm for a week and notice what broke.

@@ -92,8 +92,8 @@ describe('depth markers', () => {
   });
 });
 
-// Sessions with their depth written so far. Every session gets them; the list grows per PR.
-const COVERED = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+// Every session has its depth written (the list grew one PR at a time).
+const COVERED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 const PART_ENDS: Record<string, number> = { A: 4, B: 8, C: 11, D: 13 };
 const LABELS = new Set(['consensus', 'strong majority', 'debated', 'our read', 'rejected']);
 
@@ -157,7 +157,7 @@ describe('depth in the course sessions', () => {
       const b = blocksOf(es.find((x) => x.n === n)!, 'es');
       const shape = (bs: LessonBlock[]) =>
         bs.flatMap((x) =>
-          x.kind === 'check' ? [`check:${x.claims.map((c) => c.label).join(',')}`] : x.kind === 'reflect' ? [`reflect:${x.id}`] : x.kind === 'deeper' ? [`deeper:${x.cite}`] : x.kind === 'lookback' ? [`lookback:${x.part}`] : [],
+          x.kind === 'check' ? [`check:${x.claims.map((c) => c.label).join(',')}`] : x.kind === 'reflect' ? [`reflect:${x.id}`] : x.kind === 'deeper' ? [`deeper:${/<em>([^<]+)<\/em>/.exec(x.cite)?.[1]}`] : x.kind === 'lookback' ? [`lookback:${x.part}`] : [],
         );
       expect(shape(b), `session ${n}`).toEqual(shape(a));
     }
