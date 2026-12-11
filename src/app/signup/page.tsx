@@ -4,6 +4,7 @@ import { getCurrentUser } from '@/lib/session';
 import { SignUpForm } from '@/components/forms';
 import { getLang } from '@/lib/lang';
 import { pick, t } from '@/lib/i18n';
+import { withCounts } from '@/lib/counts';
 import { AuthShell } from '@/components/auth-shell';
 import { GoogleChoice, GoogleNotice } from '@/components/google-button';
 import { googleEnabled, isGoogleError } from '@/lib/google';
@@ -66,7 +67,7 @@ export default async function SignUp({ searchParams }: { searchParams: Promise<{
         lang,
       )}
       points={[
-        pick({ en: 'All thirteen sessions, with your progress saved', es: 'Las trece sesiones, con tu avance guardado', pt: 'As treze sessões, com seu progresso salvo' }, lang),
+        withCounts(pick({ en: 'Both courses: {sessions} sessions and {lessons} lessons, with your place saved', es: 'Los dos cursos: {sessions} sesiones y {lessons} lecciones, con tu lugar guardado', pt: 'Os dois cursos: {sessions} sessões e {lessons} lições, com seu lugar salvo' }, lang), lang),
         pick({ en: 'The full research library, sources shown', es: 'La biblioteca de investigación completa, con sus fuentes', pt: 'A biblioteca de pesquisa completa, com as fontes' }, lang),
         pick({ en: 'Private notes nobody else can read', es: 'Notas privadas que nadie más puede leer', pt: 'Notas privadas que ninguém mais pode ler' }, lang),
         pick({ en: 'Join a group with a code from your facilitator', es: 'Únete a un grupo con el código de tu facilitador', pt: 'Entre em um grupo com o código do seu facilitador' }, lang),

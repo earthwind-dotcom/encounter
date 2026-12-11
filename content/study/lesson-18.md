@@ -4,7 +4,7 @@ part: kinds
 title: "Reading a poem: lines that echo"
 question: "What happens if you read a prayer slowly enough to hear it?"
 step: "Reading poetry"
-doTime: "45 min"
+doTime: "45 min on your passage"
 example: "Jonah 2:1–10"
 notebook:
   - id: poem-passage

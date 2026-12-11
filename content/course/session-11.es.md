@@ -7,6 +7,7 @@ question: "¿Tengo que tenerlo todo resuelto primero?"
 passage: "Marcos 9:24; Mateo 28:16–17 (\"pero algunos dudaron\"); Juan 20:24–29 (Tomás)."
 practice: "Escribe tus dudas vivas, con claridad y en concreto. No para resolverlas. Para verlas."
 nextStep: "Trae una duda a la mesa la próxima semana."
+minutes: 20
 status: "published"
 source: "Session 11 — Can you follow him and still doubt.md"
 ---

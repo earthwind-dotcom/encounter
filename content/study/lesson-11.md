@@ -4,7 +4,7 @@ part: investigate
 title: "Check your work against the experts"
 question: "Now that you've done your own reading, what do the specialists see?"
 step: "What the experts say (commentaries)"
-doTime: "60 to 90 min"
+doTime: "60 to 90 min on your passage"
 notebook:
   - id: comm-sources
     label: "The commentaries you read"

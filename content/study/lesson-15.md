@@ -4,7 +4,7 @@ part: kinds
 title: "Reading a law: rescue before rules"
 question: "Why would anyone read ancient rules as good news?"
 step: "Reading law"
-doTime: "45 min"
+doTime: "45 min on your passage"
 example: "Exodus 20:1–17"
 notebook:
   - id: law-passage

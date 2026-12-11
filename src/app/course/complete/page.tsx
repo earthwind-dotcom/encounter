@@ -7,11 +7,12 @@ import { completedKeys } from '@/lib/learner';
 import { pick, t } from '@/lib/i18n';
 import { PHOTOS } from '@/lib/photos';
 import { COURSE_CHANGED_KEY, COURSE_FINISH as F, FINISH, firstImpression } from '@/lib/finish';
+import { withCounts } from '@/lib/counts';
 import { FinishPage } from '@/components/finish-page';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: `${pick(F.title, lang)} · ${t('navCourse', lang)}`, robots: { index: false, follow: true } };
+  return { title: `${withCounts(pick(F.title, lang), lang)} · ${t('navCourse', lang)}`, robots: { index: false, follow: true } };
 }
 
 /**
@@ -40,7 +41,7 @@ export default async function CourseCompletePage() {
     <FinishPage
       lang={lang}
       kicker={pick(F.kicker, lang)}
-      title={pick(open.length ? F.titlePartial : F.title, lang)}
+      title={withCounts(pick(open.length ? F.titlePartial : F.title, lang), lang)}
       dek={pick(F.dek, lang)}
       photo={PHOTOS.course}
       of={pick(F.of, lang)}

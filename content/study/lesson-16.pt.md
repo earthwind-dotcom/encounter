@@ -4,7 +4,7 @@ part: kinds
 title: "Ler uma história: o narrador quase nunca diz em voz alta"
 question: "Se o autor não diz o que pensar, como você sabe?"
 step: "Ler uma história"
-doTime: "60 min"
+doTime: "60 min com sua passagem"
 example: "2 Samuel 11:1–27"
 notebook:
   - id: story-passage

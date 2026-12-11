@@ -9,6 +9,7 @@ passage: "Luke 1:1–4."
 practice: "Read Mark chapter 1 with fresh eyes and write your honest first impression, good or bad."
 practiceSlug: "read-mark"
 nextStep: "Carry that first impression into the week; notice if it shifts."
+minutes: 20
 status: "published"
 source: "Session 01 — Where did these documents come from.md"
 ---

@@ -11,9 +11,9 @@ import { describeItem } from '@/lib/describe-item';
 import { cohortsForMember } from '@/lib/cohorts';
 import { practiceDays } from '@/lib/practice';
 import { currentStudy } from '@/lib/notebook';
-import { pick, t, type Lang } from '@/lib/i18n';
+import { pick, sessionTime, t, type Lang } from '@/lib/i18n';
 import { PHOTOS, type Photo } from '@/lib/photos';
-import { comeBackOn, homeProgress, journeyStates, nextGroupNight, stepWindow } from '@/lib/learner-home';
+import { comeBackOn, homeProgress, isFirstVisit, journeyStates, nextGroupNight, stepWindow } from '@/lib/learner-home';
 import { lessonSteps, sessionSteps } from '@/lib/lesson-steps';
 import { ProgressRing } from '@/components/home/progress-ring';
 import { JourneyMap } from '@/components/home/journey-map';
@@ -30,9 +30,9 @@ const H = {
   upNext: { en: 'Up next for you', es: 'Lo que sigue para ti', pt: 'O próximo para você' },
   startHere: { en: 'Start here', es: 'Empieza aquí', pt: 'Comece aqui' },
   startBody: {
-    en: 'The course begins with the documents themselves: where they came from, and whether they can be trusted. About half an hour.',
-    es: 'El curso empieza con los documentos mismos: de dónde vienen y si se puede confiar en ellos. Como media hora.',
-    pt: 'O curso começa pelos próprios documentos: de onde vieram e se dá para confiar neles. Cerca de meia hora.',
+    en: 'The course begins with the documents themselves: where they came from, and whether they can be trusted. {time}.',
+    es: 'El curso empieza con los documentos mismos: de dónde vienen y si se puede confiar en ellos. {time}.',
+    pt: 'O curso começa pelos próprios documentos: de onde vieram e se dá para confiar neles. {time}.',
   },
   startSession: { en: 'Start Session 1', es: 'Empieza la sesión 1', pt: 'Comece a sessão 1' },
   orRead: { en: 'Or learn to read it for yourself', es: 'O aprende a leerla por tu cuenta', pt: 'Ou aprenda a ler por conta própria' },
@@ -240,7 +240,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
 
   const practiceCount = getPractices(lang).length;
   const askStage = done.has('course:1') && !stageRows[0];
-  const isNew = target.mode === 'start' && jottings.length === 0;
+  // "Welcome" until they finish something or write something; opening Session 1 isn't enough (F168).
+  const isNew = isFirstVisit(done, jottings.length);
   const library = visits.library ? describeItem(visits.library.itemKey, lang) : null;
   const first = user.name.trim().split(/\s+/)[0] || user.name;
 
@@ -455,7 +456,7 @@ function ContinueCard({
           <p className="sans mt-4 text-small text-[var(--ink-soft)]">{c('courseName')} · {t('session', lang)} 1</p>
           <h2 id="continue-h" className="mt-1 text-heading font-medium leading-tight tracking-[-.012em]">{s1.title}</h2>
           <p className="mt-3 max-w-[48ch] text-ui italic leading-relaxed text-[var(--ink-soft)]">{s1.question}</p>
-          <p className="sans mt-3 max-w-[52ch] text-small leading-relaxed text-[var(--ink-soft)]">{c('startBody')}</p>
+          <p className="sans mt-3 max-w-[52ch] text-small leading-relaxed text-[var(--ink-soft)]">{c('startBody').replace('{time}', sessionTime(sessions[0]?.minutes ?? 30, lang, false))}</p>
           <div className="mt-7">
             <Link href="/course/1" className="btn !px-7 !py-3.5 text-ui">{c('startSession')} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>

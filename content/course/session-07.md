@@ -8,6 +8,7 @@ question: "Who was he actually for?"
 passage: "Mark 2:13–17; Luke 15:1–2."
 practice: "One act of hospitality this week toward someone outside your usual circle."
 nextStep: "Do it, then notice how it felt."
+minutes: 20
 status: "published"
 source: "Session 07 — Why he ate with the wrong people.md"
 ---

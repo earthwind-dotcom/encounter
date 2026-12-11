@@ -8,6 +8,7 @@ passage: "Marcos 11:15–18 (el templo), luego el juicio en Marcos 14:53–65 y 
 practice: "Oración honesta. Dile a Dios en voz alta una frase verdadera, aunque sea enojo o \"no sé si estás ahí\"."
 practiceSlug: "lament"
 nextStep: "Una frase honesta al día."
+minutes: 30
 status: "published"
 source: "Session 08 — Why he was killed.md"
 ---

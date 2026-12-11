@@ -4,7 +4,7 @@ part: investigate
 title: "What do you need to find out?"
 question: "Of all your questions, which ones actually stand between you and the point?"
 step: "Key questions"
-doTime: "20 to 30 min"
+doTime: "20 to 30 min on your passage"
 notebook:
   - id: issues-mine
     label: "What I most need to understand (ranked)"

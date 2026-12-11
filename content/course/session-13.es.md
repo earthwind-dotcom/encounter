@@ -8,6 +8,7 @@ passage: "Hechos 2:42–47; 1 Corintios 12:12–27."
 practice: "Ve a una reunión de la iglesia más amplia, como observador, sin expectativas."
 nextStep: ""
 invitation: "El curso ha hecho la pregunta todo el tiempo; aquí se le plantea con claridad a todos. El facilitador le pregunta a cada persona, en una plática a solas durante la semana siguiente: \"¿Dónde estás en cuanto a seguir a Jesús?\", y escucha. Tres respuestas honestas están bien: sí y quiero empezar, todavía no, no. A todos se les señala un siguiente paso real, sea cual sea: la Etapa 2: La práctica para cualquiera, la Etapa 3: El umbral y lo que sigue para un sí."
+minutes: 25
 status: "published"
 source: "Session 13 — The church, why bother given the record.md"
 ---

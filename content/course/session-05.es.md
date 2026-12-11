@@ -8,6 +8,7 @@ passage: "Marcos 1:14–15; Mateo 5:3–10 junto a Lucas 6:20–26."
 practice: "El examen. Recorre tu día hacia atrás; nombra un momento por el que estás agradecido y uno que harías distinto."
 practiceSlug: "walk-back"
 nextStep: "El examen cada noche de esta semana."
+minutes: 30
 status: "published"
 source: "Session 05 — His actual message, the kingdom of God.md"
 ---

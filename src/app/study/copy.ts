@@ -11,7 +11,6 @@ export const STUDY_COPY = {
   show: { en: 'Show', es: 'Ver', pt: 'Ver' },
   hide: { en: 'Hide', es: 'Ocultar', pt: 'Ocultar' },
   minRead: { en: 'min read', es: 'min de lectura', pt: 'min de leitura' },
-  onYours: { en: 'on your passage', es: 'con tu pasaje', pt: 'com sua passagem' },
   question: { en: 'The question', es: 'La pregunta', pt: 'A pergunta' },
   readText: { en: 'Read the text', es: 'Lee el texto', pt: 'Leia o texto' },
   readAll: { en: 'Read all', es: 'Leer todo', pt: 'Ler tudo' },

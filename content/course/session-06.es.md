@@ -7,6 +7,7 @@ question: "Ama a tus enemigos. Pon la otra mejilla. ¿Instrucción literal, o un
 passage: "Mateo 5:38–48."
 practice: "Nombra una relación en la que ahora mismo esté vivo el reflejo de devolver el golpe. No actúes. Solo quédate con eso."
 nextStep: "Una semana sin enviar la frase que ganaría la discusión y también heriría."
+minutes: 25
 status: "published"
 source: "Session 06 — The hard teachings, did he mean it.md"
 ---

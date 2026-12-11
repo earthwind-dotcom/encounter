@@ -9,6 +9,7 @@ passage: "Mark 10:45; Romans 3:21–26; Isaiah 52:13–53:12."
 practice: "Name one thing you carry that you can't seem to put down. Write it on paper."
 nextStep: "Hold onto the paper. Session 11 comes back to it."
 invitation: "The offer underneath all the images is the same: your wrongs and their weight before God, and whatever else you carry and can't put down, he'll take. Restate The Gospel, Plainly briefly and ask, plainly, whether anyone wants to hand it over tonight."
+minutes: 35
 status: "published"
 source: "Session 10 — What his death was meant to mean.md"
 ---

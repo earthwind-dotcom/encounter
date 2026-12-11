@@ -8,6 +8,7 @@ passage: "Marcos 1:9–11, junto con las referencias de Tácito (*Anales* 15.44)
 practice: "Cinco minutos de silencio. Fíjate qué hace tu mente con la quietud."
 practiceSlug: "silence-after-reading"
 nextStep: "Dos ratos más de cinco minutos esta semana."
+minutes: 20
 status: "published"
 source: "Session 03 — Who was Jesus as a matter of history.md"
 ---

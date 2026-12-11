@@ -7,6 +7,7 @@ question: "Los cristianos llaman a la Biblia palabra de Dios. ¿Qué quieren dec
 passage: "Juan 1:1–14; 2 Timoteo 3:16; Lucas 24:27."
 practice: "Toma un pasaje (el Salmo 23) y léelo de tres maneras: como información, como poesía, en voz alta y despacio. Fíjate qué te da cada lectura y qué se pierde."
 nextStep: "Cuando leas esta semana, pregunta primero \"¿qué tipo de escrito es este?\" antes de \"¿qué me dice que haga?\""
+minutes: 25
 status: "published"
 source: "Session 02 — In what sense is this Gods word.md"
 ---

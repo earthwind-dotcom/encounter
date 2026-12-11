@@ -4,7 +4,7 @@ part: investigate
 title: "Follow the logic"
 question: "How does each sentence lean on the one before it?"
 step: "Flow of thought"
-doTime: "30 to 60 min"
+doTime: "30 to 60 min on your passage"
 notebook:
   - id: flow-lines
     label: "Line by line, with the link named"

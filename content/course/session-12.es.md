@@ -7,6 +7,7 @@ question: "¿Cómo se vería siquiera un ritmo diario?"
 passage: "Mateo 6:9–13 junto a Lucas 11:1–4 (compara las dos versiones del Padre Nuestro)."
 practice: "Diseña un ritmo diario de 15 minutos que de verdad vayas a mantener. Tan pequeño que sea aburrido."
 nextStep: "Sigue tu ritmo una semana y fíjate en qué se rompió."
+minutes: 20
 status: "published"
 source: "Session 12 — Prayer, silence, and Scripture.md"
 ---

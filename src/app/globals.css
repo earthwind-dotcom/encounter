@@ -235,7 +235,10 @@ a:hover { color: var(--ink); }
 }
 /* Anything you can click that is a card lifts toward you. */
 .lift { transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease); }
-.lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); background-color: var(--glass-hover); }
+/* Hover lifts only where there is a real pointer: on touch a tap would leave the card stuck up (F151). */
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); background-color: var(--glass-hover); }
+}
 .lift:active { transform: translateY(-1px); }
 
 /* No blur support, or the person asked for less transparency: glass becomes solid paper. */
@@ -299,10 +302,17 @@ a:hover { color: var(--ink); }
   box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 8px 22px -10px var(--accent-glow);
   transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
 }
-.btn:hover { color: var(--on-accent); transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 12px 28px -10px var(--accent-glow); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { color: var(--on-accent); transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 12px 28px -10px var(--accent-glow); }
+}
 .btn:active { transform: translateY(0); }
 .btn-sm { padding: .42rem .85rem; font-size: var(--text-micro); }
 .btn[disabled] { opacity: .55; cursor: default; transform: none; }
+/* Pending (aria-disabled keeps focus on the button): visibly busy, and no lift under the pointer (F151). */
+.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover, .btn[aria-disabled="true"]:active {
+  opacity: .7; cursor: progress; transform: none;
+}
+.btn:not(.btn-ghost)[aria-disabled="true"] { box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset; }
 /* Sign in with Google: Google's mark keeps its own colors; the label stays in ink, not accent. */
 .google-btn { gap: .7rem; padding-block: .8rem; }
 .google-btn:hover { color: var(--ink); }
@@ -936,10 +946,11 @@ html[data-typing] .tabbar { transform: translateY(calc(100% + 16px)); opacity: 0
 }
 .paper.lift { transition: transform .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease); }
 .paper.lift:hover {
-  transform: translateY(-2px);
   background-color: color-mix(in srgb, var(--paper) 88%, transparent);
   border-color: color-mix(in srgb, var(--accent) 38%, var(--rule-strong));
-  box-shadow: 0 18px 36px -30px rgb(90 45 20 / .55);
+}
+@media (hover: hover) and (pointer: fine) {
+  .paper.lift:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -30px rgb(90 45 20 / .55); }
 }
 /* A hairline-ruled list on paper: an index, not a stack of cards. */
 .ruled { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
@@ -1015,6 +1026,13 @@ html:has(.annotated) .dawn i { opacity: .38; }
 .margin-label { display: block; margin-bottom: .4rem; text-indent: 0; line-height: 1.5; }
 .margin-label .conf { vertical-align: .1em; }
 .margin-label .conf-note { font-size: var(--text-small); }
+/*
+ * Phones: a labelled list item is a hanging row, the label on its own line above the claim and no
+ * disc beside it, held together by a hairline (F145). Wide pages float the label into the margin.
+ */
+.prose li:has(> .margin-label) { list-style: none; margin-left: -1.2em; padding-left: calc(1.2em - 1px); border-left: 1px solid var(--rule-strong); }
+.prose li:has(> .margin-label) + li:has(> .margin-label) { margin-top: 1rem; }
+.prose li > .margin-label .conf-note { display: block; margin-top: .3rem; color: var(--ink-soft); }
 
 /* A row that reaches into the margin: main content left, a note right. Stacks on phones. */
 .annot-row { display: block; }
@@ -1052,6 +1070,7 @@ html:has(.annotated) .dawn i { opacity: .38; }
     text-indent: 0; font-size: var(--text-ui); line-height: 1.4;
   }
   .annotated .margin-label .conf { margin: 0; vertical-align: 0; }
+  .annotated .prose li:has(> .margin-label) { list-style: disc; margin-left: 0; padding-left: 0; border-left: 0; }
   .annotated .margin-label .conf-note { display: block; margin-top: .45rem; font-family: var(--serif); font-size: var(--text-small); line-height: 1.45; }
   .annot-row {
     display: grid; grid-template-columns: minmax(0, 1fr) var(--margin-w); column-gap: var(--margin-gap);
@@ -1263,3 +1282,8 @@ html:has(.annotated) .dawn i { opacity: .38; }
 /* The offer page's three answers. */
 .answer-section { scroll-margin-top: 6.5rem; }
 .answer-section:target { box-shadow: 0 0 0 2px var(--accent), var(--shadow-lift); }
+
+/* Phones on a lesson page: the way back to the course takes the wordmark's place (F145). */
+@media (max-width: 1023.98px) {
+  .site-header:has([data-reader-back]) [data-wordmark] { display: none; }
+}

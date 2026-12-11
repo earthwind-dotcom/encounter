@@ -4,7 +4,7 @@ part: start
 title: "Why read slowly at all?"
 question: "Everyone already knows what the Bible says. Or do they?"
 step: "Getting ready"
-doTime: "10 min"
+doTime: "10 min on your passage"
 notebook:
   - id: start-before
     label: "Before you start: what do you think your passage is about?"

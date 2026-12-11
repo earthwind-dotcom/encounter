@@ -9,6 +9,7 @@ passage: "Mark 1:9–11, alongside the references in Tacitus (*Annals* 15.44) an
 practice: "Five minutes of silence. Notice what your mind does with the quiet."
 practiceSlug: "silence-after-reading"
 nextStep: "Two more five-minute sittings this week."
+minutes: 20
 status: "published"
 source: "Session 03 — Who was Jesus as a matter of history.md"
 ---

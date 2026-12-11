@@ -11,7 +11,8 @@ import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { canFacilitate } from '@/lib/auth';
 import { completedKeys, learnerState, noteVisit } from '@/lib/learner';
 import { courseModules, sessionKey } from '@/lib/course-outline';
-import { passageNote, pick, t } from '@/lib/i18n';
+import { numberWord, passageNote, pick, sessionTime, t } from '@/lib/i18n';
+import { withCounts } from '@/lib/counts';
 import { LearnerTools } from '@/components/learner-tools';
 import { promoteLeadLabels, withToc } from '@/lib/toc';
 import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, Lock, LogIn, MessageCircle, NotebookPen, PencilLine, Sprout, Users } from 'lucide-react';
@@ -49,7 +50,6 @@ const L = {
   done: { en: 'done', es: 'hechas', pt: 'feitas' },
   of: { en: 'of', es: 'de', pt: 'de' },
   min: { en: 'min', es: 'min', pt: 'min' },
-  minRead: { en: 'min read', es: 'min de lectura', pt: 'min de leitura' },
   show: { en: 'Show', es: 'Ver', pt: 'Ver' },
   hide: { en: 'Hide', es: 'Ocultar', pt: 'Ocultar' },
   steps: { en: 'In this session', es: 'En esta sesión', pt: 'Nesta sessão' },
@@ -178,7 +178,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               <div className="min-w-0">
                 <h1 className="page-title max-w-[24ch]" lang={textLang}>{s.title}</h1>
                 <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
-                  <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {s.minutes} {pick(L.minRead, lang)}</span>
+                  <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {sessionTime(s.minutes, lang, !!s.practice)}</span>
                   <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> <span dangerouslySetInnerHTML={{ __html: inline.parseInline(s.passage.replace(/\.$/, '')) as string }} /></span>
                   {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
                   {s.status === 'outline' && <span className="pill">{pick({ en: 'Outline', es: 'Esquema', pt: 'Esboço' }, lang)}</span>}
@@ -366,7 +366,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               </h2>
               <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-3">
                 {[
-                  { href: '/study', icon: <NotebookPen size={18} />, title: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang), body: pick({ en: 'Fourteen lessons on reading any passage for yourself, with a notebook that keeps your work.', es: 'Catorce lecciones para leer cualquier pasaje por tu cuenta, con un cuaderno que guarda tu trabajo.', pt: 'Catorze lições para ler qualquer passagem por conta própria, com um caderno que guarda seu trabalho.' }, lang) },
+                  { href: '/study', icon: <NotebookPen size={18} />, title: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang), body: withCounts(pick({ en: '{Lessons} lessons on reading any passage for yourself, with a notebook that keeps your work.', es: '{Lessons} lecciones para leer cualquier pasaje por tu cuenta, con un cuaderno que guarda tu trabajo.', pt: '{Lessons} lições para ler qualquer passagem por conta própria, com um caderno que guarda seu trabalho.' }, lang), lang) },
                   { href: '/talk', icon: <Users size={18} />, title: pick({ en: 'Do it with a group', es: 'Hazlo con un grupo', pt: 'Faça com um grupo' }, lang), body: pick({ en: 'Groups meet weekly, often over a meal. Ask us about one near you.', es: 'Los grupos se reúnen cada semana, muchas veces alrededor de una comida. Pregúntanos por uno cerca de ti.', pt: 'Os grupos se reúnem toda semana, muitas vezes ao redor de uma refeição. Pergunte-nos sobre um perto de você.' }, lang) },
                   { href: '/talk', icon: <MessageCircle size={18} />, title: t('navTalk', lang), body: pick({ en: 'Questions, doubts, or a decision you want to say out loud. A real person reads every message.', es: 'Preguntas, dudas o una decisión que quieres decir en voz alta. Una persona real lee cada mensaje.', pt: 'Perguntas, dúvidas ou uma decisão que você quer dizer em voz alta. Uma pessoa real lê cada mensagem.' }, lang) },
                 ].map((x) => (
@@ -393,7 +393,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               lang={lang}
               next={`/course/${n}`}
               title={pick({ en: 'The course is free. You just need an account.', es: 'El curso es gratis. Solo necesitas una cuenta.', pt: 'O curso é grátis. Você só precisa de uma conta.' }, lang)}
-              body={pick({ en: 'It opens the other twelve sessions and the full Library, and keeps your place and private notes. No mailing list.', es: 'Abre las otras doce sesiones y la biblioteca completa, y guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'Abre as outras doze sessões e a biblioteca completa, e guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
+              body={pick({ en: 'It opens the other {others} sessions and the full Library, and keeps your place and private notes. No mailing list.', es: 'Abre las otras {others} sesiones y la biblioteca completa, y guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'Abre as outras {others} sessões e a biblioteca completa, e guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang).replace('{others}', numberWord(getSessions(lang).length - 1, lang, { feminine: true }))}
             />
           )}
 

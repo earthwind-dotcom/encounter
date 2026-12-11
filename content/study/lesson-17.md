@@ -4,7 +4,7 @@ part: kinds
 title: "Reading a parable: find who it was told to"
 question: "Who was Jesus talking to when he told this story?"
 step: "Reading a parable"
-doTime: "45 min"
+doTime: "45 min on your passage"
 example: "Luke 15:1–32"
 notebook:
   - id: parable-passage

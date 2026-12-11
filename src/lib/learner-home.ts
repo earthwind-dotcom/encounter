@@ -21,6 +21,15 @@ const ring = (done: number, total: number): Ring => {
 };
 
 /**
+ * A first visit: nothing marked done anywhere and nothing written (no page notes, no notebook
+ * answers). Opening a lesson doesn't count, so the greeting stays "Welcome" until they've actually
+ * done something (F168).
+ */
+export function isFirstVisit(done: { size: number }, written: number): boolean {
+  return done.size === 0 && written === 0;
+}
+
+/**
  * Both tracks' progress. Only keys for items that exist count (a stale `course:99` doesn't), and
  * only the two lesson tracks (practices and questions marked done don't inflate the rings).
  */

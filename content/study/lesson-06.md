@@ -4,7 +4,7 @@ part: investigate
 title: "Map the passage"
 question: "How is it built, and what does the building tell you?"
 step: "Structural outline"
-doTime: "60 min"
+doTime: "60 min on your passage"
 notebook:
   - id: outline-bounds
     label: "Where does the passage start and end, and why there?"

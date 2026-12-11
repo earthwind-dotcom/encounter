@@ -8,6 +8,7 @@ question: "Do I have to have it all resolved first?"
 passage: "Mark 9:24; Matthew 28:16–17 (\"but some doubted\"); John 20:24–29 (Thomas)."
 practice: "Write out your live doubts, plainly and specifically. Not to resolve them. To see them."
 nextStep: "Bring one doubt to the table next week."
+minutes: 20
 status: "published"
 source: "Session 11 — Can you follow him and still doubt.md"
 ---

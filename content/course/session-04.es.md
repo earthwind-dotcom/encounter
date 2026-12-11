@@ -7,6 +7,7 @@ question: "¿Qué daban por hecho sus primeros oyentes que a nosotros nos tienen
 passage: "Lucas 15:11–32 (el hijo perdido), leído reconstruyendo la situación."
 practice: "Lee una página de un evangelio y anota cada pregunta que te despierte (el paso de observar)."
 nextStep: "Escribe tus tres mejores preguntas. Guárdalas. Vas a volver a ellas en la sesión 5."
+minutes: 30
 status: "published"
 source: "Session 04 — The world he walked into.md"
 ---

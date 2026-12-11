@@ -12,7 +12,7 @@ import { NavLinks } from './nav-links';
 import { CommandPalette } from './command-palette';
 import { ScrollChrome } from './scroll-chrome';
 import { AccountMenu, type AccountMenuItem } from './account-menu';
-import { LearnMenu, NotOnHome, ReaderBack, TabBar, YouButton, type ContinueTarget, type LearnTrack, type ShellLabels, type YouLink } from './app-shell';
+import { LearnMenu, NotOnHome, ReaderBack, SignUpLink, TabBar, YouButton, type ContinueTarget, type LearnTrack, type ShellLabels, type YouLink } from './app-shell';
 
 /** The brand mark: the favicon's "E", lit like the dawn behind it. */
 export function Mark({ size = 30 }: { size?: number }) {
@@ -193,7 +193,7 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
           <div className="glass-strong flex h-14 items-center gap-1 rounded-full pl-2.5 pr-1.5 sm:gap-1.5 sm:pl-4 lg:pr-2">
             <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 rounded-full text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
               <Mark />
-              <span className="mono hidden text-micro font-medium tracking-[.3em] uppercase sm:inline lg:hidden xl:inline">Encounter</span>
+              <span data-wordmark="" className="mono hidden text-micro font-medium tracking-[.3em] uppercase min-[360px]:inline lg:hidden xl:inline">Encounter</span>
             </Link>
             <ReaderBack labels={labels.back} />
 
@@ -232,9 +232,9 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
                   <Link href="/signin" className="sans inline-flex h-11 items-center whitespace-nowrap rounded-full px-2.5 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:h-9">
                     {t('signIn', lang)}
                   </Link>
-                  <Link href="/signup?next=/course/1" className="btn btn-sm hidden whitespace-nowrap lg:inline-flex">
+                  <SignUpLink className="btn btn-sm hidden whitespace-nowrap lg:inline-flex">
                     {t('signUp', lang)}
-                  </Link>
+                  </SignUpLink>
                 </>
               )}
             </div>

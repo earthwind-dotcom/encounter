@@ -4,7 +4,7 @@ part: kinds
 title: "Leer una parábola: averigua a quién se la contó"
 question: "¿A quién le hablaba Jesús cuando contó esta historia?"
 step: "Leer una parábola"
-doTime: "45 min"
+doTime: "45 min con tu pasaje"
 example: "Lucas 15:1–32"
 notebook:
   - id: parable-passage

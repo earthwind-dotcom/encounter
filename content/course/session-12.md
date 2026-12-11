@@ -8,6 +8,7 @@ question: "What would a daily rhythm even look like?"
 passage: "Matthew 6:9–13 next to Luke 11:1–4 (compare the two versions of the Lord's Prayer)."
 practice: "Design a 15-minute daily rhythm you'll actually keep. Small enough to be boring."
 nextStep: "Run your rhythm for a week and notice what broke."
+minutes: 20
 status: "published"
 source: "Session 12 — Prayer, silence, and Scripture.md"
 ---

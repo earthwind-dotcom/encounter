@@ -124,6 +124,39 @@ const dict = {
 
 export type Key = keyof typeof dict;
 
+const NUMBER_WORDS: Record<Lang, string[]> = {
+  en: 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight twenty-nine thirty'.split(' '),
+  es: 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve treinta'.split(' '),
+  pt: 'zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezesseis dezessete dezoito dezenove vinte vinte_e_um vinte_e_dois vinte_e_três vinte_e_quatro vinte_e_cinco vinte_e_seis vinte_e_sete vinte_e_oito vinte_e_nove trinta'.split(' ').map((w) => w.replace(/_/g, ' ')),
+};
+/** Feminine forms where the noun asks for them (sessions, lessons): "una", "uma", "duas". */
+const FEMININE: Partial<Record<Lang, [RegExp, string][]>> = {
+  es: [[/(^|veinti)uno$/, '$1una']],
+  pt: [[/um$/, 'uma'], [/dois$/, 'duas']],
+};
+
+/**
+ * A count in words, for copy built from the content ("Nineteen lessons"), so no count is ever typed
+ * into a sentence by hand (F56, F59). Digits past thirty. `feminine` for sesiones/lecciones,
+ * sessões/lições; `capital` for the start of a sentence.
+ */
+export function numberWord(n: number, lang: Lang, opts: { feminine?: boolean; capital?: boolean } = {}): string {
+  let w = Number.isInteger(n) && n >= 0 && n <= 30 ? NUMBER_WORDS[lang][n] : String(n);
+  if (opts.feminine) for (const [re, to] of FEMININE[lang] ?? []) w = w.replace(re, to);
+  return opts.capital ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+}
+
+/**
+ * One honest time for a course session, the same on /course, the outline, the lesson head and the
+ * member home (F53, F61, F143): "About 30 min · then a week to try it". `minutes` is the session's
+ * own `minutes:` value; the practice line only when the session has a practice.
+ */
+export function sessionTime(minutes: number, lang: Lang, practice = true): string {
+  const about = { en: `About ${minutes} min`, es: `Unos ${minutes} min`, pt: `Cerca de ${minutes} min` }[lang];
+  if (!practice) return about;
+  return `${about} · ${{ en: 'then a week to try it', es: 'luego una semana para practicarla', pt: 'depois uma semana para praticar' }[lang]}`;
+}
+
 /** The study course's language line on a Spanish or Portuguese page: "5 de 19 lecciones…" (F76, F172). */
 export function studyCoverage(translated: number, total: number, lang: Lang): string {
   if (lang === 'en') return '';

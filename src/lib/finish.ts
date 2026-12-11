@@ -75,7 +75,7 @@ export const DOORS: Record<DoorId, { label: T; body: T }> = {
 /** /course/complete */
 export const COURSE_FINISH = {
   kicker: { en: 'The course · the end', es: 'El curso · el final', pt: 'O curso · o fim' },
-  title: { en: 'You walked the thirteen sessions.', es: 'Recorriste las trece sesiones.', pt: 'Você percorreu as treze sessões.' },
+  title: { en: 'You walked the {sessions} sessions.', es: 'Recorriste las {sessions} sesiones.', pt: 'Você percorreu as {sessions} sessões.' },
   titlePartial: { en: 'You reached the end of the course.', es: 'Llegaste al final del curso.', pt: 'Você chegou ao fim do curso.' },
   dek: {
     en: 'From a first impression of Mark 1 to a question about the church. Whatever you make of it, you read it for yourself, at your own pace. That is worth stopping for.',
@@ -120,7 +120,7 @@ export const STUDY_FINISH = {
   notebook: { en: 'Read your whole study', es: 'Lee todo tu estudio', pt: 'Leia todo o seu estudo' },
   notebookBody: { en: 'Every answer you wrote, on one page, ready to print.', es: 'Todas tus respuestas, en una página, lista para imprimir.', pt: 'Todas as suas respostas, numa página, pronta para imprimir.' },
   course: { en: 'The Course', es: 'El curso', pt: 'O curso' },
-  courseBody: { en: 'Thirteen sessions, each one honest question and one text to read for yourself.', es: 'Trece sesiones, cada una con una pregunta honesta y un texto para leer por tu cuenta.', pt: 'Treze sessões, cada uma com uma pergunta honesta e um texto para ler por conta própria.' },
+  courseBody: { en: '{Sessions} sessions, each one honest question and one text to read for yourself.', es: '{Sessions} sesiones, cada una con una pregunta honesta y un texto para leer por tu cuenta.', pt: '{Sessions} sessões, cada uma com uma pergunta honesta e um texto para ler por conta própria.' },
 } satisfies Record<string, T>;
 
 /** Session 1's first impression, and Session 13's look back at it. */
