@@ -4,13 +4,13 @@ part: poetry
 move: observe
 title: "Reading a poem: lines that echo"
 question: "What happens if you read a prayer slowly enough to hear it?"
-step: "Reading poetry"
+step: "Observing a poem"
 doTime: "45 min on your passage"
 example: "Jonah 2:1–10"
 notebook:
   - id: poem-passage
     label: "Which poem are you reading?"
-    hint: "Jonah 2, Psalm 13, Psalm 23, Psalm 42, Psalm 88 and Lamentations 3:1-24 all work well."
+    hint: "Jonah 2, Psalm 13, Psalm 23, Psalm 42, Psalm 88 and Lamentations 3:1-24 all work well. You'll carry it through all four steps."
     kind: line
   - id: poem-pairs
     label: "Pick three pairs of lines. How does the second line answer the first?"
@@ -24,6 +24,10 @@ notebook:
     label: "Where does the poem turn?"
     hint: "Find the line where the mood changes. What comes before it, and what after?"
     kind: long
+  - id: poem-questions
+    label: "Questions"
+    hint: "Words, places, customs or lines you don't understand. Star the two or three that matter most."
+    kind: long
 ---
 
 ## The idea
@@ -34,6 +38,10 @@ heard, felt and repeated.
 
 The good news is that Hebrew poetry has one main technique, and it survives translation. Lines come
 in pairs (sometimes threes), and the second line does something with the first.
+
+This part of the course walks the four steps on one poem of your choosing: **observe** it (this
+lesson), **investigate** its world, **interpret** what it says, then **reflect** by praying it. Today is
+for listening: the pairs, the pictures, the turn.
 
 ## What to look for in a poem
 
@@ -56,6 +64,7 @@ in pairs (sometimes threes), and the second line does something with the first.
 4. **Find the turn.** Where does the mood change?
 5. **Name the kind of poem,** and check its parts.
 6. **Ask what it's doing where it sits,** if it's inside a larger book.
+7. **Write your questions.**
 
 ## Worked example: Jonah 2
 
@@ -92,8 +101,11 @@ them. Some scholars think the poem was added to the book later; others think the
 author's point. *[debated]* Either way, the book as we have it sets the prayer and the anger side by
 side, and lets the reader notice.
 
-**In one sentence.** From the bottom of the sea, a runaway prophet learns that rescue belongs to God,
-and the rest of the book asks whether he'll let God rescue anyone else.
+**Questions** (the starred ones matter most)
+- ⭐ Why does a prayer from inside a fish talk about the temple (2:4, 2:7)?
+- ⭐ How can the man who sings "Salvation belongs to the LORD" be so angry in chapter 4?
+- What is Sheol?
+- What did "the bars of the earth" (2:6) picture for an Israelite?
 
 This lesson grew out of a Jonah 2 interpretation project written for a Bible interpretation course at
 Life Pacific College in 2018, rewritten for Encounter.
@@ -104,7 +116,7 @@ Life Pacific College in 2018, rewritten for Encounter.
   geology.
 - **Skipping the hard lines.** Poems of complaint are in the Bible on purpose. Some never turn at all:
   Psalm 88 ends in darkness.
-- **Stopping at the feeling.** Feel the poem first, then ask what it claims.
+- **Stopping at the feeling.** Feel the poem first. What it claims is for step 3.
 
 To go further: Robert Alter, *The Art of Biblical Poetry* (Basic Books, 1985), and Walter Brueggemann,
 *The Message of the Psalms* (Augsburg, 1984), on laments and thanksgivings.
