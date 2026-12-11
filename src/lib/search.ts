@@ -94,7 +94,12 @@ function corpus(lang: Lang): Doc[] {
 
 const cache = new Map<Lang, { doc: Doc; ftitle: string; ftext: string }[]>();
 
-export function search(query: string, lang: Lang, limit = 30): Hit[] {
+/** The index pages that offer "search within": a scoped search keeps only hits under one of these. */
+export const SEARCH_SCOPES = ['/questions/', '/library/', '/practices/'] as const;
+export type SearchScope = (typeof SEARCH_SCOPES)[number];
+export const isSearchScope = (v: unknown): v is SearchScope => (SEARCH_SCOPES as readonly unknown[]).includes(v);
+
+export function search(query: string, lang: Lang, limit = 30, scope?: SearchScope): Hit[] {
   const terms = fold(query).split(/\s+/).filter((t) => t.length > 1).slice(0, 8);
   if (terms.length === 0) return [];
   let docs = cache.get(lang);
@@ -109,6 +114,7 @@ export function search(query: string, lang: Lang, limit = 30): Hit[] {
   }
   const hits: Hit[] = [];
   for (const { doc, ftitle, ftext } of docs) {
+    if (scope && !doc.href.startsWith(scope)) continue;
     let score = 0;
     let all = true;
     for (const t of terms) {

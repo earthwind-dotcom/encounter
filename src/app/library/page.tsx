@@ -3,10 +3,13 @@ import { JoinPanel, LockMark } from '@/components/member-gate';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLang } from '@/lib/lang';
-import { getLibrary, LIBRARY_SECTIONS, libraryAudience, type LibraryKey } from '@/lib/content';
-import { pick, t } from '@/lib/i18n';
-import { ArrowRight, Feather, ScrollText, Sprout } from 'lucide-react';
+import { getLibrary, LIBRARY_SECTIONS, libraryAudience, libraryExcerpt, libraryMinutes, type LibraryArticle, type LibraryKey } from '@/lib/content';
+import { indexMember } from '@/lib/indexes';
+import { pick, t, type Lang } from '@/lib/i18n';
+import { ArrowRight, BookmarkCheck, Clock, Feather, ScrollText, Sprout } from 'lucide-react';
 import { IconTile, PageHeader } from '@/components/ui';
+import { CatalogFilter } from '@/components/indexes/catalog-filter';
+import { catalogLabels, IX } from '@/components/indexes/copy';
 import { seo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,13 +19,68 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title, description, ...seo('/library', lang, { title, description }) };
 }
 
+const C = {
+  shelf: { en: 'Shelf', es: 'Estante', pt: 'Estante' },
+  entries: { en: 'entries', es: 'entradas', pt: 'entradas' },
+  howWorks: { en: 'How this shelf works', es: 'Cómo funciona este estante', pt: 'Como funciona esta estante' },
+  wholeShelf: { en: 'The whole shelf', es: 'Todo el estante', pt: 'A estante inteira' },
+  pickUp: { en: 'Pick up where you left off', es: 'Sigue donde te quedaste', pt: 'Continue de onde parou' },
+  startWith: { en: 'Start with', es: 'Empieza por', pt: 'Comece por' },
+  lastOpened: { en: 'Last opened', es: 'Lo último que abriste', pt: 'O último que você abriu' },
+  open: { en: 'Open the article', es: 'Abrir el artículo', pt: 'Abrir o artigo' },
+  continue: { en: 'Continue reading', es: 'Seguir leyendo', pt: 'Continuar lendo' },
+} as const;
+
+const ICONS: Record<LibraryKey, React.ReactNode> = { reflections: <Feather size={20} />, roots: <Sprout size={20} />, provenance: <ScrollText size={20} /> };
+
+function Spine({ a, shelf, lang, signedIn, last }: { a: LibraryArticle; shelf: LibraryKey; lang: Lang; signedIn: boolean; last: boolean }) {
+  const href = `/library/${shelf}/${a.slug}`;
+  return (
+    <li data-item="" data-href={href} data-group={shelf} className="entry">
+      <div className="spine">
+        <p className="mono m-0 text-micro font-medium tracking-[.02em] text-[var(--shelf)]">{a.ref}</p>
+        <h3 className="mt-2 text-body font-medium leading-snug">
+          <Link href={href} className="entry-link entry-title text-[var(--ink)]">{pick(a.title, lang)}</Link>
+        </h3>
+        <p className="entry-clamp mt-2 text-small leading-relaxed text-[var(--ink-soft)]">{libraryExcerpt(a, lang, 150)}</p>
+        <div className="sans mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4 text-small text-[var(--faint)]">
+          <span className="inline-flex items-center gap-1.5"><Clock size={13} aria-hidden="true" /> {libraryMinutes(a, lang)} {pick(IX.minRead, lang)}</span>
+          {lang !== 'en' && !a.langs.includes(lang) && <span className="pill !px-2 !py-[.2rem]">{t('inEnglish', lang)}</span>}
+          {last && <span className="pill pill-accent"><BookmarkCheck size={12} aria-hidden="true" /> {pick(C.lastOpened, lang)}</span>}
+          <span className="ml-auto inline-flex items-center gap-2">
+            {!signedIn && <LockMark label={t('freeAccountNeeded', lang)} />}
+            <ArrowRight size={16} aria-hidden="true" className="entry-arrow" />
+          </span>
+        </div>
+      </div>
+    </li>
+  );
+}
+
 export default async function LibraryPage() {
   // The index is open to anyone; the articles themselves need a free account.
   const [user, lang] = await Promise.all([getCurrentUser(), getLang()]);
+  const member = user ? await indexMember(user.id, lang) : null;
   const lib = getLibrary();
-  const icons: Record<LibraryKey, React.ReactNode> = { reflections: <Feather size={20} />, roots: <Sprout size={20} />, provenance: <ScrollText size={20} /> };
+  const keys = Object.keys(LIBRARY_SECTIONS) as LibraryKey[];
+  // Each shelf's "about" entry explains its method; it heads the shelf instead of sitting on it.
+  const shelves = keys.map((key) => ({ key, about: lib[key].articles.find((a) => a.slug === 'about'), books: lib[key].articles.filter((a) => a.slug !== 'about') }));
+  const total = shelves.reduce((n, s) => n + s.books.length, 0);
+
+  // Featured: the member's last Library article, else the first entry of the first shelf.
+  const lastKey = member?.lastLibrary?.itemKey.match(/^library:([a-z0-9-]+)\/([a-z0-9-]+)$/);
+  const lastShelf = lastKey && keys.includes(lastKey[1] as LibraryKey) ? (lastKey[1] as LibraryKey) : null;
+  const lastBook = lastShelf ? shelves.find((s) => s.key === lastShelf)?.books.find((a) => a.slug === lastKey![2]) : undefined;
+  const feature = lastBook && lastShelf ? { shelf: lastShelf, a: lastBook, resume: true } : { shelf: shelves[0].key, a: shelves[0].books[0], resume: false };
+
+  const labels = catalogLabels(lang, {
+    where: { en: 'the Library', es: 'la biblioteca', pt: 'a biblioteca' },
+    placeholder: { en: 'Search the Library: a word, a passage', es: 'Busca en la biblioteca: una palabra, un pasaje', pt: 'Busque na biblioteca: uma palavra, uma passagem' },
+    noun: { en: 'entries', es: 'entradas', pt: 'entradas' },
+  });
+
   return (
-    <div className="shell">
+    <div className="shell pb-16">
       <PageHeader
         kicker={t('navLibrary', lang)}
         title={pick({ en: 'The working, shown.', es: 'El trabajo, a la vista.', pt: 'O trabalho, à mostra.' }, lang)}
@@ -34,7 +92,18 @@ export default async function LibraryPage() {
           },
           lang,
         )}
-      />
+      >
+        <dl className="sans rise rise-1 mt-6 flex flex-wrap gap-x-8 gap-y-3 text-small text-[var(--ink-soft)]">
+          {shelves.map((s) => (
+            <div key={s.key} className={`shelf-${s.key} flex items-center gap-2`}>
+              <span aria-hidden="true" className="h-3 w-1 rounded-full bg-[var(--shelf)]" />
+              <dt className="font-semibold text-[var(--ink)]">{LIBRARY_SECTIONS[s.key].name}</dt>
+              <dd className="m-0">{s.books.length} {pick(C.entries, lang)}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageHeader>
+
       {!user && (
         <JoinPanel
           lang={lang}
@@ -44,42 +113,59 @@ export default async function LibraryPage() {
           body={pick({ en: 'Browse everything here. A free account opens each article, keeps your place and holds private notes. No mailing list.', es: 'Mira todo lo que hay. Una cuenta gratis abre cada artículo, guarda dónde vas y tus notas privadas. Sin listas de correo.', pt: 'Veja tudo o que há. Uma conta grátis abre cada artigo, guarda onde você está e suas notas privadas. Sem lista de e-mails.' }, lang)}
         />
       )}
-      <div className={`${user ? 'mt-12' : 'mt-8'} grid gap-5 lg:grid-cols-3`}>
-        {(Object.keys(LIBRARY_SECTIONS) as LibraryKey[]).map((key, i) => (
-          <section key={key} className={`paper rise rise-${i + 1} flex flex-col p-6`} aria-labelledby={`lib-${key}`}>
-            <header className="flex items-start gap-4 border-b border-[var(--rule)] pb-5">
-              <IconTile>{icons[key]}</IconTile>
+
+      <CatalogFilter
+        scope="/library/"
+        total={total}
+        groups={shelves.map((s) => ({ id: s.key, label: LIBRARY_SECTIONS[s.key].name, count: s.books.length }))}
+        labels={labels}
+      >
+        {feature.a && (
+          <section data-feature="" aria-labelledby="lib-featured" className={`shelf-${feature.shelf} mt-10`}>
+            <article className="entry feature-card grid gap-5 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
               <div className="min-w-0">
-                <h2 id={`lib-${key}`} className="text-title font-medium leading-tight">
-                  <Link href={`/library/${key}`} className="text-[var(--ink)] hover:text-[var(--accent)]">{LIBRARY_SECTIONS[key].name}</Link>
+                <p id="lib-featured" className="kicker kicker-accent">{feature.resume ? pick(C.pickUp, lang) : `${pick(C.startWith, lang)} · ${LIBRARY_SECTIONS[feature.shelf].name}`}</p>
+                <p className="mono mt-4 text-small text-[var(--shelf)]">{feature.a.ref}</p>
+                <h2 className="mt-1 text-heading font-medium leading-[1.12] tracking-[-.012em]">
+                  <Link href={`/library/${feature.shelf}/${feature.a.slug}`} className="entry-link entry-title text-[var(--ink)]">{pick(feature.a.title, lang)}</Link>
                 </h2>
-                <p className="mt-1 text-ui italic leading-snug text-[var(--ink-soft)]">{pick(LIBRARY_SECTIONS[key].blurb, lang)}</p>
-                {libraryAudience(key, lang) && <p className="sans mt-2 text-small leading-snug text-[var(--faint)]">{libraryAudience(key, lang)}</p>}
+                <p className="mt-3 max-w-[62ch] text-body leading-relaxed text-[var(--ink-soft)]">{libraryExcerpt(feature.a, lang, 260)}</p>
+              </div>
+              <div className="sans flex flex-wrap items-center gap-3 text-small text-[var(--faint)] md:flex-col md:items-end">
+                <span className="btn btn-sm" aria-hidden="true">{feature.resume ? pick(C.continue, lang) : pick(C.open, lang)} <ArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1.5"><Clock size={13} aria-hidden="true" /> {libraryMinutes(feature.a, lang)} {pick(IX.minRead, lang)}</span>
+              </div>
+            </article>
+          </section>
+        )}
+
+        {shelves.map((s) => (
+          <section key={s.key} data-section="" className={`shelf-${s.key} mt-12`} aria-labelledby={`lib-${s.key}`}>
+            <header className="mb-5 grid gap-x-6 gap-y-3 border-b border-[var(--rule-strong)] pb-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+              <div className="flex min-w-0 items-start gap-4">
+                <IconTile className="!border-transparent !bg-[color-mix(in_srgb,var(--shelf)_12%,transparent)] !text-[var(--shelf)]">{ICONS[s.key]}</IconTile>
+                <div className="min-w-0">
+                  <p className="kicker">{pick(C.shelf, lang)} · {s.books.length} {pick(C.entries, lang)}</p>
+                  <h2 id={`lib-${s.key}`} className="mt-1 text-heading font-medium leading-tight tracking-[-.012em]">{LIBRARY_SECTIONS[s.key].name}</h2>
+                  <p className="mt-1 text-ui italic leading-snug text-[var(--ink-soft)]">{pick(LIBRARY_SECTIONS[s.key].blurb, lang)}</p>
+                  {libraryAudience(s.key, lang) && <p className="sans mt-2 max-w-[60ch] text-small leading-snug text-[var(--faint)]">{libraryAudience(s.key, lang)}</p>}
+                </div>
+              </div>
+              <div className="sans flex flex-wrap items-center gap-x-5 gap-y-1 text-small font-medium md:justify-end">
+                {s.about && <Link href={`/library/${s.key}/about`} className="inline-flex min-h-11 items-center">{pick(C.howWorks, lang)}</Link>}
+                <Link href={`/library/${s.key}`} className="group inline-flex min-h-11 items-center gap-1.5">
+                  {pick(C.wholeShelf, lang)} <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                </Link>
               </div>
             </header>
-            <ul className="-mx-2 mt-3 list-none p-0">
-              {lib[key].articles.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/library/${key}/${a.slug}`} className="group flex items-start gap-3 rounded-control px-2 py-2.5 text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-ui leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
-                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="mono text-micro text-[var(--faint)]">{a.ref}</span>
-                        {lang !== 'en' && !a.langs.includes(lang) && <span className="pill !px-2 !py-[.2rem]">{t('inEnglish', lang)}</span>}
-                      </span>
-                    </span>
-                    {!user && <span className="mt-1 shrink-0"><LockMark label={t('freeAccountNeeded', lang)} /></span>}
-                    <ArrowRight size={14} className="mt-1 shrink-0 text-[var(--faint)] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-[var(--accent)] group-hover:opacity-100" />
-                  </Link>
-                </li>
+            <ul className="shelf-row scrollbar-none m-0 list-none" aria-label={LIBRARY_SECTIONS[s.key].name}>
+              {s.books.map((a) => (
+                <Spine key={a.slug} a={a} shelf={s.key} lang={lang} signedIn={!!user} last={!!lastBook && lastShelf === s.key && lastBook.slug === a.slug} />
               ))}
             </ul>
-            <p className="sans mt-auto pt-4 text-micro text-[var(--faint)]">
-              {lib[key].articles.length} {pick({ en: 'entries', es: 'entradas', pt: 'entradas' }, lang)}
-            </p>
           </section>
         ))}
-      </div>
+      </CatalogFilter>
     </div>
   );
 }

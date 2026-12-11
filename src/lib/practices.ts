@@ -95,3 +95,22 @@ export const getPractices = cache((lang: Lang = 'en'): Practice[] => {
 });
 
 export const getPractice = (slug: string, lang: Lang = 'en') => getPractices(lang).find((p) => p.slug === slug) ?? null;
+
+/**
+ * The opening of a practice's "If it goes badly" section, as plain text, for the index card: the
+ * honest note about what usually goes wrong. Works on English and translated bodies (their
+ * headings are localized), and returns '' when a practice has no such section.
+ */
+export function goesBadly(p: Pick<Practice, 'body' | 'lang'>, max = 200): string {
+  const heading = p.lang === 'en' ? 'If it goes badly' : PRACTICE_HEADINGS['If it goes badly'][p.lang];
+  const at = p.body.search(new RegExp(`^## ${heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm'));
+  if (at < 0) return '';
+  const section = p.body.slice(at).split('\n').slice(1).join('\n');
+  const para = section.split(/\n\s*\n/).map((s) => s.trim()).find((s) => s && !s.startsWith('#')) ?? '';
+  const text = para
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max))}…`;
+}

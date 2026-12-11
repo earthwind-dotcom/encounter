@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLang } from '@/lib/lang';
-import { getQuestions } from '@/lib/content';
+import { getQuestions, readingMinutes } from '@/lib/content';
 import { getCurrentUser } from '@/lib/session';
-import { completedKeys } from '@/lib/learner';
+import { indexMember } from '@/lib/indexes';
+import { fill } from '@/lib/index-filter';
 import { countLabel, pick, QUESTION_WORD, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, Check, CheckCircle2, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { EvidenceBar, EvidenceKey, IconTile, PageHeader } from '@/components/ui';
-import { FilterChips } from '@/components/filter-chips';
+import { CatalogFilter } from '@/components/indexes/catalog-filter';
+import { catalogLabels, IX } from '@/components/indexes/copy';
+import { FeatureQuestion, FeatureSmall, QuestionRow, type QuestionEntry } from '@/components/indexes/entries';
 import { PhotoFrame } from '@/components/photo';
 import { PHOTOS } from '@/lib/photos';
 import { seo } from '@/lib/seo';
@@ -19,12 +22,48 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title, description, ...seo('/questions', lang, { title, description }) };
 }
 
-const THEMES: Record<string, Record<Lang, string>> = {
-  history: { en: 'History', es: 'Historia', pt: 'História' },
-  'the-bible': { en: 'The Bible', es: 'La Biblia', pt: 'A Bíblia' },
-  'god-and-evil': { en: 'God and suffering', es: 'Dios y el sufrimiento', pt: 'Deus e o sofrimento' },
-  belief: { en: 'Believing', es: 'Creer', pt: 'Crer' },
-  church: { en: 'The church', es: 'La iglesia', pt: 'A igreja' },
+/** The themes, in the order the map shows them, each with the one line that says what lives there. */
+const THEMES: Record<string, { name: Record<Lang, string>; lead: Record<Lang, string> }> = {
+  history: {
+    name: { en: 'History', es: 'Historia', pt: 'História' },
+    lead: {
+      en: 'Did it happen, and what did the first witnesses actually claim? Start with the sources.',
+      es: '¿Pasó de verdad, y qué afirmaron realmente los primeros testigos? Empieza por las fuentes.',
+      pt: 'Aconteceu mesmo, e o que as primeiras testemunhas realmente afirmaram? Comece pelas fontes.',
+    },
+  },
+  'the-bible': {
+    name: { en: 'The Bible', es: 'La Biblia', pt: 'A Bíblia' },
+    lead: {
+      en: 'Where the texts came from, why they seem to disagree, and the pages that are hard to read.',
+      es: 'De dónde vienen los textos, por qué parecen contradecirse y las páginas que cuesta leer.',
+      pt: 'De onde vieram os textos, por que parecem discordar e as páginas difíceis de ler.',
+    },
+  },
+  'god-and-evil': {
+    name: { en: 'God and suffering', es: 'Dios y el sufrimiento', pt: 'Deus e o sofrimento' },
+    lead: {
+      en: 'Pain, judgment and anger at God, taken seriously and not explained away.',
+      es: 'El dolor, el juicio y el enojo con Dios, tomados en serio y sin explicaciones fáciles.',
+      pt: 'A dor, o juízo e a raiva de Deus, levados a sério e sem explicações fáceis.',
+    },
+  },
+  belief: {
+    name: { en: 'Believing', es: 'Creer', pt: 'Crer' },
+    lead: {
+      en: 'What trust, doubt and prayer look like on an ordinary Tuesday.',
+      es: 'Cómo se ven la confianza, la duda y la oración en un martes cualquiera.',
+      pt: 'Como a confiança, a dúvida e a oração aparecem numa terça-feira qualquer.',
+    },
+  },
+  church: {
+    name: { en: 'The church', es: 'La iglesia', pt: 'A igreja' },
+    lead: {
+      en: 'When the people of God have done harm, and who gets a voice.',
+      es: 'Cuando el pueblo de Dios ha hecho daño, y quién tiene voz.',
+      pt: 'Quando o povo de Deus causou dano, e quem tem voz.',
+    },
+  },
 };
 
 const intro = {
@@ -37,75 +76,139 @@ export default async function QuestionsPage() {
   const lang = await getLang();
   const questions = getQuestions(lang);
   const user = await getCurrentUser();
-  const done = user ? await completedKeys(user.id) : new Set<string>();
-  const themes = [...new Set(questions.map((q) => q.theme))];
+  const member = user ? await indexMember(user.id, lang) : null;
+  const done = member?.done ?? new Set<string>();
+  const session = member?.session ?? null;
+  const known = Object.keys(THEMES);
+  const rank = (th: string) => (known.includes(th) ? known.indexOf(th) : known.length);
+  const themes = [...new Set(questions.map((q) => q.theme))].sort((a, b) => rank(a) - rank(b));
+  const themeName = (th: string) => (THEMES[th] ? pick(THEMES[th].name, lang) : th);
 
-  const read = questions.filter((q) => done.has(`question:${q.slug}`)).length;
   // Numbered in the order they appear on the page (grouped by theme), not by their file order.
-  const number = new Map<string, number>();
-  for (const th of themes) for (const q of questions.filter((x) => x.theme === th)) number.set(q.slug, number.size + 1);
+  const entries: QuestionEntry[] = [];
+  for (const th of themes)
+    for (const q of questions.filter((x) => x.theme === th))
+      entries.push({
+        slug: q.slug,
+        title: q.title,
+        short: q.short,
+        theme: q.theme,
+        labels: q.standing.map((s) => s.label),
+        minutes: readingMinutes(q.body),
+        sessions: q.sessions,
+        number: entries.length + 1,
+        done: done.has(`question:${q.slug}`),
+        mine: session !== null && q.sessions.includes(session),
+        inEnglish: lang !== 'en' && !q.translated ? t('inEnglish', lang) : undefined,
+      });
+  const read = entries.filter((e) => e.done).length;
+  const mineCount = entries.filter((e) => e.mine).length;
+  const allLabels = entries.flatMap((e) => e.labels);
+
+  // Featured: what the member's session raises (unread first); otherwise the first question of each of the first three themes.
+  const mineFirst = entries.filter((e) => e.mine).sort((a, b) => Number(a.done) - Number(b.done));
+  const featured = mineFirst.length ? mineFirst.slice(0, 3) : themes.slice(0, 3).map((th) => entries.find((e) => e.theme === th)!).filter(Boolean);
+  const featureKicker = mineFirst.length
+    ? fill(pick({ en: 'Session {n} raises this', es: 'La sesión {n} plantea esto', pt: 'A sessão {n} levanta isto' }, lang), { n: session ?? '' })
+    : pick({ en: 'A good place to start', es: 'Un buen punto de partida', pt: 'Um bom ponto de partida' }, lang);
+
+  const labels = catalogLabels(lang, {
+    where: { en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' },
+    placeholder: { en: 'Search the questions', es: 'Busca en las preguntas', pt: 'Busque nas perguntas' },
+    noun: { en: 'questions', es: 'preguntas', pt: 'perguntas' },
+  });
 
   return (
-    <div className="shell">
-      <PageHeader kicker={t('navQuestions', lang)} title={pick({ en: 'Ask the hard ones.', es: 'Pregunta lo difícil.', pt: 'Pergunte o difícil.' }, lang)} dek={pick(intro, lang)}>
-        {user && (
-          <p className="sans mt-5 inline-flex items-center gap-2 text-small text-[var(--ink-soft)]">
-            <CheckCircle2 size={15} className="text-[var(--ok)]" /> {read} / {questions.length} {pick({ en: 'read', es: 'leídas', pt: 'lidas' }, lang)}
+    <div className="shell pb-6">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-start lg:gap-12">
+        <PageHeader kicker={t('navQuestions', lang)} title={pick({ en: 'Ask the hard ones.', es: 'Pregunta lo difícil.', pt: 'Pergunte o difícil.' }, lang)} dek={pick(intro, lang)} />
+        <PhotoFrame photo={PHOTOS.questionsPage} className="rise rise-2 h-[180px] !rounded-surface sm:h-[240px] lg:mt-16 lg:h-[300px]" sizes="(min-width: 1024px) 520px, 100vw">
+          <span aria-hidden="true" className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgb(0_0_0/.62),rgb(0_0_0/.2)_60%,transparent)]" />
+          <p className="absolute bottom-5 left-6 right-6 z-[2] m-0 max-w-[30ch] text-balance text-title italic leading-snug text-white [text-shadow:0_2px_14px_rgb(0_0_0/.5)]">
+            {pick({ en: 'Doubt was never a disqualifier. Bring all of it.', es: 'La duda nunca descalificó a nadie. Trae todo.', pt: 'A dúvida nunca desqualificou ninguém. Traga tudo.' }, lang)}
           </p>
-        )}
-      </PageHeader>
-
-      <PhotoFrame photo={PHOTOS.questionsPage} className="rise rise-2 mt-10 mb-2 h-[180px] !rounded-surface sm:h-[240px]" sizes="(min-width: 1280px) 1200px, 100vw">
-        <span aria-hidden="true" className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgb(0_0_0/.6),rgb(0_0_0/.25)_55%,transparent)]" />
-        <p className="absolute bottom-5 left-6 z-[2] m-0 max-w-[34ch] text-title italic leading-snug text-white [text-shadow:0_2px_14px_rgb(0_0_0/.5)] sm:left-8">
-          {pick({ en: 'Doubt was never a disqualifier. Bring all of it.', es: 'La duda nunca descalificó a nadie. Trae todo.', pt: 'A dúvida nunca desqualificou ninguém. Traga tudo.' }, lang)}
-        </p>
-      </PhotoFrame>
-
-      <div className="mb-2 mt-6">
-        <EvidenceKey lang={lang} title={pick({ en: 'How sure the evidence is:', es: 'Qué tan segura es la evidencia:', pt: 'Quão segura é a evidência:' }, lang)} />
+        </PhotoFrame>
       </div>
 
-      <FilterChips
-        allLabel={pick({ en: 'All', es: 'Todas', pt: 'Todas' }, lang)}
-        options={themes.map((th) => ({ id: th, label: THEMES[th]?.[lang] ?? th, count: questions.filter((q) => q.theme === th).length }))}
-      >
-        {themes.map((theme) => (
-          <section key={theme} data-group={theme} className="mt-10 grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10" aria-labelledby={`theme-${theme}`}>
-            <div className="lg:sticky lg:top-28 lg:self-start lg:pt-6">
-              <h2 id={`theme-${theme}`} className="text-title font-medium leading-tight tracking-[-.01em]">{THEMES[theme]?.[lang] ?? theme}</h2>
-              <p className="sans mt-1 text-small text-[var(--faint)]">
-                {countLabel(questions.filter((q) => q.theme === theme).length, QUESTION_WORD, lang)}
+      {/* The confidence summary: how sure the evidence is, across every answer. */}
+      <section aria-labelledby="q-summary" className="paper rise rise-3 mt-10 grid grid-cols-2 overflow-hidden lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.5fr)_minmax(0,.8fr)]">
+        <h2 id="q-summary" className="sr-only">{pick({ en: 'At a glance', es: 'De un vistazo', pt: 'De relance' }, lang)}</h2>
+        <div className="p-5 sm:p-6">
+          <p className="kicker">{pick({ en: 'In this index', es: 'En este índice', pt: 'Neste índice' }, lang)}</p>
+          <p className="finish-figure mt-2">{entries.length}</p>
+          <p className="sans mt-2 text-small text-[var(--ink-soft)]">{fill(pick({ en: 'questions, in {n} themes', es: 'preguntas, en {n} temas', pt: 'perguntas, em {n} temas' }, lang), { n: themes.length })}</p>
+        </div>
+        <div className="order-last col-span-2 border-t border-[var(--rule)] p-5 sm:p-6 lg:order-none lg:col-span-1 lg:border-l lg:border-t-0">
+          <EvidenceBar
+            labels={allLabels}
+            lang={lang}
+            caption={fill(pick({ en: '{n} claims, each labelled for how sure the evidence is', es: '{n} afirmaciones, cada una marcada según qué tan segura es la evidencia', pt: '{n} afirmações, cada uma marcada pelo grau de certeza da evidência' }, lang), { n: allLabels.length })}
+            className="[&_.evidence-bar]:!h-2.5 [&_.evidence-bar]:!w-full [&_.evidence-counts]:!mt-3"
+          />
+        </div>
+        <div className="border-l border-[var(--rule)] p-5 sm:p-6">
+          {member ? (
+            <>
+              <p className="kicker">{pick({ en: 'Your reading', es: 'Tu lectura', pt: 'Sua leitura' }, lang)}</p>
+              <p className="sans mt-2 text-title font-semibold leading-tight text-[var(--ink)]">{fill(pick(IX.ofRead, lang), { n: read, total: entries.length })}</p>
+              <span className="bar mt-3 block" aria-hidden="true"><span className="path-bar block h-full rounded-full bg-[linear-gradient(90deg,var(--accent),var(--gold))]" style={{ width: `${entries.length ? (read / entries.length) * 100 : 0}%` }} /></span>
+              {session !== null && <p className="sans mt-3 text-small text-[var(--ink-soft)]">{fill(pick({ en: 'Session {n} links to {m}.', es: 'La sesión {n} enlaza a {m}.', pt: 'A sessão {n} leva a {m}.' }, lang), { n: session, m: countLabel(mineCount, QUESTION_WORD, lang) })}</p>}
+            </>
+          ) : (
+            <>
+              <p className="kicker">{pick({ en: 'Read freely', es: 'Lee con libertad', pt: 'Leia à vontade' }, lang)}</p>
+              <p className="sans mt-2 text-small leading-relaxed text-[var(--ink-soft)]">
+                {pick({ en: 'Every answer is open, no account needed. A free account only keeps track of what you’ve read.', es: 'Todas las respuestas están abiertas, sin cuenta. Una cuenta gratis solo lleva la cuenta de lo que has leído.', pt: 'Todas as respostas estão abertas, sem conta. Uma conta grátis só acompanha o que você já leu.' }, lang)}
               </p>
+            </>
+          )}
+        </div>
+      </section>
+      <div className="mt-4">
+        <EvidenceKey lang={lang} title={pick({ en: 'What the labels mean:', es: 'Qué significan las etiquetas:', pt: 'O que os rótulos significam:' }, lang)} />
+      </div>
+
+      <CatalogFilter
+        scope="/questions/"
+        total={entries.length}
+        groups={themes.map((th) => ({ id: th, label: themeName(th), count: entries.filter((e) => e.theme === th).length }))}
+        mine={member && session !== null && mineCount > 0 ? { label: fill(pick(IX.forSession, lang), { n: session }), count: mineCount } : null}
+        labels={labels}
+      >
+        {featured.length > 0 && (
+          <section data-feature="" aria-labelledby="q-featured" className="mt-10">
+            <h2 id="q-featured" className="sr-only">{featureKicker}</h2>
+            <div className={`grid gap-4 ${featured.length > 1 ? 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]' : ''}`}>
+              <FeatureQuestion q={featured[0]} kicker={featureKicker} current={session} lang={lang} member={!!member} />
+              {featured.length > 1 && (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                  {featured.slice(1).map((q) => <FeatureSmall key={q.slug} q={q} lang={lang} member={!!member} />)}
+                </div>
+              )}
             </div>
-            <ul className="ruled m-0 list-none p-0">
-              {questions
-                .filter((q) => q.theme === theme)
-                .map((q) => {
-                  const isDone = done.has(`question:${q.slug}`);
-                  return (
-                    <li key={q.slug}>
-                      <Link href={`/questions/${q.slug}`} className="ruled-row group grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[2.4rem_minmax(0,1fr)_auto] gap-x-4 gap-y-2 py-5 text-[var(--ink)] sm:px-2 sm:py-6">
-                        <span className="mono hidden pt-1.5 text-micro text-[var(--accent-ink)] sm:block">{String(number.get(q.slug)).padStart(2, '0')}</span>
-                        <span className="min-w-0">
-                          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                            <span className="text-body font-medium leading-snug group-hover:text-[var(--accent)]">{q.title}</span>
-                            {isDone && <span className="pill pill-ok"><Check size={12} /> {t('done', lang)}</span>}
-                          </span>
-                          <span className="mt-1.5 block max-w-[68ch] text-ui leading-normal text-[var(--ink-soft)]">{q.short}</span>
-                          <EvidenceBar labels={q.standing.map((s) => s.label)} lang={lang} className="mt-3" />
-                        </span>
-                        <span className="mt-1.5 flex items-center gap-2">
-                          <ArrowRight size={18} className="text-[var(--faint)] transition-all group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-            </ul>
           </section>
-        ))}
-      </FilterChips>
+        )}
+
+        {themes.map((theme) => {
+          const items = entries.filter((e) => e.theme === theme);
+          const readHere = items.filter((e) => e.done).length;
+          return (
+            <section key={theme} data-section="" className="mt-12 grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10" aria-labelledby={`theme-${theme}`}>
+              <div className="lg:sticky lg:top-28 lg:self-start lg:pt-6">
+                <h2 id={`theme-${theme}`} className="text-heading font-medium leading-tight tracking-[-.012em]">{themeName(theme)}</h2>
+                {THEMES[theme] && <p className="mt-2 max-w-[44ch] text-ui italic leading-snug text-[var(--ink-soft)]">{pick(THEMES[theme].lead, lang)}</p>}
+                <p className="sans mt-3 text-small text-[var(--faint)]">
+                  {countLabel(items.length, QUESTION_WORD, lang)}
+                  {member && <span className="meta-dot ml-2">{fill(pick(IX.ofRead, lang), { n: readHere, total: items.length })}</span>}
+                </p>
+              </div>
+              <ul className="ruled m-0 list-none p-0">
+                {items.map((q) => <QuestionRow key={q.slug} q={q} member={!!member} current={session} lang={lang} showUnread={read > 0} />)}
+              </ul>
+            </section>
+          );
+        })}
+      </CatalogFilter>
 
       <Link href="/talk" className="paper lift mt-14 flex flex-wrap items-center gap-4 p-6 text-[var(--ink)]">
         <IconTile><MessageCircle size={19} /></IconTile>

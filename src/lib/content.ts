@@ -121,6 +121,16 @@ export function libraryExcerpt(a: LibraryArticle, lang: Lang, max = 170): string
 }
 export const isLibraryKey = (v: string): v is LibraryKey => v in LIBRARY_SECTIONS;
 
+/** About how long an imported article takes to read in the language the reader will see it in. */
+export function libraryMinutes(a: LibraryArticle, lang: Lang): number {
+  const own = (l: Lang) => {
+    const i = a.html.indexOf(`<div class="l-${l}">`);
+    return i < 0 ? null : a.html.slice(i).split(/<div class="l-(?:en|es|pt)">/)[1];
+  };
+  const html = own(lang) ?? own('en') ?? a.html;
+  return Math.max(1, Math.round(plain(html).split(/\s+/).filter(Boolean).length / 200));
+}
+
 /** Folds a label for matching: no accents (or their HTML entities), lower case. */
 const foldLabel = (s: string) =>
   s
