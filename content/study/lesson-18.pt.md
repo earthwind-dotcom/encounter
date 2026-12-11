@@ -4,13 +4,13 @@ part: poetry
 move: observe
 title: "Ler um poema: versos que ecoam"
 question: "O que acontece se você ler uma oração devagar o bastante para ouvi-la?"
-step: "Ler poesia"
+step: "Observar um poema"
 doTime: "45 min com sua passagem"
 example: "Jonas 2:1–10"
 notebook:
   - id: poem-passage
     label: "Que poema você está lendo?"
-    hint: "Jonas 2, Salmo 13, Salmo 23, Salmo 42, Salmo 88 e Lamentações 3:1-24 funcionam bem."
+    hint: "Jonas 2, Salmo 13, Salmo 23, Salmo 42, Salmo 88 e Lamentações 3:1-24 funcionam bem. Você vai levá-lo pelos quatro passos."
     kind: line
   - id: poem-pairs
     label: "Escolha três pares de versos. Como o segundo verso responde ao primeiro?"
@@ -24,6 +24,10 @@ notebook:
     label: "Onde o poema faz a virada?"
     hint: "Encontre o verso em que o clima muda. O que vem antes, e o que vem depois?"
     kind: long
+  - id: poem-questions
+    label: "Perguntas"
+    hint: "Palavras, lugares, costumes ou versos que você não entende. Marque com estrela as duas ou três que mais importam."
+    kind: long
 ---
 
 ## A ideia
@@ -34,6 +38,10 @@ fatos. Mas foi feito para ser ouvido, sentido e repetido.
 
 A boa notícia é que a poesia hebraica tem uma técnica principal, e ela sobrevive à tradução. Os versos
 vêm em pares (às vezes em trios), e o segundo verso faz alguma coisa com o primeiro.
+
+Esta parte do curso percorre os quatro passos com um poema que você escolhe: **observá-lo** (esta
+lição), **investigar** o mundo dele, **interpretar** o que ele diz, e depois **refletir** orando com
+ele. Hoje é para escutar: os pares, as imagens, a virada.
 
 ## O que procurar em um poema
 
@@ -56,6 +64,7 @@ vêm em pares (às vezes em trios), e o segundo verso faz alguma coisa com o pri
 4. **Encontre a virada.** Onde o clima muda?
 5. **Dê nome ao tipo de poema,** e confira as partes dele.
 6. **Pergunte o que ele está fazendo ali,** se estiver dentro de um livro maior.
+7. **Escreva suas perguntas.**
 
 ## Exemplo resolvido: Jonas 2
 
@@ -93,8 +102,11 @@ ela pertencesse a eles. Alguns especialistas acham que o poema foi acrescentado 
 outros acham que o contraste é exatamente o ponto do autor. *[debated]* De um jeito ou de outro, o
 livro, do jeito que o temos, coloca a oração e a raiva lado a lado, e deixa o leitor perceber.
 
-**Em uma frase.** Do fundo do mar, um profeta fugitivo aprende que o resgate pertence a Deus, e o resto
-do livro pergunta se ele vai deixar Deus resgatar mais alguém.
+**Perguntas** (as com estrela importam mais)
+- ⭐ Por que uma oração de dentro de um peixe fala do templo (2:4, 2:7)?
+- ⭐ Como o homem que canta "a salvação pertence ao SENHOR" pode estar tão irado no capítulo 4?
+- O que é o Sheol?
+- O que um israelita imaginava com "as trancas da terra" (2:6)?
 
 Esta lição nasceu de um projeto de interpretação de Jonas 2 escrito para um curso de interpretação
 bíblica no Life Pacific College em 2018, reescrito para o Encounter.
@@ -105,7 +117,8 @@ bíblica no Life Pacific College em 2018, reescrito para o Encounter.
   (Jonas 2:6) não está dando uma aula de geologia.
 - **Pular os versos difíceis.** Os poemas de queixa estão na Bíblia de propósito. Alguns nunca fazem a
   virada: o Salmo 88 termina na escuridão.
-- **Parar no sentimento.** Primeiro sinta o poema, depois pergunte o que ele afirma.
+- **Parar no sentimento.** Primeiro sinta o poema. O que ele afirma é para o
+  passo 3.
 
 Para ir mais longe: Robert Alter, *The Art of Biblical Poetry* (Basic Books, 1985), e Walter Brueggemann,
 *The Message of the Psalms* (Augsburg, 1984), sobre lamentos e ações de graças.
