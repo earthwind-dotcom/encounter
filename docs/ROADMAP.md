@@ -68,6 +68,38 @@ Decided by Irwin on 2026-11-30, where his Life Pacific papers and this section c
   in Ephesus and is not a universal ban. Stated as *our read*, with the other reading described
   fairly and its strongest case given.
 
+### Decisions from the critic panel (Irwin, 2026-12-10)
+
+The 24-critic panel of 2026-12-09 asked 17 questions; Irwin took every recommendation
+("go with your recommendations"). Source: `encounter-reports/critic-panel-2026-12/synthesis.md` §5.
+
+- **P1 Talk readers:** admins plus named care listeners only; table leaders never see messages.
+  Admin-only until the care role ships with the safeguarding page.
+- **P2 The Gospel, Plainly:** rewritten for king, allegiance, the Spirit, image of God and shame,
+  keeping five moves and ten minutes. Ships only with a pastor's sign-off.
+- **P3 Stage picker:** add "Not for me", "Taking space" and a clear option. A no is never counted.
+  Ready/following totals are shown to admins only.
+- **P4 Second reader:** pay a credentialed NT scholar for about 10 hours on the six history
+  questions plus Sessions 1, 3 and 9, then show a "Sources checked" line.
+- **P5 Bible text:** ES/PT quotes labelled working translations, unattributed NVI wording replaced;
+  RV1909 and Almeida/Bíblia Livre evaluated later. English reader default is the BSB.
+- **P6 Authorship:** "Paul (or a follower writing in his name)" on first mention of Ephesians,
+  Colossians and the Pastorals. D4 unchanged.
+- **P7 OT violence:** Jesus "brings into focus", not "corrects", the Old Testament picture of God.
+- **P8 Nudges:** in-app "come back on <day>" card now; opt-in email only after the copy and the
+  privacy page are revised. The "No mailing list" promise stands.
+- **P9 Groups:** leader-entered attendance and co-leaders, with an updated join and privacy
+  disclosure, before the Faith Chapel pilot.
+- **P10 Sign-up privacy:** an existing email gets the same answer as a new one, plus a notice email.
+- **P11 Portuguese:** labelled "parcial" until a named native reviewer signs off.
+- **P12 Baptism and the Table:** consensus level only; practice points to the host church.
+- **P13 Sexuality and origins:** D6 logged with the women-question structure; purity culture is
+  drafted first and published only after sign-off. Adam and Eve: Debated, no house line.
+- **P14 Group nights:** 90 minutes; the 13 run-of-show lines fit it and protect the invitation.
+- **P15 Source of truth:** the repo, not the vault (importer locked, PR #37).
+- **P16 Lesson 8:** the butterfly, mat and "literally" fixes are approved.
+- **P17 Openness:** say publicly that all content is open and the account is an invitation, not a paywall.
+
 Research base, used and cited: N. T. Wright, Dale Allison, E. P. Sanders, John Meier, Richard
 Bauckham, Craig Keener, Larry Hurtado, Peter Enns, the BibleProject, and the strongest skeptical
 voices (Bart Ehrman) presented fairly. Every source is listed on the page that uses it.
