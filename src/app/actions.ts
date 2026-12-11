@@ -12,13 +12,19 @@ import {
   SESSION_MAX_AGE_S,
   authenticate,
   createSession,
-  createUser,
   deleteSession,
   findUserByEmail,
+  maybePurge,
   normalizeEmail,
+  registerAccount,
+  signupNoticeEmail,
+  signupSameAnswer,
   throttle,
   unlinkGoogle,
 } from '@/lib/auth';
+import { clientIpFrom } from '@/lib/client-ip';
+import { isDeleteConfirmation } from '@/lib/delete-confirm';
+import { after } from 'next/server';
 import { getCurrentUser } from '@/lib/session';
 import { LANG_COOKIE, LANG_COOKIE_OPTIONS, isLang } from '@/lib/i18n';
 import { getLang, restoreSavedLang } from '@/lib/lang';
@@ -58,9 +64,9 @@ const safeNext = (v: FormDataEntryValue | null) => {
   return s.startsWith('/') && !s.startsWith('//') && !s.startsWith('/\\') ? s : '/';
 };
 
+/** The address the brake counts against: x-real-ip or the hop our edge appended, never the spoofable leftmost. */
 async function clientIp() {
-  const h = await headers();
-  return h.get('x-forwarded-for')?.split(',')[0].trim() || h.get('x-real-ip') || 'local';
+  return clientIpFrom(await headers());
 }
 
 async function startSession(userId: number) {
@@ -100,13 +106,25 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   const ip = await clientIp();
   if (throttle.isBlocked(ip, 'signup')) return fail('Too many attempts. Please wait a few minutes.');
   const db = await getDb();
-  if (await findUserByEmail(db, parsed.data.email)) {
+  // The language the reader is actually seeing: their choice, else their browser's (F94).
+  const lang = await getLang();
+  const result = await registerAccount(db, { ...parsed.data, lang }, { sameAnswer: signupSameAnswer() });
+  if (result.kind === 'exists') {
     throttle.fail(ip, 'signup');
     return fail('An account with that email already exists. Try signing in.');
   }
-  // The language the reader is actually seeing: their choice, else their browser's (F94).
-  const user = await createUser(db, { ...parsed.data, lang: await getLang() });
-  await startSession(user.id);
+  if (result.kind === 'exists_quiet') {
+    // SIGNUP_SAME_ANSWER=1: answer as a new sign-up would and tell the owner by email, sent after
+    // the response so the send time can't be measured.
+    throttle.fail(ip, 'signup');
+    const { owner } = result;
+    after(async () => {
+      const { sendEmail, siteUrl } = await import('@/lib/email');
+      await sendEmail(signupNoticeEmail(owner, lang, siteUrl()));
+    });
+    redirect(safeNext(form.get('next')));
+  }
+  await startSession(result.user.id);
   redirect(safeNext(form.get('next')));
 }
 
@@ -114,10 +132,13 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   const email = normalizeEmail(form.get('email'));
   const password = String(form.get('password') ?? '');
   const ip = await clientIp();
-  if (throttle.isBlocked(ip, email)) return fail('Too many attempts. Please wait a few minutes.');
-  const user = await authenticate(await getDb(), email, password);
+  if (throttle.isBlocked(ip, email) || throttle.accountBlocked(email)) return fail('Too many attempts. Please wait a few minutes.');
+  const db = await getDb();
+  await maybePurge(db); // housekeeping, at most once an hour; never blocks sign-in on failure
+  const user = await authenticate(db, email, password);
   if (!user) {
     throttle.fail(ip, email);
+    throttle.accountFail(email);
     return fail('That email and password do not match.');
   }
   throttle.succeed(ip, email);
@@ -152,9 +173,11 @@ export async function unlinkGoogleAction() {
 }
 
 /** Deletes the account and everything attached to it. Conversation requests are unlinked, not kept against the person. */
-export async function deleteAccount() {
+export async function deleteAccount(form: FormData) {
   const user = await getCurrentUser();
   if (!user) redirect('/');
+  // Typed confirmation, so a session left open on a shared device can't wipe it with two clicks.
+  if (!isDeleteConfirmation(form.get('confirm'))) redirect('/account?delete=confirm#delete');
   const db = await getDb();
   await db.query('DELETE FROM users WHERE id = $1', [user.id]);
   (await cookies()).delete(SESSION_COOKIE);

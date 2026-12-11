@@ -88,6 +88,51 @@ export async function createUser(
   return rows[0];
 }
 
+/**
+ * Sign-up's answer when the email already has an account. By default it says so (the old
+ * behaviour). With SIGNUP_SAME_ANSWER=1 (decision 10, off until Irwin turns it on) it answers like
+ * a new sign-up: same hashing work, same redirect, no error, and the account's owner gets an email
+ * (`signupNoticeEmail`) instead. Having an account here is itself sensitive for this audience.
+ */
+export const signupSameAnswer = (env: NodeJS.ProcessEnv = process.env) => env.SIGNUP_SAME_ANSWER === '1';
+
+export type SignUpResult = { kind: 'created'; user: User } | { kind: 'exists' } | { kind: 'exists_quiet'; owner: User };
+
+export async function registerAccount(
+  db: Db,
+  input: { email: string; name: string; password: string; lang?: User['lang'] },
+  { sameAnswer }: { sameAnswer: boolean },
+): Promise<SignUpResult> {
+  const owner = await findUserByEmail(db, input.email);
+  if (owner) {
+    if (!sameAnswer) return { kind: 'exists' };
+    // The same scrypt work a new account costs, so response time stays in the same class.
+    await hashPassword(input.password);
+    return { kind: 'exists_quiet', owner };
+  }
+  return { kind: 'created', user: await createUser(db, input) };
+}
+
+const SIGNUP_NOTICE = {
+  subject: { en: 'Someone tried to make an account with your email', es: 'Alguien intentó crear una cuenta con tu correo', pt: 'Alguém tentou criar uma conta com seu e-mail' },
+  body: {
+    en: 'Hi {name},\n\nSomeone just tried to create an Encounter account with this email address. You already have one, so nothing changed.\n\nIf it was you, sign in with the button below. If you forgot your password, reset it here: {forgot}\n\nIf it wasn’t you, you can ignore this email.',
+    es: 'Hola, {name}:\n\nAlguien acaba de intentar crear una cuenta de Encounter con este correo. Ya tienes una, así que nada cambió.\n\nSi fuiste tú, entra con el botón de abajo. Si olvidaste tu contraseña, restablécela aquí: {forgot}\n\nSi no fuiste tú, puedes ignorar este correo.',
+    pt: 'Olá, {name}:\n\nAlguém acabou de tentar criar uma conta no Encounter com este e-mail. Você já tem uma, então nada mudou.\n\nSe foi você, entre pelo botão abaixo. Se esqueceu sua senha, redefina aqui: {forgot}\n\nSe não foi você, pode ignorar este e-mail.',
+  },
+  button: { en: 'Sign in', es: 'Entrar', pt: 'Entrar' },
+};
+
+/** The note an account's owner gets when someone signs up with their address (flag on only). */
+export function signupNoticeEmail(owner: Pick<User, 'email' | 'name'>, lang: User['lang'], site: string) {
+  return {
+    to: owner.email,
+    subject: SIGNUP_NOTICE.subject[lang],
+    text: SIGNUP_NOTICE.body[lang].replace('{name}', owner.name).replace('{forgot}', `${site}/forgot`),
+    action: { label: SIGNUP_NOTICE.button[lang], href: `${site}/signin` },
+  };
+}
+
 export async function authenticate(db: Db, email: string, password: string): Promise<User | null> {
   const rows = await db.query<User & { password_hash: string }>(
     `SELECT ${USER_COLUMNS}, password_hash FROM users WHERE email = $1`,
@@ -143,18 +188,42 @@ export async function deleteSession(db: Db, token: string | undefined | null): P
 export const canFacilitate = (user: Pick<User, 'role'> | null) => user?.role === 'facilitator' || user?.role === 'admin';
 
 /**
- * Brute-force brake: 5 misses per email+IP, or 30 per IP, locks that key for 15 minutes.
- * In memory, which is enough for one server; move to the database if this scales out.
+ * Brute-force brake, three counters:
+ * - 5 misses per email (or action) + IP locks that pair for 15 minutes;
+ * - 30 misses per IP locks that IP for 15 minutes;
+ * - 20 misses per email from ANY address lock that email for an hour (`accountBlocked`), so
+ *   rotating addresses can't guess one person's password without limit. Only sign-in uses it, so
+ *   a shared key like 'signup' never locks everyone.
+ * The IP comes from `clientIpFrom` (client-ip.ts), which ignores the spoofable leftmost
+ * X-Forwarded-For entries. In memory, which is enough for one server: it resets on deploy.
+ * Every bump sweeps expired entries (at most once a minute) and the map is capped, so made-up
+ * addresses can't grow it without bound.
  */
 const WINDOW_MS = 15 * 60 * 1000;
-const attempts = new Map<string, { count: number; first: number }>();
+const ACCOUNT_WINDOW_MS = 60 * 60 * 1000;
+const ACCOUNT_LIMIT = 20;
+const MAX_ENTRIES = 50_000;
+const attempts = new Map<string, { count: number; first: number; window: number }>();
+let lastSweep = 0;
+const live = (e: { first: number; window: number }, now: number) => now - e.first <= e.window;
 const over = (key: string, limit: number) => {
   const e = attempts.get(key);
-  return !!e && Date.now() - e.first <= WINDOW_MS && e.count >= limit;
+  return !!e && live(e, Date.now()) && e.count >= limit;
 };
-const bump = (key: string) => {
+function sweep(now: number) {
+  for (const [k, e] of attempts) if (!live(e, now)) attempts.delete(k);
+  // Still too big (a flood inside one window): drop the oldest. Maps iterate in insertion order.
+  for (const k of attempts.keys()) {
+    if (attempts.size <= MAX_ENTRIES) break;
+    attempts.delete(k);
+  }
+  lastSweep = now;
+}
+const bump = (key: string, window = WINDOW_MS) => {
+  const now = Date.now();
+  if (now - lastSweep > 60_000 || attempts.size >= MAX_ENTRIES) sweep(now);
   const e = attempts.get(key);
-  if (!e || Date.now() - e.first > WINDOW_MS) attempts.set(key, { count: 1, first: Date.now() });
+  if (!e || !live(e, now)) attempts.set(key, { count: 1, first: now, window });
   else e.count++;
 };
 export const throttle = {
@@ -163,9 +232,49 @@ export const throttle = {
     bump(`k:${ip}|${key}`);
     bump(`ip:${ip}`);
   },
-  succeed: (ip: string, key: string) => void attempts.delete(`k:${ip}|${key}`),
-  reset: () => attempts.clear(),
+  succeed: (ip: string, key: string) => {
+    attempts.delete(`k:${ip}|${key}`);
+    attempts.delete(`acct:${key}`);
+  },
+  /** Too many misses on this email from any address in the last hour. */
+  accountBlocked: (email: string) => over(`acct:${email}`, ACCOUNT_LIMIT),
+  accountFail: (email: string) => bump(`acct:${email}`, ACCOUNT_WINDOW_MS),
+  size: () => attempts.size,
+  reset: () => {
+    attempts.clear();
+    lastSweep = 0;
+  },
 };
+
+/**
+ * Data retention: deletes sessions past their expiry and password-reset links created more than
+ * 7 days ago (used or not; a link lives an hour, or 24 hours when an admin issues it). Safe to run
+ * any time; `maybePurge` runs it at most once an hour, from sign-in.
+ */
+export const RESET_RETENTION_DAYS = 7;
+export async function purge(db: Db, now = new Date()): Promise<{ sessions: number; resets: number }> {
+  const sessions = await db.query<{ id: string }>('DELETE FROM sessions WHERE expires_at <= $1 RETURNING id', [now.toISOString()]);
+  const resets = await db.query<{ id: string }>('DELETE FROM password_resets WHERE created_at < $1 RETURNING id', [
+    new Date(now.getTime() - RESET_RETENTION_DAYS * DAY_MS).toISOString(),
+  ]);
+  return { sessions: sessions.length, resets: resets.length };
+}
+
+let lastPurge = 0;
+const PURGE_EVERY_MS = 3_600_000;
+/** Runs `purge` if it hasn't run in the last hour (per process). Never throws. */
+export async function maybePurge(db: Db, now = Date.now()): Promise<boolean> {
+  if (now - lastPurge < PURGE_EVERY_MS) return false;
+  lastPurge = now;
+  try {
+    await purge(db, new Date(now));
+    return true;
+  } catch (e) {
+    console.error('[purge] failed', e instanceof Error ? e.message : e);
+    return false;
+  }
+}
+export const resetPurgeClock = () => void (lastPurge = 0);
 
 /**
  * Password reset links are single use, and only the token's hash is stored. Using one signs the
