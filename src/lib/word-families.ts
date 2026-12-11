@@ -1,8 +1,9 @@
 import 'server-only';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { cache } from 'react';
-import matter from 'gray-matter';
+import { readContentFile } from './frontmatter';
+import { WordFamilyMeta } from './schemas';
 import { parseRefs } from './bible';
 import { getLexiconEntry, getStudyVerse, type LexiconEntry } from './word-study';
 import type { Lang } from './i18n';
@@ -36,14 +37,14 @@ export interface WordFamily {
 }
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): WordFamily {
-  const { data, content } = matter(readFileSync(file, 'utf8'));
+  const { data, content } = readContentFile(file, WordFamilyMeta);
   return {
     slug,
     order: Number(data.order ?? 99),
     title: String(data.title),
     short: String(data.short ?? '').trim(),
-    words: (data.words ?? []) as FamilyWord[],
-    verses: (data.verses ?? []) as FamilyVerse[],
+    words: data.words,
+    verses: data.verses,
     sources: citeLines(data.sources, lang),
     body: content.trim(),
     lang,

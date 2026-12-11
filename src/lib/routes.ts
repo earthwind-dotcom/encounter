@@ -15,7 +15,7 @@ export const GROUP_PATHWAY_BASE = '/facilitate/pathway';
 export const GROUP_PATHWAY_SLUGS = ['overview', 'shape', 'stage0', 'stage1', 'stage2', 'stage3'] as const;
 export const GOSPEL_PLAINLY_HREF = '/facilitate/gospel-plainly';
 
-/** The address of a pathway page, by its slug in content/library.json (section "encounter"). */
+/** The address of a pathway page, by its slug in content/library/encounter/. */
 export const pathwayHref = (slug: string) => (slug === PUBLIC_PATHWAY_SLUG ? OFFER_HREF : `${GROUP_PATHWAY_BASE}/${slug}`);
 
 export interface Redirect {

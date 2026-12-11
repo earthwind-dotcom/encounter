@@ -155,8 +155,13 @@ describe('original-language text: language tags, direction and fonts (F28 F97 F1
     }
   });
   it('the imported library tags its word cards', () => {
-    const lib = read('content/library.json');
-    expect(lib).not.toMatch(/<p class=\\"orig\\">/);
+    const dir = path.join(ROOT, 'content/library');
+    const lib = readdirSync(dir)
+      .filter((d) => statSync(path.join(dir, d)).isDirectory())
+      .flatMap((d) => readdirSync(path.join(dir, d)).map((f) => read(`content/library/${d}/${f}`)))
+      .join('\n');
+    expect(lib).toContain('class="orig"');
+    expect(lib).not.toMatch(/<p class="orig">/);
     expect(lib).not.toContain('&#8737;');
   });
   it('self-hosts the fonts with their licenses, and loads them only from study components', () => {

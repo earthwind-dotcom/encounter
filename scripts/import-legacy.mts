@@ -1,6 +1,8 @@
 /**
  * One-way import of the Marginalia single-file site (legacy/marginalia.html) into
- * content/library.json, which the app renders.
+ * content/library/<section>/<slug>.html (one file per article, F242) and content/library/sections.json,
+ * which the app renders. The articles have been edited since the import: rerunning this overwrites
+ * those edits, so don't, unless legacy/ itself changes and you mean to start again.
  *
  * Every article keeps its authored HTML, including the .l-en / .l-es / .l-pt blocks, so
  * nothing already translated is lost. What changes:
@@ -85,7 +87,6 @@ interface Article {
   ref: string;
   langs: Lang[];
   html: string;
-  text: string;
 }
 
 const out: Record<string, { note: Localized; articles: Article[] }> = {};
@@ -105,10 +106,6 @@ for (const key of Object.keys(SECTIONS) as SectionKey[]) {
     if (!artM) throw new Error(`article ${id} not found in ${key}`);
     const body = rewriteLinks(artM[1]).replace(/\s+hidden(?=[\s>])/g, '').trim();
     const langs = (translations[id] ?? ['en']) as Lang[];
-    // English-only plain text, for search and descriptions.
-    const enOnly = body
-      .replace(/<(div|span|p) class="l-(es|pt)">[\s\S]*?<\/\1>/g, '')
-      .replace(/<p class="xlate">[\s\S]*?<\/p>/g, '');
     articles.push({
       id,
       slug: slugOf(key, id),
@@ -117,13 +114,23 @@ for (const key of Object.keys(SECTIONS) as SectionKey[]) {
       ref: r,
       langs,
       html: body,
-      text: decode(enOnly).slice(0, 20000),
     });
   }
   out[key] = { note: noteM ? localized(noteM[1]) : {}, articles };
 }
 
-mkdirSync(path.join(ROOT, 'content'), { recursive: true });
-writeFileSync(path.join(ROOT, 'content/library.json'), JSON.stringify(out, null, 1) + '\n');
+// One file per article: frontmatter for the index, then the authored HTML. The app derives the
+// English search text from the HTML (libraryText in src/lib/content.ts), so it isn't stored.
+const q = (s: string) => JSON.stringify(s);
+for (const [key, section] of Object.entries(out)) {
+  mkdirSync(path.join(ROOT, 'content/library', key), { recursive: true });
+  section.articles.forEach((a, i) => {
+    const title = Object.entries(a.title).map(([l, t]) => `  ${l}: ${q(t ?? '')}`).join('\n');
+    const fm = `---\nid: ${q(a.id)}\nn: ${q(a.n)}\norder: ${i + 1}\ntitle:\n${title}\nref: ${q(a.ref)}\nlangs: [${a.langs.join(', ')}]\n---\n`;
+    writeFileSync(path.join(ROOT, 'content/library', key, `${a.slug}.html`), fm + a.html + '\n');
+  });
+}
+const sections = Object.entries(out).map(([id, s]) => ({ id, note: s.note }));
+writeFileSync(path.join(ROOT, 'content/library/sections.json'), JSON.stringify(sections, null, 2) + '\n');
 const count = Object.values(out).reduce((n, s) => n + s.articles.length, 0);
-console.log(`imported ${count} articles into content/library.json`);
+console.log(`imported ${count} articles into content/library/`);

@@ -26,6 +26,8 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Content (frontmatter, translations, links, sources)
+        run: npm run check:content
       - name: Tests (auth, content rules, links, translations)
         run: npm test
       - name: Build

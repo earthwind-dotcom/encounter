@@ -1,8 +1,9 @@
 import 'server-only';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { cache } from 'react';
-import matter from 'gray-matter';
+import { readContentFile } from './frontmatter';
+import { LessonMeta } from './schemas';
 import { readingMinutes } from './content';
 import { smartQuotes } from './typography';
 import { parseReviews, type Review } from './reviews';
@@ -116,17 +117,17 @@ export const lessonKey = (n: number) => `study:${n}`;
 export const EXAMPLE_PASSAGE = 'Mark 2:1–12';
 
 function readLesson(file: string, translated: boolean): Lesson {
-  const { data, content } = matter(readFileSync(file, 'utf8'));
+  const { data, content } = readContentFile(file, LessonMeta);
   return {
-    n: Number(data.n),
+    n: data.n,
     pos: 0,
-    part: data.part as StudyPart,
-    move: data.move ? (data.move as Move) : undefined,
+    part: data.part,
+    move: data.move,
     title: smartQuotes(String(data.title)),
     question: smartQuotes(String(data.question ?? '')),
     step: String(data.step ?? ''),
     doTime: String(data.doTime ?? ''),
-    notebook: ((data.notebook ?? []) as NotebookField[]).map((f) => ({ ...f, kind: (f.kind ?? 'long') as FieldKind })),
+    notebook: (data.notebook ?? []).map((f) => ({ ...f, kind: f.kind ?? 'long' })),
     example: String(data.example ?? EXAMPLE_PASSAGE),
     body: content.trim(),
     minutes: readingMinutes(content),

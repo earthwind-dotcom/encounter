@@ -8,7 +8,7 @@ import '@/app/orig-fonts.css';
 
 /**
  * Renders an imported Marginalia article. The HTML is our own authored content from
- * content/library.json, never user input. The only behaviour it needs is the
+ * content/library/<section>/<slug>.html, never user input. The only behaviour it needs is the
  * "read in English" buttons (data-setlang) on untranslated entries.
  */
 export function ArticleHtml({ html }: { html: string }) {

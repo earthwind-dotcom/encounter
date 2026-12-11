@@ -16,9 +16,9 @@ original single-file site is kept in [`legacy/`](legacy/).
 |---|---|---|
 | Hard Questions | `/questions` | `content/questions/*.md` (written for Encounter) |
 | The Course (13 sessions) | `/course`, `/course/<n>` | `content/course/session-NN.md` (imported from the vault) |
-| The pathway (4 stages) | `/course/pathway/<slug>` | `content/library.json` (from Marginalia) |
-| Library: Reflections, Roots, Provenance | `/library/...` | `content/library.json` (from Marginalia) |
-| About | `/about/<slug>` | `content/library.json` (Marginalia's Colophon) |
+| The pathway (4 stages) | `/course/pathway/<slug>` | `content/library/encounter/` (from Marginalia) |
+| Library: Reflections, Roots, Provenance | `/library/...` | `content/library/<section>/<slug>.html` (from Marginalia) |
+| About | `/about/<slug>` | `content/library/colophon/` (Marginalia's Colophon) |
 | Accounts, progress, notes | `/account` | Postgres |
 | Talk to someone | `/talk` → `/facilitate` | Postgres |
 
@@ -41,7 +41,7 @@ Set `DATABASE_URL` to use a real Postgres instead of the embedded one.
 ## Content pipelines
 
 ```
-npm run import:legacy   # legacy/marginalia.html -> content/library.json
+npm run import:legacy   # legacy/marginalia.html -> content/library/<section>/<slug>.html
 npm run import:vault    # dry run: what the vault would change (published files are locked; repo is the source of truth)
 ```
 
