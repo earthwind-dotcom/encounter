@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { countBeacon } from '@/app/measure-actions';
 
 /**
  * The browser side of the honest measures (src/lib/measures.ts). Each call adds one to an
@@ -18,7 +19,7 @@ function send(e: string, i: string) {
   try {
     if (optedOut()) return;
     const l = document.documentElement.dataset.elang ?? 'en';
-    void fetch('/api/m', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ e, i, l }), keepalive: true }).catch(() => {});
+    countBeacon(e, i, l).catch(() => {});
   } catch {
     /* a measure must never break the page */
   }

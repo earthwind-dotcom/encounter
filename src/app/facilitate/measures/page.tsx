@@ -15,6 +15,7 @@ import { Meter, ShareBar, WeekBars, WeekLines } from '@/components/measures-char
 type L = Record<Lang, string>;
 const C = {
   title: { en: 'Honest measures', es: 'Medidas honestas', pt: 'Medidas honestas' },
+  admin: { en: 'Admin only', es: 'Solo administradores', pt: 'Só administradores' },
   desk: { en: 'Facilitator desk', es: 'Panel del facilitador', pt: 'Painel do facilitador' },
   dek: {
     en: 'Anonymous daily counts of pages read and steps finished, for the last eight weeks. Nobody can be picked out of these numbers, and nothing here counts faith.',
@@ -114,7 +115,7 @@ export default async function Measures() {
 
   return (
     <div className="shell pb-16">
-      <PageHeader crumb={{ href: '/facilitate', label: c('desk') }} kicker={c('desk')} title={c('title')} dek={c('dek')} />
+      <PageHeader crumb={{ href: '/facilitate', label: c('desk') }} kicker={c('admin')} title={c('title')} dek={c('dek')} />
 
       <aside className="paper rise rise-1 mt-8 flex items-start gap-4 p-5 sm:p-6" aria-labelledby="never-h">
         <ShieldCheck size={20} className="mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" />
@@ -138,8 +139,8 @@ export default async function Measures() {
 
       <section className="mt-12" aria-labelledby="weekly-h">
         <h2 id="weekly-h" className="text-title font-medium leading-tight">{c('weekly')}</h2>
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          <div className="paper p-5 sm:p-6">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="paper min-w-0 p-5 sm:p-6">
             <WeekBars
               values={m.weekly.page_view}
               labels={labels}
@@ -147,7 +148,7 @@ export default async function Measures() {
               summary={c('summaryBars').replace('{list}', m.weekly.page_view.map((v, i) => `${labels[i]} ${nf(v)}`).join(', '))}
             />
           </div>
-          <div className="paper p-5 sm:p-6">
+          <div className="paper min-w-0 p-5 sm:p-6">
             <WeekLines
               series={[
                 { name: c('sessions'), values: m.weekly.session_done, tone: 'accent' },
@@ -181,8 +182,10 @@ export default async function Measures() {
                 const s = sessions.find((x) => x.n === f.n)!;
                 return (
                   <tr key={f.n} className="border-t border-[var(--rule)]">
-                    <th scope="row" className="max-w-[16rem] px-3 py-2.5 text-left font-normal">
-                      <span className="font-semibold tabular-nums text-[var(--accent-ink)]">{f.n}</span> <span className="text-[var(--ink-soft)]">{s.title}</span>
+                    <th scope="row" className="max-w-[8.5rem] px-3 py-2.5 text-left font-normal sm:max-w-[16rem]">
+                      <span className="block truncate sm:whitespace-normal" title={s.title}>
+                        <span className="font-semibold tabular-nums text-[var(--accent-ink)]">{f.n}</span> <span className="text-[var(--ink-soft)]">{s.title}</span>
+                      </span>
                     </th>
                     <td className="hidden px-3 sm:table-cell"><Meter value={f.done} behind={f.started} max={funnelMax} /></td>
                     <td className="px-2 text-right tabular-nums text-[var(--ink-soft)]">{nf(f.views)}</td>
@@ -198,7 +201,7 @@ export default async function Measures() {
       </section>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <section aria-labelledby="hq-h">
+        <section aria-labelledby="hq-h" className="min-w-0">
           <h2 id="hq-h" className="text-title font-medium leading-tight">{c('hq')}</h2>
           <p className="sans mt-1.5 text-small leading-relaxed text-[var(--ink-soft)]">{c('hqP').replace('{n}', String(SMALL_CELL))}</p>
           <div className="paper mt-4 overflow-x-auto p-2 sm:p-4">
@@ -237,7 +240,7 @@ export default async function Measures() {
           </div>
         </section>
 
-        <section aria-labelledby="lang-h" className="lg:pt-0">
+        <section aria-labelledby="lang-h" className="min-w-0">
           <h2 id="lang-h" className="text-title font-medium leading-tight">{c('langs')}</h2>
           <p className="sans mt-1.5 text-small leading-relaxed text-[var(--ink-soft)]">{c('langsP')}</p>
           <div className="paper mt-4 p-5 sm:p-6" data-measure-langs>

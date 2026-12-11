@@ -25,7 +25,7 @@ export function WeekBars({ values, labels, caption, summary }: { values: number[
       </div>
       <div aria-hidden="true" className="sans mt-2 flex gap-1.5 border-t border-[var(--rule)] pt-2 text-[0.66rem] text-[var(--faint)] sm:gap-2">
         {labels.map((l, i) => (
-          <span key={i} className="min-w-0 flex-1 truncate text-center">{l}</span>
+          <span key={i} className={`min-w-0 flex-1 whitespace-nowrap text-center ${(labels.length - 1 - i) % 2 ? 'max-sm:invisible' : ''}`}>{l}</span>
         ))}
       </div>
     </figure>
