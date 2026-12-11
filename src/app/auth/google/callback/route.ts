@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '@/lib/db';
 import { SESSION_COOKIE, SESSION_MAX_AGE_S, createSession, getSessionUser, resolveGoogleSignIn } from '@/lib/auth';
 import { appOrigin, decodeFlow, exchangeCode, flowCookieName, googleEnabled, googleIsAuthoritative, readIdToken, redirectUri, type GoogleError } from '@/lib/google';
-import { LANG_COOKIE, isLang } from '@/lib/i18n';
+import { LANG_COOKIE, LANG_COOKIE_OPTIONS, langFrom, langToRestore } from '@/lib/i18n';
 
 const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
@@ -36,11 +36,11 @@ export async function GET(request: NextRequest) {
   try {
     const idToken = await exchangeCode({ code, verifier: flow.verifier, redirect: redirectUri(origin) });
     const claims = readIdToken(idToken, { clientId: process.env.GOOGLE_CLIENT_ID!, nonce: flow.nonce });
-    const lang = request.cookies.get(LANG_COOKIE)?.value;
     outcome = await resolveGoogleSignIn(
       db,
       { ...claims, authoritative: googleIsAuthoritative(claims) },
-      { currentUserId: current?.id ?? null, lang: isLang(lang) ? lang : 'en' },
+      // A new account keeps the language the reader is seeing: their choice, else their browser's.
+      { currentUserId: current?.id ?? null, lang: langFrom(request.cookies.get(LANG_COOKIE)?.value, request.headers.get('accept-language')) },
     );
   } catch (err) {
     console.error('[google] sign-in failed:', err instanceof Error ? err.message : err);
@@ -58,5 +58,9 @@ export async function GET(request: NextRequest) {
     path: '/',
     maxAge: SESSION_MAX_AGE_S,
   });
+  // A browser with no language cookie gets the one saved on the account (F86, F94).
+  const saved = await db.query<{ lang: string }>('SELECT lang FROM users WHERE id = $1', [outcome.userId]);
+  const lang = langToRestore(request.cookies.get(LANG_COOKIE)?.value, saved[0]?.lang);
+  if (lang) res.cookies.set(LANG_COOKIE, lang, LANG_COOKIE_OPTIONS);
   return res;
 }

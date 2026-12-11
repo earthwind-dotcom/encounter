@@ -22,7 +22,7 @@ reading:
 related:
   - { href: "/practices/lament", label: "Práctica: Dile a Dios la verdad sobre lo mal que está" }
   - { href: "/questions/suffering", label: "Si Dios es bueno, ¿por qué hay tanto sufrimiento?" }
-  - { href: "/library/reflections/psalm88", label: "Reflection: El salmo que termina en la oscuridad" }
+  - { href: "/library/reflections/psalm88", label: "Reflexión: El salmo que termina en la oscuridad" }
 sessions: [12]
 ---
 

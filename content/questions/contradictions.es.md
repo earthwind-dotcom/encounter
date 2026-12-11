@@ -21,7 +21,7 @@ reading:
   - "Michael R. Licona, *Why Are There Differences in the Gospels? What We Can Learn from Ancient Biography* (Oxford University Press, 2017)."
   - "Bart D. Ehrman, *Jesus, Interrupted* (HarperOne, 2009). El catálogo de un escéptico, que vale leer junto a los otros."
 related:
-  - { href: "/library/reflections/two-drafts", label: "Reflection: Dos borradores de la misma historia" }
+  - { href: "/library/reflections/two-drafts", label: "Reflexión: Dos borradores de la misma historia" }
   - { href: "/library/provenance/ruth", label: "Provenance: El canon discutiendo consigo mismo" }
   - { href: "/questions/whole-bible", label: "¿Tengo que creer toda la Biblia para seguir a Jesús?" }
   - { href: "/course/2", label: "Sesión 2: ¿En qué sentido es esto palabra de Dios?" }

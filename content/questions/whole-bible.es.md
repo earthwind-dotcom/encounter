@@ -24,7 +24,7 @@ reading:
 related:
   - { href: "/course/2", label: "Sesión 2: ¿En qué sentido es esto palabra de Dios?" }
   - { href: "/questions/contradictions", label: "¿No está la Biblia llena de contradicciones?" }
-  - { href: "/library/reflections/frame", label: "Reflection: Dios te habla dentro de tu marco" }
+  - { href: "/library/reflections/frame", label: "Reflexión: Dios te habla dentro de tu marco" }
 sessions: [2]
 ---
 

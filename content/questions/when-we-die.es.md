@@ -24,7 +24,7 @@ reading:
   - "J. Richard Middleton, *A New Heaven and a New Earth* (Baker Academic, 2014)."
 related:
   - { href: "/library/roots/nephesh", label: "Roots: Alma (nefesh)" }
-  - { href: "/library/reflections/dead-rise", label: "Reflection: Los muertos resucitan primero" }
+  - { href: "/library/reflections/dead-rise", label: "Reflexión: Los muertos resucitan primero" }
   - { href: "/library/provenance/rapture", label: "Provenance: De dónde salió el rapto" }
   - { href: "/questions/hell", label: "¿Mandará Dios a la gente al infierno por no creer?" }
 sessions: [9]

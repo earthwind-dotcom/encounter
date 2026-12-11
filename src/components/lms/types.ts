@@ -16,6 +16,12 @@ export interface OutlineLesson {
   media?: 'video' | 'audio';
   /** The viewer needs an account to open it (shown with a lock). */
   locked?: boolean;
+  /**
+   * The lesson's text is in another language than the page, e.g. English on a Spanish page.
+   * `chip` is the short tag shown after the title ("EN"); `chipLabel` is what a screen reader hears.
+   */
+  chip?: string;
+  chipLabel?: string;
 }
 
 export interface OutlineModule {

@@ -69,7 +69,7 @@ const copy = {
   statL: { en: 'research articles', es: 'artículos de investigación', pt: 'artigos de pesquisa' },
   preview: { en: 'A hard question, answered', es: 'Una pregunta difícil, respondida', pt: 'Uma pergunta difícil, respondida' },
   readFull: { en: 'Read the full answer', es: 'Lee la respuesta completa', pt: 'Leia a resposta completa' },
-  evidence: { en: 'Where the evidence stands', es: 'Dónde está la evidencia', pt: 'Onde está a evidência' },
+  evidence: { en: 'Where the evidence stands', es: 'Qué tan sólida es la evidencia', pt: 'O que as evidências mostram' },
   ctaQ: { en: 'Read the answers', es: 'Lee las respuestas', pt: 'Leia as respostas' },
   ctaC: { en: 'Start session 1', es: 'Empieza la sesión 1', pt: 'Comece a sessão 1' },
   ctaL: { en: 'Open the Library', es: 'Abre la biblioteca', pt: 'Abra a biblioteca' },

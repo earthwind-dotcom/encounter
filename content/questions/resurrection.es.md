@@ -27,7 +27,7 @@ reading:
   - "Michael R. Licona, *The Resurrection of Jesus: A New Historiographical Approach* (IVP Academic, 2010)."
 related:
   - { href: "/course/9", label: "Sesión 9: La resurrección, la evidencia y la afirmación" }
-  - { href: "/library/reflections/dead-rise", label: "Reflection: Los muertos resucitan primero" }
+  - { href: "/library/reflections/dead-rise", label: "Reflexión: Los muertos resucitan primero" }
   - { href: "/questions/did-jesus-exist", label: "¿De verdad existió Jesús?" }
 sessions: [9]
 ---

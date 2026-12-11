@@ -15,7 +15,7 @@ export const STUDY_COPY = {
   question: { en: 'The question', es: 'La pregunta', pt: 'A pergunta' },
   readText: { en: 'Read the text', es: 'Lee el texto', pt: 'Leia o texto' },
   readAll: { en: 'Read all', es: 'Leer todo', pt: 'Ler tudo' },
-  fold: { en: 'Fold', es: 'Plegar', pt: 'Recolher' },
+  fold: { en: 'Fold', es: 'Mostrar menos', pt: 'Recolher' },
   example: { en: 'worked example', es: 'ejemplo resuelto', pt: 'exemplo resolvido' },
   yours: { en: 'your passage', es: 'tu pasaje', pt: 'sua passagem' },
   inThisLesson: { en: 'In this lesson', es: 'En esta lección', pt: 'Nesta lição' },

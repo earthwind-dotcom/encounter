@@ -11,7 +11,7 @@ import { JoinPanel, StepsPreview } from '@/components/member-gate';
 import { canFacilitate } from '@/lib/auth';
 import { completedKeys, learnerState, noteVisit } from '@/lib/learner';
 import { courseModules, sessionKey } from '@/lib/course-outline';
-import { pick, t } from '@/lib/i18n';
+import { passageNote, pick, t } from '@/lib/i18n';
 import { LearnerTools } from '@/components/learner-tools';
 import { promoteLeadLabels, withToc } from '@/lib/toc';
 import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, MessageCircle, NotebookPen, PencilLine, Sprout, Users } from 'lucide-react';
@@ -135,7 +135,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const guide = s.practiceSlug ? getPractice(s.practiceSlug, lang) : null;
 
   return (
-    <article className="shell pb-28 pt-8 lg:pb-10" lang={textLang}>
+    <article className="shell pb-28 pt-8 lg:pb-10">
       <ReadingProgress />
       <div className="grid gap-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-10">
         <aside className="no-print lg:sticky lg:top-24 lg:self-start">
@@ -157,7 +157,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             <div className="mt-5 flex items-start gap-5">
               <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
               <div className="min-w-0">
-                <h1 className="page-title max-w-[24ch]">{s.title}</h1>
+                <h1 className="page-title max-w-[24ch]" lang={textLang}>{s.title}</h1>
                 <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
                   <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {s.minutes} {pick(L.minRead, lang)}</span>
                   <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> <span dangerouslySetInnerHTML={{ __html: inline.parseInline(s.passage.replace(/\.$/, '')) as string }} /></span>
@@ -171,7 +171,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
 
           <div className="ask rise rise-1">
             <p className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {pick({ en: 'The question', es: 'La pregunta', pt: 'A pergunta' }, lang)}</p>
-            <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]">{s.question}</p>
+            <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]" lang={textLang}>{s.question}</p>
           </div>
 
           {locked ? (
@@ -208,8 +208,8 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               title: pick({ en: 'Read the text', es: 'Lee el texto', pt: 'Leia o texto' }, lang),
               translation: 'World English Bible',
               readAll: pick({ en: 'Read all', es: 'Leer todo', pt: 'Ler tudo' }, lang),
-              fold: pick({ en: 'Fold', es: 'Plegar', pt: 'Recolher' }, lang),
-              note: lang === 'en' ? undefined : pick({ en: '', es: 'Texto en inglés (World English Bible, dominio público). La guía cita el pasaje en español.', pt: 'Texto em inglês (World English Bible, domínio público). O guia cita a passagem em português.' }, lang),
+              fold: pick({ en: 'Fold', es: 'Mostrar menos', pt: 'Recolher' }, lang),
+              note: passageNote(lang, s.translated),
             }}
           />
 
@@ -235,7 +235,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
           <div className="annotated">
             <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
-              <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+              <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
             </div>
           </div>
 
@@ -244,7 +244,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               {s.practice && (
                 <div className="paper practice-card relative overflow-hidden !rounded-surface p-6">
                   <p className="kicker kicker-accent flex items-center gap-2"><Sprout size={14} /> {pick(L.practice, lang)}</p>
-                  <p className="mt-3 text-body leading-relaxed">{s.practice}</p>
+                  <p className="mt-3 text-body leading-relaxed" lang={textLang}>{s.practice}</p>
                   {user && (
                     <PracticeCheckin
                       itemKey={key}
@@ -258,7 +258,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               {nextStep && (
                 <div className="paper !rounded-surface p-6">
                   <p className="kicker flex items-center gap-2"><DoorOpen size={14} /> {pick(L.nextStep, lang)}</p>
-                  <p className="mt-3 text-ui leading-relaxed text-[var(--ink-soft)]">{nextStep}</p>
+                  <p className="mt-3 text-ui leading-relaxed text-[var(--ink-soft)]" lang={textLang}>{nextStep}</p>
                 </div>
               )}
             </section>
@@ -332,7 +332,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 <Users size={17} /> {pick({ en: 'Facilitator guide', es: 'Guía para facilitadores', pt: 'Guia do facilitador' }, lang)}
                 <ChevronDown size={16} className="ml-auto transition-transform group-open:rotate-180" />
               </summary>
-              <div className="prose mt-6" dangerouslySetInnerHTML={{ __html: promoteLeadLabels(renderMarkdown(s.facilitator, textLang)) }} />
+              <div className="prose mt-6" lang={textLang} dangerouslySetInnerHTML={{ __html: promoteLeadLabels(renderMarkdown(s.facilitator, textLang)) }} />
             </details>
           )}
 

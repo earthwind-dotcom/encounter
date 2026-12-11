@@ -21,7 +21,7 @@ import { StageAsk } from '@/components/stage-ask';
 
 const H = {
   welcomeBack: { en: 'Welcome back, {name}.', es: 'Qué bueno verte, {name}.', pt: 'Que bom ver você, {name}.' },
-  welcome: { en: 'Welcome, {name}.', es: 'Bienvenido, {name}.', pt: 'Boas-vindas, {name}.' },
+  welcome: { en: 'Welcome, {name}.', es: 'Te damos la bienvenida, {name}.', pt: 'Boas-vindas, {name}.' },
   home: { en: 'Your home', es: 'Tu inicio', pt: 'Seu início' },
   pickUp: { en: 'Pick up where you left off', es: 'Sigue donde te quedaste', pt: 'Continue de onde parou' },
   upNext: { en: 'Up next for you', es: 'Lo que sigue para ti', pt: 'O próximo para você' },

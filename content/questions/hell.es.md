@@ -25,12 +25,12 @@ reading:
 related:
   - { href: "/library/roots/sheol", label: "Roots: Infierno (Seol)" }
   - { href: "/library/roots/aionios", label: "Roots: Eterno (aionios)" }
-  - { href: "/library/reflections/life-age", label: "Reflection: La vida de la era" }
+  - { href: "/library/reflections/life-age", label: "Reflexión: La vida de la era" }
 sessions: [7, 10]
 ---
 
-Para mucha gente, aquí es donde el cristianismo la perdió. Quizá de niño te dijeron que si no
-hacías la oración correcta, arderías para siempre. Quizá la hiciste, varias veces, por si acaso.
+Para mucha gente, aquí es donde el cristianismo los perdió. Quizá en tu infancia te dijeron que si
+no hacías la oración correcta, arderías para siempre. Quizá la hiciste, varias veces, por si acaso.
 Quizá miraste a la gente que amabas y no pudiste cuadrarlo con un Dios al que alguien llamaría
 bueno.
 

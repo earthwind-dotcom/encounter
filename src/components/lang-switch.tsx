@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { setLanguage } from '@/app/actions';
-import { LANGS, t, type Lang } from '@/lib/i18n';
+import { HTML_LANG, LANGS, PARTIAL_LANGS, t, type Lang } from '@/lib/i18n';
 
 function useSetLang() {
   const router = useRouter();
@@ -13,7 +13,7 @@ function useSetLang() {
   const set = (l: Lang) => {
     setTarget(l);
     // The screen-reader voice and the language-dependent styles switch at once, before the reload.
-    document.documentElement.lang = l;
+    document.documentElement.lang = HTML_LANG[l];
     document.documentElement.dataset.elang = l;
     start(async () => {
       await setLanguage(l);
@@ -23,7 +23,8 @@ function useSetLang() {
   return [pending, set, target] as const;
 }
 
-/** Segmented EN / ES / PT. Stays focused while the page reloads in the new language, with a spinner on the choice. */
+/** Segmented EN / ES / PT (parcial): Portuguese is labelled partial until a native reviewer signs it off (P11).
+ *  Stays focused while the page reloads in the new language, with a spinner on the choice. */
 export function LangSwitch({ lang }: { lang: Lang }) {
   const [pending, set, target] = useSetLang();
   const group = useRef<HTMLDivElement>(null);
@@ -42,6 +43,7 @@ export function LangSwitch({ lang }: { lang: Lang }) {
             key={l}
             type="button"
             lang={l}
+            title={PARTIAL_LANGS.includes(l) ? t('partialNote', lang) : undefined}
             aria-pressed={on}
             // aria-disabled, not disabled: a disabled button would drop keyboard focus to the page.
             aria-disabled={pending || undefined}
@@ -52,6 +54,7 @@ export function LangSwitch({ lang }: { lang: Lang }) {
           >
             {pending && target === l && <Loader2 size={12} aria-hidden="true" className="animate-spin motion-reduce:animate-none" />}
             {l}
+            {PARTIAL_LANGS.includes(l) && <span className="font-medium normal-case tracking-normal">({t('partial', 'pt')})</span>}
           </button>
         );
       })}

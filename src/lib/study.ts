@@ -6,6 +6,7 @@ import matter from 'gray-matter';
 import { readingMinutes } from './content';
 import { pick, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
+import { englishChip } from './course-outline';
 
 /**
  * Reading the Bible Well: the course on reading the Bible for yourself. Part one (lessons 1 to 14) teaches the inductive method (observe,
@@ -136,7 +137,7 @@ export function studyModules(lang: Lang, done: Set<string>, lessons: Lesson[] = 
       title: pick(STUDY_PARTS[p], lang),
       lessons: lessons
         .filter((l) => l.part === p)
-        .map((l) => ({ id: lessonKey(l.n), href: `/study/${l.n}`, n: l.n, title: l.title, done: done.has(lessonKey(l.n)), minutes: l.minutes })),
+        .map((l) => ({ id: lessonKey(l.n), href: `/study/${l.n}`, n: l.n, title: l.title, done: done.has(lessonKey(l.n)), minutes: l.minutes, ...englishChip(lang, l.translated) })),
     }))
     .filter((m) => m.lessons.length);
 }

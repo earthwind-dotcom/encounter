@@ -13,7 +13,7 @@ sources:
 related:
   - { href: "/questions/suffering", label: "Se Deus é bom, por que existe tanto sofrimento?" }
   - { href: "/questions/doubt", label: "Dá para seguir Jesus e ainda ter dúvidas?" }
-  - { href: "/library/reflections/psalm88", label: "Reflection: O salmo que termina no escuro" }
+  - { href: "/library/reflections/psalm88", label: "Reflexão: O salmo que termina no escuro" }
 ---
 
 ## What it is
@@ -24,12 +24,13 @@ emprestada. Só precisa de algo que doa.
 
 Aqui está o Salmo 13 inteiro, um dos mais curtos:
 
-> Até quando, Senhor? Para sempre te esquecerás de mim? Até quando esconderás de mim o teu rosto?
-> Até quando terei inquietações e tristeza no coração dia após dia? Até quando o meu inimigo
-> triunfará sobre mim? Olha para mim e responde, Senhor, meu Deus. Ilumina os meus olhos, do
-> contrário dormirei o sono da morte; os meus inimigos dirão: "Eu o venci", e os meus adversários
-> festejarão o meu fracasso. Eu, porém, confio em teu amor; o meu coração exulta em tua salvação.
-> Quero cantar ao Senhor pelo bem que me tem feito.
+> Até quando, Senhor? Vais te esquecer de mim para sempre? Até quando vais esconder de mim o teu
+> rosto? Até quando vou ficar remoendo isso por dentro, com tristeza no coração todos os dias? Até
+> quando o meu inimigo vai levar a melhor sobre mim? Olha e responde-me, Senhor, meu Deus. Dá luz
+> aos meus olhos, para que eu não durma na morte, para que o meu inimigo não diga: "Eu o venci", e
+> os que estão contra mim não se alegrem quando eu cair. Mas eu confio no teu amor fiel. O meu
+> coração se alegra na tua salvação. Vou cantar ao Senhor, porque ele tem sido bom para mim.
+> *(tradução de trabalho; compare com a sua Bíblia)*
 
 Quatro "até quando" antes de qualquer coisa com esperança ser dita. Essa ordem é o ponto.
 
@@ -37,7 +38,7 @@ Quatro "até quando" antes de qualquer coisa com esperança ser dita. Essa ordem
 
 Cerca de um terço dos salmos são lamentos de um tipo ou de outro. *[strong majority: o número exato depende de como você classifica os salmos mistos]* Quem lê a Bíblia pela primeira vez
 muitas vezes se surpreende com o quanto ela deixa as pessoas ficarem com raiva. Algumas dessas
-orações nunca dão a volta: o Salmo 88 termina com "as trevas são a minha única companhia".
+orações nunca dão a volta: o Salmo 88 termina com "agora só me resta a escuridão por companhia" *(tradução de trabalho)*.
 
 A maioria de nós aprendeu, em algum lugar, que é preciso se ajeitar antes de falar com Deus, ou
 que ter fé significa parecer bem. O lamento diz o contrário. Você leva a bagunça, do jeito que

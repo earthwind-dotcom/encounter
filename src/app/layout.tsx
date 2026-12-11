@@ -3,7 +3,7 @@ import Script from 'next/script';
 import { Newsreader, IBM_Plex_Mono, Geist } from 'next/font/google';
 import './globals.css';
 import { getLang } from '@/lib/lang';
-import { t } from '@/lib/i18n';
+import { HTML_LANG, t } from '@/lib/i18n';
 import { getCurrentUser } from '@/lib/session';
 import { siteUrl } from '@/lib/site';
 import { HOME_TITLE, OG_LOCALE, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo';
@@ -42,7 +42,7 @@ const themeScript = `try{var t=localStorage.getItem('enc-theme');if(t==='light'|
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [lang, user] = await Promise.all([getLang(), getCurrentUser()]);
   return (
-    <html lang={lang} data-elang={lang} className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={HTML_LANG[lang]} data-elang={lang} className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
         {/* The dawn backdrop: decorative, fixed, and outside every glass panel. */}

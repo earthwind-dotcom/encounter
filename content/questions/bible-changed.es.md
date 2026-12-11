@@ -24,7 +24,7 @@ reading:
   - "D. C. Parker, *An Introduction to the New Testament Manuscripts and Their Texts* (Cambridge University Press, 2008)."
 related:
   - { href: "/library/provenance/adultery", label: "Provenance: La historia que flota" }
-  - { href: "/library/reflections/couldnt-lose", label: "Reflection: La historia que la iglesia no pudo perder" }
+  - { href: "/library/reflections/couldnt-lose", label: "Reflexión: La historia que la iglesia no pudo perder" }
   - { href: "/questions/gospels-written-later", label: "¿No se escribieron los Evangelios décadas después?" }
   - { href: "/course/1", label: "Sesión 1: ¿De dónde salieron estos documentos?" }
 sessions: [1]

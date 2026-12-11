@@ -20,8 +20,8 @@ import {
   unlinkGoogle,
 } from '@/lib/auth';
 import { getCurrentUser } from '@/lib/session';
-import { LANG_COOKIE, isLang } from '@/lib/i18n';
-import { getLang } from '@/lib/lang';
+import { LANG_COOKIE, LANG_COOKIE_OPTIONS, isLang } from '@/lib/i18n';
+import { getLang, restoreSavedLang } from '@/lib/lang';
 import { appendLine, deleteStudy, getEntries, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
 import { getPassage, parseRefs } from '@/lib/bible';
 
@@ -79,7 +79,7 @@ async function startSession(userId: number) {
 
 export async function setLanguage(lang: string) {
   if (!isLang(lang)) return;
-  (await cookies()).set(LANG_COOKIE, lang, { path: '/', maxAge: 365 * 86_400, sameSite: 'lax' });
+  (await cookies()).set(LANG_COOKIE, lang, LANG_COOKIE_OPTIONS);
   const user = await getCurrentUser();
   if (user) await (await getDb()).query('UPDATE users SET lang = $1 WHERE id = $2', [lang, user.id]);
   revalidatePath('/', 'layout');
@@ -104,8 +104,8 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
     throttle.fail(ip, 'signup');
     return fail('An account with that email already exists. Try signing in.');
   }
-  const lang = (await cookies()).get(LANG_COOKIE)?.value;
-  const user = await createUser(db, { ...parsed.data, lang: isLang(lang) ? lang : 'en' });
+  // The language the reader is actually seeing: their choice, else their browser's (F94).
+  const user = await createUser(db, { ...parsed.data, lang: await getLang() });
   await startSession(user.id);
   redirect(safeNext(form.get('next')));
 }
@@ -122,6 +122,7 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   }
   throttle.succeed(ip, email);
   await startSession(user.id);
+  await restoreSavedLang(user.lang);
   redirect(safeNext(form.get('next')));
 }
 

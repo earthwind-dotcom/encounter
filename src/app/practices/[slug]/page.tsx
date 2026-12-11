@@ -53,12 +53,12 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
   const { html } = withToc(renderMarkdown(p.body, lang));
 
   return (
-    <article className="shell pt-8" lang={p.lang}>
+    <article className="shell pt-8">
       <ReadingProgress />
       <PageHeader
         crumb={{ href: '/practices', label: pick(P.name, lang) }}
         kicker={`${pick(P.practice, lang)} · ${pick(PRACTICE_KINDS[p.kind], lang)}`}
-        title={p.title}
+        title={<span lang={p.lang}>{p.title}</span>}
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
         {!p.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
@@ -67,7 +67,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
       <div className="annotated mt-10">
         <div className="annot-main">
           <section className="annot-row rise rise-1" aria-label={pick(P.practice, lang)}>
-            <p className="lede-answer">{p.short}</p>
+            <p className="lede-answer" lang={p.lang}>{p.short}</p>
             <dl className="annot-m sans m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 text-small">
               <dt className="flex items-center gap-1.5 text-[var(--faint)]"><Clock size={13} aria-hidden="true" /> {pick(P.time, lang)}</dt>
               <dd className="m-0">{p.time}</dd>
@@ -81,7 +81,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
           </section>
 
           <div className="reading-sheet rise rise-2 mt-10">
-            <div className="prose" dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+            <div className="prose" lang={p.lang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
           </div>
 
           <section className="paper !rounded-surface no-print mt-12 p-6" aria-labelledby="checkin">
@@ -105,7 +105,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
             </section>
           )}
 
-          <nav aria-label={pick({ en: 'Keep going', es: 'Sigue', pt: 'Continue' }, lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
+          <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
             {p.related.length > 0 && (
               <div>
                 <h2 className="margin-kicker">{t('related', lang)}</h2>

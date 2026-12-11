@@ -63,7 +63,10 @@ export default async function LibraryPage() {
                   <Link href={`/library/${key}/${a.slug}`} className="group flex items-start gap-3 rounded-control px-2 py-2.5 text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
                     <span className="min-w-0 flex-1">
                       <span className="block text-ui leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>
-                      <span className="mono text-micro text-[var(--faint)]">{a.ref}</span>
+                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="mono text-micro text-[var(--faint)]">{a.ref}</span>
+                        {lang !== 'en' && !a.langs.includes(lang) && <span className="pill !px-2 !py-[.2rem]">{t('inEnglish', lang)}</span>}
+                      </span>
                     </span>
                     {!user && <span className="mt-1 shrink-0"><LockMark label={t('freeAccountNeeded', lang)} /></span>}
                     <ArrowRight size={14} className="mt-1 shrink-0 text-[var(--faint)] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-[var(--accent)] group-hover:opacity-100" />

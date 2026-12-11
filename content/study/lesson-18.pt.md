@@ -64,13 +64,13 @@ faz "de dentro do ventre do peixe" (2:1).
 **Versos em pares.** Ouça os ecos:
 
 > Em minha aflição clamei ao SENHOR, e ele me respondeu.
-> Do ventre do Sheol gritei por socorro, e tu ouviste a minha voz. (2:2)
+> Do ventre do Sheol gritei por socorro, e tu ouviste a minha voz. (2:2; tradução de trabalho)
 
 O segundo verso repete o primeiro com imagens mais fortes: "aflição" vira "o ventre do Sheol" (o mundo
 dos mortos), e "me respondeu" vira "ouviste a minha voz". O par se intensifica.
 
 > Eu disse: "Fui expulso da tua presença;
-> contudo, voltarei a olhar para o teu santo templo". (2:4)
+> contudo, voltarei a olhar para o teu santo templo". (2:4; tradução de trabalho)
 
 Aqui o segundo verso inverte o primeiro. Expulso, contudo olhando de volta. Esse pequeno "contudo" é o
 poema inteiro em miniatura.

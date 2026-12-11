@@ -79,7 +79,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   ].filter((p) => p !== null);
 
   return (
-    <article className="shell pb-28 pt-8 lg:pb-10" lang={textLang}>
+    <article className="shell pb-28 pt-8 lg:pb-10">
       <ReadingProgress />
       <div className="grid gap-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-10">
         <aside className="no-print space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -156,7 +156,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
           <div className="annotated">
             <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
-              <div className="prose lesson-prose" dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+              <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
             </div>
           </div>
 
