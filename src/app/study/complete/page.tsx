@@ -8,6 +8,7 @@ import { countEntries, listStudies } from '@/lib/notebook';
 import { pick } from '@/lib/i18n';
 import { PHOTOS } from '@/lib/photos';
 import { FINISH, STUDY_CHANGED_KEY, STUDY_FINISH as F } from '@/lib/finish';
+import { withCounts } from '@/lib/counts';
 import { FinishPage } from '@/components/finish-page';
 import { STUDY_COPY as C } from '../copy';
 
@@ -49,7 +50,7 @@ export default async function StudyCompletePage() {
       reflection={{ itemKey: STUDY_CHANGED_KEY, initial: reflection[0]?.body ?? '', hint: pick(F.changedHint, lang), placeholder: pick(F.placeholder, lang) }}
       more={[
         { href: '/study/notebook', title: pick(F.notebook, lang), body: pick(F.notebookBody, lang) },
-        { href: '/course', title: pick(F.course, lang), body: pick(F.courseBody, lang) },
+        { href: '/course', title: pick(F.course, lang), body: withCounts(pick(F.courseBody, lang), lang) },
         { href: '/talk', title: pick(FINISH.talk, lang), body: pick({ en: 'Questions, doubts, or something you want to say out loud. A real person reads every message.', es: 'Preguntas, dudas o algo que quieres decir en voz alta. Una persona real lee cada mensaje.', pt: 'Perguntas, dúvidas ou algo que você quer dizer em voz alta. Uma pessoa real lê cada mensagem.' }, lang) },
       ]}
     />

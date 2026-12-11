@@ -97,7 +97,7 @@ export default async function CoursePage() {
               user
                 ? [pick({ en: 'Four parts, one session a week', es: 'Cuatro partes, una sesión por semana', pt: 'Quatro partes, uma sessão por semana' }, lang)]
                 : [
-                    pick({ en: '13 sessions', es: '13 sesiones', pt: '13 sessões' }, lang),
+                    `${sessions.length} ${pick({ en: 'sessions', es: 'sesiones', pt: 'sessões' }, lang)}`,
                     pick({ en: '4 parts', es: '4 partes', pt: '4 partes' }, lang),
                     pick({ en: 'One a week, at your pace', es: 'Una por semana, a tu ritmo', pt: 'Uma por semana, no seu ritmo' }, lang),
                     pick({ en: 'Free', es: 'Gratis', pt: 'Grátis' }, lang),
