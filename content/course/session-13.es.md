@@ -67,7 +67,7 @@ Dos sesiones sobre cómo podría verse una vida siguiendo a Jesús.
 - **El ritmo.** Una oración que pone los propósitos de Dios antes que nuestras necesidades, y prácticas antiguas que gente común ha guardado durante siglos. *[consensus]*
 - **El pueblo.** Una reunión, no un edificio: desordenada desde el principio, capaz de hacer daño real, y aun así el cuerpo que él formó.
 
-Este es el final de la última parte. [Termina bien](/course/complete) reúne todo lo que escribiste en el curso, para que veas qué se movió.
+Este es el final de la última parte. [Termina bien](/course/complete) mira contigo todo el curso, empezando por tu primera impresión de Marcos 1.
 :::
 
 **Un siguiente paso**

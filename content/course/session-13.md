@@ -68,7 +68,7 @@ Two sessions on what a life following Jesus might look like.
 - **The rhythm.** A prayer that puts God's purposes before our needs, and old practices that ordinary people have kept for centuries. *[consensus]*
 - **The people.** A gathering, not a building: messy from the start, capable of real harm, and still the body he made.
 
-This is the end of the last part. [Finish well](/course/complete) gathers everything you wrote across the whole course, so you can see what moved.
+This is the end of the last part. [Finish well](/course/complete) looks back over the whole course with you, starting from your first impression of Mark 1.
 :::
 
 **One next step**
