@@ -45,8 +45,13 @@ export const GROUP_LEADER = row('deny', 'deny', 'deny', 'allow', 'allow');
 /** Admins only. */
 export const ADMIN = row('deny', 'deny', 'deny', 'deny', 'allow');
 
-/** Every export of src/app/actions.ts. The type makes a missing row a compile error too. */
+/**
+ * Every export of every 'use server' module (src/app/actions.ts, src/app/measure-actions.ts). The
+ * type makes a missing row a compile error too; the test also finds new 'use server' files.
+ */
 export const ACTION_MATRIX = {
+  // anonymous measures beacon (src/app/measure-actions.ts): reads no session at all
+  countBeacon: PUBLIC,
   // language and accounts
   setLanguage: PUBLIC,
   signUp: PUBLIC,
@@ -82,7 +87,7 @@ export const ACTION_MATRIX = {
   requestPasswordReset: PUBLIC,
   issueResetLink: ADMIN,
   resetPassword: PUBLIC,
-} as const satisfies Record<keyof typeof import('@/app/actions'), AuthzRow>;
+} as const satisfies Record<keyof typeof import('@/app/actions') | keyof typeof import('@/app/measure-actions'), AuthzRow>;
 
 /**
  * Every page.tsx and route.ts under src/app, by its route path. Public pages are listed too, so
@@ -148,5 +153,6 @@ export const ROUTE_MATRIX = {
   // one group's leader
   '/facilitate/groups/[id]/card': GROUP_LEADER,
   // admins
+  '/facilitate/measures': ADMIN,
   'GET /api/debug/ip': ADMIN,
 } as const satisfies Record<string, AuthzRow>;

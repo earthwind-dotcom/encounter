@@ -44,8 +44,12 @@ vi.mock('next/cache', async (orig) => ({ ...(await orig<typeof import('next/cach
 vi.mock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), after: () => {} }));
 vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>()), getDb: async () => db }));
 
-const actions = await import('@/app/actions');
+const actions = { ...(await import('@/app/actions')), ...(await import('@/app/measure-actions')) };
 type Actions = typeof actions;
+const { beaconThrottle } = await import('@/lib/measures-server');
+
+/** The files that declare server actions: every one must be imported above. */
+const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts'];
 
 /** Runs a call and swallows Next's redirect / not-found throws: they are outcomes, not errors. */
 async function settle<T>(p: Promise<T> | T): Promise<{ value?: T; redirect?: string; notFound?: boolean }> {
@@ -136,6 +140,7 @@ async function makeWorld(): Promise<World> {
 function actAs(w: World, role: AuthzRole) {
   jar.clear();
   throttle.reset();
+  beaconThrottle.reset();
   const token = w.tokens[role];
   if (role !== 'visitor' && token) jar.set(SESSION_COOKIE, token);
 }
@@ -148,6 +153,12 @@ const inWorld = (w: World) => `(${w.all.join(',')})`;
 type Scenario = (w: World, role: AuthzRole) => Promise<boolean>;
 
 const SCENARIOS: Record<keyof Actions, Scenario> = {
+  countBeacon: async () => {
+    const total = () => count(`SELECT coalesce(sum(count), 0)::int AS n FROM measure_counts WHERE name = 'session_started' AND item_key = 'course:2'`);
+    const before = await total();
+    await settle(actions.countBeacon('session_started', 'course:2', 'en'));
+    return (await total()) > before;
+  },
   setLanguage: async () => {
     await settle(actions.setLanguage('es'));
     return jar.get('enc_lang') === 'es' || [...jar.values()].includes('es');
@@ -283,6 +294,20 @@ beforeAll(async () => {
 }, 60_000);
 
 describe('server actions', () => {
+  it("every 'use server' file under src/ is covered here", () => {
+    const root = path.resolve(__dirname, '..');
+    const found: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const full = path.join(dir, name);
+        if (statSync(full).isDirectory()) walk(full);
+        else if (/\.(ts|tsx)$/.test(name) && /^\s*['"]use server['"]/.test(readFileSync(full, 'utf8'))) found.push(path.relative(root, full));
+      }
+    };
+    walk(path.join(root, 'src'));
+    expect(found.sort()).toEqual([...SERVER_ACTION_FILES].sort());
+  });
+
   it('every exported action has a row in ACTION_MATRIX and a scenario here', () => {
     const exported = Object.keys(actions).filter((k) => typeof (actions as Record<string, unknown>)[k] === 'function').sort();
     expect(Object.keys(ACTION_MATRIX).sort()).toEqual(exported);
