@@ -286,13 +286,16 @@ export const EMAILED_RESET_HOURS = 1;
 
 export async function createPasswordReset(db: Db, userId: number, createdBy: number | null, hours = RESET_HOURS): Promise<string> {
   const token = randomBytes(32).toString('base64url');
-  await db.query('UPDATE password_resets SET used_at = now() WHERE user_id = $1 AND used_at IS NULL', [userId]);
-  await db.query('INSERT INTO password_resets (id, user_id, expires_at, created_by) VALUES ($1, $2, $3, $4)', [
-    sha256(token),
-    userId,
-    new Date(Date.now() + hours * 3_600_000).toISOString(),
-    createdBy,
-  ]);
+  // One transaction: the older links are retired only if the new one is stored.
+  await db.tx(async (t) => {
+    await t.query('UPDATE password_resets SET used_at = now() WHERE user_id = $1 AND used_at IS NULL', [userId]);
+    await t.query('INSERT INTO password_resets (id, user_id, expires_at, created_by) VALUES ($1, $2, $3, $4)', [
+      sha256(token),
+      userId,
+      new Date(Date.now() + hours * 3_600_000).toISOString(),
+      createdBy,
+    ]);
+  });
   return token;
 }
 
@@ -307,16 +310,19 @@ export async function checkPasswordReset(db: Db, token: string): Promise<{ id: n
 }
 
 export async function redeemPasswordReset(db: Db, token: string, newPassword: string): Promise<number | null> {
-  const rows = await db.query<{ user_id: number }>(
-    `UPDATE password_resets SET used_at = now()
-      WHERE id = $1 AND used_at IS NULL AND expires_at > now() RETURNING user_id`,
-    [sha256(token)],
-  );
-  const userId = rows[0]?.user_id;
-  if (!userId) return null;
-  await db.query('UPDATE users SET password_hash = $1 WHERE id = $2', [await hashPassword(newPassword), userId]);
-  await db.query('DELETE FROM sessions WHERE user_id = $1', [userId]);
-  return userId;
+  // One transaction: the link is spent only if the new password and the sign-out everywhere land too.
+  return db.tx(async (t) => {
+    const rows = await t.query<{ user_id: number }>(
+      `UPDATE password_resets SET used_at = now()
+        WHERE id = $1 AND used_at IS NULL AND expires_at > now() RETURNING user_id`,
+      [sha256(token)],
+    );
+    const userId = rows[0]?.user_id;
+    if (!userId) return null;
+    await t.query('UPDATE users SET password_hash = $1 WHERE id = $2', [await hashPassword(newPassword), userId]);
+    await t.query('DELETE FROM sessions WHERE user_id = $1', [userId]);
+    return userId;
+  });
 }
 
 // ---------- Sign in with Google ----------
