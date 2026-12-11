@@ -5,6 +5,7 @@ import { getLang } from '@/lib/lang';
 import { getSessions, UNITS } from '@/lib/content';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
+import { practisedSessions } from '@/lib/depth';
 import { getDb } from '@/lib/db';
 import { lastVisits, pickUp } from '@/lib/last-visited';
 import { getLessons } from '@/lib/study';
@@ -29,9 +30,10 @@ export default async function CoursePage() {
   const lang = await getLang();
   const sessions = getSessions(lang);
   const user = await getCurrentUser();
-  const [done, visits] = await Promise.all([
+  const [done, visits, practised] = await Promise.all([
     user ? completedKeys(user.id) : Promise.resolve(new Set<string>()),
     user ? lastVisits(await getDb(), user.id) : Promise.resolve({} as Awaited<ReturnType<typeof lastVisits>>),
+    user ? practisedSessions(user.id) : Promise.resolve(new Set<number>()),
   ]);
   const completed = sessions.filter((s) => done.has(`course:${s.n}`)).length;
   const total = sessions.length;
@@ -54,6 +56,7 @@ export default async function CoursePage() {
         title: s.title,
         question: s.question,
         state: user ? states[s.n] : s.n === visitorHere ? 'here' : 'ahead',
+        practised: !!user && !!s.practice && practised.has(s.n),
         locked: !canOpen(`/course/${s.n}`, !!user),
         inEnglish: lang !== 'en' && !s.translated ? t('inEnglish', lang) : undefined,
         time: sessionTime(s.minutes, lang, !!s.practice),

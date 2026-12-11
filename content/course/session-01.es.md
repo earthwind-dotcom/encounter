@@ -35,6 +35,13 @@ source: "Session 01 — Where did these documents come from.md"
 - Ninguna creencia central del cristianismo depende solo de un versículo en disputa. Bart Ehrman, un especialista escéptico en crítica textual, sostiene que algunos cambios sí afectaron cómo se leían ciertos pasajes. La añadidura teológica más conocida, una línea sobre la Trinidad en 1 Juan 5:7, no está en ningún manuscrito griego antiguo y las Biblias modernas la dejan fuera. *[strong majority: la mayoría de los especialistas en crítica textual, creyentes o no]*
 - En el mundo de Lucas, "testigo ocular" y "relato ordenado" significaban material heredado, organizado y moldeado con un propósito. Más flexible que el acta de un juicio, más firme que una leyenda. *[strong majority: la mayoría de los especialistas lee a Lucas como un historiador antiguo; algunos piensan que se tomó más libertad, otros menos]*
 
+:::check
+Los cuatro evangelios se escribieron más o menos entre 35 y 70 años después de la muerte de Jesús. | consensus | Cada especialista fecha cada evangelio un poco distinto, pero creyentes y escépticos comparten este rango.
+Los nombres Mateo, Marcos, Lucas y Juan son los autores reales. | debated | Los títulos se añadieron en el siglo II. Si conservan un recuerdo real de quién estuvo detrás de cada evangelio divide de verdad a los especialistas, creyentes y escépticos.
+Las copias difieren tanto que nadie puede saber qué decían al principio los evangelios. | rejected | Hay cientos de miles de diferencias, pero casi todas son de ortografía y orden de palabras, y las pocas más grandes están señaladas en las Biblias modernas.
+Ninguna creencia central del cristianismo depende solo de un versículo en disputa. | strong majority | La mayoría de los especialistas en crítica textual, creyentes o no, está de acuerdo. Bart Ehrman, un especialista escéptico, sostiene que algunos cambios sí afectaron cómo se leían ciertos pasajes.
+:::
+
 **Prueba esto**
 Esta noche lee el capítulo 1 de Marcos como si nunca hubieras oído nada de eso. Escribe tres o
 cuatro frases con tu primera impresión honesta. Guárdalas.
@@ -44,6 +51,16 @@ cuatro frases con tu primera impresión honesta. Guárdalas.
 1. ¿Qué dice Lucas que está haciendo en los versículos 1–4?
 2. Saber que se escribieron décadas después, por personas que organizaban material heredado, ¿te hace confiar más o menos en ellos? ¿Por qué?
 3. ¿Qué haría falta para que consideraras confiable un documento así?
+
+:::reflect trust
+Saber que se escribieron décadas después, por personas que organizaban lo que habían recibido, ¿te hace confiar más o menos en ellos? ¿Por qué?
+
+No hay respuesta correcta. Vas a volver a ver lo que escribiste al final de la Parte A.
+:::
+
+:::deeper Bart D. Ehrman, *The New Testament: A Historical Introduction to the Early Christian Writings*, 7th ed. (Oxford University Press, 2019)
+Un libro de texto universitario de un especialista que dice abiertamente que no es cristiano, y por eso es una buena prueba para esta sesión. Lee lo que dice sobre cuándo se escribieron los evangelios, quién los escribió y cómo se transmitieron las historias antes de eso. Fíjate cuánto coincide con lo que acabas de leer, y marca los lugares donde Ehrman llega a una conclusión más escéptica que esta sesión. La edición citada está en inglés.
+:::
 
 **Un siguiente paso**
 Tu primera impresión escrita de Marcos 1. Guárdala. Vas a volver a ella.

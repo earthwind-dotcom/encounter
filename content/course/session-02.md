@@ -32,6 +32,13 @@ flat to take it seriously?
 - On how the Bible was written, two main views: (a) God worked through real people writing as people of their time, with their own idioms and limits, the way God worked through a real human life in Jesus; (b) the text, rightly interpreted, contains no error in anything it affirms. *[debated: two major views; both are held by thoughtful people]*
 - "Take it seriously, not literally." Reading each part as the kind of writing it is (poem as poem, parable as parable) is how nearly all biblical scholars read, and it is often the *more* faithful reading. *[strong majority: most biblical scholars, believing or not, read this way]*
 
+:::check
+In John 1, "the Word of God" names a person, not a book. | strong majority | It's the plain reading of "the Word became flesh," and it's widely held across the church.
+Karl Barth's picture (the word revealed, written and proclaimed) is the right way to hold it all together. | debated | Many theologians use it; others think it is too neat.
+The Bible, rightly interpreted, contains no error in anything it affirms. | debated | It's one of two major views on how the Bible was written, and thoughtful people hold both.
+Reading each part as the kind of writing it is (poem as poem, parable as parable) is how most biblical scholars read. | strong majority | Most scholars, believing or not, read this way.
+:::
+
 **Try this**
 Read Psalm 23 three ways this week: once for information, once slowly as poetry, once out
 loud. Notice what each reading gives you, and what it misses.
@@ -41,6 +48,14 @@ loud. Notice what each reading gives you, and what it misses.
 1. If the "Word of God" is first a person and not a book, what changes about any pressure you feel around the Bible?
 2. Genesis 1 as an ancient account of who made the world and why, versus Genesis 1 as a science report: what does each reading let you see, and what does each cost?
 3. Where have you seen the Bible read badly by being read flat?
+
+:::reflect word-person
+If the "Word of God" is first a person and not a book, what changes about any pressure you feel around the Bible?
+:::
+
+:::deeper Peter Enns, *The Bible Tells Me So: Why Defending Scripture Has Made Us Unable to Read It* (HarperOne, 2014)
+Enns writes for readers who were taught to treat the Bible as a rulebook and found it wouldn't hold that weight. Look for how he reads the Bible's own tensions and different voices as part of what it is, rather than as problems to explain away. He argues for one side of a real debate: for the other main view in its own words, this session's sources also list the Chicago Statement on Biblical Inerrancy (1978).
+:::
 
 **One next step**
 When you read this week, ask "what kind of writing is this?" before "what does it tell me

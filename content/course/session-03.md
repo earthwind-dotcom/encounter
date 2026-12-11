@@ -46,6 +46,13 @@ What he thought he was. Whether he expected the world to end soon. What actually
 at the trial. What to make of the miracle traditions. These are real arguments among
 serious people, not a believer-versus-skeptic split.
 
+:::check
+Jesus was crucified in Jerusalem under Pontius Pilate. | consensus | Tacitus, a hostile Roman senator, says so, and so does every early Christian source. Scholars across the whole range grant it.
+The longer passage about Jesus in Josephus reached us just as Josephus wrote it. | rejected | As we have it, it contains obvious Christian additions, and everyone in the field says so openly.
+Josephus wrote something about Jesus in both places where he names him. | strong majority | Most historians think so. A small minority think the longer passage was added whole.
+Jesus expected the world to end soon. | debated | It's on this session's "genuinely open" list: serious people argue both ways, and it isn't a believer-versus-skeptic split.
+:::
+
 **Try this**
 Five minutes of silence this week. Not praying at anything in particular. Sit, set a timer,
 and notice what your mind does with the quiet.
@@ -55,6 +62,14 @@ and notice what your mind does with the quiet.
 1. Does it change anything for you that a hostile Roman source mentions the execution?
 2. The list above is shorter than the Gospels. Is a short, secure list more useful to you than a long, contested one?
 3. Which item on the "genuinely open" list would you most want answered?
+
+:::reflect short-list
+The list of what historians grant is shorter than the Gospels. Is a short, secure list more useful to you than a long, contested one? Why?
+:::
+
+:::deeper Bart D. Ehrman, *Did Jesus Exist? The Historical Argument for Jesus of Nazareth* (HarperOne, 2012)
+Ehrman isn't a Christian, and he wrote this book against the claim that Jesus never existed. Look for how he weighs the outside sources you just met, Tacitus and Josephus, and which pieces of evidence he thinks settle the question. Then notice where he stops: what he says history can tell you about Jesus, and what it can't.
+:::
 
 **One next step**
 Two more five-minute sittings before the next session.

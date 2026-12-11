@@ -18,7 +18,7 @@ import { promoteLeadLabels, withToc } from '@/lib/toc';
 import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, Lock, LogIn, MessageCircle, NotebookPen, PencilLine, Sprout, Users, Waves } from 'lucide-react';
 import { marginGlosses, marginLabels, STEP_WORD } from '@/lib/annotate';
 import { LessonReader } from '@/components/lms/lesson-reader';
-import { behindId, readerEntries } from '@/lib/reader-entries';
+import { behindId, depthIds, readerEntries } from '@/lib/reader-entries';
 import { READER, readerLabels } from '@/lib/reader-copy';
 import { LessonMedia } from '@/components/lms/lesson-media';
 import { LessonComplete } from '@/components/lms/lesson-complete';
@@ -42,6 +42,9 @@ import { BAR, FIRST_IMPRESSION_KEY, firstImpression, IMPRESSION } from '@/lib/fi
 import { ReflectionField } from '@/components/reflection-field';
 import { isGatedView } from '@/lib/seo-server';
 import { ReviewLedger } from '@/components/review-ledger';
+import { partLookback, practisedSessions, reflectKey, type Lookback } from '@/lib/depth';
+import { DEPTH } from '@/lib/depth-copy';
+import { GoDeeper, LookingBack, SessionCheck, SessionReflect } from '@/components/session-depth';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
 const inline = new Marked();
@@ -142,6 +145,18 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const { html, toc } = withToc(body);
   // "Behind this" boxes and the six-act story sit between runs of the guide (see lib/lesson-blocks).
   const blocks = splitLessonBlocks(html);
+  // The solo learner's depth (F99-F101, F104): this session's saved reflections, the part's
+  // "Looking back", and whether this week's practice has been tried. Only ever the member's own.
+  const reflectKeys = blocks.flatMap((b) => (b.kind === 'reflect' ? [reflectKey(n, b.id)] : []));
+  const lookbackPart = blocks.some((b) => b.kind === 'lookback') ? s.unit : null;
+  const [reflections, practised, lookback] = await Promise.all([
+    user && !locked && reflectKeys.length
+      ? (await getDb()).query<{ item_key: string; body: string }>('SELECT item_key, body FROM notes WHERE user_id = $1 AND item_key = ANY($2)', [user.id, reflectKeys]).then((r) => new Map(r.map((x) => [x.item_key, x.body])))
+      : Promise.resolve(new Map<string, string>()),
+    user && !locked ? practisedSessions(user.id) : Promise.resolve(new Set<number>()),
+    user && !locked && lookbackPart ? partLookback(user.id, lookbackPart, lang) : Promise.resolve(null as Lookback | null),
+  ]);
+  const depthLabels = { check: pick(DEPTH.checkKicker, lang), reflect: pick(DEPTH.reflectKicker, lang), deeper: pick(DEPTH.deeperKicker, lang), lookback: pick(DEPTH.lookKicker, lang) };
   // The primary text, read in place. Refs come from the English frontmatter; labels name the book in the reader's language.
   const passages = parseRefs(getSession(n, 'en')?.passage ?? s.passage).map((r) => ({ label: refLabel(r, lang), verses: getPassage(r) })).filter((p) => p.verses.length);
   const label = (x: typeof s) => `${pick(SESSION, lang)} ${x.n}`;
@@ -219,7 +234,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
       ...(raises.length ? [{ id: 'questions', text: pick(READER.questions, lang), kind: 'questions' as const }] : []),
     ],
     end: { id: 'end', text: pick(done.has(key) ? READER.doneSession : READER.endSession, lang) },
+    depth: depthLabels,
   });
+  const ids = depthIds();
   const part = modules.find((m) => m.lessons.some((l) => l.id === key));
   let behind = 0;
 
@@ -240,6 +257,15 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
         allHref="/course"
         returnTo={`/course/${n}`}
         textLang={textLang}
+        states={
+          user
+            ? {
+                read: done.has(key),
+                practised: s.practice ? practised.has(n) : undefined,
+                labels: { read: pick(DEPTH.stateRead, lang), notRead: pick(DEPTH.stateNotRead, lang), practised: pick(DEPTH.statePractised, lang), notPractised: pick(DEPTH.stateNotPractised, lang) },
+              }
+            : undefined
+        }
       >
         <div className="space-y-6">
           {headBlock}
@@ -295,6 +321,14 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                   <div key={i} className={`prose lesson-prose${i ? ' prose-cont' : ''}`} lang={textLang} dangerouslySetInnerHTML={{ __html: marginGlosses(marginLabels(b.html)) }} />
                 ) : b.kind === 'behind' ? (
                   <BehindThis key={i} id={behindId(behind++)} title={b.title} refs={b.refs} html={b.html} lang={lang} textLang={textLang} translated={s.translated} />
+                ) : b.kind === 'check' ? (
+                  <SessionCheck key={i} id={ids(b)} claims={b.claims} lang={lang} textLang={textLang} />
+                ) : b.kind === 'reflect' ? (
+                  <SessionReflect key={i} id={ids(b)} itemKey={reflectKey(n, b.id)} prompt={b.prompt} hint={b.hint} userId={user?.id ?? null} initial={reflections.get(reflectKey(n, b.id)) ?? ''} lang={lang} textLang={textLang} returnTo={`/course/${n}`} />
+                ) : b.kind === 'deeper' ? (
+                  <GoDeeper key={i} id={ids(b)} cite={b.cite} html={b.html} lang={lang} textLang={textLang} />
+                ) : b.kind === 'lookback' ? (
+                  <LookingBack key={i} part={b.part} partTitle={pick(UNITS[s.unit], lang)} html={b.html} data={lookback} signedIn={!!user} lang={lang} textLang={textLang} />
                 ) : (
                   <StoryTimeline key={i} lang={textLang} />
                 ),

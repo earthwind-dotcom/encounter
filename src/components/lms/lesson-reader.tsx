@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Flag, HelpCircle, ListOrdered, LogIn, NotebookPen, PanelRightClose, PenLine, ScrollText, Sprout } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookMarked, BookOpen, Check, ChevronDown, Flag, Gauge, HelpCircle, ListOrdered, LogIn, NotebookPen, PanelRightClose, PenLine, ScrollText, Sprout, Undo2 } from 'lucide-react';
 import { saveNote, saveStep } from '@/app/actions';
 import type { Lang } from '@/lib/i18n';
 import type { AutosaveLabels } from '@/lib/autosave-copy';
@@ -11,6 +11,7 @@ import { AutosaveChip, AutosaveNotice } from '../autosave-status';
 import { useAutosave } from '../use-autosave';
 import { openSheet, Sheet } from '../app-shell';
 import { onStepRequest, publishStep } from './step-signal';
+import { onLessonState } from './lesson-state';
 import type { OutlineLesson, ReaderEntry } from './types';
 
 export type { ReaderEntry };
@@ -45,6 +46,15 @@ export interface ReaderLabels {
 }
 
 const KIND_ICON = { read: BookOpen, write: PenLine, practice: Sprout, questions: HelpCircle, end: Flag } as const;
+const SUB_ICON = { check: Gauge, reflect: NotebookPen, deeper: BookMarked, lookback: Undo2 } as const;
+
+/** Read vs practised (F104): the lesson marked done, and this week's practice tried at least once. */
+export interface LessonStates {
+  read: boolean;
+  /** Undefined when the lesson has no practice. */
+  practised?: boolean;
+  labels: { read: string; notRead: string; practised: string; notPractised: string };
+}
 const WIDE = '(min-width: 1280px)';
 const PANEL_KEY = 'enc-notes-panel';
 const noop = () => () => {};
@@ -105,6 +115,7 @@ export function LessonReader({
   allHref,
   returnTo,
   textLang,
+  states,
   children,
 }: {
   entries: ReaderEntry[];
@@ -124,6 +135,8 @@ export function LessonReader({
   returnTo: string;
   /** The language the guide's text (and so its step titles) is in, when it isn't the page's. */
   textLang?: Lang;
+  /** For a member: whether the reading is done and the practice tried, shown on the rail. */
+  states?: LessonStates;
   children: React.ReactNode;
 }) {
   const signedIn = userId !== null;
@@ -131,6 +144,11 @@ export function LessonReader({
   const [within, setWithin] = useState(0);
   const [activeSub, setActiveSub] = useState<string | null>(null);
   const wide = useMedia(WIDE);
+  // The end card and the practice card say when they change, so the rail keeps up without a reload.
+  const [live, setLive] = useState<{ read?: boolean; practised?: boolean }>({});
+  useEffect(() => onLessonState((c) => c.itemKey === itemKey && setLive((l) => ({ read: c.read ?? l.read, practised: c.practised ?? l.practised }))), [itemKey]);
+  const read = live.read ?? states?.read ?? false;
+  const practised = states?.practised === undefined ? undefined : (live.practised ?? states.practised);
   const jumping = useRef(false);
   const field = useRef<HTMLTextAreaElement | null>(null);
   const focusField = useRef(false);
@@ -338,23 +356,27 @@ export function LessonReader({
         const Icon = e.kind === 'step' ? null : KIND_ICON[e.kind];
         const stepNo = e.kind === 'step' ? entries.slice(0, i + 1).filter((x) => x.kind === 'step').length : 0;
         return (
-          <li key={e.id} data-state={state} data-kind={e.kind}>
+          <li key={e.id} data-state={state} data-kind={e.kind} data-practised={e.kind === 'practice' && practised ? '' : undefined}>
             <a href={`#${e.id}`} onClick={(ev) => jump(ev, e.id, sheet)} aria-current={state === 'here' ? 'step' : undefined} className="reader-step">
               <span aria-hidden="true" className="reader-dot">
-                {state === 'done' ? <Check size={12} strokeWidth={3} /> : Icon ? <Icon size={13} /> : <span className="mono">{stepNo}</span>}
+                {e.kind === 'practice' && practised ? <Sprout size={13} strokeWidth={2.5} /> : state === 'done' ? <Check size={12} strokeWidth={3} /> : Icon ? <Icon size={13} /> : <span className="mono">{stepNo}</span>}
               </span>
               <span className="min-w-0 flex-1">
                 <span lang={e.kind === 'step' && textLang !== lang ? textLang : undefined}>{e.text}</span>
-                <span className="sr-only"> ({state === 'done' ? (lessonDone ? labels.done : labels.passed) : state === 'here' ? labels.here : ''})</span>
+                <span className="sr-only"> ({state === 'done' ? (lessonDone ? labels.done : labels.passed) : state === 'here' ? labels.here : ''}{e.kind === 'practice' && states && practised !== undefined ? `, ${practised ? states.labels.practised : states.labels.notPractised}` : ''})</span>
               </span>
+              {e.kind === 'practice' && practised && <span aria-hidden="true" className="reader-practised">{states?.labels.practised}</span>}
             </a>
             {e.subs && e.subs.length > 0 && (
               <ul className="reader-subs m-0 list-none p-0">
                 {e.subs.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} onClick={(ev) => jump(ev, s.id, sheet)} aria-current={activeSub === s.id ? 'location' : undefined} className="reader-sub">
-                      <ScrollText size={13} aria-hidden="true" className="shrink-0" />
-                      <span className="min-w-0 flex-1" lang={textLang !== lang ? textLang : undefined}>{s.text}</span>
+                    <a href={`#${s.id}`} onClick={(ev) => jump(ev, s.id, sheet)} aria-current={activeSub === s.id ? 'location' : undefined} className="reader-sub" data-sub={s.kind ?? 'behind'}>
+                      {(() => {
+                        const SubIcon = s.kind ? SUB_ICON[s.kind] : ScrollText;
+                        return <SubIcon size={13} aria-hidden="true" className="shrink-0" />;
+                      })()}
+                      <span className="min-w-0 flex-1" lang={!s.kind && textLang !== lang ? textLang : undefined}>{s.text}</span>
                     </a>
                   </li>
                 ))}
@@ -364,6 +386,21 @@ export function LessonReader({
         );
       })}
     </ol>
+  );
+
+  const stateChips = states && (
+    <ul className="reader-states sans" data-reader-states="">
+      <li data-on={read ? '' : undefined}>
+        <span aria-hidden="true" className="reader-state-dot">{read ? <Check size={10} strokeWidth={3.5} /> : <BookOpen size={10} />}</span>
+        {read ? states.labels.read : states.labels.notRead}
+      </li>
+      {practised !== undefined && (
+        <li data-on={practised ? '' : undefined} data-kind="practice">
+          <span aria-hidden="true" className="reader-state-dot">{practised ? <Check size={10} strokeWidth={3.5} /> : <Sprout size={10} />}</span>
+          {practised ? states.labels.practised : states.labels.notPractised}
+        </li>
+      )}
+    </ul>
   );
 
   const meter = (
@@ -474,6 +511,7 @@ export function LessonReader({
               <span className="mono">{place}</span>
             </p>
             {meter}
+            {stateChips}
           </div>
           {list()}
           <div className="mt-3 space-y-2 border-t border-[var(--rule)] pt-3">
@@ -518,6 +556,7 @@ export function LessonReader({
             <p className="kicker kicker-accent">{head}</p>
             <p className="sans mt-1 flex items-center justify-between text-micro text-[var(--ink-soft)]"><span>{current?.text}</span><span className="mono shrink-0 pl-3">{place}</span></p>
             {meter}
+            {stateChips}
           </div>
           {list(true)}
           <div className="mt-3 space-y-2 border-t border-[var(--rule)] pt-3">

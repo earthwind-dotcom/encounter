@@ -3,6 +3,7 @@
 import { useMemo, useState, useSyncExternalStore, useTransition } from 'react';
 import { Check, Flame } from 'lucide-react';
 import { logPractice } from '@/app/actions';
+import { publishLessonState } from './lesson-state';
 
 /** Today's date on the reader's own calendar, as YYYY-MM-DD. */
 const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -37,6 +38,7 @@ export function PracticeCheckin({ itemKey, days, labels }: { itemKey: string; da
   const toggle = () =>
     start(async () => {
       const result = await logPractice(itemKey, today, !on);
+      if (result) publishLessonState({ itemKey, practised: true });
       setSet((s) => {
         const n = new Set(s);
         if (result) n.add(today);
