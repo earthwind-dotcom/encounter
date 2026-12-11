@@ -860,19 +860,20 @@ html[data-typing] .tabbar { transform: translateY(calc(100% + 16px)); opacity: 0
 /* The outline box: Indent / Outdent buttons where there's no Tab key, the Tab hint where there is. */
 .outline-tools { display: none; }
 @media (pointer: coarse) { .outline-tools { display: flex; } .outline-keys { display: none; } }
-/* Floating menus (settings, avatar, Learn). The header's own blur stops a nested popover from
-   blurring what's behind it, so they are near-opaque paper (big type behind never reads through),
-   and a soft shadow lifts them off the page. Solid paper without backdrop-filter or with reduced
-   transparency. */
+/* Floating menus (settings, avatar, Learn). Nested inside the header's frosted bar, a popover can't
+   blur what's behind it, and Chrome then lets the page show through far more than its alpha says
+   (97% paper still let the page title read through). So they are solid paper, with no backdrop
+   filter of their own, and a soft shadow lifts them off the page, in light and dark. */
 .settings-pop {
-  background: color-mix(in srgb, var(--paper) 97%, transparent) !important;
+  background: var(--paper) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   box-shadow: var(--shadow-glass), 0 24px 60px -22px rgb(40 20 8 / .38) !important;
 }
 :root[data-theme="dark"] .settings-pop { box-shadow: var(--shadow-glass), 0 26px 64px -20px rgb(0 0 0 / .7) !important; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .settings-pop { box-shadow: var(--shadow-glass), 0 26px 64px -20px rgb(0 0 0 / .7) !important; } }
 .learn-pop { transform-origin: top left !important; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .settings-pop, .sheet { background: var(--paper) !important; } }
-@media (prefers-reduced-transparency: reduce) { .settings-pop, .sheet { background: var(--paper) !important; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sheet { background: var(--paper) !important; } }
+@media (prefers-reduced-transparency: reduce) { .sheet { background: var(--paper) !important; } }
 
 /* ============================================================
    THE ANNOTATED EDITION
