@@ -37,6 +37,7 @@ export const FINISH = {
     es: 'Cada una es una respuesta real. Elige la que sea verdad hoy. No se guarda nada al elegir, no se le avisa a nadie, y puedes volver a las otras cuando quieras.',
     pt: 'Cada uma é uma resposta real. Escolha a que for verdade hoje. Nada é salvo quando você escolhe, ninguém fica sabendo, e você pode voltar às outras quando quiser.',
   },
+  alreadyYes: { en: 'Already said yes, today or long ago? What comes next, at your pace:', es: '¿Ya dijiste que sí, hoy o hace tiempo? Lo que sigue, a tu ritmo:', pt: 'Já disse sim, hoje ou há muito tempo? O que vem depois, no seu ritmo:' },
   keepGoing: { en: 'Or keep going', es: 'O sigue adelante', pt: 'Ou continue' },
   home: { en: 'Back to your home', es: 'Volver a tu inicio', pt: 'Voltar ao seu início' },
   notFinished: { en: 'A few are still open:', es: 'Aún quedan algunas abiertas:', pt: 'Algumas ainda estão abertas:' },

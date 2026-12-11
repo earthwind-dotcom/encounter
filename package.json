@@ -25,7 +25,8 @@
     "e2e:indexes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-indexes.mts",
     "e2e:you": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/e2e-you.mts",
     "check:shell": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-shell.mts",
-    "check:join": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-join.mts"
+    "check:join": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-join.mts",
+    "check:follow": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-follow.mts"
   },
   "engines": {
     "node": "22.x"

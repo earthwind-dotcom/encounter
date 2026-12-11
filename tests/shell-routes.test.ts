@@ -9,7 +9,7 @@ describe('app shell routes', () => {
   });
 
   it('lights Learn for the courses and practices, Bible for the reader and word families', () => {
-    for (const p of ['/course', '/course/4', '/study', '/study/7', '/practices', '/practices/lament', '/course/complete', '/study/complete']) expect(isLearnRoute(p)).toBe(true);
+    for (const p of ['/course', '/course/4', '/study', '/study/7', '/practices', '/practices/lament', '/course/complete', '/study/complete', '/follow', '/follow/rhythm', '/follow/threshold']) expect(isLearnRoute(p)).toBe(true);
     for (const p of ['/study/words', '/study/notebook', '/study/families', '/questions', '/library', '/']) expect(isLearnRoute(p)).toBe(false);
     for (const p of ['/study/words', '/study/families', '/study/families/righteous']) expect(isBibleRoute(p)).toBe(true);
     for (const p of ['/study', '/study/8', '/study/wordsmith', '/questions']) expect(isBibleRoute(p)).toBe(false);

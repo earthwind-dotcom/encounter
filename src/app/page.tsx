@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Compass, HelpCircle, Library, MessageCircle, Sparkles } from 'lucide-react';
 import { getLang } from '@/lib/lang';
 import { getLibrary, getQuestions, getSessions, LIBRARY_SECTIONS, withBadges, type LibraryKey } from '@/lib/content';
+import { OFFER_HREF } from '@/lib/routes';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
 import { ConfidenceLegend, IconTile, SectionHead } from '@/components/ui';
@@ -257,7 +258,7 @@ export default async function Home() {
             <p className="kicker kicker-accent relative">{c('inviteTitle')}</p>
             <p id="home-invite" className="relative mx-auto mt-5 max-w-[46ch] text-title leading-relaxed text-balance">{c('inviteBody')}</p>
             <div className="relative mt-9 flex flex-wrap justify-center gap-3">
-              <Link href="/course/pathway/offer" className="btn">{c('inviteCta')}</Link>
+              <Link href={OFFER_HREF} className="btn">{c('inviteCta')}</Link>
               <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} aria-hidden="true" /> {c('talkCta')}</Link>
             </div>
           </div>

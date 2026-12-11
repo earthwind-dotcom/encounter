@@ -15,7 +15,7 @@ import { courseModules, sessionKey } from '@/lib/course-outline';
 import { numberWord, passageNote, pick, sessionTime, t } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
 import { promoteLeadLabels, withToc } from '@/lib/toc';
-import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, Lock, LogIn, MessageCircle, NotebookPen, PencilLine, Sprout, Users } from 'lucide-react';
+import { BookOpen, ChevronDown, Clock, DoorOpen, HelpCircle, Languages, Lock, LogIn, MessageCircle, NotebookPen, PencilLine, Sprout, Users, Waves } from 'lucide-react';
 import { marginGlosses, marginLabels, STEP_WORD } from '@/lib/annotate';
 import { LessonReader } from '@/components/lms/lesson-reader';
 import { behindId, readerEntries } from '@/lib/reader-entries';
@@ -34,6 +34,8 @@ import { hasStage } from '@/lib/learner';
 import { StageAsk } from '@/components/stage-ask';
 import { Marked } from 'marked';
 import { seo } from '@/lib/seo';
+import { OFFER_HREF } from '@/lib/routes';
+import { FOLLOW, FOLLOW_HREF, RHYTHM_HREF, STAGE_NAMES } from '@/lib/follow-copy';
 import { getDb } from '@/lib/db';
 import { autosaveLabels } from '@/lib/autosave-copy';
 import { BAR, FIRST_IMPRESSION_KEY, firstImpression, IMPRESSION } from '@/lib/finish';
@@ -386,7 +388,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 )}
               </p>
               <div className="relative mt-6 flex flex-wrap gap-3">
-                <Link href="/course/pathway/offer" className="btn">{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link>
+                <Link href={OFFER_HREF} className="btn">{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link>
                 <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} /> {t('navTalk', lang)}</Link>
               </div>
             </section>
@@ -396,10 +398,11 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             <section className="paper rise relative overflow-hidden rounded-surface p-6 sm:p-9" aria-labelledby="whats-next">
               <p className="kicker kicker-accent">{pick({ en: 'What’s next', es: 'Lo que sigue', pt: 'O que vem agora' }, lang)}</p>
               <h2 id="whats-next" className="mt-2 max-w-[30ch] text-heading font-medium leading-tight">
-                {pick({ en: 'That’s the last session. Here are three ways to keep going.', es: 'Esa es la última sesión. Aquí hay tres maneras de seguir.', pt: 'Essa é a última sessão. Aqui estão três jeitos de continuar.' }, lang)}
+                {pick({ en: 'That’s the last session. Here are a few ways to keep going.', es: 'Esa es la última sesión. Aquí hay algunas maneras de seguir.', pt: 'Essa é a última sessão. Aqui estão alguns jeitos de continuar.' }, lang)}
               </h2>
-              <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-3">
+              <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-2">
                 {[
+                  { href: RHYTHM_HREF, icon: <Waves size={18} />, title: pick(STAGE_NAMES.rhythm, lang), body: pick(FOLLOW.rhythmBody, lang) },
                   { href: '/study', icon: <NotebookPen size={18} />, title: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang), body: withCounts(pick({ en: '{Lessons} lessons on reading any passage for yourself, with a notebook that keeps your work.', es: '{Lessons} lecciones para leer cualquier pasaje por tu cuenta, con un cuaderno que guarda tu trabajo.', pt: '{Lessons} lições para ler qualquer passagem por conta própria, com um caderno que guarda seu trabalho.' }, lang), lang) },
                   { href: ASK_ABOUT_GROUP, icon: <Users size={18} />, title: pick({ en: 'Do it with a group', es: 'Hazlo con un grupo', pt: 'Faça com um grupo' }, lang), body: pick({ en: 'Some churches run this course as a weekly group, often over a meal. Ask us whether there is one near you.', es: 'Algunas iglesias hacen este curso como un grupo semanal, muchas veces alrededor de una comida. Pregúntanos si hay uno cerca de ti.', pt: 'Algumas igrejas fazem este curso como um grupo semanal, muitas vezes ao redor de uma refeição. Pergunte-nos se há um perto de você.' }, lang) },
                   { href: '/talk', icon: <MessageCircle size={18} />, title: t('navTalk', lang), body: pick({ en: 'Questions, doubts, or a decision you want to say out loud. A real person reads every message.', es: 'Preguntas, dudas o una decisión que quieres decir en voz alta. Una persona real lee cada mensaje.', pt: 'Perguntas, dúvidas ou uma decisão que você quer dizer em voz alta. Uma pessoa real lê cada mensagem.' }, lang) },
@@ -415,7 +418,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               </ul>
               <p className="sans mt-5 text-ui text-[var(--ink-soft)]">
                 {pick({ en: 'Wondering what following Jesus would actually mean?', es: '¿Te preguntas qué significaría de verdad seguir a Jesús?', pt: 'Quer saber o que seguir Jesus significaria de verdade?' }, lang)}{' '}
-                <Link href="/course/pathway/offer">{pick({ en: 'Read it in plain words', es: 'Léelo en palabras sencillas', pt: 'Leia em palavras simples' }, lang)}</Link>.
+                <Link href={OFFER_HREF}>{pick({ en: 'Read it in plain words', es: 'Léelo en palabras sencillas', pt: 'Leia em palavras simples' }, lang)}</Link>.{' '}
+                {pick({ en: 'Already said yes?', es: '¿Ya dijiste que sí?', pt: 'Já disse sim?' }, lang)}{' '}
+                <Link href={FOLLOW_HREF} data-follow-link>{pick(FOLLOW.name, lang)}</Link>.
               </p>
             </section>
           )}

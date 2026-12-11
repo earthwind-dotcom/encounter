@@ -4,12 +4,15 @@ import { getLessons } from './study';
 import { getPractices } from './practices';
 import { pick, t, type Lang } from './i18n';
 import { COURSE_CHANGED_KEY, FIRST_IMPRESSION_KEY, STUDY_CHANGED_KEY } from './finish';
+import { RHYTHM, RHYTHM_HREF, SERVE_KEY, STAGE_NAMES, THRESHOLD_HREF, THRESHOLD_KEY } from './follow-copy';
 
 const LESSON = { en: 'Lesson', es: 'Lección', pt: 'Lição' };
 
 const FIXED_NOTES: Record<string, { title: Record<Lang, string>; href: string }> = {
   [FIRST_IMPRESSION_KEY]: { title: { en: 'Your first impression of Mark 1', es: 'Tu primera impresión de Marcos 1', pt: 'Sua primeira impressão de Marcos 1' }, href: '/course/1#first-impression' },
   [COURSE_CHANGED_KEY]: { title: { en: 'Has anything changed? (the course)', es: '¿Ha cambiado algo? (el curso)', pt: 'Algo mudou? (o curso)' }, href: '/course/complete' },
+  [THRESHOLD_KEY]: { title: STAGE_NAMES.threshold, href: `${THRESHOLD_HREF}#notebook` },
+  [SERVE_KEY]: { title: { en: `${RHYTHM.serveTitle.en} (${STAGE_NAMES.rhythm.en})`, es: `${RHYTHM.serveTitle.es} (${STAGE_NAMES.rhythm.es})`, pt: `${RHYTHM.serveTitle.pt} (${STAGE_NAMES.rhythm.pt})` }, href: `${RHYTHM_HREF}#serve` },
   [STUDY_CHANGED_KEY]: { title: { en: 'Has anything changed? (Reading the Bible Well)', es: '¿Ha cambiado algo? (Leer bien la Biblia)', pt: 'Algo mudou? (Ler bem a Bíblia)' }, href: '/study/complete' },
 };
 

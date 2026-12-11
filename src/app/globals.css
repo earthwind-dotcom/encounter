@@ -1282,6 +1282,32 @@ html:has(.annotated) .dawn i { opacity: .38; }
 .finish-door:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .finish-seal { animation: none; } }
 
+/* ---------- after the yes (/follow, /follow/rhythm, /follow/threshold) ---------- */
+.follow-step { padding: 1.4rem 0 1.5rem; min-width: 0; }
+.follow-step + .follow-step { border-top: 1px solid var(--rule); }
+@media (min-width: 768px) {
+  .follow-step { padding: 1.6rem 1.75rem 1.7rem; }
+  .follow-step:first-child { padding-left: 0; }
+  .follow-step:last-child { padding-right: 0; }
+  .follow-step + .follow-step { border-top: 0; border-left: 1px solid var(--rule); }
+}
+.follow-step-icon {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: .9rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+.follow-door { transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease); }
+.follow-door:focus-visible, .follow-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.follow-chip {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .35rem .9rem; border-radius: 999px;
+  background: var(--glass-inner-2); box-shadow: 0 0 0 1px var(--rule) inset; color: var(--ink-soft); text-decoration: none;
+  transition: color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.follow-chip:hover { color: var(--ink); box-shadow: 0 0 0 1px var(--rule-strong) inset; }
+.follow-movement { padding-top: 2.25rem; }
+.follow-movement + .follow-movement { margin-top: 2.75rem; border-top: 1px solid var(--rule-strong); }
+@media (min-width: 640px) { .follow-movement + .follow-movement { margin-top: 3.5rem; } }
+.follow-movement:first-child { padding-top: 0; }
+
 /* The offer page's three answers. */
 .answer-section { scroll-margin-top: 6.5rem; }
 .answer-section:target { box-shadow: 0 0 0 2px var(--accent), var(--shadow-lift); }

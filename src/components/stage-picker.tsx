@@ -7,6 +7,8 @@ import { clearStageAction, setStage } from '@/app/actions';
 import { pick, type Lang } from '@/lib/i18n';
 import type { JourneyStage } from '@/lib/journey';
 import { CHECK_IN_HREF, FIRST_PRACTICES, STAGE_COPY, STAGE_OPTIONS } from '@/lib/stage-copy';
+import { OFFER_HREF } from '@/lib/routes';
+import { FOLLOW_HREF } from '@/lib/follow-copy';
 
 /**
  * The course's standing question, answered privately. Every answer is a fine answer, including no.
@@ -122,12 +124,20 @@ function StagePanel({ stage, lang, onClose }: { stage: JourneyStage | 'cleared';
     );
   }
 
-  // ready / following: a welcome, then what happens next, if they want it.
+  // ready / following: a welcome, then what happens next, if they want it. Someone ready reads the
+  // offer first; someone already following goes straight to After the yes (/follow). Both can reach both.
+  const offerLink = <Link href={OFFER_HREF} className="font-medium leading-snug">{c('stepRead')} <ArrowRight size={13} className="inline -translate-y-px" aria-hidden="true" /></Link>;
+  const followLink = <Link href={FOLLOW_HREF} className="font-medium leading-snug" data-follow-link>{c('stepNext')} <ArrowRight size={13} className="inline -translate-y-px" aria-hidden="true" /></Link>;
   const steps: { icon: React.ReactNode; title: string; body: React.ReactNode }[] = [
     {
       icon: <BookOpen size={16} aria-hidden="true" />,
-      title: c('stepRead'),
-      body: <Link href="/course/pathway/offer" className="font-medium leading-snug">{c('stepRead')} <ArrowRight size={13} className="inline -translate-y-px" aria-hidden="true" /></Link>,
+      title: c(stage === 'ready' ? 'stepRead' : 'stepNext'),
+      body: (
+        <>
+          {stage === 'ready' ? offerLink : followLink}
+          <span className="sans mt-1 block text-small">{stage === 'ready' ? followLink : offerLink}</span>
+        </>
+      ),
     },
     {
       icon: <Footprints size={16} aria-hidden="true" />,

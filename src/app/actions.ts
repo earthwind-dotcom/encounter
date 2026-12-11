@@ -187,7 +187,7 @@ export async function deleteAccount(form: FormData) {
 
 // ---------- progress, notes, stage ----------
 
-const ITEM_KEY = /^(course|study|question|library|practice):[a-z0-9/-]{1,80}$/;
+const ITEM_KEY = /^(course|study|question|library|practice|follow):[a-z0-9/-]{1,80}$/;
 
 export async function toggleProgress(itemKey: string, done: boolean): Promise<boolean> {
   const user = await getCurrentUser();

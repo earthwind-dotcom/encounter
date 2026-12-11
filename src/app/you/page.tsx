@@ -22,6 +22,7 @@ import { requireUser } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { canFacilitate } from '@/lib/auth';
 import { getLang } from '@/lib/lang';
+import { OFFER_HREF } from '@/lib/routes';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { getQuestions, getSessions, UNITS } from '@/lib/content';
 import { getLessons, STUDY_PARTS, type StudyPart } from '@/lib/study';
@@ -449,7 +450,7 @@ export default async function YouPage() {
             </summary>
             <div className="px-5 pb-6 sm:px-6">
               <p className="sans max-w-[62ch] text-small leading-relaxed text-[var(--ink-soft)]">
-                {c('stageBody')} <Link href="/course/pathway/offer">{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link> · <Link href="/talk">{t('navTalk', lang)}</Link>
+                {c('stageBody')} <Link href={OFFER_HREF}>{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link> · <Link href="/talk">{t('navTalk', lang)}</Link>
               </p>
               <StagePicker initial={stageRows[0]?.stage ?? null} lang={lang} />
             </div>

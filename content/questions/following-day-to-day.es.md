@@ -22,6 +22,7 @@ reading:
 related:
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }
   - { href: "/course/13", label: "Sesión 13: La iglesia, ¿para qué, con este historial?" }
+  - { href: "/follow/rhythm", label: "Etapa 2: Ritmo, una manera de seguir por tu cuenta" }
   - { href: "/facilitate/pathway/stage2", label: "Ritmo: cómo sigue un grupo después del curso" }
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
 sessions: [12, 13]
