@@ -6,6 +6,7 @@ import { pick, t } from '@/lib/i18n';
 import { LegacyArticle } from '@/components/legacy-article';
 import { movedTo, PUBLIC_PATHWAY_SLUG } from '@/lib/routes';
 import { seo } from '@/lib/seo';
+import { OfferAnswers } from '@/components/offer-answers';
 import { isGatedView } from '@/lib/seo-server';
 
 /**
@@ -51,6 +52,8 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
       parent={{ href: '/course', label: t('navCourse', lang) }}
       lang={lang}
       track={false}
-    />
+    >
+      <OfferAnswers lang={lang} />
+    </LegacyArticle>
   );
 }

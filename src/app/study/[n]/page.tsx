@@ -27,6 +27,7 @@ import { STUDY_COPY as C } from '../copy';
 import { localizeRef } from '@/lib/bible';
 import { readerLabels, readerPassage } from '../word-reader-data';
 import { seo } from '@/lib/seo';
+import { BAR } from '@/lib/finish';
 import { isGatedView } from '@/lib/seo-server';
 
 export function generateStaticParams() {
@@ -214,10 +215,10 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             prev={prev && { href: `/study/${prev.n}`, title: prev.title, label: label(prev) }}
             next={next && { href: `/study/${next.n}`, title: next.title, label: label(next) }}
             lessonLabel={label(l)}
-            finishHref="/study/notebook"
+            finishHref="/study/complete"
             returnTo={`/study/${n}`}
             labels={{
-              complete: pick(C.markComplete, lang),
+              complete: pick(next ? C.markComplete : C.completeLast, lang),
               completeContinue: pick(C.completeContinue, lang),
               completed: pick(C.completed, lang),
               undo: pick(C.completed, lang),
@@ -230,6 +231,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
               saveError: pick(C.progressError, lang),
               retry: pick(C.retry, lang),
               finishLabel: pick(C.finishLabel, lang),
+              nextStep: pick(BAR.nextStep, lang),
+              finish: pick(BAR.finish, lang),
             }}
           />
 

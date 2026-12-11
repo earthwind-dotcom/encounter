@@ -8,7 +8,7 @@ import { isCurrentPath } from './nav-path';
 /** The lesson pages, which carry their own phone bar (previous, done, next) instead of the tabs. */
 export const isReaderRoute = (path: string) => /^\/(course|study)\/\d+\/?$/.test(path);
 /** Learn: the two courses and the practices (word study and the notebook live elsewhere). */
-export const isLearnRoute = (path: string) => /^\/(course|practices)(\/|$)/.test(path) || /^\/study(\/\d+)?\/?$/.test(path);
+export const isLearnRoute = (path: string) => /^\/(course|practices)(\/|$)/.test(path) || /^\/study(\/(\d+|complete))?\/?$/.test(path);
 /** Bible: the passage reader / word study and the word families. */
 export const isBibleRoute = (path: string) => /^\/study\/(words|families)(\/|$)/.test(path);
 const YOU_ROUTES = ['/account', '/study/notebook', '/facilitate', '/signin', '/signup', '/talk', '/forgot'];
