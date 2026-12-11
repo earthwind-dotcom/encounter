@@ -9,6 +9,7 @@ import { followNote, type FollowPiece } from '@/lib/follow';
 import { PIECE } from '@/lib/follow-copy';
 import { ReadingProgress } from '@/components/reading';
 import { FollowNotebook, FollowSpread, FollowTalk } from './follow-parts';
+import { StaleNote } from '@/components/stale-note';
 
 const inline = new Marked();
 
@@ -56,6 +57,7 @@ export async function FollowPieceView({
         position={position}
       >
         {!piece.translated && lang !== 'en' && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+        {piece.stale && <StaleNote lang={lang} className="article mt-4" />}
       </FollowSpread>
 
       <div className="annotated mt-12 sm:mt-16">

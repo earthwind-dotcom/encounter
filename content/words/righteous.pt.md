@@ -34,6 +34,7 @@ sources:
   - ref: dunn-1998-paul
   - "Dados das palavras: alinhamento da Berean Standard Bible e léxicos do STEPBible (CC BY 4.0), como no estudo de palavras deste site."
 
+source_hash: 74c63019d4ea
 ---
 
 ## A família

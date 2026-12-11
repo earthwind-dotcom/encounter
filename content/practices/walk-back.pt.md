@@ -15,6 +15,7 @@ sources:
 related:
   - { href: "/practices/sabbath-hour", label: "Prática: Uma hora em que você não produz nada" }
   - { href: "/course/12", label: "Sessão 12: Oração, silêncio e a Bíblia" }
+source_hash: 0a6d96ffe566
 ---
 
 ## What it is

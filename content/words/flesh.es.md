@@ -27,6 +27,7 @@ sources:
     note: "sobre Gálatas 5."
   - "Datos de palabras: alineación de la Berean Standard Bible y léxicos de STEPBible (CC BY 4.0), como en el estudio de palabras de este sitio."
 
+source_hash: eabdab02a111
 ---
 
 ## La familia

@@ -19,6 +19,7 @@ notebook:
     label: "El versículo clave, y por qué"
     hint: "La frase sobre la que gira todo el pasaje. Puede ser parte de un versículo o abarcar dos."
     kind: long
+source_hash: 74061e24d11d
 ---
 
 ## La idea

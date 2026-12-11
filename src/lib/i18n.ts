@@ -73,6 +73,13 @@ const dict = {
     es: 'Esta pieza aún no está traducida. El texto que sigue está en inglés.',
     pt: 'Esta peça ainda não foi traduzida. O texto a seguir está em inglês.',
   },
+  // A translation whose English changed after it was stamped (F240, src/lib/source-hash.ts).
+  staleTranslation: {
+    en: 'The English was updated after this translation.',
+    es: 'El texto en inglés se actualizó después de esta traducción, así que puede ir un poco atrás.',
+    pt: 'O texto em inglês foi atualizado depois desta tradução, então ela pode estar um pouco atrasada.',
+  },
+  readEnglish: { en: 'Read the English', es: 'Leer la versión en inglés', pt: 'Ler a versão em inglês' },
   // A badge on an item whose text is still English only.
   inEnglish: { en: '', es: 'En inglés', pt: 'Em inglês' },
   partial: { en: 'partial', es: 'parcial', pt: 'parcial' },

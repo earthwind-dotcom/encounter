@@ -22,6 +22,7 @@ import { PracticeCheckin } from '@/components/lms/practice';
 import { P } from '../copy';
 import { seo } from '@/lib/seo';
 import { ReviewLedger } from '@/components/review-ledger';
+import { StaleNote } from '@/components/stale-note';
 
 const inline = new Marked();
 
@@ -64,6 +65,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
         {!p.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+        {p.stale && <StaleNote lang={lang} />}
       </PageHeader>
 
       <div className="annotated mt-10">

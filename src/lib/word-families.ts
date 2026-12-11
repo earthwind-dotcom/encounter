@@ -32,12 +32,14 @@ export interface WordFamily {
   body: string;
   lang: Lang;
   translated: boolean;
+  /** True when this is a translation and its English changed after it was stamped (F240). */
+  stale: boolean;
   /** The review ledger (src/lib/reviews.ts). */
   reviews: Review[];
 }
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): WordFamily {
-  const { data, content } = readContentFile(file, WordFamilyMeta);
+  const { data, content, stale } = readContentFile(file, WordFamilyMeta);
   return {
     slug,
     order: Number(data.order ?? 99),
@@ -49,6 +51,7 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Word
     body: content.trim(),
     lang,
     translated,
+    stale,
     reviews: parseReviews(data.reviews),
   };
 }

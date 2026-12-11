@@ -28,6 +28,7 @@ related:
   - { href: "/questions/contradictions", label: "¿No está la Biblia llena de contradicciones?" }
   - { href: "/library/reflections/frame", label: "Reflexión: Dios te habla dentro de tu marco" }
 sessions: [2]
+source_hash: 11777b073b02
 ---
 
 Quizá te atrae Jesús pero te atoras con la Biblia. La serpiente que habla. El diluvio. Las

@@ -33,6 +33,7 @@ related:
   - { href: "/library/reflections/dead-rise", label: "Reflexión: Los muertos resucitan primero" }
   - { href: "/questions/did-jesus-exist", label: "¿De verdad existió Jesús?" }
 sessions: [9]
+source_hash: fbe2e33aefed
 ---
 
 Esta es la que más importa. Pablo, uno de los primeros escritores cristianos, lo dijo sin

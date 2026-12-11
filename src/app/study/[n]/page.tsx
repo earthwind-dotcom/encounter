@@ -31,6 +31,7 @@ import { BAR } from '@/lib/finish';
 import { isGatedView } from '@/lib/seo-server';
 import { ReviewLedger } from '@/components/review-ledger';
 import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
+import { StaleNote } from '@/components/stale-note';
 
 export function generateStaticParams() {
   return getLessons().map((l) => ({ n: String(l.n) }));
@@ -115,6 +116,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
         </div>
       </div>
       {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+      {l.stale && <StaleNote lang={lang} className="article mt-4" />}
     </header>
   );
   const askBlock = (

@@ -5,6 +5,7 @@ ref: "estado honesto"
 eyebrow: "Acerca de 03 · Estado honesto"
 lede: "Parece justo decir qué partes son reales."
 revised: "10 de diciembre de 2026"
+source_hash: f92aa88f18c5
 ---
 
 ## Terminado

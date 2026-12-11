@@ -46,6 +46,7 @@ import { ReviewLedger } from '@/components/review-ledger';
 import { partLookback, practisedSessions, reflectKey, type Lookback } from '@/lib/depth';
 import { DEPTH } from '@/lib/depth-copy';
 import { GoDeeper, LookingBack, SessionCheck, SessionReflect } from '@/components/session-depth';
+import { StaleNote } from '@/components/stale-note';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
 const inline = new Marked();
@@ -193,6 +194,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
         </div>
       </div>
       {!s.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+      {s.stale && <StaleNote lang={lang} className="article mt-4" />}
     </header>
   );
   const askBlock = (

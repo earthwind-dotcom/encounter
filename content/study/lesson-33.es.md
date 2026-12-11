@@ -24,6 +24,7 @@ notebook:
     label: "Cómo encaja en el resto de la Biblia"
     hint: "Opcional. ¿Cita o hace eco del Antiguo Testamento? ¿El autor dice lo mismo en otra parte?"
     kind: long
+source_hash: d25203698ad0
 ---
 
 ## La idea

@@ -109,6 +109,8 @@ export interface Lesson {
   body: string;
   minutes: number;
   translated: boolean;
+  /** True when this is a translation and its English changed after it was stamped (F240). */
+  stale: boolean;
   /** The review ledger (src/lib/reviews.ts); empty until a person has checked the lesson. */
   reviews: Review[];
 }
@@ -117,7 +119,7 @@ export const lessonKey = (n: number) => `study:${n}`;
 export const EXAMPLE_PASSAGE = 'Mark 2:1–12';
 
 function readLesson(file: string, translated: boolean): Lesson {
-  const { data, content } = readContentFile(file, LessonMeta);
+  const { data, content, stale } = readContentFile(file, LessonMeta);
   return {
     n: data.n,
     pos: 0,
@@ -132,6 +134,7 @@ function readLesson(file: string, translated: boolean): Lesson {
     body: content.trim(),
     minutes: readingMinutes(content),
     translated,
+    stale,
     reviews: parseReviews(data.reviews),
   };
 }

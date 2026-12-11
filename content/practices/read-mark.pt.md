@@ -15,6 +15,7 @@ sources:
 related:
   - { href: "/study/2", label: "Ler bem a Bíblia: Leia o livro inteiro primeiro" }
   - { href: "/questions/gospels-written-later", label: "Os Evangelhos não foram escritos décadas depois?" }
+source_hash: d1804d9c8a44
 ---
 
 ## What it is

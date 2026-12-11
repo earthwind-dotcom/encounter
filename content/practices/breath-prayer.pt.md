@@ -13,6 +13,7 @@ sources:
 related:
   - { href: "/practices/silence-after-reading", label: "Prática: Três minutos depois de ler" }
   - { href: "/course/12", label: "Sessão 12: Oração, silêncio e a Bíblia" }
+source_hash: cbabd43c5af2
 ---
 
 ## What it is

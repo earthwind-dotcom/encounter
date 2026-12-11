@@ -29,6 +29,7 @@ related:
   - { href: "/facilitate/pathway/stage2", label: "Ritmo: cómo sigue un grupo después del curso" }
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
 sessions: [12, 13]
+source_hash: a0ed5dc21198
 ---
 
 Quizá te interesa, pero no te lo imaginas. ¿Tienes que empezar a ir a la iglesia tres veces por

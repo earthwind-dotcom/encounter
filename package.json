@@ -16,6 +16,7 @@
     "bible:fetch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-bible-sources.mts",
     "bible:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-word-study.mts",
     "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mts",
+    "i18n:stamp": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n-stamp.mts",
     "check:layout": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-layout.mts",
     "check:autosave": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-autosave.mts",
     "check:stage": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-stage-panel.mts",

@@ -58,6 +58,9 @@ export const Media = z
 export const ReviewEntry = z.strictObject({ who: text, role: text, date: isoDate, scope: text });
 const Reviews = z.array(ReviewEntry).optional();
 
+/** On a translation only: the hash of the English it was translated from (F240, src/lib/source-hash.ts). */
+export const SourceHash = z.string().regex(/^[0-9a-f]{12}$/, 'must be the 12-character hash npm run i18n:stamp writes').optional();
+
 /** A reading-list item: a bibliography key with an optional note, or a plain credit line. */
 export const CiteItem = z.union([text, z.strictObject({ ref: text, note: z.string().optional() })]);
 
@@ -79,10 +82,11 @@ export const SessionMeta = z.looseObject({
   source: z.string().optional(),
   locked: z.boolean().optional(),
   reviews: Reviews,
+  source_hash: SourceHash,
 });
 
 /** Facilitator documents beside the sessions (gospel-plainly, group-kit). */
-export const CourseDocMeta = z.looseObject({ title: text, audience: z.string().optional(), locked: z.boolean().optional() });
+export const CourseDocMeta = z.looseObject({ title: text, audience: z.string().optional(), locked: z.boolean().optional(), source_hash: SourceHash });
 
 export const NotebookFieldSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'must be lowercase letters, digits and dashes'),
@@ -104,6 +108,7 @@ export const LessonMeta = z
     example: text.optional(),
     media: Media.optional(),
     reviews: Reviews,
+    source_hash: SourceHash,
   })
   .superRefine((l, ctx) => {
     const ids = (l.notebook ?? []).map((f) => f.id);
@@ -125,6 +130,7 @@ export const QuestionMeta = z
     reviewed: z.boolean().optional(),
     status: z.enum(QUESTION_STATUS).optional(),
     reviews: Reviews,
+    source_hash: SourceHash,
   });
 
 export const PracticeMeta = z.looseObject({
@@ -137,6 +143,7 @@ export const PracticeMeta = z.looseObject({
   sources: z.array(CiteItem).optional(),
   related: z.array(Related).optional(),
   reviews: Reviews,
+  source_hash: SourceHash,
 });
 
 const Strong = z.string().regex(/^[GH]\d+[A-Za-z]?$/, 'must be a Strong’s number like G4561 or H1320');
@@ -148,6 +155,7 @@ export const WordFamilyMeta = z.looseObject({
   verses: z.array(z.strictObject({ ref: text, strong: Strong })),
   sources: z.array(CiteItem).optional(),
   reviews: Reviews,
+  source_hash: SourceHash,
 });
 
 export const FollowMeta = z.looseObject({
@@ -161,6 +169,7 @@ export const FollowMeta = z.looseObject({
   prompt: z.strictObject({ label: text, hint: z.string().optional(), placeholder: z.string().optional() }).optional(),
   sources: z.array(CiteItem).optional(),
   reviews: Reviews,
+  source_hash: SourceHash,
 });
 
 /** A leader piece (content/leaders), such as Before your first night (F125). */
@@ -188,6 +197,7 @@ export const AboutMeta = z.looseObject({
   lede: z.string().optional(),
   revised: z.string().optional(),
   reviews: Reviews,
+  source_hash: SourceHash,
 });
 
 const Localized = z.partialRecord(z.enum(LANG_KEYS), z.string()).refine((l) => !!l.en, { message: 'needs an English title', path: ['en'] });

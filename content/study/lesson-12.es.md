@@ -23,6 +23,7 @@ notebook:
     label: "Para cerrar"
     hint: "Dos o tres frases que lo junten todo."
     kind: long
+source_hash: 371464a9a1a7
 ---
 
 ## La idea

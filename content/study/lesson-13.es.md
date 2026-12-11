@@ -27,6 +27,7 @@ notebook:
     label: "¿Qué le pide a la gente, y cómo deberían tratarse unos a otros?"
     hint: "Responsabilidades, actitudes y acciones que el pasaje elogia o contra las que advierte."
     kind: long
+source_hash: 914fdafe6670
 ---
 
 ## La idea

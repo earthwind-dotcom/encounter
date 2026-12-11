@@ -42,10 +42,12 @@ export interface FollowPiece {
   body: string;
   lang: Lang;
   translated: boolean;
+  /** True when this is a translation and its English changed after it was stamped (F240). */
+  stale: boolean;
 }
 
 function read(file: string, slug: string, lang: Lang, translated: boolean): FollowPiece {
-  const { data, content } = readContentFile(file, FollowMeta);
+  const { data, content, stale } = readContentFile(file, FollowMeta);
   const p = data.prompt;
   const pr = data.practice;
   return {
@@ -61,6 +63,7 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Foll
     body: content.trim(),
     lang,
     translated,
+    stale,
   };
 }
 

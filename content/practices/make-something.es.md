@@ -11,6 +11,7 @@ sources: []
 related:
   - { href: "/practices/lament", label: "Práctica: Dile a Dios la verdad sobre lo mal que está" }
   - { href: "/practices/silence-after-reading", label: "Práctica: Tres minutos después de leer" }
+source_hash: 4a7ba3ecd488
 ---
 
 ## What it is

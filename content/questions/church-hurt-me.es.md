@@ -26,6 +26,7 @@ related:
   - { href: "/library/reflections/church-shape", label: "Reflexión: Cuando la iglesia cambió de forma" }
   - { href: "/talk", label: "Habla con alguien" }
 sessions: [13]
+source_hash: 3ad33b9e8760
 ---
 
 Si una iglesia te lastimó, no estás exagerando ni estás "amargado". Quizá te avergonzaron por hacer

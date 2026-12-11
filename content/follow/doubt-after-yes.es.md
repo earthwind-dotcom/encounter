@@ -15,6 +15,7 @@ prompt:
   hint: "En una frase sencilla, tal como es. Nadie más puede verla."
   placeholder: "La pregunta a la que sigo volviendo es…"
 sources: []
+source_hash: 632b0bf0d6d0
 ---
 
 ## Es más común de lo que se dice

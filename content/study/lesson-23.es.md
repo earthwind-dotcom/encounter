@@ -24,6 +24,7 @@ notebook:
     label: "¿Qué cambia ahora que sabes esto?"
     hint: "Un párrafo corto: ¿qué puedes oír ahora en la historia que antes no oías?"
     kind: long
+source_hash: 925250c02195
 ---
 
 ## La idea

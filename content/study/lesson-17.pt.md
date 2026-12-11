@@ -28,6 +28,7 @@ notebook:
     label: "Perguntas"
     hint: "Costumes, dinheiro, pessoas ou reações que você não entende. Marque com estrela as duas ou três que mais importam."
     kind: long
+source_hash: 2f4184a8be95
 ---
 
 ## A ideia

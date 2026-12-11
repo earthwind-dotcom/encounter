@@ -25,6 +25,7 @@ related:
   - { href: "/library/reflections/rule-breaks", label: "Reflexión: Cuando la regla se rompe (Job 21)" }
   - { href: "/library/provenance/wisdom", label: "Provenance: Cuando la regla se rompe" }
 sessions: [8, 12]
+source_hash: 9818f1f0cc95
 ---
 
 Si preguntas esto porque algo terrible te pasó a ti o a alguien que amas, lee esta parte primero:

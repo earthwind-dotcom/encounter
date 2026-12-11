@@ -24,6 +24,7 @@ notebook:
     label: "¿Qué cambia ahora que sabes esto?"
     hint: "Un párrafo corto: ¿dónde se habrían sorprendido u ofendido los primeros oyentes?"
     kind: long
+source_hash: 3d2e0f82e630
 ---
 
 ## La idea

@@ -19,6 +19,7 @@ import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { canOpen } from '@/lib/access';
 import { Marked } from 'marked';
 import { seo } from '@/lib/seo';
+import { StaleNote } from '@/components/stale-note';
 
 const inline = new Marked();
 
@@ -61,6 +62,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
         {!q.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+        {q.stale && <StaleNote lang={lang} />}
       </PageHeader>
 
       {/* The annotated edition: the answer on paper, its evidence and sources in the margin. */}

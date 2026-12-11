@@ -28,6 +28,7 @@ notebook:
     label: "Preguntas"
     hint: "Palabras, personas, costumbres o pasos del argumento que no entiendes. Marca con estrella las dos o tres que más importan."
     kind: long
+source_hash: e8dc16e28e10
 ---
 
 ## La idea

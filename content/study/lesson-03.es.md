@@ -31,6 +31,7 @@ notebook:
     label: "Preguntas"
     hint: "Costumbres que no entiendes, historia que te haría falta, todo lo que no esté claro. Marca con estrella las que más importan."
     kind: long
+source_hash: 9d378bb309d9
 ---
 
 ## La idea

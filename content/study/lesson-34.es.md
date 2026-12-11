@@ -20,6 +20,7 @@ notebook:
     label: "Un paso"
     hint: "Una cosa concreta, con un nombre o un día."
     kind: long
+source_hash: 128fefe2f4fa
 ---
 
 ## La idea

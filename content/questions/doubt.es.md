@@ -24,6 +24,7 @@ related:
   - { href: "/course/11", label: "Sesión 11: ¿Se puede seguirlo y aún dudar?" }
   - { href: "/questions/wishful-thinking", label: "¿No es la fe solo pensamiento ilusorio?" }
 sessions: [11]
+source_hash: b06ccbb991cd
 ---
 
 Quizá te gustaría creer, pero no logras que las preguntas se vayan. Quizá antes estabas seguro y

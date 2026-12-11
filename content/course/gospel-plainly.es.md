@@ -1,6 +1,7 @@
 ---
 title: "El evangelio, en claro"
 audience: facilitator
+source_hash: 2b750cd7d525
 ---
 
 La presentación en lenguaje sencillo que usan los facilitadores, más cómo invitar a una

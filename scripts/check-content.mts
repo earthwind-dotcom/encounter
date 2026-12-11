@@ -7,7 +7,8 @@
  *   npm run check:content                                 everything
  *   npm run check:content -- content/questions/hell.es.md  only report on these files (or folders)
  *
- * Exits 1 when anything is wrong. Notes (a field the schemas don't know yet) never fail the run.
+ * Exits 1 when anything is wrong. Notes (a field the schemas don't know yet) and warnings (a
+ * translation whose English changed since it was stamped, F240) never fail the run.
  */
 import path from 'node:path';
 import { checkContent, formatProblem } from '../src/lib/content-check.ts';
@@ -20,12 +21,21 @@ const started = performance.now();
 const report = checkContent(ROOT);
 const errors = report.errors.filter((p) => mine(p.file));
 const notes = report.notes.filter((p) => mine(p.file));
+const warnings = report.warnings.filter((p) => mine(p.file));
+const stale = report.twins.filter((t) => t.state === 'stale' && mine(t.file));
 const ms = Math.round(performance.now() - started);
 
 for (const p of notes) console.log(`note  ${formatProblem(p)}`);
+for (const p of warnings) console.log(`warning  ${formatProblem(p)}`);
+if (stale.length) {
+  console.log(`\nTranslations behind their English (${stale.length}):`);
+  for (const t of stale) console.log(`  ${t.file}  (English: ${t.en})`);
+  console.log('');
+}
 for (const p of errors) console.log(formatProblem(p));
 if (errors.length) {
   console.log(`\ncheck:content: ${errors.length} problem${errors.length === 1 ? '' : 's'} in ${new Set(errors.map((p) => p.file)).size} file(s). Fix them and run it again.`);
   process.exit(1);
 }
-console.log(`check:content: ${report.files} files, all good (${ms} ms).`);
+const lagging = warnings.length ? `, ${warnings.length} translation warning${warnings.length === 1 ? '' : 's'} (not failures)` : '';
+console.log(`check:content: ${report.files} files, all good${lagging} (${ms} ms).`);

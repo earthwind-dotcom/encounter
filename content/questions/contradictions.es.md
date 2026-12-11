@@ -28,6 +28,7 @@ related:
   - { href: "/questions/whole-bible", label: "¿Tengo que creer toda la Biblia para seguir a Jesús?" }
   - { href: "/course/2", label: "Sesión 2: ¿En qué sentido es esto palabra de Dios?" }
 sessions: [2]
+source_hash: 94cb392286b0
 ---
 
 Alguien te manda una lista: "101 contradicciones de la Biblia". Algunas cosas son tonterías.

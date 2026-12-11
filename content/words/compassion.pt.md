@@ -30,6 +30,7 @@ sources:
   - ref: bailey-1992-finding-the-lost
   - "Dados das palavras: alinhamento da Berean Standard Bible e léxicos do STEPBible (CC BY 4.0), como no estudo de palavras deste site."
 
+source_hash: 9280bde6f44a
 ---
 
 ## A família

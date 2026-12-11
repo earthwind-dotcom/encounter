@@ -27,6 +27,7 @@ related:
   - { href: "/questions/suffering", label: "Si Dios es bueno, ¿por qué hay tanto sufrimiento?" }
   - { href: "/library/reflections/psalm88", label: "Reflexión: El salmo que termina en la oscuridad" }
 sessions: [12]
+source_hash: a9ad27112dc8
 ---
 
 Quizá pasó algo que no le puedes perdonar a Dios. Quizá oraste y todo salió al revés. Quizá te

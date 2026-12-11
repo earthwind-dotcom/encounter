@@ -27,6 +27,7 @@ related:
   - { href: "/library/provenance/gospels", label: "Provenance: ¿Quién escribió los Evangelios?" }
   - { href: "/questions/gospels-written-later", label: "¿No se escribieron los Evangelios décadas después?" }
 sessions: [3]
+source_hash: 8a5dabe507ba
 ---
 
 Seguro has oído a alguien decirlo con total seguridad: no hay ninguna prueba real de que Jesús

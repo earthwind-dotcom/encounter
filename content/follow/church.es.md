@@ -16,6 +16,7 @@ prompt:
   placeholder: "Cuando fui, noté…"
 sources:
   - "Scot McKnight y Laura Barringer, *A Church Called Tov* (Tyndale, 2020). Sobre cómo es una cultura de iglesia sana, y cómo reconocer la que no lo es."
+source_hash: 91325f1968b4
 ---
 
 ## ¿Para qué una iglesia?

@@ -18,6 +18,7 @@ sources:
   - "English Language Liturgical Consultation (ELLC), *Praying Together* (1988). El texto inglés común del Credo; aquí va en una traducción de trabajo al español."
   - "J. N. D. Kelly, *Early Christian Creeds* (3.ª ed., Longman, 1972). La historia de referencia sobre cómo se formaron los credos."
   - "Ben Myers, *The Apostles' Creed: A Guide to the Ancient Catechism* (Lexham Press, 2018). Capítulos breves, una línea a la vez."
+source_hash: d1b27d41d295
 ---
 
 ## Qué es

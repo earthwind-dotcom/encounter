@@ -99,7 +99,7 @@ says plainly that he left Timothy in Ephesus to stop certain people teaching fal
 Timothy 1:3–7). Elsewhere he describes false teachers who "worm their way into homes" and gain
 influence over women there (2 Timothy 3:6). In that setting, he tells women first to *learn*,
 which was a startling thing to say, and not to take over teaching until they had. The verb he
-uses for "assume authority" appears nowhere else in the New Testament, and its exact meaning is
+uses for "assume authority" (in Greek, *authentein*) appears nowhere else in the New Testament, and its exact meaning is
 argued over. On this reading, the reference to Adam and Eve is an illustration of being
 deceived, not a rule about creation order, and Paul's many women co-workers show what he
 normally expected.

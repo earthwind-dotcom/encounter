@@ -14,6 +14,7 @@ sources:
 related:
   - { href: "/questions/being-a-good-person", label: "O cristianismo não é basicamente sobre ser uma boa pessoa?" }
   - { href: "/practices/walk-back", label: "Prática: Percorra de novo o seu dia" }
+source_hash: b1046d78c45b
 ---
 
 ## What it is

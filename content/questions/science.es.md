@@ -29,6 +29,7 @@ related:
   - { href: "/library/reflections/whose-world", label: "Reflexión: ¿De quién es este mundo?" }
   - { href: "/library/reflections/frame", label: "Reflexión: Dios te habla dentro de tu marco" }
 sessions: [2]
+source_hash: b975d64b7b86
 ---
 
 La historia que casi todos absorbimos va más o menos así: la religión solía explicar el mundo,
