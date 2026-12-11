@@ -4,14 +4,18 @@ part: story
 move: observe
 title: "Ler uma história: o narrador quase nunca diz em voz alta"
 question: "Se o autor não diz o que pensar, como você sabe?"
-step: "Ler uma história"
+step: "Observar uma história"
 doTime: "60 min com sua passagem"
 example: "2 Samuel 11:1–27"
 notebook:
   - id: story-passage
     label: "Que história você está lendo?"
-    hint: "Uma cena ou episódio inteiro. 2 Samuel 11, Gênesis 22, Rute 1, 1 Reis 19 e João 4 funcionam bem."
+    hint: "Uma cena ou episódio inteiro. 2 Samuel 11, Gênesis 22, Rute 1, 1 Reis 19 e João 4 funcionam bem. Você vai levá-la pelos quatro passos."
     kind: line
+  - id: story-scenes
+    label: "Cenas, personagens e quem fala"
+    hint: "Divida em cenas (uma mudança de lugar, de tempo ou de pessoas). Quem está em cada uma? Quem fala, quem fica calado, e quais são as primeiras palavras de cada personagem?"
+    kind: long
   - id: story-repeat
     label: "Que palavra ou ação volta sempre?"
     hint: "Conte. Onde ela aparece, e quem a faz em cada vez?"
@@ -20,9 +24,9 @@ notebook:
     label: "Onde o narrador julga em silêncio?"
     hint: "Um comentário, um detalhe que parece desnecessário, um contraste entre dois personagens, a última linha."
     kind: long
-  - id: story-point
-    label: "O que a história mostra, sem dizer?"
-    hint: "Uma ou duas frases. Mostre sua evidência no texto."
+  - id: story-questions
+    label: "Perguntas"
+    hint: "Costumes que você não entende, lacunas que a história deixa, sentimentos que ela nunca nomeia. Marque com estrela as duas ou três que mais importam."
     kind: long
 ---
 
@@ -35,6 +39,10 @@ perdem o que a história está dizendo com toda a clareza.
 
 Aprender a ler uma história é aprender onde o autor escondeu as pistas. Elas quase sempre estão na
 página.
+
+Esta parte do curso percorre os quatro passos que você já conhece com uma história que você escolhe:
+**observá-la** (esta lição), **investigar** o mundo dela, **interpretar** o que ela mostra, e depois
+**refletir** sobre onde você está nela. Hoje você só olha. O significado pode esperar; os detalhes não.
 
 ## O que procurar numa história
 
@@ -55,7 +63,8 @@ página.
 3. **Encontre cada comentário do narrador,** a voz que conta a história, e não a de algum personagem.
 4. **Coloque os personagens lado a lado.** Quem age como você esperaria? Quem surpreende?
 5. **Leia o que vem depois.** As histórias da Bíblia muitas vezes terminam no capítulo seguinte.
-6. **Diga o que a história mostra,** numa frase, com sua evidência.
+6. **Divida em cenas.** Um lugar novo, um tempo novo ou pessoas novas costumam marcar uma cena nova.
+7. **Escreva suas perguntas,** sobretudo sobre o que a história deixa de fora.
 
 ## Exemplo resolvido: 2 Samuel 11
 
@@ -84,10 +93,13 @@ O de fora é fiel ao povo de Deus. O rei do povo de Deus não é.
 roubou a única ovelha de um homem pobre. Davi fica furioso, e Natã diz: "Você é esse homem!" (12:7).
 Deus envia Natã. Aquele que enviava todo mundo finalmente recebe alguém enviado a ele.
 
-**O que a história mostra.** O poder usado para tomar, e encoberto com mais poder, é visto por Deus e
-chamado pelo nome, mesmo quando o poderoso é o próprio rei escolhido por Deus. A Bíblia não protege
-os seus heróis. Esse é um dos motivos pelos quais pessoas que foram feridas por líderes, em igrejas e
-em outros lugares, podem lê-la e descobrir que ela sempre esteve do lado delas. *[our read]*
+**Perguntas** (as com estrela importam mais)
+- ⭐ Por que o narrador diz que Davi "permaneceu em Jerusalém" (11:1)? Esperava-se que os reis fossem à
+  guerra?
+- ⭐ O que Bate-Seba escolheu, ou não pôde escolher? A história nunca diz.
+- Por que importa que Urias seja hitita?
+- O que é a arca, e por que ela estaria numa tenda (11:11)?
+- Por que Natã conta uma história em vez de fazer uma acusação (12:1-7)?
 
 Esta lição nasceu de um projeto de interpretação de 2 Samuel 11 escrito para um curso de
 interpretação bíblica na Life Pacific College em 2018, reescrito para o Encounter. A contagem de
@@ -100,6 +112,7 @@ interpretação bíblica na Life Pacific College em 2018, reescrito para o Encou
 - **Transformar cada personagem numa lição.** Alguns personagens estão ali para expor outro.
 - **Parar na divisão de capítulo.** Os números dos capítulos foram acrescentados muito depois.
   Continue lendo.
+- **Decidir primeiro a moral.** O ponto vem no passo 3. Por enquanto, anote o que você vê.
 
 Para ir mais longe: Robert Alter, *The Art of Biblical Narrative* (Basic Books, 1981), o livro
 clássico sobre como essas histórias funcionam.
