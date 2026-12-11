@@ -227,12 +227,13 @@ describe('the study notebook', () => {
   });
 });
 
-/** Which lessons have a Spanish twin (lesson-NN.es.md). Part two first, then part one (F76). */
-const ES_TRANSLATED = (n: number) => n <= 7 || n >= 15;
+/** Which lessons have a Spanish twin (lesson-NN.es.md): all of them since F76 (2026-12-11). */
+const ES_TRANSLATED = (n: number) => n >= 1;
 
 describe('Reading the Bible Well in Spanish and Portuguese', () => {
   it('gives every translated lesson a Spanish twin with the same shape, notebook ids and step', () => {
     const es = getLessons('es');
+    expect(es.every((l) => l.translated), 'every lesson is in Spanish').toBe(true);
     for (const e of lessons.filter((l) => ES_TRANSLATED(l.n))) {
       const file = `lesson-${String(e.n).padStart(2, '0')}.es.md`;
       expect(files, file).toContain(file);
