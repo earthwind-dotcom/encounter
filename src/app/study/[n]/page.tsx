@@ -23,6 +23,7 @@ import { PrintButton } from '@/components/lms/print-button';
 import { NotebookFields } from '@/components/notebook/notebook-fields';
 import { PassagePicker } from '@/components/notebook/passage-picker';
 import { STUDY_COPY as C } from '../copy';
+import { localizeRef } from '@/lib/bible';
 import { readerLabels, readerPassage } from '../word-reader-data';
 import { seo } from '@/lib/seo';
 import { isGatedView } from '@/lib/seo-server';
@@ -74,8 +75,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   if (l.notebook.length) toc.push({ id: 'notebook', text: pick(C.yourNotebook, lang) });
 
   const passages = [
-    readerPassage(l.example, `${l.example} · ${pick(C.example, lang)}`),
-    study && study.passage !== l.example ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`) : null,
+    readerPassage(l.example, `${l.example} · ${pick(C.example, lang)}`, lang),
+    study && study.passage !== l.example ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`, lang) : null,
   ].filter((p) => p !== null);
 
   return (
@@ -194,7 +195,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
                 <>
                   <p className="mb-5 max-w-[60ch] text-ui leading-relaxed text-[var(--ink-soft)]">{pick(C.pickWhy, lang)}</p>
                   <PassagePicker
-                    suggestions={SUGGESTED_PASSAGES.map((p) => ({ ref: p.ref, title: pick(p.title, lang) }))}
+                    suggestions={SUGGESTED_PASSAGES.map((p) => ({ ref: localizeRef(p.ref, lang), title: pick(p.title, lang) }))}
                     labels={{ suggested: pick(C.suggested, lang), other: pick(C.other, lang), placeholder: pick(C.placeholder, lang), start: pick(C.start, lang), invalid: pick(C.invalid, lang), recommended: pick(C.recommended, lang) }}
                     compact
                   />

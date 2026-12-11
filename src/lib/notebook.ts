@@ -1,4 +1,5 @@
 import type { Db } from './db';
+import type { Lang } from './i18n';
 
 /**
  * The study notebook for Reading the Bible Well. A person picks one passage and works it through
@@ -16,15 +17,15 @@ export interface Study {
 
 /** Suggested passages: whole scenes from Mark, short enough to work closely. */
 export const SUGGESTED_PASSAGES = [
-  { ref: 'Mark 4:35–41', title: { en: 'The storm on the lake', es: 'La tormenta en el lago' } },
-  { ref: 'Mark 10:46–52', title: { en: 'Bartimaeus by the road', es: 'Bartimeo junto al camino' } },
-  { ref: 'Mark 5:25–34', title: { en: 'The woman in the crowd', es: 'La mujer entre la multitud' } },
-  { ref: 'Mark 7:24–30', title: { en: 'The woman from Tyre', es: 'La mujer de Tiro' } },
-  { ref: 'Mark 8:27–38', title: { en: '"Who do you say I am?"', es: '«¿Quién dicen ustedes que soy?»' } },
-  { ref: 'Mark 10:17–31', title: { en: 'The man with many possessions', es: 'El hombre con muchas posesiones' } },
-  { ref: 'Mark 12:28–34', title: { en: 'The most important command', es: 'El mandamiento más importante' } },
-  { ref: 'Mark 16:1–8', title: { en: 'The empty tomb', es: 'La tumba vacía' } },
-] as const;
+  { ref: 'Mark 4:35–41', title: { en: 'The storm on the lake', es: 'La tormenta en el lago', pt: 'A tempestade no lago' } },
+  { ref: 'Mark 10:46–52', title: { en: 'Bartimaeus by the road', es: 'Bartimeo junto al camino', pt: 'Bartimeu à beira do caminho' } },
+  { ref: 'Mark 5:25–34', title: { en: 'The woman in the crowd', es: 'La mujer entre la multitud', pt: 'A mulher no meio da multidão' } },
+  { ref: 'Mark 7:24–30', title: { en: 'The woman from Tyre', es: 'La mujer de Tiro', pt: 'A mulher de Tiro' } },
+  { ref: 'Mark 8:27–38', title: { en: '"Who do you say I am?"', es: '«¿Quién dicen ustedes que soy?»', pt: '“Quem vocês dizem que eu sou?”' } },
+  { ref: 'Mark 10:17–31', title: { en: 'The man with many possessions', es: 'El hombre con muchas posesiones', pt: 'O homem com muitos bens' } },
+  { ref: 'Mark 12:28–34', title: { en: 'The most important command', es: 'El mandamiento más importante', pt: 'O mandamento mais importante' } },
+  { ref: 'Mark 16:1–8', title: { en: 'The empty tomb', es: 'La tumba vacía', pt: 'O túmulo vazio' } },
+] as const satisfies readonly { ref: string; title: Record<Lang, string> }[];
 
 export const MAX_ENTRY = 20_000;
 

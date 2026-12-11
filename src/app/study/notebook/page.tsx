@@ -6,7 +6,7 @@ import { requireMember } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { allFields, getLessons, STUDY_PARTS, type StudyPart } from '@/lib/study';
 import { getEntries, getStudy, listStudies, SUGGESTED_PASSAGES } from '@/lib/notebook';
-import { getPassage, parseRefs } from '@/lib/bible';
+import { getPassage, localizeRef, parseRefs } from '@/lib/bible';
 import { pick } from '@/lib/i18n';
 import { PageHeader, ProgressRing } from '@/components/ui';
 import { PassageReader } from '@/components/lms/passage-reader';
@@ -74,7 +74,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
   const verses = ref ? getPassage(ref, 80) : [];
   const picker = (
     <PassagePicker
-      suggestions={SUGGESTED_PASSAGES.map((p) => ({ ref: p.ref, title: pick(p.title, lang) }))}
+      suggestions={SUGGESTED_PASSAGES.map((p) => ({ ref: localizeRef(p.ref, lang), title: pick(p.title, lang) }))}
       labels={{ suggested: pick(C.suggested, lang), other: pick(C.other, lang), placeholder: pick(C.placeholder, lang), start: pick(C.start, lang), invalid: pick(C.invalid, lang), recommended: pick(C.recommended, lang) }}
     />
   );

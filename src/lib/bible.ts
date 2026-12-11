@@ -1,71 +1,96 @@
 import 'server-only';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { bookCode, bookName, bookKey, fold, FULL_NAMES } from './bible-books';
 
 /**
  * The World English Bible (public domain), one JSON file per book in content/bible/web, built by
  * scripts/build-bible.mts. Sessions name their passages in plain text ("Mark 14:53–65 and
  * 15:1–15"); `parseRefs` finds the references and `getPassage` reads the verses.
  */
-const BOOKS: Record<string, string> = {
-  genesis: 'GEN', exodus: 'EXO', leviticus: 'LEV', numbers: 'NUM', deuteronomy: 'DEU', joshua: 'JOS', judges: 'JDG', ruth: 'RUT',
-  '1 samuel': '1SA', '2 samuel': '2SA', '1 kings': '1KI', '2 kings': '2KI', '1 chronicles': '1CH', '2 chronicles': '2CH', ezra: 'EZR',
-  nehemiah: 'NEH', esther: 'EST', job: 'JOB', psalm: 'PSA', psalms: 'PSA', proverbs: 'PRO', ecclesiastes: 'ECC', 'song of songs': 'SNG',
-  isaiah: 'ISA', jeremiah: 'JER', lamentations: 'LAM', ezekiel: 'EZK', daniel: 'DAN', hosea: 'HOS', joel: 'JOL', amos: 'AMO', obadiah: 'OBA',
-  jonah: 'JON', micah: 'MIC', nahum: 'NAM', habakkuk: 'HAB', zephaniah: 'ZEP', haggai: 'HAG', zechariah: 'ZEC', malachi: 'MAL',
-  matthew: 'MAT', mark: 'MRK', luke: 'LUK', john: 'JHN', acts: 'ACT', romans: 'ROM', '1 corinthians': '1CO', '2 corinthians': '2CO',
-  galatians: 'GAL', ephesians: 'EPH', philippians: 'PHP', colossians: 'COL', '1 thessalonians': '1TH', '2 thessalonians': '2TH',
-  '1 timothy': '1TI', '2 timothy': '2TI', titus: 'TIT', philemon: 'PHM', hebrews: 'HEB', james: 'JAS', '1 peter': '1PE', '2 peter': '2PE',
-  '1 john': '1JN', '2 john': '2JN', '3 john': '3JN', jude: 'JUD', revelation: 'REV',
-  // Spanish names, for the translated sessions.
-  mateo: 'MAT', marcos: 'MRK', lucas: 'LUK', juan: 'JHN', hechos: 'ACT', romanos: 'ROM', '1 corintios': '1CO', '2 timoteo': '2TI', isaías: 'ISA',
-};
-
 export interface PassageRef {
+  /** As written: the book name the text used, then the range ("Marcos 4:35–41"). */
   label: string;
+  /** The range alone ("4:35–41", "23", "1–16"), for a label in another language. */
+  range: string;
   book: string;
   /** Inclusive range, chapter and verse. */
   from: [number, number];
   to: [number, number];
 }
 
-const BOOK_RE = /((?:[123]\s)?[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?:\sof\s[A-Z][a-z]+)?)\s(\d+):(\d+)(?:[–-](?:(\d+):)?(\d+))?/g;
+/**
+ * A book name: an optional 1/2/3, an optional "São"/"San"/"St.", one capitalized word in any
+ * script (Éxodo, Gênesis, João), and optionally "of/de los/dos …" for the two-word names (Song of
+ * Songs, Cântico dos Cânticos). Then a chapter, with verses or without ("Salmo 23", "Marcos
+ * 1-16").
+ */
+const NAME = String.raw`(?:[123]\s?)?(?:(?:São|San|Santo|St\.?|Saint)\s)?\p{Lu}\p{Ll}+\.?(?:\s(?:of|de\slos|de|dos|das|do)\s\p{L}\p{Ll}+)?`;
+const BOOK_RE = new RegExp(String.raw`(${NAME})\s(\d+)(?::(\d+)(?:[–-](?:(\d+):)?(\d+))?|(?:[–-](\d+)(?!:))?(?![.:]?\d))`, 'gu');
 // A bare "15:1–15" after a book reference continues in the same book.
 const BARE_RE = /(?<![\d:])(\d+):(\d+)(?:[–-](?:(\d+):)?(\d+))?/g;
+/** Chapter-only references run to the chapter's last verse; getPassage clamps this. */
+const END = 999;
+
+/** The book a matched name means. "Carta de Juan" misses, so its last word is tried too. */
+function resolve(name: string): { code: string; name: string; skip: number } | null {
+  const code = bookCode(name);
+  if (code) return { code, name, skip: 0 };
+  const tail = name.match(/\s(?:of|los|de|dos|das|do)\s(\p{L}+\.?)$/u);
+  const c2 = tail ? bookCode(tail[1]) : undefined;
+  return c2 && tail ? { code: c2, name: tail[1], skip: name.length - tail[1].length } : null;
+}
 
 export function parseRefs(text: string): PassageRef[] {
   const out: PassageRef[] = [];
   const seen = new Set<string>();
   let lastBook: { code: string; name: string; end: number } | null = null;
-  const found: { index: number; end: number; name?: string; m: RegExpExecArray }[] = [];
+  const found: { index: number; end: number; book?: { code: string; name: string }; m: RegExpExecArray }[] = [];
   for (const m of text.matchAll(BOOK_RE)) {
-    const code = BOOKS[m[1].toLowerCase()];
-    if (code) found.push({ index: m.index!, end: m.index! + m[0].length, name: m[1], m: m as RegExpExecArray });
+    const book = resolve(m[1]);
+    if (book) found.push({ index: m.index! + book.skip, end: m.index! + m[0].length, book, m: m as RegExpExecArray });
   }
   for (const m of text.matchAll(BARE_RE)) {
     if (!found.some((f) => m.index! >= f.index && m.index! < f.end)) found.push({ index: m.index!, end: m.index! + m[0].length, m: m as RegExpExecArray });
   }
   found.sort((a, b) => a.index - b.index);
   for (const f of found) {
-    let name: string, code: string, ch: string, v: string, ch2: string | undefined, v2: string | undefined;
-    if (f.name) {
-      [, name, ch, v, ch2, v2] = f.m as unknown as string[];
-      code = BOOKS[name.toLowerCase()];
+    let name: string, code: string, ch: string, v: string | undefined, ch2: string | undefined, v2: string | undefined, chEnd: string | undefined;
+    if (f.book) {
+      [, , ch, v, ch2, v2, chEnd] = f.m as unknown as string[];
+      ({ code, name } = f.book);
     } else {
       if (!lastBook) continue;
       [, ch, v, ch2, v2] = f.m as unknown as string[];
       ({ code, name } = lastBook);
     }
     lastBook = { code, name, end: f.end };
-    const from: [number, number] = [+ch, +v];
-    const to: [number, number] = v2 ? [ch2 ? +ch2 : +ch, +v2] : from;
-    const label = `${name} ${ch}:${v}${v2 ? `–${ch2 ? `${ch2}:` : ''}${v2}` : ''}`;
+    let from: [number, number], to: [number, number], range: string;
+    if (v) {
+      from = [+ch, +v];
+      to = v2 ? [ch2 ? +ch2 : +ch, +v2] : from;
+      range = `${ch}:${v}${v2 ? `–${ch2 ? `${ch2}:` : ''}${v2}` : ''}`;
+    } else {
+      from = [+ch, 1];
+      to = [chEnd ? +chEnd : +ch, END];
+      range = chEnd ? `${ch}–${chEnd}` : ch;
+    }
+    const label = `${name.replace(/\.$/, '')} ${range}`;
     if (!seen.has(label)) {
       seen.add(label);
-      out.push({ label, book: code, from, to });
+      out.push({ label, range, book: code, from, to });
     }
   }
   return out;
+}
+
+/** A reference's label with the book named in the reader's language ("Marcos 4:35–41"). */
+export const refLabel = (ref: PassageRef, lang: string) => `${bookName(ref.book, lang)} ${ref.range}`;
+
+/** A reference written in any language, rewritten for the reader ("Mark 2:1–12" → "Marcos 2:1–12"). */
+export function localizeRef(text: string, lang: string): string {
+  const [r] = parseRefs(text);
+  return r ? refLabel(r, lang) : text;
 }
 
 const cache = new Map<string, Record<string, Record<string, string>>>();
@@ -92,7 +117,8 @@ export function getPassage(ref: PassageRef, max = 80): Verse[] {
     const chapter = b[String(c)];
     if (!chapter) break;
     const first = c === ref.from[0] ? ref.from[1] : 1;
-    const last = c === ref.to[0] ? ref.to[1] : Math.max(...Object.keys(chapter).map(Number));
+    const lastInChapter = Math.max(...Object.keys(chapter).map(Number));
+    const last = c === ref.to[0] ? Math.min(ref.to[1], lastInChapter) : lastInChapter;
     for (let v = first; v <= last && out.length < max; v++) if (chapter[String(v)]) out.push({ chapter: c, verse: v, text: chapter[String(v)] });
   }
   return out;
@@ -117,32 +143,31 @@ const lev = (a: string, b: string) => {
   }
   return d[b.length];
 };
-const titleCase = (s: string) => s.replace(/(^|\s)\p{L}/gu, (m) => m.toUpperCase());
 
 /**
  * Why a passage couldn't be opened, so the word study can say something specific: a book it
  * doesn't know (with the nearest name), a chapter past the end of the book, or a verse past the end
  * of the chapter. Null when the reference looks fine.
  */
-export function diagnosePassage(text: string): PassageProblem | null {
-  const m = text.trim().match(/^((?:[123]\s*)?\p{L}[\p{L} ]*?)\s*(\d+)(?::(\d+))?/u);
+export function diagnosePassage(text: string, lang = 'en'): PassageProblem | null {
+  const m = text.trim().match(/^((?:[123]\s*)?\p{L}[\p{L}. ]*?)\s*(\d+)(?::(\d+))?/u);
   if (!m) return { kind: 'format' };
   const asked = m[1].trim().replace(/^([123])\s*/, '$1 ').replace(/\s+/g, ' ');
-  const key = asked.toLowerCase();
-  const code = BOOKS[key];
+  const code = bookCode(asked);
   if (!code) {
-    let best: string | null = null;
+    const key = fold(bookKey(asked));
+    let best: (typeof FULL_NAMES)[number] | null = null;
     let score = Infinity;
-    for (const name of Object.keys(BOOKS)) {
-      const d = lev(key, name);
-      if (d < score) [best, score] = [name, d];
+    for (const f of FULL_NAMES) {
+      const d = lev(key, f.key);
+      if (d < score) [best, score] = [f, d];
     }
-    const close = best && score <= Math.max(2, Math.floor(best.length / 3));
-    return { kind: 'book', asked, suggestion: close ? titleCase(best!) : null };
+    const close = best && score <= Math.max(2, Math.floor(best.key.length / 3));
+    return { kind: 'book', asked, suggestion: close ? bookName(best!.code, lang) : null };
   }
   const b = book(code);
   if (!b) return { kind: 'format' };
-  const name = titleCase(key);
+  const name = bookName(code, lang);
   const chapters = Object.keys(b).length;
   const ch = Number(m[2]);
   if (ch < 1 || ch > chapters) return { kind: 'chapter', book: name, chapters };
@@ -153,4 +178,3 @@ export function diagnosePassage(text: string): PassageProblem | null {
   }
   return null;
 }
-

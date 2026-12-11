@@ -5,7 +5,7 @@ import { getLang } from '@/lib/lang';
 import { requireMember } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { currentStudy, normalizePassage } from '@/lib/notebook';
-import { diagnosePassage } from '@/lib/bible';
+import { diagnosePassage, localizeRef } from '@/lib/bible';
 import { problemText } from '@/lib/passage-problem';
 import { RefInput } from '@/components/word-study/ref-input';
 import { EXAMPLE_PASSAGE } from '@/lib/study';
@@ -44,6 +44,7 @@ const W = {
   notebook: { en: 'Saved words go into your notebook’s word study, for', es: 'Las palabras guardadas van al estudio de palabra de tu cuaderno, para', pt: 'As palavras salvas vão para o estudo de palavras do seu caderno, para' },
 };
 
+/** Examples to try; book names are shown in the reader's language. */
 const TRY = ['John 1:1–14', 'Psalm 23', 'Genesis 1:1–5', 'Mark 2:1–12'];
 
 export default async function WordStudyPage({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
@@ -51,11 +52,11 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
   const lang = await getLang();
   const study = await currentStudy(await getDb(), user.id);
   const asked = normalizePassage((await searchParams).ref ?? '');
-  // "Psalm 23" with no verses means the whole chapter.
-  const ref = asked && !/:\d/.test(asked) && /\d$/.test(asked) ? `${asked}:1–200` : asked;
-  const passage = readerPassage(ref || study?.passage || EXAMPLE_PASSAGE, asked || undefined);
+  // "Psalm 23" with no verses means the whole chapter; parseRefs reads that.
+  const passage = readerPassage(asked || study?.passage || EXAMPLE_PASSAGE, asked || undefined, lang);
   const missing = !!asked && !passage;
-  const problem = missing ? problemText(diagnosePassage(asked), lang) : '';
+  const problem = missing ? problemText(diagnosePassage(asked, lang), lang) : '';
+  const tries = TRY.map((t) => localizeRef(t, lang));
 
   return (
     <div className="shell pb-24 pt-10">
@@ -71,13 +72,13 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
           <form action="/study/words" method="get" className="paper flex flex-wrap items-end gap-3 rounded-surface p-4 sm:p-5" role="search">
             <label className="min-w-[14rem] flex-1">
               <span className="kicker mb-1.5 block">{pick(W.label, lang)}</span>
-              <RefInput defaultValue={asked || passage?.label || ''} invalid={missing} errorId="ref-error" label={pick(W.label, lang)} />
+              <RefInput defaultValue={asked || passage?.label || ''} invalid={missing} errorId="ref-error" label={pick(W.label, lang)} placeholder={tries[0]} />
             </label>
             <button type="submit" className="btn"><Search size={15} /> {pick(W.go, lang)}</button>
             {missing && <p id="ref-error" role="alert" className="sans m-0 w-full text-small font-medium text-[var(--danger)]">{problem}</p>}
             <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-micro text-[var(--ink-soft)]">
               {pick(W.try, lang)}:
-              {TRY.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="font-medium">{t}</Link>)}
+              {tries.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="font-medium">{t}</Link>)}
             </p>
           </form>
           {passage && (

@@ -134,7 +134,8 @@ export function getReaderVerses(ref: { book: string; from: [number, number]; to:
     const chapter = text[c];
     if (!chapter) break;
     const first = c === ref.from[0] ? ref.from[1] : 1;
-    const last = c === ref.to[0] ? ref.to[1] : Math.max(...Object.keys(chapter).map(Number));
+    const lastInChapter = Math.max(...Object.keys(chapter).map(Number));
+    const last = c === ref.to[0] ? Math.min(ref.to[1], lastInChapter) : lastInChapter;
     for (let v = first; v <= last && out.length < max; v++) {
       const sv = getStudyVerse(ref.book, c, v);
       if (!sv) continue;

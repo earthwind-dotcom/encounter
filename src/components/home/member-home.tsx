@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpenText, Compass, HelpCircle, Languages, Library, Lock, NotebookPen, Play, Sprout, Users } from 'lucide-react';
 import { getDb } from '@/lib/db';
+import { localizeRef } from '@/lib/bible';
 import type { User } from '@/lib/auth';
 import { getSessions, UNITS } from '@/lib/content';
 import { allFields, EXAMPLE_PASSAGE, getLessons, STUDY_PARTS } from '@/lib/study';
@@ -190,7 +191,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
               id="home-ref"
               name="ref"
               className="input !mt-0 min-w-0 flex-1"
-              placeholder={study?.passage ?? EXAMPLE_PASSAGE}
+              placeholder={study?.passage ?? localizeRef(EXAMPLE_PASSAGE, lang)}
               defaultValue=""
               autoComplete="off"
               enterKeyHint="go"
@@ -199,7 +200,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             <button className="btn shrink-0" type="submit">{c('wordsGo')} <ArrowRight size={15} aria-hidden="true" /></button>
           </form>
           <p className="sans mt-3 flex flex-wrap gap-x-3 gap-y-1 text-small">
-            {[study?.passage, EXAMPLE_PASSAGE, 'John 1:1–5'].filter((r, i, a): r is string => !!r && a.indexOf(r) === i).slice(0, 3).map((r) => (
+            {[study?.passage, localizeRef(EXAMPLE_PASSAGE, lang), localizeRef('John 1:1–5', lang)].filter((r, i, a): r is string => !!r && a.indexOf(r) === i).slice(0, 3).map((r) => (
               <Link key={r} href={`/study/words?ref=${encodeURIComponent(r)}`} className="font-medium">{r}</Link>
             ))}
           </p>
@@ -207,7 +208,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
           <figure className="m-0 mt-auto border-t border-[var(--rule)] pt-5 max-lg:mt-6" aria-label={c('specimenLabel')}>
             <p lang="grc" className="orig m-0 text-heading leading-none text-[var(--ink)]">λόγος</p>
             <figcaption className="sans mt-2 text-small leading-snug text-[var(--ink-soft)]">
-              <span className="italic">logos</span> · {c('specimen')} <span className="text-[var(--faint)]">(John 1:1)</span>
+              <span className="italic">logos</span> · {c('specimen')} <span className="text-[var(--faint)]">({localizeRef('John 1:1', lang)})</span>
             </figcaption>
           </figure>
         </aside>
