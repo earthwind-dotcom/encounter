@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fold, search } from '@/lib/search';
+import { fold, isSearchScope, search } from '@/lib/search';
 
 describe('search', () => {
   it('ignores case and accents', () => {
@@ -38,5 +38,20 @@ describe('search', () => {
     expect(search('notebook', 'en')[0].href).toBe('/study/notebook');
     expect(search('cuaderno', 'es')[0].href).toBe('/study/notebook');
     expect(search('griego', 'es')[0].href).toBe('/study/words');
+  });
+  it('searches within one index when given a scope (the index pages\' search-within)', () => {
+    const all = search('resurrection', 'en', 200);
+    expect(all.some((h) => !h.href.startsWith('/questions/'))).toBe(true);
+    const scoped = search('resurrection', 'en', 200, '/questions/');
+    expect(scoped.length).toBeGreaterThan(0);
+    expect(scoped.every((h) => h.href.startsWith('/questions/'))).toBe(true);
+    expect(search('praus', 'en', 200, '/library/').map((h) => h.href)).toContain('/library/roots/praus');
+    expect(search('lament', 'en', 200, '/practices/').map((h) => h.href)).toContain('/practices/lament');
+    expect(search('lamento', 'es', 200, '/practices/').map((h) => h.href)).toContain('/practices/lament');
+  });
+  it('only accepts the three index scopes', () => {
+    expect(isSearchScope('/questions/')).toBe(true);
+    expect(isSearchScope('/account/')).toBe(false);
+    expect(isSearchScope(null)).toBe(false);
   });
 });
