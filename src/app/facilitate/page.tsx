@@ -6,7 +6,8 @@ import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { BookHeart, Footprints, Inbox, Route, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
+import { ArrowRight, BookHeart, Footprints, HeartHandshake, Inbox, Route, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
+import { DESK, DESK_STEPS, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
 
@@ -114,6 +115,29 @@ export default async function Facilitate() {
         </Link>
       </div>
 
+      <section aria-labelledby="safe-h" className="paper relative mt-4 overflow-hidden p-5 sm:p-7">
+        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[var(--ok)] to-[var(--accent)]" />
+        <div className="flex flex-wrap items-start gap-4">
+          <IconTile><HeartHandshake size={19} /></IconTile>
+          <div className="min-w-0 flex-1">
+            <p className="kicker kicker-accent">{pick(DESK.kicker, lang)}</p>
+            <h2 id="safe-h" className="mt-1 text-title font-medium leading-snug">{pick(DESK.title, lang)}</h2>
+          </div>
+        </div>
+        <ol className="mt-5 grid list-none gap-x-8 gap-y-3 p-0 md:grid-cols-2">
+          {DESK_STEPS.map((s, i) => (
+            <li key={i} className="flex gap-3 text-ui leading-relaxed">
+              <span className="mono pt-0.5 text-small text-[var(--accent-ink)]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span>{pick(s, lang)}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="sans mt-5 flex flex-wrap gap-x-6 gap-y-2 text-small">
+          <Link href={SAFEGUARDING_PATH} className="inline-flex min-h-11 items-center gap-1.5 font-medium">{pick(DESK.more, lang)} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href="/facilitate/group-kit" className="inline-flex min-h-11 items-center gap-1.5">{pick(DESK.kit, lang)}</Link>
+        </p>
+      </section>
+
       <ul className="mt-10 list-none space-y-4 p-0">
         {requests.length === 0 && (
           <li className="paper flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
@@ -155,7 +179,7 @@ export default async function Facilitate() {
         <section className="paper mt-12 p-5 sm:p-7" aria-labelledby="people">
           <h2 id="people" className="flex items-center gap-2.5 text-title font-medium"><ShieldCheck size={19} className="text-[var(--accent)]" /> {c('people')}</h2>
           <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('rolesNote')}</p>
-          <div className="mt-5 overflow-x-auto">
+          <div className="relative mt-5 overflow-x-auto">
             <table className="sans w-full border-collapse text-small">
               <thead>
                 <tr className="text-left text-micro text-[var(--faint)]">

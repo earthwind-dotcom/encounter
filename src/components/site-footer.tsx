@@ -4,6 +4,7 @@ import { Mark } from './site-header';
 import { SignUpLink } from './app-shell';
 import { OFFER_HREF, OFFER_NAME } from '@/lib/routes';
 import { FOLLOW, FOLLOW_HREF } from '@/lib/follow-copy';
+import { SAFE_LINK, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 
 export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }) {
   const cols: { title: string; links: [string, string][] }[] = [
@@ -37,6 +38,7 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
           ? ([['/you', t('youPage', lang)], ['/study/notebook', t('notebook', lang)], ['/account', t('accountSettings', lang)]] as [string, string][])
           : ([['/signin', t('signIn', lang)], ['/signup', t('signUp', lang)]] as [string, string][])),
         ['/privacy', pick({ en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }, lang)],
+        [SAFEGUARDING_PATH, pick(SAFE_LINK, lang)],
       ],
     },
   ];

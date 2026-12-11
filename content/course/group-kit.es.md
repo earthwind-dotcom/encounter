@@ -104,9 +104,26 @@ Si alguien dice que está pensando en hacerse daño, que alguien le está hacien
 haciéndole daño a otra persona, el guía de conversación lleva al grupo con suavidad a otro tema y
 alguien del equipo habla con esa persona en privado, de inmediato. Primero diríjanla a ayuda real: la
 página [Habla con alguien](/talk) la tiene, y en Estados Unidos puede llamar o mandar un mensaje de
-texto al 988. Si su iglesia tiene una política de protección, síganla; si alguien está en peligro,
-llamen a los servicios de emergencia. No prometan guardar un secreto que mantiene a alguien en
-peligro.
+texto al 988. Si alguien está en peligro, llamen a los servicios de emergencia.
+
+Cuando alguien les cuente de un daño, ahora o en el pasado:
+
+1. **Escuchen.** Agradézcanle que se lo haya contado. No investiguen, ni decidan quién dice la verdad.
+2. **No prometan guardar el secreto.** Manténganlo en privado, pero no prometan guardar un secreto que
+   mantiene a alguien en peligro. Díganlo con amabilidad, si pueden antes de que les cuente más.
+3. **Anoten sus palabras,** con la fecha, lo antes posible. Sus palabras, no su opinión. Guárdenlo
+   en privado.
+4. **Avísenle esa misma noche a su persona de cuidado y a quien se encarga de la protección en la
+   iglesia.** Si la preocupación es sobre alguien del personal de la iglesia, acudan a alguien a quien
+   esa persona no le rinda cuentas.
+5. **Sigan la ley de donde viven y la política de su iglesia sobre denuncias.** En muchos lugares
+   algunas personas, a menudo incluidos los pastores, tienen la obligación de denunciar el abuso de un
+   menor o de un adulto vulnerable.
+
+Antes de la primera noche, su iglesia verifica a cada persona que dirige según su propia política, y
+el equipo nombra una **persona de cuidado** que no sea quien dirige. Los grupos son para adultos: si
+alguien menor de 18 años quiere venir, se aplica la política de su iglesia para jóvenes. La página
+completa, para todos, es [Cómo cuidamos a las personas](/safeguarding).
 
 ## Otras noches
 

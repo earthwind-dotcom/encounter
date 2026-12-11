@@ -99,8 +99,24 @@ Read this together as a team before the first night.
 If anyone says they're thinking of hurting themselves, is being hurt, or is hurting someone else, the
 discussion lead gently moves the group on and a team member talks with that person privately,
 straight away. Point them to real help first: the [Talk to someone](/talk) page lists it, and in the
-US they can call or text 988. If your church has a safeguarding policy, follow it; if anyone is in
-danger, call emergency services. Don't promise to keep a secret that keeps someone in danger.
+US they can call or text 988. If anyone is in danger, call emergency services.
+
+When someone tells you about harm, now or in the past:
+
+1. **Listen.** Thank them for telling you. Don't investigate, and don't decide who's telling the truth.
+2. **Don't promise secrecy.** Keep it private, but don't promise to keep a secret that keeps someone
+   in danger. Say so kindly, before they tell you more if you can.
+3. **Write down their words,** with the date, as soon as you can. Their words, not your opinion.
+   Keep it private.
+4. **Tell your care person and the church's safeguarding lead** that night. If the concern is about
+   church staff, go to someone they don't answer to.
+5. **Follow the law where you live and your church's policy on reporting.** In many places some
+   people, often including pastors, must report the abuse of a child or of a vulnerable adult.
+
+Before the first night, your church checks every leader under its own policy, and the team names a
+**care person** who isn't the leader. Groups are for adults: if someone under 18 wants to come, your
+church's policy for young people applies. The full page for everyone is
+[Keeping people safe](/safeguarding).
 
 ## Other nights
 
