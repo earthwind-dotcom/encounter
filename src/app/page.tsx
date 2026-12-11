@@ -19,6 +19,7 @@ import { completedKeys } from '@/lib/learner';
 import { MemberHome } from '@/components/home/member-home';
 import { authorLd, HOME_TITLE, ldGraph, organizationLd, SITE_DESCRIPTION, seo, websiteLd } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -110,8 +111,8 @@ export default async function Home() {
           </h1>
           <p className="dek mt-6 !text-body">{c('heroBody')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/questions" className="btn">{c('doorQ')} <ArrowRight size={16} aria-hidden="true" /></Link>
-            <Link href="/course" className="btn btn-ghost">{c('startHere')}</Link>
+            <Link href={lhref(lang, '/questions')} className="btn">{c('doorQ')} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href={lhref(lang, '/course')} className="btn btn-ghost">{c('startHere')}</Link>
           </div>
           <ul className="sans m-0 mt-10 flex list-none flex-wrap gap-x-8 gap-y-3 border-t border-[var(--rule)] p-0 pt-5">
             {(
@@ -133,7 +134,7 @@ export default async function Home() {
           <div className="rise rise-2 relative pt-[16rem] sm:pt-72 lg:pt-[19rem]">
             {/* The documents, not a sunset: the oldest complete New Testament, with its museum plate on the case. */}
             <PhotoFrame photo={PHOTOS.hero} lang={lang} priority position="50% 46%" className="hero-photo !absolute inset-x-0 top-0 h-[300px] sm:h-[400px] lg:-right-6 lg:left-8 lg:h-[440px]" sizes="(min-width: 1024px) 640px, 100vw" />
-            <Link href={`/questions/${featured.slug}`} className="glass-strong lift group relative z-[3] block rounded-surface p-6 text-[var(--ink)] sm:p-7 lg:mr-16">
+            <Link href={lhref(lang, `/questions/${featured.slug}`)} className="glass-strong lift group relative z-[3] block rounded-surface p-6 text-[var(--ink)] sm:p-7 lg:mr-16">
               <span className="kicker kicker-accent block">{c('preview')}</span>
               <p className="mt-4 text-title font-medium leading-tight tracking-[-.01em]">{featured.title}</p>
               <p className="mt-3 line-clamp-3 text-ui leading-relaxed text-[var(--ink-soft)]">{featured.short}</p>
@@ -142,7 +143,7 @@ export default async function Home() {
                 <ul className="m-0 list-none space-y-3 p-0">
                   {featured.standing.slice(0, 2).map((s, i) => (
                     <li key={i} className="text-small leading-snug text-[var(--ink)]">
-                      <span dangerouslySetInnerHTML={{ __html: withBadges(`[${s.label}]`, lang) }} /> {s.claim}
+                      <span dangerouslySetInnerHTML={{ __html: localizeLinks(lang, withBadges(`[${s.label}]`, lang)) }} /> {s.claim}
                     </li>
                   ))}
                 </ul>
@@ -164,7 +165,7 @@ export default async function Home() {
               ['/library', 'doorL', 'doorL2', 'ctaL', <Library key="l" size={20} />],
             ] as const
           ).map(([href, h, b, cta, icon], i) => (
-            <Link key={href} href={href} className={`ruled-row rise rise-${i + 1} group relative flex flex-col px-1 py-7 text-[var(--ink)] sm:py-8 md:px-7 md:first:pl-1`}>
+            <Link key={href} href={lhref(lang, href)} className={`ruled-row rise rise-${i + 1} group relative flex flex-col px-1 py-7 text-[var(--ink)] sm:py-8 md:px-7 md:first:pl-1`}>
               <span className="flex items-center justify-between">
                 <IconTile>{icon}</IconTile>
                 <span className="mono text-micro text-[var(--ink-soft)]">0{i + 1}</span>
@@ -180,7 +181,7 @@ export default async function Home() {
       </section>
 
       <section className="shell mt-24" aria-labelledby="home-q">
-        <SectionHead id="home-q" kicker={t('navQuestions', lang)} title={c('qTitle')} href="/questions" linkLabel={c('allQuestions')} />
+        <SectionHead id="home-q" kicker={t('navQuestions', lang)} title={c('qTitle')} href={lhref(lang, '/questions')} linkLabel={c('allQuestions')} />
         <div className="grid gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-14">
           {/* A museum plate, not a mood photo: the stone that names Pilate. */}
           {PHOTOS.questions && (
@@ -188,7 +189,7 @@ export default async function Home() {
           )}
           <div className="min-w-0">
             {lead && (
-              <Link href={`/questions/${lead.slug}`} className="group block border-t border-[var(--rule-strong)] pb-7 pt-6 text-[var(--ink)]">
+              <Link href={lhref(lang, `/questions/${lead.slug}`)} className="group block border-t border-[var(--rule-strong)] pb-7 pt-6 text-[var(--ink)]">
                 <span className="mono text-micro text-[var(--accent-ink)]">{String(lead.order).padStart(2, '0')}</span>
                 <span className="mt-2 block max-w-[24ch] text-heading font-medium leading-[1.12] tracking-[-.012em] group-hover:text-[var(--accent-ink)]">{lead.title}</span>
                 <span className="mt-3 block max-w-[56ch] text-body leading-relaxed text-[var(--ink-soft)]"><span className="line-clamp-3">{lead.short}</span></span>
@@ -198,7 +199,7 @@ export default async function Home() {
             <ul className="ruled m-0 list-none p-0">
               {rest.map((q) => (
                 <li key={q.slug}>
-                  <Link href={`/questions/${q.slug}`} className="ruled-row group grid grid-cols-[2.2rem_minmax(0,1fr)_auto] items-start gap-3 py-4 text-[var(--ink)]">
+                  <Link href={lhref(lang, `/questions/${q.slug}`)} className="ruled-row group grid grid-cols-[2.2rem_minmax(0,1fr)_auto] items-start gap-3 py-4 text-[var(--ink)]">
                     <span className="mono pt-1 text-micro text-[var(--accent-ink)]">{String(q.order).padStart(2, '0')}</span>
                     <span className="min-w-0">
                       <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{q.title}</span>
@@ -219,11 +220,11 @@ export default async function Home() {
             <p className="kicker kicker-accent">{c('courseTitle')}</p>
             <h2 id="home-course" className="mt-3 text-heading font-medium leading-tight tracking-[-.012em]">{c('courseBody')}</h2>
             <p className="mt-4 text-ui text-[var(--ink-soft)]">{withCounts(c('doorC2'), lang)}</p>
-            <Link href="/course" className="btn mt-7">{c('startHere')} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href={lhref(lang, '/course')} className="btn mt-7">{c('startHere')} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <div className="min-w-0 self-center">
             <JourneyTrack modules={withLocks(courseModules(lang, done, sessions), !!user)} nextId={user ? sessionKey(nextSession.n) : undefined} label={c('courseTitle')} lockedLabel={t('freeAccount', lang)} lang={lang} />
-            <Link href={`/course/${nextSession.n}`} className="ruled-row group mt-7 flex items-center gap-4 border-y border-[var(--rule-strong)] px-1 py-4 text-[var(--ink)]">
+            <Link href={lhref(lang, `/course/${nextSession.n}`)} className="ruled-row group mt-7 flex items-center gap-4 border-y border-[var(--rule-strong)] px-1 py-4 text-[var(--ink)]">
               <span className="lesson-numeral !text-heading">{String(nextSession.n).padStart(2, '0')}</span>
               <span className="min-w-0 flex-1">
                 <span className="kicker">{user && done.size ? pick({ en: 'Up next for you', es: 'Lo que sigue para ti', pt: 'O próximo para você' }, lang) : pick({ en: 'Session one', es: 'Sesión uno', pt: 'Sessão um' }, lang)}</span>
@@ -244,7 +245,7 @@ export default async function Home() {
               {pick({ en: 'Five labels. Every claim.', es: 'Cinco etiquetas. Cada afirmación.', pt: 'Cinco rótulos. Cada afirmação.' }, lang)}
             </h2>
             <p className="mt-4 text-body leading-relaxed text-[var(--ink-soft)]">{c('honestBody')}</p>
-            <Link href="/about/method" className="hit sans mt-6 inline-flex items-center gap-1.5 text-small font-medium">
+            <Link href={lhref(lang, '/about/method')} className="hit sans mt-6 inline-flex items-center gap-1.5 text-small font-medium">
               {pick({ en: 'How the work is done', es: 'Cómo se hace el trabajo', pt: 'Como o trabalho é feito' }, lang)} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
@@ -260,8 +261,8 @@ export default async function Home() {
             <p className="kicker kicker-accent relative">{c('inviteTitle')}</p>
             <p id="home-invite" className="relative mx-auto mt-5 max-w-[46ch] text-title leading-relaxed text-balance">{c('inviteBody')}</p>
             <div className="relative mt-9 flex flex-wrap justify-center gap-3">
-              <Link href={OFFER_HREF} className="btn">{c('inviteCta')}</Link>
-              <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} aria-hidden="true" /> {c('talkCta')}</Link>
+              <Link href={lhref(lang, OFFER_HREF)} className="btn">{c('inviteCta')}</Link>
+              <Link href={lhref(lang, '/talk')} className="btn btn-ghost"><MessageCircle size={16} aria-hidden="true" /> {c('talkCta')}</Link>
             </div>
           </div>
         </PhotoFrame>

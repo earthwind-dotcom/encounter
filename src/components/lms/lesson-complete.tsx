@@ -8,6 +8,7 @@ import { toggleProgress } from '@/app/actions';
 import { publishLessonState } from './lesson-state';
 import { completionAction, DONE_STATE_MS, progressSaved } from '@/lib/completion';
 import { atLastStep, requestStep, subscribeStep, type StepPosition } from './step-signal';
+import { useLhref } from '@/components/lang-context';
 
 interface Neighbor {
   href: string;
@@ -71,6 +72,7 @@ export function LessonComplete({
   /** Something optional to offer at the end of this lesson (Session 1 asks the faith-status question). */
   extra?: React.ReactNode;
 }) {
+  const lh = useLhref();
   const [done, setDone] = useState(initialDone);
   const [failed, setFailed] = useState(false);
   const [announce, setAnnounce] = useState('');
@@ -132,16 +134,16 @@ export function LessonComplete({
   const busy = pending || celebrating;
   const primary = () =>
     start(async () => {
-      if (action === 'next') return router.push(next!.href);
-      if (action === 'finish') return router.push(finishHref);
+      if (action === 'next') return router.push(lh(next!.href));
+      if (action === 'finish') return router.push(lh(finishHref));
       const to = action === 'complete-continue' ? next!.href : finishHref;
-      router.prefetch(to);
+      router.prefetch(lh(to));
       const ok = await save(true);
       // Move on only once the save is confirmed, and after the done state has been seen.
       if (!ok) return;
       setCelebrating(true);
       await new Promise((r) => setTimeout(r, DONE_STATE_MS));
-      router.push(to);
+      router.push(lh(to));
     });
   const undo = () => start(async () => void (await save(false)));
 
@@ -197,8 +199,8 @@ export function LessonComplete({
               </>
             ) : (
               <>
-                <Link href={signInHref} className="btn btn-ghost"><LogIn size={15} /> {labels.signInToTrack}</Link>
-                {next && <Link href={next.href} className="btn">{labels.next} <ArrowRight size={16} /></Link>}
+                <Link href={lh(signInHref)} className="btn btn-ghost"><LogIn size={15} /> {labels.signInToTrack}</Link>
+                {next && <Link href={lh(next.href)} className="btn">{labels.next} <ArrowRight size={16} /></Link>}
               </>
             )}
           </div>
@@ -235,7 +237,7 @@ export function LessonComplete({
       >
         <div className="glass-strong flex items-center gap-2 !rounded-full p-1.5 shadow-[var(--shadow-lift)]">
           {prev ? (
-            <Link href={prev.href} aria-label={`${labels.prev}: ${prev.title}`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
+            <Link href={lh(prev.href)} aria-label={`${labels.prev}: ${prev.title}`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
               <ArrowLeft size={18} />
             </Link>
           ) : <span className="h-11 w-11" />}
@@ -271,12 +273,12 @@ export function LessonComplete({
               <span className="truncate">{barText}</span>
             </button>
           ) : (
-            <Link href={signInHref} className="sans flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-small font-medium text-[var(--ink-soft)]">
+            <Link href={lh(signInHref)} className="sans flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-small font-medium text-[var(--ink-soft)]">
               <LogIn size={15} /> {labels.signInToTrack}
             </Link>
           )}
           {next ? (
-            <Link href={next.href} aria-label={`${labels.next}: ${next.title}`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
+            <Link href={lh(next.href)} aria-label={`${labels.next}: ${next.title}`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[var(--ink)] hover:bg-[var(--glass-inner-hover)]">
               <ArrowRight size={18} />
             </Link>
           ) : <span className="h-11 w-11" />}

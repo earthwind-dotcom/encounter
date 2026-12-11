@@ -26,7 +26,7 @@ import { PassagePicker } from '@/components/notebook/passage-picker';
 import { STUDY_COPY as C } from '../copy';
 import { localizeRef } from '@/lib/bible';
 import { readerLabels, readerPassage } from '../word-reader-data';
-import { breadcrumbLd, ldGraph, learningResourceLd, seo } from '@/lib/seo';
+import { breadcrumbLd, ldGraph, learningResourceLd, editionsOf, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { Byline } from '@/components/byline';
 import { BAR } from '@/lib/finish';
@@ -36,6 +36,7 @@ import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 export function generateStaticParams() {
   return KNOWN.lessons.params();
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
   if (!l) return {};
   const path = `/study/${l.n}`;
   const title = `${pick(C.lesson, lang)} ${l.pos}: ${l.title} · ${pick(C.course, lang)}`;
-  return { title, description: l.question, ...seo(path, lang, { title, description: l.question, type: 'article', gated: await isGatedView(path) }) };
+  return { title, description: l.question, ...seo(path, lang, { title, description: l.question, type: 'article', gated: await isGatedView(path), editions: editionsOf((x) => getLesson(l.n, x)?.translated) }) };
 }
 
 /** The lessons about words open the passage in word-study mode. */
@@ -96,12 +97,12 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
   const courseName = pick(C.course, lang);
   const ld = ldGraph(
     learningResourceLd({ path: `/study/${n}`, name: `${label(l)}: ${l.title}`, description: l.question, lang: textLang, minutes: l.minutes, position: l.pos, course: { name: courseName, path: '/study' }, free: !gateFor(`/study/${n}`) }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/study' }, { name: `${label(l)}: ${l.title}`, path: `/study/${n}` }]),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/study' }, { name: `${label(l)}: ${l.title}`, path: `/study/${n}` }], lang),
   );
   const headBlock = (
     <header className="rise">
       <p className="kicker lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
-        <Link href="/study" className="kicker kicker-accent hidden hover:text-[var(--ink)] lg:inline">{pick(C.course, lang)}</Link>
+        <Link href={lhref(lang, '/study')} className="kicker kicker-accent hidden hover:text-[var(--ink)] lg:inline">{pick(C.course, lang)}</Link>
         <span aria-hidden="true" className="hidden text-[var(--rule-strong)] lg:inline">/</span>
         <span className="kicker-accent sm:hidden">{label(l)} · </span>
         <span>{pick(STUDY_PARTS[l.part], lang)}</span>
@@ -157,7 +158,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
           />
           <p className="sans text-center text-small text-[var(--ink-soft)]">
-            <Link href="/study/1" className="hit">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
+            <Link href={lhref(lang, '/study/1')} className="hit">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
           </p>
         </div>
       </article>
@@ -210,7 +211,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
           <div className="annotated">
             <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
-              <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+              <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
               <ReviewLedger reviews={l.reviews} lang={lang} textLang={textLang} className="mt-12" />
               <ReadToEnd item={key} />
               <SuggestEdit page={`/study/${n}`} lang={lang} />
@@ -238,7 +239,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
                   </h2>
                   {study && <p className="sans mt-1 text-small text-[var(--ink-soft)]">{pick(C.autosave, lang)}</p>}
                 </div>
-                {study && <Link href="/study/notebook" className="btn btn-ghost btn-sm no-print">{pick(C.openNotebook, lang)}</Link>}
+                {study && <Link href={lhref(lang, '/study/notebook')} className="btn btn-ghost btn-sm no-print">{pick(C.openNotebook, lang)}</Link>}
               </div>
               {study ? (
                 <NotebookFields

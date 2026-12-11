@@ -10,6 +10,7 @@ import { SUGGEST, SUGGEST_KIND, SUGGEST_STATUS } from '@/lib/suggest-copy';
 import { listSuggestions, MAX_NOTE, suggestionCounts, SUGGESTION_STATUS, type SuggestionStatus } from '@/lib/suggestions';
 import { reviewSuggestionAction } from '@/app/suggest-actions';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * Suggested edits (F243): what members flagged on content pages, for admins only. Accept, decline
@@ -38,7 +39,7 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
     return (
       <Link
         key={id ?? 'all'}
-        href={id ? `/facilitate/suggestions?status=${id}` : '/facilitate/suggestions'}
+        href={lhref(lang, id ? `/facilitate/suggestions?status=${id}` : '/facilitate/suggestions')}
         aria-current={on ? 'page' : undefined}
         className={`sans inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-small font-medium transition-colors ${
           on ? 'border-transparent bg-[var(--ink)] text-[var(--paper)]' : 'border-[var(--glass-border)] bg-[var(--glass)] text-[var(--ink-soft)] hover:text-[var(--ink)]'
@@ -52,7 +53,7 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
 
   return (
     <div className="shell">
-      <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={c('deskKicker')} title={c('title')} dek={c('dek')} />
+      <PageHeader crumb={{ href: lhref(lang, '/facilitate'), label: t('desk', lang) }} kicker={c('deskKicker')} title={c('title')} dek={c('dek')} />
 
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
         <Stat label={cap(pick(SUGGEST_STATUS.new, lang))} value={counts.new} icon={<Inbox size={19} />} />
@@ -79,7 +80,7 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
               <div className="min-w-0 flex-1">
                 <p className="sans text-micro text-[var(--ink-soft)]">
                   {pick(SUGGEST_KIND[s.kind], lang)} · {c('onPage')}{' '}
-                  <Link href={s.page} className="mono break-all">{s.page}</Link>
+                  <Link href={lhref(lang, s.page)} className="mono break-all">{s.page}</Link>
                 </p>
                 <p className="sans mt-1 text-small text-[var(--ink-soft)]">
                   {c('from')} <span className="font-medium text-[var(--ink)]">{s.author ?? c('deleted')}</span> · <time dateTime={new Date(s.created_at).toISOString()}>{fmt(s.created_at)}</time>

@@ -7,6 +7,7 @@ import type { Lookback } from '@/lib/depth';
 import type { CheckClaim } from '@/lib/lesson-blocks';
 import { ReflectionField } from './reflection-field';
 import { ConfidenceCheck, type ConfidenceCheckLabels } from './lms/confidence-check';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 /**
  * The solo learner's depth blocks on a session page (critic panel F45, F98-F101), placed where the
@@ -90,9 +91,9 @@ export function SessionReflect({
         </div>
       ) : (
         <>
-          <p className="text-title font-medium italic leading-snug" lang={textLang !== lang ? textLang : undefined} dangerouslySetInnerHTML={{ __html: prompt }} />
+          <p className="text-title font-medium italic leading-snug" lang={textLang !== lang ? textLang : undefined} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, prompt) }} />
           <p className="sans mt-2 max-w-[60ch] text-small leading-relaxed text-[var(--ink-soft)]">{pick(DEPTH.reflectSignIn, lang)}</p>
-          <Link href={`/signup?next=${encodeURIComponent(`${returnTo}#${id}`)}`} className="btn btn-ghost btn-sm mt-4"><LogIn size={14} aria-hidden="true" /> {pick(DEPTH.reflectSignInCta, lang)}</Link>
+          <Link href={lhref(lang, `/signup?next=${encodeURIComponent(`${returnTo}#${id}`)}`)} className="btn btn-ghost btn-sm mt-4"><LogIn size={14} aria-hidden="true" /> {pick(DEPTH.reflectSignInCta, lang)}</Link>
         </>
       )}
     </section>
@@ -106,9 +107,9 @@ export function GoDeeper({ id, cite, html, lang, textLang }: { id: string; cite:
       <div className="deeper-spine" aria-hidden="true"><BookMarked size={18} /></div>
       <div className="min-w-0">
         <p className="kicker kicker-accent">{pick(DEPTH.deeperKicker, lang)}</p>
-        <h3 id={`${id}-h`} className="deeper-cite" lang={textLang !== lang ? textLang : undefined} dangerouslySetInnerHTML={{ __html: cite }} />
+        <h3 id={`${id}-h`} className="deeper-cite" lang={textLang !== lang ? textLang : undefined} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, cite) }} />
         <p className="sans deeper-look">{pick(DEPTH.deeperLook, lang)}</p>
-        <div className="deeper-body" lang={textLang !== lang ? textLang : undefined} dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="deeper-body" lang={textLang !== lang ? textLang : undefined} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, html) }} />
         <p className="sans deeper-note">{pick(DEPTH.deeperNote, lang)}</p>
       </div>
     </aside>
@@ -125,7 +126,7 @@ export function LookingBack({ part, partTitle, html, data, signedIn, lang, textL
       <div aria-hidden="true" className="lookback-glow" />
       <p className="kicker kicker-accent relative flex items-center gap-2"><Undo2 size={14} aria-hidden="true" /> {pick(DEPTH.lookKicker, lang)}</p>
       <h3 id="lookback-h" className="depth-title relative">{pick(DEPTH.lookTitle, lang).replace('{part}', `${part}`)}<span className="lookback-part"> · {partTitle}</span></h3>
-      <div className="lookback-body relative" lang={other} dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="lookback-body relative" lang={other} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, html) }} />
 
       <div className="relative mt-6 grid gap-6 border-t border-[var(--rule)] pt-5">
         <div className="min-w-0">
@@ -137,9 +138,9 @@ export function LookingBack({ part, partTitle, html, data, signedIn, lang, textL
               {data.reflections.map((r, i) => (
                 <li key={i}>
                   <p className="sans m-0 text-micro text-[var(--faint)]">
-                    <Link href={`/course/${r.n}`} className="font-medium">{pick(DEPTH.session, lang)} {r.n}</Link>
+                    <Link href={lhref(lang, `/course/${r.n}`)} className="font-medium">{pick(DEPTH.session, lang)} {r.n}</Link>
                     <span aria-hidden="true"> · </span>
-                    <span lang={other} dangerouslySetInnerHTML={{ __html: r.prompt }} />
+                    <span lang={other} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, r.prompt) }} />
                   </p>
                   <blockquote className="lookback-quote">{r.body}</blockquote>
                 </li>

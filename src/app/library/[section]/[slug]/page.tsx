@@ -11,6 +11,7 @@ import { noteVisit } from '@/lib/learner';
 import { seo } from '@/lib/seo';
 import { isGatedView } from '@/lib/seo-server';
 import { KNOWN, LIBRARY_ROUTE_SECTIONS } from '@/lib/known-paths';
+import { lhref } from '@/lib/lang-url';
 
 // Wonder (children's) is reachable but not listed, as on Marginalia, until its research pass is done.
 const SECTIONS = LIBRARY_ROUTE_SECTIONS;
@@ -47,7 +48,7 @@ export default async function LibraryArticlePage({ params }: { params: Promise<{
     if (!a) notFound();
     return (
       <div className="shell max-w-4xl">
-        <PageHeader crumb={{ href: `/library/${section}`, label: `${t('navLibrary', lang)} · ${label}` }} kicker={`${label} ${a.n}`} title={pick(a.title, lang)} dek={a.ref} />
+        <PageHeader crumb={{ href: lhref(lang, `/library/${section}`), label: `${t('navLibrary', lang)} · ${label}` }} kicker={`${label} ${a.n}`} title={pick(a.title, lang)} dek={a.ref} />
         <div className="paper rise rise-1 relative mt-10 overflow-hidden !rounded-surface p-6 sm:p-10">
           <p className="max-w-[var(--measure)] text-body leading-relaxed text-[var(--ink-soft)]">{libraryExcerpt(a, lang, 480)}</p>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--glass-strong)] to-transparent" />

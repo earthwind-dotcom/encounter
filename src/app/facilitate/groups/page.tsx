@@ -19,6 +19,7 @@ import { fill } from '@/lib/index-filter';
 import { siteUrl } from '@/lib/site';
 import Link from 'next/link';
 import { Printer } from 'lucide-react';
+import { lhref } from '@/lib/lang-url';
 
 const COPY = {
   groups: { en: 'Groups', es: 'Grupos', pt: 'Grupos' },
@@ -66,7 +67,7 @@ export default async function Groups() {
 
   return (
     <div className="shell">
-      <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={tx('groups')} title={tx('groups')} dek={tx('intro')} />
+      <PageHeader crumb={{ href: lhref(lang, '/facilitate'), label: t('desk', lang) }} kicker={tx('groups')} title={tx('groups')} dek={tx('intro')} />
       <div className="mt-8"><CreateCohortForm lang={lang} counts={{ course: unitsFor.course.length, study: unitsFor.study.length }} /></div>
 
       {cohorts.length === 0 && (
@@ -108,14 +109,14 @@ export default async function Groups() {
                   <p className="sans mt-1.5 text-small leading-snug text-[var(--ink-soft)]">{pick(COPY.inviteP, lang)}</p>
                   <p className="mt-3 flex flex-wrap gap-2">
                     <CopyLink value={joinUrl(siteUrl(), c.code)} label={pick(COPY.copy, lang)} done={pick(COPY.copied, lang)} />
-                    <Link href={`/facilitate/groups/${c.id}/card`} className="btn btn-ghost btn-sm"><Printer size={14} aria-hidden="true" /> {pick(COPY.card, lang)}</Link>
+                    <Link href={lhref(lang, `/facilitate/groups/${c.id}/card`)} className="btn btn-ghost btn-sm"><Printer size={14} aria-hidden="true" /> {pick(COPY.card, lang)}</Link>
                   </p>
                 </div>
               </div>
             )}
             {!c.archived && (
               <div className="mt-5 flex flex-wrap items-start gap-3">
-                <Link href={`/facilitate/groups/${c.id}/week`} className="btn" data-week-link>
+                <Link href={lhref(lang, `/facilitate/groups/${c.id}/week`)} className="btn" data-week-link>
                   {pick(GROUP_COURSE_COPY.planWeek, lang)} <ArrowRight size={15} aria-hidden="true" />
                 </Link>
                 <details className="course-switch group/cs">

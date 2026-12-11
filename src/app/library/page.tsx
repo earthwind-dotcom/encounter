@@ -11,6 +11,7 @@ import { IconTile, PageHeader } from '@/components/ui';
 import { CatalogFilter } from '@/components/indexes/catalog-filter';
 import { catalogLabels, IX } from '@/components/indexes/copy';
 import { seo } from '@/lib/seo';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -41,7 +42,7 @@ function Spine({ a, shelf, lang, signedIn, last }: { a: LibraryArticle; shelf: L
       <div className="spine">
         <p className="mono m-0 text-micro font-medium tracking-[.02em] text-[var(--shelf)]">{a.ref}</p>
         <h3 className="mt-2 text-body font-medium leading-snug" lang={own}>
-          <Link href={href} className="entry-link entry-title text-[var(--ink)]">{pick(a.title, lang)}</Link>
+          <Link href={lhref(lang, href)} className="entry-link entry-title text-[var(--ink)]">{pick(a.title, lang)}</Link>
         </h3>
         <p className="entry-clamp mt-2 text-small leading-relaxed text-[var(--ink-soft)]" lang={own}>{libraryExcerpt(a, lang, 150)}</p>
         <div className="sans mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4 text-small text-[var(--faint)]">
@@ -129,7 +130,7 @@ export default async function LibraryPage() {
                 <p id="lib-featured" className="kicker kicker-accent">{feature.resume ? pick(C.pickUp, lang) : `${pick(C.startWith, lang)} · ${LIBRARY_SECTIONS[feature.shelf].name}`}</p>
                 <p className="mono mt-4 text-small text-[var(--shelf)]">{feature.a.ref}</p>
                 <h2 className="mt-1 text-heading font-medium leading-[1.12] tracking-[-.012em]" lang={featureLang}>
-                  <Link href={`/library/${feature.shelf}/${feature.a.slug}`} className="entry-link entry-title text-[var(--ink)]">{pick(feature.a.title, lang)}</Link>
+                  <Link href={lhref(lang, `/library/${feature.shelf}/${feature.a.slug}`)} className="entry-link entry-title text-[var(--ink)]">{pick(feature.a.title, lang)}</Link>
                 </h2>
                 <p className="mt-3 max-w-[62ch] text-body leading-relaxed text-[var(--ink-soft)]" lang={featureLang}>{libraryExcerpt(feature.a, lang, 260)}</p>
               </div>
@@ -155,8 +156,8 @@ export default async function LibraryPage() {
                 </div>
               </div>
               <div className="sans flex flex-wrap items-center gap-x-5 gap-y-1 text-small font-medium md:justify-end">
-                {s.about && <Link href={`/library/${s.key}/about`} className="inline-flex min-h-11 items-center">{pick(C.howWorks, lang)}</Link>}
-                <Link href={`/library/${s.key}`} className="group inline-flex min-h-11 items-center gap-1.5">
+                {s.about && <Link href={lhref(lang, `/library/${s.key}/about`)} className="inline-flex min-h-11 items-center">{pick(C.howWorks, lang)}</Link>}
+                <Link href={lhref(lang, `/library/${s.key}`)} className="group inline-flex min-h-11 items-center gap-1.5">
                   {pick(C.wholeShelf, lang)} <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>

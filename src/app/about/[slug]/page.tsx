@@ -13,6 +13,7 @@ import { PHOTOS } from '@/lib/photos';
 import { seo } from '@/lib/seo';
 import { StaleNote } from '@/components/stale-note';
 import { KNOWN } from '@/lib/known-paths';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 export function generateStaticParams() {
   return KNOWN.about.params();
@@ -52,7 +53,7 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
             return (
               <li key={p.slug}>
                 <Link
-                  href={`/about/${p.slug}`}
+                  href={lhref(lang, `/about/${p.slug}`)}
                   aria-current={current ? 'page' : undefined}
                   className={`block rounded-control px-2.5 py-3 text-small leading-snug transition-colors ${
                     current ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'
@@ -89,7 +90,7 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
                   {pick({ en: 'Revised', es: 'Revisado', pt: 'Revisado' }, lang)} {doc.md.revised}
                 </p>
               )}
-              <div className="prose" dangerouslySetInnerHTML={{ __html: marginLabels(renderMarkdown(doc.md.body, doc.lang)) }} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(renderMarkdown(doc.md.body, doc.lang))) }} />
               {slug === 'reviewers' && <ReviewerRegister lang={lang} />}
             </article>
           )

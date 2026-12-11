@@ -5,6 +5,7 @@ import type { PathState } from '@/lib/learner-home';
 import type { Photo } from '@/lib/photos';
 import { PhotoFrame } from '@/components/photo';
 import { ProgressRing } from '@/components/ui';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * A course as one path (/course and /study): each part a band with its title, question and how
@@ -174,7 +175,7 @@ function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind:
             </h3>
             <p className="mt-2.5 max-w-[52ch] text-title italic leading-snug text-[var(--ink-soft)]">{stop.question}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Link href={stop.href} className="btn" aria-current={member ? 'step' : undefined}>
+              <Link href={lhref(lang, stop.href)} className="btn" aria-current={member ? 'step' : undefined}>
                 {cta}
                 <span className="sr-only">: {unit} {shown(stop)}</span>
                 <ArrowRight size={16} aria-hidden="true" />
@@ -195,7 +196,7 @@ function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind:
               </p>
               <p className="mt-2 text-ui leading-relaxed">{stop.practice.text}</p>
               {stop.practice.href && stop.practice.linkLabel && (
-                <Link href={stop.practice.href} className="sans mt-2 inline-flex min-h-11 items-center gap-1 text-small font-medium">
+                <Link href={lhref(lang, stop.practice.href)} className="sans mt-2 inline-flex min-h-11 items-center gap-1 text-small font-medium">
                   {stop.practice.linkLabel} <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               )}
@@ -212,7 +213,7 @@ function Stop({ stop, kind, member, lang, quiet }: { stop: PathStop; kind: PathK
   return (
     <li id={`stop-${stop.n}`} data-stop={stop.n} data-state={member ? stop.state : stop.locked ? 'locked' : 'open'} className="path-row relative">
       <Rail done={member && stop.state === 'done'} />
-      <Link href={stop.href} className="path-link group grid grid-cols-[44px_minmax(0,1fr)] items-start gap-x-3 rounded-control py-2.5 pr-2 text-[var(--ink)] sm:gap-x-4 sm:pr-3">
+      <Link href={lhref(lang, stop.href)} className="path-link group grid grid-cols-[44px_minmax(0,1fr)] items-start gap-x-3 rounded-control py-2.5 pr-2 text-[var(--ink)] sm:gap-x-4 sm:pr-3">
         <Node stop={stop} member={member} />
         <span className="flex min-w-0 flex-col items-start gap-1.5 pt-0.5 sm:flex-row sm:gap-3">
           <span className="min-w-0 flex-1">
@@ -311,7 +312,7 @@ export function CoursePath({
           <span aria-hidden="true" className={`relative z-[1] mx-auto mt-4 grid h-11 w-11 place-items-center rounded-full border-2 ${allDone ? 'border-transparent bg-[var(--ok)] text-[var(--paper)]' : 'border-[var(--gold)] bg-[var(--paper)] text-[var(--gold)]'}`}>
             <Flag size={18} />
           </span>
-          <Link href={finish.href} className={`path-finish-card paper lift group flex items-center gap-4 rounded-surface p-5 text-[var(--ink)] sm:p-6 ${allDone ? 'is-ready' : ''}`}>
+          <Link href={lhref(lang, finish.href)} className={`path-finish-card paper lift group flex items-center gap-4 rounded-surface p-5 text-[var(--ink)] sm:p-6 ${allDone ? 'is-ready' : ''}`}>
             <span className="min-w-0 flex-1">
               <span className="kicker kicker-accent block">{allDone ? pick(L.finished, lang) : pick(L.finishKicker, lang)}</span>
               <span className="mt-1.5 block text-title font-medium leading-tight group-hover:text-[var(--accent-ink)]">{finish.title}</span>

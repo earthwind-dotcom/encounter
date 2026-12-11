@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { setLanguage } from '@/app/actions';
+import { goToLanguage } from '@/components/lang-context';
 import { HTML_LANG, LANGS, PARTIAL_LANGS, t, type Lang } from '@/lib/i18n';
 
 function useSetLang() {
@@ -16,8 +17,7 @@ function useSetLang() {
     document.documentElement.lang = HTML_LANG[l];
     document.documentElement.dataset.elang = l;
     start(async () => {
-      await setLanguage(l);
-      router.refresh();
+      await goToLanguage(l, router, setLanguage);
     });
   };
   return [pending, set, target] as const;

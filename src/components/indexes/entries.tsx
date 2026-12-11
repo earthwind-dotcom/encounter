@@ -3,6 +3,7 @@ import { ArrowRight, Check, Clock } from 'lucide-react';
 import { EvidenceBar } from '@/components/ui';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { IX } from './copy';
+import { lhref } from '@/lib/lang-url';
 
 /** The session tags under an entry: each opens that session; the member's current one is lit. */
 export function SessionTags({ sessions, current, lang }: { sessions: number[]; current: number | null; lang: Lang }) {
@@ -10,7 +11,7 @@ export function SessionTags({ sessions, current, lang }: { sessions: number[]; c
   return (
     <span className="entry-over flex flex-wrap items-center gap-1.5">
       {sessions.map((n) => (
-        <Link key={n} href={`/course/${n}`} className="session-tag" data-current={n === current ? '' : undefined} aria-label={`${pick(IX.session, lang)} ${n}${n === current ? ` (${pick({ en: 'your session', es: 'tu sesión', pt: 'sua sessão' }, lang)})` : ''}`}>
+        <Link key={n} href={lhref(lang, `/course/${n}`)} className="session-tag" data-current={n === current ? '' : undefined} aria-label={`${pick(IX.session, lang)} ${n}${n === current ? ` (${pick({ en: 'your session', es: 'tu sesión', pt: 'sua sessão' }, lang)})` : ''}`}>
           {pick(IX.session, lang)} {n}
         </Link>
       ))}
@@ -40,7 +41,7 @@ export function QuestionRow({ q, member, current, lang, showUnread = true }: { q
       <span className="mono hidden pt-1 text-micro text-[var(--accent-ink)] sm:block" aria-hidden="true">{String(q.number).padStart(2, '0')}</span>
       <div className="min-w-0">
         <h3 className="m-0 text-body font-medium leading-snug" lang={q.inEnglish ? 'en' : undefined}>
-          <Link href={href} className="entry-link entry-title text-[var(--ink)]">{q.title}</Link>
+          <Link href={lhref(lang, href)} className="entry-link entry-title text-[var(--ink)]">{q.title}</Link>
         </h3>
         <p lang={q.inEnglish ? 'en' : undefined} className="entry-clamp mt-1.5 max-w-[68ch] text-ui leading-normal text-[var(--ink-soft)]">{q.short}</p>
         <EvidenceBar labels={q.labels} lang={lang} className="mt-3" />
@@ -72,7 +73,7 @@ export function FeatureQuestion({ q, kicker, current, lang, member }: { q: Quest
     <article className="entry feature-card flex h-full flex-col p-6 sm:p-8">
       <p className="kicker kicker-accent">{kicker}</p>
       <h3 className="mt-3 text-heading font-medium leading-[1.12] tracking-[-.012em]">
-        <Link href={href} className="entry-link entry-title text-[var(--ink)]">{q.title}</Link>
+        <Link href={lhref(lang, href)} className="entry-link entry-title text-[var(--ink)]">{q.title}</Link>
       </h3>
       <p className="feature-clamp mt-3 max-w-[56ch] text-body leading-relaxed text-[var(--ink-soft)]">{q.short}</p>
       <EvidenceBar labels={q.labels} lang={lang} className="mt-5" caption={pick({ en: 'How sure the evidence is', es: 'Qué tan segura es la evidencia', pt: 'Quão segura é a evidência' }, lang)} />
@@ -92,7 +93,7 @@ export function FeatureSmall({ q, lang, member }: { q: QuestionEntry; lang: Lang
   return (
     <article className="entry paper lift flex h-full flex-col p-5">
       <h3 className="m-0 text-body font-medium leading-snug" lang={q.inEnglish ? 'en' : undefined}>
-        <Link href={href} className="entry-link entry-title text-[var(--ink)]">{q.title}</Link>
+        <Link href={lhref(lang, href)} className="entry-link entry-title text-[var(--ink)]">{q.title}</Link>
       </h3>
       <p className="entry-clamp mt-1.5 hidden text-ui leading-normal text-[var(--ink-soft)] sm:block">{q.short}</p>
       <div className="sans mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-3 sm:pt-4 text-small text-[var(--faint)]">

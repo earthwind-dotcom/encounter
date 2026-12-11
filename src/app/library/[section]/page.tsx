@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/ui';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { seo } from '@/lib/seo';
 import { KNOWN, LIBRARY_ROUTE_SECTIONS } from '@/lib/known-paths';
+import { lhref } from '@/lib/lang-url';
 
 const SECTIONS = LIBRARY_ROUTE_SECTIONS;
 
@@ -43,7 +44,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
 
   return (
     <div className="shell max-w-4xl">
-      <PageHeader crumb={{ href: '/library', label: t('navLibrary', lang) }} kicker={`${articles.length} ${pick({ en: 'entries', es: 'entradas', pt: 'entradas' }, lang)}`} title={name} dek={blurb}>
+      <PageHeader crumb={{ href: lhref(lang, '/library'), label: t('navLibrary', lang) }} kicker={`${articles.length} ${pick({ en: 'entries', es: 'entradas', pt: 'entradas' }, lang)}`} title={name} dek={blurb}>
         {libraryAudience(section, lang) && <p className="audience-note rise rise-1 mt-5">{libraryAudience(section, lang)}</p>}
       </PageHeader>
 
@@ -60,7 +61,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
       <ol className="ruled rise rise-2 mt-8 list-none p-0">
         {articles.map((a) => (
           <li key={a.slug}>
-            <Link href={`/library/${section}/${a.slug}`} className="ruled-row group grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-start gap-3 px-1 py-5 text-[var(--ink)] sm:px-2">
+            <Link href={lhref(lang, `/library/${section}/${a.slug}`)} className="ruled-row group grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-start gap-3 px-1 py-5 text-[var(--ink)] sm:px-2">
               <span className="mono pt-1 text-micro text-[var(--accent)]">{a.n}</span>
               <span className="min-w-0">
                 <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent)]">{pick(a.title, lang)}</span>

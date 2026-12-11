@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookmarkCheck, Search, SearchX, X } from 'lucide-react';
 import { fill, fromSearch, isFiltering, keeps, toSearch, type FilterState } from '@/lib/index-filter';
+import { useLhref } from '@/components/lang-context';
 
 export interface CatalogLabels {
   /** Visually hidden label for the search field, e.g. "Search within Hard Questions". */
@@ -51,6 +52,7 @@ export function CatalogFilter({
   labels: CatalogLabels;
   children: React.ReactNode;
 }) {
+  const lh = useLhref();
   const [group, setGroup] = useState<string | null>(null);
   const [mineOn, setMineOn] = useState(false);
   const [q, setQ] = useState('');
@@ -160,7 +162,7 @@ export function CatalogFilter({
         <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
           <form
             role="search"
-            action="/search"
+            action={lh('/search')}
             className="catalog-search"
             onSubmit={(e) => {
               e.preventDefault();
@@ -219,7 +221,7 @@ export function CatalogFilter({
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-sm" onClick={clearAll}>{labels.clearAll}</button>
             {hits && (
-              <a href={`/search?q=${encodeURIComponent(term)}`} className="btn btn-sm btn-ghost">{labels.searchEverywhere}</a>
+              <a href={lh(`/search?q=${encodeURIComponent(term)}`)} className="btn btn-sm btn-ghost">{labels.searchEverywhere}</a>
             )}
           </div>
         </div>

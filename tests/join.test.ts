@@ -33,7 +33,7 @@ describe('group join links', () => {
 
   it('send "ask us about a group" to Talk with the church topic chosen', () => {
     expect(ASK_ABOUT_GROUP).toBe('/talk?topic=church');
-    for (const f of ['src/app/course/page.tsx', 'src/app/course/[n]/page.tsx']) expect(readFileSync(f, 'utf8')).toMatch(/href(=\{|: )ASK_ABOUT_GROUP/);
+    for (const f of ['src/app/course/page.tsx', 'src/app/course/[n]/page.tsx']) expect(readFileSync(f, 'utf8')).toMatch(/href(=\{|: )(lhref\(lang, )?ASK_ABOUT_GROUP/);
     expect(readFileSync('src/app/course/[n]/page.tsx', 'utf8')).not.toContain('Ask us about one near you');
   });
 });

@@ -1,5 +1,6 @@
 import type { Lang } from '@/lib/i18n';
 import type { GoogleError } from '@/lib/google';
+import { lhref } from '@/lib/lang-url';
 
 const COPY = {
   continue: { en: 'Continue with Google', es: 'Continuar con Google', pt: 'Continuar com o Google' },
@@ -65,7 +66,7 @@ function GoogleG() {
  */
 export function GoogleButton({ next = '/', lang, connect = false }: { next?: string; lang: Lang; connect?: boolean }) {
   return (
-    <a href={`/auth/google?next=${encodeURIComponent(next)}`} className="btn btn-ghost google-btn w-full" rel="nofollow">
+    <a href={lhref(lang, `/auth/google?next=${encodeURIComponent(next)}`)} className="btn btn-ghost google-btn w-full" rel="nofollow">
       <GoogleG />
       {connect ? COPY.connect[lang] : COPY.continue[lang]}
     </a>
@@ -79,7 +80,7 @@ export function GoogleChoice({ next, lang, signup = false }: { next: string; lan
       <GoogleButton next={next} lang={lang} />
       {signup && (
         <p className="sans mt-3 text-center text-micro leading-snug text-[var(--faint)]">
-          {COPY.agree[lang]} <a href="/privacy">{COPY.notice[lang]}</a>. {COPY.only[lang]}
+          {COPY.agree[lang]} <a href={lhref(lang, '/privacy')}>{COPY.notice[lang]}</a>. {COPY.only[lang]}
         </p>
       )}
       <div className="sans my-6 flex items-center gap-3 text-micro text-[var(--faint)]" role="separator">

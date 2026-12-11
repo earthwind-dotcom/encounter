@@ -10,6 +10,7 @@ import { CHECK_IN_HREF, FIRST_PRACTICES, STAGE_COPY } from '@/lib/stage-copy';
 import { FIRST, firstWeeksHref, FOLLOW, RHYTHM_HREF, STAGE_NAMES, THRESHOLD_HREF } from '@/lib/follow-copy';
 import { getFirstWeeks, getFollowPiece } from '@/lib/follow';
 import { FollowSpread } from '@/components/follow/follow-parts';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -46,21 +47,21 @@ export default async function FollowPage() {
             <span className="follow-step-icon"><MessageCircle size={16} aria-hidden="true" /></span>
             <span className="block text-body font-medium leading-snug">{p(FOLLOW.pray)}</span>
             <span className="sans mt-2 block text-small leading-relaxed text-[var(--ink-soft)]">{p(FOLLOW.prayBody)}</span>
-            <Link href={`${OFFER_HREF}#yes`} className="sans mt-3 inline-flex min-h-11 items-center gap-1.5 text-small font-medium">{p(FOLLOW.prayLink)} <ArrowRight size={14} aria-hidden="true" /></Link>
+            <Link href={lhref(lang, `${OFFER_HREF}#yes`)} className="sans mt-3 inline-flex min-h-11 items-center gap-1.5 text-small font-medium">{p(FOLLOW.prayLink)} <ArrowRight size={14} aria-hidden="true" /></Link>
           </li>
           <li className="follow-step">
             <span className="follow-step-icon"><Footprints size={16} aria-hidden="true" /></span>
             <span className="block text-body font-medium leading-snug">{p(STAGE_COPY.stepPractice)}</span>
             <ul className="sans mt-2 grid list-none gap-0 p-0 text-small">
               {FIRST_PRACTICES.map((x) => (
-                <li key={x.slug}><Link href={`/practices/${x.slug}`} className="inline-flex min-h-11 items-center">{pick(x.title, lang)}</Link></li>
+                <li key={x.slug}><Link href={lhref(lang, `/practices/${x.slug}`)} className="inline-flex min-h-11 items-center">{pick(x.title, lang)}</Link></li>
               ))}
             </ul>
           </li>
           <li className="follow-step">
             <span className="follow-step-icon"><HandHeart size={16} aria-hidden="true" /></span>
             <span className="block text-body font-medium leading-snug">{p(STAGE_COPY.stepPerson)}</span>
-            <Link href={CHECK_IN_HREF} className="btn btn-sm mt-3 max-w-full whitespace-normal text-left" data-check-in>{p(STAGE_COPY.checkIn)}</Link>
+            <Link href={lhref(lang, CHECK_IN_HREF)} className="btn btn-sm mt-3 max-w-full whitespace-normal text-left" data-check-in>{p(STAGE_COPY.checkIn)}</Link>
             <span className="sans mt-2 block text-micro leading-relaxed text-[var(--faint)]">{p(STAGE_COPY.checkInNote)}</span>
           </li>
         </ol>
@@ -74,7 +75,7 @@ export default async function FollowPage() {
         <ul className="mt-8 grid list-none gap-4 p-0 md:grid-cols-2">
           {road.map((r) => (
             <li key={r.href}>
-              <Link href={r.href} className="follow-door paper lift group flex h-full flex-col gap-4 rounded-surface p-6 text-[var(--ink)] sm:p-8" data-follow-door={r.href}>
+              <Link href={lhref(lang, r.href)} className="follow-door paper lift group flex h-full flex-col gap-4 rounded-surface p-6 text-[var(--ink)] sm:p-8" data-follow-door={r.href}>
                 <span className="flex items-center justify-between">
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">{r.icon}</span>
                   <span aria-hidden="true" className="mono text-micro tracking-[.18em] text-[var(--faint)]">{r.no}</span>
@@ -104,7 +105,7 @@ export default async function FollowPage() {
             <ol className="ruled m-0 mt-4 list-none p-0 lg:mt-0">
               {weeks.map((w, i) => (
                 <li key={w.slug}>
-                  <Link href={firstWeeksHref(w.slug)} className="ruled-row group grid grid-cols-[2rem_minmax(0,1fr)_auto] gap-x-3 py-5 text-[var(--ink)] sm:px-2" data-first-weeks={w.slug}>
+                  <Link href={lhref(lang, firstWeeksHref(w.slug))} className="ruled-row group grid grid-cols-[2rem_minmax(0,1fr)_auto] gap-x-3 py-5 text-[var(--ink)] sm:px-2" data-first-weeks={w.slug}>
                     <span aria-hidden="true" className="mono pt-1 text-micro tracking-[.14em] text-[var(--accent-ink)]">{['i', 'ii', 'iii', 'iv', 'v', 'vi'][i]}</span>
                     <span className="min-w-0">
                       <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]" lang={w.lang}>{w.title}</span>
@@ -128,8 +129,8 @@ export default async function FollowPage() {
         <h2 id="unsure-h" className="flex items-center gap-2 text-title font-medium leading-snug"><Compass size={18} aria-hidden="true" className="text-[var(--accent-ink)]" /> {p(FOLLOW.unsureTitle)}</h2>
         <p className="mt-3 max-w-[60ch] text-ui leading-relaxed text-[var(--ink-soft)]">{p(FOLLOW.unsureBody)}</p>
         <p className="sans mt-4 flex flex-wrap gap-x-6 gap-y-1 text-small font-medium">
-          <Link href={`${OFFER_HREF}#not-yet`} className="inline-flex min-h-11 items-center gap-1.5">{p(FOLLOW.notYet)} <ArrowRight size={14} aria-hidden="true" /></Link>
-          <Link href={OFFER_HREF} className="inline-flex min-h-11 items-center gap-1.5">{p(FOLLOW.offer)} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href={lhref(lang, `${OFFER_HREF}#not-yet`)} className="inline-flex min-h-11 items-center gap-1.5">{p(FOLLOW.notYet)} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href={lhref(lang, OFFER_HREF)} className="inline-flex min-h-11 items-center gap-1.5">{p(FOLLOW.offer)} <ArrowRight size={14} aria-hidden="true" /></Link>
         </p>
       </section>
     </div>

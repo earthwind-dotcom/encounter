@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, LockKeyhole } from 'lucide-react';
 import { t, type Lang } from '@/lib/i18n';
 import { signupHref } from '@/lib/access';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * The invitation on a public page, or the gate on a locked one: what a free account opens, and the
@@ -18,8 +19,8 @@ export function JoinPanel({ lang, next, title, body, className = '', id }: { lan
           <p className="mt-1 text-ui leading-relaxed text-[var(--ink-soft)]">{body}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href={signupHref(next)} className="btn">{t('signUp', lang)} <ArrowRight size={16} /></Link>
-          <Link href={`/signin?next=${encodeURIComponent(next)}`} className="btn btn-ghost">{t('signIn', lang)}</Link>
+          <Link href={lhref(lang, signupHref(next))} className="btn">{t('signUp', lang)} <ArrowRight size={16} /></Link>
+          <Link href={lhref(lang, `/signin?next=${encodeURIComponent(next)}`)} className="btn btn-ghost">{t('signIn', lang)}</Link>
         </div>
       </div>
     </section>

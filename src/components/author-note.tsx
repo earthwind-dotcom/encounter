@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { pick, type Lang } from '@/lib/i18n';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * Who writes Encounter, in plain words. The facts are Irwin's own (given 2026-11-29); nothing
@@ -47,8 +48,8 @@ export function AuthorStrip({ lang }: { lang: Lang }) {
           <p className="mt-3 max-w-[62ch] text-body leading-relaxed text-[var(--ink-soft)]">{pick(AUTHOR.story, lang)}</p>
         </div>
         <div className="flex flex-wrap gap-3 md:flex-col md:items-stretch">
-          <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} aria-hidden="true" /> {pick(AUTHOR.write, lang)}</Link>
-          <Link href="/about/what" className="hit sans group inline-flex items-center justify-center gap-1.5 text-small font-medium text-[var(--accent-ink)]">
+          <Link href={lhref(lang, '/talk')} className="btn btn-ghost"><MessageCircle size={16} aria-hidden="true" /> {pick(AUTHOR.write, lang)}</Link>
+          <Link href={lhref(lang, '/about/what')} className="hit sans group inline-flex items-center justify-center gap-1.5 text-small font-medium text-[var(--accent-ink)]">
             {pick(AUTHOR.more, lang)} <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>

@@ -15,6 +15,7 @@ import { JourneyTrack } from '@/components/lms/journey-track';
 import { LearnerTools } from '@/components/learner-tools';
 import { ReadingProgress } from '@/components/reading';
 import { StaleNote } from '@/components/stale-note';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 /** A plate for each piece, from the photographs the site already credits. */
 const PLATE: Record<string, { photo?: Photo; position: string }> = {
@@ -63,7 +64,7 @@ export default async function FirstNightPiece({ params }: { params: Promise<{ sl
       <ReadingProgress />
       <FollowSpread
         lang={lang}
-        crumb={{ href: FIRST_NIGHT_HREF, label: pick(FN.name, lang) }}
+        crumb={{ href: lhref(lang, FIRST_NIGHT_HREF), label: pick(FN.name, lang) }}
         kicker={`${pick(FN.step, lang)} ${i + 1} ${pick(FN.of, lang)} ${all.length}`}
         title={<span lang={piece.lang}>{piece.title}</span>}
         dek={<p className="m-0" lang={piece.lang}>{piece.short}</p>}
@@ -96,7 +97,7 @@ export default async function FirstNightPiece({ params }: { params: Promise<{ sl
       <div className="annotated mt-12 sm:mt-14">
         <div className="annot-main">
           <div className="reading-sheet rise rise-2">
-            <div className="prose" lang={piece.lang} dangerouslySetInnerHTML={{ __html: html }} />
+            <div className="prose" lang={piece.lang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, html) }} />
           </div>
 
           <section className="leader-checklist paper mt-12 !rounded-surface p-6 sm:p-8" aria-labelledby="checklist-h" data-checklist>
@@ -116,7 +117,7 @@ export default async function FirstNightPiece({ params }: { params: Promise<{ sl
             <h2 id="try-h" className="mt-3 text-title font-medium leading-snug" lang={piece.lang}>{piece.tryIt.title}</h2>
             <p className="mt-3 max-w-[60ch] text-body leading-relaxed text-[var(--ink-soft)]" lang={piece.lang}>{piece.tryIt.body}</p>
             {piece.tryIt.href && (
-              <Link href={piece.tryIt.href} className="btn btn-ghost btn-sm no-print mt-4 min-h-11">
+              <Link href={lhref(lang, piece.tryIt.href)} className="btn btn-ghost btn-sm no-print mt-4 min-h-11">
                 {piece.tryIt.link} <ArrowRight size={14} aria-hidden="true" />
               </Link>
             )}
@@ -131,7 +132,7 @@ export default async function FirstNightPiece({ params }: { params: Promise<{ sl
               <h2 id="from-h" className="margin-kicker flex items-center gap-2"><BookMarked size={13} aria-hidden="true" /> {pick(FN.builtFrom, lang)}</h2>
               <ul className="sources-list" lang={piece.lang}>
                 {piece.from.map((f) => (
-                  <li key={f.href + f.label}><Link href={f.href}>{f.label}</Link></li>
+                  <li key={f.href + f.label}><Link href={lhref(lang, f.href)}>{f.label}</Link></li>
                 ))}
               </ul>
             </section>
@@ -139,19 +140,19 @@ export default async function FirstNightPiece({ params }: { params: Promise<{ sl
 
           <nav aria-label={pick(FN.name, lang)} className="no-print mt-14 grid gap-6 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">
             {next ? (
-              <Link href={firstNightHref(next.slug)} className="group block text-[var(--ink)]" data-next-piece>
+              <Link href={lhref(lang, firstNightHref(next.slug))} className="group block text-[var(--ink)]" data-next-piece>
                 <span className="margin-kicker block">{pick(FN.next, lang)}</span>
                 <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]" lang={next.lang}>{next.title}</span>
                 <ArrowRight size={16} aria-hidden="true" className="mt-2 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
               </Link>
             ) : (
-              <Link href={FIRST_NIGHT_SUMMARY_HREF} className="group block text-[var(--ink)]" data-next-piece>
+              <Link href={lhref(lang, FIRST_NIGHT_SUMMARY_HREF)} className="group block text-[var(--ink)]" data-next-piece>
                 <span className="margin-kicker block">{pick(FN.finishKicker, lang)}</span>
                 <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{pick(FN.summaryTitle, lang)}</span>
                 <ArrowRight size={16} aria-hidden="true" className="mt-2 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
               </Link>
             )}
-            <Link href={FIRST_NIGHT_HREF} className="group block text-[var(--ink)]">
+            <Link href={lhref(lang, FIRST_NIGHT_HREF)} className="group block text-[var(--ink)]">
               <span className="margin-kicker block">{pick(FN.name, lang)}</span>
               <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{pick(FN.back, lang)}</span>
               <ArrowRight size={16} aria-hidden="true" className="mt-2 text-[var(--accent)] transition-transform group-hover:translate-x-1" />

@@ -15,6 +15,7 @@ import { PassagePicker } from '@/components/notebook/passage-picker';
 import { StudySwitcher } from '@/components/notebook/study-switcher';
 import { STUDY_COPY as C } from '../copy';
 import { describeItem } from '@/lib/describe-item';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -101,7 +102,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
           <h2 className="text-title font-medium">{pick(C.pickFirst, lang)}</h2>
           <p className="mb-6 mt-2 max-w-[62ch] leading-relaxed text-[var(--ink-soft)]">{pick(C.pickWhy, lang)}</p>
           {picker}
-          <p className="mt-6"><Link href="/study/1" className="hit sans inline-flex items-center gap-1.5 text-small font-medium">{pick(N.begin, lang)} <ArrowRight size={14} /></Link></p>
+          <p className="mt-6"><Link href={lhref(lang, '/study/1')} className="hit sans inline-flex items-center gap-1.5 text-small font-medium">{pick(N.begin, lang)} <ArrowRight size={14} /></Link></p>
         </section>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -121,7 +122,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
                       <div key={l.n} className="notebook-entry">
                         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-2">
                           <h3 className="text-body font-medium leading-snug">{l.step}</h3>
-                          <Link href={`/study/${l.n}#notebook`} className="sans no-print inline-flex items-center gap-1 text-micro font-medium">
+                          <Link href={lhref(lang, `/study/${l.n}#notebook`)} className="sans no-print inline-flex items-center gap-1 text-micro font-medium">
                             <PenLine size={13} /> {l.notebook.some((f) => entries[f.id]?.trim()) ? pick(N.edit, lang) : pick(N.write, lang)}
                           </Link>
                         </div>
@@ -169,7 +170,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
               const d = describeItem(n.item_key, lang);
               return (
                 <li key={n.item_key}>
-                  <Link href={d.href} className="well lift block h-full p-4 text-[var(--ink)] hover:!bg-[var(--glass-hover)]">
+                  <Link href={lhref(lang, d.href)} className="well lift block h-full p-4 text-[var(--ink)] hover:!bg-[var(--glass-hover)]">
                     <span className="block font-medium leading-snug">{d.title}</span>
                     <span className="mt-1.5 line-clamp-3 block whitespace-pre-line text-ui text-[var(--ink-soft)]">{n.body}</span>
                     <span className="sans mt-3 block text-micro text-[var(--faint)]">

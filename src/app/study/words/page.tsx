@@ -14,6 +14,7 @@ import { PageHeader } from '@/components/ui';
 import { WordReader } from '@/components/word-study/word-reader';
 import { STUDY_COPY as C } from '../copy';
 import { readerLabels, readerPassage } from '../word-reader-data';
+import { lhref } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -61,7 +62,7 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
   return (
     <div className="shell pb-24 pt-10">
       <PageHeader
-        crumb={{ href: '/study', label: pick(C.course, lang) }}
+        crumb={{ href: lhref(lang, '/study'), label: pick(C.course, lang) }}
         kicker={<span className="inline-flex items-center gap-2"><Languages size={14} /> {pick(W.kicker, lang)}</span>}
         title={pick(W.title, lang)}
         dek={pick(W.dek, lang)}
@@ -78,7 +79,7 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
             {missing && <p id="ref-error" role="alert" className="sans m-0 w-full text-small font-medium text-[var(--danger)]">{problem}</p>}
             <p className="sans m-0 flex w-full flex-wrap items-center gap-x-3 text-micro text-[var(--ink-soft)]">
               {pick(W.try, lang)}:
-              {tries.map((t) => <Link key={t} href={`/study/words?ref=${encodeURIComponent(t)}`} className="inline-flex min-h-11 items-center font-medium">{t}</Link>)}
+              {tries.map((t) => <Link key={t} href={lhref(lang, `/study/words?ref=${encodeURIComponent(t)}`)} className="inline-flex min-h-11 items-center font-medium">{t}</Link>)}
             </p>
           </form>
           {passage && (
@@ -96,15 +97,15 @@ export default async function WordStudyPage({ searchParams }: { searchParams: Pr
           <section className="paper p-5">
             <p className="kicker">{pick(W.method, lang)}</p>
             <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.methodBody, lang)}</p>
-            <Link href="/study/8" className="hit sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
+            <Link href={lhref(lang, '/study/8')} className="hit sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.lesson, lang)} <ArrowRight size={14} /></Link>
           </section>
           <section className="paper p-5">
             <p className="kicker">{pick(W.families, lang)}</p>
             <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">{pick(W.familiesBody, lang)}</p>
-            <Link href="/study/families" className="hit sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.familiesLink, lang)} <ArrowRight size={14} /></Link>
+            <Link href={lhref(lang, '/study/families')} className="hit sans mt-3 inline-flex items-center gap-1.5 text-small font-medium">{pick(W.familiesLink, lang)} <ArrowRight size={14} /></Link>
           </section>
           {study && (
-            <Link href="/study/notebook" className="paper lift flex items-center gap-3 rounded-surface p-4 text-[var(--ink)]">
+            <Link href={lhref(lang, '/study/notebook')} className="paper lift flex items-center gap-3 rounded-surface p-4 text-[var(--ink)]">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><NotebookPen size={18} /></span>
               <span className="min-w-0 text-small leading-snug text-[var(--ink-soft)]">{pick(W.notebook, lang)} <strong className="font-medium text-[var(--ink)]">{study.passage}</strong></span>
             </Link>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Check, LockKeyhole } from 'lucide-react';
 import type { OutlineModule } from './types';
 import { t as tr, type Lang } from '@/lib/i18n';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * The whole course as one path: a node per lesson, grouped by module, filled as you go, with
@@ -31,7 +32,7 @@ export function JourneyTrack({ modules, nextId, label, lockedLabel, lang = 'en' 
                   return (
                     <li key={l.id} className="relative flex flex-1 items-center">
                       <Link
-                        href={l.href}
+                        href={lhref(lang, l.href)}
                         // Status in words, not only colour: "01 Title, done" / ", up next".
                         aria-label={`${String(l.n).padStart(2, '0')} ${l.title}${l.done ? `, ${tr('statusDone', lang)}` : isNext ? `, ${tr('statusNext', lang)}` : ''}${l.locked && lockedLabel ? ` · ${lockedLabel}` : ''}`}
                         aria-current={isNext ? 'step' : undefined}

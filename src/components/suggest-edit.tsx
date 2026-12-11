@@ -5,6 +5,7 @@ import { pick, type Lang } from '@/lib/i18n';
 import { SUGGEST } from '@/lib/suggest-copy';
 import { suggestionKind } from '@/lib/suggestions';
 import { SuggestEditForm } from './suggest-edit-form';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * "Suggest an edit" under a content page's review line (F243). Signed-in members get a small form
@@ -23,7 +24,7 @@ export async function SuggestEdit({ page, lang, className = '' }: { page: string
         ) : (
           <p className="m-0">
             {pick(SUGGEST.signedOut, lang)}{' '}
-            <Link href={`/signin?next=${encodeURIComponent(page)}`} className="suggest-edit-link">{pick(SUGGEST.signIn, lang)}</Link>
+            <Link href={lhref(lang, `/signin?next=${encodeURIComponent(page)}`)} className="suggest-edit-link">{pick(SUGGEST.signIn, lang)}</Link>
           </p>
         )}
       </div>

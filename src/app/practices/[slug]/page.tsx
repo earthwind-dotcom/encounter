@@ -20,11 +20,12 @@ import { LearnerTools } from '@/components/learner-tools';
 import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { P } from '../copy';
-import { seo } from '@/lib/seo';
+import { editionsOf, seo } from '@/lib/seo';
 import { ReviewLedger } from '@/components/review-ledger';
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 const inline = new Marked();
 
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const lang = await getLang();
   const p = getPractice(slug, lang);
-  return p ? { title: p.title, description: p.short, ...seo(`/practices/${slug}`, lang, { title: p.title, description: p.short, type: 'article' }) } : {};
+  return p ? { title: p.title, description: p.short, ...seo(`/practices/${slug}`, lang, { title: p.title, description: p.short, type: 'article', editions: editionsOf((l) => getPractice(slug, l)?.translated) }) } : {};
 }
 
 export default async function PracticePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -61,7 +62,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
     <article className="shell pt-8">
       <ReadingProgress />
       <PageHeader
-        crumb={{ href: '/practices', label: pick(P.name, lang) }}
+        crumb={{ href: lhref(lang, '/practices'), label: pick(P.name, lang) }}
         kicker={`${pick(P.practice, lang)} · ${pick(PRACTICE_KINDS[p.kind], lang)}`}
         title={<span lang={p.lang}>{p.title}</span>}
         className="!pt-6 [&_h1]:max-w-[26ch]"
@@ -87,7 +88,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
           </section>
 
           <div className="reading-sheet rise rise-2 mt-10">
-            <div className="prose" lang={p.lang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
+            <div className="prose" lang={p.lang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
           </div>
 
           <section className="paper !rounded-surface no-print mt-12 p-6" aria-labelledby="checkin">
@@ -106,7 +107,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
             <section className="mt-14" aria-labelledby="sources">
               <h2 id="sources" className="margin-kicker flex items-center gap-2"><BookMarked size={13} aria-hidden="true" /> {pick(P.sources, lang)}</h2>
               <ul className="sources-list">
-                {p.sources.map((r, k) => <li key={k} dangerouslySetInnerHTML={{ __html: inline.parseInline(r) as string }} />)}
+                {p.sources.map((r, k) => <li key={k} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, inline.parseInline(r) as string) }} />)}
               </ul>
             </section>
           )}
@@ -121,7 +122,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
                 <ul className="m-0 list-none p-0">
                   {p.related.map((r) => (
                     <li key={r.href} className="border-b border-[var(--rule)] last:border-b-0">
-                      <Link href={r.href} className="sans group flex min-h-11 items-start gap-2 py-2.5 text-small leading-snug text-[var(--ink)] hover:text-[var(--accent-ink)]">
+                      <Link href={lhref(lang, r.href)} className="sans group flex min-h-11 items-start gap-2 py-2.5 text-small leading-snug text-[var(--ink)] hover:text-[var(--accent-ink)]">
                         <ArrowRight size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                         <span>
                           {r.label}
@@ -135,13 +136,13 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
             )}
             <div className="space-y-6">
               {next && next.slug !== slug && (
-                <Link href={`/practices/${next.slug}`} className="group block text-[var(--ink)]">
+                <Link href={lhref(lang, `/practices/${next.slug}`)} className="group block text-[var(--ink)]">
                   <span className="margin-kicker block">{pick(P.next, lang)}</span>
                   <span className="block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]">{next.title}</span>
                   <ArrowRight size={16} aria-hidden="true" className="mt-2 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
                 </Link>
               )}
-              <Link href="/talk" className="sans group flex min-h-11 items-center gap-3 border-t border-[var(--rule)] pt-5 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
+              <Link href={lhref(lang, '/talk')} className="sans group flex min-h-11 items-center gap-3 border-t border-[var(--rule)] pt-5 text-small font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">
                 <IconTile className="!h-9 !w-9"><MessageCircle size={16} /></IconTile>
                 {t('navTalk', lang)}
               </Link>

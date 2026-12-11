@@ -6,6 +6,7 @@ import { ResetForm } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick } from '@/lib/i18n';
 import { AuthShell } from '@/components/auth-shell';
+import { lhref } from '@/lib/lang-url';
 
 const TITLE = { en: 'Choose a new password', es: 'Elige una contraseña nueva', pt: 'Escolha uma senha nova' };
 
@@ -23,7 +24,7 @@ export default async function Reset({ params }: { params: Promise<{ token: strin
       <AuthShell title={pick({ en: 'This link has run out.', es: 'Este enlace ya venció.', pt: 'Este link expirou.' }, lang)}>
         <p className="mt-6 text-[var(--ink-soft)] lg:mt-0">
           {pick({ en: 'Reset links work once and only for a while.', es: 'Los enlaces funcionan una vez y solo por un tiempo.', pt: 'Os links funcionam uma vez e só por um tempo.' }, lang)}{' '}
-          <Link href="/forgot">{pick({ en: 'Get a new one', es: 'Pide uno nuevo', pt: 'Peça um novo' }, lang)}</Link>.
+          <Link href={lhref(lang, '/forgot')}>{pick({ en: 'Get a new one', es: 'Pide uno nuevo', pt: 'Peça um novo' }, lang)}</Link>.
         </p>
       </AuthShell>
     );

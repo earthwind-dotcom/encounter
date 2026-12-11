@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Check, ChevronDown, Headphones, ListTree, LockKeyhole, PlayCircle } from 'lucide-react';
 import type { OutlineModule } from './types';
+import { useLhref } from '@/components/lang-context';
 
 /**
  * The course outline beside a lesson: every module and lesson, what's done, where you are.
@@ -19,6 +20,7 @@ export function CourseOutline({
   currentId: string;
   labels: { outline: string; done: string; of: string; minutes: string; show: string; hide: string; locked?: string };
 }) {
+  const lh = useLhref();
   const all = modules.flatMap((m) => m.lessons);
   const done = all.filter((l) => l.done).length;
   const pct = all.length ? Math.round((done / all.length) * 100) : 0;
@@ -90,7 +92,7 @@ export function CourseOutline({
                     return (
                       <li key={l.id} className="relative">
                         <Link
-                          href={l.href}
+                          href={lh(l.href)}
                           aria-current={current ? 'page' : undefined}
                           className={`group relative flex items-start gap-3 rounded-control py-2 pl-5 pr-2 text-small leading-snug transition-colors ${
                             current ? 'bg-[var(--accent-soft)] text-[var(--ink)]' : 'text-[var(--ink-soft)] hover:bg-[var(--glass-inner-hover)] hover:text-[var(--ink)]'

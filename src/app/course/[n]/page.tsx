@@ -34,7 +34,7 @@ import { practiceDays } from '@/lib/practice';
 import { hasStage } from '@/lib/learner';
 import { StageAsk } from '@/components/stage-ask';
 import { Marked } from 'marked';
-import { breadcrumbLd, ldGraph, learningResourceLd, seo } from '@/lib/seo';
+import { breadcrumbLd, ldGraph, learningResourceLd, editionsOf, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { Byline } from '@/components/byline';
 import { OFFER_HREF } from '@/lib/routes';
@@ -51,6 +51,7 @@ import { GoDeeper, LookingBack, SessionCheck, SessionReflect } from '@/component
 import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 // Session passages are our own frontmatter; italics mark book titles (*Annals*).
 const inline = new Marked();
@@ -109,7 +110,7 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
   if (!s) return {};
   const path = `/course/${s.n}`;
   const title = `${pick(SESSION, lang)} ${s.n}: ${s.title}`;
-  return { title, description: s.question, ...seo(path, lang, { title, description: s.question, type: 'article', gated: await isGatedView(path) }) };
+  return { title, description: s.question, ...seo(path, lang, { title, description: s.question, type: 'article', gated: await isGatedView(path), editions: editionsOf((l) => getSession(s.n, l)?.translated) }) };
 }
 
 export default async function SessionPage({ params }: { params: Promise<{ n: string }> }) {
@@ -180,12 +181,12 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
   const courseName = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
   const ld = ldGraph(
     learningResourceLd({ path: `/course/${n}`, name: `${label(s)}: ${s.title}`, description: s.question, lang: textLang, minutes: s.minutes, position: n, course: { name: courseName, path: '/course' }, free: !gateFor(`/course/${n}`) }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/course' }, { name: `${label(s)}: ${s.title}`, path: `/course/${n}` }]),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/course' }, { name: `${label(s)}: ${s.title}`, path: `/course/${n}` }], lang),
   );
   const headBlock = (
     <header className="rise">
       <p className="kicker lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
-        <Link href="/course" className="kicker kicker-accent hidden hover:text-[var(--ink)] lg:inline">{t('navCourse', lang)}</Link>
+        <Link href={lhref(lang, '/course')} className="kicker kicker-accent hidden hover:text-[var(--ink)] lg:inline">{t('navCourse', lang)}</Link>
         <span aria-hidden="true" className="hidden text-[var(--rule-strong)] lg:inline">/</span>
         <span className="kicker-accent sm:hidden">{label(s)} · </span>
         <span>{pick(UNIT, lang)} {s.unit}<span className="hidden sm:inline"> · {pick(UNITS[s.unit], lang)}</span></span>
@@ -196,7 +197,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           <h1 className="page-title max-w-[24ch]" lang={textLang}>{s.title}</h1>
           <p className="sans mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-[var(--ink-soft)] sm:mt-4">
             <span className="inline-flex items-center gap-1.5"><Clock size={14} aria-hidden="true" /> {sessionTime(s.minutes, lang, !!s.practice)}</span>
-            <span className="inline-flex items-center gap-1.5"><BookOpen size={14} aria-hidden="true" /> <span dangerouslySetInnerHTML={{ __html: inline.parseInline(s.passage.replace(/\.$/, '')) as string }} /></span>
+            <span className="inline-flex items-center gap-1.5"><BookOpen size={14} aria-hidden="true" /> <span dangerouslySetInnerHTML={{ __html: localizeLinks(lang, inline.parseInline(s.passage.replace(/\.$/, '')) as string) }} /></span>
             {done.has(key) && <span className="pill pill-ok">{pick(L.completed, lang)}</span>}
             {s.status === 'outline' && <span className="pill">{pick({ en: 'Outline', es: 'Esquema', pt: 'Esboço' }, lang)}</span>}
           </p>
@@ -230,7 +231,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
           />
           <SessionQuestions questions={raises} lang={lang} />
           <p className="sans text-center text-small text-[var(--ink-soft)]">
-            <Link href="/course/1" className="hit">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
+            <Link href={lhref(lang, '/course/1')} className="hit">{pick({ en: 'Start with Session 1, free and open', es: 'Empieza con la sesión 1, abierta y gratis', pt: 'Comece pela sessão 1, aberta e grátis' }, lang)}</Link>
           </p>
         </div>
       </article>
@@ -312,7 +313,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
             />
             {studyRef && (
               <p className="sans mt-3 text-small">
-                <Link href={`/study/words?ref=${encodeURIComponent(studyRef)}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-[var(--accent-ink)]">
+                <Link href={lhref(lang, `/study/words?ref=${encodeURIComponent(studyRef)}`)} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-[var(--accent-ink)]">
                   <Languages size={15} aria-hidden="true" /> {pick(L.studyPassage, lang)}
                 </Link>
               </p>
@@ -334,7 +335,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               {blocks.map((b, i) =>
                 b.kind === 'html' ? (
                   // Later runs carry on the step count of the first (`.prose-cont` in globals.css).
-                  <div key={i} className={`prose lesson-prose${i ? ' prose-cont' : ''}`} lang={textLang} dangerouslySetInnerHTML={{ __html: marginGlosses(marginLabels(b.html)) }} />
+                  <div key={i} className={`prose lesson-prose${i ? ' prose-cont' : ''}`} lang={textLang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginGlosses(marginLabels(b.html))) }} />
                 ) : b.kind === 'behind' ? (
                   <BehindThis key={i} id={behindId(behind++)} title={b.title} refs={b.refs} html={b.html} lang={lang} textLang={textLang} translated={s.translated} />
                 ) : b.kind === 'check' ? (
@@ -374,7 +375,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 <>
                   <p className="text-title font-medium italic leading-snug">{pick(IMPRESSION.label, lang)}</p>
                   <p className="sans mt-2 max-w-[60ch] text-small leading-relaxed text-[var(--ink-soft)]">{pick(IMPRESSION.signIn, lang)}</p>
-                  <Link href={`/signup?next=${encodeURIComponent('/course/1#first-impression')}`} className="btn btn-ghost btn-sm mt-4"><LogIn size={14} aria-hidden="true" /> {pick(L.signIn, lang)}</Link>
+                  <Link href={lhref(lang, `/signup?next=${encodeURIComponent('/course/1#first-impression')}`)} className="btn btn-ghost btn-sm mt-4"><LogIn size={14} aria-hidden="true" /> {pick(L.signIn, lang)}</Link>
                 </>
               )}
             </section>
@@ -393,7 +394,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               <p className="relative mt-6 max-w-[40ch] text-title italic leading-snug">{pick(IMPRESSION.thenPrompt, lang)}</p>
               <p className="sans relative mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-micro text-[var(--faint)]">
                 <span className="inline-flex items-center gap-1.5"><Lock size={12} aria-hidden="true" /> {pick(IMPRESSION.thenPrivate, lang)}</span>
-                <Link href="/course/1#first-impression" className="font-medium">{pick(IMPRESSION.openSession1, lang)}</Link>
+                <Link href={lhref(lang, '/course/1#first-impression')} className="font-medium">{pick(IMPRESSION.openSession1, lang)}</Link>
               </p>
             </section>
           )}
@@ -442,8 +443,8 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 )}
               </p>
               <div className="relative mt-6 flex flex-wrap gap-3">
-                <Link href={OFFER_HREF} className="btn">{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link>
-                <Link href="/talk" className="btn btn-ghost"><MessageCircle size={16} /> {t('navTalk', lang)}</Link>
+                <Link href={lhref(lang, OFFER_HREF)} className="btn">{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link>
+                <Link href={lhref(lang, '/talk')} className="btn btn-ghost"><MessageCircle size={16} /> {t('navTalk', lang)}</Link>
               </div>
             </section>
           )}
@@ -462,7 +463,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                   { href: '/talk', icon: <MessageCircle size={18} />, title: t('navTalk', lang), body: pick({ en: 'Questions, doubts, or a decision you want to say out loud. A real person reads every message.', es: 'Preguntas, dudas o una decisión que quieres decir en voz alta. Una persona real lee cada mensaje.', pt: 'Perguntas, dúvidas ou uma decisão que você quer dizer em voz alta. Uma pessoa real lê cada mensagem.' }, lang) },
                 ].map((x) => (
                   <li key={x.title}>
-                    <Link href={x.href} className="paper lift flex h-full flex-col gap-3 rounded-surface p-5 text-[var(--ink)]">
+                    <Link href={lhref(lang, x.href)} className="paper lift flex h-full flex-col gap-3 rounded-surface p-5 text-[var(--ink)]">
                       <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]">{x.icon}</span>
                       <span className="text-body font-medium leading-snug">{x.title}</span>
                       <span className="sans text-small leading-relaxed text-[var(--ink-soft)]">{x.body}</span>
@@ -472,9 +473,9 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
               </ul>
               <p className="sans mt-5 text-ui text-[var(--ink-soft)]">
                 {pick({ en: 'Wondering what following Jesus would actually mean?', es: '¿Te preguntas qué significaría de verdad seguir a Jesús?', pt: 'Quer saber o que seguir Jesus significaria de verdade?' }, lang)}{' '}
-                <Link href={OFFER_HREF}>{pick({ en: 'Read it in plain words', es: 'Léelo en palabras sencillas', pt: 'Leia em palavras simples' }, lang)}</Link>.{' '}
+                <Link href={lhref(lang, OFFER_HREF)}>{pick({ en: 'Read it in plain words', es: 'Léelo en palabras sencillas', pt: 'Leia em palavras simples' }, lang)}</Link>.{' '}
                 {pick({ en: 'Already said yes?', es: '¿Ya dijiste que sí?', pt: 'Já disse sim?' }, lang)}{' '}
-                <Link href={FOLLOW_HREF} data-follow-link>{pick(FOLLOW.name, lang)}</Link>.
+                <Link href={lhref(lang, FOLLOW_HREF)} data-follow-link>{pick(FOLLOW.name, lang)}</Link>.
               </p>
             </section>
           )}
@@ -494,7 +495,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
                 <Users size={17} /> {pick({ en: 'Facilitator guide', es: 'Guía para facilitadores', pt: 'Guia do facilitador' }, lang)}
                 <ChevronDown size={16} className="ml-auto transition-transform group-open:rotate-180" />
               </summary>
-              <div className="prose mt-6" lang={textLang} dangerouslySetInnerHTML={{ __html: promoteLeadLabels(renderMarkdown(s.facilitator, textLang)) }} />
+              <div className="prose mt-6" lang={textLang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, promoteLeadLabels(renderMarkdown(s.facilitator, textLang))) }} />
             </details>
           )}
 

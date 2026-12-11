@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { MessageCircle, RotateCcw } from 'lucide-react';
 import { pick } from '@/lib/i18n';
 import { useDocLang } from './doc-lang';
+import { lhref } from '@/lib/lang-url';
 
 export const STATE_COPY = {
   loading: { en: 'Loading', es: 'Cargando', pt: 'Carregando' },
@@ -47,12 +48,12 @@ export function ErrorPanel({ error, retry, plainLinks = false }: { error: Error 
           <button type="button" className="btn" onClick={() => retry()}>
             <RotateCcw size={16} aria-hidden="true" /> {c('retry')}
           </button>
-          <A href="/talk" className="btn btn-ghost">
+          <A href={lhref(lang, '/talk')} className="btn btn-ghost">
             <MessageCircle size={16} aria-hidden="true" /> {c('talk')}
           </A>
         </p>
         <p className="sans relative mt-6 text-small">
-          <A href="/">{c('home')}</A>
+          <A href={lhref(lang, '/')}>{c('home')}</A>
         </p>
         {error.digest && <p className="mono relative mt-6 text-micro text-[var(--ink-soft)]">{c('code')}: {error.digest}</p>}
       </div>

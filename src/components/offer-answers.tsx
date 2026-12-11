@@ -4,6 +4,7 @@ import { pick, type Lang } from '@/lib/i18n';
 import { CHECK_IN_HREF, FIRST_PRACTICES, STAGE_COPY } from '@/lib/stage-copy';
 import { DOORS, type DoorId } from '@/lib/finish';
 import { FOLLOW_HREF } from '@/lib/follow-copy';
+import { lhref } from '@/lib/lang-url';
 
 type T = Record<Lang, string>;
 
@@ -81,7 +82,7 @@ export function OfferAnswers({ lang }: { lang: Lang }) {
                 <span className="block font-medium leading-snug">{c('stepPractice')}</span>
                 <ul className="sans mt-1 grid list-none gap-1 p-0 text-small">
                   {FIRST_PRACTICES.map((x) => (
-                    <li key={x.slug}><Link href={`/practices/${x.slug}`}>{pick(x.title, lang)}</Link></li>
+                    <li key={x.slug}><Link href={lhref(lang, `/practices/${x.slug}`)}>{pick(x.title, lang)}</Link></li>
                   ))}
                 </ul>
               </div>
@@ -90,12 +91,12 @@ export function OfferAnswers({ lang }: { lang: Lang }) {
               <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]"><MessageCircle size={15} aria-hidden="true" /></span>
               <div className="min-w-0">
                 <span className="block font-medium leading-snug">{c('stepPerson')}</span>
-                <Link href={CHECK_IN_HREF} className="btn btn-sm mt-2 max-w-full whitespace-normal text-left">{c('checkIn')}</Link>
+                <Link href={lhref(lang, CHECK_IN_HREF)} className="btn btn-sm mt-2 max-w-full whitespace-normal text-left">{c('checkIn')}</Link>
                 <span className="sans mt-2 block text-micro leading-relaxed text-[var(--faint)]">{c('checkInNote')}</span>
               </div>
             </li>
           </ol>
-          <Link href={FOLLOW_HREF} className="btn btn-ghost mt-6 max-w-full whitespace-normal text-left" data-follow-link>
+          <Link href={lhref(lang, FOLLOW_HREF)} className="btn btn-ghost mt-6 max-w-full whitespace-normal text-left" data-follow-link>
             <Sunrise size={15} aria-hidden="true" /> {c('stepNext')} <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
@@ -105,8 +106,8 @@ export function OfferAnswers({ lang }: { lang: Lang }) {
         {head('not-yet')}
         <p className="mt-4 max-w-[60ch] text-body leading-relaxed">{p(A.notYet)}</p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href="/practices" className="btn btn-ghost btn-sm"><Footprints size={14} aria-hidden="true" /> {p(A.practices)}</Link>
-          <Link href="/questions" className="btn btn-ghost btn-sm"><HelpCircle size={14} aria-hidden="true" /> {p(A.questions)}</Link>
+          <Link href={lhref(lang, '/practices')} className="btn btn-ghost btn-sm"><Footprints size={14} aria-hidden="true" /> {p(A.practices)}</Link>
+          <Link href={lhref(lang, '/questions')} className="btn btn-ghost btn-sm"><HelpCircle size={14} aria-hidden="true" /> {p(A.questions)}</Link>
         </div>
         <p className="sans mt-5 text-small text-[var(--ink-soft)]">{p(A.comeBack)}</p>
       </section>
@@ -114,7 +115,7 @@ export function OfferAnswers({ lang }: { lang: Lang }) {
       <section id="no" className="answer-section paper !rounded-surface p-6 sm:p-8" aria-labelledby="no-h">
         {head('no')}
         <p className="mt-4 max-w-[60ch] text-body leading-relaxed">{c('notForMe')}</p>
-        <Link href="/library" className="sans mt-5 inline-flex items-center gap-1.5 text-small font-medium">
+        <Link href={lhref(lang, '/library')} className="sans mt-5 inline-flex items-center gap-1.5 text-small font-medium">
           <Library size={14} aria-hidden="true" /> {p(A.library)} <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </section>

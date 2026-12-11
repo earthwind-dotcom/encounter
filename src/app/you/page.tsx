@@ -40,6 +40,7 @@ import { ThemeChoice } from '@/components/settings-menu';
 import { StagePicker } from '@/components/stage-picker';
 import { TrackCard, type TrackPart } from '@/components/you/track-card';
 import { NotebookPanel } from '@/components/you/notebook-panel';
+import { lhref } from '@/lib/lang-url';
 
 const Y = {
   title: { en: 'You', es: 'Tú', pt: 'Você' },
@@ -258,9 +259,9 @@ export default async function YouPage() {
       <li key={href}>
         {opts.download ? (
           // A plain link: a file download, not a page, so no client-side navigation.
-          <a href={href} download className={cls} data-export-notes="">{inner}</a>
+          <a href={lhref(lang, href)} download className={cls} data-export-notes="">{inner}</a>
         ) : (
-          <Link href={href} className={cls}>{inner}</Link>
+          <Link href={lhref(lang, href)} className={cls}>{inner}</Link>
         )}
       </li>
     );
@@ -280,8 +281,8 @@ export default async function YouPage() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <Link href="/study/notebook" className="btn btn-ghost btn-sm"><NotebookPen size={15} aria-hidden="true" /> {t('notebook', lang)}</Link>
-            <Link href="/account" className="btn btn-ghost btn-sm"><Settings size={15} aria-hidden="true" /> {c('settings')}</Link>
+            <Link href={lhref(lang, '/study/notebook')} className="btn btn-ghost btn-sm"><NotebookPen size={15} aria-hidden="true" /> {t('notebook', lang)}</Link>
+            <Link href={lhref(lang, '/account')} className="btn btn-ghost btn-sm"><Settings size={15} aria-hidden="true" /> {c('settings')}</Link>
           </div>
         </div>
         <p className="sans relative mt-6 flex items-start gap-2 border-t border-[var(--rule)] pt-4 text-small leading-relaxed text-[var(--ink-soft)]">
@@ -300,9 +301,10 @@ export default async function YouPage() {
         </div>
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           <TrackCard
+            lang={lang}
             id="you-course"
             name={c('courseName')}
-            href="/course"
+            href={lhref(lang, '/course')}
             ring={rings.course}
             unit={c('sessionsDone')}
             of={c('of')}
@@ -312,9 +314,10 @@ export default async function YouPage() {
             finished={rings.course.done === rings.course.total ? { href: '/course/complete', label: c('finishedCourse') } : null}
           />
           <TrackCard
+            lang={lang}
             id="you-study"
             name={c('studyName')}
-            href="/study"
+            href={lhref(lang, '/study')}
             ring={rings.study}
             unit={c('lessonsDone')}
             of={c('of')}
@@ -366,11 +369,11 @@ export default async function YouPage() {
             <p className="m-0 max-w-[56ch] text-ui italic leading-relaxed text-[var(--ink-soft)]">{c('nbEmpty')}</p>
           )}
           <div className="mt-5 flex flex-wrap gap-2.5 border-t border-[var(--rule)] pt-5">
-            <Link href="/study/notebook" className="btn btn-ghost btn-sm">{c('nbOpen')} <ArrowRight size={14} aria-hidden="true" /></Link>
+            <Link href={lhref(lang, '/study/notebook')} className="btn btn-ghost btn-sm">{c('nbOpen')} <ArrowRight size={14} aria-hidden="true" /></Link>
             {writings.length > 0 ? (
-              <a href="/api/notebook/export" download className="btn btn-ghost btn-sm" data-export-notes=""><Download size={14} aria-hidden="true" /> {c('nbExport')}</a>
+              <a href={lhref(lang, '/api/notebook/export')} download className="btn btn-ghost btn-sm" data-export-notes=""><Download size={14} aria-hidden="true" /> {c('nbExport')}</a>
             ) : (
-              done.size === 0 && <Link href="/course/1" className="btn btn-sm">{c('nbStart')} <ArrowRight size={14} aria-hidden="true" /></Link>
+              done.size === 0 && <Link href={lhref(lang, '/course/1')} className="btn btn-sm">{c('nbStart')} <ArrowRight size={14} aria-hidden="true" /></Link>
             )}
           </div>
         </div>
@@ -385,7 +388,7 @@ export default async function YouPage() {
             <ul className="m-0 mt-3 list-none p-0">
               {questions.slice(0, 6).map((q) => (
                 <li key={q.slug} className="border-b border-[var(--rule)] last:border-0">
-                  <Link href={`/questions/${q.slug}`} className="group flex min-h-11 items-center gap-3 py-2 text-[var(--ink)]">
+                  <Link href={lhref(lang, `/questions/${q.slug}`)} className="group flex min-h-11 items-center gap-3 py-2 text-[var(--ink)]">
                     <span className="min-w-0 flex-1 text-ui leading-snug group-hover:text-[var(--accent-ink)]">{q.title}</span>
                     <ArrowRight size={14} aria-hidden="true" className="shrink-0 text-[var(--faint)]" />
                   </Link>
@@ -395,7 +398,7 @@ export default async function YouPage() {
           ) : (
             <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('hqEmpty')}</p>
           )}
-          <Link href="/questions" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('hqBrowse')} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href={lhref(lang, '/questions')} className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('hqBrowse')} <ArrowRight size={14} aria-hidden="true" /></Link>
         </section>
 
         <section className="paper flex flex-col p-5 sm:p-6" aria-labelledby="you-pr-h">
@@ -405,7 +408,7 @@ export default async function YouPage() {
             <ul className="m-0 mt-3 list-none p-0">
               {tried.slice(0, 6).map(({ p, last }) => (
                 <li key={p.slug} className="border-b border-[var(--rule)] last:border-0">
-                  <Link href={`/practices/${p.slug}`} className="group flex min-h-11 items-center gap-3 py-2 text-[var(--ink)]">
+                  <Link href={lhref(lang, `/practices/${p.slug}`)} className="group flex min-h-11 items-center gap-3 py-2 text-[var(--ink)]">
                     <span className="min-w-0 flex-1">
                       <span className="block text-ui leading-snug group-hover:text-[var(--accent-ink)]">{p.title}</span>
                       <span className="sans block text-micro text-[var(--faint)]">{c('lastTried').replace('{date}', shortDate(last, lang))}</span>
@@ -418,7 +421,7 @@ export default async function YouPage() {
           ) : (
             <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('practiceEmpty')}</p>
           )}
-          <Link href="/practices" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('practiceBrowse')} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href={lhref(lang, '/practices')} className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('practiceBrowse')} <ArrowRight size={14} aria-hidden="true" /></Link>
         </section>
 
         <section className="paper flex flex-col p-5 sm:p-6" aria-labelledby="you-group-h">
@@ -428,13 +431,13 @@ export default async function YouPage() {
               <h2 id="you-group-h" className="mt-1.5 text-title font-medium leading-tight">{group.name}</h2>
               {group.facilitator_name && <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('with')} {group.facilitator_name}</p>}
               <p className="sans mt-3 flex gap-2 text-micro leading-relaxed text-[var(--ink-soft)]"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" /> {c(group.course === 'study' ? 'groupSeesStudy' : 'groupSees')}</p>
-              <Link href="/account#group" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupManage')} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href={lhref(lang, '/account#group')} className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupManage')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </>
           ) : (
             <>
               <h2 id="you-group-h" className="sr-only">{c('group')}</h2>
               <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('groupNone')}</p>
-              <Link href="/account#group" className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupJoin')} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href={lhref(lang, '/account#group')} className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupJoin')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </>
           )}
         </section>
@@ -455,7 +458,7 @@ export default async function YouPage() {
             </summary>
             <div className="px-5 pb-6 sm:px-6">
               <p className="sans max-w-[62ch] text-small leading-relaxed text-[var(--ink-soft)]">
-                {c('stageBody')} <Link href={OFFER_HREF}>{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link> · <Link href="/talk">{t('navTalk', lang)}</Link>
+                {c('stageBody')} <Link href={lhref(lang, OFFER_HREF)}>{pick({ en: 'What it means, in plain words', es: 'Qué significa, en palabras sencillas', pt: 'O que significa, em palavras simples' }, lang)}</Link> · <Link href={lhref(lang, '/talk')}>{t('navTalk', lang)}</Link>
               </p>
               <StagePicker initial={stageRows[0]?.stage ?? null} lang={lang} />
             </div>
@@ -500,7 +503,7 @@ export default async function YouPage() {
                   <li key={k} className="flex gap-2.5"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" /> {c(k)}</li>
                 ))}
               </ul>
-              <Link href="/privacy" className="hit sans mt-4 inline-flex items-center gap-1.5 text-small font-medium">{c('privacyLink')} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href={lhref(lang, '/privacy')} className="hit sans mt-4 inline-flex items-center gap-1.5 text-small font-medium">{c('privacyLink')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </div>
             <div className="paper p-5 sm:p-6" id="device">
               <p className="text-ui font-medium">{c('signOutTitle')}</p>

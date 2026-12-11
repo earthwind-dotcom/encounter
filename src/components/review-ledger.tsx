@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, CircleDashed, ShieldCheck } from 'lucide-react';
 import { pick, type Lang } from '@/lib/i18n';
 import { getRegister, REVIEW_COPY as C, reviewMonth, type Review } from '@/lib/reviews';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * The quiet "Review" line under a page's sources (F237): who checked what, and when. With no
@@ -39,7 +40,7 @@ export function ReviewLedger({ reviews, lang, textLang = lang, className = '' }:
             <p className="m-0 mt-1">{pick(C.noneBody, lang)}</p>
           </>
         )}
-        <Link href="/about/reviewers" className="review-ledger-link group">
+        <Link href={lhref(lang, '/about/reviewers')} className="review-ledger-link group">
           {pick(C.how, lang)}
           <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
         </Link>

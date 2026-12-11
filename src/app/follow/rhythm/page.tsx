@@ -11,6 +11,7 @@ import { getPractices, PRACTICE_KINDS, type Practice } from '@/lib/practices';
 import { followNote } from '@/lib/follow';
 import { FOLLOW, FOLLOW_HREF, OPEN_QUESTIONS, PIECE, RHYTHM, RHYTHM_HREF, RHYTHM_READ, RHYTHM_REST, SERVE_KEY, STAGE_NAMES, THRESHOLD_HREF } from '@/lib/follow-copy';
 import { FollowNotebook, FollowSpread } from '@/components/follow/follow-parts';
+import { lhref } from '@/lib/lang-url';
 
 type T = Record<Lang, string>;
 
@@ -27,7 +28,7 @@ const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 function PracticeRow({ p, lang }: { p: Practice; lang: Lang }) {
   return (
     <li>
-      <Link href={`/practices/${p.slug}`} className="ruled-row group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-4 text-[var(--ink)] sm:px-2" data-practice={p.slug}>
+      <Link href={lhref(lang, `/practices/${p.slug}`)} className="ruled-row group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-4 text-[var(--ink)] sm:px-2" data-practice={p.slug}>
         <span className="min-w-0">
           <span className="sans block text-micro font-medium text-[var(--faint)]">{pick(PRACTICE_KINDS[p.kind], lang)}</span>
           <span className="mt-1 block text-body font-medium leading-snug group-hover:text-[var(--accent-ink)]" lang={p.lang}>{p.title}</span>
@@ -65,7 +66,7 @@ export default async function RhythmPage() {
       body: p(RHYTHM.readBody),
       children: read && <ul className="ruled m-0 mt-6 list-none p-0"><PracticeRow p={read} lang={lang} /></ul>,
       aside: (
-        <Link href={'/study/words?ref=Mark%201'} className="sans inline-flex min-h-11 items-center gap-1.5 text-small font-medium">
+        <Link href={lhref(lang, '/study/words?ref=Mark%201')} className="sans inline-flex min-h-11 items-center gap-1.5 text-small font-medium">
           {p(RHYTHM.readOpen)} <ArrowRight size={14} aria-hidden="true" />
         </Link>
       ),
@@ -123,7 +124,7 @@ export default async function RhythmPage() {
         <ul className="ruled m-0 mt-6 list-none p-0">
           {open.map((q) => (
             <li key={q.slug}>
-              <Link href={`/questions/${q.slug}`} className="ruled-row group flex items-center justify-between gap-4 py-3.5 text-[var(--ink)] sm:px-2">
+              <Link href={lhref(lang, `/questions/${q.slug}`)} className="ruled-row group flex items-center justify-between gap-4 py-3.5 text-[var(--ink)] sm:px-2">
                 <span className="text-body leading-snug group-hover:text-[var(--accent-ink)]" lang={q.lang}>{q.title}</span>
                 <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
               </Link>
@@ -139,7 +140,7 @@ export default async function RhythmPage() {
       body: p(RHYTHM.whereBody),
       aside: <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">{p(RHYTHM.whereAside)}</p>,
       children: (
-        <Link href="/you#stage" className="btn btn-ghost btn-sm mt-5">{p(RHYTHM.whereLink)} <ArrowRight size={14} aria-hidden="true" /></Link>
+        <Link href={lhref(lang, '/you#stage')} className="btn btn-ghost btn-sm mt-5">{p(RHYTHM.whereLink)} <ArrowRight size={14} aria-hidden="true" /></Link>
       ),
     },
   ];
@@ -148,7 +149,7 @@ export default async function RhythmPage() {
     <div className="shell pb-16">
       <FollowSpread
         lang={lang}
-        crumb={{ href: FOLLOW_HREF, label: p(FOLLOW.name) }}
+        crumb={{ href: lhref(lang, FOLLOW_HREF), label: p(FOLLOW.name) }}
         kicker={p(STAGE_NAMES.rhythm)}
         title={p(RHYTHM.title)}
         dek={<p className="m-0">{p(RHYTHM.dek)}</p>}
@@ -186,8 +187,8 @@ export default async function RhythmPage() {
             <h2 id="end-h" className="flex items-center gap-2 text-title font-medium leading-snug"><Sunrise size={18} aria-hidden="true" className="text-[var(--accent-ink)]" /> {p(RHYTHM.endTitle)}</h2>
             <p className="mt-3 max-w-[60ch] text-ui leading-relaxed text-[var(--ink-soft)]">{p(RHYTHM.endBody)}</p>
             <p className="sans mt-4 flex flex-wrap gap-x-6 gap-y-1 text-small font-medium">
-              <Link href={THRESHOLD_HREF} className="inline-flex min-h-11 items-center gap-1.5">{p(RHYTHM.thresholdLink)} <ArrowRight size={14} aria-hidden="true" /></Link>
-              <Link href={FOLLOW_HREF} className="inline-flex min-h-11 items-center gap-1.5">{p(PIECE.back)} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href={lhref(lang, THRESHOLD_HREF)} className="inline-flex min-h-11 items-center gap-1.5">{p(RHYTHM.thresholdLink)} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href={lhref(lang, FOLLOW_HREF)} className="inline-flex min-h-11 items-center gap-1.5">{p(PIECE.back)} <ArrowRight size={14} aria-hidden="true" /></Link>
             </p>
           </section>
         </div>

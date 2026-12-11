@@ -19,6 +19,7 @@ import { PHOTOS } from '@/lib/photos';
 import { STUDY_COPY as C } from './copy';
 import { breadcrumbLd, courseLd, ldGraph, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
+import { lhref } from '@/lib/lang-url';
 
 const DESCRIPTION: Record<Lang, string> = { en: '{Lessons} lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: '{Lessons} lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.', pt: '{Lessons} lições para ler com cuidado qualquer passagem da Bíblia: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança.' };
 
@@ -104,7 +105,7 @@ export default async function StudyPage() {
       lang,
       parts: lessons.map((l) => ({ name: `${pick(C.lesson, lang)} ${l.pos}: ${l.title}`, path: `/study/${l.n}`, minutes: l.minutes })),
     }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: pick(C.course, lang), path: '/study' }]),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: pick(C.course, lang), path: '/study' }], lang),
   );
 
   return (
@@ -176,7 +177,7 @@ export default async function StudyPage() {
             />
           )}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <Link href={user ? '/study/notebook' : '/signup?next=/study/notebook'} className="paper lift block rounded-surface p-5 text-[var(--ink)]">
+            <Link href={lhref(lang, user ? '/study/notebook' : '/signup?next=/study/notebook')} className="paper lift block rounded-surface p-5 text-[var(--ink)]">
               <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} aria-hidden="true" /> {pick(C.yourNotebook, lang)}</p>
               <p className="mt-2 text-body font-medium leading-snug">{study ? study.passage : pick({ en: 'One passage, every step, in your words.', es: 'Un pasaje, cada paso, con tus palabras.', pt: 'Uma passagem, cada passo, com suas palavras.' }, lang)}</p>
               <p className="sans mt-1 text-small text-[var(--ink-soft)]">
@@ -185,7 +186,7 @@ export default async function StudyPage() {
                   : pick({ en: 'By the end you have a full study you wrote yourself. Private to you.', es: 'Al final tienes un estudio completo escrito por ti. Privado.', pt: 'No fim você tem um estudo completo escrito por você. Só você vê.' }, lang)}
               </p>
             </Link>
-            <Link href={user ? '/study/words' : '/signup?next=/study/words'} className="paper lift flex items-start gap-3 rounded-surface p-5 text-[var(--ink)]">
+            <Link href={lhref(lang, user ? '/study/words' : '/signup?next=/study/words')} className="paper lift flex items-start gap-3 rounded-surface p-5 text-[var(--ink)]">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><Languages size={18} aria-hidden="true" /></span>
               <span className="min-w-0">
                 <span className="kicker kicker-accent block">{pick({ en: 'Word study', es: 'Estudio de palabras', pt: 'Estudo de palavras' }, lang)}</span>
@@ -205,7 +206,7 @@ export default async function StudyPage() {
                 lang,
               )}
             </p>
-            <Link href="/course" className="hit sans mt-3 inline-block text-small font-medium">{pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)} →</Link>
+            <Link href={lhref(lang, '/course')} className="hit sans mt-3 inline-block text-small font-medium">{pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)} →</Link>
           </section>
           <section className="paper p-5" aria-labelledby="src-h">
             <h2 id="src-h" className="kicker flex items-center gap-2"><GraduationCap size={13} /> {pick({ en: 'Where the method comes from', es: 'De dónde viene el método', pt: 'De onde vem o método' }, lang)}</h2>

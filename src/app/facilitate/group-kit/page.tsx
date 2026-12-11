@@ -9,6 +9,7 @@ import { Footprints, Printer } from 'lucide-react';
 import { PageHeader } from '@/components/ui';
 import { FIRST_NIGHT_HREF, FN } from '@/lib/first-night-copy';
 import { StaleNote } from '@/components/stale-note';
+import { lhref, localizeLinks } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -24,13 +25,13 @@ export default async function GroupKit() {
   if (!doc) notFound();
   return (
     <div className="shell" lang={doc.lang}>
-      <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={pick({ en: 'Guide', es: 'Guía', pt: 'Guia' }, lang)} title={doc.title}>
-        <Link href="/facilitate/group-kit/run-sheet" className="btn btn-sm mt-6 min-h-11"><Printer size={14} aria-hidden="true" /> {pick({ en: 'Make a printable run sheet', es: 'Hacer una hoja imprimible', pt: 'Fazer um roteiro para imprimir' }, lang)}</Link>
-        <Link href={FIRST_NIGHT_HREF} className="btn btn-ghost btn-sm ml-2 mt-6 min-h-11" data-first-night><Footprints size={14} aria-hidden="true" /> {pick(FN.kitLine, lang)}</Link>
+      <PageHeader crumb={{ href: lhref(lang, '/facilitate'), label: t('desk', lang) }} kicker={pick({ en: 'Guide', es: 'Guía', pt: 'Guia' }, lang)} title={doc.title}>
+        <Link href={lhref(lang, '/facilitate/group-kit/run-sheet')} className="btn btn-sm mt-6 min-h-11"><Printer size={14} aria-hidden="true" /> {pick({ en: 'Make a printable run sheet', es: 'Hacer una hoja imprimible', pt: 'Fazer um roteiro para imprimir' }, lang)}</Link>
+        <Link href={lhref(lang, FIRST_NIGHT_HREF)} className="btn btn-ghost btn-sm ml-2 mt-6 min-h-11" data-first-night><Footprints size={14} aria-hidden="true" /> {pick(FN.kitLine, lang)}</Link>
       </PageHeader>
       {doc.stale && <StaleNote lang={lang} className="article mt-6" />}
       <div className="paper rise rise-1 mt-10 rounded-surface p-6 sm:p-10">
-        <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: localizeLinks(lang, doc.html) }} />
       </div>
     </div>
   );

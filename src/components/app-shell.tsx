@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
 import {
   ArrowRight,
   BookOpen,
@@ -29,6 +28,7 @@ import { isCurrent } from './nav-links';
 import { Initials } from './account-menu';
 import { isBibleRoute, isLearnRoute, isReaderRoute, isYouRoute, signupNext } from '@/lib/shell-routes';
 import { signupHref } from '@/lib/access';
+import { useBarePath, useLhref } from '@/components/lang-context';
 
 /* ------------------------------------------------------------------ data from the server */
 
@@ -80,6 +80,7 @@ const TRACK_ICONS = { course: GraduationCap, study: BookOpenText, practices: Spr
 
 /** The Learn destinations as rows: an icon, the name, one line, and the member's progress. */
 function LearnList({ tracks, path, onPick, itemRole }: { tracks: LearnTrack[]; path: string; onPick?: (href: string) => void; itemRole?: string }) {
+  const lh = useLhref();
   return (
     <ul className="m-0 list-none space-y-1 p-0" role={itemRole ? 'none' : undefined}>
       {tracks.map((tr) => {
@@ -89,7 +90,7 @@ function LearnList({ tracks, path, onPick, itemRole }: { tracks: LearnTrack[]; p
         return (
           <li key={tr.href}>
             <Link
-              href={tr.href}
+              href={lh(tr.href)}
               aria-current={here}
               onClick={() => onPick?.(tr.href)}
               className="learn-row group flex min-h-11 items-start gap-3.5 rounded-control px-3 py-3 outline-none"
@@ -125,7 +126,7 @@ function LearnList({ tracks, path, onPick, itemRole }: { tracks: LearnTrack[]; p
  * a click outside closes it, and any navigation closes it.
  */
 export function LearnMenu({ label, tracks }: { label: string; tracks: LearnTrack[] }) {
-  const path = usePathname();
+  const path = useBarePath();
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === path;
   const wrap = useRef<HTMLDivElement>(null);
@@ -180,7 +181,7 @@ export function LearnMenu({ label, tracks }: { label: string; tracks: LearnTrack
 /** A bottom sheet as a native modal <dialog>: focus trap, Escape and the top layer come from the browser. */
 export function Sheet({ id, label, closeLabel, children, className = '' }: { id: string; label: string; closeLabel: string; children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const path = usePathname();
+  const path = useBarePath();
   useEffect(() => ref.current?.close(), [path]);
   return (
     <dialog id={id} ref={ref} aria-label={label} className={`sheet ${className}`} onClick={(e) => e.target === ref.current && ref.current?.close()}>
@@ -206,8 +207,9 @@ const closeIfHere = (path: string, href: string, id: string) => {
 
 /** "Create free account", coming back to the page it was clicked on (F168). */
 export function SignUpLink({ className, children, onClick }: { className?: string; children: React.ReactNode; onClick?: () => void }) {
-  const path = usePathname();
-  return <Link href={signupHref(signupNext(path))} className={className} onClick={onClick}>{children}</Link>;
+  const lh = useLhref();
+  const path = useBarePath();
+  return <Link href={lh(signupHref(lh(signupNext(path))))} className={className} onClick={onClick}>{children}</Link>;
 }
 
 /**
@@ -215,7 +217,7 @@ export function SignUpLink({ className, children, onClick }: { className?: strin
  * tab; a visitor's opens the same "You" sheet as the tab (sign in, create account, talk).
  */
 export function YouButton({ name, label }: { name: string | null; label: string }) {
-  const path = usePathname();
+  const path = useBarePath();
   if (name)
     return (
       <Link href="/you" aria-label={label} title={label} aria-current={path === '/you' ? 'page' : undefined} data-you-button="" className="grid h-11 w-11 place-items-center rounded-full lg:hidden">
@@ -231,17 +233,18 @@ export function YouButton({ name, label }: { name: string | null; label: string 
 
 /** Renders its children everywhere but the home page (the member home has its own Continue card). */
 export function NotOnHome({ children }: { children: React.ReactNode }) {
-  return usePathname() === '/' ? null : <>{children}</>;
+  return useBarePath() === '/' ? null : <>{children}</>;
 }
 
 /** On a lesson page, the phone top bar points back to the course it belongs to. */
 export function ReaderBack({ labels }: { labels: ShellLabels['back'] }) {
-  const path = usePathname();
+  const lh = useLhref();
+  const path = useBarePath();
   if (!isReaderRoute(path)) return null;
   const course = path.startsWith('/course');
   return (
     <Link
-      href={course ? '/course' : '/study'}
+      href={lh(course ? '/course' : '/study')}
       data-reader-back=""
       className="sans -ml-1 inline-flex h-11 min-w-0 items-center gap-0.5 rounded-full pl-1.5 pr-3 text-small font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] lg:hidden"
     >
@@ -276,7 +279,8 @@ export function TabBar({
   /** Theme and language controls (server-rendered labels, client controls). */
   settings: React.ReactNode;
 }) {
-  const path = usePathname();
+  const lh = useLhref();
+  const path = useBarePath();
   const reader = isReaderRoute(path);
   const learnOn = isLearnRoute(path);
   const youOn = isYouRoute(path);
@@ -289,7 +293,7 @@ export function TabBar({
   );
   const linkTab = (href: string, on: boolean, icon: React.ReactNode, text: string) => (
     <li>
-      <Link href={href} aria-current={path === href ? 'page' : on ? 'true' : undefined} data-on={on || undefined} className="tab">
+      <Link href={lh(href)} aria-current={path === href ? 'page' : on ? 'true' : undefined} data-on={on || undefined} className="tab">
         {tab(icon, text)}
       </Link>
     </li>
@@ -307,7 +311,7 @@ export function TabBar({
     return (
       <li key={l.href}>
         <Link
-          href={l.href}
+          href={lh(l.href)}
           aria-current={isCurrent(path, l.href) ? 'page' : undefined}
           onClick={() => closeIfHere(path, l.href, 'sheet-you')}
           className="learn-row sans flex min-h-12 items-center gap-3 rounded-control px-3 text-ui font-medium text-[var(--ink)]"
@@ -340,7 +344,7 @@ export function TabBar({
       <Sheet id="sheet-learn" label={labels.learn} closeLabel={labels.close}>
         <div className="px-3 pb-2">
           {resume && (
-            <Link href={resume.href} onClick={() => closeIfHere(path, resume.href, 'sheet-learn')} className="learn-resume mx-1 mb-2 flex items-center gap-3 rounded-control px-4 py-3.5">
+            <Link href={lh(resume.href)} onClick={() => closeIfHere(path, resume.href, 'sheet-learn')} className="learn-resume mx-1 mb-2 flex items-center gap-3 rounded-control px-4 py-3.5">
               <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-[var(--on-accent)]">
                 <Play size={15} fill="currentColor" />
               </span>

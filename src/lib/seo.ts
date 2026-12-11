@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { LANGS, type Lang } from './i18n';
+import { isLocalizable, languageAlternates, lhref } from './lang-url';
 import { siteUrl } from './site';
 
 /**
@@ -38,7 +39,16 @@ export interface SeoOptions {
   type?: 'website' | 'article';
   /** True for a signed-out view of a page that needs an account: keep it out of the index, follow its links. */
   gated?: boolean;
+  /**
+   * The languages this page's text is actually written in (English always). Default: all three,
+   * for pages whose words are all interface copy. A content page passes editionsOf(...), so
+   * hreflang lists only real translations and an English fallback points its canonical at English.
+   */
+  editions?: readonly Lang[];
 }
+
+/** The editions of a content page: English, plus every language whose text is translated. */
+export const editionsOf = (isTranslated: (l: Lang) => boolean | undefined): Lang[] => LANGS.filter((l) => l === 'en' || !!isTranslated(l));
 
 /**
  * The metadata every page shares. Spread it into a generateMetadata result, after title and
@@ -46,9 +56,15 @@ export interface SeoOptions {
  * so it carries siteName and type as well.
  */
 export function seo(path: string, lang: Lang, o: SeoOptions = {}): Metadata {
-  const url = canonicalUrl(path);
+  const local = isLocalizable(path);
+  const editions = o.editions ?? LANGS;
+  // This page's own address (og:url, what a share carries), and the one search should index: the
+  // same, unless the text here is an English fallback, which defers to the English page.
+  const url = canonicalUrl(local ? lhref(lang, path) : path);
+  const canonical = local && editions.includes(lang) ? url : canonicalUrl(path);
+  const languages = local ? Object.fromEntries(Object.entries(languageAlternates(path, editions)).map(([k, v]) => [k, canonicalUrl(v)])) : undefined;
   return {
-    alternates: { canonical: url },
+    alternates: { canonical, ...(languages ? { languages } : {}) },
     openGraph: {
       siteName: SITE_NAME,
       type: o.type ?? 'website',
@@ -78,6 +94,9 @@ export const LD_LANG: Record<Lang, string> = { en: 'en', es: 'es-MX', pt: 'pt-BR
 export const AUTHOR_NAME = 'Irwin Ortega';
 
 const id = (path: string, frag: string) => `${canonicalUrl(path)}#${frag}`;
+/** A page's URL in the language it is written in (/es/... for Spanish): JSON-LD names that edition. */
+const at = (lang: Lang, path: string) => canonicalUrl(lhref(lang, path));
+const idAt = (lang: Lang, path: string, frag: string) => `${at(lang, path)}#${frag}`;
 export const ORG_ID = () => id('/', 'organization');
 export const AUTHOR_ID = () => id('/about/what', 'irwin');
 export const WEBSITE_ID = () => id('/', 'website');
@@ -126,10 +145,10 @@ export function websiteLd(lang: Lang): JsonLd {
 export interface Crumb { name: string; path: string }
 
 /** Home › section › page. Positions count from 1; every item is an absolute URL. */
-export function breadcrumbLd(crumbs: Crumb[]): JsonLd {
+export function breadcrumbLd(crumbs: Crumb[], lang: Lang = 'en'): JsonLd {
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: canonicalUrl(c.path) })),
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: at(lang, c.path) })),
   };
 }
 
@@ -157,10 +176,10 @@ export function courseLd(c: CourseLdInput): JsonLd {
   const total = c.parts.reduce((s, p) => s + p.minutes, 0);
   return {
     '@type': 'Course',
-    '@id': id(c.path, 'course'),
+    '@id': idAt(c.lang, c.path, 'course'),
     name: c.name,
     description: c.description,
-    url: canonicalUrl(c.path),
+    url: at(c.lang, c.path),
     inLanguage: LD_LANG[c.lang],
     isAccessibleForFree: true,
     provider: { '@type': 'Organization', '@id': ORG_ID(), name: SITE_NAME, url: canonicalUrl('/') },
@@ -172,7 +191,7 @@ export function courseLd(c: CourseLdInput): JsonLd {
       courseWorkload: isoMinutes(total),
       inLanguage: LD_LANG[c.lang],
     },
-    syllabusSections: c.parts.map((p) => ({ '@type': 'Syllabus', name: p.name, url: canonicalUrl(p.path), timeRequired: isoMinutes(p.minutes) })),
+    syllabusSections: c.parts.map((p) => ({ '@type': 'Syllabus', name: p.name, url: at(c.lang, p.path), timeRequired: isoMinutes(p.minutes) })),
   };
 }
 
@@ -193,17 +212,17 @@ export interface ResourceLdInput {
 export function learningResourceLd(r: ResourceLdInput): JsonLd {
   return {
     '@type': 'LearningResource',
-    '@id': id(r.path, 'resource'),
+    '@id': idAt(r.lang, r.path, 'resource'),
     name: r.name,
     description: r.description,
-    url: canonicalUrl(r.path),
+    url: at(r.lang, r.path),
     inLanguage: LD_LANG[r.lang],
     learningResourceType: 'Lesson',
     timeRequired: isoMinutes(r.minutes),
     position: r.position,
     isAccessibleForFree: true,
     ...(r.free ? {} : { conditionsOfAccess: 'A free account' }),
-    isPartOf: { '@type': 'Course', '@id': id(r.course.path, 'course'), name: r.course.name, url: canonicalUrl(r.course.path) },
+    isPartOf: { '@type': 'Course', '@id': idAt(r.lang, r.course.path, 'course'), name: r.course.name, url: at(r.lang, r.course.path) },
     author: { '@id': AUTHOR_ID() },
     publisher: { '@id': ORG_ID() },
   };
@@ -255,8 +274,8 @@ export interface ArticleLdInput {
 export function articleLd(a: ArticleLdInput): JsonLd[] {
   const page: JsonLd = {
     '@type': 'WebPage',
-    '@id': canonicalUrl(a.path),
-    url: canonicalUrl(a.path),
+    '@id': at(a.lang, a.path),
+    url: at(a.lang, a.path),
     name: a.headline,
     inLanguage: LD_LANG[a.lang],
     isPartOf: { '@id': WEBSITE_ID() },
@@ -269,14 +288,14 @@ export function articleLd(a: ArticleLdInput): JsonLd[] {
   };
   const article: JsonLd = {
     '@type': 'Article',
-    '@id': id(a.path, 'article'),
+    '@id': idAt(a.lang, a.path, 'article'),
     headline: a.headline.length > 110 ? `${a.headline.slice(0, 109)}…` : a.headline,
     description: a.description,
     inLanguage: LD_LANG[a.lang],
-    mainEntityOfPage: { '@id': canonicalUrl(a.path) },
+    mainEntityOfPage: { '@id': at(a.lang, a.path) },
     author: { '@type': 'Person', '@id': AUTHOR_ID(), name: AUTHOR_NAME, url: canonicalUrl('/about/what') },
     publisher: { '@type': 'Organization', '@id': ORG_ID(), name: SITE_NAME, logo: { '@type': 'ImageObject', url: canonicalUrl('/icon.svg') } },
-    isPartOf: { '@type': 'CollectionPage', '@id': canonicalUrl(a.hub.path), name: a.hub.name },
+    isPartOf: { '@type': 'CollectionPage', '@id': at(a.lang, a.hub.path), name: a.hub.name },
     ...(a.image ? { image: a.image.startsWith('http') ? a.image : canonicalUrl(a.image) } : {}),
     citation: a.citations.map(citationLd),
   };
@@ -295,8 +314,8 @@ export interface CollectionLdInput {
 export function collectionLd(c: CollectionLdInput): JsonLd {
   return {
     '@type': 'CollectionPage',
-    '@id': canonicalUrl(c.path),
-    url: canonicalUrl(c.path),
+    '@id': at(c.lang, c.path),
+    url: at(c.lang, c.path),
     name: c.name,
     description: c.description,
     inLanguage: LD_LANG[c.lang],
@@ -304,7 +323,7 @@ export function collectionLd(c: CollectionLdInput): JsonLd {
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: c.items.length,
-      itemListElement: c.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: canonicalUrl(x.path) })),
+      itemListElement: c.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: at(c.lang, x.path) })),
     },
   };
 }

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { MessageCircle, UserRound } from 'lucide-react';
 import { pick, type Lang } from '@/lib/i18n';
 import { ASK_ABOUT_GROUP } from '@/lib/join';
+import { lhref } from '@/lib/lang-url';
 
 /** A join link with a code that matches no open group: a typo, or a group that has finished. */
 export function JoinNotFoundPanel({ lang }: { lang: Lang }) {
@@ -23,8 +24,8 @@ export function JoinNotFoundPanel({ lang }: { lang: Lang }) {
           )}
         </p>
         <p className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/account" className="btn btn-ghost"><UserRound size={15} aria-hidden="true" /> {pick({ en: 'Type a code', es: 'Escribir un código', pt: 'Digitar um código' }, lang)}</Link>
-          <Link href={ASK_ABOUT_GROUP} className="btn"><MessageCircle size={15} aria-hidden="true" /> {pick({ en: 'Ask us about a group', es: 'Pregúntanos por un grupo', pt: 'Pergunte-nos sobre um grupo' }, lang)}</Link>
+          <Link href={lhref(lang, '/account')} className="btn btn-ghost"><UserRound size={15} aria-hidden="true" /> {pick({ en: 'Type a code', es: 'Escribir un código', pt: 'Digitar um código' }, lang)}</Link>
+          <Link href={lhref(lang, ASK_ABOUT_GROUP)} className="btn"><MessageCircle size={15} aria-hidden="true" /> {pick({ en: 'Ask us about a group', es: 'Pregúntanos por un grupo', pt: 'Pergunte-nos sobre um grupo' }, lang)}</Link>
         </p>
       </div>
     </div>
