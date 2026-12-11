@@ -194,4 +194,24 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
         CHECK (stage IN ('curious', 'exploring', 'ready', 'following', 'not_for_me', 'taking_space'));
     `,
   },
+  {
+    id: 13,
+    name: 'honest measures: anonymous daily counts per event, page and language',
+    sql: `
+      -- One row per day, event, page or lesson, and language: a counter, never a trail. No user id,
+      -- no IP, no cookie, no user agent, no answers, notes or Talk content (src/lib/measures.ts).
+      -- The CHECK is the closed list of events: nothing about the stage question, the offer or a
+      -- yes/no can ever be stored here, and adding an event takes a new migration and a review.
+      -- (Id 12 is reserved by another branch.)
+      CREATE TABLE IF NOT EXISTS measure_counts (
+        day      date NOT NULL,
+        name     text NOT NULL CHECK (name IN ('page_view', 'session_started', 'session_done', 'lesson_started', 'lesson_done', 'read_to_end', 'practice_checkin')),
+        item_key text NOT NULL CHECK (char_length(item_key) <= 100),
+        lang     text NOT NULL CHECK (lang IN ('en', 'es', 'pt')),
+        count    integer NOT NULL DEFAULT 0 CHECK (count >= 0),
+        PRIMARY KEY (day, name, item_key, lang)
+      );
+      CREATE INDEX IF NOT EXISTS measure_counts_name_day_idx ON measure_counts(name, day);
+    `,
+  },
 ];

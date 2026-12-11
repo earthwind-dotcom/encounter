@@ -29,6 +29,11 @@ const COPY = {
     es: 'El inicio, las páginas Acerca de, el resumen del curso y las respuestas cortas se pueden leer sin cuenta; el curso en sí, las respuestas completas y la biblioteca necesitan una cuenta gratis. No usamos rastreadores de publicidad.',
     pt: 'O início, as páginas Sobre, o resumo do curso e as respostas curtas podem ser lidos sem conta; o curso em si, as respostas completas e a biblioteca precisam de uma conta grátis. Não usamos rastreadores de publicidade.',
   },
+  countingP: {
+    en: 'We count visits, not visitors. Each day we add up how often a page was opened or read to the end, and how often a session, lesson or practice was marked done, by language. Those tallies carry no name, account, address or device, so they can’t lead back to you, and we never count anyone’s answer about following Jesus or what a message is about. If your browser sends Do Not Track or Global Privacy Control, nothing is counted.',
+    es: 'Contamos visitas, no visitantes. Cada día sumamos cuántas veces se abrió una página o se leyó hasta el final, y cuántas veces se marcó como hecha una sesión, una lección o una práctica, por idioma. Esos conteos no llevan nombre, cuenta, dirección ni dispositivo, así que no pueden llevar a ti, y nunca contamos la respuesta de nadie sobre seguir a Jesús ni de qué trata un mensaje. Si tu navegador envía Do Not Track o Global Privacy Control, no se cuenta nada.',
+    pt: 'Contamos visitas, não visitantes. A cada dia somamos quantas vezes uma página foi aberta ou lida até o fim, e quantas vezes uma sessão, lição ou prática foi marcada como feita, por idioma. Essas contagens não levam nome, conta, endereço nem aparelho, então não podem levar até você, e nunca contamos a resposta de ninguém sobre seguir Jesus nem o assunto de uma mensagem. Se o seu navegador envia Do Not Track ou Global Privacy Control, nada é contado.',
+  },
   account: { en: 'If you create an account', es: 'Si creas una cuenta', pt: 'Se você criar uma conta' },
   a1b: { en: 'Your name, email and a scrambled form of your password.', es: 'Tu nombre, tu correo y una forma cifrada de tu contraseña.', pt: 'Seu nome, seu e-mail e uma forma cifrada da sua senha.' },
   a1: { en: 'We can’t see your password.', es: 'No podemos ver tu contraseña.', pt: 'Não conseguimos ver sua senha.' },
@@ -78,6 +83,7 @@ export default async function Privacy() {
         <div className="prose">
           <h2>{c('reading')}</h2>
           <p>{c('readingP')}</p>
+          <p data-privacy-counting>{c('countingP')}</p>
           <h2>{c('account')}</h2>
           <ul>
             <li><strong>{c('a1b')}</strong> {c('a1')}</li>

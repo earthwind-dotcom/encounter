@@ -1872,3 +1872,10 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .shell:has(> .leader-sheet) { padding-top: 0 !important; padding-bottom: 0 !important; }
   main:has(.leader-sheet) { min-height: 0 !important; }
 }
+/* Honest measures desk: bars fade in once; nothing moves for readers who ask for less motion. */
+@keyframes measure-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { .measure-bar { animation: measure-in .5s var(--ease) both; } }
+
+/* The in-app nudge on the member home: a quiet line, dismissible, private to the reader. */
+@keyframes nudge-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: no-preference) { .home-nudge { animation: nudge-in .45s var(--ease) both; } }

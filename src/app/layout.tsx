@@ -10,6 +10,7 @@ import { HOME_TITLE, OG_LOCALE, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo';
 import { DraftJanitor } from '@/components/draft-janitor';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { PageViewBeacon } from '@/components/measure-beacon';
 
 const serif = Newsreader({ subsets: ['latin'], variable: '--font-serif', style: ['normal', 'italic'], weight: ['400', '500', '600'] });
 const sans = Geist({ subsets: ['latin'], variable: '--font-sans' });
@@ -27,6 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: SITE_DESCRIPTION[lang],
     openGraph: { siteName: SITE_NAME, type: 'website', locale: OG_LOCALE[lang] },
     twitter: { card: 'summary_large_image' },
+    // Added to a home screen, it opens full-screen under its own name (manifest.ts).
+    appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'default' },
   };
 }
 
@@ -55,6 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <DraftJanitor userId={user?.id ?? null} />
         <main id="main" className="min-h-[60vh]">{children}</main>
         <SiteFooter lang={lang} signedIn={!!user} />
+        <PageViewBeacon />
       </body>
     </html>
   );

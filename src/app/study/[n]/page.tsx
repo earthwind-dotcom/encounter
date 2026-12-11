@@ -30,6 +30,7 @@ import { seo } from '@/lib/seo';
 import { BAR } from '@/lib/finish';
 import { isGatedView } from '@/lib/seo-server';
 import { ReviewLedger } from '@/components/review-ledger';
+import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
 
 export function generateStaticParams() {
   return getLessons().map((l) => ({ n: String(l.n) }));
@@ -170,6 +171,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
         returnTo={`/study/${n}`}
         textLang={textLang}
       >
+        <MeasureOnce event="lesson_started" item={key} />
         <div className="space-y-6">
           {headBlock}
           {askBlock}
@@ -190,6 +192,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             <div className="annot-main reading-sheet rise rise-2" style={{ ['--sec-word' as string]: STEP_WORD[lang] }}>
               <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: marginLabels(html) }} />
               <ReviewLedger reviews={l.reviews} lang={lang} textLang={textLang} className="mt-12" />
+              <ReadToEnd item={key} />
             </div>
           </div>
 

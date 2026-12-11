@@ -13,7 +13,7 @@ import { practiceDays } from '@/lib/practice';
 import { currentStudy } from '@/lib/notebook';
 import { pick, sessionTime, t, type Lang } from '@/lib/i18n';
 import { PHOTOS, type Photo } from '@/lib/photos';
-import { comeBackOn, homeProgress, isFirstVisit, journeyStates, nextGroupNight, stepWindow } from '@/lib/learner-home';
+import { comeBackOn, homeNudge, homeProgress, isFirstVisit, journeyStates, nextGroupNight, stepWindow } from '@/lib/learner-home';
 import { lessonSteps, sessionSteps } from '@/lib/lesson-steps';
 import { ProgressRing } from '@/components/home/progress-ring';
 import { JourneyMap } from '@/components/home/journey-map';
@@ -21,6 +21,7 @@ import { PhotoFrame } from '@/components/photo';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { getPractice, getPractices } from '@/lib/practices';
 import { StageAsk } from '@/components/stage-ask';
+import { HomeNudgeCard } from '@/components/home/home-nudge';
 import { RHYTHM_HREF, STAGE_NAMES } from '@/lib/follow-copy';
 
 const H = {
@@ -177,8 +178,9 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
     practiceDays(user.id),
     // Only whether it was answered, to decide whether to offer the private question. Never shown.
     db.query<{ stage: string }>('SELECT stage FROM journey_stage WHERE user_id = $1', [user.id]),
-    db.query<{ day: string }>(
-      `SELECT (max(completed_at) AT TIME ZONE 'UTC')::date::text AS day FROM progress WHERE user_id = $1 AND item_key LIKE 'course:%'`,
+    db.query<{ day: string; item_key: string }>(
+      `SELECT item_key, (completed_at AT TIME ZONE 'UTC')::date::text AS day FROM progress
+        WHERE user_id = $1 AND item_key LIKE 'course:%' ORDER BY completed_at DESC LIMIT 1`,
       [user.id],
     ),
   ]);
@@ -239,6 +241,11 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
         : c('ready').replace('{n}', String(hereN))
     : null;
 
+  // The private nudge: where they were, this week's practice, what's next. In the app only (P8).
+  const lastN = Number(lastRows[0]?.item_key?.split(':')[1]) || null;
+  const nudge = homeNudge(lastN && lastRows[0] ? { n: lastN, day: lastRows[0].day } : null, hereN, today);
+  const nudgePractice = practicedGuide ? { title: practicedGuide.title, href: `/practices/${practicedGuide.slug}` } : practiced ? { title: null, href: `/course/${practiced.n}#practice` } : null;
+
   const practiceCount = getPractices(lang).length;
   const askStage = done.has('course:1') && !stageRows[0];
   // "Welcome" until they finish something or write something; opening Session 1 isn't enough (F168).
@@ -256,6 +263,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
           </h1>
         </div>
       </header>
+
+      {nudge && <HomeNudgeCard nudge={nudge} practice={nudgePractice} lang={lang} />}
 
       {/* 1. Continue, with both tracks' progress beside it. */}
       <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-6">

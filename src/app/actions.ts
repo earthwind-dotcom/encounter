@@ -31,6 +31,8 @@ import { LANG_COOKIE, LANG_COOKIE_OPTIONS, isLang } from '@/lib/i18n';
 import { getLang, restoreSavedLang } from '@/lib/lang';
 import { appendLine, deleteStudy, MAX_ENTRY, getEntries, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
 import { getPassage, parseRefs } from '@/lib/bible';
+import { doneEvent } from '@/lib/measures';
+import { recordMeasure } from '@/lib/measures-server';
 
 export type FormState = { error?: string; ok?: boolean } | undefined;
 
@@ -194,7 +196,10 @@ export async function toggleProgress(itemKey: string, done: boolean): Promise<bo
   if (!user || !ITEM_KEY.test(itemKey)) return false;
   const db = await getDb();
   if (done) {
-    await db.query('INSERT INTO progress (user_id, item_key) VALUES ($1, $2) ON CONFLICT DO NOTHING', [user.id, itemKey]);
+    const fresh = await db.query('INSERT INTO progress (user_id, item_key) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING item_key', [user.id, itemKey]);
+    // An anonymous daily count, the first time only (unticking and ticking again isn't a second one).
+    const ev = doneEvent(itemKey);
+    if (fresh.length && ev) await recordMeasure(db, ev, itemKey, await getLang());
   } else {
     await db.query('DELETE FROM progress WHERE user_id = $1 AND item_key = $2', [user.id, itemKey]);
   }
@@ -213,11 +218,14 @@ export async function logPractice(itemKey: string, day: string, on: boolean): Pr
   if (!(drift < 36 * 3_600_000)) return !on;
   const db = await getDb();
   if (on) {
+    const before = await db.query('SELECT 1 FROM practice_log WHERE user_id = $1 AND day = $2', [user.id, day]);
     await db.query(
       `INSERT INTO practice_log (user_id, day, item_key) VALUES ($1, $2, $3)
        ON CONFLICT (user_id, day) DO UPDATE SET item_key = EXCLUDED.item_key`,
       [user.id, day, itemKey],
     );
+    // Counted once per person per day, anonymously: the first "I did it today".
+    if (!before.length) await recordMeasure(db, 'practice_checkin', itemKey, await getLang());
   } else {
     await db.query('DELETE FROM practice_log WHERE user_id = $1 AND day = $2', [user.id, day]);
   }
