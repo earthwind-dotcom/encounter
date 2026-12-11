@@ -50,9 +50,9 @@ const COPY = {
   g5: { en: 'A message you send through Talk', es: 'Un mensaje que envías en Habla con alguien', pt: 'Uma mensagem que você envia pelo Fale com alguém' },
   g5who: { en: 'Only Irwin', es: 'Solo Irwin', pt: 'Só o Irwin' },
   g5how: { en: 'Until you ask us to remove it', es: 'Hasta que nos pidas borrarlo', pt: 'Até você pedir para apagarmos' },
-  g6: { en: 'Encrypted backups of all of the above', es: 'Copias cifradas de todo lo anterior', pt: 'Cópias criptografadas de tudo isso' },
+  g6: { en: 'Encrypted backups (being set up)', es: 'Copias cifradas (en preparación)', pt: 'Cópias criptografadas (em preparação)' },
   g6who: { en: 'Nobody, unless we have to recover from a failure', es: 'Nadie, salvo que tengamos que recuperarnos de una falla', pt: 'Ninguém, a não ser que precisemos nos recuperar de uma falha' },
-  g6how: { en: 'Daily copies for 14 days, weekly copies for 8 weeks', es: 'Copias diarias por 14 días, semanales por 8 semanas', pt: 'Cópias diárias por 14 dias, semanais por 8 semanas' },
+  g6how: { en: 'Planned: daily copies for 14 days, weekly copies for 8 weeks', es: 'Previsto: copias diarias por 14 días, semanales por 8 semanas', pt: 'Previsto: cópias diárias por 14 dias, semanais por 8 semanas' },
   reading: { en: 'Reading', es: 'Leer', pt: 'Ler' },
   readingP: {
     en: 'Most of Encounter is open without an account: the home page, About, Talk, every Hard Question in full, the practices, the course overview and Session 1, Reading the Bible Well with its Lesson 1, the Library’s index and sections, and search. A free account opens the rest: Sessions 2 to 13, the other lessons, the full Library articles, the study notebook and word study. Reading without an account stores nothing about you. We use no analytics or advertising trackers, and no page here loads anything from another company’s servers.',
@@ -140,9 +140,9 @@ const COPY = {
   },
   procBackupB: { en: 'Backups', es: 'Copias de seguridad', pt: 'Cópias de segurança' },
   procBackup: {
-    en: 'are encrypted before they’re written anywhere and kept on Irwin’s computer, off Railway, so the site can be recovered after a failure. Only the backup key can open them.',
-    es: 'se cifran antes de escribirse en cualquier lugar y se guardan en la computadora de Irwin, fuera de Railway, para poder recuperar el sitio después de una falla. Solo la clave de las copias puede abrirlas.',
-    pt: 'são criptografadas antes de serem gravadas em qualquer lugar e ficam no computador do Irwin, fora da Railway, para o site poder ser recuperado depois de uma falha. Só a chave das cópias consegue abri-las.',
+    en: 'are being set up. When they’re running, each copy will be encrypted before it’s written anywhere and kept on Irwin’s computer, off Railway, so the site can be recovered after a failure. Only the backup key will open them. Until then, we keep no copies of our own outside Railway.',
+    es: 'se están preparando. Cuando funcionen, cada copia se cifrará antes de escribirse en cualquier lugar y se guardará en la computadora de Irwin, fuera de Railway, para poder recuperar el sitio después de una falla. Solo la clave de las copias podrá abrirlas. Mientras tanto, no guardamos copias propias fuera de Railway.',
+    pt: 'estão sendo preparadas. Quando estiverem funcionando, cada cópia será criptografada antes de ser gravada em qualquer lugar e ficará no computador do Irwin, fora da Railway, para o site poder ser recuperado depois de uma falha. Só a chave das cópias vai abri-las. Até lá, não guardamos cópias próprias fora da Railway.',
   },
   procNone: {
     en: 'Nobody else. No analytics, advertising or tracking companies, and we never sell or share your data.',
@@ -166,9 +166,9 @@ const COPY = {
     pt: 'Para frear quem tenta adivinhar senhas, o servidor conta os acessos que falharam por endereço de rede e e-mail por até uma hora, só na memória. Nunca é gravado.',
   },
   k4: {
-    en: 'Backups: one a day kept for 14 days, and one a week kept for 8 weeks, then deleted. So anything you delete is gone from the site at once, and from every backup within about eight weeks.',
-    es: 'Copias de seguridad: una diaria que se guarda 14 días, y una semanal que se guarda 8 semanas, y luego se borran. Así que lo que borras desaparece del sitio de inmediato, y de todas las copias en unas ocho semanas.',
-    pt: 'Cópias de segurança: uma por dia guardada por 14 dias, e uma por semana guardada por 8 semanas, depois apagadas. Então o que você apaga some do site na hora, e de todas as cópias em cerca de oito semanas.',
+    en: 'Backups, once they’re running: one a day kept for 14 days, and one a week kept for 8 weeks, then deleted. So anything you delete will be gone from the site at once, and from every backup within about eight weeks. Until then, what you delete is gone from our database at once.',
+    es: 'Copias de seguridad, cuando funcionen: una diaria que se guarda 14 días, y una semanal que se guarda 8 semanas, y luego se borran. Así que lo que borres desaparecerá del sitio de inmediato, y de todas las copias en unas ocho semanas. Mientras tanto, lo que borras desaparece de nuestra base de datos de inmediato.',
+    pt: 'Cópias de segurança, quando estiverem funcionando: uma por dia guardada por 14 dias, e uma por semana guardada por 8 semanas, depois apagadas. Então o que você apagar some do site na hora, e de todas as cópias em cerca de oito semanas. Até lá, o que você apaga some do nosso banco de dados na hora.',
   },
   k5: {
     en: 'When something breaks, the team gets an email naming the page and the error. Never your details, and never anything you wrote.',

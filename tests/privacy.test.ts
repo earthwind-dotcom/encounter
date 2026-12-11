@@ -55,6 +55,9 @@ describe('privacy page matches the schema', () => {
     expect(ops).toMatch(/KEEP_DAILY:-14/);
     expect(ops).toMatch(/KEEP_WEEKLY:-8/);
     expect(PAGE).toMatch(/one a day kept for 14 days, and one a week kept for 8 weeks/);
+    // docs/OPS.md: the backup job is not installed yet, so the page must not say it runs.
+    // When it is installed, drop "being set up" from the page and flip this check.
+    expect(PAGE).toMatch(/being set up/);
   });
 
   it('the Reading paragraph matches access.ts', () => {
