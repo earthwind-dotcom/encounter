@@ -32,7 +32,7 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Phone layout (no page wider than 320 or 390px), the group join link, the a11y sweep, then actions settle and 404s render on the server
+      - name: Phone layout (no page wider than 320 or 390px), the group join link, the a11y sweep, actions settle and 404s render on the server, then the lesson reader end to end
         env:
           PGLITE_DIR: ${{ runner.temp }}/pglite
           # check:join signs this address up as the admin who starts a group, and its QR codes
@@ -52,6 +52,10 @@ jobs:
           # Every key server action settles on an emulated phone connection, and unknown slugs and
           # join codes get a server-rendered 404 (scripts/check-actions.mts).
           BASE=http://localhost:3417 npm run check:actions || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # The lesson reader end to end (scripts/e2e-lesson-reader.mts): rail and scroll-spy, j/k,
+          # notes dock/save/reload/fold, the phone bar and sheets, the text in the first phone screen,
+          # Mark done advancing, and axe on the reader in EN/ES, light/dark, 390/1280.
+          SHOTS_DIR="$RUNNER_TEMP/e2e-reader" BASE=http://localhost:3417 npm run e2e:reader || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
 
   # Production is Postgres on Railway; everything else runs on PGlite. This job runs every test file
   # that opens a database (createTestDb) against a real Postgres 16 through the production driver
