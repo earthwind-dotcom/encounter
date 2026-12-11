@@ -26,13 +26,17 @@ pan y una copa, compartidos por personas que siguen a Jesús, en memoria de él.
 ## En qué están de acuerdo casi todas las iglesias
 
 El relato escrito más antiguo viene de Pablo, en una carta de los años 50 d. C., apenas unos veinte
-años después de la muerte de Jesús. *[consensus]* Él transmite lo que le enseñaron: la noche en que
+años después de la muerte de Jesús. *[consensus]*
+
+Él transmite lo que le enseñaron: la noche en que
 fue entregado, Jesús tomó pan, dio gracias, lo partió y dijo: "Esto es mi cuerpo, que es por
 ustedes. Hagan esto en memoria de mí". Luego la copa: "Esta copa es el nuevo pacto en mi sangre"
 (1 Corintios 11:23-26).
 
 Desde el principio, sus seguidores se reunían para "partir el pan" juntos, en casas, junto con la
-oración y la enseñanza (Hechos 2:42, 46). *[consensus]* La comida mira hacia atrás, a su muerte;
+oración y la enseñanza (Hechos 2:42, 46). *[consensus]*
+
+La comida mira hacia atrás, a su muerte;
 mira alrededor, a las personas que la comparten; y mira hacia adelante, a un día en que él vuelva.
 
 ## En qué difieren las iglesias, con toda sinceridad
@@ -43,7 +47,9 @@ otras, que él está realmente presente con ellos de una manera espiritual; otra
 sobre todo un recordar. *[debated: cómo está presente Jesús en la comida]*
 
 Las iglesias también difieren en quién puede tomarla y con qué frecuencia: cada semana, cada mes o
-algunas veces al año. *[debated: quién la toma y cada cuánto]* Encounter no decide esto por ti. La
+algunas veces al año. *[debated: quién la toma y cada cuánto]*
+
+Encounter no decide esto por ti. La
 iglesia a la que te unas tendrá su propia práctica. Está bien preguntar antes de tomarla, y está
 bien esperar.
 

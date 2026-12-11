@@ -21,7 +21,9 @@ sources: []
 
 La duda aparece en la Biblia entre los amigos más cercanos de Jesús, incluso después de la
 resurrección: "pero algunos dudaban" (Mateo 28:17), y Tomás, que quería ver por sí mismo
-(Juan 20:24-29). *[consensus]* Un padre que le pide ayuda a Jesús suelta: "¡Creo; ayúdame en mi
+(Juan 20:24-29). *[consensus]*
+
+Un padre que le pide ayuda a Jesús suelta: "¡Creo; ayúdame en mi
 incredulidad!" (Marcos 9:24), y Jesús lo ayuda de todos modos.
 
 ## Lo que suele ser
@@ -44,7 +46,9 @@ apagó. Cada una necesita algo distinto: una respuesta, descanso o simplemente t
 ## Lo que la duda no es
 
 No es lo contrario de la fe, ni una señal de que fallaste. Una confianza que nunca se ha puesto a
-prueba no ha tenido la oportunidad de crecer. *[our read]* Puedes seguir a Jesús con preguntas
+prueba no ha tenido la oportunidad de crecer. *[our read]*
+
+Puedes seguir a Jesús con preguntas
 abiertas; mucha gente lo hace toda su vida.
 
 ## ¿Y ahora qué?

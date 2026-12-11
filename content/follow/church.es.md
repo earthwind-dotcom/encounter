@@ -21,7 +21,9 @@ sources:
 ## ¿Para qué una iglesia?
 
 Desde el principio, seguir a Jesús era algo que la gente hacía junta: se reunían, comían, oraban,
-leían y se cuidaban unos a otros (Hechos 2:42-47). *[consensus]* Lo que sostiene a una persona, ser
+leían y se cuidaban unos a otros (Hechos 2:42-47). *[consensus]*
+
+Lo que sostiene a una persona, ser
 conocida, ser desafiada, ser cuidada cuando la vida se derrumba, necesita de otras personas.
 
 ## Señales de una iglesia sana
@@ -32,8 +34,8 @@ conocida, ser desafiada, ser cuidada cuando la vida se derrumba, necesita de otr
 - **Te deja decir que no,** a un puesto, a una petición o a la iglesia misma, sin castigo.
 - **Te señala a Jesús,** más que a su líder, su marca o su edificio.
 
-*[our read]* No son las únicas señales, pero una iglesia que no puede hacer estas cinco es un lugar
-difícil para crecer.
+No son las únicas señales, pero una iglesia que no puede hacer estas cinco es un lugar
+difícil para crecer. *[our read]*
 
 ## Señales de alerta
 

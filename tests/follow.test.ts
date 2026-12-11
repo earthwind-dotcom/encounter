@@ -225,6 +225,18 @@ describe('the first weeks (F41 F35)', () => {
     }
   });
 
+  it('closes each labelled claim with its label, so the label can sit in the margin beside it', () => {
+    for (const f of readdirSync(DIR).filter((x) => x.endsWith('.md'))) {
+      const body = matter(read(`content/follow/${f}`)).content;
+      for (const para of body.split(/\n\s*\n/)) {
+        const flat = para.replace(/\s+/g, ' ').trim();
+        if (!/\*\[/.test(flat)) continue;
+        expect(flat, `${f}: text after a label`).toMatch(/\]\*$/);
+        expect(flat.replace(/\*\[[^\]]*\]\*/g, '').trim(), `${f}: a label with no claim`).not.toBe('');
+      }
+    }
+  });
+
   it('only cites real, named books', () => {
     const creed = getFollowPiece('creed', 'en')!;
     expect(creed.sources.join(' ')).toMatch(/Kelly, \*Early Christian Creeds\*/);

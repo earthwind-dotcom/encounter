@@ -37,9 +37,13 @@ believe". The one most churches in the West know is called the Apostles' Creed:
 
 ## Where it came from
 
-It wasn't written by the apostles, one line each, as an old legend says. *[rejected]* It grew out
+It wasn't written by the apostles, one line each, as an old legend says. *[rejected]*
+
+It grew out
 of the questions new believers in Rome were asked at their baptism, and reached the form above over
-several centuries. *[consensus]* Many churches, especially in the East, use a longer cousin, the
+several centuries. *[consensus]*
+
+Many churches, especially in the East, use a longer cousin, the
 Nicene Creed, and it is the creed shared most widely across Catholic, Orthodox and Protestant
 churches. *[consensus]*
 
