@@ -1,5 +1,6 @@
 import 'server-only';
 import { createSign } from 'node:crypto';
+import { siteUrl } from './site';
 
 /**
  * Outgoing email, sent over HTTPS (Railway blocks SMTP ports on the Hobby plan). Two providers,
@@ -25,8 +26,7 @@ const provider = (): Provider =>
 
 export const emailEnabled = () => provider() !== null;
 
-export const siteUrl = () =>
-  (process.env.SITE_URL ?? (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : 'http://localhost:3000')).replace(/\/$/, '');
+export { siteUrl };
 
 export interface Email {
   to: string;

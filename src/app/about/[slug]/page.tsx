@@ -9,15 +9,25 @@ import { Plate } from '@/components/photo';
 import { AuthorIntro } from '@/components/author-note';
 import { marginLabels } from '@/lib/annotate';
 import { PHOTOS } from '@/lib/photos';
+import { seo } from '@/lib/seo';
 
 export function generateStaticParams() {
   return getAboutPages().map((a) => ({ slug: a.slug }));
 }
 
+// Only the pages that exist. These routes read the language cookie, so they render per request and
+// Next applies this only if they become static; the real 404 comes from notFound(), which runs
+// before anything streams now that the root loading.tsx is gone (tests/seo.test.ts).
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const lang = await getLang();
   const a = getAboutPages().find((x) => x.slug === slug);
-  return a ? { title: pick(a.title, await getLang()) } : {};
+  if (!a) return {};
+  const title = pick(a.title, lang);
+  const description = a.md?.lede || undefined;
+  return { title, description, ...seo(`/about/${slug}`, lang, { title, description }) };
 }
 
 export default async function AboutArticle({ params }: { params: Promise<{ slug: string }> }) {

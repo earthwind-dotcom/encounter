@@ -24,15 +24,25 @@ import { NotebookFields } from '@/components/notebook/notebook-fields';
 import { PassagePicker } from '@/components/notebook/passage-picker';
 import { STUDY_COPY as C } from '../copy';
 import { readerLabels, readerPassage } from '../word-reader-data';
+import { seo } from '@/lib/seo';
+import { isGatedView } from '@/lib/seo-server';
 
 export function generateStaticParams() {
   return getLessons().map((l) => ({ n: String(l.n) }));
 }
 
+// Only the pages that exist. These routes read the language cookie, so they render per request and
+// Next applies this only if they become static; the real 404 comes from notFound(), which runs
+// before anything streams now that the root loading.tsx is gone (tests/seo.test.ts).
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ n: string }> }): Promise<Metadata> {
   const lang = await getLang();
   const l = getLesson(Number((await params).n), lang);
-  return l ? { title: `${pick(C.lesson, lang)} ${l.n}: ${l.title} · ${pick(C.course, lang)}`, description: l.question } : {};
+  if (!l) return {};
+  const path = `/study/${l.n}`;
+  const title = `${pick(C.lesson, lang)} ${l.n}: ${l.title} · ${pick(C.course, lang)}`;
+  return { title, description: l.question, ...seo(path, lang, { title, description: l.question, type: 'article', gated: await isGatedView(path) }) };
 }
 
 /** The lessons about words open the passage in word-study mode. */

@@ -1,11 +1,12 @@
 import { LoadingLabel } from '@/components/app-states/app-states';
 
 /**
- * Shown the moment a tap starts loading a page that reads the database: a thin dawn bar under the
+ * The loading state for member pages (account, notebook, word study, the facilitators' groups): shown
+ * the moment a tap starts loading a page that reads the database: a thin dawn bar under the
  * header and the shape of a page, so nothing feels dead on a slow connection. The bar holds still
  * under reduced motion.
  */
-export default function Loading() {
+export function PageLoading() {
   return (
     <div className="shell pb-16 pt-12" role="status" aria-live="polite" aria-busy="true">
       <LoadingLabel />
@@ -23,3 +24,7 @@ export default function Loading() {
     </div>
   );
 }
+
+// Public content pages have no loading.tsx on purpose: a loading boundary streams the response,
+// so <main> would hold this skeleton instead of the page's <h1> for crawlers and reader modes, and
+// notFound() could no longer send a real 404 status.

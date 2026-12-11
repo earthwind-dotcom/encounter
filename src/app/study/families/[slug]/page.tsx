@@ -15,6 +15,7 @@ import { IconTile, PageHeader } from '@/components/ui';
 import { ReadingProgress } from '@/components/reading';
 import { FreeAccountTag } from '@/components/member-gate';
 import { F } from '../copy';
+import { seo } from '@/lib/seo';
 
 const inline = new Marked();
 
@@ -22,9 +23,16 @@ export function generateStaticParams() {
   return getFamilies('en').map((f) => ({ slug: f.slug }));
 }
 
+// Only the pages that exist. These routes read the language cookie, so they render per request and
+// Next applies this only if they become static; the real 404 comes from notFound(), which runs
+// before anything streams now that the root loading.tsx is gone (tests/seo.test.ts).
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const f = getFamily((await params).slug);
-  return f ? { title: f.title, description: f.short, openGraph: { siteName: 'Encounter', title: f.title, description: f.short, type: 'article' } } : {};
+  const { slug } = await params;
+  const lang = await getLang();
+  const f = getFamily(slug, lang);
+  return f ? { title: f.title, description: f.short, ...seo(`/study/families/${slug}`, lang, { title: f.title, description: f.short, type: 'article' }) } : {};
 }
 
 /** Split a verse into plain and marked runs. */

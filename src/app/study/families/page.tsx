@@ -6,10 +6,13 @@ import { pick } from '@/lib/i18n';
 import { familyWords, getFamilies } from '@/lib/word-families';
 import { PageHeader } from '@/components/ui';
 import { F } from './copy';
+import { seo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: pick(F.name, lang), description: pick(F.dek, lang) };
+  const title = pick(F.name, lang);
+  const description = pick(F.dek, lang);
+  return { title, description, ...seo('/study/families', lang, { title, description }) };
 }
 
 /** Word families: open to anyone. */

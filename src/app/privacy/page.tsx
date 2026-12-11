@@ -3,12 +3,15 @@ import Link from 'next/link';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
+import { seo } from '@/lib/seo';
 
 type L = Record<Lang, string>;
 const TITLE: L = { en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' };
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: pick(TITLE, await getLang()) };
+  const lang = await getLang();
+  const title = pick(TITLE, lang);
+  return { title, ...seo('/privacy', lang, { title }) };
 }
 
 /** The notice, one block per language. Portuguese follows the Spanish structure. */

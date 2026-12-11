@@ -16,9 +16,13 @@ import { StudySwitcher } from '@/components/notebook/study-switcher';
 import { STUDY_COPY as C } from '../copy';
 import { describeItem } from '@/lib/describe-item';
 
-export const metadata: Metadata = { title: 'Your notebook · Reading the Bible Well', robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return { title: `${pick(N.notebook, lang)} · ${pick(C.course, lang)}`, robots: { index: false, follow: true } };
+}
 
 const N = {
+  notebook: { en: 'Your notebook', es: 'Tu cuaderno', pt: 'Seu caderno' },
   title: { en: 'Your study, in one place.', es: 'Tu estudio, en un solo lugar.', pt: 'Seu estudo, num só lugar.' },
   dek: {
     en: 'Everything you’ve written in the lessons, in order. When every step is filled in, this is a full study of your passage, by you. Print it, or bring it to someone and talk it through.',

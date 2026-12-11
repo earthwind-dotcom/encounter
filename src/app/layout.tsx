@@ -5,6 +5,8 @@ import './globals.css';
 import { getLang } from '@/lib/lang';
 import { t } from '@/lib/i18n';
 import { getCurrentUser } from '@/lib/session';
+import { siteUrl } from '@/lib/site';
+import { HOME_TITLE, OG_LOCALE, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 
@@ -12,16 +14,20 @@ const serif = Newsreader({ subsets: ['latin'], variable: '--font-serif', style: 
 const sans = Geist({ subsets: ['latin'], variable: '--font-sans' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500'] });
 
-const SITE_URL = process.env.SITE_URL ?? (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : 'http://localhost:3000');
-
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: 'Encounter', template: '%s · Encounter' },
-  description:
-    'An honest, research-grounded look at Jesus and the Bible, in plain language. Hard questions welcome. A real invitation, and real freedom to say no.',
-  openGraph: { siteName: 'Encounter', type: 'website', locale: 'en_US' },
-  twitter: { card: 'summary_large_image' },
-};
+/**
+ * The site-wide defaults, in the reader's language. Pages add their own title, canonical URL and
+ * og:url through seo() (src/lib/seo.ts).
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: { default: HOME_TITLE[lang], template: '%s · Encounter' },
+    description: SITE_DESCRIPTION[lang],
+    openGraph: { siteName: SITE_NAME, type: 'website', locale: OG_LOCALE[lang] },
+    twitter: { card: 'summary_large_image' },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
