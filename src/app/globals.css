@@ -1329,6 +1329,8 @@ html:has(.annotated) .dawn i { opacity: .38; }
   .table-card-privacy p + p { font-size: 7.5pt !important; line-height: 1.35 !important; }
   .shell:has(> .table-card-sheet) { padding-top: 0 !important; }
   .table-card-name { font-size: 18pt; }
+}
+
 /* ---------- index pages (/questions, /library, /practices): filter row, entries, shelves ---------- */
 .catalog-bar {
   display: grid; gap: .85rem; padding: .85rem; margin-top: 2rem;
@@ -1414,7 +1416,7 @@ html:has(.annotated) .dawn i { opacity: .38; }
   transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
 }
 .feature-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
-.feature-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.feature-card:hover { box-shadow: var(--shadow-lift); }
 
 /* Library shelves: on a phone a shelf scrolls sideways inside itself; wider, it is a grid. */
 .shelf-row {
@@ -1435,7 +1437,7 @@ html:has(.annotated) .dawn i { opacity: .38; }
   box-shadow: inset 4px 0 0 var(--shelf, var(--accent));
   transition: transform .25s var(--ease), border-color .25s var(--ease), background-color .25s var(--ease), box-shadow .25s var(--ease);
 }
-.spine:hover { transform: translateY(-2px); background-color: color-mix(in srgb, var(--paper) 90%, transparent); border-color: color-mix(in srgb, var(--shelf, var(--accent)) 40%, var(--rule-strong)); box-shadow: inset 4px 0 0 var(--shelf, var(--accent)), 0 18px 36px -30px rgb(90 45 20 / .55); }
+.spine:hover { background-color: color-mix(in srgb, var(--paper) 90%, transparent); border-color: color-mix(in srgb, var(--shelf, var(--accent)) 40%, var(--rule-strong)); box-shadow: inset 4px 0 0 var(--shelf, var(--accent)), 0 18px 36px -30px rgb(90 45 20 / .55); }
 .shelf-provenance { --shelf: var(--c-majority); }
 .shelf-roots { --shelf: var(--c-consensus); }
 .shelf-reflections { --shelf: var(--accent); }
@@ -1447,15 +1449,19 @@ html:has(.annotated) .dawn i { opacity: .38; }
   background-color: color-mix(in srgb, var(--paper) 62%, transparent); border: 1px solid var(--rule);
   transition: transform .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease);
 }
-.practice-tile:hover { transform: translateY(-2px); background-color: color-mix(in srgb, var(--paper) 88%, transparent); border-color: color-mix(in srgb, var(--accent) 38%, var(--rule-strong)); box-shadow: 0 18px 36px -30px rgb(90 45 20 / .55); }
+.practice-tile:hover { background-color: color-mix(in srgb, var(--paper) 88%, transparent); border-color: color-mix(in srgb, var(--accent) 38%, var(--rule-strong)); box-shadow: 0 18px 36px -30px rgb(90 45 20 / .55); }
 .goes-badly { margin-top: 1rem; padding: .7rem .9rem; border-left: 2px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--glass-inner-2); }
 .time-badge {
   display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border-radius: 999px;
   font-family: var(--sans); font-size: var(--text-micro); font-weight: 650; color: var(--ink);
   background: color-mix(in srgb, var(--gold) 14%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
 }
+/* The lift only for a real pointer, and never under reduced motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feature-card:hover, .spine:hover, .practice-tile:hover { transform: translateY(-2px); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .feature-card:hover, .spine:hover, .practice-tile:hover, .entry:hover .entry-arrow { transform: none; }
+  .entry:hover .entry-arrow { transform: none; }
 }
 
 /* ============================================================
