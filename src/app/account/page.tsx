@@ -12,6 +12,7 @@ import { StagePicker } from '@/components/stage-picker';
 import { LangSwitch } from '@/components/lang-switch';
 import { ThemeChoice } from '@/components/settings-menu';
 import { getLang } from '@/lib/lang';
+import { DELETE_WORD } from '@/lib/delete-confirm';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { ArrowRight, Check, Compass, KeyRound, LayoutDashboard, Lock, LogOut, ShieldCheck, SlidersHorizontal, Trash2, UserRound, Users } from 'lucide-react';
 import { PageHeader } from '@/components/ui';
@@ -78,6 +79,12 @@ const COPY = {
     pt: 'Isto exclui para sempre sua conta, seu progresso, suas notas, seu caderno e suas respostas. Não pode ser desfeito.',
   },
   deleteAll: { en: 'Delete everything', es: 'Borrar todo', pt: 'Excluir tudo' },
+  typeToConfirm: { en: 'To confirm, type {word}', es: 'Para confirmar, escribe {word}', pt: 'Para confirmar, digite {word}' },
+  typeMismatch: {
+    en: 'Nothing was deleted. Type {word} in the box to confirm.',
+    es: 'No se borró nada. Escribe {word} en la casilla para confirmar.',
+    pt: 'Nada foi excluído. Digite {word} no campo para confirmar.',
+  },
 } satisfies Record<string, Record<Lang, string>>;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -97,7 +104,7 @@ function Row({ id, icon, title, hint, children }: { id: string; icon: React.Reac
   );
 }
 
-export default async function Account({ searchParams }: { searchParams: Promise<{ google?: string; saved?: string }> }) {
+export default async function Account({ searchParams }: { searchParams: Promise<{ google?: string; saved?: string; delete?: string }> }) {
   const user = await requireUser('/account');
   const params = await searchParams;
   const notice = params.google === 'connected' || isGoogleError(params.google) ? params.google : null;
@@ -225,10 +232,26 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </Row>
 
         <Row id="delete" icon={<Trash2 size={18} />} title={c('danger')} hint={c('dangerHint')}>
-          <details className="sans text-small">
+          <details className="sans text-small" open={params.delete === 'confirm' || undefined}>
             <summary className="inline-flex cursor-pointer list-none rounded-full border border-[var(--rule-strong)] px-4 py-2 font-medium text-[var(--danger)] hover:bg-[var(--glass-inner-hover)] [&::-webkit-details-marker]:hidden">{c('deleteMine')}</summary>
             <form action={deleteAccount} className="well mt-3 max-w-md p-5">
               <p className="mb-4 text-[var(--ink-soft)]">{c('deleteWarn')}</p>
+              <label className="field">
+                <span>{c('typeToConfirm').replace('{word}', DELETE_WORD[lang])}</span>
+                <input
+                  className="input"
+                  name="confirm"
+                  required
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  aria-describedby={params.delete === 'confirm' ? 'delete-mismatch' : undefined}
+                  aria-invalid={params.delete === 'confirm' || undefined}
+                />
+              </label>
+              {params.delete === 'confirm' && (
+                <p id="delete-mismatch" className="mb-4 text-[var(--danger)]" role="alert">{c('typeMismatch').replace('{word}', DELETE_WORD[lang])}</p>
+              )}
               <button className="btn !bg-none !bg-[var(--danger)] !text-white"><Trash2 size={15} aria-hidden="true" /> {c('deleteAll')}</button>
             </form>
           </details>
