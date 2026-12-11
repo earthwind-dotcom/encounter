@@ -169,7 +169,7 @@ export function LearnMenu({ label, tracks }: { label: string; tracks: LearnTrack
         {label}
         <ChevronDown size={14} aria-hidden="true" className="learn-chevron opacity-70" />
       </button>
-      <div id={id} hidden={!open} className="settings-pop glass-strong absolute left-0 top-12 z-50 w-[400px] rounded-surface p-2">
+      <div id={id} hidden={!open} className="settings-pop learn-pop glass-strong absolute left-0 top-12 z-50 w-[400px] rounded-surface p-2">
         <LearnList tracks={tracks} path={path} onPick={() => setOpenOn(null)} />
       </div>
     </div>

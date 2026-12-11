@@ -804,6 +804,7 @@ html[data-typing] .lesson-bar { transform: translateY(calc(100% + 16px)); opacit
 .tab[data-on] .tab-pill { background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent) inset; }
 .tab[data-on] .tab-label { color: var(--accent-ink); font-weight: 600; }
 /* Out of the way of the keyboard and the field you're typing in. */
+@media (max-width: 359px) { .tab-label { font-size: 11px; letter-spacing: -.01em; } }
 html[data-typing] .tabbar { transform: translateY(calc(100% + 16px)); opacity: 0; pointer-events: none; }
 @media (max-width: 1023px) {
   /* Room under every page for the bar, and focus/scroll targets land above it. */
@@ -859,6 +860,8 @@ html[data-typing] .tabbar { transform: translateY(calc(100% + 16px)); opacity: 0
 @media (pointer: coarse) { .outline-tools { display: flex; } .outline-keys { display: none; } }
 /* The header's own blur stops a nested popover from blurring what's behind it: keep it near-opaque. */
 .settings-pop { background: color-mix(in srgb, var(--paper) 96%, transparent) !important; }
+/* The Learn panel opens over the page title: solid enough that big type behind it never reads through. */
+.learn-pop { background: var(--paper) !important; transform-origin: top left !important; }
 
 /* ============================================================
    THE ANNOTATED EDITION

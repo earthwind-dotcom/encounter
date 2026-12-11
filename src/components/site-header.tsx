@@ -174,7 +174,8 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
     home: t('navHome', lang),
     you: c('you'),
     close: t('close', lang),
-    nav: t('mainNav', lang),
+    // Its own landmark name, so it never reads as a second "Main" (globals hide one or the other).
+    nav: t('menuNav', lang),
     signIn: t('signIn', lang),
     signUp: t('signUp', lang),
     signOut: t('signOut', lang),
