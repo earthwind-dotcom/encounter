@@ -768,12 +768,14 @@ html[data-typing] .lesson-bar { transform: translateY(calc(100% + 16px)); opacit
 .nav-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .learn-chevron { transition: transform .2s var(--ease); }
 [aria-expanded="true"] > .learn-chevron { transform: rotate(180deg); }
+/* Only the section you're in is tinted; hover (real pointers only, so a tap never leaves a stuck
+   tint) is a lighter wash, and keyboard focus is the outline. */
 .learn-row { transition: background-color .18s var(--ease); }
-.learn-row:hover { background: var(--glass-inner-hover); }
-.learn-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--glass-inner-hover); }
+.learn-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .learn-row[aria-current] { background: var(--accent-soft); }
+@media (hover: hover) { .learn-row:not([aria-current]):hover { background: var(--glass-inner-2); } }
 .learn-tile { background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 1px var(--rule) inset; transition: transform .2s var(--ease); }
-.learn-row:hover .learn-tile { transform: translateY(-1px) scale(1.04); }
+@media (hover: hover) { .learn-row:hover .learn-tile { transform: translateY(-1px) scale(1.04); } }
 .learn-fill { background: linear-gradient(90deg, var(--accent), var(--gold)); }
 .learn-resume { background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent) inset; transition: background-color .18s var(--ease); }
 .learn-resume:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
@@ -798,7 +800,7 @@ html[data-typing] .lesson-bar { transform: translateY(calc(100% + 16px)); opacit
 }
 .tab-pill { display: grid; place-items: center; width: 3.1rem; height: 1.9rem; border-radius: 999px; transition: background-color .2s var(--ease), color .2s var(--ease), transform .15s var(--ease); }
 .tab-label { max-width: 100%; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-micro); font-weight: 500; line-height: 1; }
-.tab:hover .tab-pill { background: var(--glass-inner-hover); }
+@media (hover: hover) { .tab:not([data-on]):hover .tab-pill { background: var(--glass-inner-2); } }
 .tab:active .tab-pill { transform: scale(.92); }
 .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .tab[data-on] .tab-pill { background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent) inset; }
@@ -817,9 +819,9 @@ html[data-typing] .tabbar { transform: translateY(calc(100% + 16px)); opacity: 0
   position: fixed; inset: auto 0 0 0; z-index: 60; margin: 0 auto; padding: 0; border: 0; outline: none;
   width: 100%; max-width: 32rem; max-height: min(88dvh, 46rem); overflow: hidden; color: var(--ink);
   border-radius: var(--radius) var(--radius) 0 0;
-  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
   -webkit-backdrop-filter: blur(28px) saturate(1.2); backdrop-filter: blur(28px) saturate(1.2);
-  box-shadow: var(--shadow-glass), 0 -20px 60px -30px rgb(0 0 0 / .45);
+  box-shadow: var(--shadow-glass), 0 -24px 60px -24px rgb(0 0 0 / .4);
 }
 .sheet[open] { display: flex; flex-direction: column; animation: ws-up .3s var(--ease); }
 .sheet::backdrop { background: rgb(20 12 6 / .24); animation: ws-fade .25s var(--ease); }
@@ -858,10 +860,19 @@ html[data-typing] .tabbar { transform: translateY(calc(100% + 16px)); opacity: 0
 /* The outline box: Indent / Outdent buttons where there's no Tab key, the Tab hint where there is. */
 .outline-tools { display: none; }
 @media (pointer: coarse) { .outline-tools { display: flex; } .outline-keys { display: none; } }
-/* The header's own blur stops a nested popover from blurring what's behind it: keep it near-opaque. */
-.settings-pop { background: color-mix(in srgb, var(--paper) 96%, transparent) !important; }
-/* The Learn panel opens over the page title: solid enough that big type behind it never reads through. */
-.learn-pop { background: var(--paper) !important; transform-origin: top left !important; }
+/* Floating menus (settings, avatar, Learn). The header's own blur stops a nested popover from
+   blurring what's behind it, so they are near-opaque paper (big type behind never reads through),
+   and a soft shadow lifts them off the page. Solid paper without backdrop-filter or with reduced
+   transparency. */
+.settings-pop {
+  background: color-mix(in srgb, var(--paper) 97%, transparent) !important;
+  box-shadow: var(--shadow-glass), 0 24px 60px -22px rgb(40 20 8 / .38) !important;
+}
+:root[data-theme="dark"] .settings-pop { box-shadow: var(--shadow-glass), 0 26px 64px -20px rgb(0 0 0 / .7) !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .settings-pop { box-shadow: var(--shadow-glass), 0 26px 64px -20px rgb(0 0 0 / .7) !important; } }
+.learn-pop { transform-origin: top left !important; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .settings-pop, .sheet { background: var(--paper) !important; } }
+@media (prefers-reduced-transparency: reduce) { .settings-pop, .sheet { background: var(--paper) !important; } }
 
 /* ============================================================
    THE ANNOTATED EDITION
