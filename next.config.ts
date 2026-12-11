@@ -31,6 +31,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // AVIF first (about 20 to 30 percent smaller than WebP for these photos), WebP for browsers
+  // without it; optimized photos stay cached for 30 days instead of 4 hours (F204).
+  images: { formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2592000 },
   serverExternalPackages: ['@electric-sql/pglite'],
   poweredByHeader: false,
   devIndicators: { position: 'bottom-right' },
@@ -45,7 +48,16 @@ const nextConfig: NextConfig = {
     return MOVED;
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Self-hosted fonts (src/app/fonts.css): a file is never changed in place, so cache it for a year.
+      { source: '/fonts/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      // Share cards (src/lib/og.tsx): the URL carries a content hash, and unfurlers refetch often (F199).
+      ...['/opengraph-image', '/:section/:slug/opengraph-image'].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      })),
+    ];
   },
 };
 

@@ -10,19 +10,22 @@ import { getDb } from '@/lib/db';
 import { lastVisits, pickUp } from '@/lib/last-visited';
 import { getLessons } from '@/lib/study';
 import { currentIn, pathStates } from '@/lib/learner-home';
-import { pick, sessionTime, t } from '@/lib/i18n';
+import { pick, sessionTime, t, type Lang } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
 import { NotebookPen, Users } from 'lucide-react';
 import { JoinPanel } from '@/components/member-gate';
 import { CoursePath, PathHero, PathSummary, type PathPart } from '@/components/path/course-path';
 import { canOpen } from '@/lib/access';
 import { PHOTOS } from '@/lib/photos';
-import { seo } from '@/lib/seo';
+import { breadcrumbLd, courseLd, ldGraph, seo } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+
+const DESCRIPTION: Record<Lang, string> = { en: '{Sessions} sessions from first curiosity to following Jesus: the sources, the person, the claim, and the life.', es: '{Sessions} sesiones, de la primera curiosidad a seguir a Jesús: las fuentes, la persona, la afirmación y la vida.', pt: '{Sessions} sessões, da primeira curiosidade a seguir Jesus: as fontes, a pessoa, a afirmação e a vida.' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const title = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
-  const description = withCounts(pick({ en: '{Sessions} sessions from first curiosity to following Jesus: the sources, the person, the claim, and the life.', es: '{Sessions} sesiones, de la primera curiosidad a seguir a Jesús: las fuentes, la persona, la afirmación y la vida.', pt: '{Sessions} sessões, da primeira curiosidade a seguir Jesus: as fontes, a pessoa, a afirmação e a vida.' }, lang), lang);
+  const description = withCounts(pick(DESCRIPTION, lang), lang);
   return { title, description, ...seo('/course', lang, { title, description }) };
 }
 
@@ -74,8 +77,21 @@ export default async function CoursePage() {
 
   const progressLabel = `${completed} ${pick({ en: 'of', es: 'de', pt: 'de' }, lang)} ${total} ${pick({ en: 'sessions done', es: 'sesiones hechas', pt: 'sessões feitas' }, lang)}`;
 
+  const courseName = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
+  const ld = ldGraph(
+    courseLd({
+      path: '/course',
+      name: `Encounter: ${courseName}`,
+      description: withCounts(pick(DESCRIPTION, lang), lang),
+      lang,
+      parts: sessions.map((s) => ({ name: `${pick({ en: 'Session', es: 'Sesión', pt: 'Sessão' }, lang)} ${s.n}: ${s.title}`, path: `/course/${s.n}`, minutes: s.minutes })),
+    }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/course' }]),
+  );
+
   return (
     <div className="shell pb-16">
+      <JsonLd data={ld} />
       <PathHero
         kicker={t('navCourse', lang)}
         title={pick({ en: 'Trust the sources. Meet the person. Weigh the claim. Start the life.', es: 'Confía en las fuentes. Conoce a la persona. Sopesa la afirmación. Empieza la vida.', pt: 'Confie nas fontes. Conheça a pessoa. Pese a afirmação. Comece a vida.' }, lang)}

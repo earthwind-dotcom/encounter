@@ -7,7 +7,7 @@ import { CONFIDENCE, confInnerHtml, isConfidence, type Lang } from './i18n';
 import { annotateStanding } from './annotate';
 import { expandDirectives } from './lesson-blocks';
 import { smartQuotes, smartQuotesHtml } from './typography';
-import { citeLines } from './bibliography';
+import { citedWorks, citeLines, type BibEntry } from './bibliography';
 import { parseReviews, type Review } from './reviews';
 import { readContentFile } from './frontmatter';
 import { AboutMeta, CourseDocMeta, LibraryArticleMeta, LibrarySectionsSchema, parseContent, QuestionMeta, SessionMeta } from './schemas';
@@ -375,6 +375,8 @@ export interface Question {
   body: string;
   standing: Standing[];
   reading: string[];
+  /** The works in `reading`, as content/bibliography.json records them (for the Article's citations). */
+  works: BibEntry[];
   related: { href: string; label: string }[];
   /** Course sessions where this question comes up. Empty only with `sessionsOptOut`. */
   sessions: number[];
@@ -399,6 +401,7 @@ function readQuestion(file: string, slug: string, lang: Lang, translated: boolea
     body: content.trim(),
     standing: (data.standing ?? []) as Standing[],
     reading: citeLines(data.reading, lang),
+    works: citedWorks(data.reading),
     related: (data.related ?? []) as { href: string; label: string }[],
     sessions: (data.sessions ?? []) as number[],
     sessionsOptOut: data.sessionsOptOut ? String(data.sessionsOptOut) : undefined,

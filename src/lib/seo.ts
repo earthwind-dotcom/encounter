@@ -61,3 +61,263 @@ export function seo(path: string, lang: Lang, o: SeoOptions = {}): Metadata {
     ...(o.gated ? { robots: { index: false, follow: true } } : {}),
   };
 }
+
+// ---------- structured data (JSON-LD, F197) ----------
+//
+// One `<script type="application/ld+json">` per page (src/components/json-ld.tsx), built here so
+// tests/structured-data.test.ts can check every shape. Honest by rule: no ratings, no reviews
+// nobody wrote, no FAQPage (Google limits FAQ results to government and health sites, and a Hard
+// Question is one long answer, not a list of FAQs). The ids below tie the pieces together, so a
+// question's author is the same Person the home page describes.
+
+export type JsonLd = Record<string, unknown>;
+
+/** The page's language as schema.org wants it (a BCP 47 tag). */
+export const LD_LANG: Record<Lang, string> = { en: 'en', es: 'es-MX', pt: 'pt-BR' };
+
+export const AUTHOR_NAME = 'Irwin Ortega';
+
+const id = (path: string, frag: string) => `${canonicalUrl(path)}#${frag}`;
+export const ORG_ID = () => id('/', 'organization');
+export const AUTHOR_ID = () => id('/about/what', 'irwin');
+export const WEBSITE_ID = () => id('/', 'website');
+
+/** Encounter itself: the publisher of every page. */
+export function organizationLd(): JsonLd {
+  return {
+    '@type': 'Organization',
+    '@id': ORG_ID(),
+    name: SITE_NAME,
+    url: canonicalUrl('/'),
+    logo: canonicalUrl('/icon.svg'),
+    founder: { '@id': AUTHOR_ID() },
+  };
+}
+
+/** The person who writes and keeps the pages (src/components/author-note.tsx). */
+export function authorLd(): JsonLd {
+  return {
+    '@type': 'Person',
+    '@id': AUTHOR_ID(),
+    name: AUTHOR_NAME,
+    url: canonicalUrl('/about/what'),
+    image: canonicalUrl('/photos/irwin.jpg'),
+  };
+}
+
+/** The site, with the search box (/search?q=). */
+export function websiteLd(lang: Lang): JsonLd {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID(),
+    name: SITE_NAME,
+    url: canonicalUrl('/'),
+    description: SITE_DESCRIPTION[lang],
+    inLanguage: LD_LANG[lang],
+    publisher: { '@id': ORG_ID() },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${canonicalUrl('/search')}?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+export interface Crumb { name: string; path: string }
+
+/** Home › section › page. Positions count from 1; every item is an absolute URL. */
+export function breadcrumbLd(crumbs: Crumb[]): JsonLd {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: canonicalUrl(c.path) })),
+  };
+}
+
+/** Minutes as an ISO 8601 duration ("PT1H30M"). */
+export function isoMinutes(min: number): string {
+  const m = Math.max(1, Math.round(min));
+  const h = Math.floor(m / 60);
+  return `PT${h ? `${h}H` : ''}${m % 60 ? `${m % 60}M` : ''}`;
+}
+
+export interface CourseLdInput {
+  path: string;
+  name: string;
+  description: string;
+  lang: Lang;
+  /** The sessions or lessons, in order. */
+  parts: { name: string; path: string; minutes: number }[];
+}
+
+/**
+ * A course (/course, /study): free, online, self-paced, provided by Encounter. The syllabus lists
+ * every part; the workload is the sum of the parts' own minutes, nothing invented.
+ */
+export function courseLd(c: CourseLdInput): JsonLd {
+  const total = c.parts.reduce((s, p) => s + p.minutes, 0);
+  return {
+    '@type': 'Course',
+    '@id': id(c.path, 'course'),
+    name: c.name,
+    description: c.description,
+    url: canonicalUrl(c.path),
+    inLanguage: LD_LANG[c.lang],
+    isAccessibleForFree: true,
+    provider: { '@type': 'Organization', '@id': ORG_ID(), name: SITE_NAME, url: canonicalUrl('/') },
+    author: { '@id': AUTHOR_ID() },
+    offers: { '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'USD' },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      courseWorkload: isoMinutes(total),
+      inLanguage: LD_LANG[c.lang],
+    },
+    syllabusSections: c.parts.map((p) => ({ '@type': 'Syllabus', name: p.name, url: canonicalUrl(p.path), timeRequired: isoMinutes(p.minutes) })),
+  };
+}
+
+export interface ResourceLdInput {
+  path: string;
+  name: string;
+  description: string;
+  /** The language the text is actually in (an English fallback says en). */
+  lang: Lang;
+  minutes: number;
+  position: number;
+  course: { name: string; path: string };
+  /** False for a page a signed-out reader sees as a teaser. */
+  free: boolean;
+}
+
+/** A session or a lesson: one part of a course. */
+export function learningResourceLd(r: ResourceLdInput): JsonLd {
+  return {
+    '@type': 'LearningResource',
+    '@id': id(r.path, 'resource'),
+    name: r.name,
+    description: r.description,
+    url: canonicalUrl(r.path),
+    inLanguage: LD_LANG[r.lang],
+    learningResourceType: 'Lesson',
+    timeRequired: isoMinutes(r.minutes),
+    position: r.position,
+    isAccessibleForFree: true,
+    ...(r.free ? {} : { conditionsOfAccess: 'A free account' }),
+    isPartOf: { '@type': 'Course', '@id': id(r.course.path, 'course'), name: r.course.name, url: canonicalUrl(r.course.path) },
+    author: { '@id': AUTHOR_ID() },
+    publisher: { '@id': ORG_ID() },
+  };
+}
+
+/** A work the page cites, from content/bibliography.json. Only what the entry records. */
+export interface Citation {
+  title: string;
+  author?: string;
+  year?: string;
+  publisher?: string;
+  type?: string;
+  journal?: string;
+}
+
+function citationLd(c: Citation): JsonLd {
+  const type = c.type === 'article' ? 'ScholarlyArticle' : c.type === 'book' || !c.type ? 'Book' : 'CreativeWork';
+  return {
+    '@type': type,
+    name: c.title,
+    ...(c.author ? { author: { '@type': 'Person', name: c.author } } : {}),
+    ...(c.year ? { datePublished: c.year } : {}),
+    ...(c.publisher ? { publisher: { '@type': 'Organization', name: c.publisher } } : {}),
+    ...(c.journal ? { isPartOf: { '@type': 'Periodical', name: c.journal } } : {}),
+  };
+}
+
+export interface ReviewLdInput { name: string; date: string }
+
+export interface ArticleLdInput {
+  path: string;
+  headline: string;
+  description: string;
+  lang: Lang;
+  citations: Citation[];
+  /** The hub this page belongs to. */
+  hub: { name: string; path: string };
+  /** People in content/reviewers.json who checked the page. Empty until someone has: then nothing is claimed. */
+  reviews: ReviewLdInput[];
+  /** The share card, absolute or site path. */
+  image?: string;
+}
+
+/**
+ * A Hard Question: an Article by its author, citing the works in its reading list. The page is
+ * the WebPage that carries it; `reviewedBy` and `lastReviewed` appear only when the review ledger
+ * names someone.
+ */
+export function articleLd(a: ArticleLdInput): JsonLd[] {
+  const page: JsonLd = {
+    '@type': 'WebPage',
+    '@id': canonicalUrl(a.path),
+    url: canonicalUrl(a.path),
+    name: a.headline,
+    inLanguage: LD_LANG[a.lang],
+    isPartOf: { '@id': WEBSITE_ID() },
+    ...(a.reviews.length
+      ? {
+          reviewedBy: a.reviews.map((r) => ({ '@type': 'Person', name: r.name })),
+          lastReviewed: [...a.reviews].sort((x, y) => y.date.localeCompare(x.date))[0].date,
+        }
+      : {}),
+  };
+  const article: JsonLd = {
+    '@type': 'Article',
+    '@id': id(a.path, 'article'),
+    headline: a.headline.length > 110 ? `${a.headline.slice(0, 109)}…` : a.headline,
+    description: a.description,
+    inLanguage: LD_LANG[a.lang],
+    mainEntityOfPage: { '@id': canonicalUrl(a.path) },
+    author: { '@type': 'Person', '@id': AUTHOR_ID(), name: AUTHOR_NAME, url: canonicalUrl('/about/what') },
+    publisher: { '@type': 'Organization', '@id': ORG_ID(), name: SITE_NAME, logo: { '@type': 'ImageObject', url: canonicalUrl('/icon.svg') } },
+    isPartOf: { '@type': 'CollectionPage', '@id': canonicalUrl(a.hub.path), name: a.hub.name },
+    ...(a.image ? { image: a.image.startsWith('http') ? a.image : canonicalUrl(a.image) } : {}),
+    citation: a.citations.map(citationLd),
+  };
+  return [page, article];
+}
+
+export interface CollectionLdInput {
+  path: string;
+  name: string;
+  description: string;
+  lang: Lang;
+  items: { name: string; path: string }[];
+}
+
+/** A hub page (/questions): the collection and the list of what is in it. */
+export function collectionLd(c: CollectionLdInput): JsonLd {
+  return {
+    '@type': 'CollectionPage',
+    '@id': canonicalUrl(c.path),
+    url: canonicalUrl(c.path),
+    name: c.name,
+    description: c.description,
+    inLanguage: LD_LANG[c.lang],
+    isPartOf: { '@id': WEBSITE_ID() },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: c.items.length,
+      itemListElement: c.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: canonicalUrl(x.path) })),
+    },
+  };
+}
+
+/** The pieces as one document, the way a page prints it. */
+export function ldGraph(...nodes: (JsonLd | JsonLd[])[]): JsonLd {
+  return { '@context': 'https://schema.org', '@graph': nodes.flat() };
+}
+
+/**
+ * JSON for a script tag. `<` becomes \u003c so no string in the content can close the tag
+ * (node_modules/next/dist/docs/01-app/02-guides/json-ld.md); the JSON itself is unchanged.
+ */
+export function serializeLd(data: JsonLd): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}

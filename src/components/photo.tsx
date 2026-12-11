@@ -3,6 +3,12 @@ import type { Photo } from '@/lib/photos';
 import type { Lang } from '@/lib/i18n';
 
 /**
+ * A first-screen photo (the page's likely LCP): preloaded from the head and fetched at high
+ * priority. Next 16 deprecates `priority`; `preload` alone adds the link but not fetchpriority.
+ */
+export const lcp = (on: boolean) => (on ? ({ preload: true, fetchPriority: 'high' } as const) : {});
+
+/**
  * A photograph in a rounded frame, with its credit. Without a photo it shows the dawn light
  * instead, so a slot never looks broken.
  */
@@ -31,7 +37,7 @@ export function PhotoFrame({
   return (
     <figure className={`photo-frame relative m-0 overflow-hidden ${className}`}>
       {photo ? (
-        <Image src={photo.src} alt={photo.alt} fill priority={priority} sizes={sizes} className="photo-img object-cover" style={{ objectPosition: position }} />
+        <Image src={photo.src} alt={photo.alt} fill {...lcp(priority)} sizes={sizes} className="photo-img object-cover" style={{ objectPosition: position }} />
       ) : (
         <div aria-hidden="true" className="photo-fallback absolute inset-0" />
       )}
@@ -97,7 +103,7 @@ export function Plate({
   return (
     <figure className={`plate ${className}`}>
       <div className="photo-frame relative overflow-hidden" style={{ aspectRatio: ratio }}>
-        <Image src={photo.src} alt={photo.alt} fill priority={priority} sizes={sizes} className="photo-img object-cover" style={{ objectPosition: position }} />
+        <Image src={photo.src} alt={photo.alt} fill {...lcp(priority)} sizes={sizes} className="photo-img object-cover" style={{ objectPosition: position }} />
       </div>
       <PlateCaption photo={photo} lang={lang} no={no} />
     </figure>
