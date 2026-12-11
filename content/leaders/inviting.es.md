@@ -24,6 +24,7 @@ from:
     href: /facilitate/gospel-plainly
   - label: "La charla de honestidad para quienes guían"
     href: /facilitate/group-kit
+source_hash: 53350393bcf8
 ---
 
 ## Invitar a alguien al grupo

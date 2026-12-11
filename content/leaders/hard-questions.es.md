@@ -24,6 +24,7 @@ from:
     href: /facilitate/group-kit
   - label: "Preguntas Difíciles"
     href: /questions
+source_hash: 58e8c19a3718
 ---
 
 ## Primero, dale la bienvenida

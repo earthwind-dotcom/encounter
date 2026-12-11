@@ -14,7 +14,6 @@ import matter from 'gray-matter';
 import { englishOf, sourceHash, TWIN_RE, withSourceHash } from '../src/lib/source-hash.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const DIRS = ['course', 'study', 'questions', 'practices', 'words', 'follow', 'about'];
 const args = process.argv.slice(2);
 const unstampedOnly = args.includes('--unstamped');
 const targets = args.filter((a) => !a.startsWith('--')).map((a) => path.resolve(a));
@@ -28,7 +27,8 @@ const collect = (p: string) => {
   if (statSync(p).isDirectory()) for (const f of readdirSync(p).sort()) collect(path.join(p, f));
   else if (TWIN_RE.test(p)) twins.push(p);
 };
-for (const t of targets.length ? targets : DIRS.map((d) => path.join(ROOT, 'content', d))) collect(t);
+// Every <slug>.es.md / <slug>.pt.md under content/ (the Library keeps its languages inside one HTML file).
+for (const t of targets.length ? targets : [path.join(ROOT, 'content')]) collect(t);
 
 let n = 0;
 for (const file of twins) {

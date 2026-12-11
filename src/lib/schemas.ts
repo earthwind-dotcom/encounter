@@ -187,6 +187,7 @@ export const LeaderMeta = z.strictObject({
   try: z.strictObject({ title: text, body: text, href: Href, link: text }),
   from: z.array(Related).min(1),
   reviews: Reviews,
+  source_hash: SourceHash,
 });
 
 export const AboutMeta = z.looseObject({
