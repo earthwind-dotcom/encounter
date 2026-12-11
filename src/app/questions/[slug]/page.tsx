@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLang } from '@/lib/lang';
-import { getQuestion, getQuestions, getSession, renderMarkdown, withBadges } from '@/lib/content';
+import { getAllQuestions, getQuestion, getQuestions, getSession, questionForViewer, renderMarkdown, withBadges } from '@/lib/content';
+import { getCurrentUser } from '@/lib/session';
 import { QuestionSessions } from '@/components/cross-links';
 import { learnerState } from '@/lib/learner';
 import { pick, t } from '@/lib/i18n';
@@ -19,8 +20,16 @@ import { seo } from '@/lib/seo';
 
 const inline = new Marked();
 
+// Drafts are listed so an admin can preview them; everyone else gets the 404 (questionForViewer).
 export function generateStaticParams() {
-  return getQuestions('en').map((q) => ({ slug: q.slug }));
+  return getAllQuestions('en').map((q) => ({ slug: q.slug }));
+}
+
+/** A draft is shown only to an admin. Published answers skip the account lookup entirely. */
+async function viewerQuestion(slug: string, lang: Awaited<ReturnType<typeof getLang>>) {
+  const published = getQuestion(slug, lang);
+  if (published) return published;
+  return questionForViewer(slug, lang, (await getCurrentUser())?.role === 'admin');
 }
 
 // Only the pages that exist. These routes read the language cookie, so they render per request and
@@ -31,7 +40,8 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const lang = await getLang();
-  const q = getQuestion(slug, lang);
+  const q = await viewerQuestion(slug, lang);
+  if (q?.draft) return { title: `Draft: ${q.title}`, robots: { index: false, follow: false } };
   return q ? { title: q.title, description: q.short, ...seo(`/questions/${slug}`, lang, { title: q.title, description: q.short, type: 'article' }) } : {};
 }
 
@@ -39,7 +49,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
   // Every answer is open to anyone: this is the page an Instagram link lands on.
   const { slug } = await params;
   const lang = await getLang();
-  const q = getQuestion(slug, lang);
+  const q = await viewerQuestion(slug, lang);
   if (!q) notFound();
   const all = getQuestions(lang);
   const i = all.findIndex((x) => x.slug === slug);
@@ -58,6 +68,13 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
         {!q.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+        {q.draft && (
+          <p className="article" role="note">
+            <span className="xlate block">
+              {pick({ en: 'Draft, visible to admins only. Not public until a scholar and a pastor have reviewed it.', es: 'Borrador, solo visible para administradores. No es público hasta que lo revisen un especialista y un pastor.', pt: 'Rascunho, visível só para administradores. Não é público até ser revisado por um especialista e um pastor.' }, lang)}
+            </span>
+          </p>
+        )}
       </PageHeader>
 
       {/* The annotated edition: the answer on paper, its evidence and sources in the margin. */}

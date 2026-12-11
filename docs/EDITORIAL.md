@@ -47,6 +47,10 @@ In Markdown, write `[consensus]`, `[debated: the two views]`, or `[our read]`. T
 Sessions carry `status:` in frontmatter: `outline` → `draft` → `reviewed` → `published`. The app
 tells readers when a session is an outline or a draft. Hard Questions carry `reviewed: true` once
 a second person has checked the facts and the sources. **As of 2026-09-28 none are reviewed.**
+A new Hard Question can carry `status: draft`: it stays out of every list, search and the
+sitemap, and its address is a 404 for everyone except admins, who see it with a draft notice
+(`tests/question-drafts.test.ts`). Drafts still pass every content check. Remove the line only
+after a scholar and a pastor have signed off.
 
 ## Pastoral guardrails
 
