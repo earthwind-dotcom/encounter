@@ -104,6 +104,7 @@ export function LessonReader({
   next,
   allHref,
   returnTo,
+  textLang,
   children,
 }: {
   entries: ReaderEntry[];
@@ -121,6 +122,8 @@ export function LessonReader({
   next?: { href: string; label: string };
   allHref: string;
   returnTo: string;
+  /** The language the guide's text (and so its step titles) is in, when it isn't the page's. */
+  textLang?: Lang;
   children: React.ReactNode;
 }) {
   const signedIn = userId !== null;
@@ -340,7 +343,7 @@ export function LessonReader({
                 {state === 'done' ? <Check size={12} strokeWidth={3} /> : Icon ? <Icon size={13} /> : <span className="mono">{stepNo}</span>}
               </span>
               <span className="min-w-0 flex-1">
-                {e.text}
+                <span lang={e.kind === 'step' && textLang !== lang ? textLang : undefined}>{e.text}</span>
                 <span className="sr-only"> ({state === 'done' ? (lessonDone ? labels.done : labels.passed) : state === 'here' ? labels.here : ''})</span>
               </span>
             </a>
@@ -350,7 +353,7 @@ export function LessonReader({
                   <li key={s.id}>
                     <a href={`#${s.id}`} onClick={(ev) => jump(ev, s.id, sheet)} aria-current={activeSub === s.id ? 'location' : undefined} className="reader-sub">
                       <ScrollText size={13} aria-hidden="true" className="shrink-0" />
-                      <span className="min-w-0 flex-1">{s.text}</span>
+                      <span className="min-w-0 flex-1" lang={textLang !== lang ? textLang : undefined}>{s.text}</span>
                     </a>
                   </li>
                 ))}
@@ -373,7 +376,7 @@ export function LessonReader({
       <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><NotebookPen size={16} /></span>
       <span className="min-w-0 flex-1 text-left">
         <span className="block text-small font-medium text-[var(--ink)]">{labels.notes}</span>
-        <span className="block text-micro text-[var(--ink-soft)]">{docked ? labels.hideNotes : labels.openNotes}</span>
+        <span className="block text-micro text-[var(--ink-soft)]">{!wide ? labels.notesPrivate : docked ? labels.hideNotes : labels.openNotes}</span>
       </span>
       {signedIn && <AutosaveChip status={savedLook} labels={labels.autosave} />}
     </button>
@@ -533,7 +536,7 @@ export function LessonReader({
             <div className="reader-band-row lg:hidden">
               <button type="button" aria-haspopup="dialog" onClick={() => openSheet('sheet-steps')} className="reader-band-steps" data-reader-steps="">
                 <span className="mono shrink-0 text-micro text-[var(--accent-ink)]">{place}</span>
-                <span className="min-w-0 flex-1 truncate text-left">{current?.text}</span>
+                <span className="min-w-0 flex-1 truncate text-left" lang={current?.kind === 'step' && textLang !== lang ? textLang : undefined}>{current?.text}</span>
                 <ChevronDown size={15} aria-hidden="true" className="shrink-0 text-[var(--faint)]" />
                 <span className="sr-only">, {labels.steps}</span>
               </button>

@@ -159,7 +159,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
         <Link href="/course" className="kicker kicker-accent hidden hover:text-[var(--ink)] lg:inline">{t('navCourse', lang)}</Link>
         <span aria-hidden="true" className="hidden text-[var(--rule-strong)] lg:inline">/</span>
         <span className="kicker-accent sm:hidden">{label(s)} · </span>
-        <span>{pick(UNIT, lang)} {s.unit} · {pick(UNITS[s.unit], lang)}</span>
+        <span>{pick(UNIT, lang)} {s.unit}<span className="hidden sm:inline"> · {pick(UNITS[s.unit], lang)}</span></span>
       </p>
       <div className="mt-3 flex items-start gap-5 sm:mt-5">
         <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
@@ -236,6 +236,7 @@ export default async function SessionPage({ params }: { params: Promise<{ n: str
         next={next && { href: `/course/${next.n}`, label: label(next) }}
         allHref="/course"
         returnTo={`/course/${n}`}
+        textLang={textLang}
       >
         <div className="space-y-6">
           {headBlock}

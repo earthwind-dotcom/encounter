@@ -157,6 +157,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
         next={next && { href: `/study/${next.n}`, label: label(next) }}
         allHref="/study"
         returnTo={`/study/${n}`}
+        textLang={textLang}
       >
         <div className="space-y-6">
           {headBlock}
