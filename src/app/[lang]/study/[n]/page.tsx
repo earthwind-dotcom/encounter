@@ -76,13 +76,15 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
   const next = at >= 0 ? all[at + 1] : undefined;
   // Lesson 1 is open to anyone; the rest show their title, question and outline above the gate.
   const { user, locked } = await pageAccess(`/study/${n}`);
-  const db = await getDb();
+  // Only a member's page opens the database: a visitor's copy is prerendered at build time, when
+  // there is no database to reach (src/lib/db.ts assertNotBuilding).
+  const db = user ? await getDb() : null;
   const [done, study] = await Promise.all([
     user ? completedKeys(user.id) : Promise.resolve(new Set<string>()),
-    user ? currentStudy(db, user.id) : Promise.resolve(null),
+    user && db ? currentStudy(db, user.id) : Promise.resolve(null),
   ]);
-  const entries = user && study ? await getEntries(db, user.id, study.id) : {};
-  const note = user && !locked ? ((await db.query<{ body: string }>('SELECT body FROM notes WHERE user_id = $1 AND item_key = $2', [user.id, lessonKey(n)]))[0]?.body ?? '') : '';
+  const entries = user && db && study ? await getEntries(db, user.id, study.id) : {};
+  const note = user && db && !locked ? ((await db.query<{ body: string }>('SELECT body FROM notes WHERE user_id = $1 AND item_key = $2', [user.id, lessonKey(n)]))[0]?.body ?? '') : '';
   const key = lessonKey(n);
   if (user && !locked) await noteVisit(user.id, key);
   // Readers see a lesson's place in the course; its number (n) is only its id.

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { NextRequest } from 'next/server';
 import { describe, expect, it } from 'vitest';
 import { SESSION_COOKIE } from '@/lib/auth';
+import { assertNotBuilding } from '@/lib/db';
 import { KNOWN } from '@/lib/known-paths';
 import { routeBarePath } from '@/lib/lang-url';
 import {
@@ -212,5 +213,20 @@ describe('helpers', () => {
     expect(PUBLIC_CACHE_CONTROL).toMatch(/max-age=0/);
     expect(PUBLIC_CACHE_CONTROL).toMatch(/must-revalidate/);
     expect(PUBLIC_CACHE_CONTROL).not.toMatch(/stale-while-revalidate|s-maxage/);
+  });
+});
+
+describe('the build never opens the database', () => {
+  // On Railway, `next build` can't reach Postgres (private network) and the cached pages are
+  // prerendered then. Proven end to end by building with an unreachable DATABASE_URL (PR #105).
+  it('getDb() refuses during next build, and only then', () => {
+    expect(() => assertNotBuilding({ NEXT_PHASE: 'phase-production-build' } as NodeJS.ProcessEnv)).toThrow(/during `next build`/);
+    expect(() => assertNotBuilding({ NEXT_PHASE: 'phase-production-server' } as NodeJS.ProcessEnv)).not.toThrow();
+    expect(() => assertNotBuilding({} as NodeJS.ProcessEnv)).not.toThrow();
+  });
+
+  it('a lesson page opens the database only for a member', () => {
+    const src = readFileSync(path.join(LANG_DIR, 'study/[n]/page.tsx'), 'utf8');
+    expect(src).toMatch(/const db = user \? await getDb\(\) : null;/);
   });
 });
