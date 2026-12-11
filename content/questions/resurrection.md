@@ -43,25 +43,32 @@ So it's fair to ask: on what basis?
 
 "Resurrection" didn't mean "his spirit lives on" or "he lives in our hearts." For Jews in the
 first century, it meant something physical and future: at the end of history, God would raise
-the dead, bodily, all at once. Nobody expected one man to be raised in the middle of history,
-ahead of everyone else. And nobody expected a crucified messiah at all. A crucified messiah was
-a failed one.
+the dead, bodily, all at once. Resurrection was expected for everyone at the end; one man
+raised ahead of everyone, in the middle of history, was not the usual expectation. *[strong majority]*
+Mark 6:14–16 shows some people could imagine John the Baptist come back from the dead, and N. T.
+Wright and Dale Allison disagree on how much that matters. *[debated]* There's also no clear sign
+that anyone was waiting for a crucified messiah. To most people, a crucified messiah was a failed
+one. *[strong majority]*
 
 So when Jesus' followers said "he's risen," they weren't reaching for a comforting idea that
 was lying around. They were saying something strange, specific, and hard to believe, even for
-them.
+them. *[our read]*
 
 ## What historians grant
 
-Scholars across the range, believers and skeptics, generally accept a short list:
+Scholars across the range, believers and skeptics, accept most of a short list. The labels
+show how firmly:
 
-- Jesus really died, by crucifixion.
+- Jesus really died, by crucifixion. *[consensus]*
 - Very soon afterward, his followers had experiences they took to be meetings with him, alive.
-- They were sincere. They didn't make it up for profit; many suffered for saying it.
+  *[consensus]*
+- They were sincere. They didn't make it up for profit. *[consensus]*
+- Some of them were later killed for it. Acts 12:2 records the execution of James, one of the
+  Twelve, and early tradition says Peter died in Rome. *[strong majority]*
 - Paul, who had been trying to stamp the movement out, changed sides because he believed Jesus
-  appeared to him.
+  appeared to him. *[consensus]*
 - The claim was being taught within a few years. Paul quotes a summary that lists people who
-  saw him (1 Corinthians 15:3–8).
+  saw him (1 Corinthians 15:3–8). *[strong majority]*
 
 That's the evidence. The argument is about what explains it.
 
@@ -69,28 +76,38 @@ That's the evidence. The argument is about what explains it.
 
 **The body was stolen, or they went to the wrong tomb.** Possible in principle. But a missing
 body alone produces confusion, not a movement. And it doesn't explain the appearances.
+*[our read]*
 
 **Jesus didn't really die.** Roman soldiers were professionals at killing people this way. This
-one has essentially no support among scholars.
+one has essentially no support among scholars. *[rejected]*
 
 **Grief visions.** This is the serious skeptical option. Bereaved people really do sometimes
-experience their loved ones as present. Dale Allison, a believing scholar, takes this
+experience their loved ones as present. *[consensus]* Dale Allison, a believing scholar, takes this
 seriously and documents it carefully. The questions it has to answer: why groups, not only
 individuals? Why a hostile outsider like Paul? And why would visions like that lead people to
 say "resurrection," a word that meant a body, rather than "we saw his spirit"?
 
-**He was raised.** This is the claim itself. It explains the evidence well. It also requires
-believing God exists and acts, which is exactly the thing in question.
+Skeptics have answers to each. Allison himself collects reports of people who saw the dead
+together, so groups don't rule visions out. Bart Ehrman reads Paul's experience as a vision, and
+notes that Paul puts it in the same list, with the same word, as the others (1 Corinthians
+15:5–8). And Ehrman argues that followers who already expected the
+end-time resurrection would read a vision of Jesus as its first moment, and call it that.
+Whether those answers cover all the evidence is the argument. *[debated]*
+
+**He was raised.** This is the claim itself. It explains the evidence well. *[our read]* It
+also requires believing God exists and acts, which is exactly the thing in question.
 
 ## Where the history runs out
 
 Here's the honest part. History can bring you right up to the edge. It can show you that the
 evidence is stronger and stranger than you might have been told. What it can't do is make the
 final step for you, because a resurrection isn't the kind of event historians have tools to
-confirm. That's not a dodge. It's knowing what the tool is for.
+confirm. *[strong majority]* That's not a dodge. It's knowing what the tool is for. (Some
+historians, Michael Licona among them, argue that history can go further. Most don't.)
 
-Our read, labelled as ours: the explanations that avoid a resurrection each explain part of
-the evidence. The resurrection explains all of it. You'll have to decide whether that's enough.
+Here's our judgment, and it's only that: the explanations that avoid a resurrection each
+explain part of the evidence. The resurrection explains all of it. You'll have to decide whether
+that's enough. *[our read]*
 
 ## Where this leaves you
 

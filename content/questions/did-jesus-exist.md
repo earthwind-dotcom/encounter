@@ -36,23 +36,24 @@ For someone from a small village who owned nothing, wrote nothing, and was execu
 criminal, Jesus is surprisingly well attested. Here's what we have.
 
 **Paul's letters.** The earliest Christian writings we have aren't the Gospels. They're the
-letters of Paul, written in the 50s, about twenty years after the crucifixion. Paul wasn't a
+letters of Paul, written in the 50s, about twenty years after the crucifixion. *[consensus]* Paul wasn't a
 fan at first. He persecuted the movement. And in Galatians 1:19 he mentions meeting "James,
 the Lord's brother." It's hard to meet the brother of someone who never existed.
+*[strong majority]*
 
 **A hostile Roman.** Around the year 116, the Roman historian Tacitus wrote about Nero
 blaming Christians for the great fire of Rome. He explains who they are: followers of
 "Christus," who "suffered the extreme penalty during the reign of Tiberius at the hands of
-one of our procurators, Pontius Pilatus." Tacitus despised Christians. He had no reason to
+one of our procurators, Pontius Pilatus." *[consensus]* Tacitus despised Christians. He had no reason to
 invent their founder.
 
 **A Jewish historian.** Josephus, writing in the 90s, mentions Jesus twice. One passage was
 clearly touched up later by Christian copyists (it has Josephus, a non-Christian, sounding
-like a believer). That's openly acknowledged by everyone. But the other mention, of "James,
-the brother of Jesus who was called Christ," reads naturally and is much less disputed.
+like a believer). Nearly every specialist agrees on that. *[consensus]* But the other mention, of "James,
+the brother of Jesus who was called Christ," reads naturally and is much less disputed. *[strong majority]*
 
 **The Gospels themselves.** Four accounts, written within roughly forty to seventy years of
-his death, drawing on earlier sources and memories. They have a point of view. So does every
+his death, drawing on earlier sources and memories. *[strong majority]* They have a point of view. So does every
 ancient source. Historians don't throw a source out for having a viewpoint; they ask what
 it's likely to have got right.
 
@@ -60,16 +61,16 @@ it's likely to have got right.
 
 Two details do a lot of work. Jesus was **baptized by John**, which puts him in a
 subordinate position that the early church visibly found awkward. And he was **crucified**,
-the most shameful death Rome had, reserved for slaves and rebels. If you were inventing a
+the most shameful death Rome had, reserved for slaves and rebels. *[consensus]* If you were inventing a
 divine hero, those are the last two things you'd make up. The early Christians spent decades
-explaining them instead.
+explaining them instead. *[strong majority]*
 
 ## What this does and doesn't settle
 
 It's worth being honest about the limits. History can tell you a real man from Nazareth
 taught, gathered followers, was executed, and that his followers very quickly claimed to have
 seen him alive. That's a solid list, and it's granted by scholars across the whole range,
-from devout believers to committed atheists.
+from devout believers to committed atheists. *[consensus]*
 
 What history can't do is tell you what to make of him. Whether he was a wise teacher, a
 failed prophet, or who his followers said he was: that's a different kind of question. It's

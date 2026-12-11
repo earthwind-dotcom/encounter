@@ -34,6 +34,14 @@ Five, and only five. Never invent a sixth. *(checked)*
 In Markdown, write `[consensus]`, `[debated: the two views]`, or `[our read]`. The vault's
 `[my read]` renders as "Our read". In question frontmatter, use the `standing:` list.
 
+Label claims **inline, at the claim**, in Hard Question answers too, not only in the `standing:`
+list: an inference must never read as settled as a consensus fact. `npm test` checks a heuristic
+for every question with `theme: history` or `theme: the-bible`: at least three inline labels
+before "Where this leaves you", and a label in every paragraph or list item that leans on
+scholars, historians, specialists, archaeology or manuscripts, or dates something with a number
+("around 116", "in the 50s"). A one-line lead-in ending in a colon is exempt. Translations must
+carry the same number of labels as the English. *(checked)*
+
 ## Sources
 
 - **Never invent a citation.** If it can't be verified against publisher, library or journal
