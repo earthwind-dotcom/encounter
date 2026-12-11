@@ -4,7 +4,7 @@ part: kinds
 title: "Ler um poema: versos que ecoam"
 question: "O que acontece se você ler uma oração devagar o bastante para ouvi-la?"
 step: "Ler poesia"
-doTime: "45 min"
+doTime: "45 min com sua passagem"
 example: "Jonas 2:1–10"
 notebook:
   - id: poem-passage

@@ -4,7 +4,7 @@ part: observe
 title: "Look closely at the passage"
 question: "What is actually on the page, before you decide what it means?"
 step: "Passage observations"
-doTime: "60 to 90 min"
+doTime: "60 to 90 min on your passage"
 notebook:
   - id: obs-who
     label: "Who, what, when, where"

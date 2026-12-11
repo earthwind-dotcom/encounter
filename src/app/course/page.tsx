@@ -8,7 +8,8 @@ import { getDb } from '@/lib/db';
 import { lastVisits, pickUp } from '@/lib/last-visited';
 import { getLessons } from '@/lib/study';
 import { currentIn, pathStates } from '@/lib/learner-home';
-import { pick, t } from '@/lib/i18n';
+import { pick, sessionTime, t } from '@/lib/i18n';
+import { withCounts } from '@/lib/counts';
 import { NotebookPen, Users } from 'lucide-react';
 import { JoinPanel } from '@/components/member-gate';
 import { CoursePath, PathHero, PathSummary, type PathPart } from '@/components/path/course-path';
@@ -19,7 +20,7 @@ import { seo } from '@/lib/seo';
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const title = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
-  const description = pick({ en: 'Thirteen sessions from first curiosity to following Jesus: the sources, the person, the claim, and the life.', es: 'Trece sesiones, de la primera curiosidad a seguir a Jesús: las fuentes, la persona, la afirmación y la vida.', pt: 'Treze sessões, da primeira curiosidade a seguir Jesus: as fontes, a pessoa, a afirmação e a vida.' }, lang);
+  const description = withCounts(pick({ en: '{Sessions} sessions from first curiosity to following Jesus: the sources, the person, the claim, and the life.', es: '{Sessions} sesiones, de la primera curiosidad a seguir a Jesús: las fuentes, la persona, la afirmación y la vida.', pt: '{Sessions} sessões, da primeira curiosidade a seguir Jesus: as fontes, a pessoa, a afirmação e a vida.' }, lang), lang);
   return { title, description, ...seo('/course', lang, { title, description }) };
 }
 
@@ -54,9 +55,7 @@ export default async function CoursePage() {
         state: user ? states[s.n] : s.n === visitorHere ? 'here' : 'ahead',
         locked: !canOpen(`/course/${s.n}`, !!user),
         inEnglish: lang !== 'en' && !s.translated ? t('inEnglish', lang) : undefined,
-        time: s.sessionMinutes
-          ? `${pick({ en: 'About', es: 'Unos', pt: 'Cerca de' }, lang)} ${s.sessionMinutes} min${s.practice ? ` · ${pick({ en: 'then a week to try it', es: 'y luego una semana para practicarla', pt: 'e depois uma semana para praticar' }, lang)}` : ''}`
-          : undefined,
+        time: sessionTime(s.minutes, lang, !!s.practice),
         practice: s.practice
           ? {
               label: pick({ en: 'This week’s practice', es: 'La práctica de esta semana', pt: 'A prática desta semana' }, lang),
@@ -76,15 +75,15 @@ export default async function CoursePage() {
       <PathHero
         kicker={t('navCourse', lang)}
         title={pick({ en: 'Trust the sources. Meet the person. Weigh the claim. Start the life.', es: 'Confía en las fuentes. Conoce a la persona. Sopesa la afirmación. Empieza la vida.', pt: 'Confie nas fontes. Conheça a pessoa. Pese a afirmação. Comece a vida.' }, lang)}
-        dek={pick(
+        dek={withCounts(pick(
           {
-            en: 'Thirteen sessions, each built around one honest question and one primary text, read directly. Real scholarship with its confidence labelled, a practice to try, questions to sit with, and a clear invitation. Work through it alone, with a friend, or in a group around a meal.',
-            es: 'Trece sesiones, cada una construida alrededor de una pregunta honesta y un texto primario, leído directamente. Investigación real con su nivel de certeza indicado, una práctica, preguntas para quedarte con ellas y una invitación clara. Hazlo solo, con un amigo o en grupo alrededor de una comida.',
-            pt: 'Treze sessões, cada uma construída em torno de uma pergunta honesta e um texto primário, lido diretamente. Pesquisa real com o grau de certeza indicado, uma prática, perguntas para pensar com calma e um convite claro. Faça sozinho, com um amigo ou em grupo ao redor de uma refeição.',
+            en: '{Sessions} sessions, each built around one honest question and one primary text, read directly. Real scholarship with its confidence labelled, a practice to try, questions to sit with, and a clear invitation. Work through it alone, with a friend, or in a group around a meal.',
+            es: '{Sessions} sesiones, cada una construida alrededor de una pregunta honesta y un texto primario, leído directamente. Investigación real con su nivel de certeza indicado, una práctica, preguntas para quedarte con ellas y una invitación clara. Hazlo solo, con un amigo o en grupo alrededor de una comida.',
+            pt: '{Sessions} sessões, cada uma construída em torno de uma pergunta honesta e um texto primário, lido diretamente. Pesquisa real com o grau de certeza indicado, uma prática, perguntas para pensar com calma e um convite claro. Faça sozinho, com um amigo ou em grupo ao redor de uma refeição.',
           },
           lang,
-        )}
-        dekShort={pick({ en: 'Thirteen sessions, each built around one honest question and one primary text.', es: 'Trece sesiones, cada una alrededor de una pregunta honesta y un texto primario.', pt: 'Treze sessões, cada uma em torno de uma pergunta honesta e um texto primário.' }, lang)}
+        ), lang)}
+        dekShort={withCounts(pick({ en: '{Sessions} sessions, each built around one honest question and one primary text.', es: '{Sessions} sesiones, cada una alrededor de una pregunta honesta y un texto primario.', pt: '{Sessions} sessões, cada uma em torno de uma pergunta honesta e um texto primário.' }, lang), lang)}
         photo={PHOTOS.course}
         position="50% 55%"
         lang={lang}

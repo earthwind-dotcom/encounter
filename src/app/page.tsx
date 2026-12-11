@@ -4,6 +4,7 @@ import { ArrowRight, Compass, HelpCircle, Library, MessageCircle, Sparkles } fro
 import { getLang } from '@/lib/lang';
 import { getLibrary, getQuestions, getSessions, LIBRARY_SECTIONS, withBadges, type LibraryKey } from '@/lib/content';
 import { pick, t, type Lang } from '@/lib/i18n';
+import { withCounts } from '@/lib/counts';
 import { ConfidenceLegend, IconTile, SectionHead } from '@/components/ui';
 import { JourneyTrack } from '@/components/lms/journey-track';
 import { PhotoFrame, Plate } from '@/components/photo';
@@ -38,7 +39,7 @@ const copy = {
   doorQ: { en: 'I have hard questions', es: 'Tengo preguntas difíciles', pt: 'Tenho perguntas difíceis' },
   doorQ2: { en: 'Straight answers on the things that stop people: suffering, hell, science, the Bible’s contradictions, the church.', es: 'Respuestas directas sobre lo que frena a la gente: el sufrimiento, el infierno, la ciencia, las contradicciones de la Biblia, la iglesia.', pt: 'Respostas diretas sobre o que trava as pessoas: sofrimento, inferno, ciência, contradições da Bíblia, a igreja.' },
   doorC: { en: 'I want to meet Jesus properly', es: 'Quiero conocer a Jesús de verdad', pt: 'Quero conhecer Jesus de verdade' },
-  doorC2: { en: 'Thirteen sessions, from where the documents came from to what a life following him looks like. Alone, with a friend, or at a table.', es: 'Trece sesiones, desde de dónde vienen los documentos hasta cómo es una vida siguiéndolo. Solo, con un amigo o en una mesa.', pt: 'Treze sessões, de onde vieram os documentos até como é uma vida seguindo-o. Sozinho, com um amigo ou em grupo.' },
+  doorC2: { en: '{Sessions} sessions, from where the documents came from to what a life following him looks like. Alone, with a friend, or at a table.', es: '{Sessions} sesiones, desde de dónde vienen los documentos hasta cómo es una vida siguiéndolo. Solo, con un amigo o en una mesa.', pt: '{Sessions} sessões, de onde vieram os documentos até como é uma vida seguindo-o. Sozinho, com um amigo ou em grupo.' },
   doorL: { en: 'I want to go deeper', es: 'Quiero profundizar', pt: 'Quero ir mais fundo' },
   doorL2: { en: 'Where the texts came from, what the original words carried, and sermons with their working shown.', es: 'De dónde vienen los textos, lo que cargaban las palabras originales y sermones con su trabajo a la vista.', pt: 'De onde vieram os textos, o que as palavras originais carregavam e sermões com o trabalho à mostra.' },
   startHere: { en: 'Start the course', es: 'Empieza el curso', pt: 'Comece o curso' },
@@ -166,7 +167,7 @@ export default async function Home() {
                 <span className="mono text-micro text-[var(--ink-soft)]">0{i + 1}</span>
               </span>
               <span className="mt-5 block text-title font-medium leading-tight group-hover:text-[var(--accent-ink)]">{c(h)}</span>
-              <span className="mt-2 block flex-1 text-ui leading-normal text-[var(--ink-soft)]">{c(b)}</span>
+              <span className="mt-2 block flex-1 text-ui leading-normal text-[var(--ink-soft)]">{withCounts(c(b), lang)}</span>
               <span className="sans mt-5 inline-flex items-center gap-1.5 text-small font-medium text-[var(--accent-ink)]">
                 {c(cta)} <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
               </span>
@@ -214,7 +215,7 @@ export default async function Home() {
           <div>
             <p className="kicker kicker-accent">{c('courseTitle')}</p>
             <h2 id="home-course" className="mt-3 text-heading font-medium leading-tight tracking-[-.012em]">{c('courseBody')}</h2>
-            <p className="mt-4 text-ui text-[var(--ink-soft)]">{c('doorC2')}</p>
+            <p className="mt-4 text-ui text-[var(--ink-soft)]">{withCounts(c('doorC2'), lang)}</p>
             <Link href="/course" className="btn mt-7">{c('startHere')} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <div className="min-w-0 self-center">

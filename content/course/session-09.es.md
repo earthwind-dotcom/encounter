@@ -9,6 +9,7 @@ practice: "Escribe la carta a Dios que no vas a enviar. ¿Qué le preguntarías,
 practiceSlug: "lament"
 nextStep: "Guarda la carta. Agrégale cosas durante la semana. Habla con un facilitador esta semana si quieres."
 invitation: "Si esto pasó, no es información neutral. El facilitador lo dice con claridad: la afirmación es que Jesús está vivo y que te pide que confíes en él y lo sigas. Recorre El evangelio, en claro. Quien quiera responder esta noche puede hacerlo; quien no esté ahí es de verdad bienvenido a seguir viniendo. Sin manos levantadas, sin reflectores."
+minutes: 35
 status: "published"
 source: "Session 09 — The resurrection, the evidence and the claim.md"
 ---

@@ -7,6 +7,7 @@ import { Marked } from 'marked';
 import { CONFIDENCE, isConfidence, type Lang } from './i18n';
 import { annotateStanding } from './annotate';
 import { expandDirectives } from './lesson-blocks';
+import { smartQuotes, smartQuotesHtml } from './typography';
 
 /**
  * Everything the app publishes lives in /content and is read at build or request time:
@@ -45,8 +46,9 @@ export function labelsAsText(md: string, lang: Lang = 'en'): string {
   });
 }
 
+/** Markdown to HTML, with the confidence badges, the lesson blocks and smart quotes (F138). */
 export const renderMarkdown = (md: string, lang: Lang = 'en') =>
-  marked.parse(expandDirectives(withBadges(md, lang), (inner) => marked.parse(inner) as string)) as string;
+  smartQuotesHtml(marked.parse(expandDirectives(withBadges(md, lang), (inner) => marked.parse(inner) as string)) as string);
 
 // ---------- library ----------
 
@@ -212,10 +214,12 @@ export interface Session {
   status: 'outline' | 'draft' | 'reviewed' | 'published';
   /** Optional talk for the lesson (video or audio), self-hosted, with captions. See src/components/lms/README.md. */
   media?: LessonMedia;
-  /** Estimated minutes to read the participant guide (about 200 words a minute). */
+  /**
+   * Minutes for the whole session: the guide, the passage read slowly, the questions (F53, F61, F103).
+   * Set by hand in each session's frontmatter (`minutes:`); the week of practice comes after it.
+   * Falls back to a reading estimate plus fifteen minutes when a file has none.
+   */
   minutes: number;
-  /** The whole session's time from its `minutes:` frontmatter, when the session sets one. */
-  sessionMinutes?: number;
   participant: string;
   facilitator: string;
   /** False when the reader asked for another language and this is the English fallback. */
@@ -238,12 +242,16 @@ export const readingMinutes = (md: string) => Math.max(1, Math.round(md.replace(
 function readSession(file: string, translated: boolean): Session {
   const { data, content } = matter(readFileSync(file, 'utf8'));
   const [, participant = '', facilitator = ''] = content.split(/<!-- (?:participant|facilitator) -->/);
+  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'minutes'>;
   return {
-    ...(data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'minutes'>),
+    ...meta,
+    title: smartQuotes(String(meta.title ?? '')),
+    question: smartQuotes(String(meta.question ?? '')),
+    practice: smartQuotes(String(meta.practice ?? '')),
+    nextStep: smartQuotes(String(meta.nextStep ?? '')),
     participant: participant.trim(),
     facilitator: facilitator.trim(),
-    minutes: readingMinutes(participant),
-    sessionMinutes: typeof data.minutes === 'number' && data.minutes > 0 ? data.minutes : undefined,
+    minutes: Number(data.minutes) > 0 ? Number(data.minutes) : readingMinutes(participant) + 15,
     translated,
   };
 }
@@ -309,8 +317,8 @@ function readQuestion(file: string, slug: string, lang: Lang, translated: boolea
     slug,
     order: Number(data.order ?? 99),
     theme: String(data.theme ?? ''),
-    title: String(data.title),
-    short: String(data.short ?? ''),
+    title: smartQuotes(String(data.title)),
+    short: smartQuotes(String(data.short ?? '')),
     body: content.trim(),
     standing: (data.standing ?? []) as Standing[],
     reading: (data.reading ?? []) as string[],

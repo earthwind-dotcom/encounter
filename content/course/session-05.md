@@ -9,6 +9,7 @@ passage: "Mark 1:14–15; Matthew 5:3–10 next to Luke 6:20–26."
 practice: "The examen. Walk back through your day; name one moment you're grateful for and one you'd redo."
 practiceSlug: "walk-back"
 nextStep: "The examen each night this week."
+minutes: 30
 status: "published"
 source: "Session 05 — His actual message, the kingdom of God.md"
 ---

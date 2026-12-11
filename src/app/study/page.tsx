@@ -11,6 +11,7 @@ import { lastVisits, pickUp } from '@/lib/last-visited';
 import { currentIn, pathStates } from '@/lib/learner-home';
 import { currentStudy } from '@/lib/notebook';
 import { pick, studyCoverage, t } from '@/lib/i18n';
+import { withCounts } from '@/lib/counts';
 import { canOpen } from '@/lib/access';
 import { JoinPanel } from '@/components/member-gate';
 import { CoursePath, PathHero, PathSummary, type PathPart } from '@/components/path/course-path';
@@ -21,10 +22,10 @@ import { seo } from '@/lib/seo';
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const title = pick(C.course, lang);
-  const description = pick(
-      { en: 'Fourteen lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: 'Catorce lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.', pt: 'Catorze lições para ler com cuidado qualquer passagem da Bíblia: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança.' },
+  const description = withCounts(pick(
+      { en: '{Lessons} lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: '{Lessons} lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.', pt: '{Lessons} lições para ler com cuidado qualquer passagem da Bíblia: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança.' },
       lang,
-    );
+    ), lang);
   return { title, description, ...seo('/study', lang, { title, description }) };
 }
 
@@ -73,7 +74,7 @@ export default async function StudyPage() {
           practice: l.step
             ? {
                 label: pick({ en: 'Your notebook step', es: 'Tu paso en el cuaderno', pt: 'Seu passo no caderno' }, lang),
-                text: l.doTime ? `${l.step} · ${l.doTime} ${pick({ en: 'to do', es: 'para hacerla', pt: 'para fazer' }, lang)}` : l.step,
+                text: l.doTime ? `${l.step} · ${l.doTime}` : l.step,
                 href: user ? '/study/notebook' : undefined,
                 linkLabel: pick(C.yourNotebook, lang),
                 icon: 'notebook' as const,

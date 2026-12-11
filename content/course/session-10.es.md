@@ -8,6 +8,7 @@ passage: "Marcos 10:45; Romanos 3:21–26; Isaías 52:13–53:12."
 practice: "Nombra una cosa que cargas y que no logras soltar. Escríbela en un papel."
 nextStep: "Guarda el papel. La sesión 11 vuelve a él."
 invitation: "La oferta debajo de todas las imágenes es la misma: tus faltas y su peso delante de Dios, y todo lo demás que cargas y no puedes soltar, él lo toma. Repasa brevemente El evangelio, en claro y pregunta, con claridad, si alguien quiere entregárselo esta noche."
+minutes: 35
 status: "published"
 source: "Session 10 — What his death was meant to mean.md"
 ---

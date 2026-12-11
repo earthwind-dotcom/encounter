@@ -4,7 +4,7 @@ part: investigate
 title: "The world behind the text"
 question: "What did the first readers know without being told?"
 step: "Background and setting"
-doTime: "60 to 120 min"
+doTime: "60 to 120 min on your passage"
 notebook:
   - id: world-questions
     label: "Background questions you're researching"

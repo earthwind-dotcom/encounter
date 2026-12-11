@@ -10,6 +10,7 @@ practice: "Write the letter to God you won't send. What would you ask, if you kn
 practiceSlug: "lament"
 nextStep: "Keep the letter. Add to it during the week. Talk to a facilitator this week if you want to."
 invitation: "If this happened, it's not neutral information. The facilitator names it plainly: the claim is that Jesus is alive and that he's asking you to trust him and follow him. Walk through The Gospel, Plainly. Anyone who wants to respond tonight can; anyone who isn't there is genuinely welcome to keep coming. No hands raised, no spotlight."
+minutes: 35
 status: "published"
 source: "Session 09 — The resurrection, the evidence and the claim.md"
 ---

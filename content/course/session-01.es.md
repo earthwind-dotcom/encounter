@@ -8,6 +8,7 @@ passage: "Lucas 1:1–4."
 practice: "Lee el capítulo 1 de Marcos con ojos nuevos y escribe tu primera impresión honesta, buena o mala."
 practiceSlug: "read-mark"
 nextStep: "Lleva esa primera impresión contigo durante la semana; fíjate si cambia."
+minutes: 20
 status: "published"
 source: "Session 01 — Where did these documents come from.md"
 ---

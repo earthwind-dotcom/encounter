@@ -4,7 +4,7 @@ part: kinds
 title: "Reading a story: the narrator rarely says it out loud"
 question: "If the writer won't tell you what to think, how do you know?"
 step: "Reading a story"
-doTime: "60 min"
+doTime: "60 min on your passage"
 example: "2 Samuel 11:1–27"
 notebook:
   - id: story-passage

@@ -6,6 +6,7 @@ import { Marked } from 'marked';
 import { getLang } from '@/lib/lang';
 import { renderMarkdown } from '@/lib/content';
 import { pick, t } from '@/lib/i18n';
+import { withCounts } from '@/lib/counts';
 import { withToc } from '@/lib/toc';
 import { learnerState } from '@/lib/learner';
 import { getCurrentUser } from '@/lib/session';
@@ -92,7 +93,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
                 <p className="sans mt-3 text-small text-[var(--faint)]">{pick(P.checkinNote, lang)}</p>
               </>
             ) : (
-              <p className="sans mt-3 text-small text-[var(--ink-soft)]">{pick(P.joinBody, lang)}</p>
+              <p className="sans mt-3 text-small text-[var(--ink-soft)]">{withCounts(pick(P.joinBody, lang), lang)}</p>
             )}
           </section>
 
@@ -143,7 +144,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
             {tools.signedIn ? (
               <LearnerTools {...tools} returnTo={`/practices/${slug}`} />
             ) : (
-              <JoinPanel lang={lang} next={`/practices/${slug}`} title={pick(P.joinTitle, lang)} body={pick(P.joinBody, lang)} />
+              <JoinPanel lang={lang} next={`/practices/${slug}`} title={pick(P.joinTitle, lang)} body={withCounts(pick(P.joinBody, lang), lang)} />
             )}
           </div>
         </div>

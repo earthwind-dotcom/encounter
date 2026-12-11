@@ -4,7 +4,7 @@ part: kinds
 title: "Leer un poema: versos que hacen eco"
 question: "¿Qué pasa si lees una oración tan despacio que la puedes oír?"
 step: "Leer poesía"
-doTime: "45 min"
+doTime: "45 min con tu pasaje"
 example: "Jonás 2:1–10"
 notebook:
   - id: poem-passage

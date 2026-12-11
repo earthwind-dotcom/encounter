@@ -29,7 +29,8 @@ import {
 import { signOut } from '@/app/actions';
 import { isCurrent } from './nav-links';
 import { Initials } from './account-menu';
-import { isBibleRoute, isLearnRoute, isReaderRoute, isYouRoute } from '@/lib/shell-routes';
+import { isBibleRoute, isLearnRoute, isReaderRoute, isYouRoute, signupNext } from '@/lib/shell-routes';
+import { signupHref } from '@/lib/access';
 
 /* ------------------------------------------------------------------ data from the server */
 
@@ -205,6 +206,12 @@ const closeIfHere = (path: string, href: string, id: string) => {
   if (isCurrent(path, href.split(/[?#]/)[0])) (document.getElementById(id) as HTMLDialogElement | null)?.close();
 };
 
+/** "Create free account", coming back to the page it was clicked on (F168). */
+export function SignUpLink({ className, children, onClick }: { className?: string; children: React.ReactNode; onClick?: () => void }) {
+  const path = usePathname();
+  return <Link href={signupHref(signupNext(path))} className={className} onClick={onClick}>{children}</Link>;
+}
+
 /** The phone top bar's avatar (or person icon): opens the same "You" sheet as the tab. */
 export function YouButton({ name, label }: { name: string | null; label: string }) {
   return (
@@ -353,7 +360,7 @@ export function TabBar({
             <div className="px-3 pb-4 pt-1">
               <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">{labels.joinLede}</p>
               <div className="mt-4 grid gap-2.5">
-                <Link href="/signup?next=/course/1" onClick={() => closeIfHere(path, '/signup', 'sheet-you')} className="btn w-full">{labels.signUp}</Link>
+                <SignUpLink onClick={() => closeIfHere(path, '/signup', 'sheet-you')} className="btn w-full">{labels.signUp}</SignUpLink>
                 <Link href="/signin" onClick={() => closeIfHere(path, '/signin', 'sheet-you')} className="btn btn-ghost w-full"><LogIn size={15} aria-hidden="true" /> {labels.signIn}</Link>
               </div>
             </div>

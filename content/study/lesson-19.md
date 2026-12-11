@@ -4,7 +4,7 @@ part: kinds
 title: "Reading a letter: what question is it answering?"
 question: "You're reading someone else's mail. What were they asking?"
 step: "Reading a letter"
-doTime: "60 min"
+doTime: "60 min on your passage"
 example: "Romans 6:1–14"
 notebook:
   - id: letter-passage

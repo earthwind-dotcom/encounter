@@ -22,8 +22,8 @@ export const P = {
   all: { en: 'All practices', es: 'Todas las prácticas', pt: 'Todas as práticas' },
   joinTitle: { en: 'Want to keep track, or keep what you write? It’s free.', es: '¿Quieres llevar la cuenta o guardar lo que escribes? Es gratis.', pt: 'Quer acompanhar ou guardar o que escreve? É grátis.' },
   joinBody: {
-    en: 'A free account adds “I did it today”, a private notes box nobody else can read, and opens all thirteen sessions. No mailing list.',
-    es: 'Una cuenta gratis agrega “Lo hice hoy”, un espacio de notas privado que nadie más puede leer, y abre las trece sesiones. Sin listas de correo.',
-    pt: 'Uma conta grátis adiciona “Fiz hoje”, um espaço de notas particular que ninguém mais pode ler, e abre as treze sessões. Sem lista de e-mails.',
+    en: 'A free account adds “I did it today”, a private notes box nobody else can read, and opens all {sessions} sessions. No mailing list.',
+    es: 'Una cuenta gratis agrega “Lo hice hoy”, un espacio de notas privado que nadie más puede leer, y abre las {sessions} sesiones. Sin listas de correo.',
+    pt: 'Uma conta grátis adiciona “Fiz hoje”, um espaço de notas particular que ninguém mais pode ler, e abre as {sessions} sessões. Sem lista de e-mails.',
   },
 } as const;

@@ -4,7 +4,7 @@ part: kinds
 title: "Leer una carta: ¿qué pregunta está respondiendo?"
 question: "Estás leyendo el correo de otra persona. ¿Qué preguntaban?"
 step: "Leer una carta"
-doTime: "60 min"
+doTime: "60 min con tu pasaje"
 example: "Romanos 6:1–14"
 notebook:
   - id: letter-passage

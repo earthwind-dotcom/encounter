@@ -4,7 +4,7 @@ part: reflect
 title: "Let it read you"
 question: "You've read the passage. What happens if you let it ask its questions of you?"
 step: "Living it"
-doTime: "45 min"
+doTime: "45 min on your passage"
 notebook:
   - id: apply-themes
     label: "Three themes, with their verses"

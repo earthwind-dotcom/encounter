@@ -11,6 +11,8 @@
  * - Members see the header Continue everywhere except home (which has its own Continue card).
  * - The bar never covers the end of a page or a form's submit button.
  * - The desktop header fits at 1024 and 1280 in EN, ES and PT, signed out and in.
+ * - The ⌘K palette keeps its height while typing and a bare "/" doesn't open it (F147, F184).
+ * - Create account returns to the page it was clicked on; the wordmark shows at 360 and 390 (F168, F145).
  *
  * Signs up a throwaway account on whatever database the server uses, so run it against a local
  * server only (BASE defaults to http://localhost:3417 and anything else is refused).
@@ -161,6 +163,58 @@ async function headerFits(page: Page, who: string) {
   await page.context().addCookies([{ name: 'enc_lang', value: 'en', url: BASE }]);
 }
 
+/**
+ * The ⌘K palette (F147, F184): typing a search keeps the list where it is (no collapse to
+ * "Searching…" on every key), and a bare "/" no longer opens it.
+ */
+async function palette(page: Page, who: string) {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(BASE + '/questions', { waitUntil: 'load' });
+  await page.keyboard.press('/');
+  expect(!(await page.locator('dialog[aria-label] input[role=combobox]').isVisible()), `${who}: a bare "/" should not open search (WCAG 2.1.4)`);
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+k' : 'Control+k');
+  const input = page.locator('input[role=combobox]');
+  await input.waitFor({ state: 'visible' });
+  const list = page.locator('[data-palette-list]');
+  await input.pressSequentially('forg', { delay: 30 });
+  await page.waitForFunction(() => /Results/.test(document.querySelector('[data-palette-list] .kicker')?.textContent ?? ''), null, { timeout: 15_000 });
+  const settled = (await list.boundingBox())!.height;
+  // Keep typing; sample the list height every frame while the newer queries are in flight.
+  await page.evaluate(() => {
+    const el = document.querySelector('[data-palette-list]') as HTMLElement;
+    (window as unknown as { __h: number[] }).__h = [];
+    const tick = () => {
+      (window as unknown as { __h: number[] }).__h.push(el.getBoundingClientRect().height);
+      if ((window as unknown as { __h: number[] }).__h.length < 90) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await input.pressSequentially('ive', { delay: 60 });
+  await page.waitForTimeout(1200);
+  const sampled = await page.evaluate(() => (window as unknown as { __h: number[] }).__h);
+  const low = Math.min(...sampled);
+  expect(low >= settled - 1, `${who}: the palette list shrank while typing (${Math.round(settled)}px settled, ${Math.round(low)}px at its lowest)`);
+  const active = await page.locator('[role=option][aria-selected=true]').count();
+  expect(active === 1, `${who}: one palette row should stay highlighted after typing`);
+  await page.keyboard.press('Escape');
+}
+
+/** "Create free account" comes back to the page it was clicked on (F168); the phone header shows the name (F145). */
+async function signupAndWordmark(page: Page) {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(BASE + '/questions/trinity', { waitUntil: 'load' });
+  const href = await page.locator('header a[href^="/signup"]').first().getAttribute('href');
+  expect(href === '/signup?next=%2Fquestions%2Ftrinity', `signed out: header Create account should return to the page (got ${href})`);
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(BASE + '/questions', { waitUntil: 'load' });
+    const word = page.locator('header a[href="/"] span', { hasText: 'Encounter' });
+    expect(await word.isVisible(), `${width}: the wordmark should show in the phone header`);
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(sw <= width, `${width}: page is ${sw}px wide with the wordmark`);
+  }
+}
+
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ hasTouch: true });
 const page = await ctx.newPage();
@@ -168,6 +222,8 @@ await phone(page, 'signed out');
 await submitClear(page);
 await desktop(page, 'signed out');
 await headerFits(page, 'signed out');
+await palette(page, 'signed out');
+await signupAndWordmark(page);
 // A fresh account for this run, on the local database.
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${BASE}/signup?next=/account`);
@@ -179,6 +235,7 @@ await Promise.all([page.waitForURL((u) => u.pathname === '/account'), page.locat
 await phone(page, 'signed in');
 await desktop(page, 'signed in');
 await headerFits(page, 'signed in');
+await palette(page, 'signed in');
 await browser.close();
 
 if (failures.length) {

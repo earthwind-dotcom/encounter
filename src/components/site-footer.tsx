@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { Mark } from './site-header';
+import { SignUpLink } from './app-shell';
 
 export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }) {
   const cols: { title: string; links: [string, string][] }[] = [
@@ -30,7 +31,7 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
         ['/talk', t('navTalk', lang)],
         ...(signedIn
           ? ([['/account', t('account', lang)], ['/study/notebook', t('notebook', lang)]] as [string, string][])
-          : ([['/signin', t('signIn', lang)], ['/signup?next=/course/1', t('signUp', lang)]] as [string, string][])),
+          : ([['/signin', t('signIn', lang)], ['/signup', t('signUp', lang)]] as [string, string][])),
         ['/privacy', pick({ en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }, lang)],
       ],
     },
@@ -51,7 +52,11 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
             <ul className="sans mt-3 list-none space-y-2 p-0 text-ui">
               {col.links.map(([href, label]) => (
                 <li key={href}>
-                  <Link href={href} className="text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</Link>
+                  {href === '/signup' ? (
+                    <SignUpLink className="text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</SignUpLink>
+                  ) : (
+                    <Link href={href} className="text-[var(--ink-soft)] hover:text-[var(--accent)]">{label}</Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -37,8 +37,13 @@ function Snippet({ text, term }: { text: string; term: string }) {
 }
 
 /**
- * Site-wide quick search. Opens with ⌘K / Ctrl+K, "/", or the header button. Uses a native
- * <dialog>, so focus trapping, Escape and the top layer come from the browser.
+ * Site-wide quick search. Opens with ⌘K / Ctrl+K or the header button (no bare "/": a single-key
+ * shortcut fails WCAG 2.1.4 for speech-input users, F184). Uses a native <dialog>, so focus
+ * trapping, Escape and the top layer come from the browser.
+ *
+ * While a newer query is pending the last results stay on screen, dimmed, and the list keeps its
+ * height, so the dialog never collapses and flickers on each keystroke (F147). "Searching" only
+ * shows when a search takes longer than 400ms.
  */
 export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; links: { href: string; label: string; keywords?: string }[]; signedIn?: boolean }) {
   const c = (k: keyof typeof COPY) => pick(COPY[k], lang);
@@ -53,7 +58,22 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
   const hits = fresh?.hits ?? null;
   const failed = !!fresh && fresh.hits === null;
   const pending = term.length >= 2 && !fresh;
+  // The last results that came back, shown (dimmed) while a newer query is on its way.
+  const stale = pending && result?.hits && result.term.length >= 2 ? result : null;
+  const shown = fresh ?? stale;
   const [active, setActive] = useState(0);
+  const [slow, setSlow] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  const [floor, setFloor] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    if (!pending) return;
+    const id = setTimeout(() => setSlow(true), 400);
+    return () => {
+      clearTimeout(id);
+      setSlow(false);
+    };
+  }, [pending, term]);
 
   const open = useCallback(() => {
     const d = dialog.current;
@@ -67,8 +87,7 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
-      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !dialog.current?.open)) {
+      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         open();
       }
@@ -88,7 +107,6 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
         if (!res.ok) throw new Error(String(res.status));
         const data = (await res.json()) as { hits: Hit[] };
         setResult({ term, hits: data.hits });
-        setActive(0);
       } catch (e) {
         if ((e as Error).name !== 'AbortError') setResult({ term, hits: null });
       }
@@ -115,15 +133,21 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
   };
   const iconFor = (href: string) => icons[href.split(/[?#]/)[0]] ?? icons[`/${href.split('/')[1]}`];
   const needle = term.toLowerCase();
-  const items: Item[] = hits
-    ? hits.map((h) => ({ href: h.href, title: h.title, section: h.section, snippet: h.snippet, icon: iconFor(h.href), locked: h.locked }))
-    : failed || pending
+  const shownHits = shown?.hits ?? null;
+  const items: Item[] = shownHits
+    ? shownHits.map((h) => ({ href: h.href, title: h.title, section: h.section, snippet: h.snippet, icon: iconFor(h.href), locked: h.locked }))
+    : failed
       ? []
       : links
           .filter((l) => !needle || l.label.toLowerCase().includes(needle) || (l.keywords ?? '').toLowerCase().includes(needle))
           .map((l) => ({ href: l.href, title: l.label, section: c('page'), icon: iconFor(l.href), locked: !canOpen(l.href, signedIn) }));
   const showAll = q.trim().length >= 2;
   const count = items.length + (showAll ? 1 : 0);
+
+  // While pending, the list holds the height it last had, so the dialog never shrinks mid-typing.
+  useEffect(() => {
+    if (!pending && list.current) setFloor(list.current.offsetHeight);
+  }, [pending, shown, failed, items.length]);
 
   // Arrowing down a long list keeps the highlighted row in view.
   useEffect(() => {
@@ -135,7 +159,8 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
     setQ('');
     router.push(href);
   };
-  const choose = (i: number) => (i < items.length ? go(items[i].href) : go(`/search?q=${encodeURIComponent(q.trim())}`));
+  // Enter on rows from an older query would open the wrong thing: send it to the full search instead.
+  const choose = (i: number) => (i < items.length && !stale ? go(items[i].href) : go(`/search?q=${encodeURIComponent(q.trim())}`));
 
   return (
     <>
@@ -164,7 +189,10 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
           <input
             ref={input}
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setActive(0);
+            }}
             onKeyDown={(e) => {
               if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => (a + 1) % Math.max(count, 1)); }
               if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => (a - 1 + count) % Math.max(count, 1)); }
@@ -182,16 +210,20 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
           <kbd className="shrink-0">esc</kbd>
         </div>
 
-        <div className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
-          {pending ? (
-            <p className="sans flex items-center gap-2 px-3 pb-1 pt-2 text-small text-[var(--ink-soft)]" role="status">{c('searching')}…</p>
-          ) : failed ? (
+        <div
+          ref={list}
+          data-palette-list=""
+          style={pending && floor ? { minHeight: floor } : undefined}
+          className="max-h-[min(60vh,460px)] overflow-y-auto p-2"
+        >
+          {failed ? (
             <p className="sans flex items-center gap-2 px-3 py-3 text-ui text-[var(--ink-soft)]" role="alert"><WifiOff size={15} aria-hidden="true" /> {c('failed')}</p>
           ) : (
-            <p className="kicker px-3 pb-1 pt-2">{hits ? c('results') : c('jump')}</p>
+            // One line, the same height whether it names the list or says it is searching.
+            <p className="kicker px-3 pb-1 pt-2" role="status">{pending && slow ? `${c('searching')}…` : shownHits ? c('results') : c('jump')}</p>
           )}
-          {hits && hits.length === 0 && <p className="sans px-3 py-3 text-ui text-[var(--ink-soft)]" role="status">{c('none')}</p>}
-          <ul id="palette-list" role="listbox" className="m-0 list-none p-0">
+          {hits && hits.length === 0 && <p className="sans px-3 py-3 text-ui text-[var(--ink-soft)]">{c('none')}</p>}
+          <ul id="palette-list" role="listbox" className={`m-0 list-none p-0 transition-opacity duration-150 motion-reduce:transition-none ${stale ? 'opacity-60' : ''}`}>
             {items.map((it, i) => (
               <li
                 key={it.href}

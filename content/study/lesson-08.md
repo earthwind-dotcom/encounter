@@ -4,7 +4,7 @@ part: investigate
 title: "Study one word properly"
 question: "What did this word actually mean to the people who first used it?"
 step: "Word study"
-doTime: "45 min, or 2 hours for the long version"
+doTime: "45 min on your passage, or 2 hours for the long version"
 notebook:
   - id: word-short
     label: "Short word study"

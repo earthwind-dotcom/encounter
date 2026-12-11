@@ -4,7 +4,7 @@ part: investigate
 title: "What kind of writing is this?"
 question: "Would you read a poem the way you read a news report?"
 step: "Kind of writing"
-doTime: "45 to 60 min"
+doTime: "45 to 60 min on your passage"
 notebook:
   - id: genre-name
     label: "What kind of writing is your passage?"

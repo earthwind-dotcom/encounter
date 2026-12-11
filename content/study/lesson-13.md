@@ -4,7 +4,7 @@ part: reflect
 title: "What it shows about God and people"
 question: "Underneath the particular story, what does this passage claim is true?"
 step: "What it claims"
-doTime: "45 min"
+doTime: "45 min on your passage"
 notebook:
   - id: reflect-pause
     label: "After a quiet pause: what stays with you?"

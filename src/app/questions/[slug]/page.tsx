@@ -6,6 +6,7 @@ import { getQuestion, getQuestions, getSession, renderMarkdown, withBadges } fro
 import { QuestionSessions } from '@/components/cross-links';
 import { learnerState } from '@/lib/learner';
 import { pick, t } from '@/lib/i18n';
+import { withCounts } from '@/lib/counts';
 import { withToc } from '@/lib/toc';
 import { ArrowRight, BookMarked, MessageCircle, Scale, Zap } from 'lucide-react';
 import { EvidenceBar, IconTile, PageHeader } from '@/components/ui';
@@ -151,7 +152,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
                 lang={lang}
                 next={`/questions/${slug}`}
                 title={pick({ en: 'Want to keep notes as you read? It’s free.', es: '¿Quieres tomar notas mientras lees? Es gratis.', pt: 'Quer fazer anotações enquanto lê? É grátis.' }, lang)}
-                body={pick({ en: 'A free account saves your place and private notes nobody else can read, and opens all thirteen sessions and the full Library. No mailing list.', es: 'Una cuenta gratis guarda dónde vas y notas privadas que nadie más puede leer, y abre las trece sesiones y la biblioteca completa. Sin listas de correo.', pt: 'Uma conta grátis guarda onde você está e notas privadas que ninguém mais pode ler, e abre as treze sessões e a biblioteca completa. Sem lista de e-mails.' }, lang)}
+                body={withCounts(pick({ en: 'A free account saves your place and private notes nobody else can read, and opens all {sessions} sessions and the full Library. No mailing list.', es: 'Una cuenta gratis guarda dónde vas y notas privadas que nadie más puede leer, y abre las {sessions} sesiones y la biblioteca completa. Sin listas de correo.', pt: 'Uma conta grátis guarda onde você está e notas privadas que ninguém mais pode ler, e abre as {sessions} sessões e a biblioteca completa. Sem lista de e-mails.' }, lang), lang)}
               />
             )}
           </div>

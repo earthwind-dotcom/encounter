@@ -9,6 +9,7 @@ passage: "Mark 11:15–18 (the temple), then the trial in Mark 14:53–65 and 15
 practice: "Honest prayer. Say one true sentence out loud to God, even if it's anger or \"I don't know if you're there.\""
 practiceSlug: "lament"
 nextStep: "One honest sentence a day."
+minutes: 30
 status: "published"
 source: "Session 08 — Why he was killed.md"
 ---

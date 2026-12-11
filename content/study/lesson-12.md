@@ -4,7 +4,7 @@ part: interpret
 title: "What is it saying?"
 question: "Can you say the point of the passage in a sentence, and show your evidence?"
 step: "The point of the passage"
-doTime: "60 to 120 min"
+doTime: "60 to 120 min on your passage"
 notebook:
   - id: point-thesis
     label: "The point, in one or two sentences"

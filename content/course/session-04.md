@@ -8,6 +8,7 @@ question: "What did his first hearers assume that we have to be told?"
 passage: "Luke 15:11–32 (the lost son), read with situational reconstruction."
 practice: "Read one page of a Gospel and write down every question it raises for you (the observation step)."
 nextStep: "Write down your three best questions. Keep them. You'll come back to them in session 5."
+minutes: 30
 status: "published"
 source: "Session 04 — The world he walked into.md"
 ---

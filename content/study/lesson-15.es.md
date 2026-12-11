@@ -4,7 +4,7 @@ part: kinds
 title: "Leer una ley: primero el rescate, después las reglas"
 question: "¿Por qué alguien leería reglas antiguas como una buena noticia?"
 step: "Leer la ley"
-doTime: "45 min"
+doTime: "45 min con tu pasaje"
 example: "Éxodo 20:1–17"
 notebook:
   - id: law-passage

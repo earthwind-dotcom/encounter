@@ -4,7 +4,7 @@ part: observe
 title: "Read the whole book first"
 question: "Can you understand a page if you skip the rest of the book?"
 step: "Book observations"
-doTime: "60 to 90 min"
+doTime: "60 to 90 min on your passage"
 notebook:
   - id: book-people
     label: "Who wrote it, and who is it for?"

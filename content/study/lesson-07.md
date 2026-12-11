@@ -4,7 +4,7 @@ part: investigate
 title: "Key words, pictures and the key verse"
 question: "Which words carry the weight, and which ones aren't meant literally?"
 step: "Key words and key verse"
-doTime: "45 min"
+doTime: "45 min on your passage"
 notebook:
   - id: keys-words
     label: "Three to five key words, and why each one"
