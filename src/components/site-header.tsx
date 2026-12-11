@@ -190,7 +190,10 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
       <header className="site-header no-print sticky top-0 z-40 pt-3">
         <ScrollChrome />
         <div className="shell">
-          <div className="glass-strong flex h-14 items-center gap-1 rounded-full pl-2.5 pr-1.5 sm:gap-1.5 sm:pl-4 lg:pr-2">
+          {/* One band: the bar, and on a lesson page a second row with the reader's place in it
+              (filled by LessonReader through a portal; empty, it takes no room). */}
+          <div className="header-glass glass-strong relative rounded-[28px]">
+          <div className="header-row flex h-14 items-center gap-1 pl-2.5 pr-1.5 sm:gap-1.5 sm:pl-4 lg:pr-2">
             <Link href="/" className="group mr-1 flex shrink-0 items-center gap-2.5 rounded-full text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
               <Mark />
               <span data-wordmark="" className="mono hidden text-micro font-medium tracking-[.3em] uppercase min-[360px]:inline lg:hidden xl:inline">Encounter</span>
@@ -238,6 +241,8 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
                 </>
               )}
             </div>
+          </div>
+          <div id="reader-band" />
           </div>
         </div>
       </header>

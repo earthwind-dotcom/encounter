@@ -13,10 +13,10 @@ import { getLesson, getLessons, lessonKey, STUDY_PARTS, studyModules } from '@/l
 import { currentStudy, getEntries, SUGGESTED_PASSAGES } from '@/lib/notebook';
 import { pick, t } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
-import { ReadingProgress } from '@/components/reading';
 import { marginLabels, STEP_WORD } from '@/lib/annotate';
-import { CourseOutline } from '@/components/lms/course-outline';
-import { LessonSteps } from '@/components/lms/lesson-steps';
+import { LessonReader } from '@/components/lms/lesson-reader';
+import { readerEntries } from '@/lib/reader-entries';
+import { READER, readerLabels as readerCopy } from '@/lib/reader-copy';
 import { LessonComplete } from '@/components/lms/lesson-complete';
 import { WordReader } from '@/components/word-study/word-reader';
 import { PrintButton } from '@/components/lms/print-button';
@@ -68,6 +68,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
     user ? currentStudy(db, user.id) : Promise.resolve(null),
   ]);
   const entries = user && study ? await getEntries(db, user.id, study.id) : {};
+  const note = user && !locked ? ((await db.query<{ body: string }>('SELECT body FROM notes WHERE user_id = $1 AND item_key = $2', [user.id, lessonKey(n)]))[0]?.body ?? '') : '';
   const key = lessonKey(n);
   if (user && !locked) await noteVisit(user.id, key);
   const label = (x: { n: number }) => `${pick(C.lesson, lang)} ${x.n}`;
@@ -81,80 +82,96 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
     study && study.passage !== l.example ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`, lang) : null,
   ].filter((p) => p !== null);
 
+  const headBlock = (
+    <header className="rise">
+      <p className="kicker lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
+        <Link href="/study" className="kicker kicker-accent hidden hover:text-[var(--ink)] lg:inline">{pick(C.course, lang)}</Link>
+        <span aria-hidden="true" className="hidden text-[var(--rule-strong)] lg:inline">/</span>
+        <span className="kicker-accent sm:hidden">{label(l)} · </span>
+        <span>{pick(STUDY_PARTS[l.part], lang)}</span>
+      </p>
+      <div className="mt-3 flex items-start gap-5 sm:mt-5">
+        <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
+        <div className="min-w-0">
+          <h1 lang={lang} className="page-title max-w-[24ch]">{l.title}</h1>
+          <p className="sans mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:mt-4 text-small text-[var(--ink-soft)]">
+            <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {l.minutes} {pick(C.minRead, lang)}</span>
+            {l.doTime && <span className="inline-flex items-center gap-1.5"><Timer size={14} /> {l.doTime}</span>}
+            <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> {l.step}</span>
+            {done.has(key) && <span className="pill pill-ok">{pick(C.completed, lang)}</span>}
+          </p>
+        </div>
+      </div>
+      {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+    </header>
+  );
+  const askBlock = (
+    <div className="ask rise rise-1">
+      <p className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {pick(C.question, lang)}</p>
+      <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]">{l.question}</p>
+    </div>
+  );
+
+  if (locked) {
+    return (
+      <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
+        <div className="mx-auto max-w-[52rem] space-y-6">
+          {headBlock}
+          {askBlock}
+          <StepsPreview steps={toc} label={pick(C.inThisLesson, lang)} />
+          <JoinPanel
+            lang={lang}
+            next={`/study/${n}`}
+            title={`${pick(C.lesson, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
+            body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
+          />
+          <p className="sans text-center text-small text-[var(--ink-soft)]">
+            <Link href="/study/1">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
+          </p>
+        </div>
+      </article>
+    );
+  }
+
+  const readerEntriesList = readerEntries({
+    read: passages.length ? { id: 'passage', text: pick(C.readText, lang) } : undefined,
+    toc,
+    end: { id: 'end', text: pick(done.has(key) ? READER.doneLesson : READER.endLesson, lang) },
+  });
+  const part = withLocks(studyModules(lang, done, all), !!user).find((m) => m.lessons.some((x) => x.id === key));
+  const rl = readerCopy(lang, 'lesson');
+
   return (
-    <article className="shell pb-28 pt-8 lg:pb-10">
-      <ReadingProgress />
-      <div className="grid gap-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-10">
-        <aside className="no-print space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <CourseOutline
-            key={key}
-            modules={withLocks(studyModules(lang, done, all), !!user)}
-            currentId={key}
-            labels={{ outline: pick(C.course, lang), done: pick(C.done, lang), of: pick(C.of, lang), minutes: 'min', show: pick(C.show, lang), hide: pick(C.hide, lang), locked: t('freeAccountNeeded', lang) }}
-          />
-          {study && (
-            <Link href="/study/notebook" className="paper lift hidden items-center gap-3 rounded-surface p-4 text-[var(--ink)] lg:flex">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]"><NotebookPen size={18} /></span>
-              <span className="min-w-0">
-                <span className="kicker">{pick(C.yourNotebook, lang)}</span>
-                <span className="block truncate text-ui font-medium">{study.passage}</span>
-              </span>
-            </Link>
-          )}
-        </aside>
+    <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
+      <LessonReader
+        entries={readerEntriesList}
+        head={`${label(l)} ${pick(C.of, lang)} ${all.length}`}
+        part={part && { title: `${part.badge} · ${part.title}`, count: `${part.lessons.filter((x) => x.done).length}/${part.lessons.length}`, lessons: part.lessons, currentId: key }}
+        labels={{ ...rl, notebook: l.notebook.length && study ? rl.notebook : undefined }}
+        itemKey={key}
+        lang={lang}
+        userId={user?.id ?? null}
+        initialNote={note}
+        lessonDone={done.has(key)}
+        prev={prev && { href: `/study/${prev.n}`, label: label(prev) }}
+        next={next && { href: `/study/${next.n}`, label: label(next) }}
+        allHref="/study"
+        returnTo={`/study/${n}`}
+      >
+        <div className="space-y-6">
+          {headBlock}
+          {askBlock}
 
-        <div className="min-w-0 space-y-6">
-          <div className="rise pt-2">
-            <p className="kicker flex flex-wrap items-center gap-2">
-              <Link href="/study" className="kicker kicker-accent hover:text-[var(--ink)]">{pick(C.course, lang)}</Link>
-              <span aria-hidden="true" className="text-[var(--rule-strong)]">/</span>
-              <span>{pick(STUDY_PARTS[l.part], lang)}</span>
-            </p>
-            <div className="mt-5 flex items-start gap-5">
-              <span aria-hidden="true" className="lesson-numeral hidden sm:block">{String(n).padStart(2, '0')}</span>
-              <div className="min-w-0">
-                <h1 lang={lang} className="page-title max-w-[24ch]">{l.title}</h1>
-                <p className="sans mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-[var(--ink-soft)]">
-                  <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {l.minutes} {pick(C.minRead, lang)}</span>
-                  {l.doTime && <span className="inline-flex items-center gap-1.5"><Timer size={14} /> {l.doTime}</span>}
-                  <span className="inline-flex items-center gap-1.5"><BookOpen size={14} /> {l.step}</span>
-                  {done.has(key) && <span className="pill pill-ok">{pick(C.completed, lang)}</span>}
-                </p>
-              </div>
-            </div>
-            {!l.translated && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
+          <div id="passage" className="scroll-mt-36">
+            <WordReader
+              passages={passages}
+              labels={readerLabels(lang, { title: pick(C.readText, lang), readAll: pick(C.readAll, lang), fold: pick(C.fold, lang) })}
+              defaultMode={WORD_LESSONS.has(n) ? 'study' : 'read'}
+              studyId={study?.id ?? null}
+              startHref="/study/notebook"
+              textLang={textLang}
+            />
           </div>
-
-          <div className="ask rise rise-1">
-            <p className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {pick(C.question, lang)}</p>
-            <p className="mt-3 max-w-[32ch] text-heading italic leading-[1.2] tracking-[-.01em]">{l.question}</p>
-          </div>
-
-          {locked ? (
-            <>
-              <StepsPreview steps={toc} label={pick(C.inThisLesson, lang)} />
-              <JoinPanel
-                lang={lang}
-                next={`/study/${n}`}
-                title={`${pick(C.lesson, lang)} ${n} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
-                body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and only you can see. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y solo tú puedes ver. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e só você vê. Sem lista de e-mails.' }, lang)}
-              />
-              <p className="sans text-center text-small text-[var(--ink-soft)]">
-                <Link href="/study/1">{pick({ en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' }, lang)}</Link>
-              </p>
-            </>
-          ) : (
-          <>
-          <WordReader
-            passages={passages}
-            labels={readerLabels(lang, { title: pick(C.readText, lang), readAll: pick(C.readAll, lang), fold: pick(C.fold, lang) })}
-            defaultMode={WORD_LESSONS.has(n) ? 'study' : 'read'}
-            studyId={study?.id ?? null}
-            startHref="/study/notebook"
-            textLang={textLang}
-          />
-
-          <LessonSteps steps={toc} label={pick(C.inThisLesson, lang)} track={user ? { itemKey: key, lang } : undefined} />
 
           {/* The guide on paper; step markers and evidence labels sit in its margin when there's room. */}
           <div className="annotated">
@@ -213,7 +230,7 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
             signedIn={!!user}
             initialDone={done.has(key)}
             prev={prev && { href: `/study/${prev.n}`, title: prev.title, label: label(prev) }}
-            next={next && { href: `/study/${next.n}`, title: next.title, label: label(next) }}
+            next={next && { href: `/study/${next.n}`, title: next.title, label: label(next), question: next.question }}
             lessonLabel={label(l)}
             finishHref="/study/complete"
             returnTo={`/study/${n}`}
@@ -239,10 +256,8 @@ export default async function LessonPage({ params }: { params: Promise<{ n: stri
           <p className="no-print text-center">
             <PrintButton label={pick(C.print, lang)} />
           </p>
-          </>
-          )}
         </div>
-      </div>
+      </LessonReader>
     </article>
   );
 }

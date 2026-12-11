@@ -1,5 +1,5 @@
 /**
- * A small channel between LessonSteps (which knows the step you're reading) and the phone bar in
+ * A small channel between LessonReader (which knows the section you're reading) and the phone bar in
  * LessonComplete (which offers "Next step" until the last one). The last value is kept, so a
  * listener that subscribes after the first publish still hears where the reader is.
  */
