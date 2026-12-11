@@ -131,6 +131,13 @@ for (const lang of LANGS) {
     // The last stop on the path, in course order (a lesson's number is its id, not its place: 20 sits before 16).
     return [...html.matchAll(/data-stop="(\d+)"/g)].map((m) => Number(m[1])).at(-1);
   }, BASE);
+  expect(last === 34, `study: the last stop in course order should be 34 (Letter, reflect), got ${last}`);
+  // Lesson 19 used to be the last lesson. Now it's Letter's first step: it must lead on, not finish.
+  await page.goto(`${BASE}/study/19`);
+  await page.waitForLoadState('networkidle');
+  const next19 = await page.locator('.lesson-bar a[aria-label^="Next"]').first().getAttribute('href').catch(() => null);
+  expect(next19 === '/study/32', `study: /study/19 should lead on to /study/32, got ${next19}`);
+  expect((await page.locator('a[href="/study/complete"]').count()) === 0, 'study: /study/19 still offers /study/complete');
   await page.goto(`${BASE}/study/${last}`);
   await page.waitForLoadState('networkidle');
   await completeAndLand(page, '/study/complete', 'en', false);
@@ -142,4 +149,4 @@ if (failures.length) {
   console.error(`Finish check failed:\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`Finish OK in ${LANGS.join(', ')}: bar walks the steps then Finish; S13 lands on /course/complete after the done state (no scale under reduced motion); first impression read back; doors open #yes/#not-yet/#no; last study lesson lands on /study/complete.`);
+console.log(`Finish OK in ${LANGS.join(', ')}: bar walks the steps then Finish; S13 lands on /course/complete after the done state (no scale under reduced motion); first impression read back; doors open #yes/#not-yet/#no; last study lesson (34) lands on /study/complete, and 19 leads on to 32.`);
