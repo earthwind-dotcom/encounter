@@ -30,7 +30,7 @@ const good = { page: '/questions/hell', wrong: 'The second paragraph misquotes M
 
 describe('migration 14', () => {
   it('is id 14 (12 is reserved by an open branch, 13 is measures) and safe to run twice', async () => {
-    expect(MIGRATIONS.at(-1)?.id).toBe(14);
+    expect(MIGRATIONS.find((m) => m.id === 14)?.name).toMatch(/edit suggestions/);
     expect(MIGRATIONS.some((m) => m.id === 12)).toBe(false);
     await migrate(db);
     await db.exec(MIGRATIONS.find((m) => m.id === 14)!.sql);

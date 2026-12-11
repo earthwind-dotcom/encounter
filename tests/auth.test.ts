@@ -144,7 +144,7 @@ describe('cohorts', () => {
     const learner = await createUser(db, { email: 'l3@example.org', name: 'Learner Three', password: 'long enough pw' });
     const c = await createCohort(db, 'Tuesday table', fac.id, '2027-01-12');
     const invite = await cohortInvite(db, c.code.toLowerCase());
-    expect(invite).toEqual({ id: c.id, name: 'Tuesday table', code: c.code, starts_on: '2027-01-12', leader: 'Maria' });
+    expect(invite).toEqual({ id: c.id, name: 'Tuesday table', code: c.code, starts_on: '2027-01-12', leader: 'Maria', course: 'course' });
     expect(JSON.stringify(invite)).not.toContain('Cruz');
     expect(JSON.stringify(invite)).not.toContain('f3@');
     expect(await cohortInvite(db, 'ZZZZZZ')).toBeNull();

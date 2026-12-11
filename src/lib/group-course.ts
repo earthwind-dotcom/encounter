@@ -10,14 +10,14 @@ export const GROUP_COURSES = {
   course: {
     prefix: 'course',
     name: { en: 'The Course', es: 'El curso', pt: 'O curso' },
-    short: { en: '13 sessions on who Jesus is', es: '13 sesiones sobre quién es Jesús', pt: '13 sessões sobre quem é Jesus' },
+    short: { en: '{n} sessions on who Jesus is', es: '{n} sesiones sobre quién es Jesús', pt: '{n} sessões sobre quem é Jesus' },
     unit: { en: 'Session', es: 'Sesión', pt: 'Sessão' },
     units: { en: 'sessions', es: 'sesiones', pt: 'sessões' },
   },
   study: {
     prefix: 'study',
     name: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
-    short: { en: 'Lessons on reading a passage for yourself', es: 'Lecciones para leer un pasaje por tu cuenta', pt: 'Lições para ler uma passagem por conta própria' },
+    short: { en: '{n} lessons on reading a passage for yourself', es: '{n} lecciones para leer un pasaje por tu cuenta', pt: '{n} lições para ler uma passagem por conta própria' },
     unit: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
     units: { en: 'lessons', es: 'lecciones', pt: 'lições' },
   },

@@ -67,7 +67,7 @@ export default async function Groups() {
   return (
     <div className="shell">
       <PageHeader crumb={{ href: '/facilitate', label: t('desk', lang) }} kicker={tx('groups')} title={tx('groups')} dek={tx('intro')} />
-      <div className="mt-8"><CreateCohortForm lang={lang} /></div>
+      <div className="mt-8"><CreateCohortForm lang={lang} counts={{ course: unitsFor.course.length, study: unitsFor.study.length }} /></div>
 
       {cohorts.length === 0 && (
         <div className="paper mt-8 flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
@@ -114,22 +114,25 @@ export default async function Groups() {
               </div>
             )}
             {!c.archived && (
-              <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+              <div className="mt-5 flex flex-wrap items-start gap-3">
                 <Link href={`/facilitate/groups/${c.id}/week`} className="btn" data-week-link>
                   {pick(GROUP_COURSE_COPY.planWeek, lang)} <ArrowRight size={15} aria-hidden="true" />
                 </Link>
-                <form action={setCohortCourseAction.bind(null, c.id)} className="flex flex-wrap items-end gap-2">
-                  <label className="field !mb-0">
-                    <span>{pick(GROUP_COURSE_COPY.courseLabel, lang)}</span>
-                    <select name="course" defaultValue={c.course} className="input min-h-11 !w-auto" aria-describedby={`gc-${c.id}`}>
-                      {GROUP_COURSE_IDS.map((id) => (
-                        <option key={id} value={id}>{pick(GROUP_COURSES[id].name, lang)}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <button className="btn btn-ghost min-h-11">{pick(GROUP_COURSE_COPY.change, lang)}</button>
-                  <p id={`gc-${c.id}`} className="sans w-full text-micro text-[var(--ink-soft)]">{pick(GROUP_COURSE_COPY.changeHint, lang)}</p>
-                </form>
+                <details className="course-switch group/cs">
+                  <summary className="btn btn-ghost min-h-11 cursor-pointer list-none">{pick(GROUP_COURSE_COPY.change, lang)}</summary>
+                  <form action={setCohortCourseAction.bind(null, c.id)} className="well mt-3 flex flex-wrap items-end gap-2 p-3">
+                    <label className="field !mb-0">
+                      <span>{pick(GROUP_COURSE_COPY.courseLabel, lang)}</span>
+                      <select name="course" defaultValue={c.course} className="input min-h-11 !w-auto" aria-describedby={`gc-${c.id}`}>
+                        {GROUP_COURSE_IDS.map((id) => (
+                          <option key={id} value={id}>{pick(GROUP_COURSES[id].name, lang)}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <button className="btn min-h-11">{pick(GROUP_COURSE_COPY.save, lang)}</button>
+                    <p id={`gc-${c.id}`} className="sans w-full max-w-[52ch] text-micro text-[var(--ink-soft)]">{pick(GROUP_COURSE_COPY.changeHint, lang)}</p>
+                  </form>
+                </details>
               </div>
             )}
             {members.length === 0 ? (
@@ -165,14 +168,15 @@ function ProgressGrid({ units, members, unitWord, personLabel, doneLabel, notDon
     else bands.push({ ...u.section, span: 1 });
   }
   return (
-    <div className="well mt-4 overflow-x-auto p-2" tabIndex={0} role="region" aria-label={personLabel}>
+    // relative: the sr-only column names are absolutely positioned, and must stay inside the scroller.
+    <div className="well relative mt-4 overflow-x-auto p-2" tabIndex={0} role="region" aria-label={personLabel}>
       <table className="group-grid sans w-full border-collapse text-small">
         <thead>
           <tr>
             <td className="sticky left-0 z-[1] bg-[var(--glass-inner)]" />
             {bands.map((b, i) => (
-              <th key={`${b.id}-${i}`} scope="colgroup" colSpan={b.span} className="group-grid-band px-1 pb-1 text-left text-micro font-medium text-[var(--faint)]" title={b.title}>
-                <span className="block truncate">{b.badge} · {b.title}</span>
+              <th key={`${b.id}-${i}`} scope="colgroup" colSpan={b.span} className="max-w-0 border-l border-[var(--rule)] px-1.5 pb-1 text-left text-micro font-medium text-[var(--faint)]" title={`${b.badge} · ${b.title}`}>
+                <span className="block truncate"><span className="mono text-[var(--accent-ink)]">{b.badge}</span>{b.span >= 3 ? ` ${b.title}` : ''}</span>
               </th>
             ))}
           </tr>
