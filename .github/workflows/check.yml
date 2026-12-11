@@ -37,7 +37,8 @@ jobs:
           PGLITE_DIR: ${{ runner.temp }}/pglite
           # check:join signs this address up as the admin who starts a group, and its QR codes
           # must point at this server.
-          ADMIN_EMAILS: join-leader@example.test
+          # check:a11y signs this second address up to sweep the admin-only measures desk.
+          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test
           SITE_URL: http://localhost:3417
         run: |
           npx playwright install --with-deps chromium

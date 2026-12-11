@@ -14,6 +14,10 @@
  * - Keyboard focus is visible: the first 50 Tab stops each draw a ring (English, light).
  *
  * QUICK=1 runs English light only; ROUTES=/,/talk limits the run; ONLY=axe|target narrows it; JSON=<file> writes every finding.
+ * The measures desk is admin-only: start the server with ADMIN_EMAILS including a11y-admin@example.test
+ * (or set A11Y_ADMIN). The member-home reminder (HomeNudgeCard) needs a session finished two or more
+ * days ago, which a fresh database can't have, so tests/a11y-nudge.test.tsx covers it instead.
+ *
  * Signs up a throwaway account on whatever database the server uses, so it runs against a local
  * server only (BASE defaults to http://localhost:3417 and anything else is refused).
  */
@@ -27,6 +31,9 @@ const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
 const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/1', '/course/3', '/study', '/study/3', '/study/words?ref=Psalm%2023', '/practices', '/practices/lament', '/follow', '/follow/rhythm', '/library', '/library/reflections/meek', '/about', '/about/reviewers', '/talk', '/signin', '/signup', '/search?q=forgive', '/join/ABC234', '/does-not-exist'];
 const MEMBER = ['/', '/you', '/account', '/course/1', '/course/5', '/course/7', '/study/3', '/study/notebook', '/facilitate', '/facilitate/group-kit', '/facilitate/first-night', '/facilitate/first-night/hard-questions'];
+// The admin-only measures desk: an account whose email is in the server's ADMIN_EMAILS.
+const ADMIN = ['/facilitate/measures'];
+const ADMIN_EMAIL = process.env.A11Y_ADMIN ?? 'a11y-admin@example.test';
 const only = process.env.ROUTES?.split(',').filter(Boolean);
 const pick = (list: string[]) => (only ? list.filter((p) => only.includes(p)) : list);
 // QUICK=1 for a fast local pass: English, light only.
@@ -196,6 +203,41 @@ if (member.length) {
   await page.check('input[name=consent]');
   await Promise.all([page.waitForURL((u) => u.pathname === '/account'), page.locator('form button[class*=btn]').last().click()]);
   await sweep('member', member);
+}
+
+/** Signs the admin in: signs up on a fresh database, signs in when the account already exists. */
+async function signInAdmin(email: string) {
+  const password = 'a11y-check-admin-password';
+  await ctx.clearCookies();
+  await ctx.addCookies([{ name: 'enc_lang', value: 'en', url: BASE }]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${BASE}/signup?next=/account`);
+  await page.fill('input[name=name]', 'A11y Admin');
+  await page.fill('input[name=email]', email);
+  await page.fill('input[name=password]', password);
+  await page.check('input[name=consent]');
+  await page.locator('form button[class*=btn]').last().click();
+  try {
+    await page.waitForURL((u) => u.pathname === '/account', { timeout: 8000 });
+    return true;
+  } catch {
+    await page.goto(`${BASE}/signin?next=/account`);
+    await page.fill('input[name=email]', email);
+    await page.fill('input[name=password]', password);
+    await page.locator('form button[class*=btn]').last().click();
+    return page.waitForURL((u) => u.pathname === '/account', { timeout: 8000 }).then(() => true, () => false);
+  }
+}
+
+const admin = pick(ADMIN);
+if (admin.length) {
+  if (!(await signInAdmin(ADMIN_EMAIL))) findings.push({ kind: 'craft', rule: 'admin-account', where: ADMIN_EMAIL, nodes: ['could not sign up or sign in the admin account'] });
+  else {
+    const res = await page.goto(BASE + admin[0]);
+    if (new URL(page.url()).pathname !== admin[0] || !res?.ok())
+      findings.push({ kind: 'craft', rule: 'admin-account', where: admin[0], nodes: [`${ADMIN_EMAIL} is not an admin: start the server with ADMIN_EMAILS including it`] });
+    else await sweep('admin', admin);
+  }
 }
 await browser.close();
 

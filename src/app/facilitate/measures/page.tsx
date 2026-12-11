@@ -220,7 +220,7 @@ export default async function Measures() {
                   return (
                     <tr key={q.slug} className="border-t border-[var(--rule)]">
                       <th scope="row" className="px-3 py-2.5 text-left font-normal">
-                        <Link href={`/questions/${q.slug}`} className="text-[var(--ink)] hover:text-[var(--accent-ink)]">{questions.get(q.slug) ?? q.slug}</Link>
+                        <Link href={`/questions/${q.slug}`} className="hit text-[var(--ink)] hover:text-[var(--accent-ink)]">{questions.get(q.slug) ?? q.slug}</Link>
                       </th>
                       <td className="px-2 text-right tabular-nums text-[var(--ink-soft)]">{nf(q.views)}</td>
                       <td className="px-3">
