@@ -1946,3 +1946,12 @@ html:has(.annotated) .dawn i { opacity: .38; }
 .suggest-edit-link:hover { text-decoration-color: currentColor; }
 .suggest-edit-done { display: flex; gap: .6rem; align-items: flex-start; padding-top: .45rem; outline: none; }
 @media (prefers-reduced-motion: reduce) { .suggest-edit-chev { transition: none; } }
+
+/* A course choice card (cohort-forms.tsx): the checked card fills its dot. */
+.course-choice:has(:checked) .course-choice-dot { border-color: var(--accent); background: radial-gradient(circle, var(--on-accent) 0 3px, var(--accent) 3.5px); }
+
+/* The four steps on a group's "this week" page: this lesson's step(s) lit, the rest quiet. */
+.week-step { color: var(--ink-soft); }
+.week-step .week-step-n { background: var(--glass-inner-2); color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--rule); }
+.week-step.is-here { color: var(--ink); border-color: var(--accent) !important; background: var(--accent-soft) !important; }
+.week-step.is-here .week-step-n { background: var(--accent); color: var(--on-accent); box-shadow: none; }

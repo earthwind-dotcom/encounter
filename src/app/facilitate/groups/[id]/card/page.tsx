@@ -5,7 +5,7 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { requireFacilitator } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { cohortInvite, cohortsForFacilitator } from '@/lib/cohorts';
-import { GROUP_PRIVACY, joinUrl, shortJoinUrl } from '@/lib/join';
+import { groupPrivacy, joinUrl, shortJoinUrl } from '@/lib/join';
 import { siteUrl } from '@/lib/site';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
@@ -72,7 +72,7 @@ export default async function TableCard({ params }: { params: Promise<{ id: stri
       </p>
       <div className="table-card-privacy mt-4">
         <p className="sans flex items-center gap-1.5 text-micro font-semibold text-[var(--ink)]"><ShieldCheck size={13} aria-hidden="true" className="text-[var(--ok)]" /> {tx('sees')}</p>
-        <p className="mt-1 text-[.78rem] leading-snug text-[var(--ink-soft)]">{GROUP_PRIVACY[lang]}</p>
+        <p className="mt-1 text-[.78rem] leading-snug text-[var(--ink-soft)]">{groupPrivacy(invite.course, lang)}</p>
       </div>
     </article>
   );

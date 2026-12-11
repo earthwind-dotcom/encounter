@@ -238,4 +238,16 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       CREATE INDEX IF NOT EXISTS edit_suggestions_status ON edit_suggestions (status, created_at DESC);
     `,
   },
+  {
+    id: 15,
+    name: 'groups choose their course: The Course or Reading the Bible Well (F113 F186)',
+    sql: `
+      -- (Id 12 is reserved by another branch.) Which course a group works through. Every group that
+      -- exists already runs The Course, so the default keeps them as they are. 'study' is Reading the
+      -- Bible Well. The leader still sees only which sessions or lessons each member marked done.
+      ALTER TABLE cohorts ADD COLUMN IF NOT EXISTS course text NOT NULL DEFAULT 'course';
+      ALTER TABLE cohorts DROP CONSTRAINT IF EXISTS cohorts_course_check;
+      ALTER TABLE cohorts ADD CONSTRAINT cohorts_course_check CHECK (course IN ('course', 'study'));
+    `,
+  },
 ];

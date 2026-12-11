@@ -2,16 +2,20 @@ import type { Metadata } from 'next';
 import { requireFacilitator } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { cohortProgress, cohortsForFacilitator } from '@/lib/cohorts';
-import { getSessions } from '@/lib/content';
-import { archiveCohortAction } from '@/app/actions';
+import { archiveCohortAction, setCohortCourseAction } from '@/app/actions';
+import { GROUP_COURSES, GROUP_COURSE_IDS } from '@/lib/group-course';
+import { GROUP_COURSE_COPY } from '@/lib/group-course-copy';
+import { groupUnits, type GroupUnit } from '@/lib/group-units';
+import type { MemberProgress } from '@/lib/cohorts';
 import { CreateCohortForm } from '@/components/cohort-forms';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { Archive, ArchiveRestore, CalendarDays, Check, Users } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowRight, BookOpenText, CalendarDays, Check, Compass, Users } from 'lucide-react';
 import { IconTile, PageHeader } from '@/components/ui';
 import { QrCode } from '@/components/qr-code';
 import { CopyLink } from '@/components/copy-link';
 import { joinUrl } from '@/lib/join';
+import { fill } from '@/lib/index-filter';
 import { siteUrl } from '@/lib/site';
 import Link from 'next/link';
 import { Printer } from 'lucide-react';
@@ -19,9 +23,9 @@ import { Printer } from 'lucide-react';
 const COPY = {
   groups: { en: 'Groups', es: 'Grupos', pt: 'Grupos' },
   intro: {
-    en: 'A group is a table working through the course together. Share the join link, or put the table card with its QR code on the table; people can also type the code on their own page. You’ll see which sessions each person has marked done, so you know who to check in with. You will never see their notes or where they are with following Jesus. That stays theirs.',
-    es: 'Un grupo es una mesa que hace el curso junta. Comparte el enlace para unirse, o pon en la mesa la tarjeta con su código QR; también pueden escribir el código en su propia página. Verás qué sesiones marcó como hechas cada persona, para saber con quién conviene hablar. Nunca verás sus notas ni dónde están en cuanto a seguir a Jesús. Eso es de ellos.',
-    pt: 'Um grupo é uma mesa que faz o curso junta. Compartilhe o link para entrar, ou coloque na mesa o cartão com o código QR; as pessoas também podem digitar o código na própria página. Você verá quais sessões cada pessoa marcou como feitas, para saber com quem conversar. Nunca verá as notas delas nem onde estão em relação a seguir Jesus. Isso é delas.',
+    en: 'A group is a table working through a course together: The Course, or Reading the Bible Well. Share the join link, or put the table card with its QR code on the table; people can also type the code on their own page. You’ll see which sessions or lessons each person has marked done, so you know who to check in with. You will never see their notes, their notebook or where they are with following Jesus. That stays theirs.',
+    es: 'Un grupo es una mesa que hace un curso junta: El curso, o Leer bien la Biblia. Comparte el enlace para unirse, o pon en la mesa la tarjeta con su código QR; también pueden escribir el código en su propia página. Verás qué sesiones o lecciones marcó como hechas cada persona, para saber con quién conviene hablar. Nunca verás sus notas, su cuaderno ni dónde están en cuanto a seguir a Jesús. Eso es de ellos.',
+    pt: 'Um grupo é uma mesa que faz um curso junta: O curso, ou Ler bem a Bíblia. Compartilhe o link para entrar, ou coloque na mesa o cartão com o código QR; as pessoas também podem digitar o código na própria página. Você verá quais sessões ou lições cada pessoa marcou como feitas, para saber com quem conversar. Nunca verá as notas delas, o caderno delas nem onde estão em relação a seguir Jesus. Isso é delas.',
   },
   none: { en: 'No groups yet.', es: 'Todavía no hay grupos.', pt: 'Ainda não há grupos.' },
   code: { en: 'Code', es: 'Código', pt: 'Código' },
@@ -42,6 +46,8 @@ const COPY = {
   reopen: { en: 'Reopen group', es: 'Reabrir grupo', pt: 'Reabrir grupo' },
   archive: { en: 'Archive group', es: 'Archivar grupo', pt: 'Arquivar grupo' },
   done: { en: 'done', es: 'hecha', pt: 'feita' },
+  notDone: { en: 'not yet', es: 'todavía no', pt: 'ainda não' },
+  progressOf: { en: '{d} of {t} {units} done across the group', es: '{d} de {t} {units} hechas en el grupo', pt: '{d} de {t} {units} feitas no grupo' },
 } satisfies Record<string, Record<Lang, string>>;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -53,10 +59,10 @@ export default async function Groups() {
   const me = await requireFacilitator();
   const db = await getDb();
   const cohorts = await cohortsForFacilitator(db, me);
-  const progress = await Promise.all(cohorts.map((c) => cohortProgress(db, c.id)));
+  const progress = await Promise.all(cohorts.map((c) => cohortProgress(db, c.id, c.course)));
   const lang = await getLang();
   const tx = (k: keyof typeof COPY) => pick(COPY[k], lang);
-  const sessions = getSessions(lang);
+  const unitsFor = { course: groupUnits('course', lang), study: groupUnits('study', lang) };
 
   return (
     <div className="shell">
@@ -71,13 +77,18 @@ export default async function Groups() {
       )}
       {cohorts.map((c, i) => {
         const members = progress[i];
-        const pct = members.length ? Math.round((members.reduce((n, m) => n + m.done.length, 0) / (members.length * sessions.length)) * 100) : 0;
+        const units = unitsFor[c.course];
+        const course = GROUP_COURSES[c.course];
+        const doneCount = members.reduce((n, m) => n + m.done.filter((d) => units.some((u) => u.n === d)).length, 0);
+        const pct = members.length ? Math.round((doneCount / (members.length * units.length)) * 100) : 0;
+        const CourseIcon = c.course === 'study' ? BookOpenText : Compass;
         return (
           <section key={c.id} className={`paper mt-6 p-5 sm:p-7 ${c.archived ? 'opacity-60' : ''}`} aria-labelledby={`g-${c.id}`}>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h2 id={`g-${c.id}`} className="text-title font-medium leading-tight">{c.name}</h2>
-                <p className="sans mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-[var(--ink-soft)]">
+                <p className="mt-2"><span className="pill pill-accent" data-course={c.course}><CourseIcon size={13} aria-hidden="true" /> <span className="sr-only">{pick(GROUP_COURSE_COPY.courseLabel, lang)}: </span>{pick(course.name, lang)}</span></p>
+                <p className="sans mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-[var(--ink-soft)]">
                   <span>{members.length} {members.length === 1 ? pick({ en: 'person', es: 'persona', pt: 'pessoa' }, lang) : pick({ en: 'people', es: 'personas', pt: 'pessoas' }, lang)}</span>
                   {c.starts_on && <span className="inline-flex items-center gap-1"><CalendarDays size={13} /> {pick(COPY.starts, lang)} {c.starts_on}</span>}
                   {me.role === 'admin' && c.facilitator_name && <span>{pick(COPY.ledBy, lang)} {c.facilitator_name}</span>}
@@ -102,42 +113,34 @@ export default async function Groups() {
                 </div>
               </div>
             )}
+            {!c.archived && (
+              <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+                <Link href={`/facilitate/groups/${c.id}/week`} className="btn" data-week-link>
+                  {pick(GROUP_COURSE_COPY.planWeek, lang)} <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+                <form action={setCohortCourseAction.bind(null, c.id)} className="flex flex-wrap items-end gap-2">
+                  <label className="field !mb-0">
+                    <span>{pick(GROUP_COURSE_COPY.courseLabel, lang)}</span>
+                    <select name="course" defaultValue={c.course} className="input min-h-11 !w-auto" aria-describedby={`gc-${c.id}`}>
+                      {GROUP_COURSE_IDS.map((id) => (
+                        <option key={id} value={id}>{pick(GROUP_COURSES[id].name, lang)}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <button className="btn btn-ghost min-h-11">{pick(GROUP_COURSE_COPY.change, lang)}</button>
+                  <p id={`gc-${c.id}`} className="sans w-full text-micro text-[var(--ink-soft)]">{pick(GROUP_COURSE_COPY.changeHint, lang)}</p>
+                </form>
+              </div>
+            )}
             {members.length === 0 ? (
               <p className="well mt-5 p-4 text-ui text-[var(--ink-soft)]">{pick(COPY.empty, lang)}</p>
             ) : (
               <>
                 <div className="mt-5 flex items-center gap-3">
-                  <div className="bar flex-1"><span style={{ width: `${pct}%` }} /></div>
-                  <span className="sans text-micro font-medium text-[var(--ink-soft)]">{pct}%</span>
+                  <div className="bar flex-1" role="img" aria-label={fill(tx('progressOf'), { d: doneCount, t: members.length * units.length, units: pick(course.units, lang) })}><span style={{ width: `${pct}%` }} /></div>
+                  <span className="sans text-micro font-medium text-[var(--ink-soft)]" aria-hidden="true">{pct}%</span>
                 </div>
-                <div className="well mt-4 overflow-x-auto p-2">
-                  <table className="sans w-full border-collapse text-small">
-                    <thead>
-                      <tr>
-                        <th className="px-3 py-2 text-left text-micro font-medium text-[var(--faint)]">{pick(COPY.person, lang)}</th>
-                        {sessions.map((s) => (
-                          <th key={s.n} className="w-9 text-center text-micro font-medium text-[var(--faint)]" title={s.title}>{s.n}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {members.map((m) => (
-                        <tr key={m.user_id} className="border-t border-[var(--rule)]">
-                          <td className="whitespace-nowrap px-3 py-2.5 font-medium">{m.name}</td>
-                          {sessions.map((s) => (
-                            <td key={s.n} className="text-center">
-                              {m.done.includes(s.n) ? (
-                                <span role="img" className="mx-auto grid h-6 w-6 place-items-center rounded-md bg-[var(--ok)] text-[var(--paper)]" aria-label={`${t('session', lang)} ${s.n}: ${pick(COPY.done, lang)}`}><Check size={13} strokeWidth={3} /></span>
-                              ) : (
-                                <span className="mx-auto block h-6 w-6 rounded-md bg-[var(--glass-inner-2)] ring-1 ring-inset ring-[var(--rule)]" />
-                              )}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <ProgressGrid units={units} members={members} unitWord={pick(course.unit, lang)} personLabel={tx('person')} doneLabel={tx('done')} notDoneLabel={tx('notDone')} />
               </>
             )}
             <form action={archiveCohortAction.bind(null, c.id, !c.archived)} className="mt-4">
@@ -146,6 +149,60 @@ export default async function Groups() {
           </section>
         );
       })}
+    </div>
+  );
+}
+
+/**
+ * Who has marked which session or lesson done: one column per unit in course order, banded by unit
+ * (A to D) or part (Observe, Law...). The name column stays put while the grid scrolls sideways.
+ */
+function ProgressGrid({ units, members, unitWord, personLabel, doneLabel, notDoneLabel }: { units: GroupUnit[]; members: MemberProgress[]; unitWord: string; personLabel: string; doneLabel: string; notDoneLabel: string }) {
+  const bands: { id: string; badge: string; title: string; span: number }[] = [];
+  for (const u of units) {
+    const last = bands[bands.length - 1];
+    if (last && last.id === u.section.id) last.span++;
+    else bands.push({ ...u.section, span: 1 });
+  }
+  return (
+    <div className="well mt-4 overflow-x-auto p-2" tabIndex={0} role="region" aria-label={personLabel}>
+      <table className="group-grid sans w-full border-collapse text-small">
+        <thead>
+          <tr>
+            <td className="sticky left-0 z-[1] bg-[var(--glass-inner)]" />
+            {bands.map((b, i) => (
+              <th key={`${b.id}-${i}`} scope="colgroup" colSpan={b.span} className="group-grid-band px-1 pb-1 text-left text-micro font-medium text-[var(--faint)]" title={b.title}>
+                <span className="block truncate">{b.badge} · {b.title}</span>
+              </th>
+            ))}
+          </tr>
+          <tr>
+            <th scope="col" className="sticky left-0 z-[1] bg-[var(--glass-inner)] px-3 py-2 text-left text-micro font-medium text-[var(--faint)]">{personLabel}</th>
+            {units.map((u) => (
+              <th key={u.n} scope="col" className="w-9 min-w-9 text-center text-micro font-medium text-[var(--faint)]" title={u.title}>
+                <span aria-hidden="true">{u.pos}</span>
+                <span className="sr-only">{unitWord} {u.pos}: {u.title}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {members.map((m) => (
+            <tr key={m.user_id} className="border-t border-[var(--rule)]">
+              <th scope="row" className="sticky left-0 z-[1] whitespace-nowrap bg-[var(--glass-inner)] px-3 py-2.5 text-left font-medium">{m.name}</th>
+              {units.map((u) => (
+                <td key={u.n} className="text-center">
+                  {m.done.includes(u.n) ? (
+                    <span role="img" className="mx-auto grid h-6 w-6 place-items-center rounded-md bg-[var(--ok)] text-[var(--paper)]" aria-label={`${unitWord} ${u.pos}: ${doneLabel}`}><Check size={13} strokeWidth={3} /></span>
+                  ) : (
+                    <span role="img" className="mx-auto block h-6 w-6 rounded-md bg-[var(--glass-inner-2)] ring-1 ring-inset ring-[var(--rule)]" aria-label={`${unitWord} ${u.pos}: ${notDoneLabel}`} />
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
