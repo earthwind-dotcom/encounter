@@ -52,3 +52,39 @@ jobs:
           # Every key server action settles on an emulated phone connection, and unknown slugs and
           # join codes get a server-rendered 404 (scripts/check-actions.mts).
           BASE=http://localhost:3417 npm run check:actions || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+
+  # Production is Postgres on Railway; everything else runs on PGlite. This job runs every test file
+  # that opens a database (createTestDb) against a real Postgres 16 through the production driver
+  # (postgres.js, prepare: false), including the migrations run twice (tests/db-engine.test.ts), so
+  # a dialect or driver difference fails here instead of in production. The PGlite run above stays.
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: encounter_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/encounter_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: DB-backed tests on Postgres 16
+        run: |
+          files=$(grep -l 'createTestDb' tests/*.test.ts)
+          echo "$files"
+          npx vitest run --maxWorkers=2 $files
+          psql "$TEST_DATABASE_URL" -tAc "SELECT count(*) || ' test schemas created on ' || version() FROM information_schema.schemata WHERE schema_name LIKE 'test_%'"

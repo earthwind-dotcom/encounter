@@ -13,6 +13,54 @@ export interface Db {
   query<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<T[]>;
   /** Several statements at once, no parameters. Migrations only. */
   exec(sql: string): Promise<void>;
+  /**
+   * Runs `fn` in one transaction: every write inside commits together or not at all. Use the `db`
+   * it is given for every statement inside (the outer one waits for the transaction to finish, so
+   * using it inside would hang). A `tx` inside a `tx` joins the outer transaction.
+   */
+  tx<T>(fn: (db: Db) => Promise<T>): Promise<T>;
+}
+
+/** Runs `fn` in a transaction on `db`. Same as `db.tx(fn)`; reads better at call sites. */
+export const tx = <T,>(db: Db, fn: (db: Db) => Promise<T>): Promise<T> => db.tx(fn);
+
+type PgSql = import('postgres').Sql;
+type PgTxSql = import('postgres').TransactionSql;
+type PgLite = import('@electric-sql/pglite').PGlite;
+type PgLiteTx = import('@electric-sql/pglite').Transaction;
+
+/** The postgres.js driver (production, and the CI Postgres job). */
+function postgresDb(sql: PgSql): Db {
+  const inTx = (t: PgTxSql): Db => {
+    const db: Db = {
+      query: async <T,>(text: string, params: unknown[] = []) => (await t.unsafe(text, params as never[])) as unknown as T[],
+      exec: async (text: string) => void (await t.unsafe(text).simple()),
+      tx: (fn) => fn(db),
+    };
+    return db;
+  };
+  return {
+    query: async <T,>(text: string, params: unknown[] = []) => (await sql.unsafe(text, params as never[])) as unknown as T[],
+    exec: async (text: string) => void (await sql.unsafe(text).simple()),
+    tx: async <T,>(fn: (db: Db) => Promise<T>) => (await sql.begin((t) => fn(inTx(t)))) as T,
+  };
+}
+
+/** PGlite, the embedded Postgres (local dev and tests). */
+function pgliteDb(pg: PgLite): Db {
+  const inTx = (t: PgLiteTx): Db => {
+    const db: Db = {
+      query: async <T,>(text: string, params: unknown[] = []) => (await t.query<T>(text, params)).rows,
+      exec: async (text: string) => void (await t.exec(text)),
+      tx: (fn) => fn(db),
+    };
+    return db;
+  };
+  return {
+    query: async <T,>(text: string, params: unknown[] = []) => (await pg.query<T>(text, params)).rows,
+    exec: async (text: string) => void (await pg.exec(text)),
+    tx: <T,>(fn: (db: Db) => Promise<T>) => pg.transaction((t) => fn(inTx(t))),
+  };
 }
 
 // One connection per process. Next can load this module more than once (pages and route handlers
@@ -42,21 +90,12 @@ async function connect(): Promise<Db> {
   const url = process.env.DATABASE_URL;
   if (url) {
     const { default: postgres } = await import('postgres');
-    const sql = postgres(url, { max: 10, idle_timeout: 30, prepare: false, onnotice: () => {} });
-    return {
-      query: async <T,>(text: string, params: unknown[] = []) =>
-        (await sql.unsafe(text, params as never[])) as unknown as T[],
-      exec: async (text: string) => void (await sql.unsafe(text).simple()),
-    };
+    return postgresDb(postgres(url, { max: 10, idle_timeout: 30, prepare: false, onnotice: () => {} }));
   }
   const { PGlite } = await import('@electric-sql/pglite');
   const dir = process.env.PGLITE_DIR ?? (process.env.NODE_ENV === 'test' ? undefined : '.data/pglite');
   if (dir) (await import('node:fs')).mkdirSync(dir, { recursive: true });
-  const pg = new PGlite(dir);
-  return {
-    query: async <T,>(text: string, params: unknown[] = []) => (await pg.query<T>(text, params)).rows,
-    exec: async (text: string) => void (await pg.exec(text)),
-  };
+  return pgliteDb(new PGlite(dir));
 }
 
 export async function migrate(db: Db): Promise<void> {
@@ -87,14 +126,32 @@ export function getDb(): Promise<Db> {
   return dbPromise;
 }
 
-/** Tests only: a fresh in-memory database. */
+/**
+ * Tests only: a fresh, migrated database. In-memory PGlite by default. With TEST_DATABASE_URL set
+ * (CI's Postgres job), a fresh schema on that real Postgres server instead, through the same
+ * postgres.js driver and options production uses, so dialect and driver differences fail in CI.
+ */
 export async function createTestDb(): Promise<Db> {
-  const { PGlite } = await import('@electric-sql/pglite');
-  const pg = new PGlite();
-  const db: Db = {
-    query: async <T,>(text: string, params: unknown[] = []) => (await pg.query<T>(text, params)).rows,
-    exec: async (text: string) => void (await pg.exec(text)),
-  };
+  const db = process.env.TEST_DATABASE_URL ? await createPostgresTestDb(process.env.TEST_DATABASE_URL) : await createPgliteTestDb();
   await migrate(db);
   return db;
+}
+
+async function createPgliteTestDb(): Promise<Db> {
+  const { PGlite } = await import('@electric-sql/pglite');
+  return pgliteDb(new PGlite());
+}
+
+async function createPostgresTestDb(url: string): Promise<Db> {
+  const { default: postgres } = await import('postgres');
+  const { randomUUID } = await import('node:crypto');
+  const schema = `test_${randomUUID().replace(/-/g, '')}`;
+  const admin = postgres(url, { max: 1, onnotice: () => {} });
+  await admin.unsafe(`CREATE SCHEMA ${schema}`);
+  await admin.end();
+  // One connection per test database: a statement that wrongly skips the transaction's own handle
+  // hangs here, as it would in PGlite, instead of passing by luck on a second connection.
+  return postgresDb(
+    postgres(url, { max: 1, idle_timeout: 2, prepare: false, onnotice: () => {}, connection: { search_path: schema } }),
+  );
 }

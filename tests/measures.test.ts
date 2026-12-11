@@ -49,7 +49,7 @@ describe('migration 13: measure_counts', () => {
     await db.exec(m13.sql);
     await db.exec(m13.sql);
     await migrate(db);
-    const cols = (await db.query<{ column_name: string }>(`SELECT column_name FROM information_schema.columns WHERE table_name = 'measure_counts'`)).map((c) => c.column_name).sort();
+    const cols = (await db.query<{ column_name: string }>(`SELECT column_name FROM information_schema.columns WHERE table_name = 'measure_counts' AND table_schema = current_schema()`)).map((c) => c.column_name).sort();
     expect(cols).toEqual(['count', 'day', 'item_key', 'lang', 'name']);
     // No foreign key to users, so a count survives account deletion and can't be joined to anyone.
     const fks = await db.query(`SELECT 1 FROM pg_constraint WHERE conrelid = 'measure_counts'::regclass AND contype = 'f'`);

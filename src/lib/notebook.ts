@@ -104,15 +104,18 @@ export async function saveEntry(db: Db, userId: number, studyId: number, field: 
   // Too long is refused, never cut short: the page shows it and keeps the whole text.
   if (body.length > MAX_ENTRY) return false;
   const text = body;
-  if (text.trim() === '') {
-    await db.query('DELETE FROM notebook_entries WHERE study_id = $1 AND field = $2', [studyId, field]);
-  } else {
-    await db.query(
-      `INSERT INTO notebook_entries (study_id, field, body) VALUES ($1, $2, $3)
-       ON CONFLICT (study_id, field) DO UPDATE SET body = EXCLUDED.body, updated_at = now()`,
-      [studyId, field, text],
-    );
-  }
-  await db.query('UPDATE notebook_studies SET updated_at = now() WHERE id = $1', [studyId]);
+  // One transaction: the answer and the study's "last touched" time move together.
+  await db.tx(async (t) => {
+    if (text.trim() === '') {
+      await t.query('DELETE FROM notebook_entries WHERE study_id = $1 AND field = $2', [studyId, field]);
+    } else {
+      await t.query(
+        `INSERT INTO notebook_entries (study_id, field, body) VALUES ($1, $2, $3)
+         ON CONFLICT (study_id, field) DO UPDATE SET body = EXCLUDED.body, updated_at = now()`,
+        [studyId, field, text],
+      );
+    }
+    await t.query('UPDATE notebook_studies SET updated_at = now() WHERE id = $1', [studyId]);
+  });
   return true;
 }

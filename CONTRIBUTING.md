@@ -77,8 +77,26 @@ translation up to date with its English, stamp it: `npm run i18n:stamp -- conten
 lists the translation as behind its English (a warning, not a failure) and readers of that translation
 see a quiet note linking to the English. Only stamp a file you've checked against its English.
 Interface strings are in `src/lib/i18n.ts` or a `COPY` object at the top of the page.
+Interface strings always have all three languages: type them `UiText` / `UiCopy` from
+`src/lib/i18n.ts` (`const C = {...} satisfies UiCopy`), and `tests/ui-copy.test.ts` fails on any
+`{ en, es }` literal in `src/` that is missing `pt` (or `es`). Only content read from `content/`
+uses the partial `Localized` type.
 
 ## Adding a database change
 
 Append a migration to `src/lib/migrations.ts`. Never edit one that has shipped. Make every
 statement safe to run twice (`IF NOT EXISTS`). Add a test in `tests/`.
+
+- **Several related writes?** Put them in one transaction: `await db.tx(async (t) => { ... })`,
+  and use `t`, not `db`, for every statement inside (it works on PGlite and on Postgres).
+- **Real Postgres.** Tests use PGlite unless `TEST_DATABASE_URL` is set; then every `createTestDb()`
+  is a fresh schema on that server, through the production driver. CI's `postgres` job runs all
+  database tests on Postgres 16 that way, including every migration run twice
+  (`tests/db-engine.test.ts`). Locally: `docker run -d -p 127.0.0.1:5541:5432 -e POSTGRES_PASSWORD=pg postgres:16`, then
+  `TEST_DATABASE_URL=postgres://postgres:pg@127.0.0.1:5541/postgres npm test -- tests/db-engine.test.ts`.
+
+## Adding a server action or a page
+
+Add its row to `src/lib/authz-matrix.ts` (who may use it: visitor, learner, facilitator, group
+leader, admin) and a scenario in `tests/authz-matrix.test.ts`. The test signs in as every role,
+calls every action and opens every protected route, and fails on an action or page without a row.

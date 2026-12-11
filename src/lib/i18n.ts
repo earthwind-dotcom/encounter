@@ -29,6 +29,17 @@ export function langFrom(cookie: string | undefined, acceptLanguage: string | nu
   return 'en';
 }
 
+/**
+ * UI copy: every interface string exists in every language, so a missing es or pt is an error, not
+ * a quiet fall back to English (F192). Write copy objects as `{ en, es, pt }` and type them
+ * `UiText` (one string) or `UiCopy` (a table of strings), e.g. `const C = {...} satisfies UiCopy`.
+ * tests/ui-copy.test.ts also checks every `{ en: ... }` literal in src/ has es and pt.
+ * Content read from content/ (frontmatter titles, translated pages) stays `Localized`, a Partial,
+ * because a page can exist before its translation does.
+ */
+export type UiText = Record<Lang, string>;
+export type UiCopy<K extends string = string> = Record<K, UiText>;
+
 /** Pick from a localized record, falling back to English. */
 export const pick = (rec: Partial<Record<Lang, string>> | undefined, lang: Lang) => rec?.[lang] ?? rec?.en ?? '';
 
@@ -128,7 +139,7 @@ const dict = {
     es: 'Honestos con la evidencia. Claros con la invitación. Libres para decir que no.',
     pt: 'Honestos com a evidência. Claros com o convite. Livres para dizer não.',
   },
-} satisfies Record<string, Record<Lang, string>>;
+} satisfies UiCopy;
 
 export type Key = keyof typeof dict;
 
@@ -195,7 +206,7 @@ export const CONFIDENCE = {
   debated: { en: 'Debated', es: 'En debate', pt: 'Em debate' },
   'our read': { en: 'Our read', es: 'Nuestra lectura', pt: 'Nossa leitura' },
   rejected: { en: 'Rejected', es: 'Rechazado', pt: 'Rejeitado' },
-} as const;
+} as const satisfies UiCopy;
 export type Confidence = keyof typeof CONFIDENCE;
 export const isConfidence = (v: string): v is Confidence => v in CONFIDENCE;
 

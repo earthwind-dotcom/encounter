@@ -189,7 +189,10 @@ describe('emailed password reset', () => {
     const u = await createUser(db, { email: 'reset@example.com', name: 'R', password: 'old-password-123' });
     const token = await createPasswordReset(db, u.id, null, EMAILED_RESET_HOURS);
     const rows = await db.query<{ hours: number }>(`SELECT EXTRACT(EPOCH FROM (expires_at - now())) / 3600 AS hours FROM password_resets`);
-    expect(Number(rows[0].hours)).toBeLessThanOrEqual(1);
+    // The expiry is set from the app's clock and read against the database's: on real Postgres they
+    // can differ by a few milliseconds, so allow five seconds of skew.
+    expect(Number(rows[0].hours)).toBeLessThanOrEqual(1 + 5 / 3600);
+    expect(Number(rows[0].hours)).toBeGreaterThan(0.99);
     expect(await checkPasswordReset(db, token)).toMatchObject({ id: u.id });
     expect(await redeemPasswordReset(db, token, 'new-password-456')).toBe(u.id);
     expect(await redeemPasswordReset(db, token, 'again-password-789')).toBeNull();
