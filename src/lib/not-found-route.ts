@@ -25,8 +25,14 @@ const JOIN = /^\/join\/([^/]+)$/;
 /** The address the join page throttles on, worked out the same way (src/app/join/[code]/page.tsx). */
 export const joinClientIp = (h: Headers) => h.get('x-forwarded-for')?.split(',')[0].trim() || h.get('x-real-ip') || 'local';
 
+/**
+ * Where the proxy reaches the app: the server it runs in, by the port `next start` listens on (it
+ * sets PORT). Not the public address, so the question never leaves the machine.
+ */
+const appOrigin = () => `http://127.0.0.1:${process.env.PORT || 3000}`;
+
 /** null: let the page render. Otherwise the 404 to show. */
-export async function missingKind(pathname: string, headers: Headers): Promise<MissingKind | null> {
+export async function missingKind(pathname: string, headers: Headers, origin = appOrigin()): Promise<MissingKind | null> {
   const content = contentPathStatus(pathname);
   if (content) return content === 'missing' ? 'page' : null;
 
@@ -38,12 +44,17 @@ export async function missingKind(pathname: string, headers: Headers): Promise<M
   } catch {
     return 'join';
   }
-  // The same lookup and the same brake as the join page. A blocked address goes on to the page,
-  // which says "slow down" rather than revealing whether the code exists.
-  const [{ throttle }, { cohortInvite, normalizeCode }, { getDb }] = await Promise.all([import('./auth'), import('./cohorts'), import('./db')]);
-  const ip = joinClientIp(headers);
-  if (throttle.isBlocked(ip, 'join')) return null;
-  if (await cohortInvite(await getDb(), raw)) return null;
-  if (normalizeCode(raw)) throttle.fail(ip, 'join');
-  return 'join';
+  // Proxy code must not share modules or globals with the app (node_modules/next/dist/docs/01-app/
+  // 03-api-reference/03-file-conventions/proxy.md), so a second database connection here would be
+  // a second PGlite on the same folder. The app answers instead (src/app/api/join-code/route.ts),
+  // with the join page's own lookup and brake. The reader's address goes along for the brake.
+  const forward = new Headers();
+  for (const k of ['x-forwarded-for', 'x-real-ip']) {
+    const v = headers.get(k);
+    if (v) forward.set(k, v);
+  }
+  const res = await fetch(`${origin}/api/join-code?code=${encodeURIComponent(raw)}`, { headers: forward, cache: 'no-store', signal: AbortSignal.timeout(3_000) });
+  if (!res.ok) return null;
+  const { status } = (await res.json()) as { status?: string };
+  return status === 'missing' ? 'join' : null;
 }

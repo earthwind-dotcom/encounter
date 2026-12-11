@@ -8,7 +8,9 @@ import { MISSING_HEADER, MISSING_PATH, missingKind } from '@/lib/not-found-route
  *
  * Then real 404 pages: a document request for a content slug or join code that doesn't exist is
  * rewritten to a path no route matches, so Next renders the not-found page on the server (status
- * 404, noindex) instead of an empty shell. See src/lib/not-found-route.ts.
+ * 404, noindex) instead of an empty shell. Content slugs are checked against the known list; join
+ * codes are asked of the app over loopback (proxy code shares no modules or globals with the app).
+ * See src/lib/not-found-route.ts.
  */
 export async function proxy(request: NextRequest) {
   const site = process.env.SITE_URL;

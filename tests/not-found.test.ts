@@ -57,46 +57,70 @@ describe('known content paths', () => {
 });
 
 const { invite } = vi.hoisted(() => ({ invite: vi.fn() }));
+vi.mock('@/lib/cohorts', () => ({
+  cohortInvite: (...a: unknown[]) => invite(...a),
+  normalizeCode: (v: string) => v.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''),
+}));
+vi.mock('@/lib/db', () => ({ getDb: async () => ({}) }));
 
-describe('missing join codes', () => {
-  vi.mock('@/lib/cohorts', () => ({
-    cohortInvite: (...a: unknown[]) => invite(...a),
-    normalizeCode: (v: string) => v.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''),
-  }));
-  vi.mock('@/lib/db', () => ({ getDb: async () => ({}) }));
+const h = (ip: string) => new Headers({ 'x-forwarded-for': ip });
 
+describe('the join-code answer the proxy asks for (/api/join-code)', () => {
   beforeEach(async () => {
     invite.mockReset();
     (await import('@/lib/auth')).throttle.reset();
   });
+  const ask = async (code: string, ip: string) => {
+    const { GET } = await import('@/app/api/join-code/route');
+    return ((await (await GET(new Request(`http://x/api/join-code?code=${code}`, { headers: h(ip) }))).json()) as { status: string }).status;
+  };
 
-  const h = (ip: string) => new Headers({ 'x-forwarded-for': ip });
-
-  it('sends an unknown code to the join 404 and a real one to its page', async () => {
-    const { missingKind } = await import('@/lib/not-found-route');
+  it('answers open or missing, like the join page', async () => {
     invite.mockResolvedValue(null);
-    expect(await missingKind('/join/BADCODE', h('1.1.1.1'))).toBe('join');
+    expect(await ask('BADCODE', '1.1.1.1')).toBe('missing');
     invite.mockResolvedValue({ id: 1, code: 'ABCDEF' });
-    expect(await missingKind('/join/ABCDEF', h('1.1.1.1'))).toBeNull();
-    expect(await missingKind('/questions/xyz', h('1.1.1.1'))).toBe('page');
-    expect(await missingKind('/questions', h('1.1.1.1'))).toBeNull();
+    expect(await ask('ABCDEF', '1.1.1.1')).toBe('open');
   });
 
-  it('counts misses on the same brake as the join page, and a blocked address goes to the page', async () => {
-    const { missingKind } = await import('@/lib/not-found-route');
+  it('counts misses on the join brake, and a blocked address is told to slow down, not whether the code exists', async () => {
     const { throttle } = await import('@/lib/auth');
     invite.mockResolvedValue(null);
-    for (let i = 0; i < 5; i++) expect(await missingKind(`/join/ZZZZZ${i}`, h('2.2.2.2'))).toBe('join');
+    for (let i = 0; i < 5; i++) expect(await ask(`ZZZZZ${i}`, '2.2.2.2')).toBe('missing');
     expect(throttle.isBlocked('2.2.2.2', 'join')).toBe(true);
-    // The page answers "slow down" instead, so guessing can't tell real codes from fake ones.
-    expect(await missingKind('/join/ZZZZZ9', h('2.2.2.2'))).toBeNull();
+    expect(await ask('ZZZZZ9', '2.2.2.2')).toBe('blocked');
     expect(invite).toHaveBeenCalledTimes(5);
   });
+});
 
-  it('shares its counters through globalThis, so the proxy bundle and the pages see the same misses', async () => {
-    const { throttle } = await import('@/lib/auth');
-    throttle.fail('3.3.3.3', 'join');
-    const store = (globalThis as unknown as { __encounterAttempts?: Map<string, unknown> }).__encounterAttempts;
-    expect(store?.has('k:3.3.3.3|join')).toBe(true);
+describe('the proxy\'s 404 decision', () => {
+  const calls: string[] = [];
+  const answer = vi.fn<() => Response>();
+  beforeEach(() => {
+    calls.length = 0;
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+      calls.push(`${url} ${new Headers(init.headers).get('x-forwarded-for') ?? ''}`);
+      return answer();
+    });
+  });
+
+  it('decides content routes from the known list, without asking the app', async () => {
+    const { missingKind } = await import('@/lib/not-found-route');
+    expect(await missingKind('/questions/xyz', h('1.1.1.1'), 'http://app')).toBe('page');
+    expect(await missingKind('/questions/angry-at-god', h('1.1.1.1'), 'http://app')).toBeNull();
+    expect(await missingKind('/questions', h('1.1.1.1'), 'http://app')).toBeNull();
+    expect(calls).toEqual([]);
+  });
+
+  it('asks the app about join codes, passing the reader\'s address along', async () => {
+    const { missingKind } = await import('@/lib/not-found-route');
+    answer.mockReturnValueOnce(Response.json({ status: 'missing' }));
+    expect(await missingKind('/join/BADCODE', h('9.9.9.9'), 'http://app')).toBe('join');
+    expect(calls).toEqual(['http://app/api/join-code?code=BADCODE 9.9.9.9']);
+    answer.mockReturnValueOnce(Response.json({ status: 'open' }));
+    expect(await missingKind('/join/ABCDEF', h('9.9.9.9'), 'http://app')).toBeNull();
+    answer.mockReturnValueOnce(Response.json({ status: 'blocked' }));
+    expect(await missingKind('/join/ABCDEF', h('9.9.9.9'), 'http://app')).toBeNull();
+    answer.mockReturnValueOnce(new Response('down', { status: 503 }));
+    expect(await missingKind('/join/ABCDEF', h('9.9.9.9'), 'http://app')).toBeNull();
   });
 });
