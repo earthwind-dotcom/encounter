@@ -8,7 +8,8 @@ import { PageHeader } from '@/components/ui';
 import { F } from './copy';
 import { origAttrs } from '@/lib/word-segments';
 import '@/app/orig-fonts.css';
-import { seo } from '@/lib/seo';
+import { breadcrumbLd, collectionLd, ldGraph, seo } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -21,8 +22,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FamiliesPage() {
   const lang = await getLang();
   const families = getFamilies(lang);
+  const ld = ldGraph(
+    collectionLd({ path: '/study/families', name: pick(F.name, lang), description: pick(F.dek, lang), lang, items: families.map((f) => ({ name: f.title, path: `/study/families/${f.slug}` })) }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang), path: '/study' }, { name: pick(F.name, lang), path: '/study/families' }]),
+  );
   return (
     <div className="shell">
+      <JsonLd data={ld} />
       <PageHeader crumb={{ href: '/study', label: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang) }} kicker={pick(F.name, lang)} title={pick(F.title, lang)} dek={pick(F.dek, lang)} />
       <ul className="ruled m-0 mt-10 list-none p-0">
         {families.map((f) => {

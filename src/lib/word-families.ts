@@ -7,7 +7,7 @@ import { WordFamilyMeta } from './schemas';
 import { parseRefs } from './bible';
 import { getLexiconEntry, getStudyVerse, type LexiconEntry } from './word-study';
 import type { Lang } from './i18n';
-import { citeLines } from './bibliography';
+import { citedWorks, citeLines, type BibEntry } from './bibliography';
 import { parseReviews, type Review } from './reviews';
 
 /**
@@ -29,6 +29,8 @@ export interface WordFamily {
   words: FamilyWord[];
   verses: FamilyVerse[];
   sources: string[];
+  /** The works in `sources`, as content/bibliography.json records them (for the Article's citations). */
+  works: BibEntry[];
   body: string;
   lang: Lang;
   translated: boolean;
@@ -48,6 +50,7 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Word
     words: data.words,
     verses: data.verses,
     sources: citeLines(data.sources, lang),
+    works: citedWorks(data.sources),
     body: content.trim(),
     lang,
     translated,

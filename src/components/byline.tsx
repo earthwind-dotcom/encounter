@@ -21,17 +21,20 @@ const avatar = () => getImageProps({ src: AUTHOR.photo, alt: '', width: 28, heig
  * reviewed it (src/lib/reviews.ts, the same truth the ledger under the sources tells); and the
  * method. It claims nothing the ledger doesn't hold.
  */
+/** A 44px tap area around a one-line text link (check:a11y): an absolutely positioned ::before. */
+const TAP = "relative before:absolute before:inset-x-0 before:-inset-y-3.5 before:content-['']";
+
 export function Byline({ reviews, lang, className = '' }: { reviews: Review[]; lang: Lang; className?: string }) {
   const latest = reviews[0];
   const person = latest && getRegister().people.find((p) => p.id === latest.who);
   return (
-    <p className={`byline sans m-0 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small sm:gap-x-2.5 leading-snug text-[var(--ink-soft)] ${className}`} data-reviewed={latest ? 'yes' : 'no'}>
+    <p className={`byline sans m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-small sm:gap-x-2.5 leading-snug text-[var(--ink-soft)] ${className}`} data-reviewed={latest ? 'yes' : 'no'}>
       <span className="inline-flex items-center gap-2">
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         <img {...avatar()} className="block h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-[var(--rule-strong)]" style={{ objectPosition: '50% 28%' }} />
         <span>
           {pick(BYLINE_COPY.by, lang)}{' '}
-          <Link href="/about/what" rel="author" className="font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]">{AUTHOR.name}</Link>
+          <Link href="/about/what" rel="author" className={`${TAP} font-medium text-[var(--ink)] hover:text-[var(--accent-ink)]`}>{AUTHOR.name}</Link>
         </span>
       </span>
       {/* On a phone the items wrap: the dots only separate them on one line. */}
@@ -41,10 +44,10 @@ export function Byline({ reviews, lang, className = '' }: { reviews: Review[]; l
           {pick(BYLINE_COPY.reviewed, lang)} {person?.name ?? latest.who}, <time dateTime={latest.date}>{reviewMonth(latest.date, lang)}</time>
         </span>
       ) : (
-        <Link href="/about/reviewers" className="text-inherit hover:text-[var(--accent-ink)]">{pick(BYLINE_COPY.none, lang)}</Link>
+        <Link href="/about/reviewers" className={`${TAP} text-inherit hover:text-[var(--accent-ink)]`}>{pick(BYLINE_COPY.none, lang)}</Link>
       )}
       <span aria-hidden="true" className="hidden text-[var(--rule-strong)] sm:inline">·</span>
-      <Link href="/about/method" className="text-[var(--accent-ink)] hover:text-[var(--ink)]">{pick(BYLINE_COPY.method, lang)}</Link>
+      <Link href="/about/method" className={`${TAP} text-[var(--accent-ink)] hover:text-[var(--ink)]`}>{pick(BYLINE_COPY.method, lang)}</Link>
     </p>
   );
 }

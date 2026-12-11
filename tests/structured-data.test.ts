@@ -8,6 +8,7 @@ import {
 } from '@/lib/seo';
 import { getQuestions, getSessions } from '@/lib/content';
 import { getLessons } from '@/lib/study';
+import { getFamilies } from '@/lib/word-families';
 import { getRegister } from '@/lib/reviews';
 import { BYLINE_COPY } from '@/components/byline';
 import { REVIEW_COPY } from '@/lib/reviews';
@@ -130,6 +131,16 @@ describe('structured data shapes', () => {
     }
   });
 
+  it('word families: an Article citing its sources', () => {
+    for (const l of ['en', 'es', 'pt'] as const) {
+      for (const f of getFamilies(l)) {
+        const [page, article] = articleLd({ path: `/study/families/${f.slug}`, headline: f.title, description: f.short, lang: f.lang, citations: f.works, hub: { name: 'Word families', path: '/study/families' }, reviews: [] });
+        WebPage.parse(page);
+        expect(Article.parse(article).citation.map((c) => c.name), f.slug).toEqual(f.works.map((w) => w.title));
+      }
+    }
+  });
+
   it('claims a review only when the ledger names someone', () => {
     const base = { path: '/questions/x', headline: 'A question here', description: 'A short answer that is long enough.', lang: 'en' as const, citations: [{ title: 'A Book' }], hub: { name: 'Hard Questions', path: '/questions' } };
     expect(articleLd({ ...base, reviews: [] })[0]).not.toHaveProperty('reviewedBy');
@@ -179,12 +190,14 @@ describe('pages print their JSON-LD and byline', () => {
     ['study/[n]/page.tsx', /learningResourceLd\(/],
     ['questions/page.tsx', /collectionLd\(/],
     ['questions/[slug]/page.tsx', /articleLd\(/],
+    ['study/families/page.tsx', /collectionLd\(/],
+    ['study/families/[slug]/page.tsx', /articleLd\(/],
   ])('%s', (file, helper) => {
     const s = src(file);
     expect(s).toMatch(/<JsonLd data=/);
     expect(s).toMatch(helper);
   });
-  it.each(['course/[n]/page.tsx', 'study/[n]/page.tsx', 'questions/[slug]/page.tsx'])('%s has a byline from the review ledger', (file) => {
+  it.each(['course/[n]/page.tsx', 'study/[n]/page.tsx', 'questions/[slug]/page.tsx', 'study/families/[slug]/page.tsx'])('%s has a byline from the review ledger', (file) => {
     expect(src(file)).toMatch(/<Byline reviews=\{\w+\.reviews\}/);
   });
   it('the byline says what the ledger says when nobody has reviewed', () => {
