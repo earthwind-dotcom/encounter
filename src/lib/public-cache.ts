@@ -67,6 +67,7 @@ export const STATIC_PUBLIC_ROUTES = [
   '/practices',
   '/practices/[slug]',
   '/privacy',
+  '/safeguarding',
   '/questions',
   '/questions/[slug]',
   '/study',

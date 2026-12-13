@@ -26,7 +26,7 @@ const pathOnly = (href: string) => {
  * Public content that has an edition per language. Member tools (the notebook, word study, the
  * "complete" pages) and everything signed-in stay on one address.
  */
-const LOCAL_EXACT = new Set(['/', '/questions', '/course', '/study', '/study/families', '/library', '/practices', '/about', '/privacy', '/search']);
+const LOCAL_EXACT = new Set(['/', '/questions', '/course', '/study', '/study/families', '/library', '/practices', '/about', '/privacy', '/safeguarding', '/search']);
 const LOCAL_PATTERNS = [
   /^\/questions\/[^/]+$/,
   /^\/course\/\d+$/,

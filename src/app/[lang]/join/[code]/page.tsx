@@ -10,6 +10,7 @@ import { cohortInvite, isCohortMember, normalizeCode } from '@/lib/cohorts';
 import { groupPrivacy, joinPath } from '@/lib/join';
 import { studyOrder } from '@/lib/study';
 import { joinClientIp } from '@/lib/not-found-route';
+import { SAFE_LINK, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { signupHref } from '@/lib/access';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
@@ -138,7 +139,10 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
             <div>
               <h2 id="join-privacy" className="text-ui font-semibold leading-snug sans">{tx('privacyTitle')}</h2>
               <p className="mt-1.5 text-ui leading-relaxed text-[var(--ink-soft)]">{groupPrivacy(invite.course, lang)}</p>
-              <p className="sans mt-2 text-small"><Link href={lhref(lang, '/privacy')}>{tx('privacyLink')}</Link></p>
+              <p className="sans mt-2 flex flex-wrap gap-x-5 gap-y-1 text-small">
+                <Link href={lhref(lang, '/privacy')}>{tx('privacyLink')}</Link>
+                <Link href={lhref(lang, SAFEGUARDING_PATH)}>{pick(SAFE_LINK, lang)}</Link>
+              </p>
             </div>
           </section>
 

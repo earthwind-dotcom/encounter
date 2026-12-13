@@ -7,7 +7,7 @@ describe('the account gate', () => {
     for (const p of [
       '/', '/questions', '/questions/did-jesus-exist', '/course', '/course/1', '/study', '/study/1',
       '/library', '/library/reflections', '/library/roots/', '/course/pathway/offer', '/search', '/search?q=paul',
-      '/about', '/about/method', '/talk', '/privacy', '/signup', '/signin',
+      '/about', '/about/method', '/talk', '/privacy', '/safeguarding', '/signup', '/signin',
     ]) expect(isPublic(p), p).toBe(true);
   });
 
