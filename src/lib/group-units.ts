@@ -7,8 +7,8 @@ import { COURSE_CONTENT } from './courses-content';
 export { lessonMoves } from './courses-content';
 
 /**
- * One week's unit of a group's course, in one shape for both courses: a session of The Course or a
- * lesson of Reading the Bible Well. Built from the content files, in course order.
+ * One week's unit of a group's course, in one shape for both courses: a session of Come and See or a
+ * lesson of On Its Own Terms. Built from the content files, in course order.
  */
 export interface GroupUnit {
   /** The session or lesson number: its id, URL and progress key. Not its place in the course. */
@@ -21,16 +21,16 @@ export interface GroupUnit {
   question: string;
   /** The unit (A to D) or part (Before you start, Observe, ... Letter) it belongs to. */
   section: { id: string; badge: string; title: string };
-  /** Reading the Bible Well: the steps of the method this lesson walks. Empty for a session. */
+  /** On Its Own Terms: the steps of the method this lesson walks. Empty for a session. */
   moves: Move[];
   /** The passage: the session's text, or the lesson's worked example. */
   passage: string;
-  /** The session's practice for the week (The Course only). */
+  /** The session's practice for the week (Come and See only). */
   practice: string;
   minutes: number;
-  /** Reading the Bible Well: the lesson's own notebook questions, for the group to talk through. */
+  /** On Its Own Terms: the lesson's own notebook questions, for the group to talk through. */
   prompts: { q: string; hint: string }[];
-  /** Reading the Bible Well: the leader note for the lesson's part. */
+  /** On Its Own Terms: the leader note for the lesson's part. */
   leaderNote: string;
   /** False when the page is the English fallback in this language. */
   translated: boolean;

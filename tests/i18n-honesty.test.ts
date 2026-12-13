@@ -94,7 +94,8 @@ describe('which lessons are still English', () => {
     for (const lang of ['es', 'pt'] as const) {
       const rows = studyModules(lang, new Set()).flatMap((m) => m.lessons);
       const lessons = getLessons(lang);
-      for (const r of rows) expect(!!r.chip, `${lang} lesson ${r.n}`).toBe(!lessons.find((l) => l.n === r.n)!.translated);
+      // A row's n is its place in its reading course; its id is the lesson key (study:NN).
+      for (const r of rows) expect(!!r.chip, `${lang} ${r.id}`).toBe(!lessons.find((l) => `study:${l.n}` === r.id)!.translated);
       const sessions = courseModules(lang, new Set()).flatMap((m) => m.lessons);
       for (const r of sessions) expect(!!r.chip, `${lang} session ${r.n}`).toBe(!getSession(r.n, lang)!.translated);
     }

@@ -31,7 +31,7 @@ related:
 sessions: [5, 10]
 published: 2026-09-28
 updated: 2026-09-28
-source_hash: 139c43f2dd89
+source_hash: f9c1cb98457f
 ---
 
 Pregúntale a casi cualquiera de qué se trata el cristianismo y oirás alguna versión de esto: sé
@@ -87,4 +87,4 @@ un programa.
 
 Puedes decir que sí a esa invitación cuando estés listo, con tus propias palabras. También puedes
 decir "todavía no" y seguir buscando. Las dos son respuestas honestas. Si quieres ver cómo podría
-ser seguirlo, [el curso](/course) lo recorre una pregunta a la vez.
+ser seguirlo, [Ven y ve](/course) lo recorre una pregunta a la vez.

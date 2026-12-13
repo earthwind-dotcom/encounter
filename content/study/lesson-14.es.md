@@ -29,7 +29,7 @@ notebook:
     kind: long
 published: 2026-12-11
 updated: 2026-12-11
-source_hash: 8c53ba856b02
+source_hash: a0787717db6a
 ---
 
 ## La idea
@@ -82,4 +82,4 @@ Lo has hecho en el orden correcto. La mayoría de la gente empieza aquí y traba
 
 Ahora sabes leer la Biblia despacio y con honestidad, en sus propios términos, y ya lo hiciste una vez de principio a fin. Tu cuaderno guarda un estudio completo que escribiste tú. Los pasos funcionan con cualquier pasaje. Escoge otro y vuelve a empezar cuando quieras.
 
-Este curso ha tratado de un método, pero los textos con los que practica hacen una afirmación. Marcos escribió su libro para decir que Jesús es quien se mostró que era en esa casa llena de gente, y que todavía les dice a las personas lo que le dijo a ese hombre. No tienes que decidir nada sobre eso hoy. Si te gustaría explorarlo, [El Curso](/course) lo recorre sesión por sesión, y si te gustaría [hablar con alguien](/talk), una persona real lee cada mensaje. De cualquier manera, sigue leyendo. El texto tiene una voz propia, y aprendiste a escucharla.
+Este curso ha tratado de un método, pero los textos con los que practica hacen una afirmación. Marcos escribió su libro para decir que Jesús es quien se mostró que era en esa casa llena de gente, y que todavía les dice a las personas lo que le dijo a ese hombre. No tienes que decidir nada sobre eso hoy. Si te gustaría explorarlo, [Ven y ve](/course) lo recorre sesión por sesión, y si te gustaría [hablar con alguien](/talk), una persona real lee cada mensaje. De cualquier manera, sigue leyendo. El texto tiene una voz propia, y aprendiste a escucharla.

@@ -13,11 +13,11 @@ sources:
   - ref: strauss-2007-four-portraits
     note: "Una introducción accesible a los cuatro relatos."
 related:
-  - { href: "/study/2", label: "Leer bien la Biblia: Lee primero el libro completo" }
+  - { href: "/study/2", label: "En sus propios términos: Lee primero el libro completo" }
   - { href: "/questions/gospels-written-later", label: "¿No se escribieron los Evangelios décadas después, por gente que no estuvo ahí?" }
 published: 2026-11-30
 updated: 2026-11-30
-source_hash: d1804d9c8a44
+source_hash: b6ec6ce080c8
 ---
 
 ## What it is

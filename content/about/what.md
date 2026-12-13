@@ -42,7 +42,7 @@ keep coming.
 - **Hard Questions.** Straight answers to the things that stop people: whether Jesus existed,
   whether the resurrection happened, suffering, hell, science, the Bible's contradictions, the
   church's record.
-- **The Course.** Thirteen sessions, from where the documents came from to what a life following
+- **Come and See.** Thirteen sessions, from where the documents came from to what a life following
   Jesus looks like. Alone, with a friend, or at a table with a group.
 - **The Library.** The research underneath everything else: sermons printed with their working
   shown (Reflections), word studies (Roots), and where the texts came from (Provenance).

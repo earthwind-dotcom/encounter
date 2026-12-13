@@ -13,7 +13,7 @@ const BASE = process.env.SITE_URL ?? (process.env.RAILWAY_PUBLIC_DOMAIN ? `https
 export default function sitemap(): MetadataRoute.Sitemap {
   const lib = getLibrary();
   const paths = [
-    '/', '/questions', '/course', '/course/1', '/study', '/study/1', '/library', '/talk', '/privacy', '/safeguarding', '/course/pathway/offer',
+    '/', '/questions', '/course', '/course/1', '/study', '/study/1', '/study/law', '/study/story', '/study/parable', '/study/poetry', '/study/prophecy', '/study/letter', '/library', '/talk', '/privacy', '/safeguarding', '/course/pathway/offer',
     '/follow', '/follow/rhythm', '/follow/threshold',
     ...getFirstWeeks('en').map((p) => `/follow/first-weeks/${p.slug}`),
     '/practices',

@@ -14,7 +14,7 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
       links: [
         ['/questions', t('navQuestions', lang)],
         ['/course', t('navCourse', lang)],
-        ['/study', pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)],
+        ['/study', pick({ en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' }, lang)],
         ['/study/words', t('wordStudy', lang)],
         ['/practices', pick({ en: 'Practices', es: 'Prácticas', pt: 'Práticas' }, lang)],
         [OFFER_HREF, pick(OFFER_NAME, lang)],

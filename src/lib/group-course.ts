@@ -20,7 +20,7 @@ export const GROUP_COURSES = Object.fromEntries(
 ) as Record<GroupCourse, { prefix: string; name: Record<Lang, string>; short: Record<Lang, string>; unit: Record<Lang, string>; units: Record<Lang, string> }>;
 
 export const isGroupCourse = (v: unknown): v is GroupCourse => isCourseId(v);
-/** Any stored or posted value, made safe: unknown values fall back to The Course. */
+/** Any stored or posted value, made safe: unknown values fall back to Come and See. */
 export const asGroupCourse = (v: unknown): GroupCourse => (isGroupCourse(v) ? v : DEFAULT_GROUP_COURSE);
 
 /** The progress key prefix a group's grid reads: `course:` or `study:`. */

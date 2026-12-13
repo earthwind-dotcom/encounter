@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Compass, HelpCircle, Library, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpenText, Compass, Eye, HeartHandshake, HelpCircle, Library, MessageCircle, Search, Sparkles } from 'lucide-react';
 import { getLang } from '@/lib/lang';
 import { getLibrary, getQuestions, getSessions, LIBRARY_SECTIONS, withBadges, type LibraryKey } from '@/lib/content';
 import { OFFER_HREF } from '@/lib/routes';
@@ -47,6 +47,9 @@ const copy = {
   doorQ2: { en: 'Straight answers on the things that stop people: suffering, hell, science, the Bible’s contradictions, the church.', es: 'Respuestas directas sobre lo que frena a la gente: el sufrimiento, el infierno, la ciencia, las contradicciones de la Biblia, la iglesia.', pt: 'Respostas diretas sobre o que trava as pessoas: sofrimento, inferno, ciência, contradições da Bíblia, a igreja.' },
   doorC: { en: 'I want to meet Jesus properly', es: 'Quiero conocer a Jesús de verdad', pt: 'Quero conhecer Jesus de verdade' },
   doorC2: { en: '{Sessions} sessions, from where the documents came from to what a life following him looks like. Alone, with a friend, or at a table.', es: '{Sessions} sesiones, desde de dónde vienen los documentos hasta cómo es una vida siguiéndolo. Solo, con un amigo o en una mesa.', pt: '{Sessions} sessões, de onde vieram os documentos até como é uma vida seguindo-o. Sozinho, com um amigo ou em grupo.' },
+  doorR: { en: 'I want to read it for myself', es: 'Quiero leerla por mi cuenta', pt: 'Quero ler por conta própria' },
+  doorR2: { en: 'On Its Own Terms: the four steps careful readers use on any passage, then six courses for each kind of writing.', es: 'En sus propios términos: los cuatro pasos que usan los lectores cuidadosos con cualquier pasaje, y luego seis cursos, uno por tipo de escrito.', pt: 'Nos termos dela: os quatro passos que leitores cuidadosos usam em qualquer passagem, e depois seis cursos, um para cada tipo de texto.' },
+  ctaR: { en: 'Start lesson 1', es: 'Empieza la lección 1', pt: 'Comece a lição 1' },
   doorL: { en: 'I want to go deeper', es: 'Quiero profundizar', pt: 'Quero ir mais fundo' },
   doorL2: { en: 'Where the texts came from, what the original words carried, and sermons with their working shown.', es: 'De dónde vienen los textos, lo que cargaban las palabras originales y sermones con su trabajo a la vista.', pt: 'De onde vieram os textos, o que as palavras originais carregavam e sermões com o trabalho à mostra.' },
   startHere: { en: 'Start the course', es: 'Empieza el curso', pt: 'Comece o curso' },
@@ -56,7 +59,7 @@ const copy = {
     es: 'Cada afirmación lleva una de cinco etiquetas, para que siempre sepas si estás leyendo algo en lo que casi todos los especialistas coinciden, o nuestra propia lectura. Nunca inventamos una fuente. Si algo se repite mucho pero no está verificado, lo decimos.',
     pt: 'Cada afirmação leva um de cinco rótulos, para que você sempre saiba se está lendo algo em que quase todos os estudiosos concordam, ou a nossa leitura. Nunca inventamos uma fonte. Se algo é muito repetido mas não verificado, dizemos.',
   },
-  courseTitle: { en: 'The Course', es: 'El curso', pt: 'O curso' },
+  courseTitle: { en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' },
   courseBody: {
     en: 'Trust the sources, meet the person, weigh the claim, start the life.',
     es: 'Confiar en las fuentes, conocer a la persona, sopesar la afirmación, empezar la vida.',
@@ -82,7 +85,7 @@ const copy = {
   ctaC: { en: 'Start session 1', es: 'Empieza la sesión 1', pt: 'Comece a sessão 1' },
   ctaL: { en: 'Open the Library', es: 'Abre la biblioteca', pt: 'Abra a biblioteca' },
   unit: { en: 'Part', es: 'Parte', pt: 'Parte' },
-  ways: { en: 'Three ways in', es: 'Tres maneras de entrar', pt: 'Três maneiras de entrar' },
+  ways: { en: 'Four ways in', es: 'Cuatro maneras de entrar', pt: 'Quatro maneiras de entrar' },
   qTitle: { en: 'The questions people actually ask', es: 'Las preguntas que la gente de verdad hace', pt: 'As perguntas que as pessoas realmente fazem' },
 } satisfies Record<string, Record<Lang, string>>;
 
@@ -161,15 +164,16 @@ export default async function Home() {
       </section>
 
       <section className="shell" aria-label={c('ways')}>
-        <div className="grid border-y border-[var(--rule-strong)] md:grid-cols-3 md:divide-x md:divide-[var(--rule)] max-md:divide-y max-md:divide-[var(--rule)]">
+        <div className="grid border-y border-[var(--rule-strong)] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[var(--rule)] max-sm:divide-y max-sm:divide-[var(--rule)]">
           {(
             [
               ['/questions', 'doorQ', 'doorQ2', 'ctaQ', <HelpCircle key="q" size={20} />],
               ['/course/1', 'doorC', 'doorC2', 'ctaC', <Compass key="c" size={20} />],
+              ['/study/1', 'doorR', 'doorR2', 'ctaR', <BookOpenText key="r" size={20} />],
               ['/library', 'doorL', 'doorL2', 'ctaL', <Library key="l" size={20} />],
             ] as const
           ).map(([href, h, b, cta, icon], i) => (
-            <Link key={href} href={lhref(lang, href)} className={`ruled-row rise rise-${i + 1} group relative flex flex-col px-1 py-7 text-[var(--ink)] sm:py-8 md:px-7 md:first:pl-1`}>
+            <Link key={href} href={lhref(lang, href)} className={`ruled-row rise rise-${i + 1} group relative flex flex-col px-1 py-7 text-[var(--ink)] sm:px-5 sm:py-8 lg:px-6 lg:first:pl-1 sm:[&:nth-child(-n+2)]:max-lg:border-b sm:[&:nth-child(-n+2)]:max-lg:border-[var(--rule)] sm:[&:nth-child(odd)]:max-lg:pl-1`}>
               <span className="flex items-center justify-between">
                 <IconTile>{icon}</IconTile>
                 <span className="mono text-micro text-[var(--ink-soft)]">0{i + 1}</span>
@@ -237,6 +241,54 @@ export default async function Home() {
               </span>
               <ArrowRight size={18} aria-hidden="true" className="text-[var(--accent)] transition-transform group-hover:translate-x-1" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell mt-24" aria-labelledby="home-read">
+        <div className="border-t border-[var(--rule-strong)] pt-10">
+          <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-14">
+            <div>
+              <p className="kicker kicker-accent">{pick({ en: 'How we read', es: 'Cómo leemos', pt: 'Como lemos' }, lang)}</p>
+              <h2 id="home-read" className="mt-3 text-heading font-medium leading-tight tracking-[-.012em]">
+                {pick({ en: 'Evidence first. Conclusions last.', es: 'Primero la evidencia. Las conclusiones al final.', pt: 'Primeiro a evidência. As conclusões por último.' }, lang)}
+              </h2>
+              <p className="mt-4 text-body leading-relaxed text-[var(--ink-soft)]">
+                {pick(
+                  {
+                    en: 'A passage means what its writer meant to its first hearers before it means anything to us. Every answer, session and study here is built the same way, in four steps, and you can learn to do it yourself.',
+                    es: 'Un pasaje significa lo que su autor quiso decir a sus primeros oyentes antes de significar algo para nosotros. Cada respuesta, sesión y estudio aquí se construye igual, en cuatro pasos, y tú puedes aprender a hacerlo.',
+                    pt: 'Uma passagem significa o que o autor quis dizer aos primeiros ouvintes antes de significar algo para nós. Cada resposta, sessão e estudo aqui é feito do mesmo jeito, em quatro passos, e você pode aprender a fazer isso.',
+                  },
+                  lang,
+                )}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link href={lhref(lang, '/study')} className="btn">{pick({ en: 'Learn the four steps', es: 'Aprende los cuatro pasos', pt: 'Aprenda os quatro passos' }, lang)} <ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link href={lhref(lang, '/about/method')} className="hit sans inline-flex items-center gap-1.5 text-small font-medium">
+                  {pick({ en: 'The method behind it', es: 'El método detrás', pt: 'O método por trás' }, lang)} <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <ol className="read-steps m-0 grid list-none grid-cols-2 gap-3 self-center p-0 xl:grid-cols-4">
+              {(
+                [
+                  ['observe', <Eye key="o" size={18} />, { en: 'Observe', es: 'Observar', pt: 'Observar' }, { en: 'What is actually on the page?', es: '¿Qué hay de verdad en la página?', pt: 'O que está de fato na página?' }],
+                  ['investigate', <Search key="i" size={18} />, { en: 'Investigate', es: 'Investigar', pt: 'Investigar' }, { en: 'What would the first hearers have known?', es: '¿Qué sabían los primeros oyentes?', pt: 'O que os primeiros ouvintes sabiam?' }],
+                  ['interpret', <Compass key="n" size={18} />, { en: 'Interpret', es: 'Interpretar', pt: 'Interpretar' }, { en: 'What is it saying, and how do we know?', es: '¿Qué está diciendo, y cómo lo sabemos?', pt: 'O que ela diz, e como sabemos?' }],
+                  ['reflect', <HeartHandshake key="r" size={18} />, { en: 'Reflect', es: 'Reflexionar', pt: 'Refletir' }, { en: 'What does it ask of us?', es: '¿Qué nos pide?', pt: 'O que ela pede de nós?' }],
+                ] as const
+              ).map(([id, icon, name, q], i) => (
+                <li key={id} className="read-step relative rounded-surface border border-[var(--rule)] bg-[var(--glass-inner)] p-4 sm:p-5">
+                  <span className="flex items-center justify-between">
+                    <span className="grid h-10 w-10 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]">{icon}</span>
+                    <span className="mono text-micro text-[var(--faint)]">0{i + 1}</span>
+                  </span>
+                  <span className="mt-4 block text-body font-medium">{pick(name, lang)}</span>
+                  <span className="mt-1 block text-ui leading-snug text-[var(--ink-soft)]">{pick(q, lang)}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>

@@ -65,7 +65,7 @@ const dict = {
   yours: { en: 'Yours', es: 'Tu espacio', pt: 'Seu espaço' },
   accountMenu: { en: 'Your menu', es: 'Tu menú', pt: 'Seu menu' },
   navQuestions: { en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' },
-  navCourse: { en: 'The Course', es: 'El curso', pt: 'O curso' },
+  navCourse: { en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' },
   navStudy: { en: 'Read the Bible', es: 'Leer la Biblia', pt: 'Ler a Bíblia' },
   navLibrary: { en: 'Library', es: 'Biblioteca', pt: 'Biblioteca' },
   navPractices: { en: 'Practices', es: 'Prácticas', pt: 'Práticas' },
@@ -103,7 +103,7 @@ const dict = {
     es: 'Entra para guardar tu avance y tus notas.',
     pt: 'Entre para guardar seu progresso e suas notas.',
   },
-  // One notebook: notes on any page and the Reading the Bible Well study live under the same name.
+  // One notebook: notes on any page and the On Its Own Terms study live under the same name.
   yourNotes: { en: 'Note it in your notebook', es: 'Anótalo en tu cuaderno', pt: 'Anote no seu caderno' },
   notesHint: {
     en: 'Private to you, kept in your notebook. Stored on our server, never shared.',

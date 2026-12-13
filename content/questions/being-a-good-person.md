@@ -86,4 +86,4 @@ invitation to a person, not a program.
 
 You can say yes to that invitation whenever you're ready, in your own words. You can also say
 "not yet" and keep looking. Both are honest answers. If you want to see what following him
-might look like, [The Course](/course) walks through it one question at a time.
+might look like, [Come and See](/course) walks through it one question at a time.

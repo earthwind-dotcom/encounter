@@ -39,7 +39,7 @@ export const COURSES = {
     practice: true,
     tone: 'accent',
     labels: {
-      name: { en: 'The Course', es: 'El curso', pt: 'O curso' },
+      name: { en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' },
       short: { en: '{n} sessions on who Jesus is', es: '{n} sesiones sobre quién es Jesús', pt: '{n} sessões sobre quem é Jesus' },
       unit: { en: 'Session', es: 'Sesión', pt: 'Sessão' },
       units: { en: 'sessions', es: 'sesiones', pt: 'sessões' },
@@ -53,7 +53,7 @@ export const COURSES = {
     practice: false,
     tone: 'ok',
     labels: {
-      name: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
+      name: { en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' },
       short: { en: '{n} lessons on reading a passage for yourself', es: '{n} lecciones para leer un pasaje por tu cuenta', pt: '{n} lições para ler uma passagem por conta própria' },
       unit: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
       units: { en: 'lessons', es: 'lecciones', pt: 'lições' },

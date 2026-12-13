@@ -75,7 +75,7 @@ export const DOORS: Record<DoorId, { label: T; body: T }> = {
 
 /** /course/complete */
 export const COURSE_FINISH = {
-  kicker: { en: 'The course · the end', es: 'El curso · el final', pt: 'O curso · o fim' },
+  kicker: { en: 'Come and See · the end', es: 'Ven y ve · el final', pt: 'Vem e vê · o fim' },
   title: { en: 'You walked the {sessions} sessions.', es: 'Recorriste las {sessions} sesiones.', pt: 'Você percorreu as {sessions} sessões.' },
   titlePartial: { en: 'You reached the end of the course.', es: 'Llegaste al final del curso.', pt: 'Você chegou ao fim do curso.' },
   dek: {
@@ -94,13 +94,13 @@ export const COURSE_FINISH = {
   },
   placeholder: { en: 'When I started, I thought… Now…', es: 'Cuando empecé, pensaba… Ahora…', pt: 'Quando comecei, eu pensava… Agora…' },
   firstKicker: { en: 'You wrote in Session 1', es: 'Escribiste en la sesión 1', pt: 'Você escreveu na sessão 1' },
-  study: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
+  study: { en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' },
   studyBody: { en: 'Read any passage for yourself, with a notebook that keeps your work.', es: 'Lee cualquier pasaje por tu cuenta, con un cuaderno que guarda tu trabajo.', pt: 'Leia qualquer passagem por conta própria, com um caderno que guarda seu trabalho.' },
 } satisfies Record<string, T>;
 
 /** /study/complete */
 export const STUDY_FINISH = {
-  kicker: { en: 'Reading the Bible Well · the end', es: 'Leer bien la Biblia · el final', pt: 'Ler bem a Bíblia · o fim' },
+  kicker: { en: 'On Its Own Terms · the end', es: 'En sus propios términos · el final', pt: 'Nos termos dela · o fim' },
   title: { en: 'You learned to read it for yourself.', es: 'Aprendiste a leerla por tu cuenta.', pt: 'Você aprendeu a ler por conta própria.' },
   titlePartial: { en: 'You reached the end of the course.', es: 'Llegaste al final del curso.', pt: 'Você chegou ao fim do curso.' },
   dek: {
@@ -120,7 +120,7 @@ export const STUDY_FINISH = {
   placeholder: { en: 'I used to read the Bible… Now…', es: 'Antes leía la Biblia… Ahora…', pt: 'Eu lia a Bíblia… Agora…' },
   notebook: { en: 'Read your whole study', es: 'Lee todo tu estudio', pt: 'Leia todo o seu estudo' },
   notebookBody: { en: 'Every answer you wrote, on one page, ready to print.', es: 'Todas tus respuestas, en una página, lista para imprimir.', pt: 'Todas as suas respostas, numa página, pronta para imprimir.' },
-  course: { en: 'The Course', es: 'El curso', pt: 'O curso' },
+  course: { en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' },
   courseBody: { en: '{Sessions} sessions, each one honest question and one text to read for yourself.', es: '{Sessions} sesiones, cada una con una pregunta honesta y un texto para leer por tu cuenta.', pt: '{Sessions} sessões, cada uma com uma pergunta honesta e um texto para ler por conta própria.' },
 } satisfies Record<string, T>;
 

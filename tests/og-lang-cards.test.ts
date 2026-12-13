@@ -116,9 +116,9 @@ describe('card text', () => {
   it('Spanish and Portuguese cards use the translated titles and kickers', () => {
     const s = getSession(1, 'es')!;
     expect(s.translated).toBe(true);
-    expect(cardText('es', ['course', '1'])).toMatchObject({ title: s.title, kicker: expect.stringMatching(/^El curso · Sesión 1 de \d+$/) });
-    expect(cardText('pt', ['course', '1'])!.kicker).toMatch(/^O curso · Sessão 1 de \d+$/);
-    expect(cardText('es', ['study', '1'])!.kicker).toBe(`Leer bien la Biblia · Lección ${getLesson(1)!.pos}`);
+    expect(cardText('es', ['course', '1'])).toMatchObject({ title: s.title, kicker: expect.stringMatching(/^Ven y ve · Sesión 1 de \d+$/) });
+    expect(cardText('pt', ['course', '1'])!.kicker).toMatch(/^Vem e vê · Sessão 1 de \d+$/);
+    expect(cardText('es', ['study', '1'])!.kicker).toBe(`En sus propios términos · Lección ${getLesson(1)!.trackPos}`);
     expect(cardText('es', ['home'])!.title).toContain('*Jesús*');
     expect(cardText('es', ['course', '1'])!.title).not.toBe(getSession(1, 'en')!.title);
   });

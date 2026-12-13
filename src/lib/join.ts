@@ -11,11 +11,11 @@ export const GROUP_PRIVACY: Record<Lang, string> = {
   pt: 'Quem conduz o grupo pode ver seu nome, quais sessões do curso você marcou como feitas e se você veio a cada encontro (essa lista é deles, e só eles a veem). Não suas notas, nem sua resposta sobre onde você está em relação a seguir Jesus. Você pode sair de um grupo quando quiser pela sua página.',
 };
 
-/** The same promise for a group that runs Reading the Bible Well: lessons instead of sessions. */
+/** The same promise for a group that runs On Its Own Terms: lessons instead of sessions. */
 export const GROUP_PRIVACY_STUDY: Record<Lang, string> = {
-  en: 'The group’s leaders can see your name, which Reading the Bible Well lessons you’ve marked done, and whether you came to each meeting (they keep that list, and only they see it). Not your notes or notebook, and not your answer to where you are with following Jesus. You can leave a group at any time from your page.',
-  es: 'Quienes dirigen el grupo pueden ver tu nombre, qué lecciones de Leer bien la Biblia marcaste como hechas y si viniste a cada reunión (esa lista la llevan ellos y solo ellos la ven). No tus notas ni tu cuaderno, ni tu respuesta sobre dónde estás en cuanto a seguir a Jesús. Puedes salir de un grupo cuando quieras desde tu página.',
-  pt: 'Quem conduz o grupo pode ver seu nome, quais lições de Ler bem a Bíblia você marcou como feitas e se você veio a cada encontro (essa lista é deles, e só eles a veem). Não suas notas nem seu caderno, nem sua resposta sobre onde você está em relação a seguir Jesus. Você pode sair de um grupo quando quiser pela sua página.',
+  en: 'The group’s leaders can see your name, which On Its Own Terms lessons you’ve marked done, and whether you came to each meeting (they keep that list, and only they see it). Not your notes or notebook, and not your answer to where you are with following Jesus. You can leave a group at any time from your page.',
+  es: 'Quienes dirigen el grupo pueden ver tu nombre, qué lecciones de En sus propios términos marcaste como hechas y si viniste a cada reunión (esa lista la llevan ellos y solo ellos la ven). No tus notas ni tu cuaderno, ni tu respuesta sobre dónde estás en cuanto a seguir a Jesús. Puedes salir de un grupo cuando quieras desde tu página.',
+  pt: 'Quem conduz o grupo pode ver seu nome, quais lições de Nos termos dela você marcou como feitas e se você veio a cada encontro (essa lista é deles, e só eles a veem). Não suas notas nem seu caderno, nem sua resposta sobre onde você está em relação a seguir Jesus. Você pode sair de um grupo quando quiser pela sua página.',
 };
 
 /** What the leader of a group running `course` can see, in the member's language. */

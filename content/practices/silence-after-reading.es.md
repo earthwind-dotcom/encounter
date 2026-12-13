@@ -12,10 +12,10 @@ sources:
     note: "Sobre el silencio y otras maneras en que la gente puede responder a lo que ha escuchado."
 related:
   - { href: "/practices/breath-prayer", label: "Práctica: Una frase, dicha en una respiración" }
-  - { href: "/study/1", label: "Leer bien la Biblia: ¿Para qué leer despacio?" }
+  - { href: "/study/1", label: "En sus propios términos: ¿Para qué leer despacio?" }
 published: 2026-11-30
 updated: 2026-12-12
-source_hash: 424ae510a52d
+source_hash: 0361f289c23e
 ---
 
 ## What it is
@@ -65,7 +65,7 @@ Puede que pases todo el tiempo pensando en otra cosa. Escribe eso como tu línea
 de pensar en el trabajo." En unas semanas vas a ver un patrón.
 
 Puede que el pasaje te parezca confuso o hasta inquietante. Bien. Anota la pregunta. Así empieza
-[Leer bien la Biblia](/study).
+[En sus propios términos](/study).
 
 ## Where this leaves you
 

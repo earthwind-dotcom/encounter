@@ -272,7 +272,7 @@ export async function saveNote(itemKey: string, body: string): Promise<boolean> 
   return true;
 }
 
-// ---------- study notebook (Reading the Bible Well) ----------
+// ---------- study notebook (On Its Own Terms) ----------
 
 /** Starts a notebook on a passage. Unknown or empty references are refused, so the reader can show it. */
 export async function startStudyAction(passage: string): Promise<number | null> {

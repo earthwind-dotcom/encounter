@@ -6,7 +6,7 @@ updated: 2026-12-12
 
 Everything a small team needs to run an Encounter group in a living room, a church hall or a coffee
 shop back room. It assumes four to twelve people, one evening of about ninety minutes, and one
-session of [The Course](/course) as the content. Nobody on the team needs training in theology. You
+session of [Come and See](/course) as the content. Nobody on the team needs training in theology. You
 need to be honest, kind and on time.
 
 The shape comes from an old pattern Christians have used for worship for a very long time:

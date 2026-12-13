@@ -17,8 +17,8 @@ import { lhref } from '@/lib/lang-url';
 
 /**
  * "This week" for one group: pick the session or lesson the group meets on, and get what the leader
- * needs for it. For Reading the Bible Well: the lesson's place in the four steps, the leader note
- * for its part, and the lesson's own notebook questions to talk through. For The Course: the
+ * needs for it. For On Its Own Terms: the lesson's place in the four steps, the leader note
+ * for its part, and the lesson's own notebook questions to talk through. For Come and See: the
  * session's question, passage and practice, and the way into its facilitator guide. Who has marked
  * it done is the same thing the groups grid already shows the leader, and nothing more.
  */

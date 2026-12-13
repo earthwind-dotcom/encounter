@@ -7,7 +7,7 @@ lede: "Todo lo que se publica aquí descansa sobre una hoja de trabajo que llev�
 revised: "28 de septiembre de 2026"
 published: 2026-09-28
 updated: 2026-12-12
-source_hash: b006a6ddca76
+source_hash: 1ac3efcde652
 ---
 
 ## La secuencia
@@ -25,6 +25,28 @@ sacar lo que dice sobre Dios y sobre nosotros.
 
 Un sermón en Reflections, un estudio en Roots o Provenance, una sesión del curso y una Pregunta
 difícil sobre el mismo pasaje comparten el mismo trabajo de fondo.
+
+## Las palabras para nombrarlo
+
+Los especialistas tienen nombres para este trabajo. No los necesitas para usar Encounter, pero
+aquí están, en palabras sencillas.
+
+**Hermenéutica** es el estudio de cómo interpretar bien un texto: las reglas que sigue un lector
+cuidadoso para que lo que sale de un pasaje sea lo que el autor puso en él. La primera regla es
+que un pasaje significa lo que su autor quiso decir a sus primeros oyentes antes de significar algo
+para nosotros.
+
+**Exégesis** es hacer ese trabajo con un pasaje: sacar su sentido *del* texto. Lo contrario, la
+**eiségesis**, le mete un sentido, casi siempre el que traíamos de antes.
+
+El estudio **inductivo** empieza por la evidencia en la página y llega a las conclusiones al
+final, en vez de empezar por una conclusión y buscar versículos que la apoyen. Por eso la
+observación siempre va primero, y por eso cada paso pone a prueba al siguiente.
+
+Todo esto se enseña, paso a paso, en [En sus propios términos](/study): observar, investigar,
+interpretar, reflexionar. Luego seis cursos cortos llevan los mismos cuatro pasos a la ley, la
+historia, las parábolas, la poesía, la profecía y las cartas, porque cada tipo de escrito pide
+leerse de manera distinta.
 
 ## Las tres reglas
 

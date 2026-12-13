@@ -3,7 +3,7 @@ import type { Lang } from './i18n';
 import { MAX_ENTRY } from './autosave';
 
 /**
- * The study notebook for Reading the Bible Well. A person picks one passage and works it through
+ * The study notebook for On Its Own Terms. A person picks one passage and works it through
  * every step of the course; each lesson's worksheet fields save here. A finished notebook is a
  * full study of that passage, written by them. Private: no facilitator or group ever sees it.
  */
