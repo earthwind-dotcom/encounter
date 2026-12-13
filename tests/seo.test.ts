@@ -73,7 +73,7 @@ describe('routes, for crawlers', () => {
   it('returns a real 404 for unknown slugs on every content route', () => {
     // Routes keyed by database rows (a group's join code or id) can't list their params at build
     // time; they must call notFound() for a row that isn't there.
-    const byRow = (r: string) => r.startsWith('join/') || r.startsWith('facilitate/groups/');
+    const byRow = (r: string) => r.startsWith('join/') || r.startsWith('facilitate/groups/') || r.startsWith('facilitate/learners/');
     const dynamic = pages().filter((p) => /\[[^\]]+\]/.test(rel(p)) && !rel(p).startsWith('reset/') && !byRow(rel(p)));
     expect(dynamic.length).toBeGreaterThanOrEqual(10);
     for (const p of pages().filter((p) => byRow(rel(p)) && /\[/.test(rel(p)))) expect(readFileSync(p, 'utf8'), rel(p)).toMatch(/notFound\(\)/);

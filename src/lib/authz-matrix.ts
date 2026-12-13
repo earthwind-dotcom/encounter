@@ -173,5 +173,8 @@ export const ROUTE_MATRIX = {
   '/facilitate/measures': ADMIN,
   '/facilitate/suggestions': ADMIN,
   '/facilitate/content': ADMIN,
+  // learner progress: completion only, never notes (src/lib/learner-progress.ts)
+  '/facilitate/learners': ADMIN,
+  '/facilitate/learners/[id]': ADMIN,
   'GET /api/debug/ip': ADMIN,
 } as const satisfies Record<string, AuthzRow>;
