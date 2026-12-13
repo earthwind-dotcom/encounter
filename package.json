@@ -34,7 +34,8 @@
     "check:follow": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-follow.mts",
     "check:a11y": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-a11y.mts",
     "check:actions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-actions.mts",
-    "check:cache": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-public-cache.mts"
+    "check:cache": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-public-cache.mts",
+    "check:groups": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-groups.mts"
   },
   "engines": {
     "node": "22.x"

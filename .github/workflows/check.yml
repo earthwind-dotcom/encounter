@@ -32,14 +32,15 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Phone layout (no page wider than 320 or 390px), the group join link, the a11y sweep, actions settle and 404s render on the server, the lesson reader end to end, finishing well and the first-night leader track
+      - name: Phone layout (no page wider than 320 or 390px), the group join link, the a11y sweep, actions settle and 404s render on the server, the lesson reader end to end, finishing well, the first-night leader track and the leaders' group tools
         env:
           PGLITE_DIR: ${{ runner.temp }}/pglite
           # check:join signs this address up as the admin who starts a group, and its QR codes
           # must point at this server.
           # check:a11y signs this second address up to sweep the admin-only measures desk, and
-          # check:first-night this third one to open the facilitator desk and the leader track.
-          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test
+          # check:first-night this third one to open the facilitator desk and the leader track, and
+          # check:groups this fourth one to start a group and run it.
+          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test
           SITE_URL: http://localhost:3417
         run: |
           npx playwright install --with-deps chromium
@@ -47,6 +48,11 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://localhost:3417/api/health && break; sleep 1; done
           npm run check:layout || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
           BASE=http://localhost:3417 npm run check:join || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # Leaders' group tools (scripts/check-groups.mts): schedule and a skipped week, co-leaders,
+          # attendance, the Tonight card, the run sheet, removing a member and a new code.
+          # Right after check:join: both open /join links, and the join page's per-address brake must not
+          # be spent by the later sweeps.
+          BASE=http://localhost:3417 npm run check:groups || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
           # Accessibility sweep: axe WCAG 2.2 AA, 44px targets, confidence prefixes, headings and
           # focus rings on ~30 routes, signed out and in, EN/ES, light/dark, 390/1280.
           BASE=http://localhost:3417 npm run check:a11y || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
