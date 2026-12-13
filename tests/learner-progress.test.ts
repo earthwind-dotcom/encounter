@@ -8,7 +8,8 @@ import { cleanPage, learnerDetail, lessonKeysFor, listLearners } from '@/lib/lea
 import { courseTracks, doneIn } from '@/lib/learner-tracks';
 import { COURSES } from '@/lib/courses';
 import { getSessions } from '@/lib/content';
-import { getLessons, KIND_PARTS, STUDY_PARTS, isKindPart } from '@/lib/study';
+import { getLessons, KIND_PARTS, isKindPart } from '@/lib/study';
+import { TRACK_META } from '@/lib/study-tracks';
 import { LANGS } from '@/lib/i18n';
 
 /**
@@ -64,7 +65,7 @@ describe('the course tracks come from the registry and the content', () => {
     for (const p of KIND_PARTS) {
       const t = tracks.find((x) => x.id === `study-${p}`)!;
       expect(t, p).toBeDefined();
-      expect(t.label).toBe(STUDY_PARTS[p].en);
+      expect(t.label).toBe(TRACK_META[p].name.en);
       expect(t.lessons.length).toBe(lessons.filter((l) => l.part === p).length);
     }
     // Every lesson of every course is in exactly one track.
@@ -77,7 +78,7 @@ describe('the course tracks come from the registry and the content', () => {
     for (const lang of LANGS) {
       const tracks = courseTracks(lang);
       expect(tracks[0].label).toBe(COURSES.course.labels.name[lang]);
-      expect(tracks.find((t) => t.id === 'study-law')!.label).toBe(STUDY_PARTS.law[lang]);
+      expect(tracks.find((t) => t.id === 'study-law')!.label).toBe(TRACK_META.law.name[lang]);
     }
   });
 

@@ -1,13 +1,12 @@
 import 'server-only';
 import { COURSE_CONTENT } from './courses-content';
 import { COURSE_IDS, COURSES, type CourseId } from './courses';
-import { KIND_PARTS, STUDY_PARTS, isKindPart, type StudyPart } from './study';
+import { KIND_TRACKS, TRACK_META, trackOf } from './study-tracks';
 import { pick, type Lang } from './i18n';
 
 /**
  * The courses an admin tracks per learner (/facilitate/learners): every course in the registry,
- * with Reading the Bible Well split into its first part (the method) and each kind-of-writing part,
- * which are short courses of their own. Names and lesson counts come from the registry and the
+ * with the study lessons split into On Its Own Terms and the six kinds-of-writing courses. Names and lesson counts come from the registry and the
  * content, never typed here, so a renamed course or a new lesson shows up on its own.
  */
 export interface TrackLesson {
@@ -32,10 +31,10 @@ export function courseTracks(lang: Lang): Track[] {
     const units = COURSE_CONTENT[course].units(lang);
     const base = { course, unit: pick(COURSES[course].labels.unit, lang) };
     if (course !== 'study') return [{ ...base, id: course, label: pick(COURSES[course].labels.name, lang), lessons: lessonsOf(units) }];
-    const part = (id: string) => id as StudyPart;
+    // The study lessons are seven courses (src/lib/study-tracks.ts): On Its Own Terms, then one per kind of writing.
     return [
-      { ...base, id: course, label: pick(COURSES[course].labels.name, lang), lessons: lessonsOf(units.filter((u) => !isKindPart(part(u.section.id)))) },
-      ...KIND_PARTS.map((p) => ({ ...base, id: `${course}-${p}`, label: pick(STUDY_PARTS[p], lang), lessons: lessonsOf(units.filter((u) => u.section.id === p)) })),
+      { ...base, id: course, label: pick(TRACK_META.basics.name, lang), lessons: lessonsOf(units.filter((u) => trackOf(u.section.id) === 'basics')) },
+      ...KIND_TRACKS.map((k) => ({ ...base, id: `${course}-${k}`, label: pick(TRACK_META[k].name, lang), lessons: lessonsOf(units.filter((u) => u.section.id === k)) })),
     ].filter((t) => t.lessons.length > 0);
   });
 }
