@@ -691,7 +691,7 @@ kbd {
 .prose > h2:first-child { border-top: none; padding-top: 0; margin-top: 0; }
 }
 
-/* ---------- study notebook (Reading the Bible Well) ---------- */
+/* ---------- study notebook (On Its Own Terms) ---------- */
 .passage-option {
   display: block; cursor: pointer; padding: .8rem .95rem; border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong); background: var(--glass-inner);
