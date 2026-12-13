@@ -5,7 +5,6 @@ import { getFacilitatorDoc } from '@/lib/content';
 import { getLang } from '@/lib/lang';
 import { pick, t } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
-import { StaleNote } from '@/components/stale-note';
 import { lhref, localizeLinks } from '@/lib/lang-url';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,7 +22,6 @@ export default async function GospelPlainly() {
   return (
     <div className="shell" lang={doc.lang}>
       <PageHeader crumb={{ href: lhref(lang, '/facilitate'), label: t('desk', lang) }} kicker={pick({ en: 'Guide', es: 'Guía', pt: 'Guia' }, lang)} title={doc.title} />
-      {doc.stale && <StaleNote lang={lang} className="article mt-6" />}
       <div className="paper rise rise-1 mt-10 rounded-surface p-6 sm:p-10">
         <div className="prose" dangerouslySetInnerHTML={{ __html: localizeLinks(lang, doc.html) }} />
       </div>

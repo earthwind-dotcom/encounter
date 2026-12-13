@@ -13,7 +13,7 @@ import { getCurrentUser } from '@/lib/session';
 import { familyWords, getFamilies, getFamily, markedVerse } from '@/lib/word-families';
 import { IconTile, PageHeader } from '@/components/ui';
 import { ReadingProgress } from '@/components/reading';
-import { ReviewLedger } from '@/components/review-ledger';
+import { PageDates } from '@/components/page-dates';
 import { FreeAccountTag } from '@/components/member-gate';
 import { F } from '../copy';
 import { origAttrs } from '@/lib/word-segments';
@@ -21,11 +21,9 @@ import { getBookCounts } from '@/lib/word-study';
 import { BookChart } from '@/components/word-study/book-chart';
 import '@/app/orig-fonts.css';
 import { editionsOf, seo } from '@/lib/seo';
-import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { JsonLd } from '@/components/json-ld';
 import { Byline } from '@/components/byline';
-import { getRegister } from '@/lib/reviews';
 import { articleLd, breadcrumbLd, ldGraph } from '@/lib/seo';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
@@ -83,7 +81,6 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
   const books = lead ? getBookCounts(lead.strong) : [];
 
   const hub = pick(F.name, lang);
-  const people = getRegister().people;
   const ld = ldGraph(
     articleLd({
       path: `/study/families/${slug}`,
@@ -94,7 +91,6 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
       hub: { name: hub, path: '/study/families' },
       published: f.published,
       updated: f.updated,
-      reviews: f.reviews.map((r) => ({ name: people.find((p) => p.id === r.who)?.name ?? r.who, date: r.date })),
     }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: hub, path: '/study/families' }, { name: f.title, path: `/study/families/${slug}` }], lang),
   );
@@ -104,9 +100,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
       <JsonLd data={ld} />
       <ReadingProgress />
       <PageHeader crumb={{ href: lhref(lang, '/study/families'), label: pick(F.name, lang) }} kicker={words.slice(0, 3).map((w) => w.entry.translit).join(' · ')} title={f.title} className="!pt-6 [&_h1]:max-w-[24ch]">
-        <Byline reviews={f.reviews} updated={f.updated} lang={lang} className="mt-5" />
-        {!f.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
-        {f.stale && <StaleNote lang={lang} />}
+        <Byline updated={f.updated} lang={lang} className="mt-5" />
       </PageHeader>
 
       <div className="annotated mt-10">
@@ -188,7 +182,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
             </section>
           )}
 
-          <ReviewLedger reviews={f.reviews} published={f.published} updated={f.updated} lang={lang} textLang={f.lang} className="mt-10" />
+          <PageDates published={f.published} updated={f.updated} lang={lang} className="mt-10" />
           <SuggestEdit page={`/study/families/${slug}`} lang={lang} />
 
           <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">

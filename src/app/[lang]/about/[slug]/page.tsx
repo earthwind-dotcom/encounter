@@ -7,11 +7,9 @@ import { pick, t } from '@/lib/i18n';
 import { ArticleHtml } from '@/components/article-html';
 import { Plate } from '@/components/photo';
 import { AuthorIntro } from '@/components/author-note';
-import { ReviewerRegister } from '@/components/reviewer-register';
 import { marginLabels } from '@/lib/annotate';
 import { PHOTOS } from '@/lib/photos';
 import { seo } from '@/lib/seo';
-import { StaleNote } from '@/components/stale-note';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
 
@@ -81,8 +79,6 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
         ) : (
           doc && (
             <article className="article rise" lang={doc.lang}>
-              {doc.lang !== lang && <p className="xlate">{t('notTranslated', lang)}</p>}
-              {doc.stale && <StaleNote lang={lang} className="" />}
               <p className="eyebrow">{doc.md.eyebrow}</p>
               <h1>{doc.title}</h1>
               {doc.md.lede && <p className="lede">{doc.md.lede}</p>}
@@ -95,7 +91,6 @@ export default async function AboutArticle({ params }: { params: Promise<{ slug:
                 </p>
               )}
               <div className="prose" dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(renderMarkdown(doc.md.body, doc.lang))) }} />
-              {slug === 'reviewers' && <ReviewerRegister lang={lang} />}
             </article>
           )
         )}

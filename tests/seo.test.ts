@@ -32,8 +32,8 @@ describe('seo()', () => {
 
   it('names the page language in og:locale and the others as alternates', () => {
     expect(OG_LOCALE).toEqual({ en: 'en_US', es: 'es_MX', pt: 'pt_BR' });
-    expect(seo('/', 'es').openGraph).toMatchObject({ locale: 'es_MX', alternateLocale: ['en_US', 'pt_BR'] });
-    expect(seo('/', 'pt').openGraph).toMatchObject({ locale: 'pt_BR', alternateLocale: ['en_US', 'es_MX'] });
+    expect(seo('/', 'es').openGraph).toMatchObject({ locale: 'es_MX', alternateLocale: ['en_US'] });
+    expect(seo('/', 'en').openGraph).toMatchObject({ locale: 'en_US', alternateLocale: ['es_MX'] });
   });
 
   it('keeps signed-out gated views out of the index but follows their links', () => {

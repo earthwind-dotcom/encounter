@@ -74,7 +74,7 @@ Jesús vivió en un mundo de líneas marcadas: puro e impuro, judío y samaritan
 En una generación, sus seguidores tenían a judíos y no judíos, esclavos y libres, hombres y
 mujeres, comiendo en una misma mesa. Pablo pudo escribir: "No hay judío ni griego, no hay esclavo ni
 libre, no hay hombre y mujer, porque todos ustedes son uno en Cristo Jesús" (Gálatas 3:28;
-traducción de trabajo). Eso
+traducción nuestra). Eso
 era sorprendente en su mundo.
 
 ## ¿Pero la Biblia no habla de juicio?

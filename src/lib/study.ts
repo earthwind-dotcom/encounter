@@ -6,7 +6,6 @@ import { readContentFile } from './frontmatter';
 import { LessonMeta } from './schemas';
 import { readingMinutes } from './content';
 import { smartQuotes } from './typography';
-import { parseReviews, type Review } from './reviews';
 import { pick, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
 import { englishChip } from './course-outline';
@@ -124,8 +123,6 @@ export interface Lesson {
   translated: boolean;
   /** True when this is a translation and its English changed after it was stamped (F240). */
   stale: boolean;
-  /** The review ledger (src/lib/reviews.ts); empty until a person has checked the lesson. */
-  reviews: Review[];
   /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
   published: string;
   updated: string;
@@ -151,7 +148,6 @@ function readLesson(file: string, translated: boolean): Lesson {
     minutes: readingMinutes(content),
     translated,
     stale,
-    reviews: parseReviews(data.reviews),
     published: data.published,
     updated: data.updated,
   };

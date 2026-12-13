@@ -1,4 +1,4 @@
-import { isLang, LANGS, type Lang } from './i18n';
+import { isOffered, LANGS, OFFERED_LANGS, type Lang } from './i18n';
 
 /**
  * Language in the address (F195, F90, F85, F72, F229). English pages keep their bare addresses
@@ -107,11 +107,11 @@ export const isBot = (ua: string | null) => !ua || BOT.test(ua);
  */
 export function preferredPrefix(cookie: string | undefined, acceptLanguage: string | null): Exclude<Lang, 'en'> | null {
   let lang: Lang = 'en';
-  if (isLang(cookie)) lang = cookie;
+  if (isOffered(cookie)) lang = cookie;
   else {
     for (const part of (acceptLanguage ?? '').split(',')) {
       const code = part.trim().slice(0, 2).toLowerCase();
-      if (isLang(code)) {
+      if (isOffered(code)) {
         lang = code;
         break;
       }
@@ -126,9 +126,9 @@ export function preferredPrefix(cookie: string | undefined, acceptLanguage: stri
  * is untranslated in a language is left out there, and that fallback page points its canonical at
  * the English.
  */
-export function languageAlternates(path: string, langs: readonly Lang[] = LANGS): Record<string, string> {
+export function languageAlternates(path: string, langs: readonly Lang[] = OFFERED_LANGS): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const l of langs) out[HREFLANG[l]] = lhref(l, path);
+  for (const l of langs.filter((x) => OFFERED_LANGS.includes(x))) out[HREFLANG[l]] = lhref(l, path);
   out['x-default'] = path;
   return out;
 }

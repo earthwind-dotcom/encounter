@@ -22,10 +22,8 @@ import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { P } from '../copy';
 import { articleLd, breadcrumbLd, editionsOf, ldGraph, seo } from '@/lib/seo';
-import { getRegister } from '@/lib/reviews';
 import { JsonLd } from '@/components/json-ld';
-import { ReviewLedger } from '@/components/review-ledger';
-import { StaleNote } from '@/components/stale-note';
+import { PageDates } from '@/components/page-dates';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
@@ -65,7 +63,6 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
   const days = user ? await practiceDays(user.id) : [];
   const { html } = withToc(renderMarkdown(p.body, lang));
   const hub = pick(P.name, lang);
-  const people = getRegister().people;
   const ld = ldGraph(
     articleLd({
       path: `/practices/${slug}`,
@@ -74,7 +71,6 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
       lang: p.lang,
       citations: p.works,
       hub: { name: hub, path: '/practices' },
-      reviews: p.reviews.map((r) => ({ name: people.find((x) => x.id === r.who)?.name ?? r.who, date: r.date })),
       published: p.published,
       updated: p.updated,
     }),
@@ -91,8 +87,6 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
         title={<span lang={p.lang}>{p.title}</span>}
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
-        {!p.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
-        {p.stale && <StaleNote lang={lang} />}
       </PageHeader>
 
       <div className="annotated mt-10">
@@ -136,7 +130,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
             </section>
           )}
 
-          <ReviewLedger reviews={p.reviews} published={p.published} updated={p.updated} lang={lang} textLang={p.lang} className="mt-10" />
+          <PageDates published={p.published} updated={p.updated} lang={lang} className="mt-10" />
           <SuggestEdit page={`/practices/${slug}`} lang={lang} />
 
           <nav aria-label={t('related', lang)} className="no-print mt-16 grid gap-8 border-t border-[var(--rule-strong)] pt-7 sm:grid-cols-2">

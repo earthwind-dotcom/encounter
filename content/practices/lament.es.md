@@ -35,7 +35,7 @@ Aquí está completo el Salmo 13, uno de los más cortos:
 > mío. Dale luz a mis ojos, para que no me duerma en la muerte, para que mi enemigo no diga: "Lo
 > vencí", y los que están contra mí no hagan fiesta cuando yo caiga. Pero yo confío en tu amor
 > fiel. Mi corazón se alegra en tu salvación. Le voy a cantar al Señor, porque ha sido bueno
-> conmigo. *(traducción de trabajo; compárala con tu Biblia)*
+> conmigo. *(traducción nuestra; compárala con tu Biblia)*
 
 Cuatro "hasta cuándo" antes de que se diga algo con esperanza. Ese orden es el punto.
 
@@ -43,7 +43,7 @@ Cuatro "hasta cuándo" antes de que se diga algo con esperanza. Ese orden es el 
 
 Cerca de un tercio de los salmos son lamentos de un tipo u otro. *[strong majority: el número exacto depende de cómo clasifiques los salmos mixtos]* A quienes leen la Biblia por primera vez
 a menudo les sorprende cuánto enojo les permite a las personas. Algunas de estas oraciones nunca
-dan la vuelta: el Salmo 88 termina con "ahora solo la oscuridad me hace compañía" *(traducción de trabajo)*.
+dan la vuelta: el Salmo 88 termina con "ahora solo la oscuridad me hace compañía" *(traducción nuestra)*.
 
 A la mayoría nos enseñaron, en algún lugar, que hay que arreglarse antes de hablar con Dios, o
 que tener fe significa sonar bien. El lamento dice lo contrario. Llevas el desastre, tal como

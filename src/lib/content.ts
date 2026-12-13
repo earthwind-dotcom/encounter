@@ -8,7 +8,6 @@ import { annotateStanding } from './annotate';
 import { expandDirectives } from './lesson-blocks';
 import { smartQuotes, smartQuotesHtml } from './typography';
 import { citedWorks, citeLines, type BibEntry } from './bibliography';
-import { parseReviews, type Review } from './reviews';
 import { readContentFile } from './frontmatter';
 import { AboutMeta, CourseDocMeta, LibraryArticleMeta, LibrarySectionsSchema, parseContent, QuestionMeta, SessionMeta } from './schemas';
 
@@ -297,8 +296,6 @@ export interface Session {
   translated: boolean;
   /** True when this is a translation and its English changed after it was stamped (F240). */
   stale: boolean;
-  /** The review ledger (src/lib/reviews.ts); empty until a person has checked the session. */
-  reviews: Review[];
   /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
   published: string;
   updated: string;
@@ -320,7 +317,7 @@ export const readingMinutes = (md: string) => Math.max(1, Math.round(md.replace(
 function readSession(file: string, translated: boolean): Session {
   const { data, content, stale } = readContentFile(file, SessionMeta);
   const [, participant = '', facilitator = ''] = content.split(/<!-- (?:participant|facilitator) -->/);
-  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'stale' | 'minutes' | 'reviews' | 'published' | 'updated'>;
+  const meta = data as Omit<Session, 'participant' | 'facilitator' | 'translated' | 'stale' | 'minutes' | 'published' | 'updated'>;
   return {
     ...meta,
     title: smartQuotes(String(meta.title ?? '')),
@@ -332,7 +329,6 @@ function readSession(file: string, translated: boolean): Session {
     minutes: Number(data.minutes) > 0 ? Number(data.minutes) : readingMinutes(participant) + 15,
     translated,
     stale,
-    reviews: parseReviews(data.reviews),
     published: data.published,
     updated: data.updated,
   };
@@ -394,8 +390,6 @@ export interface Question {
   translated: boolean;
   /** True when this is a translation and its English changed after it was stamped (F240). */
   stale: boolean;
-  /** Who has checked this answer (content/reviewers.json); empty until someone has. Replaces the old `reviewed: true` flag. */
-  reviews: Review[];
   /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
   published: string;
   updated: string;
@@ -419,7 +413,6 @@ function readQuestion(file: string, slug: string, lang: Lang, translated: boolea
     lang,
     translated,
     stale,
-    reviews: parseReviews(data.reviews),
     published: data.published,
     updated: data.updated,
   };

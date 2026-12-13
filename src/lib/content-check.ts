@@ -14,7 +14,6 @@ import {
   LibrarySectionsSchema,
   PracticeMeta,
   QuestionMeta,
-  RegisterSchema,
   SessionMeta,
   unknownKeys,
   WordFamilyMeta,
@@ -29,7 +28,7 @@ import { SOURCE_HASH_RE, sourceHash } from './source-hash.ts';
  *   - twins: an .es/.pt file has an English original and keeps its ids, numbers, notebook fields,
  *     confidence labels, links and steps (its ## sections)
  *   - links: every internal href in frontmatter, Markdown and Library HTML goes to a real page
- *   - sources: every bibliography key exists, every review names a registered reviewer and role
+ *   - sources: every bibliography key exists
  *   - the house rules a translator can trip on: no em dashes, only the five confidence labels
  *   - dates (F201): every file has `published` and `updated` (YYYY-MM-DD), updated never before
  *     published, neither in the future
@@ -195,7 +194,7 @@ export function checkContent(root: string, today = new Date().toISOString().slic
   const twins: Report['twins'] = [];
   const err = (file: string, message: string, line?: number) => errors.push({ file, line, message });
 
-  // ---------- registers: bibliography and reviewers ----------
+  // ---------- register: bibliography ----------
   const bibKeys = new Set<string>();
   const bibFile = 'content/bibliography.json';
   if (existsSync(path.join(root, bibFile))) {
@@ -205,23 +204,6 @@ export function checkContent(root: string, today = new Date().toISOString().slic
       else for (const m of describeIssues(r.error)) err(bibFile, m);
     } catch (e) {
       err(bibFile, `isn't valid JSON: ${(e as Error).message}`);
-    }
-  }
-  const roles = new Set<string>();
-  const people = new Map<string, Set<string>>();
-  const regFile = 'content/reviewers.json';
-  if (existsSync(path.join(root, regFile))) {
-    try {
-      const r = RegisterSchema.safeParse(JSON.parse(readFileSync(path.join(root, regFile), 'utf8')));
-      if (r.success) {
-        for (const x of r.data.roles) roles.add(x.id);
-        for (const p of r.data.people) {
-          people.set(p.id, new Set(p.roles));
-          for (const role of p.roles) if (!roles.has(role)) err(regFile, `${p.id} holds the role "${role}", which isn't one of the roles`);
-        }
-      } else for (const m of describeIssues(r.error)) err(regFile, m);
-    } catch (e) {
-      err(regFile, `isn't valid JSON: ${(e as Error).message}`);
     }
   }
 
@@ -373,7 +355,7 @@ export function checkContent(root: string, today = new Date().toISOString().slic
     for (const m of a.html.matchAll(/href="(\/[^"]*)"/g)) checkHref(a.file, m[1], lineAt(a.raw, fmEnd + (m.index ?? 0)));
   }
 
-  // ---------- sources and reviews ----------
+  // ---------- sources ----------
   for (const d of docs) {
     for (const field of ['reading', 'sources']) {
       const list = d.data[field];
@@ -384,16 +366,6 @@ export function checkContent(root: string, today = new Date().toISOString().slic
           if (bibKeys.size && !bibKeys.has(key)) err(d.file, `${field}: "${key}" isn't an id in content/bibliography.json`, lineOf(d.raw, field));
         }
       }
-    }
-  }
-  const reviewed = [...docs.map((d) => ({ file: d.file, raw: d.raw, data: d.data })), ...lib.docs.map((a) => ({ file: a.file, raw: a.raw, data: a.data }))];
-  for (const d of reviewed) {
-    if (!Array.isArray(d.data.reviews)) continue;
-    for (const r of d.data.reviews as { who?: string; role?: string }[]) {
-      const held = people.get(String(r?.who));
-      if (!held) err(d.file, `reviews: "${r?.who}" isn't in content/reviewers.json`, lineOf(d.raw, 'reviews'));
-      else if (!roles.has(String(r.role))) err(d.file, `reviews: "${r.role}" isn't one of the review roles`, lineOf(d.raw, 'reviews'));
-      else if (!held.has(String(r.role))) err(d.file, `reviews: ${r.who} doesn't hold the role "${r.role}"`, lineOf(d.raw, 'reviews'));
     }
   }
 

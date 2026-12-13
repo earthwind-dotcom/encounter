@@ -49,7 +49,7 @@ function articleData(a: LibraryArticle, section: string, label: string, lang: La
   const textLang: Lang = a.langs.includes(lang) ? lang : 'en';
   const headline = pick(a.title, textLang);
   return ldGraph(
-    articleLd({ path, headline, description: a.text.slice(0, 160), lang: textLang, citations: [], hub: { name: label, path: `/library/${section}` }, reviews: [], published: a.published, updated: a.updated }),
+    articleLd({ path, headline, description: a.text.slice(0, 160), lang: textLang, citations: [], hub: { name: label, path: `/library/${section}` }, published: a.published, updated: a.updated }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: label, path: `/library/${section}` }, { name: headline, path }], lang),
   );
 }

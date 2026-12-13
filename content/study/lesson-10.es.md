@@ -72,7 +72,7 @@ Trabajas desde las piezas más pequeñas hasta el todo.
 
 ## Ejemplo resuelto: Marcos 2:5–12
 
-El corazón de la escena, línea por línea (traducción de trabajo).
+El corazón de la escena, línea por línea (traducción nuestra).
 
 ```
 5a  Jesús, al ver la fe de ellos,         (situación)

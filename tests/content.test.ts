@@ -41,7 +41,7 @@ describe('voice', () => {
   });
   it('no longer calls the site Marginalia on its About pages, except to explain the name', () => {
     const what = readFileSync(path.join(ROOT, 'content/about/what.md'), 'utf8');
-    for (const f of ['method.md', 'status.md', 'coming.md']) {
+    for (const f of ['method.md']) {
       expect(readFileSync(path.join(ROOT, 'content/about', f), 'utf8'), f).not.toMatch(/Marginalia is|Marginalia's/);
     }
     expect(what).toMatch(/started as \*\*Marginalia\*\*/);
@@ -211,8 +211,8 @@ describe('translations of the About pages', () => {
 });
 
 describe('library import', () => {
-  it('carries all 46 Marginalia articles', () => {
-    expect(Object.values(lib).reduce((n, s) => n + s.articles.length, 0)).toBe(46);
+  it('carries the 44 Marginalia articles still served', () => {
+    expect(Object.values(lib).reduce((n, s) => n + s.articles.length, 0)).toBe(44);
   });
   it('rewrote every old hash link to a real route', () => {
     for (const s of Object.values(lib)) {

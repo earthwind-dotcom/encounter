@@ -8,9 +8,9 @@ export const DESK = {
   kicker: { en: 'Admin', es: 'Admin', pt: 'Admin' },
   title: { en: 'Content desk', es: 'Mesa de contenido', pt: 'Mesa de conteúdo' },
   dek: {
-    en: 'Every session, lesson, question, practice and Library article, with its translations, its review and the suggestions people sent. Pick what needs you.',
-    es: 'Cada sesión, lección, pregunta, práctica y artículo de la Biblioteca, con sus traducciones, su revisión y las sugerencias que la gente envió. Elige lo que te necesita.',
-    pt: 'Cada sessão, lição, pergunta, prática e artigo da Biblioteca, com suas traduções, sua revisão e as sugestões que as pessoas enviaram. Escolha o que precisa de você.',
+    en: 'Every session, lesson, question, practice and Library article, with its translations and the suggestions people sent. Pick what needs you.',
+    es: 'Cada sesión, lección, pregunta, práctica y artículo de la Biblioteca, con sus traducciones y las sugerencias que la gente envió. Elige lo que te necesita.',
+    pt: 'Cada sessão, lição, pergunta, prática e artigo da Biblioteca, com suas traduções e as sugestões que as pessoas enviaram. Escolha o que precisa de você.',
   },
   link: { en: 'Content desk →', es: 'Mesa de contenido →', pt: 'Mesa de conteúdo →' },
   needsHeading: { en: 'What needs you', es: 'Lo que te necesita', pt: 'O que precisa de você' },
@@ -18,11 +18,8 @@ export const DESK = {
   kinds: { en: 'Kind of content', es: 'Tipo de contenido', pt: 'Tipo de conteúdo' },
   allKinds: { en: 'All kinds', es: 'Todos los tipos', pt: 'Todos os tipos' },
   item: { en: 'Item', es: 'Elemento', pt: 'Item' },
-  review: { en: 'Review', es: 'Revisión', pt: 'Revisão' },
   words: { en: 'Words', es: 'Palabras', pt: 'Palavras' },
   suggestions: { en: 'Suggestions', es: 'Sugerencias', pt: 'Sugestões' },
-  unreviewed: { en: 'Not reviewed', es: 'Sin revisar', pt: 'Sem revisão' },
-  reviewedBy: { en: 'Reviewed', es: 'Revisado', pt: 'Revisado' },
   showing: { en: 'Showing', es: 'Mostrando', pt: 'Mostrando' },
   of: { en: 'of', es: 'de', pt: 'de' },
   none: {
@@ -57,10 +54,6 @@ export const DESK_NEED: Record<DeskNeed, { label: L10n; hint: L10n }> = {
   stale: {
     label: { en: 'Translation behind', es: 'Traducción atrasada', pt: 'Tradução atrasada' },
     hint: { en: 'The English changed, or it was never stamped', es: 'El inglés cambió, o nunca se marcó', pt: 'O inglês mudou, ou nunca foi marcada' },
-  },
-  unreviewed: {
-    label: { en: 'Not reviewed', es: 'Sin revisar', pt: 'Sem revisão' },
-    hint: { en: 'No person has signed the review ledger', es: 'Ninguna persona ha firmado el registro de revisión', pt: 'Nenhuma pessoa assinou o registro de revisão' },
   },
   suggested: {
     label: { en: 'Has suggestions', es: 'Tiene sugerencias', pt: 'Tem sugestões' },

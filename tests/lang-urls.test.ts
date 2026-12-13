@@ -55,7 +55,10 @@ describe('lhref and friends', () => {
   it('reads the preference from the cookie first, then the browser', () => {
     expect(preferredPrefix('es', 'en-US')).toBe('es');
     expect(preferredPrefix('en', 'es-MX')).toBeNull();
-    expect(preferredPrefix(undefined, 'pt-BR,pt;q=0.9')).toBe('pt');
+    expect(preferredPrefix(undefined, 'es-MX,es;q=0.9')).toBe('es');
+    // Portuguese isn't offered yet: a Portuguese preference reads as English.
+    expect(preferredPrefix(undefined, 'pt-BR,pt;q=0.9')).toBeNull();
+    expect(preferredPrefix('pt', 'pt-BR')).toBeNull();
     expect(preferredPrefix(undefined, 'fr-FR,en;q=0.5')).toBeNull();
     expect(preferredPrefix(undefined, null)).toBeNull();
   });
@@ -77,7 +80,6 @@ describe('hreflang, canonical and og:url', () => {
     expect(m.alternates?.languages).toEqual({
       en: `${SITE}/questions/angry-at-god`,
       'es-MX': `${SITE}/es/questions/angry-at-god`,
-      'pt-BR': `${SITE}/pt/questions/angry-at-god`,
       'x-default': `${SITE}/questions/angry-at-god`,
     });
     expect((m.openGraph as { url?: string }).url).toBe(`${SITE}/es/questions/angry-at-god`);
@@ -97,7 +99,7 @@ describe('hreflang, canonical and og:url', () => {
   });
 
   it('builds alternates from bare paths', () => {
-    expect(languageAlternates('/', ['en', 'es', 'pt'])).toEqual({ en: '/', 'es-MX': '/es', 'pt-BR': '/pt', 'x-default': '/' });
+    expect(languageAlternates('/', ['en', 'es', 'pt'])).toEqual({ en: '/', 'es-MX': '/es', 'x-default': '/' });
   });
 
   it('every content page passes its real editions', () => {
@@ -113,10 +115,11 @@ describe('the sitemap', () => {
     const { default: sitemap } = await import('@/app/sitemap');
     const map = sitemap();
     const urls = map.map((e) => e.url.replace(/^https?:\/\/[^/]+/, ''));
-    for (const u of ['/', '/es', '/pt', '/questions', '/es/questions', '/course/1', '/es/course/1', '/talk']) expect(urls, u).toContain(u);
+    expect(urls.some((u) => u === '/pt' || u.startsWith('/pt/'))).toBe(false);
+    for (const u of ['/', '/es', '/questions', '/es/questions', '/course/1', '/es/course/1', '/talk']) expect(urls, u).toContain(u);
     expect(urls).not.toContain('/es/talk');
     const home = map.find((e) => e.url.endsWith('/es'));
-    expect(Object.keys(home?.alternates?.languages ?? {})).toEqual(['en', 'es-MX', 'pt-BR', 'x-default']);
+    expect(Object.keys(home?.alternates?.languages ?? {})).toEqual(['en', 'es-MX', 'x-default']);
     expect(new Set(urls).size).toBe(urls.length);
     vi.unstubAllEnvs();
   });
@@ -156,13 +159,15 @@ describe('the proxy', () => {
     const res = await run('/es/questions/angry-at-god');
     expect(new URL(rewrittenTo(res)!).pathname).toBe('/es/questions/angry-at-god');
     expect(passedHeader(res, LANG_HEADER)).toBe('es');
-    const home = await run('/pt');
-    expect(new URL(rewrittenTo(home)!).pathname).toBe('/pt');
-    expect(passedHeader(home, LANG_HEADER)).toBe('pt');
+    const home = await run('/es');
+    expect(new URL(rewrittenTo(home)!).pathname).toBe('/es');
+    expect(passedHeader(home, LANG_HEADER)).toBe('es');
     // A bare public page is the English edition; a private page is in the reader's saved language.
     expect(new URL(rewrittenTo(await run('/questions/angry-at-god'))!).pathname).toBe('/en/questions/angry-at-god');
     expect(new URL(rewrittenTo(await run('/'))!).pathname).toBe('/en');
-    expect(new URL(rewrittenTo(await run('/you', { cookie: 'enc_lang=pt' }))!).pathname).toBe('/pt/you');
+    expect(new URL(rewrittenTo(await run('/you', { cookie: 'enc_lang=es' }))!).pathname).toBe('/es/you');
+    // A saved Portuguese choice reads as English until Portuguese is offered.
+    expect(new URL(rewrittenTo(await run('/you', { cookie: 'enc_lang=pt' }))!).pathname).toBe('/en/you');
     expect(new URL(rewrittenTo(await run('/you', { headers: { 'accept-language': 'es-MX,es;q=0.9' } }))!).pathname).toBe('/es/you');
     expect(new URL(rewrittenTo(await run('/you'))!).pathname).toBe('/en/you');
   });
@@ -188,8 +193,17 @@ describe('the proxy', () => {
     // The prefixed page itself never redirects again.
     expect((await run('/es/questions/angry-at-god', { cookie: 'enc_lang=es' })).status).toBe(200);
     // Browser language counts only when no choice was made.
-    expect((await run('/', { headers: { 'accept-language': 'pt-BR' } })).headers.get('location')).toMatch(/\/pt$/);
-    expect((await run('/', { cookie: 'enc_lang=en', headers: { 'accept-language': 'pt-BR' } })).status).toBe(200);
+    expect((await run('/', { headers: { 'accept-language': 'es-MX' } })).headers.get('location')).toMatch(/\/es$/);
+    expect((await run('/', { cookie: 'enc_lang=en', headers: { 'accept-language': 'es-MX' } })).status).toBe(200);
+    expect((await run('/', { headers: { 'accept-language': 'pt-BR' } })).status).toBe(200);
+  });
+
+  it('sends a Portuguese address to the English page while Portuguese is not offered', async () => {
+    for (const [from, to] of [['/pt', '/'], ['/pt/questions/angry-at-god', '/questions/angry-at-god'], ['/pt/course/1', '/course/1']]) {
+      const res = await run(from);
+      expect(res.status, from).toBe(307);
+      expect(new URL(res.headers.get('location')!).pathname, from).toBe(to);
+    }
   });
 
   it('never redirects crawlers, client navigations or private pages', async () => {

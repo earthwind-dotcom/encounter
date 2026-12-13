@@ -15,7 +15,6 @@ const files = DIRS.flatMap((dir) =>
     .filter((f) => f.endsWith('.md'))
     .map((f) => ({ name: `${dir}/${f}`, text: readFileSync(path.join(ROOT, dir, f), 'utf8') })),
 );
-const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
 /** Line breaks inside a paragraph are just spaces once rendered. */
 const flat = (s: string) => s.replace(/\s*\n\s*/g, ' ');
 
@@ -155,20 +154,3 @@ describe('hard question labels', () => {
   }
 });
 
-describe('the honest status page', () => {
-  const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
-  const TENS = ['', '', 'Twenty', 'Thirty'];
-  const word = (n: number) => (n < 20 ? null : TENS[Math.floor(n / 10)] + (n % 10 ? `-${WORDS[n % 10].toLowerCase()}` : ''));
-  it('counts the Hard Questions that exist', () => {
-    const n = getQuestions('en').length;
-    expect(read('content/about/status.md')).toContain(`**Hard Questions.** ${word(n)} answers`);
-    if (n === 25) expect(read('content/about/status.es.md')).toContain('Veinticinco respuestas');
-  });
-  it('logs the November audit and the December fixes', () => {
-    for (const f of ['content/about/status.md', 'content/about/status.es.md']) {
-      const text = read(f);
-      expect(text, f).toMatch(/27 (November|de noviembre de) 2026/);
-      expect(text, f).toMatch(/10 (December|de diciembre de) 2026.*\n[^\n]*23:34/);
-    }
-  });
-});

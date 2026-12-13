@@ -29,14 +29,14 @@ source_hash: 6d5f224aeaf3
 > quinientos hermanos y hermanas a la vez, la mayoría de los cuales todavía vive, aunque
 > algunos ya murieron. Después se apareció a Santiago, luego a todos los apóstoles. Y al
 > último de todos, como a uno nacido a destiempo, se me apareció también a mí.
-> *(traducción de trabajo; compárala con tu Biblia)*
+> *(traducción nuestra; compárala con tu Biblia)*
 
 *Tipo de escrito: no son palabras propias de Pablo. Dice que está transmitiendo algo que recibió. Es una fórmula fija, más antigua que la carta en la que aparece.*
 
 **El segundo texto: Marcos 16:8**
 > Entonces salieron y huyeron del sepulcro, porque el temblor y el asombro se habían
 > apoderado de ellas; y no le dijeron nada a nadie, porque tenían miedo.
-> *(traducción de trabajo)*
+> *(traducción nuestra)*
 
 *Tipo de escrito: el final de Marcos. Las copias más antiguas terminan aquí, en pleno miedo, sin que nadie le diga nada a nadie. El final más largo que trae tu Biblia es un añadido posterior, y tus notas al pie lo dirán.*
 

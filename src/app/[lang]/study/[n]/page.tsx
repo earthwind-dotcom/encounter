@@ -28,10 +28,8 @@ import { breadcrumbLd, ldGraph, learningResourceLd, editionsOf, seo } from '@/li
 import { JsonLd } from '@/components/json-ld';
 import { Byline } from '@/components/byline';
 import { isGatedView } from '@/lib/seo-server';
-import { ReviewLedger } from '@/components/review-ledger';
+import { PageDates } from '@/components/page-dates';
 import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
-import { StaleNote } from '@/components/stale-note';
-import { UntranslatedNote } from '@/components/untranslated-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
@@ -154,14 +152,11 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
             {l.doTime && <span className="inline-flex items-center gap-1.5"><Timer size={14} aria-hidden="true" /> {l.doTime}</span>}
             <span className="inline-flex items-center gap-1.5"><BookOpen size={14} aria-hidden="true" /> {l.step}</span>
             {done.has(key) && <span className="pill pill-ok">{pick(C.completed, lang)}</span>}
-            {!l.translated && <UntranslatedNote lang={lang} variant="chip" />}
           </>
         ),
-        byline: <Byline reviews={l.reviews} updated={l.updated} lang={lang} className="mt-3" />,
+        byline: <Byline updated={l.updated} lang={lang} className="mt-3" />,
         notes: (
           <>
-            {!l.translated && <UntranslatedNote lang={lang} variant="full" />}
-            {l.stale && <StaleNote lang={lang} className="article mt-4" />}
           </>
         ),
       }}
@@ -214,7 +209,7 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
       sheet={
         <>
           <div className="prose lesson-prose" lang={textLang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
-          <ReviewLedger reviews={l.reviews} published={l.published} updated={l.updated} lang={lang} textLang={textLang} className="mt-12" />
+          <PageDates published={l.published} updated={l.updated} lang={lang} className="mt-12" />
           <ReadToEnd item={key} />
           <SuggestEdit page={`/study/${n}`} lang={lang} />
         </>

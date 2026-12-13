@@ -20,14 +20,14 @@ const ORDER: Record<string, string[]> = {
   provenance: ['about', 'gospels', 'adultery', 'paul', 'chronicles', 'genesis', 'ham', 'rapture', 'ruth', 'wisdom', 'cheek'],
   wonder: ['about', 'ages', 'sample'],
   encounter: ['overview', 'shape', 'stage0', 'stage1', 'stage2', 'stage3', 'offer'],
-  colophon: ['what', 'method', 'status', 'coming'],
+  colophon: ['what', 'method'],
 };
 
 describe('the Library, one file per article', () => {
-  it('keeps the six sections and 46 articles, in the old order', () => {
+  it('keeps the six sections and 44 articles, in the old order', () => {
     expect(Object.keys(lib)).toEqual(Object.keys(ORDER));
     for (const [k, slugs] of Object.entries(ORDER)) expect(lib[k].articles.map((a) => a.slug), k).toEqual(slugs);
-    expect(Object.values(lib).reduce((n, s) => n + s.articles.length, 0)).toBe(46);
+    expect(Object.values(lib).reduce((n, s) => n + s.articles.length, 0)).toBe(44);
   });
   it('no longer has the old blob', () => expect(existsSync(path.join(ROOT, 'content/library.json'))).toBe(false));
   it('keeps ids, titles in every language, and a note per Library section', () => {

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { MISSING_HEADER, MISSING_PATH, missingKind } from '@/lib/not-found-route';
 import { LANG_HEADER, isBot, isLocalizable, preferredPrefix, splitLang } from '@/lib/lang-url';
-import { LANG_COOKIE, langFrom } from '@/lib/i18n';
+import { LANG_COOKIE, isOffered, langFrom } from '@/lib/i18n';
 import { CDN_CACHE_CONTROL, PUBLIC_CACHE_CONTROL, SESSION_COOKIE_NAME, internalPath, isPagePath, isStaticPublic, isTwinAddress } from '@/lib/public-cache';
 
 /**
@@ -50,6 +50,12 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
   const { lang, path, prefixed } = splitLang(pathname);
+  // Portuguese isn't offered yet (src/lib/i18n.ts OFFERED_LANGS): its addresses go to the English page.
+  if (prefixed && !isOffered(lang)) {
+    const url = request.nextUrl.clone();
+    url.pathname = path;
+    return NextResponse.redirect(url, 307);
+  }
   if (prefixed && !isLocalizable(path) && isGet) {
     const url = request.nextUrl.clone();
     url.pathname = path;

@@ -123,7 +123,7 @@ describe('the proxy', () => {
     for (const [url, to] of [
       ['/questions/hell', '/en/questions/hell'],
       ['/es/questions/hell', '/es/questions/hell'],
-      ['/pt', '/pt'],
+      ['/es', '/es'],
       ['/', '/en'],
       ['/course/5', '/en/course/5'],
     ]) {

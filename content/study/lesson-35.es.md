@@ -87,7 +87,7 @@ reflexionar) con una sola profecía, de una sentada.
 día del SEÑOR":
 
 > ¡Ay de ustedes que desean el día del SEÑOR! ¿Para qué quieren el día del SEÑOR? Será de tinieblas, y
-> no de luz. (5:18; traducción de trabajo)
+> no de luz. (5:18; traducción nuestra)
 
 Esperaban que ese día fuera la victoria de Dios sobre sus enemigos. Amós le da la vuelta: será oscuridad
 *para ellos*. Sigue una imagen, casi graciosa si no fuera tan sombría: un hombre huye de un león, se topa
@@ -95,13 +95,13 @@ con un oso, llega a casa, apoya la mano en la pared, y lo muerde una serpiente (
 
 Luego Dios habla en primera persona, y las palabras se endurecen:
 
-> Odio, desprecio sus fiestas, y no soporto sus asambleas solemnes. (5:21; traducción de trabajo)
+> Odio, desprecio sus fiestas, y no soporto sus asambleas solemnes. (5:21; traducción nuestra)
 
 Fiestas, asambleas, holocaustos, ofrendas de grano, ofrendas de paz, canciones, arpas: cada parte del
 culto queda rechazada (5:21-23). Luego el giro, sobre una sola palabra, "pero":
 
 > Pero que corra el derecho como un río, y la justicia como un torrente que nunca se seca.
-> (5:24; traducción de trabajo)
+> (5:24; traducción nuestra)
 
 **Las repeticiones.** "El día del SEÑOR" tres veces (5:18, 20). "Tinieblas, y no luz" dos veces. Tres
 rechazos seguidos: "no los aceptaré", "ni miraré", "no escucharé" (5:22-23). El pasaje amontona

@@ -24,7 +24,7 @@ source_hash: 144322c98798
 > Jesús dijo también: "Un hombre tenía dos hijos. El menor le dijo a su padre: 'Padre, dame
 > la parte de los bienes que me toca.' Y el padre les repartió sus bienes." … "Así que se
 > levantó y se fue a su padre. Todavía estaba lejos cuando su padre lo vio y se conmovió; corrió
-> hacia él, lo abrazó y lo besó." *(traducción de trabajo; compárala con tu Biblia)*
+> hacia él, lo abrazó y lo besó." *(traducción nuestra; compárala con tu Biblia)*
 
 *Tipo de escrito: una historia contada en voz alta, a un público mixto, con un blanco. Lucas 15:1–2 te dice quién estaba ahí y de qué se quejaban.*
 

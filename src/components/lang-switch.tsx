@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { setLanguage } from '@/app/actions';
 import { goToLanguage } from '@/components/lang-context';
-import { HTML_LANG, LANGS, PARTIAL_LANGS, t, type Lang } from '@/lib/i18n';
+import { HTML_LANG, OFFERED_LANGS, t, type Lang } from '@/lib/i18n';
 
 function useSetLang() {
   const router = useRouter();
@@ -36,14 +36,13 @@ export function LangSwitch({ lang }: { lang: Lang }) {
   }, [pending, target]);
   return (
     <div ref={group} className="flex items-center rounded-full border border-[var(--rule)] bg-[var(--glass-inner-2)] p-0.5" role="group" aria-label={t('language', lang)} aria-busy={pending || undefined}>
-      {LANGS.map((l) => {
+      {OFFERED_LANGS.map((l) => {
         const on = pending && target ? l === target : l === lang;
         return (
           <button
             key={l}
             type="button"
             lang={l}
-            title={PARTIAL_LANGS.includes(l) ? t('partialNote', lang) : undefined}
             aria-pressed={on}
             // aria-disabled, not disabled: a disabled button would drop keyboard focus to the page.
             aria-disabled={pending || undefined}
@@ -54,7 +53,6 @@ export function LangSwitch({ lang }: { lang: Lang }) {
           >
             {pending && target === l && <Loader2 size={12} aria-hidden="true" className="animate-spin motion-reduce:animate-none" />}
             {l}
-            {PARTIAL_LANGS.includes(l) && <span className="font-medium normal-case tracking-normal">({t('partial', 'pt')})</span>}
           </button>
         );
       })}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LANGS, type Lang } from './i18n';
+import { OFFERED_LANGS, type Lang } from './i18n';
 import { isLocalizable, languageAlternates, lhref } from './lang-url';
 import { siteUrl } from './site';
 
@@ -69,7 +69,7 @@ export interface SeoOptions {
 }
 
 /** The editions of a content page: English, plus every language whose text is translated. */
-export const editionsOf = (isTranslated: (l: Lang) => boolean | undefined): Lang[] => LANGS.filter((l) => l === 'en' || !!isTranslated(l));
+export const editionsOf = (isTranslated: (l: Lang) => boolean | undefined): Lang[] => OFFERED_LANGS.filter((l) => l === 'en' || !!isTranslated(l));
 
 /**
  * The metadata every page shares. Spread it into a generateMetadata result, after title and
@@ -78,7 +78,7 @@ export const editionsOf = (isTranslated: (l: Lang) => boolean | undefined): Lang
  */
 export function seo(path: string, lang: Lang, o: SeoOptions = {}): Metadata {
   const local = isLocalizable(path);
-  const editions = o.editions ?? LANGS;
+  const editions = o.editions ?? OFFERED_LANGS;
   // This page's own address (og:url, what a share carries), and the one search should index: the
   // same, unless the text here is an English fallback, which defers to the English page.
   const url = canonicalUrl(local ? lhref(lang, path) : path);
@@ -92,7 +92,7 @@ export function seo(path: string, lang: Lang, o: SeoOptions = {}): Metadata {
       type: o.type ?? 'website',
       url,
       locale: OG_LOCALE[lang],
-      alternateLocale: LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
+      alternateLocale: OFFERED_LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
       ...(o.title ? { title: o.title } : {}),
       ...(o.description ? { description: o.description } : {}),
       images: [image],
@@ -284,8 +284,6 @@ function citationLd(c: Citation): JsonLd {
   };
 }
 
-export interface ReviewLdInput { name: string; date: string }
-
 export interface ArticleLdInput {
   path: string;
   headline: string;
@@ -294,8 +292,6 @@ export interface ArticleLdInput {
   citations: Citation[];
   /** The hub this page belongs to. */
   hub: { name: string; path: string };
-  /** People in content/reviewers.json who checked the page. Empty until someone has: then nothing is claimed. */
-  reviews: ReviewLdInput[];
   /** The share card, absolute or site path. */
   image?: string;
   /** The text's own dates (YYYY-MM-DD, from its frontmatter). */
@@ -305,8 +301,7 @@ export interface ArticleLdInput {
 
 /**
  * A Hard Question: an Article by its author, citing the works in its reading list. The page is
- * the WebPage that carries it; `reviewedBy` and `lastReviewed` appear only when the review ledger
- * names someone.
+ * the WebPage that carries it.
  */
 export function articleLd(a: ArticleLdInput): JsonLd[] {
   const page: JsonLd = {
@@ -317,12 +312,6 @@ export function articleLd(a: ArticleLdInput): JsonLd[] {
     inLanguage: LD_LANG[a.lang],
     isPartOf: { '@id': WEBSITE_ID() },
     ...datesLd(undefined, a.updated),
-    ...(a.reviews.length
-      ? {
-          reviewedBy: a.reviews.map((r) => ({ '@type': 'Person', name: r.name })),
-          lastReviewed: [...a.reviews].sort((x, y) => y.date.localeCompare(x.date))[0].date,
-        }
-      : {}),
   };
   const article: JsonLd = {
     '@type': 'Article',
