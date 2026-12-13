@@ -268,6 +268,25 @@ In order:
    moderates (Irwin only, or leaders too). Needs reporting, safeguarding for disclosures (the Talk
    rules apply), notifications, and the privacy page updated in the same PR.
 
+#### Outstanding answers (Irwin), before the Wednesday build
+
+- **Group requirement scope.** Which courses need a group or cohort: the six kinds-of-writing courses
+  only, or On Its Own Terms too? How does a solo reader find an open cohort? What happens to readers
+  already partway through a course when the rule lands?
+- **Forums.** Private to each group or cohort, or one forum per course?
+- **Moderation.** Irwin only, or group leaders and facilitators too?
+- **Prophecy sources (PR #110).** Which edition of Osborne, *The Hermeneutical Spiral* was read at
+  LPU (the vault file says ch. 11, pp. 275-90; the scan shows ch. 10, pp. 221-34)? Who wrote the
+  *Dictionary of Biblical Imagery* article "Day, Day of the Lord"? Lessons 35 and 36 wait on Irwin's
+  scholarly read before merging.
+
+#### Future: a private source library (proposed 2026-12-13)
+
+Irwin's own books, scanned to a private folder on his Mac (never in this repo, never served), OCR'd
+with page markers, each mapped to its `content/bibliography.json` key. Used to check claims and page
+numbers, and to draft from; pages still only quote briefly, with author, title and page. See the
+plan in the 2026-12-13 conversation and the source check skill.
+
 ### Phase 4: Guided conversation (AI, carefully)
 
 A "pastor AI" was raised in the vault. The honest version:
