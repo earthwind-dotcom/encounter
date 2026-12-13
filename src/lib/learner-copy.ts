@@ -47,10 +47,12 @@ export const LEARNERS = {
   joinedSite: { en: 'Created an account', es: 'Creó una cuenta', pt: 'Criou uma conta' },
   joinedGroup: { en: 'Joined the group', es: 'Se unió al grupo', pt: 'Entrou no grupo' },
   markedDone: { en: 'Marked done', es: 'Marcó como hecho', pt: 'Marcou como feito' },
-  stagePrivate: {
-    en: 'Where this person is with following Jesus stays private to them. The desk shows totals only, never anyone’s answer.',
-    es: 'Dónde está esta persona en cuanto a seguir a Jesús queda solo para ella. El panel muestra totales, nunca la respuesta de nadie.',
-    pt: 'Onde esta pessoa está em relação a seguir Jesus fica só com ela. O painel mostra totais, nunca a resposta de ninguém.',
+  stageLabel: { en: 'Where they are with following Jesus', es: 'Dónde está en cuanto a seguir a Jesús', pt: 'Onde está em relação a seguir Jesus' },
+  stageNone: { en: 'Not shared', es: 'No lo ha dicho', pt: 'Não compartilhou' },
+  stageNote: {
+    en: 'Their own answer, only if they chose to give one. Admins only: facilitators and groups never see it. Use it to care for them, never to count.',
+    es: 'Su propia respuesta, solo si decidió darla. Solo administradores: facilitadores y grupos nunca la ven. Úsala para cuidar, nunca para contar.',
+    pt: 'A resposta da própria pessoa, só se ela quis dar. Só administradores: facilitadores e grupos nunca veem. Use para cuidar, nunca para contar.',
   },
   questionKind: { en: 'Hard Question', es: 'Pregunta difícil', pt: 'Pergunta difícil' },
   libraryKind: { en: 'Library', es: 'Biblioteca', pt: 'Biblioteca' },

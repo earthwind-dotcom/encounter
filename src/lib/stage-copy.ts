@@ -67,7 +67,7 @@ export const CHECK_IN_HREF = '/talk?topic=follow';
 
 export const STAGE_COPY = {
   legend: { en: 'Where are you with following Jesus?', es: '¿Dónde estás en cuanto a seguir a Jesús?', pt: 'Onde você está em relação a seguir Jesus?' },
-  saved: { en: 'Saved. Private to you: no facilitator or group sees it.', es: 'Guardado. Privado: ningún facilitador ni grupo lo ve.', pt: 'Salvo. Privado: nenhum facilitador ou grupo vê.' },
+  saved: { en: 'Saved. No facilitator or group sees it; only you and the site’s admin.', es: 'Guardado. Ningún facilitador ni grupo lo ve; solo tú y el administrador del sitio.', pt: 'Salvo. Nenhum facilitador ou grupo vê; só você e o administrador do site.' },
   close: { en: 'Close', es: 'Cerrar', pt: 'Fechar' },
   rather: { en: 'I’d rather not say', es: 'Prefiero no decirlo', pt: 'Prefiro não dizer' },
   ratherHint: { en: '(this clears your answer)', es: '(esto borra tu respuesta)', pt: '(isso apaga sua resposta)' },

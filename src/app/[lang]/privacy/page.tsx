@@ -50,7 +50,7 @@ const COPY = {
   g2who: { en: 'Only you, in the app', es: 'Solo tú, en la aplicación', pt: 'Só você, no aplicativo' },
   g2how: { en: 'Until you delete them or your account', es: 'Hasta que las borres o borres tu cuenta', pt: 'Até você apagá-las ou excluir sua conta' },
   g3: { en: 'Where you are with following Jesus', es: 'Dónde estás en cuanto a seguir a Jesús', pt: 'Onde você está em relação a seguir Jesus' },
-  g3who: { en: 'Only you. The admin sees totals, never names', es: 'Solo tú. El administrador ve totales, nunca nombres', pt: 'Só você. O administrador vê totais, nunca nomes' },
+  g3who: { en: 'You and the site’s admin. Never facilitators or groups', es: 'Tú y el administrador del sitio. Nunca facilitadores ni grupos', pt: 'Você e o administrador do site. Nunca facilitadores ou grupos' },
   g3how: { en: 'Until you change it, pick “I’d rather not say”, or delete your account', es: 'Hasta que la cambies, elijas «Prefiero no decirlo» o borres tu cuenta', pt: 'Até você mudar, escolher “Prefiro não dizer” ou excluir sua conta' },
   g4: { en: 'Sessions or lessons you’ve marked done, and whether you came to a group meeting', es: 'Sesiones o lecciones que marcaste como hechas, y si viniste a una reunión de grupo', pt: 'Sessões ou lições que você marcou como feitas, e se você veio a um encontro do grupo' },
   g4who: { en: 'You, the leaders of a group you join, and the site’s admin', es: 'Tú, quienes dirigen un grupo al que te unas, y el administrador del sitio', pt: 'Você, quem conduz um grupo em que você entrar, e o administrador do site' },
@@ -98,9 +98,9 @@ const COPY = {
   },
   a4b: { en: 'Where you are with following Jesus', es: 'Dónde estás en cuanto a seguir a Jesús', pt: 'Onde você está em relação a seguir Jesus' },
   a4: {
-    en: ', only if you choose to say. It’s for you, not a scoreboard. Choosing “I’d rather not say” deletes it. The admin sees only how many people chose “Ready to start” or “Following,” never who.',
-    es: ', solo si decides decirlo. Es para ti, no es un marcador. Elegir «Prefiero no decirlo» la borra. El administrador solo ve cuántas personas eligieron «Listo para empezar» o «Siguiéndolo», nunca quiénes.',
-    pt: ', só se você quiser dizer. É para você, não um placar. Escolher “Prefiro não dizer” apaga a resposta. O administrador só vê quantas pessoas escolheram “Pronto para começar” ou “Seguindo”, nunca quem.',
+    en: ', only if you choose to say. It’s for you, not a scoreboard. Choosing “I’d rather not say” deletes it. The site’s admin can see your answer, to care for you and follow up if you want that; facilitators and groups never see it.',
+    es: ', solo si decides decirlo. Es para ti, no es un marcador. Elegir «Prefiero no decirlo» la borra. El administrador del sitio puede ver tu respuesta, para cuidarte y darte seguimiento si lo quieres; los facilitadores y los grupos nunca la ven.',
+    pt: ', só se você quiser dizer. É para você, não um placar. Escolher “Prefiro não dizer” apaga a resposta. O administrador do site pode ver sua resposta, para cuidar de você e acompanhar se você quiser; facilitadores e grupos nunca veem.',
   },
   a8b: { en: 'Each place you’re signed in.', es: 'Cada lugar donde tienes la sesión abierta.', pt: 'Cada lugar em que você está conectado.' },
   a8: {

@@ -6,6 +6,7 @@ import { requireUser } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { getLang } from '@/lib/lang';
 import { pick } from '@/lib/i18n';
+import { STAGE_OPTIONS } from '@/lib/stage-copy';
 import { lhref } from '@/lib/lang-url';
 import { IconTile, PageHeader } from '@/components/ui';
 import { learnerDetail } from '@/lib/learner-progress';
@@ -16,7 +17,7 @@ import { LEARNERS } from '@/lib/learner-copy';
 /**
  * One learner's completion record: each course lesson by lesson, their groups, the Hard Questions
  * and Library articles they marked read, and a timeline of the same. Admins only (404 for anyone
- * else). Completion data only: no notes, notebook answers, Talk messages or stage, by design.
+ * else). Completion data and their own stage answer: no notes, notebook answers or Talk messages, by design.
  */
 export async function generateMetadata(): Promise<Metadata> {
   return { title: pick(LEARNERS.title, await getLang()), robots: { index: false } };
@@ -40,6 +41,7 @@ export default async function Learner({ params }: { params: Promise<{ id: string
   const { user, lastActive, done, groups } = found;
   const lang = await getLang();
   const c = (k: keyof typeof LEARNERS) => pick(LEARNERS[k], lang);
+  const stageOpt = found.stage ? STAGE_OPTIONS.find((o) => o.id === found.stage!.stage) : undefined;
 
   const date = (d: Date) => new Date(d).toLocaleDateString(LOCALE[lang], { dateStyle: 'medium' });
   const stamp = (d: Date) => new Date(d).toLocaleString(LOCALE[lang], { dateStyle: 'medium', timeStyle: 'short' });
@@ -178,10 +180,17 @@ export default async function Learner({ params }: { params: Promise<{ id: string
         </ol>
       </section>
 
-      <p className="sans mt-6 flex max-w-[60ch] items-start gap-2 text-small text-[var(--ink-soft)]" data-stage-private>
-        <Lock size={15} aria-hidden="true" className="mt-0.5 shrink-0" />
-        <span>{c('stagePrivate')}</span>
-      </p>
+      <section className="paper mt-6 rounded-surface p-5" aria-labelledby="stage-h" data-stage>
+        <h2 id="stage-h" className="kicker">{c('stageLabel')}</h2>
+        <p className="mt-2 text-body font-medium">
+          {stageOpt ? pick(stageOpt.label, lang) : c('stageNone')}
+          {found.stage && <span className="sans ml-2 text-small font-normal text-[var(--ink-soft)]">{date(found.stage.updated_at)}</span>}
+        </p>
+        <p className="sans mt-2 flex max-w-[60ch] items-start gap-2 text-small text-[var(--ink-soft)]">
+          <Lock size={15} aria-hidden="true" className="mt-0.5 shrink-0" />
+          <span>{c('stageNote')}</span>
+        </p>
+      </section>
     </div>
   );
 }

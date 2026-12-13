@@ -4,11 +4,12 @@ import { cleanPeopleQuery, PEOPLE_PAGE } from './repo';
 
 /**
  * The admin's view of each learner's progress (/facilitate/learners). Completion data only: which
- * lessons, sessions, Hard Questions and Library articles a person marked done, and when.
+ * lessons, sessions, Hard Questions and Library articles a person marked done, and when, plus
+ * (on one learner's page) their own answer to "Where are you with following Jesus?" if they gave
+ * one (Irwin, 2026-12-13; the privacy page says so).
  *
  * What these reads never touch, by design (tests/learner-progress.test.ts checks the SQL): notes,
- * notebook studies or entries, Talk messages, a person's answer about following Jesus
- * (journey_stage, aggregate only: src/lib/repo.ts stageCounts), what they last opened
+ * notebook studies or entries, Talk messages, what they last opened
  * (last_visited is read for its time only), practice days, and the new-follower and leader steps.
  */
 
@@ -88,6 +89,8 @@ export interface LearnerDetail {
   /** Completed items an admin may see (VISIBLE_PREFIXES), newest first. */
   done: { item_key: string; completed_at: Date }[];
   groups: LearnerGroup[];
+  /** Their answer to the optional stage question, if they gave one. Admins only. */
+  stage: { stage: string; updated_at: Date } | null;
 }
 
 /** One learner's completion record, or null when there is no such account. */
@@ -95,7 +98,7 @@ export async function learnerDetail(db: Db, userId: number): Promise<LearnerDeta
   const [user] = await db.query<LearnerDetail['user']>('SELECT id, name, email, role, created_at FROM users WHERE id = $1', [userId]);
   if (!user) return null;
   const like = VISIBLE_PREFIXES.map((_, i) => `starts_with(item_key, $${i + 2})`).join(' OR ');
-  const [done, groups, [active]] = await Promise.all([
+  const [done, groups, [active], [stage]] = await Promise.all([
     db.query<{ item_key: string; completed_at: Date }>(`SELECT item_key, completed_at FROM progress WHERE user_id = $1 AND (${like}) ORDER BY completed_at DESC, item_key`, [
       userId,
       ...VISIBLE_PREFIXES,
@@ -113,6 +116,7 @@ export async function learnerDetail(db: Db, userId: number): Promise<LearnerDeta
       `SELECT GREATEST((SELECT max(updated_at) FROM last_visited WHERE user_id = $1), (SELECT max(completed_at) FROM progress WHERE user_id = $1)) AS last_active`,
       [userId],
     ),
+    db.query<{ stage: string; updated_at: Date }>('SELECT stage, updated_at FROM journey_stage WHERE user_id = $1', [userId]),
   ]);
-  return { user, lastActive: active?.last_active ?? null, done, groups };
+  return { user, lastActive: active?.last_active ?? null, done, groups, stage: stage ?? null };
 }

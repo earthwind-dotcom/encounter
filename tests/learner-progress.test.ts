@@ -155,9 +155,9 @@ describe('lessonKeysFor and learnerDetail', () => {
 });
 
 describe('privacy: nothing anyone wrote is read', () => {
-  const PRIVATE_TABLES = /\b(notes|notebook_studies|notebook_entries|conversation_requests|journey_stage|practice_log|edit_suggestions|cohort_attendance)\b/;
+  const PRIVATE_TABLES = /\b(notes|notebook_studies|notebook_entries|conversation_requests|practice_log|edit_suggestions|cohort_attendance)\b/;
 
-  it('no query touches notes, the notebook, Talk, stage or practice days, and no secret comes back', async () => {
+  it('no query touches notes, the notebook, Talk or practice days, and no secret comes back', async () => {
     const a = await person();
     const secret = `private-${Date.now()}`;
     await db.query('INSERT INTO notes (user_id, item_key, body) VALUES ($1, $2, $3)', [a.id, 'course:2', secret]);
@@ -178,7 +178,9 @@ describe('privacy: nothing anyone wrote is read', () => {
       if (/last_visited/.test(sql)) expect(sql).toMatch(/max\((v\.)?updated_at\)\s+FROM last_visited/);
     }
     expect(out).not.toContain(secret);
-    expect(out).not.toContain('following');
+    // Their own stage answer is shown to admins on their page only (privacy page, 2026-12-13), never on the list.
+    expect((await learnerDetail(db, a.id))!.stage?.stage).toBe('following');
+    expect(JSON.stringify(await listLearners(db, {}))).not.toContain('following');
   });
 
   it('the pages read nothing private either', () => {
@@ -189,8 +191,8 @@ describe('privacy: nothing anyone wrote is read', () => {
       'src/app/[lang]/facilitate/learners/[id]/page.tsx',
     ].map((f) => readFileSync(path.resolve(__dirname, '..', f), 'utf8').replace(/\/\*\*[\s\S]*?\*\//g, ''));
     for (const src of files) {
-      expect(src).not.toMatch(/recentNotes|recentAnswers|notesWithPrefix|stageOf|practiceDayCount|@\/lib\/notebook|@\/lib\/journey/);
-      expect(src).not.toMatch(/FROM (notes|notebook_\w+|conversation_requests|journey_stage|practice_log)\b/);
+      expect(src).not.toMatch(/recentNotes|recentAnswers|notesWithPrefix|practiceDayCount|@\/lib\/notebook|@\/lib\/journey/);
+      expect(src).not.toMatch(/FROM (notes|notebook_\w+|conversation_requests|practice_log)\b/);
     }
   });
 });
