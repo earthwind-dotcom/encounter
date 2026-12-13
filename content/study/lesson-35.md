@@ -176,7 +176,7 @@ For readers who want the tools scholars use. Each one is something you can check
   (accusation, then "therefore," then sentence), the *woe oracle* (a funeral cry over the living), the
   *covenant lawsuit* (God takes his people to court, sometimes calling heaven and earth as witnesses, as
   in Micah 6:1-8), and the *salvation oracle* ("Don't be afraid"). *[strong majority: the forms are
-  widely recognized; how fixed the "covenant lawsuit" form was is debated]*
+  widely recognized; scholars disagree on how fixed the "covenant lawsuit" form was]*
 - **Conditional prophecy.** Because a warning was meant to be answered, a prophecy that "didn't
   happen" may have done exactly what it was for (Jeremiah 18:7-10; Jonah 3). Ask whether your passage
   is a sentence already passed, or a warning still open.
