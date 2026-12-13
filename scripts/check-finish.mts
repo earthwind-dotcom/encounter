@@ -4,7 +4,7 @@
  * under reduced motion the done state shows with no scale; Session 1's first impression is read
  * back on Session 13; the three doors open #yes, #not-yet and #no on the offer page in the reader's
  * language (/course/pathway/offer in English, /es/... and /pt/... since the language URLs of #96);
- * the last study lesson lands on /study/complete. English, Spanish and Portuguese.
+ * the last On Its Own Terms lesson lands on /study/complete. English, Spanish and Portuguese.
  *
  *   PGLITE_DIR=<tmp dir> npx next dev -p 3571 &   then   BASE=http://localhost:3571 npm run check:finish
  *
@@ -137,13 +137,15 @@ for (const lang of LANGS) {
     // The last stop on the path, in course order (a lesson's number is its id, not its place: 20 sits before 16).
     return [...html.matchAll(/data-stop="(\d+)"/g)].map((m) => Number(m[1])).at(-1);
   }, BASE);
-  expect(last === 34, `study: the last stop in course order should be 34 (Letter, reflect), got ${last}`);
-  // Lesson 19 used to be the last lesson. Now it's Letter's first step: it must lead on, not finish.
+  // /study is On Its Own Terms (lessons 1 to 14); the kinds of writing are courses of their own.
+  expect(last === 14, `study: the last stop of On Its Own Terms should be 14 (Reflect), got ${last}`);
+  // A new learner meets a kinds lesson locked until On Its Own Terms is done, pointed back to lesson 1.
   await page.goto(`${BASE}/study/19`);
   await page.waitForLoadState('networkidle');
-  const next19 = await page.locator('.lesson-bar a[aria-label^="Next"]').first().getAttribute('href').catch(() => null);
-  expect(next19 === '/study/32', `study: /study/19 should lead on to /study/32, got ${next19}`);
-  expect((await page.locator('a[href="/study/complete"]').count()) === 0, 'study: /study/19 still offers /study/complete');
+  const lock = page.locator('[aria-label$="opens after On Its Own Terms"]');
+  expect((await lock.count()) === 1, 'study: /study/19 should show the course lock to a new learner');
+  expect((await lock.locator('a[href="/study/1"]').count()) === 1, 'study: the lock on /study/19 should point to lesson 1');
+  expect((await page.locator('#notebook').count()) === 0, 'study: a locked lesson still shows its notebook');
   await page.goto(`${BASE}/study/${last}`);
   await page.waitForLoadState('networkidle');
   await completeAndLand(page, '/study/complete', 'en', false);
@@ -155,4 +157,4 @@ if (failures.length) {
   console.error(`Finish check failed:\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`Finish OK in ${LANGS.join(', ')}: bar walks the steps then Finish; S13 lands on /course/complete after the done state (no scale under reduced motion); first impression read back; doors open #yes/#not-yet/#no; last study lesson (34) lands on /study/complete, and 19 leads on to 32.`);
+console.log(`Finish OK in ${LANGS.join(', ')}: bar walks the steps then Finish; S13 lands on /course/complete after the done state (no scale under reduced motion); first impression read back; doors open #yes/#not-yet/#no; last On Its Own Terms lesson (14) lands on /study/complete, and 19 is locked for a new learner.`);
