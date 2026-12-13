@@ -6,14 +6,14 @@ const COPY = {
   kicker: { en: 'One private question, if you want it', es: 'Una pregunta privada, si quieres', pt: 'Uma pergunta privada, se quiser' },
   q: { en: 'Where are you with following Jesus?', es: '¿Dónde estás en cuanto a seguir a Jesús?', pt: 'Onde você está em relação a seguir Jesus?' },
   bodyHome: {
-    en: 'You’ve finished Session 1. Some people find it helps to name where they are. Only you can see it, there’s no wrong answer, and you can skip it or change it any time.',
-    es: 'Terminaste la sesión 1. A algunas personas les ayuda ponerle nombre a dónde están. Solo tú puedes verlo, no hay respuesta equivocada, y puedes saltarlo o cambiarlo cuando quieras.',
-    pt: 'Você terminou a sessão 1. Algumas pessoas acham útil dar nome a onde estão. Só você pode ver, não há resposta errada, e você pode pular ou mudar quando quiser.',
+    en: 'You’ve finished Session 1. Some people find it helps to name where they are. It’s private to you (no facilitator or group sees it), there’s no wrong answer, and you can skip it or change it any time.',
+    es: 'Terminaste la sesión 1. A algunas personas les ayuda ponerle nombre a dónde están. Es privado (ningún facilitador ni grupo lo ve), no hay respuesta equivocada, y puedes saltarlo o cambiarlo cuando quieras.',
+    pt: 'Você terminou a sessão 1. Algumas pessoas acham útil dar nome a onde estão. É privado (nenhum facilitador ou grupo vê), não há resposta errada, e você pode pular ou mudar quando quiser.',
   },
   bodySession: {
-    en: 'Some people find it helps to name where they are after this first session. Only you can see it, there’s no wrong answer, and you can skip it or change it any time.',
-    es: 'A algunas personas les ayuda ponerle nombre a dónde están después de esta primera sesión. Solo tú puedes verlo, no hay respuesta equivocada, y puedes saltarlo o cambiarlo cuando quieras.',
-    pt: 'Algumas pessoas acham útil dar nome a onde estão depois desta primeira sessão. Só você pode ver, não há resposta errada, e você pode pular ou mudar quando quiser.',
+    en: 'Some people find it helps to name where they are after this first session. It’s private to you (no facilitator or group sees it), there’s no wrong answer, and you can skip it or change it any time.',
+    es: 'A algunas personas les ayuda ponerle nombre a dónde están después de esta primera sesión. Es privado (ningún facilitador ni grupo lo ve), no hay respuesta equivocada, y puedes saltarlo o cambiarlo cuando quieras.',
+    pt: 'Algumas pessoas acham útil dar nome a onde estão depois desta primeira sessão. É privado (nenhum facilitador ou grupo vê), não há resposta errada, e você pode pular ou mudar quando quiser.',
   },
   open: { en: 'Answer privately', es: 'Responder en privado', pt: 'Responder em privado' },
 } as const;

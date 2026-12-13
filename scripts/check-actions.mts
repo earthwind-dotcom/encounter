@@ -179,7 +179,7 @@ try {
   const contact = member.locator('input[name=contact]');
   if (!(await contact.inputValue())) await contact.fill('ada@example.test');
   await member.check('main input[name=consent]');
-  await settles('Talk form (/talk)', member.locator('main form button[type=submit], main form button.btn').last(), member.getByText('A real person will read this'));
+  await settles('Talk form (/talk)', member.locator('main form button[type=submit], main form button.btn').last(), member.getByText('Irwin will read this himself'));
 } finally {
   await browser.close();
 }

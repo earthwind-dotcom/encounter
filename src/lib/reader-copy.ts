@@ -32,7 +32,7 @@ export const READER = {
     es: 'Notas sobre la lección. Tu trabajo con tu pasaje va en el cuaderno, al final.',
     pt: 'Notas sobre a lição. Seu trabalho com sua passagem vai no caderno, no fim.',
   },
-  notesPrivate: { en: 'Private. Only you can see it.', es: 'Privado. Solo tú puedes verlo.', pt: 'Privado. Só você pode ver.' },
+  notesPrivate: { en: 'Private to you: stored on our server, never shared.', es: 'Privado: se guarda en nuestro servidor y nunca se comparte.', pt: 'Privado: fica no nosso servidor e nunca é compartilhado.' },
   openNotes: { en: 'Open beside the text', es: 'Abrir junto al texto', pt: 'Abrir ao lado do texto' },
   hideNotes: { en: 'Fold the notes away', es: 'Plegar las notas', pt: 'Recolher as notas' },
   close: { en: 'Close', es: 'Cerrar', pt: 'Fechar' },

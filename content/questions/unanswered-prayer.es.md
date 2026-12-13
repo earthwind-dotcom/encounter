@@ -28,8 +28,8 @@ related:
   - { href: "/questions/angry-at-god", label: "¿Puedo estar enojado con Dios?" }
 sessions: [12]
 published: 2026-11-30
-updated: 2026-11-30
-source_hash: bcca39b8df08
+updated: 2026-12-12
+source_hash: 3758a5f8f633
 ---
 
 Quizá oraste para que alguien sanara, y no sanó. Quizá llevas años orando para que una cosa
@@ -82,6 +82,11 @@ Quienes llevan mucho tiempo orando suelen describir tres cosas.
 
 Ninguna de estas es una fórmula, y ninguna pretende ocultar una decepción real. Son lo que la
 gente cuenta desde dentro de la relación.
+
+Si lo que has estado pidiendo en oración tiene que ver con depresión, ansiedad, una adicción o algo
+que te hicieron, la oración y una buena terapia o un medicamento no son rivales; muchos cristianos
+usan las dos cosas. Ir con un psicólogo, un terapeuta o un médico no es una falla de fe. Puede ser
+parte de la respuesta.
 
 ## Dónde te deja esto
 

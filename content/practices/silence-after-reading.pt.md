@@ -14,8 +14,8 @@ related:
   - { href: "/practices/breath-prayer", label: "Prática: Uma frase, dita numa respiração" }
   - { href: "/study/1", label: "Ler bem a Bíblia: Por que ler devagar?" }
 published: 2026-11-30
-updated: 2026-11-30
-source_hash: e4015776db90
+updated: 2026-12-12
+source_hash: 424ae510a52d
 ---
 
 ## What it is
@@ -36,6 +36,14 @@ diz o Salmo 46.
 Também há um motivo mais simples. A primeira coisa que você pensa depois de ler algo geralmente é
 o que você já pensava antes de ler. A segunda ou a terceira, alguns minutos depois, com mais
 frequência é algo novo.
+
+## Your way through this
+
+O silêncio não é fácil para todo mundo, e para algumas pessoas ele traz à tona coisas que doem.
+Fique de olhos abertos, se quiser. Olhe para alguma coisa no lugar onde você está. Mexa-se,
+alongue-se, ou levante e saia um pouco; ninguém precisa saber por quê. Se vierem lembranças que
+parecem grandes demais, pare. Isso é sabedoria, não fracasso. Um minuto está bom. Pular esta
+também.
 
 ## How to do it
 

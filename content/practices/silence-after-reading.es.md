@@ -14,8 +14,8 @@ related:
   - { href: "/practices/breath-prayer", label: "Práctica: Una frase, dicha en una respiración" }
   - { href: "/study/1", label: "Leer bien la Biblia: ¿Para qué leer despacio?" }
 published: 2026-11-30
-updated: 2026-11-30
-source_hash: e4015776db90
+updated: 2026-12-12
+source_hash: 424ae510a52d
 ---
 
 ## What it is
@@ -37,6 +37,13 @@ soy Dios", dice el Salmo 46.
 También hay una razón más sencilla. Lo primero que piensas después de leer algo suele ser lo que
 ya pensabas antes de leerlo. Lo segundo o lo tercero, unos minutos después, con más frecuencia es
 algo nuevo.
+
+## Your way through this
+
+El silencio no es fácil para todos, y a algunas personas les remueve cosas que duelen. Deja los
+ojos abiertos si quieres. Mira algo del cuarto. Muévete, estírate, o levántate y aléjate un
+momento; nadie tiene que saber por qué. Si llegan recuerdos que se sienten demasiado grandes,
+detente. Eso es sabiduría, no fracaso. Un minuto está bien. Saltártela también.
 
 ## How to do it
 

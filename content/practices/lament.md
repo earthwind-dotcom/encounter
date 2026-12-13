@@ -17,7 +17,7 @@ related:
   - { href: "/questions/doubt", label: "Can you follow Jesus and still have doubts?" }
   - { href: "/library/reflections/psalm88", label: "Reflection: The Psalm That Ends in the Dark" }
 published: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-12
 ---
 
 ## What it is
@@ -72,6 +72,11 @@ lament.
 You might feel worse for a while. Naming a thing out loud can make it bigger before it gets
 smaller. If what you write is about wanting to die, or about someone hurting you, please don't
 carry it alone: [talk to a real person](/talk) today, or call or text 988 if you're in the US.
+
+If the heaviness stays for weeks, or keeps you from sleeping, eating or working, it's worth
+seeing a counsellor or therapist, or a doctor. Prayer and good therapy or medication aren't
+rivals; many Christians use both. If church is part of what hurt you, it's fine to ask a
+counsellor whether they have experience with religious hurt before you start.
 
 You might feel silly writing to someone who may not exist. Most people do, the first time. Keep
 the page anyway.

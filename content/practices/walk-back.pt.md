@@ -16,8 +16,8 @@ related:
   - { href: "/practices/sabbath-hour", label: "Prática: Uma hora em que você não produz nada" }
   - { href: "/course/12", label: "Sessão 12: Oração, silêncio e a Bíblia" }
 published: 2026-11-30
-updated: 2026-11-30
-source_hash: 0a6d96ffe566
+updated: 2026-12-12
+source_hash: 05dfb5c1739c
 ---
 
 ## What it is
@@ -39,6 +39,14 @@ deixou passar, e os padrões no que dá errado.
 A Bíblia tem uma oração para isso: "Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece
 as minhas inquietações. Vê se em minha conduta algo te ofende e dirige-me pelo caminho eterno"
 (Salmo 139:23-24). Pedir para ser visto, não só para ver.
+
+## Your way through this
+
+Repassar um dia pode trazer de volta um momento difícil, às vezes um antigo. Deixe uma luz
+acesa, se quiser. Sente-se, mexa-se, alongue-se. Você não precisa repassar cada hora: pule
+qualquer parte do dia para a qual não quer voltar. Se vierem lembranças que parecem grandes
+demais, pare. Isso é sabedoria, não fracasso. Ficar em um só momento bom já é uma prática
+completa.
 
 ## How to do it
 

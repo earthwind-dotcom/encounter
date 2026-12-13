@@ -69,7 +69,7 @@ export default async function SignUp({ searchParams }: { searchParams: Promise<{
       points={[
         withCounts(pick({ en: 'Both courses: {sessions} sessions and {lessons} lessons, with your place saved', es: 'Los dos cursos: {sessions} sesiones y {lessons} lecciones, con tu lugar guardado', pt: 'Os dois cursos: {sessions} sessões e {lessons} lições, com seu lugar salvo' }, lang), lang),
         pick({ en: 'The full research library, sources shown', es: 'La biblioteca de investigación completa, con sus fuentes', pt: 'A biblioteca de pesquisa completa, com as fontes' }, lang),
-        pick({ en: 'Private notes nobody else can read', es: 'Notas privadas que nadie más puede leer', pt: 'Notas privadas que ninguém mais pode ler' }, lang),
+        pick({ en: 'Private notes, never shared with a group or anyone else', es: 'Notas privadas, que nunca se comparten con un grupo ni con nadie', pt: 'Notas privadas, nunca compartilhadas com um grupo nem com ninguém' }, lang),
         pick({ en: 'Join a group with a code from your facilitator', es: 'Únete a un grupo con el código de tu facilitador', pt: 'Entre em um grupo com o código do seu facilitador' }, lang),
         pick({ en: 'No mailing list. Delete everything any time.', es: 'Sin listas de correo. Borra todo cuando quieras.', pt: 'Sem lista de e-mails. Apague tudo quando quiser.' }, lang),
       ]}

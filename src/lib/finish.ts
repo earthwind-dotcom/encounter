@@ -28,7 +28,7 @@ export const LESSON_WORD: Plural = { en: { one: 'lesson', other: 'lessons' }, es
 
 /** Words shared by both finish pages. */
 export const FINISH = {
-  privacy: { en: 'Private to you. Saved as you type; nobody else can read it.', es: 'Privado. Se guarda mientras escribes; nadie más puede leerlo.', pt: 'Privado. Salva enquanto você escreve; ninguém mais pode ler.' },
+  privacy: { en: 'Private to you. Saved as you type, stored on our server, never shared.', es: 'Privado. Se guarda mientras escribes, en nuestro servidor, y nunca se comparte.', pt: 'Privado. Salva enquanto você escreve, no nosso servidor, e nunca é compartilhado.' },
   changedLabel: { en: 'Has anything changed?', es: '¿Ha cambiado algo?', pt: 'Algo mudou?' },
   doorsKicker: { en: 'Three honest answers', es: 'Tres respuestas honestas', pt: 'Três respostas honestas' },
   doorsTitle: { en: 'Where does this leave you?', es: '¿Dónde te deja esto?', pt: 'Onde isso deixa você?' },
@@ -147,7 +147,7 @@ export const IMPRESSION = {
     es: 'En la sesión 1 se te pidió escribir una primera impresión de Marcos 1. No hay nada guardado de entonces, y está bien. Si quieres, vuelve a leer Marcos 1 esta noche y fíjate en lo que ves ahora.',
     pt: 'Na sessão 1 você foi convidado a escrever uma primeira impressão de Marcos 1. Não há nada salvo daquela vez, e tudo bem. Se quiser, leia Marcos 1 de novo hoje à noite e repare no que você vê agora.',
   },
-  thenPrivate: { en: 'Only you can see this.', es: 'Solo tú puedes ver esto.', pt: 'Só você pode ver isto.' },
+  thenPrivate: { en: 'Private to you: no facilitator or group sees this.', es: 'Privado: ningún facilitador ni grupo ve esto.', pt: 'Privado: nenhum facilitador ou grupo vê isto.' },
   openSession1: { en: 'Open Session 1', es: 'Abrir la sesión 1', pt: 'Abrir a sessão 1' },
 } satisfies Record<string, T>;
 

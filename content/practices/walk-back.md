@@ -16,7 +16,7 @@ related:
   - { href: "/practices/sabbath-hour", label: "Practice: An hour when you produce nothing" }
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }
 published: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-12
 ---
 
 ## What it is
@@ -38,6 +38,13 @@ what goes wrong.
 The Bible has a prayer for this: "Search me, God, and know my heart. Try me, and know my
 thoughts. See if there is any wicked way in me, and lead me in the everlasting way" (Psalm
 139:23-24). Asking to be seen, not only to see.
+
+## Your way through this
+
+Replaying a day can bring back a hard moment, sometimes an old one. Keep a light on if you like.
+Sit up, move, stretch. You don't have to replay every hour: skip any part of the day you don't
+want to go back into. If memories come up that feel too big, stop. That's wisdom, not failure.
+Stopping on one good moment is a whole practice on its own.
 
 ## How to do it
 
