@@ -33,8 +33,8 @@ related:
   - { href: "/course/3", label: "Sesión 3: ¿Quién fue Jesús, como hecho histórico?" }
 sessions: [3, 9]
 published: 2026-09-28
-updated: 2026-12-10
-source_hash: d0f7ce86f5bd
+updated: 2026-12-12
+source_hash: a6b33091dcfe
 ---
 
 Seguro lo has oído de las dos formas. Un amigo dice que Jesús afirmó claramente ser Dios, así que
@@ -88,7 +88,7 @@ que Isaías usaba solo para Dios. *[strong majority: Richard Bauckham lo lee com
 
 Larry Hurtado dedicó su carrera a mostrar qué tan temprana y qué tan judía fue esta devoción. La
 iglesia no fue ascendiendo a Jesús a la divinidad a lo largo de siglos. Algo hizo que sus primeros
-seguidores lo adoraran casi de inmediato. *[strong majority]*
+seguidores lo adoraran casi de inmediato. *[strong majority: Hurtado y Bauckham; James Dunn piensa que "adorar" dice demasiado, porque la oración temprana iba a Dios por medio de Jesús]*
 
 ## El debate honesto
 

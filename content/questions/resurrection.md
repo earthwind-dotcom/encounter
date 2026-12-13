@@ -34,7 +34,7 @@ related:
   - { href: "/questions/did-jesus-exist", label: "Did Jesus even exist?" }
 sessions: [9]
 published: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-12
 ---
 
 This is the one that matters most. Paul, one of the earliest Christian writers, put it

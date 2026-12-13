@@ -29,8 +29,8 @@ related:
   - { href: "/course/2", label: "Sesión 2: ¿En qué sentido es esto palabra de Dios?" }
 sessions: [2]
 published: 2026-09-28
-updated: 2026-12-10
-source_hash: 94cb392286b0
+updated: 2026-12-12
+source_hash: b3e48b8272b4
 ---
 
 Alguien te manda una lista: "101 contradicciones de la Biblia". Algunas cosas son tonterías.

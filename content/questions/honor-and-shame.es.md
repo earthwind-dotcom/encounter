@@ -31,8 +31,8 @@ related:
   - { href: "/questions/us-and-them", label: "¿Dios divide a la gente entre nosotros y ellos?" }
 sessions: [4, 7]
 published: 2026-11-30
-updated: 2026-11-30
-source_hash: 8563fad70ca2
+updated: 2026-12-12
+source_hash: 4edbcf64932f
 ---
 
 Mucha gente criada en Occidente oye la historia cristiana sobre todo como una historia de culpa:

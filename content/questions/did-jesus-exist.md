@@ -28,7 +28,7 @@ related:
   - { href: "/questions/gospels-written-later", label: "Weren't the Gospels written decades later?" }
 sessions: [3]
 published: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-12
 ---
 
 You've probably heard someone say it with total confidence: there's no real evidence Jesus

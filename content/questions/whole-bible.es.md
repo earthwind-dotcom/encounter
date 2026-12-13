@@ -29,8 +29,8 @@ related:
   - { href: "/library/reflections/frame", label: "Reflexión: Dios te habla dentro de tu marco" }
 sessions: [2]
 published: 2026-09-28
-updated: 2026-12-10
-source_hash: 11777b073b02
+updated: 2026-12-12
+source_hash: 637e962eb2f8
 ---
 
 Quizá te atrae Jesús pero te atoras con la Biblia. La serpiente que habla. El diluvio. Las

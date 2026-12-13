@@ -29,7 +29,7 @@ related:
   - { href: "/library/reflections/frame", label: "Reflection: God Speaks Into Your Frame" }
 sessions: [2]
 published: 2026-09-28
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 Maybe you're drawn to Jesus but stuck on the Bible. The talking snake. The flood. The

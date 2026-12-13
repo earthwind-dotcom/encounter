@@ -29,8 +29,8 @@ related:
   - { href: "/course/3", label: "Sesión 3: ¿Quién fue Jesús, como hecho histórico?" }
 sessions: [3]
 published: 2026-11-30
-updated: 2026-12-10
-source_hash: 39c269023af9
+updated: 2026-12-12
+source_hash: 64b0806af22c
 ---
 
 La objeción suele ir así: Jesús fue un maestro judío. Después, cristianos que vivían en un mundo

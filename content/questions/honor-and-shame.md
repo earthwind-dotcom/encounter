@@ -31,7 +31,7 @@ related:
   - { href: "/questions/us-and-them", label: "Does God sort people into us and them?" }
 sessions: [4, 7]
 published: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-12
 ---
 
 Many people raised in the West hear the Christian story mainly as a story about guilt: you broke

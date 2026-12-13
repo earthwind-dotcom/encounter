@@ -33,7 +33,7 @@ related:
   - { href: "/course/3", label: "Session 3: Who was Jesus, as a matter of history?" }
 sessions: [3, 9]
 published: 2026-09-28
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 You've probably heard it both ways. One friend says Jesus plainly claimed to be God, so he was
@@ -88,7 +88,7 @@ alone. *[strong majority: Richard Bauckham reads this as placing Jesus within th
 
 Larry Hurtado spent a career showing how early and how Jewish this devotion was. The church
 didn't slowly promote Jesus to divinity over centuries. Something made his first followers
-worship him almost at once. *[strong majority]*
+worship him almost at once. *[strong majority: Hurtado and Bauckham; James Dunn thinks "worship" says too much, since early prayer went to God through Jesus]*
 
 ## The honest debate
 

@@ -31,8 +31,8 @@ related:
   - { href: "/course/1", label: "Sesión 1: ¿De dónde salieron estos documentos?" }
 sessions: [1]
 published: 2026-09-28
-updated: 2026-12-10
-source_hash: 3786e56ba25d
+updated: 2026-12-12
+source_hash: 4d7106ef0a2a
 ---
 
 La idea va así: la Biblia se ha copiado a mano, traducido, vuelto a traducir y editado por la
@@ -53,8 +53,8 @@ imagen del teléfono descompuesto no describe cómo funciona. *[rejected]*
 Para la mayoría de los libros antiguos, los historiadores tienen un puñado de copias, a menudo
 hechas muchos siglos después del original. Del Nuevo Testamento se conservan más de cinco mil
 manuscritos griegos, completos o en fragmentos, además de traducciones tempranas al latín, siríaco
-y copto, y miles de citas en escritores cristianos antiguos. *[consensus]* Algunos fragmentos son de un
-siglo o poco más después de los originales. *[strong majority]*
+y copto, y miles de citas en escritores cristianos antiguos. *[consensus]* Algunos fragmentos son probablemente de un
+siglo o poco más después de los originales, aunque fechar una letra antigua es impreciso y las fechas más tempranas se discuten. *[strong majority]*
 
 Esa abundancia corta en dos direcciones, y vale la pena ser honestos al respecto.
 

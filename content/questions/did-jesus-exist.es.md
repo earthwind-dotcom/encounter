@@ -28,8 +28,8 @@ related:
   - { href: "/questions/gospels-written-later", label: "¿No se escribieron los Evangelios décadas después?" }
 sessions: [3]
 published: 2026-09-28
-updated: 2026-09-28
-source_hash: 8a5dabe507ba
+updated: 2026-12-12
+source_hash: adced853f566
 ---
 
 Seguro has oído a alguien decirlo con total seguridad: no hay ninguna prueba real de que Jesús

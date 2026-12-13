@@ -33,7 +33,7 @@ related:
   - { href: "/questions/contradictions", label: "Isn't the Bible full of contradictions?" }
 sessions: [2]
 published: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-12
 ---
 
 If you've read Joshua, or the end of Psalm 137, you know. There are passages in the Bible where
@@ -62,7 +62,9 @@ The Old Testament isn't one voice. It's a conversation, and sometimes an argumen
   makes a Moabite woman the great-grandmother of King David.
 - **Jonah** is a story about a prophet furious that God showed mercy to Israel's most brutal
   enemy, Nineveh. The book ends with God asking Jonah: shouldn't I care about that great city?
-- The prophets repeatedly condemn violence done in God's name. *[our read]*
+- The prophets condemn cruelty in war (Amos 1:13). Hosea even announces judgment for "the bloodshed
+  of Jezreel" (Hosea 1:4), the massacre Jehu carried out after a prophet anointed him (2 Kings
+  9–10). *[our read]*
 
 The Bible doesn't hide its hardest texts. It also doesn't let them have the last word.
 

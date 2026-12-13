@@ -33,8 +33,8 @@ related:
   - { href: "/questions/contradictions", label: "¿No está la Biblia llena de contradicciones?" }
 sessions: [2]
 published: 2026-09-28
-updated: 2026-12-10
-source_hash: c802191c83a0
+updated: 2026-12-12
+source_hash: d241384ea97f
 ---
 
 Si has leído Josué, o el final del Salmo 137, ya sabes. Hay pasajes en la Biblia donde Dios parece
@@ -63,7 +63,9 @@ El Antiguo Testamento no es una sola voz. Es una conversación, y a veces una di
 - **Jonás** es la historia de un profeta furioso porque Dios tuvo misericordia del enemigo más
   brutal de Israel, Nínive. El libro termina con Dios preguntándole a Jonás: ¿no debería importarme
   esa gran ciudad?
-- Los profetas condenan una y otra vez la violencia hecha en nombre de Dios. *[our read]*
+- Los profetas condenan la crueldad en la guerra (Amós 1:13). Oseas incluso anuncia juicio por la
+  sangre derramada en Jezreel (Oseas 1:4), la masacre que hizo Jehú después de que un profeta lo
+  ungiera (2 Reyes 9–10). *[our read]*
 
 La Biblia no esconde sus textos más duros. Tampoco les deja la última palabra.
 

@@ -31,8 +31,8 @@ related:
   - { href: "/course/1", label: "Sesión 1: ¿De dónde salieron estos documentos?" }
 sessions: [1]
 published: 2026-09-28
-updated: 2026-12-10
-source_hash: 71bf441afd70
+updated: 2026-12-12
+source_hash: 19041115c6d3
 ---
 
 Esto es de lo primero que la gente aprende en una clase introductoria de religión, y puede

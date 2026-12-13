@@ -34,8 +34,8 @@ related:
   - { href: "/questions/did-jesus-exist", label: "¿De verdad existió Jesús?" }
 sessions: [9]
 published: 2026-09-28
-updated: 2026-12-10
-source_hash: fbe2e33aefed
+updated: 2026-12-12
+source_hash: effe9f345f7a
 ---
 
 Esta es la que más importa. Pablo, uno de los primeros escritores cristianos, lo dijo sin

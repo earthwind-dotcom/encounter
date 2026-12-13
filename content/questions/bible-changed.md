@@ -31,7 +31,7 @@ related:
   - { href: "/course/1", label: "Session 1: Where did these documents come from?" }
 sessions: [1]
 published: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-12
 ---
 
 The idea goes like this: the Bible has been copied by hand, translated, retranslated and edited
@@ -52,8 +52,8 @@ disagree. *[consensus]* The telephone picture doesn't describe how it works. *[r
 For most ancient books, historians have a handful of copies, often made many centuries after the
 original. For the New Testament, more than five thousand Greek manuscripts survive, whole or in
 fragments, plus early translations into Latin, Syriac and Coptic, and thousands of quotations in
-early Christian writers. *[consensus]* Some fragments date to within a century or so of the
-originals. *[strong majority]*
+early Christian writers. *[consensus]* Some fragments probably date to within a century or so of the
+originals, though dating old handwriting is imprecise and the earliest dates are argued over. *[strong majority]*
 
 That abundance cuts both ways, and it's worth being honest about it.
 

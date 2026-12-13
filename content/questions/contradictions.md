@@ -29,7 +29,7 @@ related:
   - { href: "/course/2", label: "Session 2: In what sense is this God's word?" }
 sessions: [2]
 published: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-12
 ---
 
 Someone sends you a list: "101 Bible contradictions." Some items on it are silly. Some aren't.

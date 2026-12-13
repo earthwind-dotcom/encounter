@@ -29,7 +29,7 @@ related:
   - { href: "/course/3", label: "Session 3: Who was Jesus, as a matter of history?" }
 sessions: [3]
 published: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-12
 ---
 
 The objection usually goes like this: Jesus was a Jewish teacher. Later, Christians living in
