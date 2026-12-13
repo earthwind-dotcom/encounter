@@ -1,7 +1,7 @@
 ---
 title: "The group night: a kit for a small team"
 published: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-12
 ---
 
 Everything a small team needs to run an Encounter group in a living room, a church hall or a coffee
@@ -36,6 +36,12 @@ anything difficult comes up.
 After the passage and the talk, before anyone discusses anything, keep three to five minutes of
 silence. Say plainly what's happening: "We're going to sit quietly for three minutes. You don't have to
 do anything. If a word or a question stays with you, notice it." Then actually wait. Don't fill it.
+
+**Your way through this.** Before every silence, say one more thing out loud: "Keep your eyes open if
+you like. Look at something in the room. Move, stretch, or step out; no one will ask why. If memories
+come up that feel too big, stop. That's wisdom, not failure." For some people silence brings up hard
+things, and in a group they can feel trapped. Saying it every time gives everyone a way out without
+having to explain. If someone does step out, don't follow them or ask about it in front of the group.
 
 Silence feels long the first time. It's often the most useful part of the night. People hear their
 own reaction before they hear everyone else's.
@@ -112,7 +118,7 @@ For a week when the group is carrying something heavy: a death, a diagnosis, a d
 
 1. **Gather** as usual, but name what's heavy at the start.
 2. **Word:** read Psalm 13 aloud, slowly. Then read it again.
-3. **Silence,** five minutes.
+3. **Silence,** five minutes, with the "your way through this" line said first.
 4. **Table:** each person writes their own lament, using the [lament practice](/practices/lament):
    say who you're talking to, say what's wrong, say what you want, and if you can, one thing you're
    still holding on to. Nobody has to share.

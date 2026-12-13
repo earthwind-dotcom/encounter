@@ -25,8 +25,8 @@ related:
   - { href: "/questions/wishful-thinking", label: "¿No es la fe solo pensamiento ilusorio?" }
 sessions: [11]
 published: 2026-09-28
-updated: 2026-09-28
-source_hash: b06ccbb991cd
+updated: 2026-12-12
+source_hash: 8d3789f7d794
 ---
 
 Quizá te gustaría creer, pero no logras que las preguntas se vayan. Quizá antes estabas seguro y
@@ -62,6 +62,11 @@ seguirlo, con las preguntas que todavía tengo?".
 La Madre Teresa, cuyo nombre es casi sinónimo de fe, escribió en cartas privadas sobre décadas de
 sentir la ausencia de Dios. Siguió orando y siguió sirviendo a los moribundos en Calcuta. Eso no es
 la ausencia de fe. Así es como puede verse.
+
+A veces la duda viene enredada con depresión, ansiedad o una herida vieja, y cuesta saber qué es
+qué. La oración y una buena terapia o un medicamento no son rivales; muchos cristianos usan las
+dos cosas. Un psicólogo o terapeuta te puede ayudar a desenredarlo. Busca uno que respete tus
+preguntas y no te empuje hacia ningún lado.
 
 ## Dónde te deja esto
 

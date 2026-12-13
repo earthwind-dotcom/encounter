@@ -25,7 +25,7 @@ related:
   - { href: "/questions/wishful-thinking", label: "Isn't faith just wishful thinking?" }
 sessions: [11]
 published: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-12
 ---
 
 Maybe you'd like to believe, but you can't make the questions go away. Maybe you used to be
@@ -61,6 +61,11 @@ follow him, with the questions I still have?"
 Mother Teresa, whose name is nearly shorthand for faith, wrote in private letters about decades
 of feeling God's absence. She kept praying and kept serving the dying in Calcutta. That's not
 the absence of faith. That's what it can look like.
+
+Sometimes doubt comes tangled up with depression, anxiety or an old hurt, and it's hard to tell
+which is which. Prayer and good therapy or medication aren't rivals; many Christians use both.
+A counsellor or therapist can help you untangle it. Look for one who respects your questions and
+won't push you either way.
 
 ## Where this leaves you
 

@@ -14,7 +14,7 @@ related:
   - { href: "/practices/silence-after-reading", label: "Practice: Three minutes after you read" }
   - { href: "/course/12", label: "Session 12: Prayer, silence and reading the Bible" }
 published: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-12
 ---
 
 ## What it is
@@ -37,6 +37,13 @@ becomes something you're doing with your whole body.
 
 It also gives a racing mind one small job. That alone is worth something, whether or not you
 believe anyone is listening.
+
+## Your way through this
+
+Paying close attention to your breath stirs things up for some people. Keep your eyes open if
+you like, and look at something in the room. Breathe however you normally breathe. Move,
+stretch, or get up; no one needs to know why. If memories come up that feel too big, stop.
+That's wisdom, not failure. You can shorten this, say the line out loud instead, or skip it.
 
 ## How to do it
 

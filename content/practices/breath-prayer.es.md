@@ -14,8 +14,8 @@ related:
   - { href: "/practices/silence-after-reading", label: "Práctica: Tres minutos después de leer" }
   - { href: "/course/12", label: "Sesión 12: Oración, silencio y la Biblia" }
 published: 2026-11-30
-updated: 2026-11-30
-source_hash: cbabd43c5af2
+updated: 2026-12-12
+source_hash: 061b22d8e702
 ---
 
 ## What it is
@@ -39,6 +39,14 @@ dices y se vuelve algo que haces con todo el cuerpo.
 
 También le da a una mente acelerada una tarea pequeña. Eso ya vale algo, creas o no que alguien
 está escuchando.
+
+## Your way through this
+
+A algunas personas, poner mucha atención a la respiración les remueve cosas. Deja los ojos
+abiertos si quieres, y mira algo del cuarto. Respira como respiras siempre. Muévete, estírate o
+levántate; nadie tiene que saber por qué. Si llegan recuerdos que se sienten demasiado grandes,
+detente. Eso es sabiduría, no fracaso. Puedes hacerlo más corto, decir la línea en voz alta, o
+saltártelo.
 
 ## How to do it
 

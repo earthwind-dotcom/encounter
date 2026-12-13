@@ -12,6 +12,7 @@ import { AUTHOR } from '@/components/author-note';
 import { IconTile, PageHeader } from '@/components/ui';
 import { seo } from '@/lib/seo';
 import { lhref } from '@/lib/lang-url';
+import { LeaveQuickly, LeaveQuicklyNote } from '@/components/leave-quickly';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -25,7 +26,7 @@ export default async function Talk() {
   const points: [React.ReactNode, string][] = [
     [
       <span key="u" className="relative block h-full w-full overflow-hidden rounded-control"><Image src={AUTHOR.photo} alt="" fill sizes="36px" className="object-cover" style={{ objectPosition: '50% 28%' }} /></span>,
-      pick({ en: 'Only Irwin reads your message, never group leaders. He usually replies within 1 to 2 days.', es: 'Solo Irwin lee tu mensaje, nunca los líderes de grupo. Normalmente responde en 1 o 2 días.', pt: 'Só o Irwin lê sua mensagem, nunca os líderes de grupo. Ele normalmente responde em 1 ou 2 dias.' }, lang),
+      pick({ en: 'Only Irwin reads your message, never group leaders. He answers it himself, usually within about 24 hours.', es: 'Solo Irwin lee tu mensaje, nunca los líderes de grupo. Él mismo responde, normalmente en unas 24 horas.', pt: 'Só o Irwin lê sua mensagem, nunca os líderes de grupo. Ele mesmo responde, normalmente em cerca de 24 horas.' }, lang),
     ],
     [<MailX key="m" size={17} />, pick({ en: 'No mailing list, and we never pass on your details.', es: 'Sin listas de correo, y nunca compartimos tus datos.', pt: 'Sem lista de e-mails, e nunca repassamos seus dados.' }, lang)],
     [<Hand key="h" size={17} />, pick({ en: 'You can stop the conversation at any point.', es: 'Puedes terminar la conversación cuando quieras.', pt: 'Você pode encerrar a conversa quando quiser.' }, lang)],
@@ -55,6 +56,8 @@ export default async function Talk() {
           {pick({ en: 'Not ready to write yet? That’s fine.', es: '¿Todavía no quieres escribir? Está bien.', pt: 'Ainda não quer escrever? Tudo bem.' }, lang)}{' '}
           <Link href={lhref(lang, OFFER_HREF)}>{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
         </p>
+        <LeaveQuicklyNote lang={lang} className="mt-8 max-w-[52ch]" />
+        <LeaveQuickly lang={lang} />
       </PageHeader>
       <div className="paper rise rise-1 rounded-surface p-6 sm:p-9 lg:mt-16">
         <CrisisHelp lang={lang} />

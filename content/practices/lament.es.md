@@ -17,8 +17,8 @@ related:
   - { href: "/questions/doubt", label: "¿Se puede seguir a Jesús y aun así tener dudas?" }
   - { href: "/library/reflections/psalm88", label: "Reflexión: El salmo que termina en la oscuridad" }
 published: 2026-11-30
-updated: 2026-12-10
-source_hash: c8995be77653
+updated: 2026-12-12
+source_hash: 56612894c9b9
 ---
 
 ## What it is
@@ -76,6 +76,11 @@ Puede que te sientas peor por un tiempo. Nombrar algo en voz alta puede hacerlo 
 de que se haga más pequeño. Si lo que escribes es sobre querer morir, o sobre alguien que te hace
 daño, por favor no lo cargues solo: [habla con una persona real](/talk) hoy, o llama o escribe al
 988 si estás en Estados Unidos.
+
+Si el peso dura semanas, o no te deja dormir, comer o trabajar, vale la pena ver a un psicólogo o
+terapeuta, o a un médico. La oración y una buena terapia o un medicamento no son rivales; muchos
+cristianos usan las dos cosas. Si la iglesia es parte de lo que te lastimó, está bien preguntarle
+al terapeuta, antes de empezar, si tiene experiencia con heridas religiosas.
 
 Puede que te sientas ridículo escribiéndole a alguien que quizá no existe. A la mayoría le pasa
 la primera vez. Guarda la página de todos modos.

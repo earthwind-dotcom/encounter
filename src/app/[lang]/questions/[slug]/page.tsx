@@ -28,6 +28,8 @@ import { lhref, localizeLinks } from '@/lib/lang-url';
 /** Cached for visitors (F205, src/lib/public-cache.ts); signed-in readers get signed-in/ twin. */
 export const dynamic = 'force-static';
 export const revalidate = 3600;
+import { LeaveQuickly, LeaveQuicklyNote } from '@/components/leave-quickly';
+import { LEAVE_QUICKLY } from '@/lib/leave-quickly';
 
 const inline = new Marked();
 
@@ -106,6 +108,12 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           <div className="reading-sheet rise rise-2 mt-10">
             <div className="prose" lang={q.lang} dangerouslySetInnerHTML={{ __html: localizeLinks(lang, marginLabels(html)) }} />
           </div>
+          {LEAVE_QUICKLY.questions.has(slug) && (
+            <>
+              <LeaveQuicklyNote lang={lang} className="mt-8 max-w-[var(--measure)]" />
+              <LeaveQuickly lang={lang} />
+            </>
+          )}
 
           {q.standing.length > 0 && (
             <section className="mt-16" aria-labelledby="standing">
@@ -183,7 +191,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
                 lang={lang}
                 next={`/questions/${slug}`}
                 title={pick({ en: 'Want to keep notes as you read? It’s free.', es: '¿Quieres tomar notas mientras lees? Es gratis.', pt: 'Quer fazer anotações enquanto lê? É grátis.' }, lang)}
-                body={withCounts(pick({ en: 'A free account saves your place and private notes nobody else can read, and opens all {sessions} sessions and the full Library. No mailing list.', es: 'Una cuenta gratis guarda dónde vas y notas privadas que nadie más puede leer, y abre las {sessions} sesiones y la biblioteca completa. Sin listas de correo.', pt: 'Uma conta grátis guarda onde você está e notas privadas que ninguém mais pode ler, e abre as {sessions} sessões e a biblioteca completa. Sem lista de e-mails.' }, lang), lang)}
+                body={withCounts(pick({ en: 'A free account saves your place and private notes no facilitator or group can see, and opens all {sessions} sessions and the full Library. No mailing list.', es: 'Una cuenta gratis guarda dónde vas y notas privadas que ningún facilitador ni grupo puede ver, y abre las {sessions} sesiones y la biblioteca completa. Sin listas de correo.', pt: 'Uma conta grátis guarda onde você está e notas privadas que nenhum facilitador ou grupo pode ver, e abre as {sessions} sessões e a biblioteca completa. Sem lista de e-mails.' }, lang), lang)}
               />
             )}
           </div>

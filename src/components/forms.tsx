@@ -36,7 +36,7 @@ const COPY = {
   create: { en: 'Create free account', es: 'Crear cuenta gratis', pt: 'Criar conta grátis' },
   creating: { en: 'Creating…', es: 'Creando…', pt: 'Criando…' },
   haveOne: { en: 'Already have one?', es: '¿Ya tienes una?', pt: 'Já tem uma?' },
-  thanks: { en: 'Thank you. A real person will read this and get back to you.', es: 'Gracias. Una persona real lo va a leer y te va a responder.', pt: 'Obrigado. Uma pessoa real vai ler e responder.' },
+  thanks: { en: 'Thank you. Irwin will read this himself and usually replies within about 24 hours.', es: 'Gracias. Irwin lo va a leer él mismo y normalmente responde en unas 24 horas.', pt: 'Obrigado. O Irwin vai ler pessoalmente e normalmente responde em cerca de 24 horas.' },
   danger: {
     en: 'If you’re in danger or thinking about ending your life, please don’t wait for us: call or text your local emergency number, or 988 in the United States.',
     es: 'Si estás en peligro o pensando en quitarte la vida, por favor no esperes nuestra respuesta: llama a tu número local de emergencias (911 en México), o al 988 en Estados Unidos.',

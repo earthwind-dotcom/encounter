@@ -174,7 +174,7 @@ export const FIRST = {
 /** Words shared by the Threshold page (and the pieces that follow it). */
 export const PIECE = {
   notebook: { en: 'In your notebook', es: 'En tu cuaderno', pt: 'No seu caderno' },
-  privacy: { en: 'Private to you. Saved as you type; nobody else can read it.', es: 'Privado. Se guarda mientras escribes; nadie más puede leerlo.', pt: 'Privado. Salva enquanto você escreve; ninguém mais pode ler.' },
+  privacy: { en: 'Private to you. Saved as you type, stored on our server, never shared.', es: 'Privado. Se guarda mientras escribes, en nuestro servidor, y nunca se comparte.', pt: 'Privado. Salva enquanto você escreve, no nosso servidor, e nunca é compartilhado.' },
   joinBody: {
     en: 'With a free account, what you write here is kept in your notebook, private to you.',
     es: 'Con una cuenta gratis, lo que escribas aquí se guarda en tu cuaderno, solo para ti.',

@@ -11,8 +11,8 @@ minutes: 25
 status: "published"
 source: "Session 06 — The hard teachings, did he mean it.md"
 published: 2026-09-28
-updated: 2026-12-11
-source_hash: 9592cd220d88
+updated: 2026-12-12
+source_hash: 4708aca39c0a
 ---
 
 <!-- participant -->
@@ -20,6 +20,8 @@ source_hash: 9592cd220d88
 **La pregunta**
 Ama a tus enemigos. Pon la otra mejilla. ¿Es una instrucción literal, o un ideal bonito que
 nadie espera que se viva?
+
+*Una nota antes de empezar: esta sesión toca cómo se ha usado "pon la otra mejilla" contra personas que sufren abuso. Si eres tú, o te toca de cerca, puedes saltártela, y [aquí hay ayuda real](/talk).*
 
 **El texto: Mateo 5:38–41, 44**
 > Ustedes han oído que se dijo: "Ojo por ojo y diente por diente." Pero yo les digo: no le
@@ -37,6 +39,7 @@ nadie espera que se viva?
 - La "camisa y el manto" son la prenda de dentro y la de fuera. El manto estaba protegido por la ley; no se le podía quitar a un pobre durante la noche (Éxodo 22:26–27). *[consensus]*
 - "Te obliga a caminar una milla" usa una palabra técnica para cuando un soldado requisaba trabajo. A Simón de Cirene lo "obligan", con la misma palabra, a cargar la cruz de Jesús (Mateo 27:32). *[consensus]*
 - Walter Wink leyó estas escenas como maneras creativas y no violentas de negarse a la humillación: ni devolver el golpe ni dejarse aplastar. Muchos especialistas aceptan el contexto y debaten qué tan táctico quiso ser Jesús. *[debated]*
+- Jesús no le está diciendo a nadie que se quede en peligro. Irse, pedir ayuda y llamar a la policía encajan con esta enseñanza. *[our read]*
 
 :::check
 "Ojo por ojo" era un límite a la venganza: no más que el daño recibido. | consensus | Los especialistas están de acuerdo en lo que hacía esa ley del Antiguo Testamento.
@@ -54,7 +57,7 @@ actúes. Solo quédate con eso cinco minutos y fíjate qué quiere ese impulso.
 1. En cada una de las tres escenas, ¿quién tiene el poder, y quién termina con la iniciativa?
 2. ¿Qué habrían significado estas escenas para gente que vivía bajo soldados romanos y tribunales de deudas?
 3. ¿En qué parte de tu vida se vería distinto "ni devolver el golpe ni dejarse aplastar" de lo que sueles hacer?
-4. Alguien dice: "Esto es una receta para que te pisoteen, y es un consejo peligroso para las víctimas de abuso." ¿Qué respondes?
+4. Este versículo se ha usado para decirle a gente que se quede con quien la lastima. ¿Cómo se ha usado mal, y qué pide de verdad el texto?
 
 :::reflect neither
 ¿En qué parte de tu vida se vería distinto "ni devolver el golpe ni dejarse aplastar" de lo que sueles hacer?

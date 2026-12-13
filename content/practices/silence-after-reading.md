@@ -14,7 +14,7 @@ related:
   - { href: "/practices/breath-prayer", label: "Practice: One sentence, said on a breath" }
   - { href: "/study/1", label: "Reading the Bible Well: Why read slowly at all?" }
 published: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-12
 ---
 
 ## What it is
@@ -35,6 +35,13 @@ Psalm 46.
 There's also a plainer reason. The first thing you think after reading something is usually what
 you already thought before you read it. The second or third thing, a few minutes in, is more
 often something new.
+
+## Your way through this
+
+Silence isn't easy for everyone, and for some people it brings up things that hurt. Keep your
+eyes open if you like. Look at something in the room. Move, stretch, or get up and step away; no
+one needs to know why. If memories come up that feel too big, stop. That's wisdom, not failure.
+One minute is fine. So is skipping this one.
 
 ## How to do it
 
