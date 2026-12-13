@@ -11,7 +11,7 @@ import { withToc } from '@/lib/toc';
 import { ArrowRight, BookMarked, MessageCircle, Scale, Zap } from 'lucide-react';
 import { EvidenceBar, IconTile, PageHeader } from '@/components/ui';
 import { ReadingProgress } from '@/components/reading';
-import { ReviewLedger } from '@/components/review-ledger';
+import { PageDates } from '@/components/page-dates';
 import { ReadToEnd } from '@/components/measure-beacon';
 import { marginLabels } from '@/lib/annotate';
 import { LearnerTools } from '@/components/learner-tools';
@@ -19,12 +19,10 @@ import { FreeAccountTag, JoinPanel } from '@/components/member-gate';
 import { canOpen } from '@/lib/access';
 import { Marked } from 'marked';
 import { articleLd, breadcrumbLd, editionsOf, ldGraph, seo, shareCardPath } from '@/lib/seo';
-import { StaleNote } from '@/components/stale-note';
 import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { JsonLd } from '@/components/json-ld';
 import { Byline } from '@/components/byline';
-import { getRegister } from '@/lib/reviews';
 import { lhref, localizeLinks } from '@/lib/lang-url';
 
 /** Cached for visitors (F205, src/lib/public-cache.ts); signed-in readers get signed-in/ twin. */
@@ -62,7 +60,6 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
 
   const { html } = withToc(renderMarkdown(q.body, lang));
   const hub = pick({ en: 'Hard Questions', es: 'Preguntas difíciles', pt: 'Perguntas difíceis' }, lang);
-  const people = getRegister().people;
   const ld = ldGraph(
     articleLd({
       path: `/questions/${slug}`,
@@ -71,7 +68,6 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
       lang: q.lang,
       citations: q.works,
       hub: { name: hub, path: '/questions' },
-      reviews: q.reviews.map((r) => ({ name: people.find((p) => p.id === r.who)?.name ?? r.who, date: r.date })),
       image: shareCardPath(lang, `/questions/${slug}`),
       published: q.published,
       updated: q.updated,
@@ -89,9 +85,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         title={<span lang={q.lang}>{q.title}</span>}
         className="!pt-6 [&_h1]:max-w-[26ch]"
       >
-        <Byline reviews={q.reviews} updated={q.updated} lang={lang} className="mt-5" />
-        {!q.translated && lang !== 'en' && <p className="article"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
-        {q.stale && <StaleNote lang={lang} />}
+        <Byline updated={q.updated} lang={lang} className="mt-5" />
       </PageHeader>
 
       {/* The annotated edition: the answer on paper, its evidence and sources in the margin. */}
@@ -140,7 +134,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
             </section>
           )}
 
-          <ReviewLedger reviews={q.reviews} published={q.published} updated={q.updated} lang={lang} textLang={q.lang} className="mt-10" />
+          <PageDates published={q.published} updated={q.updated} lang={lang} className="mt-10" />
           <ReadToEnd item={`question:${slug}`} />
           <SuggestEdit page={`/questions/${slug}`} lang={lang} />
 

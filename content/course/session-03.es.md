@@ -25,7 +25,7 @@ Quítale la iglesia. ¿Qué puede decir de verdad un historiador?
 > En aquellos días llegó Jesús desde Nazaret de Galilea, y Juan lo bautizó en el Jordán. Y en
 > cuanto salía del agua, vio que los cielos se abrían de golpe y que el Espíritu bajaba sobre
 > él como una paloma. Y vino una voz del cielo: "Tú eres mi Hijo amado; en ti me complazco."
-> *(traducción de trabajo; compárala con tu Biblia)*
+> *(traducción nuestra; compárala con tu Biblia)*
 
 *Tipo de escrito: el comienzo de un evangelio. Marcos no tiene relato del nacimiento ni genealogía. Empieza con un hombre adulto que sale de un pueblo sin importancia.*
 

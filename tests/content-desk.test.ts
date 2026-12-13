@@ -50,12 +50,11 @@ describe('desk rows', () => {
     expect(row(rows, 'content/questions/stale.md').langs).toEqual({ en: 'present', es: 'stale', pt: 'unstamped' });
     expect(row(rows, 'content/practices/lonely.md').langs).toEqual({ en: 'present', es: 'missing', pt: 'missing' });
   });
-  it('gives each item its page address, kind, word count and review ledger', () => {
+  it('gives each item its page address, kind, and word count', () => {
     const rows = buildDesk(tmp);
     expect(row(rows, 'content/course/session-03.md')).toMatchObject({ kind: 'session', href: '/course/3', title: 'Session three' });
     expect(row(rows, 'content/study/lesson-07.md')).toMatchObject({ kind: 'lesson', href: '/study/7' });
     expect(row(rows, 'content/questions/current.md')).toMatchObject({ kind: 'question', href: '/questions/current', words: 5 });
-    expect(row(rows, 'content/practices/lonely.md').reviews).toEqual([{ who: 'jdoe', role: 'sources', date: '2026-11-01' }]);
     const lib = row(rows, 'content/library/roots/sheol.html');
     expect(lib).toMatchObject({ kind: 'library', href: '/library/roots/sheol', title: 'Sheol', twins: false, words: 5 });
     expect(lib.langs).toEqual({ en: 'present', es: 'present', pt: 'missing' });
@@ -80,11 +79,6 @@ describe('filters: what needs me', () => {
   it('stale = a translation behind its English or never stamped', () => {
     const rows = buildDesk(tmp);
     expect(filterDesk(rows, 'stale').map((r) => r.file)).toEqual(['content/questions/stale.md']);
-  });
-  it('unreviewed = nobody in the ledger', () => {
-    const rows = buildDesk(tmp);
-    expect(filterDesk(rows, 'unreviewed').some((r) => r.file === 'content/practices/lonely.md')).toBe(false);
-    expect(filterDesk(rows, 'unreviewed').some((r) => r.file === 'content/questions/stale.md')).toBe(true);
   });
   it('suggested = open suggestions on that page; kind narrows further', () => {
     const rows = withSuggestions(buildDesk(tmp), [{ page: '/questions/stale', n: 2 }, { page: '/elsewhere', n: 9 }]);

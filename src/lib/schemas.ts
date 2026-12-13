@@ -12,7 +12,7 @@ import { z } from 'zod';
  *
  * Strictness: a page's top level allows keys this file doesn't know (other work in progress adds
  * fields; check:content lists them as notes, not failures). Nested items (standing claims,
- * notebook fields, related links, media, reviews, reading items) are strict: an unknown key there
+ * notebook fields, related links, media, reading items) are strict: an unknown key there
  * is almost always a typo.
  */
 
@@ -61,10 +61,6 @@ export const Media = z
   })
   .refine((m) => m.kind !== 'video' || !!m.captions, { message: 'a video needs captions (a .vtt file)', path: ['captions'] });
 
-/** The review ledger (F237). Who and role are checked against content/reviewers.json by check:content. */
-export const ReviewEntry = z.strictObject({ who: text, role: text, date: isoDate, scope: text });
-const Reviews = z.array(ReviewEntry).optional();
-
 /** On a translation only: the hash of the English it was translated from (F240, src/lib/source-hash.ts). */
 export const SourceHash = z.string().regex(/^[0-9a-f]{12}$/, 'must be the 12-character hash npm run i18n:stamp writes').optional();
 
@@ -88,7 +84,6 @@ export const SessionMeta = z.looseObject({
   media: Media.optional(),
   source: z.string().optional(),
   locked: z.boolean().optional(),
-  reviews: Reviews,
   ...DATES,
   source_hash: SourceHash,
 });
@@ -115,7 +110,6 @@ export const LessonMeta = z
     notebook: z.array(NotebookFieldSchema).optional(),
     example: text.optional(),
     media: Media.optional(),
-    reviews: Reviews,
     ...DATES,
     source_hash: SourceHash,
   })
@@ -136,9 +130,7 @@ export const QuestionMeta = z
     related: z.array(Related).optional(),
     sessions: z.array(posInt).optional(),
     sessionsOptOut: text.optional(),
-    reviewed: z.boolean().optional(),
     status: z.enum(QUESTION_STATUS).optional(),
-    reviews: Reviews,
     ...DATES,
     source_hash: SourceHash,
   });
@@ -152,7 +144,6 @@ export const PracticeMeta = z.looseObject({
   passage: z.string().optional(),
   sources: z.array(CiteItem).optional(),
   related: z.array(Related).optional(),
-  reviews: Reviews,
   ...DATES,
   source_hash: SourceHash,
 });
@@ -165,7 +156,6 @@ export const WordFamilyMeta = z.looseObject({
   words: z.array(z.strictObject({ strong: Strong, note: text })).min(1),
   verses: z.array(z.strictObject({ ref: text, strong: Strong })),
   sources: z.array(CiteItem).optional(),
-  reviews: Reviews,
   ...DATES,
   source_hash: SourceHash,
 });
@@ -195,7 +185,6 @@ export const FollowMeta = z.looseObject({
   practice: z.strictObject({ title: text, body: text }).optional(),
   prompt: z.strictObject({ label: text, hint: z.string().optional(), placeholder: z.string().optional() }).optional(),
   sources: z.array(CiteItem).optional(),
-  reviews: Reviews,
   ...DATES,
   source_hash: SourceHash,
 });
@@ -214,7 +203,6 @@ export const LeaderMeta = z.strictObject({
   checklist: z.array(text).min(3).max(5),
   try: z.strictObject({ title: text, body: text, href: Href, link: text }),
   from: z.array(Related).min(1),
-  reviews: Reviews,
   ...DATES,
   source_hash: SourceHash,
 });
@@ -226,7 +214,6 @@ export const AboutMeta = z.looseObject({
   eyebrow: z.string().optional(),
   lede: z.string().optional(),
   revised: z.string().optional(),
-  reviews: Reviews,
   ...DATES,
   source_hash: SourceHash,
 });
@@ -241,7 +228,6 @@ export const LibraryArticleMeta = z.strictObject({
   title: Localized,
   ref: z.string(),
   langs: z.array(z.enum(LANG_KEYS)).min(1),
-  reviews: Reviews,
   ...DATES,
 });
 export const LibrarySectionsSchema = z.array(z.strictObject({ id: z.enum(LIBRARY_SECTION_KEYS), note: z.partialRecord(z.enum(LANG_KEYS), z.string()) }));
@@ -272,12 +258,6 @@ export const BibliographySchema = z.array(BibEntrySchema).superRefine((list, ctx
     if (seen.has(e.id)) ctx.addIssue({ code: 'custom', message: `id "${e.id}" is listed twice`, path: [i, 'id'] });
     seen.add(e.id);
   });
-});
-
-const L10n = z.strictObject({ en: text, es: text, pt: text });
-export const RegisterSchema = z.strictObject({
-  roles: z.array(z.strictObject({ id: text, title: L10n, who: L10n, covers: L10n })),
-  people: z.array(z.strictObject({ id: text, name: text, roles: z.array(text), credentials: z.partialRecord(z.enum(LANG_KEYS), z.string()).optional(), since: z.string().optional() })),
 });
 
 /** A content file that broke its schema. The message names the file and every bad field. */

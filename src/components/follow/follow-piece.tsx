@@ -1,6 +1,6 @@
 import { BookMarked, NotebookPen, Sprout } from 'lucide-react';
 import { Marked } from 'marked';
-import { pick, t, type Lang } from '@/lib/i18n';
+import { pick, type Lang } from '@/lib/i18n';
 import type { Photo } from '@/lib/photos';
 import { renderMarkdown } from '@/lib/content';
 import { withToc } from '@/lib/toc';
@@ -9,7 +9,6 @@ import { followNote, type FollowPiece } from '@/lib/follow';
 import { PIECE } from '@/lib/follow-copy';
 import { ReadingProgress } from '@/components/reading';
 import { FollowNotebook, FollowSpread, FollowTalk } from './follow-parts';
-import { StaleNote } from '@/components/stale-note';
 import { lhref, localizeLinks } from '@/lib/lang-url';
 
 const inline = new Marked();
@@ -57,8 +56,6 @@ export async function FollowPieceView({
         photo={photo}
         position={position}
       >
-        {!piece.translated && lang !== 'en' && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
-        {piece.stale && <StaleNote lang={lang} className="article mt-4" />}
       </FollowSpread>
 
       <div className="annotated mt-12 sm:mt-16">

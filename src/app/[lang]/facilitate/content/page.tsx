@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { AlertTriangle, Check, CircleDashed, Clock, Languages, MessageSquareText, ShieldCheck, Minus, type LucideIcon } from 'lucide-react';
+import { AlertTriangle, Check, Clock, Languages, MessageSquareText, Minus, type LucideIcon } from 'lucide-react';
 import { requireUser } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { getLang } from '@/lib/lang';
@@ -13,8 +13,8 @@ import { buildDesk, deskCounts, DESK_KINDS, DESK_NEEDS, filterDesk, isDeskKind, 
 import { DESK, DESK_CELL, DESK_KIND, DESK_NEED, LANG_NAME } from '@/lib/desk-copy';
 
 /**
- * The content desk (F243): every content item with its translations (F240 staleness), review
- * ledger (F237), English word count and open suggestions (#88), filterable to "what needs me".
+ * The content desk (F243): every content item with its translations (F240 staleness), English
+ * word count and open suggestions (#88), filterable to "what needs me".
  * Admins only: facilitators and members get a 404, the same as a page that doesn't exist.
  */
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const LANGS: Lang[] = ['en', 'es', 'pt'];
-const NEED_ICON: Record<DeskNeed, LucideIcon> = { missing: Languages, stale: Clock, unreviewed: ShieldCheck, suggested: MessageSquareText };
+const NEED_ICON: Record<DeskNeed, LucideIcon> = { missing: Languages, stale: Clock, suggested: MessageSquareText };
 
 function cellLook(state: CellState, l: Lang): { key: keyof typeof DESK_CELL; cls: string; Icon: LucideIcon } {
   if (l === 'en') return { key: 'source', cls: 'pill-ok', Icon: Check };
@@ -40,22 +40,6 @@ function Cell({ row, l, lang, showLang }: { row: DeskRow; l: Lang; lang: Lang; s
       {showLang && <span aria-hidden="true" className="font-semibold uppercase">{l}</span>}
       <span className="sr-only">{pick(LANG_NAME[l], lang)}: </span>
       {pick(DESK_CELL[key], lang)}
-    </span>
-  );
-}
-
-function ReviewState({ row, lang }: { row: DeskRow; lang: Lang }) {
-  if (!row.reviews.length) {
-    return (
-      <span className="pill whitespace-nowrap desk-none" data-review="none">
-        <CircleDashed size={11} aria-hidden="true" /> {pick(DESK.unreviewed, lang)}
-      </span>
-    );
-  }
-  const r = row.reviews[0];
-  return (
-    <span className="pill pill-ok whitespace-nowrap" data-review="yes" title={`${r.who} · ${r.role}`}>
-      <ShieldCheck size={11} aria-hidden="true" /> {pick(DESK.reviewedBy, lang)} {r.date}
     </span>
   );
 }
@@ -163,7 +147,6 @@ export default async function ContentDesk({ searchParams }: { searchParams: Prom
                   {LANGS.map((l) => <Cell key={l} row={r} l={l} lang={lang} showLang />)}
                 </div>
                 <div className="sans mt-2 flex flex-wrap items-center gap-1.5">
-                  <ReviewState row={r} lang={lang} />
                   <span className="pill whitespace-nowrap desk-none">{nf.format(r.words)} {c('words').toLowerCase()}</span>
                   {r.suggestions > 0 && (
                     <Link href={lhref(lang, '/facilitate/suggestions?status=new')} className="inline-flex min-h-11 items-center">
@@ -183,7 +166,6 @@ export default async function ContentDesk({ searchParams }: { searchParams: Prom
                 <tr>
                   <th scope="col">{c('item')}</th>
                   {LANGS.map((l) => <th key={l} scope="col"><abbr title={pick(LANG_NAME[l], lang)} className="no-underline">{l.toUpperCase()}</abbr></th>)}
-                  <th scope="col">{c('review')}</th>
                   <th scope="col" className="text-right">{c('words')}</th>
                   <th scope="col" className="text-right">{c('suggestions')}</th>
                 </tr>
@@ -197,7 +179,6 @@ export default async function ContentDesk({ searchParams }: { searchParams: Prom
                       <span className="mono mt-0.5 block text-micro font-normal text-[var(--faint)]">{r.file}</span>
                     </th>
                     {LANGS.map((l) => <td key={l}><Cell row={r} l={l} lang={lang} /></td>)}
-                    <td><ReviewState row={r} lang={lang} /></td>
                     <td className="text-right tabular-nums">{nf.format(r.words)}</td>
                     <td className="text-right tabular-nums">
                       {r.suggestions > 0 ? (

@@ -5,7 +5,7 @@ import { LANG_COOKIE, langToRestore } from '@/lib/i18n';
 
 /**
  * Signing in on a browser with no language cookie brings back the language saved on the account
- * (F86, F94): a reader who chose Portuguese on their phone gets Portuguese on a new laptop.
+ * (F86, F94): a reader who chose Spanish on their phone gets Spanish on a new laptop.
  * The cookie, when present, is the reader's current choice and wins.
  */
 
@@ -55,12 +55,19 @@ beforeEach(async () => {
 
 describe('saved language at sign-in', () => {
   it('signs in on a clean cookie and gets the language saved on the account', async () => {
-    await createUser(db, { email: 'ana@example.org', name: 'Ana', password: 'long enough pw', lang: 'pt' });
+    await createUser(db, { email: 'ana@example.org', name: 'Ana', password: 'long enough pw', lang: 'es' });
     expect(jar.has(LANG_COOKIE)).toBe(false);
     await run(signIn(undefined as never, form({ email: 'ana@example.org', password: 'long enough pw' })));
-    expect(jar.get(LANG_COOKIE)).toBe('pt');
+    expect(jar.get(LANG_COOKIE)).toBe('es');
     // The page language follows, even with an English browser.
-    expect(await getLang()).toBe('pt');
+    expect(await getLang()).toBe('es');
+  });
+
+  it('does not restore Portuguese while it is not offered', async () => {
+    await createUser(db, { email: 'bia@example.org', name: 'Bia', password: 'long enough pw', lang: 'pt' });
+    await run(signIn(undefined as never, form({ email: 'bia@example.org', password: 'long enough pw' })));
+    expect(jar.has(LANG_COOKIE)).toBe(false);
+    expect(await getLang()).toBe('en');
   });
 
   it('leaves a language this browser already chose alone', async () => {
@@ -84,8 +91,9 @@ describe('saved language at sign-in', () => {
   });
 
   it('decides the same way for the Google callback', () => {
-    expect(langToRestore(undefined, 'pt')).toBe('pt');
-    expect(langToRestore('es', 'pt')).toBeNull();
+    expect(langToRestore(undefined, 'es')).toBe('es');
+    expect(langToRestore('es', 'en')).toBeNull();
+    expect(langToRestore(undefined, 'pt')).toBeNull();
     expect(langToRestore(undefined, 'xx')).toBeNull();
     expect(langToRestore('garbage', 'es')).toBe('es');
   });

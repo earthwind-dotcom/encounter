@@ -140,7 +140,6 @@ describe('npm run check:content', () => {
   edit('content/questions/hell.md', /ref: sprinkle-2016-four-views-hell/, 'ref: sprinkle-2016-four-views');
   edit('content/questions/hell.md', '/library/roots/sheol', '/library/roots/sheoll');
   edit('content/practices/lament.es.md', /^kind: .*$/m, 'kind: hands');
-  edit('content/questions/doubt.md', /^(order: .*)$/m, '$1\nreviews:\n  - { who: nobody, role: scholar, date: 2026-01-01, scope: "All" }');
   writeFileSync(path.join(tmp, 'content/words/orphan.pt.md'), '---\ntitle: x\norder: 9\nshort: y\nwords: [{ strong: G1, note: n }]\nverses: []\npublished: 2026-12-01\nupdated: 2026-12-01\n---\n');
   edit('content/practices/lament.md', /^updated: .*\n/m, '');
   edit('content/practices/lament.pt.md', /^updated: .*$/m, 'updated: 2020-01-01');
@@ -154,7 +153,6 @@ describe('npm run check:content', () => {
   it('catches a twin whose structural field differs', () => has(/^content\/practices\/lament\.es\.md:\d+ {2}kind: /));
   it('catches a bibliography key that does not exist', () => has(/hell\.md:\d+ {2}reading: "sprinkle-2016-four-views" isn't an id/));
   it('catches a link to a page that does not exist', () => has(/hell\.md:\d+ {2}links to \/library\/roots\/sheoll/));
-  it('catches a review by someone not in the register', () => has(/doubt\.md:\d+ {2}reviews: "nobody"/));
   it('catches a translation with no English original', () => has(/orphan\.pt\.md {2}is a translation/));
   it('fails a content file with no updated date', () => has(/^content\/practices\/lament\.md(:\d+)? {2}updated: /));
   it('fails a Library article with no published date', () => has(/^content\/library\/roots\/about\.html {2}published: /));

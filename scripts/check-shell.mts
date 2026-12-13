@@ -229,7 +229,7 @@ async function signupAndWordmark(page: Page) {
   for (const width of [360, 390]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(BASE + '/questions', { waitUntil: 'load' });
-    const word = page.locator('header a[href="/"] span', { hasText: 'Encounter' });
+    const word = page.locator('header a[href="/"] [data-wordmark]');
     expect(await word.isVisible(), `${width}: the wordmark should show in the phone header`);
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(sw <= width, `${width}: page is ${sw}px wide with the wordmark`);

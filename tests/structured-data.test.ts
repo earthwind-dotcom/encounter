@@ -10,9 +10,7 @@ import { getLibrary, getQuestion, getQuestions, getSessions } from '@/lib/conten
 import { getPractices } from '@/lib/practices';
 import { getLessons } from '@/lib/study';
 import { getFamilies } from '@/lib/word-families';
-import { getRegister } from '@/lib/reviews';
 import { BYLINE_COPY } from '@/components/byline';
-import { REVIEW_COPY } from '@/lib/reviews';
 
 /**
  * F197: every page type prints schema.org JSON-LD, and every shape carries what Google's and
@@ -128,7 +126,7 @@ describe('structured data shapes', () => {
   it('Hard Questions: an Article citing its reading list, in the language it is written in', () => {
     for (const l of ['en', 'es'] as const) {
       for (const q of getQuestions(l)) {
-        const [page, article] = articleLd({ path: `/questions/${q.slug}`, headline: q.title, description: q.short, lang: q.lang, citations: q.works, hub: { name: 'Hard Questions', path: '/questions' }, reviews: [], image: `/questions/${q.slug}/opengraph-image`, published: q.published, updated: q.updated });
+        const [page, article] = articleLd({ path: `/questions/${q.slug}`, headline: q.title, description: q.short, lang: q.lang, citations: q.works, hub: { name: 'Hard Questions', path: '/questions' }, image: `/questions/${q.slug}/opengraph-image`, published: q.published, updated: q.updated });
         WebPage.parse(page);
         const a = Article.parse(article);
         expect(a.inLanguage, q.slug).toBe(q.lang === 'en' ? 'en' : 'es-MX');
@@ -141,7 +139,7 @@ describe('structured data shapes', () => {
   it('word families: an Article citing its sources', () => {
     for (const l of ['en', 'es', 'pt'] as const) {
       for (const f of getFamilies(l)) {
-        const [page, article] = articleLd({ path: `/study/families/${f.slug}`, headline: f.title, description: f.short, lang: f.lang, citations: f.works, hub: { name: 'Word families', path: '/study/families' }, reviews: [], published: f.published, updated: f.updated });
+        const [page, article] = articleLd({ path: `/study/families/${f.slug}`, headline: f.title, description: f.short, lang: f.lang, citations: f.works, hub: { name: 'Word families', path: '/study/families' }, published: f.published, updated: f.updated });
         WebPage.parse(page);
         expect(Article.parse(article).citation.map((c) => c.name), f.slug).toEqual(f.works.map((w) => w.title));
       }
@@ -155,7 +153,7 @@ describe('structured data shapes', () => {
         expect(r.dateModified >= r.datePublished, `lesson ${x.n}`).toBe(true);
       }
       for (const p of getPractices(l)) {
-        const [page, article] = articleLd({ path: `/practices/${p.slug}`, headline: p.title, description: p.short, lang: p.lang, citations: p.works, hub: { name: 'Practices', path: '/practices' }, reviews: [], published: p.published, updated: p.updated });
+        const [page, article] = articleLd({ path: `/practices/${p.slug}`, headline: p.title, description: p.short, lang: p.lang, citations: p.works, hub: { name: 'Practices', path: '/practices' }, published: p.published, updated: p.updated });
         expect(WebPage.parse(page).dateModified).toBe(p.updated);
         expect(ArticleMaybeCiting.parse(article).datePublished, p.slug).toBe(p.published);
       }
@@ -165,19 +163,15 @@ describe('structured data shapes', () => {
     expect(es, 'some Spanish answer was updated on another day than its English').toBeTruthy();
     for (const s of Object.values(getLibrary())) {
       for (const a of s.articles) {
-        const [, article] = articleLd({ path: `/library/x/${a.slug}`, headline: `Roots: ${a.title.en ?? a.slug}`, description: `${a.text.slice(0, 160)} `.padEnd(20, '.'), lang: 'en', citations: [], hub: { name: 'Roots', path: '/library/roots' }, reviews: [], published: a.published, updated: a.updated });
+        const [, article] = articleLd({ path: `/library/x/${a.slug}`, headline: `Roots: ${a.title.en ?? a.slug}`, description: `${a.text.slice(0, 160)} `.padEnd(20, '.'), lang: 'en', citations: [], hub: { name: 'Roots', path: '/library/roots' }, published: a.published, updated: a.updated });
         expect(ArticleMaybeCiting.parse(article)).not.toHaveProperty('citation');
       }
     }
   });
 
-  it('claims a review only when the ledger names someone', () => {
+  it('claims no review on any page', () => {
     const base = { path: '/questions/x', headline: 'A question here', description: 'A short answer that is long enough.', lang: 'en' as const, citations: [{ title: 'A Book' }], hub: { name: 'Hard Questions', path: '/questions' }, published: '2026-09-28', updated: '2026-12-10' };
-    expect(articleLd({ ...base, reviews: [] })[0]).not.toHaveProperty('reviewedBy');
-    const reviewed = WebPage.parse(articleLd({ ...base, reviews: [{ name: 'J. Doe', date: '2026-11-02' }, { name: 'A. Roe', date: '2026-12-01' }] })[0]);
-    expect(reviewed.lastReviewed).toBe('2026-12-01');
-    // Today the register names nobody, so no page may claim a review.
-    if (getRegister().people.length === 0) for (const q of getQuestions('en')) expect(q.reviews).toEqual([]);
+    expect(articleLd(base)[0]).not.toHaveProperty('reviewedBy');
   });
 
   it('/questions: a CollectionPage listing every answer; breadcrumbs count from 1', () => {
@@ -191,7 +185,7 @@ describe('structured data shapes', () => {
     const q = getQuestions('en')[0];
     const all = serializeLd(ldGraph(
       organizationLd(), websiteLd('en'), authorLd(),
-      articleLd({ path: `/questions/${q.slug}`, headline: q.title, description: q.short, lang: 'en', citations: q.works, hub: { name: 'Hard Questions', path: '/questions' }, reviews: [], published: q.published, updated: q.updated }),
+      articleLd({ path: `/questions/${q.slug}`, headline: q.title, description: q.short, lang: 'en', citations: q.works, hub: { name: 'Hard Questions', path: '/questions' }, published: q.published, updated: q.updated }),
       courseLd({ path: '/course', name: 'C', description: 'D', lang: 'en', parts: [{ name: 'S', path: '/course/1', minutes: 30 }] }),
     ));
     expect(all).not.toMatch(/aggregateRating|"review"|ratingValue|FAQPage|QAPage/);
@@ -229,16 +223,16 @@ describe('pages print their JSON-LD and byline', () => {
     expect(s).toMatch(/<JsonLd data=/);
     expect(s).toMatch(helper);
   });
-  it.each(['course/[n]/page.tsx', 'study/[n]/page.tsx', 'questions/[slug]/page.tsx', 'study/families/[slug]/page.tsx'])('%s has a byline from the review ledger', (file) => {
-    expect(src(file)).toMatch(/<Byline reviews=\{\w+\.reviews\}/);
+  it.each(['course/[n]/page.tsx', 'study/[n]/page.tsx', 'questions/[slug]/page.tsx', 'study/families/[slug]/page.tsx'])('%s has a byline', (file) => {
+    expect(src(file)).toMatch(/<Byline /);
   });
   it.each(['course/[n]/page.tsx', 'study/[n]/page.tsx', 'questions/[slug]/page.tsx', 'study/families/[slug]/page.tsx', 'practices/[slug]/page.tsx', 'library/[section]/[slug]/page.tsx'])('%s passes the content dates to its JSON-LD', (file) => {
     expect(src(file)).toMatch(/published: \w+\.published, updated: \w+\.updated|published: \w+\.published,\s+updated: \w+\.updated/);
   });
-  it.each(['course/[n]/page.tsx', 'study/[n]/page.tsx', 'questions/[slug]/page.tsx', 'study/families/[slug]/page.tsx', 'practices/[slug]/page.tsx'])('%s shows the dates at the foot, in the review ledger', (file) => {
-    expect(src(file)).toMatch(/<ReviewLedger reviews=\{(\w+)\.reviews\} published=\{\1\.published\} updated=\{\1\.updated\}/);
+  it.each(['course/[n]/page.tsx', 'study/[n]/page.tsx', 'questions/[slug]/page.tsx', 'study/families/[slug]/page.tsx', 'practices/[slug]/page.tsx'])('%s shows the dates at the foot', (file) => {
+    expect(src(file)).toMatch(/<PageDates published=\{(\w+)\.published\} updated=\{\1\.updated\}/);
   });
-  it('the byline says what the ledger says when nobody has reviewed', () => {
-    for (const l of ['en', 'es', 'pt'] as const) expect(REVIEW_COPY.none[l]).toBe(`${BYLINE_COPY.none[l]}.`);
+  it('the byline makes no review claim', () => {
+    for (const l of ['en', 'es', 'pt'] as const) expect(Object.values(BYLINE_COPY).map((c) => c[l]).join(' ')).not.toMatch(/revis|review/i);
   });
 });

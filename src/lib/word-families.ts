@@ -8,7 +8,6 @@ import { parseRefs } from './bible';
 import { getLexiconEntry, getStudyVerse, type LexiconEntry } from './word-study';
 import type { Lang } from './i18n';
 import { citedWorks, citeLines, type BibEntry } from './bibliography';
-import { parseReviews, type Review } from './reviews';
 
 /**
  * Word families: short pages on a Greek or Hebrew word family, with live counts and verses from the
@@ -36,8 +35,6 @@ export interface WordFamily {
   translated: boolean;
   /** True when this is a translation and its English changed after it was stamped (F240). */
   stale: boolean;
-  /** The review ledger (src/lib/reviews.ts). */
-  reviews: Review[];
   /** YYYY-MM-DD: when this file (in this language) first went up, and when its meaning last changed. */
   published: string;
   updated: string;
@@ -58,7 +55,6 @@ function read(file: string, slug: string, lang: Lang, translated: boolean): Word
     lang,
     translated,
     stale,
-    reviews: parseReviews(data.reviews),
     published: data.published,
     updated: data.updated,
   };

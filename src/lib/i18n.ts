@@ -7,7 +7,7 @@ export const LANG_COOKIE_OPTIONS = { path: '/', maxAge: 365 * 86_400, sameSite: 
  * At sign-in, the language to put back in the cookie: the account's saved one, but only when this
  * browser has made no choice of its own (the cookie is the explicit current choice). F86, F94.
  */
-export const langToRestore = (cookie: string | undefined, saved: unknown): Lang | null => (isLang(cookie) || !isLang(saved) ? null : saved);
+export const langToRestore = (cookie: string | undefined, saved: unknown): Lang | null => (isOffered(cookie) || !isOffered(saved) ? null : saved);
 export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS as readonly string[]).includes(v);
 
 /**
@@ -16,15 +16,20 @@ export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS
  */
 export const HTML_LANG: Record<Lang, string> = { en: 'en', es: 'es-MX', pt: 'pt-BR' };
 
-/** Portuguese is labelled partial until a named native reviewer signs it off (decision P11). */
-export const PARTIAL_LANGS: readonly Lang[] = ['pt'];
+/**
+ * The languages a reader can choose. Portuguese stays in the repo but is not offered until a native
+ * speaker has read it (Irwin, Dec 2026): /pt/... addresses go to the English page, a saved or
+ * browser preference for Portuguese reads as English, and nothing links to it.
+ */
+export const OFFERED_LANGS: readonly Lang[] = ['en', 'es'];
+export const isOffered = (v: unknown): v is Lang => isLang(v) && OFFERED_LANGS.includes(v);
 
 /** The reader's language from a cookie value and an Accept-Language header: the choice, else the browser's, else English. */
 export function langFrom(cookie: string | undefined, acceptLanguage: string | null): Lang {
-  if (isLang(cookie)) return cookie;
+  if (isOffered(cookie)) return cookie;
   for (const part of (acceptLanguage ?? '').split(',')) {
     const code = part.trim().slice(0, 2).toLowerCase();
-    if (isLang(code)) return code;
+    if (isOffered(code)) return code;
   }
   return 'en';
 }
@@ -79,26 +84,9 @@ const dict = {
   account: { en: 'Your account', es: 'Tu cuenta', pt: 'Sua conta' },
   theme: { en: 'Theme', es: 'Tema', pt: 'Tema' },
   search: { en: 'Search', es: 'Buscar', pt: 'Buscar' },
-  notTranslated: {
-    en: '',
-    es: 'Esta pieza aún no está traducida. El texto que sigue está en inglés.',
-    pt: 'Esta peça ainda não foi traduzida. O texto a seguir está em inglês.',
-  },
-  // A translation whose English changed after it was stamped (F240, src/lib/source-hash.ts).
-  staleTranslation: {
-    en: 'The English was updated after this translation.',
-    es: 'El texto en inglés se actualizó después de esta traducción, así que puede ir un poco atrás.',
-    pt: 'O texto em inglês foi atualizado depois desta tradução, então ela pode estar um pouco atrasada.',
-  },
   readEnglish: { en: 'Read the English', es: 'Leer la versión en inglés', pt: 'Ler a versão em inglês' },
   // A badge on an item whose text is still English only.
   inEnglish: { en: '', es: 'En inglés', pt: 'Em inglês' },
-  partial: { en: 'partial', es: 'parcial', pt: 'parcial' },
-  partialNote: {
-    en: 'Portuguese (partial): much of the site is still in English.',
-    es: 'Portugués (parcial): buena parte del sitio sigue en inglés.',
-    pt: 'Português (parcial): boa parte do site ainda está em inglês.',
-  },
   markDone: { en: 'Mark as done', es: 'Marcar como hecho', pt: 'Marcar como feito' },
   done: { en: 'Done', es: 'Hecho', pt: 'Feito' },
   statusDone: { en: 'done', es: 'hecho', pt: 'feito' },
@@ -176,26 +164,17 @@ export function sessionTime(minutes: number, lang: Lang, practice = true): strin
   return `${about} · ${{ en: 'then a week to try it', es: 'luego una semana para practicarla', pt: 'depois uma semana para praticar' }[lang]}`;
 }
 
-/** The study course's language line on a Spanish or Portuguese page: "5 de 19 lecciones…" (F76, F172). */
-export function studyCoverage(translated: number, total: number, lang: Lang): string {
-  if (lang === 'en') return '';
-  return {
-    es: `${translated} de ${total} lecciones ya están en español; las demás siguen en inglés por ahora, con el título y la interfaz en español. Las marcamos con EN.`,
-    pt: `${translated} de ${total} lições já estão em português; as demais ainda estão em inglês, com o título e a interface em português. Elas estão marcadas com EN.`,
-  }[lang];
-}
-
 /**
  * The line under the passage reader on a course session. The reader shows the English World
  * English Bible; the guide quotes the passage in the reader's language only when the session is
- * translated, and those quotes are our own working translations (decision P5). An untranslated
+ * translated, and those quotes are our own translation (decision P5). An untranslated
  * session makes no claim about the guide (F81, F89).
  */
 export function passageNote(lang: Lang, translated: boolean): string | undefined {
   if (lang === 'en') return undefined;
   const base = { es: 'Texto en inglés (World English Bible, dominio público).', pt: 'Texto em inglês (World English Bible, domínio público).' }[lang];
   if (!translated) return base;
-  return `${base} ${{ es: 'La guía cita el pasaje en español, en una traducción de trabajo.', pt: 'O guia cita a passagem em português, numa tradução de trabalho.' }[lang]}`;
+  return `${base} ${{ es: 'Las citas en español de la guía son traducción nuestra.', pt: 'As citações em português do guia são tradução nossa.' }[lang]}`;
 }
 export const t = (key: Key, lang: Lang) => dict[key][lang] || dict[key].en;
 

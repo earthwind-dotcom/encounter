@@ -4,7 +4,7 @@ import { getPractice, getPractices } from '@/lib/practices';
 import { getFirstWeeks, getFollowPiece } from '@/lib/follow';
 import { getFamilies, getFamily } from '@/lib/word-families';
 import { getLesson } from '@/lib/study';
-import { LANGS, type Lang } from '@/lib/i18n';
+import { OFFERED_LANGS, type Lang } from '@/lib/i18n';
 import { HREFLANG, isLocalizable, lhref } from '@/lib/lang-url';
 
 const BASE = process.env.SITE_URL ?? (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : 'http://localhost:3000');
@@ -35,14 +35,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 /** The languages a page is really written in: a content page's untranslated editions are left out. */
 function editions(path: string): Lang[] {
-  const has = (f: (l: Lang) => { translated: boolean } | null) => LANGS.filter((l) => l === 'en' || !!f(l)?.translated);
+  const has = (f: (l: Lang) => { translated: boolean } | null) => OFFERED_LANGS.filter((l) => l === 'en' || !!f(l)?.translated);
   let m: RegExpExecArray | null;
   if ((m = /^\/questions\/([^/]+)$/.exec(path))) return has((l) => getQuestion(m![1], l));
   if ((m = /^\/practices\/([^/]+)$/.exec(path))) return has((l) => getPractice(m![1], l));
   if ((m = /^\/study\/families\/([^/]+)$/.exec(path))) return has((l) => getFamily(m![1], l));
   if ((m = /^\/course\/(\d+)$/.exec(path))) return has((l) => getSession(Number(m![1]), l));
   if ((m = /^\/study\/(\d+)$/.exec(path))) return has((l) => getLesson(Number(m![1]), l));
-  return [...LANGS];
+  return [...OFFERED_LANGS];
 }
 
 /**

@@ -15,7 +15,7 @@ prompt:
   hint: "La que te conmovió, o la que todavía no podías decir. Las dos vale la pena escribirlas."
   placeholder: "La línea en la que me seguía deteniendo fue…"
 sources:
-  - "English Language Liturgical Consultation (ELLC), *Praying Together* (1988). El texto inglés común del Credo; aquí va en una traducción de trabajo al español."
+  - "English Language Liturgical Consultation (ELLC), *Praying Together* (1988). El texto inglés común del Credo; aquí va en una traducción nuestra al español."
   - "J. N. D. Kelly, *Early Christian Creeds* (3.ª ed., Longman, 1972). La historia de referencia sobre cómo se formaron los credos."
   - "Ben Myers, *The Apostles' Creed: A Guide to the Ancient Catechism* (Lexham Press, 2018). Capítulos breves, una línea a la vez."
 published: 2026-12-11
@@ -27,7 +27,7 @@ source_hash: d1b27d41d295
 
 Un credo es un resumen breve de lo que creen los cristianos. La palabra viene del latín *credo*,
 "creo". El que más conocen las iglesias de Occidente se llama el Credo de los Apóstoles. Aquí va en
-una traducción de trabajo del texto común en inglés:
+una traducción nuestra del texto común en inglés:
 
 > Creo en Dios, el Padre todopoderoso, creador del cielo y de la tierra.
 >

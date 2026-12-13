@@ -45,7 +45,6 @@ const isPrivate = (cc: string) => /private/.test(cc) && /no-store/.test(cc);
 const CACHED: { url: string; file: string }[] = [
   { url: '/', file: 'en.html' },
   { url: '/es', file: 'es.html' },
-  { url: '/pt', file: 'pt.html' },
   { url: '/questions', file: 'en/questions.html' },
   { url: '/questions/hell', file: 'en/questions/hell.html' },
   { url: '/es/questions/hell', file: 'es/questions/hell.html' },
@@ -117,7 +116,9 @@ for (const { url, file } of CACHED) {
 const lang = (html: string) => /<html lang="([^"]+)"/.exec(html)?.[1];
 expect(lang((await get('/questions/hell')).body) === 'en', '/questions/hell should be English');
 expect(lang((await get('/es/questions/hell')).body) === 'es-MX', '/es/questions/hell should be Spanish');
-expect(lang((await get('/pt/questions/hell')).body) === 'pt-BR', '/pt/questions/hell should be Portuguese');
+// Portuguese isn't offered yet (src/lib/i18n.ts OFFERED_LANGS): its addresses go to the English page.
+const pt = await fetch(`${BASE}/pt/questions/hell`, { headers: { 'user-agent': UA }, redirect: 'manual' });
+expect(pt.status === 307 && new URL(pt.headers.get('location') ?? '', BASE).pathname === '/questions/hell', `/pt/questions/hell should go to /questions/hell (got ${pt.status} ${pt.headers.get('location')})`);
 expect(lang((await get('/es/questions/hell', member)).body) === 'es-MX', 'member /es/questions/hell should be Spanish');
 
 // The preferred-language redirect: unchanged, private.

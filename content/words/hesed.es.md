@@ -73,9 +73,9 @@ mitad están en los Salmos. *[consensus]*
   pueblo responde: "porque su amor fiel es para siempre". Veintiséis versículos, veintiséis veces.
 - **Una historia de familia.** El libro de Rut es hesed en acción. Noemí pide que Dios trate con bondad
   a sus nueras, como ellas la trataron a ella (Rut 1:8). Booz alaba a Rut: "esta última bondad tuya es
-  mayor que la primera" (3:10; traducción de trabajo).
+  mayor que la primera" (3:10; traducción nuestra).
 - **Una queja.** Jonás huye de Nínive porque conoce demasiado bien a Dios: "sabía que tú eres un Dios
-  clemente y compasivo, lento para la ira y grande en amor fiel" (Jonás 4:2; traducción de trabajo). Es
+  clemente y compasivo, lento para la ira y grande en amor fiel" (Jonás 4:2; traducción nuestra). Es
   Éxodo 34:6, dicho con los dientes apretados. No quería que el hesed de Dios llegara a sus enemigos.
 - **Después del desastre.** Entre las ruinas de Jerusalén, un poeta se aferra a ella: "Por el amor fiel
   del SEÑOR no hemos sido consumidos... se renuevan cada mañana" (Lamentaciones 3:22-23; traducción de
@@ -87,7 +87,7 @@ Cuando el Antiguo Testamento se tradujo al griego, hesed se tradujo casi siempre
 "misericordia". *[consensus]* Así llega hasta Jesús. "Misericordia quiero, y no sacrificio", dice Oseas
 6:6, usando hesed. Jesús lo cita dos veces en Mateo, las dos ante gente que objeta a la compañía que
 tiene o a lo que hacen sus seguidores en sábado: "Vayan y aprendan qué significa: 'Misericordia quiero,
-y no sacrificio'" (Mateo 9:13, también 12:7; traducción de trabajo).
+y no sacrificio'" (Mateo 9:13, también 12:7; traducción nuestra).
 
 Así que cuando los Evangelios muestran a Jesús comiendo con los de afuera y sanando en sábado, lo
 presentan como el Dios de Éxodo 34 haciendo lo que siempre dijo que era. *[our read]*

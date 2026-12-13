@@ -10,7 +10,7 @@ import { getSessions } from '@/lib/content';
 import { lastVisits, pickUp } from '@/lib/last-visited';
 import { currentIn, pathStates } from '@/lib/learner-home';
 import { currentStudy } from '@/lib/notebook';
-import { numberWord, pick, studyCoverage, t, type Lang } from '@/lib/i18n';
+import { numberWord, pick, t, type Lang } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
 import { canOpen } from '@/lib/access';
 import { JoinPanel } from '@/components/member-gate';
@@ -165,12 +165,6 @@ export default async function StudyPage() {
         />
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          {/* Which lessons are still English (the path marks them EN): beside the path, not above it, so the first stop stays in the first screen. */}
-          {!lessons.every((l) => l.translated) && (
-            <p className="article m-0">
-              <span className="xlate block !mt-0">{studyCoverage(lessons.filter((l) => l.translated).length, total, lang)}</span>
-            </p>
-          )}
           {!user && (
             <JoinPanel
               lang={lang}

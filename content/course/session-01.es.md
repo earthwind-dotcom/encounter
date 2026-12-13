@@ -26,7 +26,7 @@ source_hash: c6d01159fa1a
 > entre nosotros, tal como nos los transmitieron quienes desde el principio fueron testigos
 > oculares y servidores de la palabra, también a mí me pareció bien, después de investigarlo
 > todo con cuidado desde el principio, escribírtelo en orden, excelentísimo Teófilo, para que
-> conozcas la verdad de las cosas en las que has sido instruido. *(traducción de trabajo; compárala con tu Biblia)*
+> conozcas la verdad de las cosas en las que has sido instruido. *(traducción nuestra; compárala con tu Biblia)*
 
 *Tipo de escrito: la apertura formal de una obra de historia antigua, dedicada a un patrocinador.*
 

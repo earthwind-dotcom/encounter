@@ -16,11 +16,11 @@ import { BAR, DOORS, FINISH, IMPRESSION } from '../src/lib/finish.ts';
 const BASE = process.env.BASE ?? 'http://localhost:3571';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:finish runs against a local server only, not ${BASE}`);
 const SHOTS = process.env.SHOTS;
-const LANGS = ['en', 'es', 'pt'] as const;
+const LANGS = ['en', 'es'] as const; // Portuguese isn't offered yet (OFFERED_LANGS)
 type L = (typeof LANGS)[number];
 // The offer page has a Spanish and a Portuguese address (src/lib/lang-url.ts); /course/complete does not.
 const OFFER = (lang: L) => `${lang === 'en' ? '' : `/${lang}`}/course/pathway/offer`;
-const HTML_LANG: Record<L, string> = { en: 'en', es: 'es', pt: 'pt' };
+const HTML_LANG: Record<L, string> = { en: 'en', es: 'es' };
 
 const failures: string[] = [];
 const expect = (ok: boolean, what: string) => void (ok || failures.push(what));

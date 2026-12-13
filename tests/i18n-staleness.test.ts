@@ -56,7 +56,6 @@ describe('the seeded content', () => {
   });
   it('the reader note has Spanish and Portuguese copy', () => {
     for (const lang of ['es', 'pt'] as const) {
-      expect(t('staleTranslation', lang)).not.toBe(t('staleTranslation', 'en'));
       expect(t('readEnglish', lang)).not.toBe(t('readEnglish', 'en'));
     }
   });

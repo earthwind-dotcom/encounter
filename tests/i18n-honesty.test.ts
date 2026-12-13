@@ -5,7 +5,7 @@ import { getPractices, PRACTICE_HEADINGS } from '@/lib/practices';
 import { getSession, getSessions } from '@/lib/content';
 import { getLessons, studyModules } from '@/lib/study';
 import { courseModules } from '@/lib/course-outline';
-import { HTML_LANG, passageNote, studyCoverage, t } from '@/lib/i18n';
+import { HTML_LANG, passageNote, t } from '@/lib/i18n';
 
 /**
  * The i18n honesty pass (critic panel PR 8): what a Spanish or Portuguese reader is told about
@@ -72,9 +72,9 @@ describe('the course passage note', () => {
     expect(passageNote('pt', false)).toBe('Texto em inglês (World English Bible, domínio público).');
   });
 
-  it('says the Spanish quotes are working translations, and adds nothing in English', () => {
+  it('says the Spanish quotes are our own translation, and adds nothing in English', () => {
     expect(getSession(1, 'es')?.translated).toBe(true);
-    expect(passageNote('es', true)).toMatch(/traducción de trabajo/);
+    expect(passageNote('es', true)).toMatch(/traducción nuestra/);
     expect(passageNote('en', true)).toBeUndefined();
   });
 
@@ -90,15 +90,6 @@ describe('the course passage note', () => {
 });
 
 describe('which lessons are still English', () => {
-  it('counts the translated study lessons instead of saying nothing is translated', () => {
-    const es = getLessons('es');
-    const k = es.filter((l) => l.translated).length;
-    expect(k).toBeGreaterThan(0);
-    expect(studyCoverage(k, es.length, 'es')).toContain(`${k} de ${es.length} lecciones`);
-    expect(studyCoverage(k, es.length, 'pt')).toContain(`${k} de ${es.length} lições`);
-    expect(studyCoverage(k, es.length, 'en')).toBe('');
-  });
-
   it('puts an EN chip on exactly the untranslated rows of the outline', () => {
     for (const lang of ['es', 'pt'] as const) {
       const rows = studyModules(lang, new Set()).flatMap((m) => m.lessons);
@@ -120,7 +111,7 @@ describe('wording', () => {
     expect(t('inEnglish', 'es')).toBe('En inglés');
     expect(t('inEnglish', 'pt')).toBe('Em inglês');
     expect(HTML_LANG).toEqual({ en: 'en', es: 'es-MX', pt: 'pt-BR' });
-    expect(read(path.join(ROOT, 'src/components/lang-switch.tsx'))).toMatch(/PARTIAL_LANGS/);
+    expect(read(path.join(ROOT, 'src/components/lang-switch.tsx'))).toMatch(/OFFERED_LANGS/);
   });
 
   it('translates the hell sentence correctly and addresses readers without a default masculine', () => {
@@ -149,14 +140,14 @@ describe('Bible quotations in Spanish and Portuguese (decision P5)', () => {
     for (const { file } of translatedFiles()) for (const s of NVI) expect(read(file), `${path.relative(ROOT, file)}: ${s}`).not.toContain(s);
   });
 
-  it('labels every quoted passage with a reference as a working translation', () => {
+  it('labels every quoted passage with a reference as our own translation', () => {
     let checked = 0;
     for (const { file, lang } of translatedFiles()) {
       const blocks = read(file).match(/(?:^ *>.*\n?)+/gm) ?? [];
       checked += blocks.length;
       for (const b of blocks) {
         if (!/\((?:[1-3]? ?[A-ZÁÉÍÓÚ][\p{L}]+ )?\d+:\d+/u.test(b)) continue;
-        expect(b, path.relative(ROOT, file)).toMatch(lang === 'es' ? /traducci[oó]n(es)? de trabajo|traducci[oó]n(es)? cercana/i : /tradução de trabalho/i);
+        expect(b, path.relative(ROOT, file)).toMatch(lang === 'es' ? /traducci[oó]n(es)? nuestras?|traducci[oó]n(es)? de trabajo|traducci[oó]n(es)? cercana/i : /tradução de trabalho/i);
       }
     }
     expect(checked).toBeGreaterThan(20);

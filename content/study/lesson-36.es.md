@@ -94,7 +94,7 @@ Después, el centro del capítulo:
 
 > Miraba yo en las visiones de la noche, y vi que con las nubes del cielo venía uno como un hijo de
 > hombre; llegó hasta el Anciano de Días, y lo acercaron delante de él. Y se le dio dominio, gloria y
-> reino, para que todos los pueblos, naciones y lenguas le sirvieran. (7:13-14; traducción de trabajo)
+> reino, para que todos los pueblos, naciones y lenguas le sirvieran. (7:13-14; traducción nuestra)
 
 **El contraste.** Las bestias *suben* del mar. El hijo de hombre viene *con las nubes* del cielo. Las
 bestias toman el poder desgarrando y devorando. A él se le *da*. Ellas son animales; él es "como un hijo

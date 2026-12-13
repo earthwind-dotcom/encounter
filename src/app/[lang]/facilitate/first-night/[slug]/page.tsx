@@ -14,7 +14,6 @@ import { FollowSpread } from '@/components/follow/follow-parts';
 import { JourneyTrack } from '@/components/lms/journey-track';
 import { LearnerTools } from '@/components/learner-tools';
 import { ReadingProgress } from '@/components/reading';
-import { StaleNote } from '@/components/stale-note';
 import { lhref, localizeLinks } from '@/lib/lang-url';
 
 /** A plate for each piece, from the photographs the site already credits. */
@@ -74,8 +73,6 @@ export default async function FirstNightPiece({ params }: { params: Promise<{ sl
         <p className="sans mt-5 inline-flex items-center gap-1.5 text-small text-[var(--ink-soft)]">
           <Clock size={14} aria-hidden="true" className="text-[var(--faint)]" /> {piece.minutes} {pick(FN.minutes, lang)}
         </p>
-        {!piece.translated && lang !== 'en' && <p className="article mt-4"><span className="xlate block">{t('notTranslated', lang)}</span></p>}
-        {piece.stale && <StaleNote lang={lang} className="article mt-4" />}
       </FollowSpread>
 
       <div className="glass no-print mt-10 rounded-surface p-4 sm:p-5">

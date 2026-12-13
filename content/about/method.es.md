@@ -6,8 +6,8 @@ eyebrow: "Acerca de 02 · Método y fuentes"
 lede: "Todo lo que se publica aquí descansa sobre una hoja de trabajo que llevó mucho más tiempo que la pieza misma."
 revised: "28 de septiembre de 2026"
 published: 2026-09-28
-updated: 2026-12-10
-source_hash: 10d1d9d655fa
+updated: 2026-12-12
+source_hash: b006a6ddca76
 ---
 
 ## La secuencia
@@ -59,8 +59,7 @@ un muro de pago.
 
 Si algo aquí está mal, hay que corregirlo, no defenderlo. Un sitio que etiqueta su propia
 confianza no tiene por qué ponerse delicado con un error. Avísanos por
-[Habla con alguien](/talk); una persona real lee cada mensaje. Las correcciones se enumeran en
-la [página de estado](/about/status).
+[Habla con alguien](/talk); una persona real lee cada mensaje.
 
 ## Una nota sobre la voz
 

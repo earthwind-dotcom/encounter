@@ -6,7 +6,7 @@ eyebrow: "About 02 · Method & sources"
 lede: "Everything published here sits on top of a worksheet that took a great deal longer than the piece did."
 revised: "28 September 2026"
 published: 2026-09-28
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## The sequence
@@ -57,8 +57,7 @@ All of the content here is open and free, and the free account is an invitation,
 
 If something here is wrong, it should be fixed, not defended. A site that labels its own
 confidence has no business being precious about a mistake. Tell us through
-[Talk to someone](/talk); a real person reads every message. Corrections are listed on the
-[status page](/about/status).
+[Talk to someone](/talk); a real person reads every message.
 
 ## A note on the voice
 

@@ -1,10 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { createElement } from 'react';
-import { UntranslatedNote } from '@/components/untranslated-note';
-import { t } from '@/lib/i18n';
 
 /**
  * Scripture in the first phone screen (the follow-up to #98): the layout moves that keep the
@@ -13,31 +9,11 @@ import { t } from '@/lib/i18n';
  */
 const read = (f: string) => readFileSync(path.resolve(__dirname, '..', f), 'utf8');
 
-describe('the "not translated yet" note', () => {
-  it('is a one-line chip on phones that opens to the full sentence', () => {
-    for (const lang of ['es', 'pt'] as const) {
-      const html = renderToStaticMarkup(createElement(UntranslatedNote, { lang, variant: 'chip' }));
-      expect(html).toMatch(/^<details class="xlate-chip[^"]*sm:hidden"/);
-      expect(html).toContain(`${t('inEnglish', lang)}`);
-      // Nothing is lost: the full note is inside the chip.
-      expect(html).toContain(t('notTranslated', lang));
-    }
-  });
-
-  it('keeps the dashed notice from sm up, and says nothing in English', () => {
-    const full = renderToStaticMarkup(createElement(UntranslatedNote, { lang: 'pt', variant: 'full' }));
-    expect(full).toContain('hidden sm:block');
-    expect(full).toContain(`<span class="xlate block">${t('notTranslated', 'pt')}</span>`);
-    expect(renderToStaticMarkup(createElement(UntranslatedNote, { lang: 'en', variant: 'chip' }))).toBe('');
-    expect(renderToStaticMarkup(createElement(UntranslatedNote, { lang: 'en', variant: 'full' }))).toBe('');
-  });
-
-  it('is used by both lesson routes, chip in the meta line and notice under the header', () => {
+describe('no "not translated yet" notices (launch, Dec 2026)', () => {
+  it('lesson routes show the English text without a notice', () => {
     for (const f of ['src/app/[lang]/course/[n]/page.tsx', 'src/app/[lang]/study/[n]/page.tsx']) {
       const src = read(f);
-      expect(src, f).toMatch(/<UntranslatedNote lang=\{lang\} variant="chip" \/>/);
-      expect(src, f).toMatch(/<UntranslatedNote lang=\{lang\} variant="full" \/>/);
-      expect(src, f).not.toContain("t('notTranslated'");
+      expect(src, f).not.toMatch(/UntranslatedNote|notTranslated|StaleNote/);
     }
   });
 });

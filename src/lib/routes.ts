@@ -30,6 +30,10 @@ export const MOVED: Redirect[] = [
   { source: '/course/pathway', destination: `${GROUP_PATHWAY_BASE}/overview`, permanent: true },
   { source: '/facilitate/pathway', destination: `${GROUP_PATHWAY_BASE}/overview`, permanent: true },
   { source: '/course/gospel-plainly', destination: GOSPEL_PLAINLY_HREF, permanent: true },
+  // Retired at launch (Dec 2026): the status, plans and reviewer pages.
+  ...['status', 'coming', 'reviewers'].flatMap((slug) =>
+    ['', '/es', '/pt'].map((pre) => ({ source: `${pre}/about/${slug}`, destination: `${pre}/about`, permanent: true as const })),
+  ),
 ];
 
 /** Where an old address now lives, or null if it didn't move. */

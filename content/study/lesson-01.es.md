@@ -61,7 +61,7 @@ Luego haces el mismo paso con **tu propio pasaje**, en tu cuaderno. Elige uno ah
 
 Algunas cosas prácticas:
 
-- **Usa una traducción que puedas leer.** El sitio muestra la World English Bible, una traducción en inglés de uso libre. Ayuda tener también una en español: la que tengas en casa sirve, y Bible Gateway y STEPBible te dejan leer varias gratis en línea. Las citas de la Biblia en estas lecciones son traducciones de trabajo nuestras, hechas desde el inglés; compáralas con tu Biblia.
+- **Usa una traducción que puedas leer.** El sitio muestra la World English Bible, una traducción en inglés de uso libre. Ayuda tener también una en español: la que tengas en casa sirve, y Bible Gateway y STEPBible te dejan leer varias gratis en línea. Las citas de la Biblia en estas lecciones son traducciones nuestras, hechas desde el inglés; compáralas con tu Biblia.
 - **Cada paso tiene un tiempo.** La línea bajo el título de cada lección dice más o menos cuánto toma el paso del cuaderno. Algunos toman diez minutos, otros una o dos horas. No apures los largos.
 - **Tu cuaderno se guarda solo** y solo tú puedes verlo. Para la última lección será un estudio completo de tu pasaje, escrito por ti.
 
