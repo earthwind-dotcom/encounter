@@ -1985,7 +1985,9 @@ html:has(.annotated) .dawn i { opacity: .38; }
   box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 14px 30px -14px rgb(20 10 4 / .55);
   transition: transform .2s var(--ease), box-shadow .2s var(--ease);
 }
-.leave-quickly:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 18px 34px -14px rgb(20 10 4 / .6); }
+@media (hover: hover) {
+  .leave-quickly:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 18px 34px -14px rgb(20 10 4 / .6); }
+}
 .leave-quickly:active { transform: translateY(0); }
 .leave-quickly:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { .leave-quickly { transition: none; } .leave-quickly:hover { transform: none; } }
