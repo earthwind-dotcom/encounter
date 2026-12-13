@@ -53,7 +53,7 @@ const COPY = {
   g3who: { en: 'Only you. The admin sees totals, never names', es: 'Solo tú. El administrador ve totales, nunca nombres', pt: 'Só você. O administrador vê totais, nunca nomes' },
   g3how: { en: 'Until you change it, pick “I’d rather not say”, or delete your account', es: 'Hasta que la cambies, elijas «Prefiero no decirlo» o borres tu cuenta', pt: 'Até você mudar, escolher “Prefiro não dizer” ou excluir sua conta' },
   g4: { en: 'Sessions or lessons you’ve marked done, and whether you came to a group meeting', es: 'Sesiones o lecciones que marcaste como hechas, y si viniste a una reunión de grupo', pt: 'Sessões ou lições que você marcou como feitas, e se você veio a um encontro do grupo' },
-  g4who: { en: 'You, and the leaders of a group you join', es: 'Tú, y quienes dirigen un grupo al que te unas', pt: 'Você, e quem conduz um grupo em que você entrar' },
+  g4who: { en: 'You, the leaders of a group you join, and the site’s admin', es: 'Tú, quienes dirigen un grupo al que te unas, y el administrador del sitio', pt: 'Você, quem conduz um grupo em que você entrar, e o administrador do site' },
   g4how: { en: 'Until you delete your account; a group’s register, until you leave the group', es: 'Hasta que borres tu cuenta; la lista de un grupo, hasta que salgas del grupo', pt: 'Até você excluir sua conta; a lista de um grupo, até você sair do grupo' },
   g5: { en: 'A message you send through Talk', es: 'Un mensaje que envías en Habla con alguien', pt: 'Uma mensagem que você envia pelo Fale com alguém' },
   g5who: { en: 'Only Irwin', es: 'Solo Irwin', pt: 'Só o Irwin' },
@@ -77,7 +77,11 @@ const COPY = {
     pt: 'Não conseguimos ver sua senha. Também guardamos seu idioma, quando você entrou e quando acessou pela última vez.',
   },
   a2b: { en: 'What you’ve marked as done', es: 'Lo que has marcado como hecho', pt: 'O que você marcou como feito' },
-  a2: { en: ', so we can show you where you are.', es: ', para mostrarte dónde vas.', pt: ', para mostrar onde você está.' },
+  a2: {
+    en: ', so we can show you where you are. The site’s admin can see which sessions and lessons you’ve completed and when, which Hard Questions and Library articles you’ve marked read, which groups you’re in, and when you were last active. Not what you wrote: your notes, notebook and messages stay out of that view.',
+    es: ', para mostrarte dónde vas. El administrador del sitio puede ver qué sesiones y lecciones completaste y cuándo, qué Preguntas difíciles y artículos de la biblioteca marcaste como leídos, en qué grupos estás y cuándo estuviste activo por última vez. No lo que escribiste: tus notas, tu cuaderno y tus mensajes quedan fuera de esa vista.',
+    pt: ', para mostrar onde você está. O administrador do site pode ver quais sessões e lições você concluiu e quando, quais Perguntas difíceis e artigos da biblioteca você marcou como lidos, em quais grupos você está e quando esteve ativo pela última vez. Não o que você escreveu: suas notas, seu caderno e suas mensagens ficam fora dessa visão.',
+  },
   a3b: { en: 'Your notes and your study notebook.', es: 'Tus notas y tu cuaderno de estudio.', pt: 'Suas notas e seu caderno de estudo.' },
   a3: {
     en: 'Private to you: no facilitator or group can see them, and no page in the app shows them to anyone else. They’re stored on our server as ordinary text, not encrypted, so the person who runs the database (Irwin) could technically open them. He doesn’t, and we never share them.',
@@ -87,7 +91,11 @@ const COPY = {
   a6b: { en: 'The days you check in on a practice', es: 'Los días que registras una práctica', pt: 'Os dias em que você registra uma prática' },
   a6: { en: ', to show your week. No facilitator or group sees them.', es: ', para mostrarte tu semana. Ningún facilitador ni grupo los ve.', pt: ', para mostrar sua semana. Nenhum facilitador ou grupo vê.' },
   a7b: { en: 'Where you left off', es: 'Dónde te quedaste', pt: 'Onde você parou' },
-  a7: { en: ': the last lesson and Library article you opened, so your page can say “pick up here.”', es: ': la última lección y el último artículo de la biblioteca que abriste, para que tu página te diga «sigue aquí».', pt: ': a última lição e o último artigo da biblioteca que você abriu, para sua página dizer “continue daqui”.' },
+  a7: {
+    en: ': the last lesson and Library article you opened, so your page can say “pick up here.” The admin sees only when, as your last activity, never which one.',
+    es: ': la última lección y el último artículo de la biblioteca que abriste, para que tu página te diga «sigue aquí». El administrador solo ve cuándo, como tu última actividad, nunca cuál.',
+    pt: ': a última lição e o último artigo da biblioteca que você abriu, para sua página dizer “continue daqui”. O administrador só vê quando, como sua última atividade, nunca qual.',
+  },
   a4b: { en: 'Where you are with following Jesus', es: 'Dónde estás en cuanto a seguir a Jesús', pt: 'Onde você está em relação a seguir Jesus' },
   a4: {
     en: ', only if you choose to say. It’s for you, not a scoreboard. Choosing “I’d rather not say” deletes it. The admin sees only how many people chose “Ready to start” or “Following,” never who.',

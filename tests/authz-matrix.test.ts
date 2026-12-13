@@ -461,7 +461,11 @@ async function visit(key: string, file: string, w: World): Promise<'allow' | 'de
     const { NextRequest } = await import('next/server');
     result = await settle(handler(new NextRequest(`http://localhost${url}`, init)));
   } else {
-    const params = key.startsWith('/facilitate/groups/[id]') ? { id: String(w.cohort.id) } : (PARAMS[key] ?? {});
+    const params = key.startsWith('/facilitate/groups/[id]')
+      ? { id: String(w.cohort.id) }
+      : key === '/facilitate/learners/[id]'
+        ? { id: String(w.ids.other) }
+        : (PARAMS[key] ?? {});
     const Page = mod.default as (p: unknown) => unknown;
     result = await settle(Page({ params: Promise.resolve(params), searchParams: Promise.resolve({}) }));
   }

@@ -8,7 +8,7 @@ import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, BarChart3, BookHeart, HeartHandshake, LayoutList, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
+import { ArrowRight, BarChart3, GraduationCap, BookHeart, HeartHandshake, LayoutList, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
 import { DESK as SAFE_DESK, DESK_STEPS, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
@@ -16,6 +16,7 @@ import { SUGGEST } from '@/lib/suggest-copy';
 import { DESK } from '@/lib/desk-copy';
 import { lhref } from '@/lib/lang-url';
 import { cleanCursor, cleanPeopleQuery, listUsers, stageCounts, type UserRow } from '@/lib/repo';
+import { LEARNERS } from '@/lib/learner-copy';
 
 const COPY = {
   conversations: { en: 'Conversations', es: 'Conversaciones', pt: 'Conversas' },
@@ -39,9 +40,9 @@ const COPY = {
   general: { en: 'general', es: 'general', pt: 'geral' },
   people: { en: 'People and roles', es: 'Personas y roles', pt: 'Pessoas e papéis' },
   rolesNote: {
-    en: 'Facilitators can read the facilitator guides and run their own groups. Only admins read Talk messages. Nobody can read anyone’s notes.',
-    es: 'Los facilitadores pueden leer las guías para facilitadores y dirigir sus propios grupos. Solo los administradores leen los mensajes de Habla con alguien. Nadie puede leer las notas de nadie.',
-    pt: 'Facilitadores podem ler os guias do facilitador e conduzir seus próprios grupos. Só administradores leem as mensagens do Fale com alguém. Ninguém pode ler as notas de ninguém.',
+    en: 'Facilitators can read the facilitator guides and run their own groups. Only admins read Talk messages and see which lessons someone has completed. Nobody can read anyone’s notes.',
+    es: 'Los facilitadores pueden leer las guías para facilitadores y dirigir sus propios grupos. Solo los administradores leen los mensajes de Habla con alguien y ven qué lecciones completó cada persona. Nadie puede leer las notas de nadie.',
+    pt: 'Facilitadores podem ler os guias do facilitador e conduzir seus próprios grupos. Só administradores leem as mensagens do Fale com alguém e veem quais lições cada pessoa concluiu. Ninguém pode ler as notas de ninguém.',
   },
   guides: { en: 'Guides and groups', es: 'Guías y grupos', pt: 'Guias e grupos' },
   facIntro: {
@@ -158,6 +159,12 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
           </Link>
         )}
         {me.role === 'admin' && (
+          <Link href={lhref(lang, '/facilitate/learners')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-learners-link>
+            <IconTile><GraduationCap size={19} /></IconTile>
+            <span className="flex-1"><span className="kicker">{pick(LEARNERS.kicker, lang)}</span><span className="block font-medium">{pick(LEARNERS.link, lang)}</span></span>
+          </Link>
+        )}
+        {me.role === 'admin' && (
           <Link href={lhref(lang, '/facilitate/content')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-content-desk-link>
             <IconTile><LayoutList size={19} /></IconTile>
             <span className="flex-1"><span className="kicker">{pick(DESK.kicker, lang)}</span><span className="block font-medium">{pick(DESK.link, lang)}</span></span>
@@ -257,7 +264,7 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
               <tbody>
                 {people.users.map((u) => (
                   <tr key={u.id} className="border-t border-[var(--rule)] hover:bg-[var(--glass-inner-hover)]">
-                    <td className="px-3 py-2.5 font-medium">{u.name}</td>
+                    <td className="px-3 py-2.5 font-medium"><Link href={lhref(lang, `/facilitate/learners/${u.id}`)} className="-my-2.5 inline-flex min-h-11 items-center" title={pick(LEARNERS.progressOf, lang)} data-person-progress>{u.name}</Link></td>
                     <td className="mono px-3 text-micro text-[var(--ink-soft)]">{u.email}</td>
                     <td className="px-3"><span className={`pill ${u.role === 'admin' ? 'pill-accent' : u.role === 'facilitator' ? 'pill-ok' : ''}`}>{pick(ROLE[u.role as keyof typeof ROLE], lang) || u.role}</span></td>
                     <td className="whitespace-nowrap px-3 text-right">
