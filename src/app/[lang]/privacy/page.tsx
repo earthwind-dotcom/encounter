@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 import { GROUP_PRIVACY } from '@/lib/join';
+import { SAFE_LINK, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { getLang } from '@/lib/lang';
 import { pick, type Lang } from '@/lib/i18n';
 import { PageHeader } from '@/components/ui';
@@ -130,6 +131,12 @@ const COPY = {
     es: 'Guardamos lo que escribiste, la página a la que se refiere y el nombre de tu cuenta, para que una persona lo revise. Solo los administradores de Encounter pueden ver las sugerencias. No se publican ni se envían por correo, y al borrar tu cuenta se borran.',
     pt: 'Guardamos o que você escreveu, a página a que se refere e o nome da sua conta, para que uma pessoa possa conferir. Só os administradores do Encounter podem ver as sugestões. Elas não são publicadas nem enviadas por e-mail, e excluir sua conta as exclui.',
   },
+  safety: { en: 'If someone tells us about harm', es: 'Si alguien nos cuenta de un daño', pt: 'Se alguém nos contar sobre um dano' },
+  safetyP: {
+    en: 'What you share stays private, with one exception: if someone is in danger, or the law requires it, we can’t keep it to ourselves. Who can read what, and what we do, is set out on',
+    es: 'Lo que compartes se queda en privado, con una excepción: si alguien está en peligro, o la ley lo exige, no podemos guardárnoslo. Quién puede leer qué, y lo que hacemos, está explicado en',
+    pt: 'O que você compartilha fica em sigilo, com uma exceção: se alguém está em perigo, ou a lei exige, não podemos guardar só para nós. Quem pode ler o quê, e o que fazemos, está explicado em',
+  },
   cookies: { en: 'Cookies', es: 'Cookies', pt: 'Cookies' },
   cookiesP: {
     en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started.',
@@ -257,6 +264,10 @@ export default async function Privacy() {
           <p>{c('messageP')}</p>
           <h2>{c('suggest')}</h2>
           <p>{c('suggestP')}</p>
+          <h2>{c('safety')}</h2>
+          <p>
+            {c('safetyP')} <Link href={lhref(lang, SAFEGUARDING_PATH)}>{pick(SAFE_LINK, lang)}</Link>.
+          </p>
           <h2>{c('cookies')}</h2>
           <p>{c('cookiesP')}</p>
           <p>{c('browserP')}</p>

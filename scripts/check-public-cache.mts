@@ -61,6 +61,8 @@ const CACHED: { url: string; file: string }[] = [
   { url: '/library/roots/praus', file: 'en/library/roots/praus.html' },
   { url: '/about/method', file: 'en/about/method.html' },
   { url: '/privacy', file: 'en/privacy.html' },
+  { url: '/safeguarding', file: 'en/safeguarding.html' },
+  { url: '/es/safeguarding', file: 'es/safeguarding.html' },
 ];
 const PRIVATE = ['/you', '/account', '/talk', '/search?q=jesus', '/follow', '/signin', '/signup', '/facilitate', '/facilitate/measures', '/course/complete', '/study/notebook', '/join/ABCDEF', '/api/search?q=jesus', '/api/notebook/export'];
 

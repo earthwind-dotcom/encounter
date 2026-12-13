@@ -16,17 +16,19 @@ checklist:
   - "Nunca prometas guardar un secreto que mantiene a alguien en peligro."
 try:
   title: "Acuerden su plan como equipo"
-  body: "Antes de la primera noche, siéntate diez minutos con tu equipo. Decidan quién saldría con alguien que no está a salvo, busquen la política de protección de su iglesia y a la persona responsable, y abran juntos la página Habla con alguien para saber qué ayuda ofrece."
-  href: /talk
-  link: "Abrir Habla con alguien"
+  body: "Antes de la primera noche, siéntate diez minutos con tu equipo. Decidan quién saldría con alguien que no está a salvo, busquen la política de protección de su iglesia y a la persona responsable, y lean juntos Cómo cuidamos a las personas para conocer los pasos y la ayuda que ofrece Habla con alguien."
+  href: /safeguarding
+  link: "Leer Cómo cuidamos a las personas"
 from:
   - label: "Si alguien no está a salvo, en el kit para la noche de grupo"
     href: /facilitate/group-kit
   - label: "Habla con alguien"
     href: /talk
+  - label: "Cómo cuidamos a las personas"
+    href: /safeguarding
 published: 2026-12-11
-updated: 2026-12-11
-source_hash: b2a08a47978d
+updated: 2026-12-12
+source_hash: d64957d768bf
 ---
 
 ## Casi siempre: dale las gracias
@@ -51,6 +53,8 @@ haciéndole daño a otra persona:
 3. Primero diríjanla a ayuda real. La página [Habla con alguien](/talk) la tiene.
 4. Si su iglesia tiene una política de protección, síganla. Si alguien está en peligro, llamen a los
    servicios de emergencia.
+5. Esa misma noche, avísenle a su persona de cuidado y a quien se encarga de la protección en la
+   iglesia. [Cómo cuidamos a las personas](/safeguarding) tiene los pasos.
 
 No prometas guardar un secreto que mantiene a alguien en peligro. Puedes decir: "Me importas
 demasiado como para guardarme esto. Veamos juntos quién puede ayudar."

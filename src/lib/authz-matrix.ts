@@ -116,6 +116,7 @@ export const ROUTE_MATRIX = {
   '/practices': PUBLIC,
   '/practices/[slug]': PUBLIC,
   '/privacy': PUBLIC,
+  '/safeguarding': PUBLIC,
   '/questions': PUBLIC,
   '/questions/[slug]': PUBLIC,
   '/reset/[token]': PUBLIC,

@@ -16,16 +16,18 @@ checklist:
   - "Never promise to keep a secret that keeps someone in danger."
 try:
   title: "Agree your plan as a team"
-  body: "Before the first night, sit down with your team for ten minutes. Decide who would step out with someone who isn't safe, find your church's safeguarding policy and the person responsible for it, and open the Talk page together so you know what help it lists."
-  href: /talk
-  link: "Open the Talk page"
+  body: "Before the first night, sit down with your team for ten minutes. Decide who would step out with someone who isn't safe, find your church's safeguarding policy and the person responsible for it, and read Keeping people safe together so you know the steps and what help Talk lists."
+  href: /safeguarding
+  link: "Read Keeping people safe"
 from:
   - label: "If someone is not safe, in the group night kit"
     href: /facilitate/group-kit
   - label: "Talk to someone"
     href: /talk
+  - label: "Keeping people safe"
+    href: /safeguarding
 published: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Most of the time: thank them
@@ -48,6 +50,8 @@ If anyone says they're thinking of hurting themselves, is being hurt, or is hurt
 3. Point them to real help first. The [Talk to someone](/talk) page lists it.
 4. If your church has a safeguarding policy, follow it. If anyone is in danger, call emergency
    services.
+5. Tell your care person and your church's safeguarding lead that night.
+   [Keeping people safe](/safeguarding) has the steps.
 
 Don't promise to keep a secret that keeps someone in danger. You can say: "I care about you too
 much to keep this to myself. Let's work out together who can help."

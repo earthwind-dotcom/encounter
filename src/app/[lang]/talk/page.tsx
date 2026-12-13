@@ -13,6 +13,7 @@ import { IconTile, PageHeader } from '@/components/ui';
 import { seo } from '@/lib/seo';
 import { lhref } from '@/lib/lang-url';
 import { LeaveQuickly, LeaveQuicklyNote } from '@/components/leave-quickly';
+import { SAFE_LINK, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -55,6 +56,10 @@ export default async function Talk() {
         <p className="sans mt-8 max-w-[46ch] text-ui leading-relaxed text-[var(--ink-soft)]">
           {pick({ en: 'Not ready to write yet? That’s fine.', es: '¿Todavía no quieres escribir? Está bien.', pt: 'Ainda não quer escrever? Tudo bem.' }, lang)}{' '}
           <Link href={lhref(lang, OFFER_HREF)}>{pick({ en: 'Read what following Jesus means, in plain words', es: 'Lee qué significa seguir a Jesús, en palabras sencillas', pt: 'Leia o que significa seguir Jesus, em palavras simples' }, lang)}</Link>.
+        </p>
+        <p className="sans mt-3 max-w-[46ch] text-ui leading-relaxed text-[var(--ink-soft)]">
+          {pick({ en: 'Who reads your message, and what we do if you tell us about harm:', es: 'Quién lee tu mensaje, y qué hacemos si nos cuentas de un daño:', pt: 'Quem lê sua mensagem, e o que fazemos se você nos contar sobre um dano:' }, lang)}{' '}
+          <Link href={lhref(lang, SAFEGUARDING_PATH)}>{pick(SAFE_LINK, lang)}</Link>.
         </p>
         <LeaveQuicklyNote lang={lang} className="mt-8 max-w-[52ch]" />
         <LeaveQuickly lang={lang} />
