@@ -188,6 +188,8 @@ try {
   check(new URL(ana.page.url()).pathname !== groupPath || denied?.status() === 404, 'a member cannot open the leaders’ page');
   check(!(await ana.page.locator('main').innerText()).includes('Take attendance'), 'a member sees none of the leaders’ page');
   await ana.page.goto(`${BASE}/account`);
+  // /account streams under its loading boundary: wait for the page itself, not the skeleton.
+  await ana.page.locator('main h1').first().waitFor({ timeout: 15_000 });
   const anaAccount = await ana.page.locator('main').innerText();
   check(anaAccount.includes(groupName), 'a member sees that they are in the group');
   check(!/\b(present|absent)\b|1\/2 came|Attendance saved/i.test(anaAccount), 'a member sees nothing of the register');
@@ -249,6 +251,7 @@ try {
   await leader.getByRole('button', { name: 'Yes, remove' }).click();
   await members.locator('li', { hasText: `Ben Member ${stamp}` }).waitFor({ state: 'detached' });
   await ben.page.goto(`${BASE}/account`);
+  await ben.page.locator('main h1').first().waitFor({ timeout: 15_000 });
   check(!(await ben.page.locator('main').innerText()).includes(groupName), 'remove member: they are out of the group');
 
   // 10. A new code: the old link stops working, the new one works.
