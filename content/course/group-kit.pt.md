@@ -2,12 +2,12 @@
 title: "A noite de grupo: um kit para uma equipe pequena"
 published: 2026-11-30
 updated: 2026-12-12
-source_hash: b5be4838743e
+source_hash: dbea30a7533f
 ---
 
 Tudo o que uma equipe pequena precisa para conduzir um grupo do Encounter em uma sala de estar, um
 salão de igreja ou a sala dos fundos de um café. Pressupõe de quatro a doze pessoas, uma noite de
-cerca de noventa minutos e uma sessão de [O Curso](/course) como conteúdo. Ninguém da equipe precisa
+cerca de noventa minutos e uma sessão de [Vem e vê](/course) como conteúdo. Ninguém da equipe precisa
 de formação em teologia. Você precisa ser honesto, gentil e pontual.
 
 A forma vem de um padrão antigo que os cristãos usam no culto há muito tempo: **acolher, palavra, mesa,

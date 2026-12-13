@@ -25,6 +25,26 @@ says about God and about us.
 A sermon in Reflections, a study in Roots or Provenance, a course session and a Hard Question on
 the same passage share the same underlying work.
 
+## The words for it
+
+Scholars have names for this work. You won't need them to use Encounter, but here they are, in
+plain words.
+
+**Hermeneutics** is the study of how to interpret a text well: the rules a careful reader follows
+so that what comes out of a passage is what the writer put in. The first rule is that a passage
+means what its writer meant to its first hearers before it means anything to us.
+
+**Exegesis** is doing that work on one passage: drawing its meaning *out* of the text. Its
+opposite, **eisegesis**, reads a meaning *into* it, usually the one we brought with us.
+
+**Inductive** study starts from the evidence on the page and reaches conclusions last, instead of
+starting from a conclusion and looking for verses to support it. That is why observation always
+comes first, and why every step keeps the next one honest.
+
+All of it is taught, step by step, in [On Its Own Terms](/study): observe, investigate, interpret,
+reflect. Then six short courses take the same four steps into law, story, parables, poetry,
+prophecy and letters, because each kind of writing asks to be read differently.
+
 ## The three rules
 
 **Never invent a citation.** Every reference is checked against publisher, library or journal

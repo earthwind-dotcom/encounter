@@ -12,10 +12,10 @@ sources:
     note: "Sobre o silêncio e outras formas de as pessoas responderem ao que ouviram."
 related:
   - { href: "/practices/breath-prayer", label: "Prática: Uma frase, dita numa respiração" }
-  - { href: "/study/1", label: "Ler bem a Bíblia: Por que ler devagar?" }
+  - { href: "/study/1", label: "Nos termos dela: Por que ler devagar?" }
 published: 2026-11-30
 updated: 2026-12-12
-source_hash: 424ae510a52d
+source_hash: 0361f289c23e
 ---
 
 ## What it is
@@ -65,7 +65,7 @@ Você pode passar o tempo todo pensando em outra coisa. Escreva isso como a sua 
 consegui parar de pensar no trabalho." Em algumas semanas você vai ver um padrão.
 
 Você pode achar a passagem confusa ou até perturbadora. Ótimo. Anote a pergunta. É assim que
-[Ler bem a Bíblia](/study) começa.
+[Nos termos dela](/study) começa.
 
 ## Where this leaves you
 

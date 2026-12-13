@@ -85,7 +85,7 @@ const STATIC_PATTERNS = [
   /^\/library\/[^/]+\/[^/]+$/,
   /^\/practices\/[^/]+$/,
   /^\/questions\/[^/]+$/,
-  /^\/study\/\d+$/,
+  /^\/study\/(\d+|law|story|parable|poetry|prophecy|letter)$/,
   /^\/study\/families\/[^/]+$/,
 ];
 

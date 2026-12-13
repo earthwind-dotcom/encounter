@@ -172,8 +172,8 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
 
   const lang = await getLang();
   const tx = (k: keyof typeof C) => pick(C[k], lang);
-  // Meeting N of the schedule is the Nth unit of the group's course: a session of The Course, or a
-  // lesson of Reading the Bible Well. The register is kept by meeting number.
+  // Meeting N of the schedule is the Nth unit of the group's course: a session of Come and See, or a
+  // lesson of On Its Own Terms. The register is kept by meeting number.
   const course = GROUP_COURSES[cohort.course];
   const unitWord = pick(course.unit, lang);
   const units = groupUnits(cohort.course, lang);

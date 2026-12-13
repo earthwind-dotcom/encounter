@@ -29,12 +29,12 @@ export default async function FamiliesPage() {
   const families = getFamilies(lang);
   const ld = ldGraph(
     collectionLd({ path: '/study/families', name: pick(F.name, lang), description: pick(F.dek, lang), lang, items: families.map((f) => ({ name: f.title, path: `/study/families/${f.slug}` })) }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang), path: '/study' }, { name: pick(F.name, lang), path: '/study/families' }], lang),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: pick({ en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' }, lang), path: '/study' }, { name: pick(F.name, lang), path: '/study/families' }], lang),
   );
   return (
     <div className="shell">
       <JsonLd data={ld} />
-      <PageHeader crumb={{ href: lhref(lang, '/study'), label: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang) }} kicker={pick(F.name, lang)} title={pick(F.title, lang)} dek={pick(F.dek, lang)} />
+      <PageHeader crumb={{ href: lhref(lang, '/study'), label: pick({ en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' }, lang) }} kicker={pick(F.name, lang)} title={pick(F.title, lang)} dek={pick(F.dek, lang)} />
       <ul className="ruled m-0 mt-10 list-none p-0">
         {families.map((f) => {
           const words = familyWords(f);

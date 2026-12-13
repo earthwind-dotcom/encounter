@@ -58,9 +58,9 @@ const S = {
   session: { en: 'Session', es: 'Sesión', pt: 'Sessão' },
   lesson: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
   of: { en: '{d} of {n}', es: '{d} de {n}', pt: '{d} de {n}' },
-  study: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
+  study: { en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' },
   courseBlurb: { en: 'Trust the sources. Meet the person. {n} sessions.', es: 'Confía en las fuentes. Conoce a la persona. {n} sesiones.', pt: 'Confie nas fontes. Conheça a pessoa. {n} sessões.' },
-  studyBlurb: { en: 'Read it slowly. Read it whole. {n} lessons.', es: 'Léela despacio. Léela entera. {n} lecciones.', pt: 'Leia devagar. Leia inteira. {n} lições.' },
+  studyBlurb: { en: 'Read the Bible for yourself. {n} lessons, then six courses.', es: 'Lee la Biblia por tu cuenta. {n} lecciones y luego seis cursos.', pt: 'Leia a Bíblia por conta própria. {n} lições e depois seis cursos.' },
   practicesBlurb: { en: 'Things to try before you believe anything.', es: 'Cosas para probar antes de creer nada.', pt: 'Coisas para experimentar antes de acreditar em qualquer coisa.' },
   libraryBlurb: { en: 'The working, shown: reflections, roots and sources.', es: 'El trabajo, a la vista: reflexiones, raíces y fuentes.', pt: 'O trabalho, à mostra: reflexões, raízes e fontes.' },
   joinLede: {
@@ -95,13 +95,13 @@ async function memberPlace(user: HeaderUser, lang: Lang) {
         href: target.href,
         label: pick(S.continue, lang),
         // A study lesson's number is its id; readers see its place in the course.
-        detail: `${kind} ${item && 'pos' in item ? item.pos : target.n}${item ? `: ${item.title}` : ''}`,
+        detail: `${kind} ${item && 'trackPos' in item ? item.trackPos : target.n}${item ? `: ${item.title}` : ''}`,
       };
     }
     return {
       resume,
       course: sessions.filter((x) => done.has(`course:${x.n}`)).length,
-      study: lessons.filter((x) => done.has(`study:${x.n}`)).length,
+      study: lessons.filter((x) => x.track === 'basics' && done.has(`study:${x.n}`)).length,
     };
   } catch (err) {
     console.error('site-header: could not read progress', err);
@@ -119,7 +119,7 @@ async function memberPlace(user: HeaderUser, lang: Lang) {
 export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser | null }) {
   const c = (k: keyof typeof S) => pick(S[k], lang);
   const sessionsTotal = getSessions(lang).length;
-  const lessonsTotal = getLessons(lang).length;
+  const lessonsTotal = getLessons(lang).filter((l) => l.track === 'basics').length;
   const place = user ? await memberPlace(user, lang) : null;
   const of = (d: number, n: number) => c('of').replace('{d}', String(d)).replace('{n}', String(n));
   const progress = (d: number | null | undefined, n: number) => (d === null || d === undefined ? undefined : { done: d, total: n, text: of(d, n) });

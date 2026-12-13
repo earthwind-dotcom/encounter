@@ -13,7 +13,7 @@ sources:
   - ref: strauss-2007-four-portraits
     note: "A readable introduction to all four accounts."
 related:
-  - { href: "/study/2", label: "Reading the Bible Well: Read the whole book first" }
+  - { href: "/study/2", label: "On Its Own Terms: Read the whole book first" }
   - { href: "/questions/gospels-written-later", label: "Weren't the Gospels written decades later?" }
 published: 2026-11-30
 updated: 2026-11-30

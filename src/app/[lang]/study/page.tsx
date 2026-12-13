@@ -5,7 +5,7 @@ import { getLang } from '@/lib/lang';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { getDb } from '@/lib/db';
-import { EXAMPLE_PASSAGE, getLessons, isKindPart, isWholeStepPart, lessonKey, MOVES as STEP_ORDER, STUDY_PARTS, type StudyPart } from '@/lib/study';
+import { EXAMPLE_PASSAGE, getLessons, isWholeStepPart, lessonKey, MOVES as STEP_ORDER, STUDY_PARTS, type StudyPart } from '@/lib/study';
 import { getSessions } from '@/lib/content';
 import { lastVisits, pickUp } from '@/lib/last-visited';
 import { currentIn, pathStates } from '@/lib/learner-home';
@@ -20,12 +20,14 @@ import { STUDY_COPY as C } from './copy';
 import { breadcrumbLd, courseLd, ldGraph, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { lhref } from '@/lib/lang-url';
+import { CourseShelf } from '@/components/path/course-shelf';
+import { KIND_TRACKS, kindsOpen } from '@/lib/study-tracks';
 
 /** Cached for visitors (F205, src/lib/public-cache.ts); signed-in readers get signed-in/ twin. */
 export const dynamic = 'force-static';
 export const revalidate = 3600;
 
-const DESCRIPTION: Record<Lang, string> = { en: '{Lessons} lessons on reading any passage of the Bible carefully: observe, investigate, interpret, reflect. You study a passage of your own as you go.', es: '{Lessons} lecciones para leer con cuidado cualquier pasaje de la Biblia: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas.', pt: '{Lessons} lições para ler com cuidado qualquer passagem da Bíblia: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança.' };
+const DESCRIPTION: Record<Lang, string> = { en: 'How to read any passage of the Bible on its own terms: observe, investigate, interpret, reflect. You study a passage of your own as you go, then take the method into six kinds of writing.', es: 'Cómo leer cualquier pasaje de la Biblia en sus propios términos: observar, investigar, interpretar, reflexionar. Estudias un pasaje propio mientras avanzas, y luego llevas el método a seis tipos de escrito.', pt: 'Como ler qualquer passagem da Bíblia nos termos dela: observar, investigar, interpretar, refletir. Você estuda uma passagem sua enquanto avança, e depois leva o método a seis tipos de texto.' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -46,7 +48,9 @@ const MOVES: { part: StudyPart; icon: React.ReactNode; line: Record<'en' | 'es' 
 
 export default async function StudyPage() {
   const lang = await getLang();
-  const lessons = getLessons(lang);
+  const every = getLessons(lang);
+  // On Its Own Terms is Parts 0 to 4; each kind of writing is its own course (src/lib/study-tracks.ts).
+  const lessons = every.filter((l) => l.track === 'basics');
   const user = await getCurrentUser();
   const db = user ? await getDb() : null;
   const [done, study, visits] = await Promise.all([
@@ -58,7 +62,7 @@ export default async function StudyPage() {
   const total = lessons.length;
 
   // "Here" follows the member home's Continue card when it points into this course; visitors start at 1.
-  const current = user ? currentIn(pickUp(visits.lesson, done, { course: getSessions(lang).length, study: lessons.map((l) => l.n) }), 'study') : null;
+  const current = user ? currentIn(pickUp(visits.lesson, done, { course: getSessions(lang).length, study: every.map((l) => l.n) }), 'study') : null;
   const states = pathStates(lessons.map((l) => l.n), done, current, 'study');
   const visitorHere = lessons[0]?.n;
 
@@ -78,7 +82,7 @@ export default async function StudyPage() {
           state: user ? states[l.n] : l.n === visitorHere ? ('here' as const) : ('ahead' as const),
           locked: !canOpen(`/study/${l.n}`, !!user),
           inEnglish: lang !== 'en' && !l.translated ? t('inEnglish', lang) : undefined,
-          num: l.pos,
+          num: l.trackPos,
           tag: l.move ? `${pick(C.step, lang)} ${STEP_ORDER.indexOf(l.move) + 1} · ${pick(STUDY_PARTS[l.move], lang)}` : isWholeStepPart(l.part) ? pick(C.allSteps, lang) : undefined,
           time: `${l.minutes} ${pick(C.minRead, lang)}`,
           practice: l.step
@@ -94,10 +98,12 @@ export default async function StudyPage() {
     }))
     .filter((p) => p.stops.length);
 
-  // The hero's counts come from the content: the method lessons (Parts 0 to 4) and the kinds-of-writing lessons (Parts 5 to 10).
-  const kindsN = lessons.filter((l) => isKindPart(l.part)).length;
-  const methodN = total - kindsN;
   const word = (n: number, capital = false) => numberWord(n, lang, { feminine: true, capital });
+  const open = kindsOpen(user, done, every);
+  const shelf = KIND_TRACKS.map((k) => {
+    const ls = every.filter((l) => l.track === k);
+    return { track: k, question: pick(STUDY_PARTS[k].q, lang), lessons: ls.length, done: ls.filter((l) => done.has(lessonKey(l.n))).length };
+  });
 
   const progressLabel = `${completed} ${pick(C.of, lang)} ${total} ${pick(C.lessons, lang)} ${pick(C.done, lang)}`;
 
@@ -107,7 +113,7 @@ export default async function StudyPage() {
       name: `Encounter: ${pick(C.course, lang)}`,
       description: withCounts(pick(DESCRIPTION, lang), lang),
       lang,
-      parts: lessons.map((l) => ({ name: `${pick(C.lesson, lang)} ${l.pos}: ${l.title}`, path: `/study/${l.n}`, minutes: l.minutes })),
+      parts: lessons.map((l) => ({ name: `${pick(C.lesson, lang)} ${l.trackPos}: ${l.title}`, path: `/study/${l.n}`, minutes: l.minutes })),
     }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: pick(C.course, lang), path: '/study' }], lang),
   );
@@ -116,13 +122,13 @@ export default async function StudyPage() {
     <div className="shell pb-16">
       <JsonLd data={ld} />
       <PathHero
-        kicker={pick({ en: `A ${total}-lesson course · Reading the Bible Well`, es: `Un curso de ${total} lecciones · Leer bien la Biblia`, pt: `Um curso de ${total} lições · Ler bem a Bíblia` }, lang)}
-        title={pick({ en: 'Read it slowly. Read it whole. Let it read you.', es: 'Léela despacio. Léela entera. Deja que te lea.', pt: 'Leia devagar. Leia inteira. Deixe que ela leia você.' }, lang)}
+        kicker={pick({ en: `A ${total}-lesson course · How to read the Bible for yourself`, es: `Un curso de ${total} lecciones · Cómo leer la Biblia por tu cuenta`, pt: `Um curso de ${total} lições · Como ler a Bíblia por conta própria` }, lang)}
+        title={pick({ en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' }, lang)}
         dek={pick(
           {
-            en: `How to read any passage of the Bible on its own terms, the way careful readers have for centuries. ${word(methodN, true)} lessons teach four steps, observe, investigate, interpret and reflect, with ${EXAMPLE_PASSAGE} as the worked example. Then ${word(kindsN)} more walk the same four steps through the kinds of writing: law, story, parable, poetry, prophecy and apocalyptic, and letters. You do each step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
-            es: `Cómo leer cualquier pasaje de la Biblia en sus propios términos, como lo han hecho los lectores cuidadosos por siglos. ${word(methodN, true)} lecciones enseñan cuatro pasos, observar, investigar, interpretar y reflexionar, con Marcos 2:1–12 como ejemplo. Luego ${word(kindsN)} más recorren los mismos cuatro pasos en los tipos de escrito: la ley, la historia, la parábola, la poesía, la profecía y lo apocalíptico, y las cartas. Tú haces cada paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
-            pt: `Como ler qualquer passagem da Bíblia nos termos dela, como leitores cuidadosos fazem há séculos. ${word(methodN, true)} lições ensinam quatro passos, observar, investigar, interpretar e refletir, com Marcos 2:1–12 como exemplo. Depois mais ${word(kindsN)} percorrem os mesmos quatro passos nos tipos de texto: a lei, a história, a parábola, a poesia, a profecia e o apocalíptico, e as cartas. Você faz cada passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
+            en: `Read it slowly. Read it whole. Let it read you. A passage means what its writer meant to its first hearers before it means anything to us, so ${word(total)} lessons teach the four steps careful readers use to find that out: observe, investigate, interpret and reflect, with ${EXAMPLE_PASSAGE} as the worked example. You do each step on a passage you choose, in a notebook that saves as you go. No Greek needed, no background assumed.`,
+            es: `Léela despacio. Léela entera. Deja que te lea. Un pasaje significa lo que su autor quiso decir a sus primeros oyentes antes de significar algo para nosotros, así que ${word(total)} lecciones enseñan los cuatro pasos que usan los lectores cuidadosos para descubrirlo: observar, investigar, interpretar y reflexionar, con Marcos 2:1–12 como ejemplo. Tú haces cada paso con un pasaje que eliges, en un cuaderno que se guarda solo. Sin griego, sin conocimientos previos.`,
+            pt: `Leia devagar. Leia inteira. Deixe que ela leia você. Uma passagem significa o que o autor quis dizer aos primeiros ouvintes antes de significar algo para nós, então ${word(total)} lições ensinam os quatro passos que leitores cuidadosos usam para descobrir isso: observar, investigar, interpretar e refletir, com Marcos 2:1–12 como exemplo. Você faz cada passo com uma passagem que escolher, num caderno que salva sozinho. Sem grego, sem conhecimento prévio.`,
           },
           lang,
         )}
@@ -141,7 +147,7 @@ export default async function StudyPage() {
                 ? [study ? `${pick(C.yourNotebook, lang)}: ${study.passage}` : pick({ en: 'One passage of your own, every step', es: 'Un pasaje propio, cada paso', pt: 'Uma passagem sua, cada passo' }, lang)]
                 : [
                     `${total} ${pick(C.lessons, lang)}`,
-                    pick({ en: 'Four steps, then seven kinds of writing', es: 'Cuatro pasos y siete tipos de escrito', pt: 'Quatro passos e sete tipos de texto' }, lang),
+                    pick({ en: 'Four steps, then six courses', es: 'Cuatro pasos y luego seis cursos', pt: 'Quatro passos e depois seis cursos' }, lang),
                     pick({ en: 'No Greek needed', es: 'Sin griego', pt: 'Sem grego' }, lang),
                     pick({ en: 'Free', es: 'Gratis', pt: 'Grátis' }, lang),
                   ]
@@ -156,11 +162,11 @@ export default async function StudyPage() {
           parts={parts}
           member={!!user}
           lang={lang}
-          label={pick({ en: 'Reading the Bible Well, lesson by lesson', es: 'Leer bien la Biblia, lección por lección', pt: 'Ler bem a Bíblia, lição por lição' }, lang)}
+          label={pick({ en: 'On Its Own Terms, lesson by lesson', es: 'En sus propios términos, lección por lección', pt: 'Nos termos dela, lição por lição' }, lang)}
           finish={{
             href: '/study/complete',
             title: pick({ en: 'Finish well', es: 'Termina bien', pt: 'Termine bem' }, lang),
-            body: pick({ en: 'After the last lesson: your whole study in one place, written by you, and where to read next.', es: 'Después de la última lección: todo tu estudio en un lugar, escrito por ti, y qué leer después.', pt: 'Depois da última lição: todo o seu estudo num só lugar, escrito por você, e o que ler depois.' }, lang),
+            body: pick({ en: 'After the last lesson: your whole study in one place, written by you, and six courses open, one for each kind of writing.', es: 'Después de la última lección: todo tu estudio en un lugar, escrito por ti, y se abren seis cursos, uno por cada tipo de escrito.', pt: 'Depois da última lição: todo o seu estudo num só lugar, escrito por você, e seis cursos se abrem, um para cada tipo de texto.' }, lang),
           }}
         />
 
@@ -197,14 +203,14 @@ export default async function StudyPage() {
             <p className="mt-2 text-ui leading-relaxed text-[var(--ink-soft)]">
               {pick(
                 {
-                  en: 'Anyone who has read a verse and wondered what it really meant. It fits well after The Course, and it works for someone who has never opened a Bible. Do it alone, or with a friend comparing notebooks.',
-                  es: 'Cualquiera que haya leído un versículo y se haya preguntado qué significaba de verdad. Encaja bien después de El curso, y sirve para quien nunca ha abierto una Biblia. Hazlo solo o con un amigo, comparando cuadernos.',
-                  pt: 'Qualquer pessoa que já leu um versículo e se perguntou o que ele queria dizer de verdade. Encaixa bem depois de O curso, e serve para quem nunca abriu uma Bíblia. Faça sozinho ou com um amigo, comparando cadernos.',
+                  en: 'Anyone who has read a verse and wondered what it really meant. It fits well after Come and See, and it works for someone who has never opened a Bible. Do it alone, or with a friend comparing notebooks.',
+                  es: 'Cualquiera que haya leído un versículo y se haya preguntado qué significaba de verdad. Encaja bien después de Ven y ve, y sirve para quien nunca ha abierto una Biblia. Hazlo solo o con un amigo, comparando cuadernos.',
+                  pt: 'Qualquer pessoa que já leu um versículo e se perguntou o que ele queria dizer de verdade. Encaixa bem depois de Vem e vê, e serve para quem nunca abriu uma Bíblia. Faça sozinho ou com um amigo, comparando cadernos.',
                 },
                 lang,
               )}
             </p>
-            <Link href={lhref(lang, '/course')} className="hit sans mt-3 inline-block text-small font-medium">{pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)} →</Link>
+            <Link href={lhref(lang, '/course')} className="hit sans mt-3 inline-block text-small font-medium">{pick({ en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' }, lang)} →</Link>
           </section>
           <section className="paper p-5" aria-labelledby="src-h">
             <h2 id="src-h" className="kicker flex items-center gap-2"><GraduationCap size={13} /> {pick({ en: 'Where the method comes from', es: 'De dónde viene el método', pt: 'De onde vem o método' }, lang)}</h2>
@@ -240,6 +246,17 @@ export default async function StudyPage() {
           ))}
         </ol>
       </section>
+
+      <div id="courses" className="scroll-mt-24">
+        <CourseShelf
+          lang={lang}
+          courses={shelf}
+          open={open}
+          member={!!user}
+          title={pick({ en: 'Then the same four steps, through each kind of writing', es: 'Luego los mismos cuatro pasos, en cada tipo de escrito', pt: 'Depois os mesmos quatro passos, em cada tipo de texto' }, lang)}
+          dek={pick({ en: 'A law, a story, a parable, a psalm, a prophet and a letter each ask to be read differently. Each is its own short course, and they open when you finish On Its Own Terms.', es: 'Una ley, una historia, una parábola, un salmo, un profeta y una carta piden leerse de manera distinta. Cada uno es su propio curso corto, y se abren cuando terminas En sus propios términos.', pt: 'Uma lei, uma história, uma parábola, um salmo, um profeta e uma carta pedem para ser lidos de jeitos diferentes. Cada um é seu próprio curso curto, e eles abrem quando você termina Nos termos dela.' }, lang)}
+        />
+      </div>
     </div>
   );
 }

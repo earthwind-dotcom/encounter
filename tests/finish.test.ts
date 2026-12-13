@@ -40,7 +40,7 @@ describe('finishing a course (F108, F52)', () => {
     expect(COURSES.course.finishHref).toBe('/course/complete');
     expect(COURSES.study.finishHref).toBe('/study/complete');
     expect(read('src/app/[lang]/course/[n]/page.tsx')).toContain('finishHref: COURSES.course.finishHref');
-    expect(read('src/app/[lang]/study/[n]/page.tsx')).toContain('finishHref: COURSES.study.finishHref');
+    expect(read('src/app/[lang]/study/[n]/page.tsx')).toContain('finishHref: isKind ? `${track.path}#finished` : COURSES.study.finishHref');
   });
 });
 

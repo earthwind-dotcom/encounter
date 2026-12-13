@@ -5,7 +5,8 @@
  * - a member who has finished Sessions 1 and 2 (through the lessons' own buttons) sees stops 1-2
  *   as done, 3 as "here" (opened wide with the one Continue), 4 as "up next", "2 of 4 done" on
  *   Part A, and a finish card linking to /course/complete;
- * - /study shows the same path for a member with Lesson 1 here and a finish card to /study/complete;
+ * - /study shows On Its Own Terms for a member with Lesson 1 here and a finish card to /study/complete;
+ *   /study/law shows its own four lessons, locked for a new learner;
  * - axe (axe-core, a devDependency) finds no WCAG A/AA violations on the paths.
  *
  *   npm run build && npx next start -p 3417 &   then   npm run e2e:path
@@ -104,20 +105,19 @@ expect((await stop(page, 1).getAttribute('data-state')) === 'here', 'member /stu
 expect((await stop(page, 2).getAttribute('data-state')) === 'next', 'member /study: Lesson 2 should be "up next"');
 expect((await page.locator('.course-path a[href="/study/complete"]').count()) === 1, 'member /study: the finish card links to /study/complete');
 
-// Each kind of writing is its own part, its steps in order: Law is lesson 15 (Observe), then 20, 21, 22.
-const kinds = await page.locator('.course-path [data-part]').evaluateAll((els) => els.map((e) => e.getAttribute('data-part')));
-expect(['law', 'story', 'parable', 'poetry', 'letter'].every((k, i, a) => kinds.indexOf(k) > (i ? kinds.indexOf(a[i - 1]) : kinds.indexOf('reflect'))), `member /study: Parts 5-9 should be law, story, parable, poetry, letter after reflect (got ${kinds.join(', ')})`);
-const law = await page.locator('.course-path [data-part="law"] [data-stop]').evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-stop'))));
-expect(law.join(',') === '15,20,21,22', `member /study: Law should walk lessons 15, 20, 21, 22 in that order (got ${law.join(',')})`);
-expect(/Lesson 16/.test((await stop(page, 20).textContent()) ?? ''), 'member /study: lesson 20 shows as Lesson 16, its place in the course');
-expect(/Step 2 · Investigate/.test((await stop(page, 20).textContent()) ?? ''), 'member /study: a kind lesson says which step it walks');
+// /study is On Its Own Terms only (Parts 0 to 4); each kind of writing is its own course with a shelf card.
+const parts = await page.locator('.course-path [data-part]').evaluateAll((els) => els.map((e) => e.getAttribute('data-part')));
+expect(parts.join(',') === 'start,observe,investigate,interpret,reflect', `member /study: only the On Its Own Terms parts (got ${parts.join(', ')})`);
+expect((await page.locator('#courses a[href="/study/law"]').count()) === 1, 'member /study: the shelf links to Rescue Before Rules');
 await axe(page, 'member /study');
-// The lesson's own Next goes in course order: 15 leads to 20, and 20's Previous is 15.
-await page.goto(`${BASE}/study/20`);
-const prevHref = await page.locator('.lesson-bar a[aria-label^="Previous"]').getAttribute('href');
-const nextHref = await page.locator('.lesson-bar a[aria-label^="Next"]').getAttribute('href');
-expect(prevHref === '/study/15' && nextHref === '/study/21', `member /study/20: previous should be 15 and next 21 (got ${prevHref}, ${nextHref})`);
-
+// Rescue Before Rules walks lessons 15, 20, 21, 22, numbered 1 to 4 in its own course, locked for a new learner.
+await page.goto(`${BASE}/study/law`);
+const law = await page.locator('.course-path [data-part="law"] [data-stop]').evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-stop'))));
+expect(law.join(',') === '15,20,21,22', `member /study/law: Law should walk lessons 15, 20, 21, 22 in that order (got ${law.join(',')})`);
+expect(/Lesson 2/.test((await stop(page, 20).textContent()) ?? ''), 'member /study/law: lesson 20 shows as Lesson 2, its place in its course');
+expect(/Step 2 · Investigate/.test((await stop(page, 20).textContent()) ?? ''), 'member /study/law: a kind lesson says which step it walks');
+expect((await page.locator('[aria-label$="opens after On Its Own Terms"]').count()) === 1, 'member /study/law: a new learner sees the course lock');
+await axe(page, 'member /study/law');
 
 // Dark theme: the same path keeps AA contrast.
 await page.emulateMedia({ colorScheme: 'dark' });

@@ -5,8 +5,8 @@ import { asGroupCourse, progressPrefix, unitNumber, type GroupCourse } from './g
 import { isClockTime, isIsoDate } from './schedule';
 
 /**
- * Cohorts: a group working through a course with a facilitator (and any co-leaders): The Course or
- * Reading the Bible Well (`course`, migration 15). A member shares which sessions or lessons of that
+ * Cohorts: a group working through a course with a facilitator (and any co-leaders): Come and See or
+ * On Its Own Terms (`course`, migration 15). A member shares which sessions or lessons of that
  * course they've marked done, and the leaders keep a register of who came to each meeting
  * (migration 16). Notes and "where are you with Jesus" stay private: nothing in this file reads them.
  */
@@ -18,7 +18,7 @@ export interface Cohort {
   facilitator_name?: string | null;
   starts_on: string | null;
   archived: boolean;
-  /** Which course the group runs: 'course' (The Course) or 'study' (Reading the Bible Well). */
+  /** Which course the group runs: 'course' (Come and See) or 'study' (On Its Own Terms). */
   course: GroupCourse;
   /** 0 = Sunday … 6 = Saturday; null means the weekday of starts_on. */
   meets_weekday?: number | null;
@@ -186,7 +186,7 @@ export interface MemberProgress {
 }
 
 /**
- * Which sessions (The Course) or lessons (Reading the Bible Well) each member has marked done, for
+ * Which sessions (Come and See) or lessons (On Its Own Terms) each member has marked done, for
  * the course the group runs. Deliberately nothing else: `done` holds session or lesson numbers (the
  * lesson's id, `study:N`), never notes, notebook entries, practices or the stage question.
  */

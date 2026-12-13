@@ -34,6 +34,10 @@ import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
 import { COURSES } from '@/lib/courses';
+import { kindsOpen, nextBasics, TRACK_META } from '@/lib/study-tracks';
+import { CourseLock } from '@/components/course-lock';
+import { isKindTrack } from '@/lib/study-tracks';
+import { KindCoursePage, kindCourseMetadata } from '../kind-course';
 import { saveNote, saveStep, toggleProgress } from '@/app/actions';
 
 /** Cached for visitors (F205, src/lib/public-cache.ts); signed-in readers get signed-in/ twin. */
@@ -44,17 +48,22 @@ export function generateStaticParams() {
   return KNOWN.lessons.params();
 }
 
+// /study/law, /study/story ...: the six kinds-of-writing course homes share this segment with the
+// lessons (src/lib/study-tracks.ts). KNOWN.lessons lists them too, so they prerender.
+
 // Only the pages that exist. These routes read the language cookie, so they render per request and
 // Next applies this only if they become static; the real 404 comes from notFound(), which runs
 // before anything streams now that the root loading.tsx is gone (tests/seo.test.ts).
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ n: string }> }): Promise<Metadata> {
+  const raw = (await params).n;
+  if (isKindTrack(raw)) return kindCourseMetadata(raw);
   const lang = await getLang();
-  const l = getLesson(Number((await params).n), lang);
+  const l = getLesson(Number(raw), lang);
   if (!l) return {};
   const path = `/study/${l.n}`;
-  const title = `${pick(C.lesson, lang)} ${l.pos}: ${l.title} · ${pick(C.course, lang)}`;
+  const title = `${pick(C.lesson, lang)} ${l.trackPos}: ${l.title} · ${pick(TRACK_META[l.track].name, lang)}`;
   return { title, description: l.question, ...seo(path, lang, { title, description: l.question, type: 'article', gated: await isGatedView(path), editions: editionsOf((x) => getLesson(l.n, x)?.translated) }) };
 }
 
@@ -62,18 +71,26 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
 const WORD_LESSONS = new Set([7, 8]);
 
 export default async function StudyLessonRoute({ params }: { params: Promise<{ n: string }> }) {
-  const n = Number((await params).n);
+  const raw = (await params).n;
+  if (isKindTrack(raw)) return <KindCoursePage track={raw} />;
+  const n = Number(raw);
   const lang = await getLang();
   const l = getLesson(n, lang);
   if (!l) notFound();
-  const all = getLessons(lang);
+  const every = getLessons(lang);
+  // Each reading course is its own course (src/lib/study-tracks.ts): neighbours, counts and the
+  // finish stay inside it.
+  const all = every.filter((x) => x.track === l.track);
+  const track = TRACK_META[l.track];
+  const isKind = l.track !== 'basics';
   const textLang = l.translated ? lang : 'en';
   // Neighbours in course order, not by number: Law's second step (20) follows lesson 15.
   const at = all.findIndex((x) => x.n === n);
   const prev = at > 0 ? all[at - 1] : undefined;
   const next = at >= 0 ? all[at + 1] : undefined;
   // Lesson 1 is open to anyone; the rest show their title, question and outline above the gate.
-  const { user, locked } = await pageAccess(`/study/${n}`);
+  const access = await pageAccess(`/study/${n}`);
+  const { user } = access;
   // Only a member's page opens the database: a visitor's copy is prerendered at build time, when
   // there is no database to reach (src/lib/db.ts assertNotBuilding).
   const db = user ? await getDb() : null;
@@ -81,12 +98,17 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
     user ? completedKeys(user.id) : Promise.resolve(new Set<string>()),
     user && db ? currentStudy(db, user.id) : Promise.resolve(null),
   ]);
+  // A kinds-of-writing lesson waits until On Its Own Terms is finished.
+  const courseLocked = !!user && isKind && !kindsOpen(user, done, every);
+  const locked = access.locked || courseLocked;
+  const basics = every.filter((x) => x.track === 'basics');
+  const basicsNext = nextBasics(every, done);
   const entries = user && db && study ? await getEntries(db, user.id, study.id) : {};
   const note = user && db && !locked ? ((await db.query<{ body: string }>('SELECT body FROM notes WHERE user_id = $1 AND item_key = $2', [user.id, lessonKey(n)]))[0]?.body ?? '') : '';
   const key = lessonKey(n);
   if (user && !locked) await noteVisit(user.id, key);
   // Readers see a lesson's place in the course; its number (n) is only its id.
-  const label = (x: { pos: number }) => `${pick(C.lesson, lang)} ${x.pos}`;
+  const label = (x: { trackPos: number }) => `${pick(C.lesson, lang)} ${x.trackPos}`;
 
   // Code blocks (worked outlines) scroll sideways on phones, so they take keyboard focus too.
   const { html, toc } = withToc(renderMarkdown(l.body, textLang).replace(/<pre>/g, '<pre tabindex="0">'));
@@ -98,19 +120,23 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
     study && localizeRef(study.passage, 'en') !== localizeRef(l.example, 'en') ? readerPassage(study.passage, `${study.passage} · ${pick(C.yours, lang)}`, lang) : null,
   ].filter((p) => p !== null);
 
-  const courseName = pick(C.course, lang);
+  const courseName = pick(track.name, lang);
   const ld = ldGraph(
-    learningResourceLd({ path: `/study/${n}`, name: `${label(l)}: ${l.title}`, description: l.question, lang: textLang, minutes: l.minutes, position: l.pos, course: { name: courseName, path: '/study' }, free: !gateFor(`/study/${n}`), published: l.published, updated: l.updated }),
-    breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/study' }, { name: `${label(l)}: ${l.title}`, path: `/study/${n}` }], lang),
+    learningResourceLd({ path: `/study/${n}`, name: `${label(l)}: ${l.title}`, description: l.question, lang: textLang, minutes: l.minutes, position: l.trackPos, course: { name: courseName, path: track.path }, free: !gateFor(`/study/${n}`), published: l.published, updated: l.updated }),
+    breadcrumbLd([{ name: 'Encounter', path: '/' }, ...(isKind ? [{ name: pick(TRACK_META.basics.name, lang), path: '/study' }] : []), { name: courseName, path: track.path }, { name: `${label(l)}: ${l.title}`, path: `/study/${n}` }], lang),
   );
   const lessonLabel = label(l);
-  const labels = studyLessonLabels(lang, !next);
+  const baseLabels = studyLessonLabels(lang, !next);
+  const labels = isKind
+    ? { ...baseLabels, complete: { ...baseLabels.complete, finished: pick({ en: `You’ve finished ${courseName}.`, es: `Terminaste ${courseName}.`, pt: `Você terminou ${courseName}.` }, lang) } }
+    : baseLabels;
   const readerEntriesList = readerEntries({
     read: passages.length ? { id: 'passage', text: pick(C.readText, lang) } : undefined,
     toc,
     end: { id: 'end', text: pick(done.has(key) ? READER.doneLesson : READER.endLesson, lang) },
   });
   const part = withLocks(studyModules(lang, done, all), !!user).find((m) => m.lessons.some((x) => x.id === key));
+  const partTitle = part && (isKind ? courseName : `${part.badge} · ${part.title}`);
   const rl = readerCopy(lang, 'lesson');
 
   return (
@@ -123,11 +149,11 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
       ld={<JsonLd data={ld} />}
       labels={labels}
       header={{
-        home: { href: '/study', label: pick(C.course, lang) },
+        home: { href: track.path, label: courseName },
         label: lessonLabel,
         kicker: (
           <>
-            <span>{pick(STUDY_PARTS[l.part], lang)}</span>
+            <span>{isKind ? pick(track.kicker, lang) : pick(STUDY_PARTS[l.part], lang)}</span>
             {l.move && (
               <>
                 <span aria-hidden="true" className="text-[var(--rule-strong)]"> · </span>
@@ -142,7 +168,7 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
             )}
           </>
         ),
-        numeral: l.pos,
+        numeral: l.trackPos,
         title: l.title,
         // The title is in the reader's language even before the lesson is (LESSON_META in src/lib/study.ts).
         titleLang: lang,
@@ -162,13 +188,24 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
       }}
       question={{ text: l.question }}
       steps={toc}
-      gate={{
+      gate={courseLocked ? {
+        startHref: basicsNext ? `/study/${basicsNext.n}` : '/study',
+        join: (
+          <CourseLock
+            lang={lang}
+            courseName={courseName}
+            doneN={basics.filter((x) => done.has(lessonKey(x.n))).length}
+            total={basics.length}
+            next={basicsNext && { href: `/study/${basicsNext.n}`, label: `${pick(C.lesson, lang)} ${basicsNext.trackPos}: ${basicsNext.title}` }}
+          />
+        ),
+      } : {
         startHref: '/study/1',
         join: (
           <JoinPanel
             lang={lang}
             next={`/study/${n}`}
-            title={`${pick(C.lesson, lang)} ${l.pos} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
+            title={`${pick(C.lesson, lang)} ${l.trackPos} ${pick({ en: 'is free with an account', es: 'es gratis con una cuenta', pt: 'é grátis com uma conta' }, lang)}`}
             body={pick({ en: 'Lesson 1 is open to anyone. A free account opens every other lesson and your study notebook, which saves as you go and stays private to you: stored on our server, never shared. No mailing list.', es: 'La lección 1 está abierta para todos. Una cuenta gratis abre todas las demás y tu cuaderno de estudio, que se guarda solo y es privado: se guarda en nuestro servidor y nunca se comparte. Sin listas de correo.', pt: 'A lição 1 é aberta a todos. Uma conta grátis abre todas as outras e seu caderno de estudo, que salva sozinho e é privado: fica no nosso servidor e nunca é compartilhado. Sem lista de e-mails.' }, lang)}
           />
         ),
@@ -176,14 +213,14 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
       reader={{
         entries: readerEntriesList,
         head: `${lessonLabel} ${pick(C.of, lang)} ${all.length}`,
-        part: part && { title: `${part.badge} · ${part.title}`, count: `${part.lessons.filter((x) => x.done).length}/${part.lessons.length}`, lessons: part.lessons, currentId: key },
+        part: part && { title: partTitle ?? "", count: `${part.lessons.filter((x) => x.done).length}/${part.lessons.length}`, lessons: part.lessons, currentId: key },
         labels: { ...rl, notebook: l.notebook.length && study ? rl.notebook : undefined },
         userId: user?.id ?? null,
         initialNote: note,
         lessonDone: done.has(key),
         prev: prev && { href: `/study/${prev.n}`, label: label(prev) },
         next: next && { href: `/study/${next.n}`, label: label(next) },
-        allHref: '/study',
+        allHref: track.path,
         actions: { saveNote, saveStep },
       }}
       complete={{
@@ -192,7 +229,7 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
         prev: prev && { href: `/study/${prev.n}`, title: prev.title, label: label(prev) },
         next: next && { href: `/study/${next.n}`, title: next.title, label: label(next), question: next.question },
         lessonLabel,
-        finishHref: COURSES.study.finishHref,
+        finishHref: isKind ? `${track.path}#finished` : COURSES.study.finishHref,
         toggle: toggleProgress,
       }}
       beacon={<MeasureOnce event="lesson_started" item={key} />}
@@ -227,7 +264,7 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
             />
           )}
 
-          {l.notebook.length > 0 && user && (
+          {l.notebook.length > 0 && user && !courseLocked && (
             <section id="notebook" className="paper notebook-sheet scroll-mt-36 relative overflow-hidden !rounded-surface p-5 pl-8 sm:p-9 sm:pl-14" aria-labelledby="notebook-h">
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                 <div>

@@ -61,8 +61,8 @@ const Y = {
     es: 'Sesiones y lecciones que marcaste como hechas. Nunca se cuenta nada sobre la fe.',
     pt: 'Sessões e lições que você marcou como feitas. Nada sobre a fé é contado.',
   },
-  courseName: { en: 'The Course', es: 'El curso', pt: 'O curso' },
-  studyName: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
+  courseName: { en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' },
+  studyName: { en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' },
   of: { en: 'of', es: 'de', pt: 'de' },
   sessionsDone: { en: 'sessions done', es: 'sesiones hechas', pt: 'sessões feitas' },
   lessonsDone: { en: 'lessons done', es: 'lecciones hechas', pt: 'lições feitas' },
@@ -124,9 +124,9 @@ const Y = {
     pt: 'Seu facilitador vê quais sessões você marcou como feitas. Nunca suas notas, e nunca a pergunta privada.',
   },
   groupSeesStudy: {
-    en: 'Your group is working through Reading the Bible Well. Your facilitator sees which lessons you’ve marked done. Never your notes, your notebook or the private question.',
-    es: 'Tu grupo está haciendo Leer bien la Biblia. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas, tu cuaderno ni la pregunta privada.',
-    pt: 'Seu grupo está fazendo Ler bem a Bíblia. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas, seu caderno nem a pergunta privada.',
+    en: 'Your group is working through On Its Own Terms. Your facilitator sees which lessons you’ve marked done. Never your notes, your notebook or the private question.',
+    es: 'Tu grupo está haciendo En sus propios términos. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas, tu cuaderno ni la pregunta privada.',
+    pt: 'Seu grupo está fazendo Nos termos dela. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas, seu caderno nem a pergunta privada.',
   },
   groupNone: { en: 'Doing this with a group? Join with the code your facilitator gave you.', es: '¿Lo haces con un grupo? Únete con el código que te dio tu facilitador.', pt: 'Está fazendo isso com um grupo? Entre com o código que seu facilitador deu.' },
   groupManage: { en: 'Manage', es: 'Administrar', pt: 'Gerenciar' },
@@ -204,10 +204,11 @@ export default async function YouPage() {
   ]);
 
   const sessions = getSessions(lang);
-  const lessons = getLessons(lang);
-  const totals = { course: sessions.length, study: lessons.length };
-  const rings = homeProgress(done, totals);
-  const target = pickUp(visits.lesson, done, totals);
+  const allLessons = getLessons(lang);
+  // The study card is On Its Own Terms; the six kinds-of-writing courses have their own pages.
+  const lessons = allLessons.filter((l) => l.track === 'basics');
+  const rings = homeProgress(done, { course: sessions.length, study: lessons.map((l) => l.n) });
+  const target = pickUp(visits.lesson, done, { course: sessions.length, study: allLessons.map((l) => l.n) });
   const courseStates = pathStates(sessions.map((s) => s.n), done, currentIn(target, 'course'), 'course');
   const studyStates = pathStates(lessons.map((l) => l.n), done, currentIn(target, 'study'), 'study');
 

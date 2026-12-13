@@ -37,9 +37,9 @@ const C = {
     pt: 'Encounter é um curso grátis de {sessions} sessões: um olhar honesto sobre quem Jesus foi, lido em grupo ao redor de uma mesa. Perguntas são bem-vindas, dúvidas também.',
   },
   whatStudy: {
-    en: 'This group is working through Reading the Bible Well, a free course on reading a passage of the Bible slowly and for yourself: observe, investigate, interpret, reflect. You don’t need to know the Bible already.',
-    es: 'Este grupo está haciendo Leer bien la Biblia, un curso gratis para leer un pasaje de la Biblia despacio y por tu cuenta: observar, investigar, interpretar, reflexionar. No necesitas conocer la Biblia de antemano.',
-    pt: 'Este grupo está fazendo Ler bem a Bíblia, um curso grátis para ler uma passagem da Bíblia devagar e por conta própria: observar, investigar, interpretar, refletir. Você não precisa conhecer a Bíblia antes.',
+    en: 'This group is working through On Its Own Terms, a free course on reading a passage of the Bible slowly and for yourself: observe, investigate, interpret, reflect. You don’t need to know the Bible already.',
+    es: 'Este grupo está haciendo En sus propios términos, un curso gratis para leer un pasaje de la Biblia despacio y por tu cuenta: observar, investigar, interpretar, reflexionar. No necesitas conocer la Biblia de antemano.',
+    pt: 'Este grupo está fazendo Nos termos dela, um curso grátis para ler uma passagem da Bíblia devagar e por conta própria: observar, investigar, interpretar, refletir. Você não precisa conhecer a Bíblia antes.',
   },
   joinedPStudy: {
     en: 'Your leader will see you on the group’s page. Start with Lesson 1 before the first night, or come as you are.',

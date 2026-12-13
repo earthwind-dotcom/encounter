@@ -7,7 +7,7 @@ lede: "Para qué sirve, qué intenta no ser, y en qué trabajo se apoya."
 revised: "28 de septiembre de 2026"
 published: 2026-09-28
 updated: 2026-11-29
-source_hash: d88acde6bc16
+source_hash: acc9116aab01
 ---
 
 ## La premisa
@@ -44,7 +44,7 @@ o que todavía no, y de seguir viniendo.
 - **Preguntas difíciles.** Respuestas directas a lo que detiene a la gente: si Jesús existió, si
   la resurrección pasó, el sufrimiento, el infierno, la ciencia, las contradicciones de la
   Biblia, el historial de la iglesia.
-- **El curso.** Trece sesiones, desde de dónde vienen los documentos hasta cómo se ve una vida
+- **Ven y ve.** Trece sesiones, desde de dónde vienen los documentos hasta cómo se ve una vida
   siguiendo a Jesús. Solo, con un amigo, o en una mesa con un grupo.
 - **La biblioteca.** La investigación que está debajo de todo lo demás: sermones publicados con
   su trabajo a la vista (Reflections), estudios de palabras (Roots) y de dónde vienen los textos

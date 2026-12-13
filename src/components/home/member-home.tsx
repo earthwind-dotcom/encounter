@@ -89,9 +89,9 @@ const H = {
     pt: 'Seu facilitador vê quais sessões você marcou como feitas. Nunca suas notas.',
   },
   groupSeesStudy: {
-    en: 'Your group is working through Reading the Bible Well. Your facilitator sees which lessons you’ve marked done. Never your notes or notebook.',
-    es: 'Tu grupo está haciendo Leer bien la Biblia. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas ni tu cuaderno.',
-    pt: 'Seu grupo está fazendo Ler bem a Bíblia. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas nem seu caderno.',
+    en: 'Your group is working through On Its Own Terms. Your facilitator sees which lessons you’ve marked done. Never your notes or notebook.',
+    es: 'Tu grupo está haciendo En sus propios términos. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas ni tu cuaderno.',
+    pt: 'Seu grupo está fazendo Nos termos dela. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas nem seu caderno.',
   },
   manage: { en: 'Manage', es: 'Administrar', pt: 'Gerenciar' },
   progress: { en: 'How far you’ve come', es: 'Cuánto has avanzado', pt: 'Quanto você avançou' },
@@ -140,8 +140,8 @@ const H = {
   },
   libBody: { en: 'Where the texts came from, and what the original words carried.', es: 'De dónde vienen los textos y lo que cargaban las palabras originales.', pt: 'De onde vieram os textos e o que as palavras originais carregavam.' },
   keepReading: { en: 'Keep reading', es: 'Sigue leyendo', pt: 'Continue lendo' },
-  courseName: { en: 'The Course', es: 'El curso', pt: 'O curso' },
-  studyName: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
+  courseName: { en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' },
+  studyName: { en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' },
   part: { en: 'Part', es: 'Parte', pt: 'Parte' },
   lesson: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
 } satisfies Record<string, Record<Lang, string>>;
@@ -186,7 +186,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   const lessons = getLessons(lang);
   const orders = courseOrders(lang);
   const target = pickUp(visits.lesson, done, orders);
-  const rings = homeProgress(done, orders);
+  // The study ring is On Its Own Terms; the six kinds-of-writing courses keep their own progress.
+  const rings = homeProgress(done, { ...orders, study: lessons.filter((l) => l.track === 'basics').map((l) => l.n) });
 
   // The journey map: "here" follows the Continue card when it points into the course.
   const current = target.mode === 'resume' || target.mode === 'next' ? (target.track === 'course' ? target.n : null) : null;
@@ -229,7 +230,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   const practicedGuide = practiced?.practiceSlug ? getPractice(practiced.practiceSlug, lang) : null;
   const today = new Date().toISOString().slice(0, 10);
   const group = groups.find((g) => !g.archived) ?? null;
-  // A group reading Reading the Bible Well meets once a week for each lesson; its nights don't
+  // A group reading On Its Own Terms meets once a week for each lesson; its nights don't
   // belong to a course session, so the course line below doesn't name them.
   const groupNight = group ? nextGroupNight(group.starts_on, today, group.course === 'study' ? lessons.length : sessions.length) : null;
   const courseNight = group?.course === 'study' ? null : groupNight;
@@ -513,7 +514,7 @@ function ContinueCard({
   const unitKey = isCourse ? sessions.find((x) => x.n === target.n)?.unit : undefined;
   const partItems = unitKey ? sessions.filter((x) => x.unit === unitKey) : lessons.filter((x) => x.part === lessons.find((l) => l.n === target.n)?.part);
   // What the reader sees: a session's number, or a study lesson's place in the course (its number is only an id).
-  const shownN = lessonItem ? lessonItem.pos : target.n;
+  const shownN = lessonItem ? lessonItem.trackPos : target.n;
   const partDoneN = partItems.filter((x) => done.has(`${target.track}:${x.n}`)).length;
   const photo = unitKey ? PART_PHOTO[unitKey] ?? PHOTOS.study : PHOTOS.about;
 

@@ -60,9 +60,9 @@ const COPY = {
   g5how: { en: 'Until you ask us to remove it', es: 'Hasta que nos pidas borrarlo', pt: 'Até você pedir para apagarmos' },
   reading: { en: 'Reading', es: 'Leer', pt: 'Ler' },
   readingP: {
-    en: 'Most of Encounter is open without an account: the home page, About, Talk, every Hard Question in full, the practices, the course overview and Session 1, Reading the Bible Well with its Lesson 1, the Library’s index and sections, and search. A free account opens the rest: Sessions 2 to 13, the other lessons, the full Library articles, the study notebook and word study. Reading without an account stores nothing about you. We don’t run advertising trackers, and no page here loads anything from another company’s servers.',
-    es: 'Casi todo Encounter está abierto sin cuenta: el inicio, Acerca de, Habla con alguien, cada Pregunta difícil completa, las prácticas, el resumen del curso y la sesión 1, Leer bien la Biblia con su lección 1, el índice y las secciones de la biblioteca, y la búsqueda. Una cuenta gratis abre el resto: las sesiones 2 a 13, las demás lecciones, los artículos completos de la biblioteca, el cuaderno de estudio y el estudio de palabras. Leer sin cuenta no guarda nada sobre ti. No usamos rastreadores de publicidad, y ninguna página carga nada de los servidores de otra empresa.',
-    pt: 'Quase todo o Encounter é aberto sem conta: o início, Sobre, Fale com alguém, cada Pergunta difícil completa, as práticas, o resumo do curso e a sessão 1, Ler bem a Bíblia com sua lição 1, o índice e as seções da biblioteca, e a busca. Uma conta grátis abre o resto: as sessões 2 a 13, as outras lições, os artigos completos da biblioteca, o caderno de estudo e o estudo de palavras. Ler sem conta não guarda nada sobre você. Não usamos rastreadores de publicidade, e nenhuma página carrega nada dos servidores de outra empresa.',
+    en: 'Most of Encounter is open without an account: the home page, About, Talk, every Hard Question in full, the practices, the course overview and Session 1, On Its Own Terms with its Lesson 1, the Library’s index and sections, and search. A free account opens the rest: Sessions 2 to 13, the other lessons, the full Library articles, the study notebook and word study. Reading without an account stores nothing about you. We don’t run advertising trackers, and no page here loads anything from another company’s servers.',
+    es: 'Casi todo Encounter está abierto sin cuenta: el inicio, Acerca de, Habla con alguien, cada Pregunta difícil completa, las prácticas, el resumen del curso y la sesión 1, En sus propios términos con su lección 1, el índice y las secciones de la biblioteca, y la búsqueda. Una cuenta gratis abre el resto: las sesiones 2 a 13, las demás lecciones, los artículos completos de la biblioteca, el cuaderno de estudio y el estudio de palabras. Leer sin cuenta no guarda nada sobre ti. No usamos rastreadores de publicidad, y ninguna página carga nada de los servidores de otra empresa.',
+    pt: 'Quase todo o Encounter é aberto sem conta: o início, Sobre, Fale com alguém, cada Pergunta difícil completa, as práticas, o resumo do curso e a sessão 1, Nos termos dela com sua lição 1, o índice e as seções da biblioteca, e a busca. Uma conta grátis abre o resto: as sessões 2 a 13, as outras lições, os artigos completos da biblioteca, o caderno de estudo e o estudo de palavras. Ler sem conta não guarda nada sobre você. Não usamos rastreadores de publicidade, e nenhuma página carrega nada dos servidores de outra empresa.',
   },
   countingP: {
     en: 'We count visits, not visitors. Each day we add up how often a page was opened or read to the end, and how often a session, lesson or practice was marked done, by language. Those tallies carry no name, account, address or device, so they can’t lead back to you, and we never count anyone’s answer about following Jesus or what a message is about. If your browser sends Do Not Track or Global Privacy Control, nothing is counted.',
@@ -115,9 +115,9 @@ const COPY = {
   group: { en: 'If you join a group', es: 'Si te unes a un grupo', pt: 'Se você entrar em um grupo' },
   groupP: GROUP_PRIVACY,
   groupStudyP: {
-    en: 'In a group working through Reading the Bible Well, it’s which lessons you’ve marked done instead, and never your notebook.',
-    es: 'En un grupo que hace Leer bien la Biblia, en lugar de sesiones son las lecciones que marcaste como hechas, y nunca tu cuaderno.',
-    pt: 'Num grupo que faz Ler bem a Bíblia, em vez de sessões são as lições que você marcou como feitas, e nunca o seu caderno.',
+    en: 'In a group working through On Its Own Terms, it’s which lessons you’ve marked done instead, and never your notebook.',
+    es: 'En un grupo que hace En sus propios términos, en lugar de sesiones son las lecciones que marcaste como hechas, y nunca tu cuaderno.',
+    pt: 'Num grupo que faz Nos termos dela, em vez de sessões são as lições que você marcou como feitas, e nunca o seu caderno.',
   },
   message: { en: 'If you send a message', es: 'Si envías un mensaje', pt: 'Se você enviar uma mensagem' },
   messageP: {

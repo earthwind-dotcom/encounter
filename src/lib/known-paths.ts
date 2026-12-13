@@ -1,4 +1,5 @@
 import 'server-only';
+import { KIND_TRACKS } from './study-tracks';
 import { getAboutPages, getLibrary, getQuestions, getSessions } from './content';
 import { getFirstWeeks } from './follow';
 import { getPractices } from './practices';
@@ -45,7 +46,7 @@ export const KNOWN = {
   },
   practices: { page: '/practices/[slug]', re: /^\/practices\/([^/]+)$/, params: () => getPractices('en').map((p) => ({ slug: p.slug })) },
   questions: { page: '/questions/[slug]', re: /^\/questions\/([^/]+)$/, params: () => getQuestions('en').map((q) => ({ slug: q.slug })) },
-  lessons: { page: '/study/[n]', re: /^\/study\/([^/]+)$/, params: () => getLessons().map((l) => ({ n: String(l.n) })) },
+  lessons: { page: '/study/[n]', re: /^\/study\/([^/]+)$/, params: () => [...getLessons().map((l) => ({ n: String(l.n) })), ...KIND_TRACKS.map((k) => ({ n: k }))] },
   families: { page: '/study/families/[slug]', re: /^\/study\/families\/([^/]+)$/, params: () => getFamilies('en').map((f) => ({ slug: f.slug })) },
 } satisfies Record<string, Route>;
 

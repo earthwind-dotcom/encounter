@@ -4,11 +4,11 @@ import { BAR } from '@/lib/finish';
 import type { LessonPageLabels } from '@/components/lms/lesson-page';
 
 /**
- * Interface strings for Reading the Bible Well, in all three languages. The lessons themselves
+ * Interface strings for On Its Own Terms, in all three languages. The lessons themselves
  * are English until a translation is reviewed; the index and each lesson say so.
  */
 export const STUDY_COPY = {
-  course: { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' },
+  course: { en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' },
   lesson: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
   lessons: { en: 'lessons', es: 'lecciones', pt: 'lições' },
   done: { en: 'done', es: 'hechas', pt: 'feitas' },
@@ -54,7 +54,7 @@ export const STUDY_COPY = {
   completed: { en: 'Done', es: 'Hecha', pt: 'Feita' },
   signIn: { en: 'Save your progress free', es: 'Guarda tu avance gratis', pt: 'Salve seu progresso grátis' },
   endOf: { en: 'End of lesson', es: 'Fin de la lección', pt: 'Fim da lição' },
-  finished: { en: 'You’ve finished Reading the Bible Well.', es: 'Terminaste Leer bien la Biblia.', pt: 'Você terminou Ler bem a Bíblia.' },
+  finished: { en: 'You’ve finished On Its Own Terms.', es: 'Terminaste En sus propios términos.', pt: 'Você terminou Nos termos dela.' },
   finishedHint: { en: 'The last lesson. Mark it as done to finish the course.', es: 'La última lección. Márcala como hecha para terminar el curso.', pt: 'A última lição. Marque como feita para terminar o curso.' },
   next: { en: 'Next', es: 'Siguiente', pt: 'Próxima' },
   progressError: { en: 'That didn’t save. You may need to sign in again.', es: 'No se guardó. Quizá tengas que entrar de nuevo.', pt: 'Não foi salvo. Talvez você precise entrar de novo.' },
@@ -66,7 +66,7 @@ export const STUDY_COPY = {
   startFree: { en: 'Start with Lesson 1, free and open', es: 'Empieza con la lección 1, abierta y gratis', pt: 'Comece pela lição 1, aberta e grátis' },
 } as const;
 
-/** The lesson shell's words for a Reading the Bible Well lesson (src/components/lms/lesson-page.tsx). */
+/** The lesson shell's words for a On Its Own Terms lesson (src/components/lms/lesson-page.tsx). */
 export function studyLessonLabels(lang: Lang, last: boolean): LessonPageLabels {
   const C = STUDY_COPY;
   return {

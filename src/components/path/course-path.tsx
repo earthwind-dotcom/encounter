@@ -280,7 +280,7 @@ export function CoursePath({
                 <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-[var(--rule)] pb-3">
                   <div className="min-w-0">
                     <p className="sans text-micro font-medium text-[var(--faint)]">
-                      {pick(L.part, lang)} {part.badge} · {total} {unitPlural(total)}
+                      {parts.length > 1 && `${pick(L.part, lang)} ${part.badge} · `}{total} {unitPlural(total)}
                     </p>
                     <h2 id={`part-${part.id}`} className="mt-0.5 text-title font-medium leading-tight">{part.title}</h2>
                     <p className="text-ui italic leading-snug text-[var(--ink-soft)]">{part.question}</p>

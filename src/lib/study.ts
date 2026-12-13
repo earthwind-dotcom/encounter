@@ -9,9 +9,10 @@ import { smartQuotes } from './typography';
 import { pick, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
 import { englishChip } from './course-outline';
+import { trackOf, type Track } from './study-tracks';
 
 /**
- * Reading the Bible Well: the course on reading the Bible for yourself. Part one (lessons 1 to 14) teaches the inductive method (observe,
+ * On Its Own Terms: the course on reading the Bible for yourself. Part one (lessons 1 to 14) teaches the inductive method (observe,
  * investigate, interpret, reflect) in plain words, with one worked example carried through every
  * lesson (Mark 2:1–12) while the reader works their own passage in the notebook.
  *
@@ -104,8 +105,12 @@ export interface Lesson {
    * changes once published, so saved progress and links stay valid. It is NOT the course order.
    */
   n: number;
-  /** Its place in the course (1, 2, 3...): what readers see as "Lesson 16". See getLessons. */
+  /** Its place in all the study lessons (1, 2, 3...): what a group's week grid shows. See getLessons. */
   pos: number;
+  /** Which reading course it belongs to (src/lib/study-tracks.ts): On Its Own Terms or a kind of writing. */
+  track: Track;
+  /** Its place in that course: what readers see as "Lesson 2" of Rescue Before Rules. */
+  trackPos: number;
   part: StudyPart;
   /** In a kind-of-writing part, which of the four steps this lesson walks. */
   move?: Move;
@@ -136,6 +141,8 @@ function readLesson(file: string, translated: boolean): Lesson {
   return {
     n: data.n,
     pos: 0,
+    track: trackOf(data.part),
+    trackPos: 0,
     part: data.part,
     move: data.move,
     title: smartQuotes(String(data.title)),
@@ -169,9 +176,23 @@ export function courseOrder<T extends { n: number; part: StudyPart; move?: Move 
     .map((l, i) => ({ ...l, pos: i + 1 }));
 }
 
+/** Number each lesson inside its own reading course: Law's lessons are 1 to 4 of Rescue Before Rules. */
+export function withTrackPos<T extends { part: StudyPart }>(lessons: T[]): (T & { trackPos: number })[] {
+  const seen = new Map<Track, number>();
+  return lessons.map((l) => {
+    const t = trackOf(l.part);
+    const i = (seen.get(t) ?? 0) + 1;
+    seen.set(t, i);
+    return { ...l, trackPos: i };
+  });
+}
+
+/** One reading course's lessons, in order. */
+export const trackLessons = (track: Track, lang: Lang = 'en') => getLessons(lang).filter((l) => l.track === track);
+
 export const getLessons = cache((lang: Lang = 'en'): Lesson[] => {
   if (!existsSync(DIR)) return [];
-  return courseOrder(
+  return withTrackPos(courseOrder(
     readdirSync(DIR)
       .filter((f) => /^lesson-\d+\.md$/.test(f))
       .map((f) => {
@@ -181,7 +202,7 @@ export const getLessons = cache((lang: Lang = 'en'): Lesson[] => {
         const meta = lang === 'en' ? undefined : LESSON_META[lesson.n]?.[lang];
         return meta ? { ...lesson, ...meta } : lesson;
       }),
-  );
+  ));
 });
 
 /** The lesson numbers in course order: the order "what's next" walks (pickUp, the path). */
@@ -203,7 +224,7 @@ export function studyModules(lang: Lang, done: Set<string>, lessons: Lesson[] = 
       title: pick(STUDY_PARTS[p], lang),
       lessons: lessons
         .filter((l) => l.part === p)
-        .map((l) => ({ id: lessonKey(l.n), href: `/study/${l.n}`, n: l.pos, title: l.title, done: done.has(lessonKey(l.n)), minutes: l.minutes, ...englishChip(lang, l.translated) })),
+        .map((l) => ({ id: lessonKey(l.n), href: `/study/${l.n}`, n: l.trackPos, title: l.title, done: done.has(lessonKey(l.n)), minutes: l.minutes, ...englishChip(lang, l.translated) })),
     }))
     .filter((m) => m.lessons.length);
 }

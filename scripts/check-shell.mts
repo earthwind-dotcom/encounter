@@ -18,12 +18,15 @@
  * Signs up a throwaway account on whatever database the server uses, so run it against a local
  * server only (BASE defaults to http://localhost:3417 and anything else is refused).
  */
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { chromium, type Page } from 'playwright';
 
 // The Learn menu's totals come from the content, so the check counts the same files.
 const SESSIONS = readdirSync('content/course').filter((f) => /^session-\d+\.md$/.test(f)).length;
-const LESSONS = readdirSync('content/study').filter((f) => /^lesson-\d+\.md$/.test(f)).length;
+// The Learn menu counts On Its Own Terms: the lessons in Parts 0 to 4 (src/lib/study-tracks.ts).
+const LESSONS = readdirSync('content/study')
+  .filter((f) => /^lesson-\d+\.md$/.test(f))
+  .filter((f) => /^part:\s*(start|observe|investigate|interpret|reflect)\s*$/m.test(readFileSync(`content/study/${f}`, 'utf8'))).length;
 
 const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:shell runs against a local server only, not ${BASE}`);

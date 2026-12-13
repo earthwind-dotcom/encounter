@@ -40,7 +40,7 @@ export async function recentNotes(db: Db, userId: number, limit = 3): Promise<No
   ]);
 }
 
-/** A member's most recent notebook answers (Reading the Bible Well), newest first, with the passage each was on. */
+/** A member's most recent notebook answers (On Its Own Terms), newest first, with the passage each was on. */
 export async function recentAnswers(db: Db, userId: number, limit = 3): Promise<{ field: string; body: string; updated_at: string; passage: string; study_id: number }[]> {
   return db.query(
     `SELECT e.field, e.body, e.updated_at::text, s.passage, s.id AS study_id FROM notebook_entries e
@@ -49,7 +49,7 @@ export async function recentAnswers(db: Db, userId: number, limit = 3): Promise<
   );
 }
 
-/** A member's notes whose key starts with `prefix` (e.g. `course:` for everything written in The Course). */
+/** A member's notes whose key starts with `prefix` (e.g. `course:` for everything written in Come and See). */
 export async function notesWithPrefix(db: Db, userId: number, prefix: string): Promise<{ item_key: string; body: string }[]> {
   return db.query<{ item_key: string; body: string }>('SELECT item_key, body FROM notes WHERE user_id = $1 AND starts_with(item_key, $2)', [userId, prefix]);
 }

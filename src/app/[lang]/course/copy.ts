@@ -3,7 +3,7 @@ import { STEP_WORD } from '@/lib/annotate';
 import { BAR } from '@/lib/finish';
 import type { LessonPageLabels } from '@/components/lms/lesson-page';
 
-/** Interface strings for a session of The Course (src/app/[lang]/course/[n]/page.tsx), in all three languages. */
+/** Interface strings for a session of Come and See (src/app/[lang]/course/[n]/page.tsx), in all three languages. */
 export const SESSION = { en: 'Session', es: 'Sesión', pt: 'Sessão' };
 export const UNIT = { en: 'Part', es: 'Parte', pt: 'Parte' };
 

@@ -5,7 +5,7 @@ import { PUBLIC_PATHWAY_SLUG } from './routes';
  * Who can open what: the one place the account gate is decided.
  *
  * Open to anyone (the front door): the home page, About, Talk, every Hard Question in full,
- * the course overview and Session 1, the Reading the Bible Well overview and Lesson 1, the
+ * the course overview and Session 1, the On Its Own Terms overview and Lesson 1, the
  * Library index and its section pages, "In plain words" (the pathway offer), and search.
  *
  * A free account opens the depth: Sessions 2 to 13, Lessons 2 to 19, the full Library articles,
@@ -121,12 +121,12 @@ export function unlockCopy(next: string | null, lang: Lang, title?: string): { h
         back: back(title ? `“${title}”` : pick({ en: 'the Library', es: 'la biblioteca', pt: 'a biblioteca' }, lang)),
       };
     case 'notebook':
-      return { heading: pick({ en: 'Your study notebook is free with an account', es: 'Tu cuaderno de estudio es gratis con una cuenta', pt: 'Seu caderno de estudo é grátis com uma conta' }, lang), back: { href: '/study', label: `${pick(W.back, lang)} ${pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)}` } };
+      return { heading: pick({ en: 'Your study notebook is free with an account', es: 'Tu cuaderno de estudio es gratis con una cuenta', pt: 'Seu caderno de estudo é grátis com uma conta' }, lang), back: { href: '/study', label: `${pick(W.back, lang)} ${pick({ en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' }, lang)}` } };
     case 'words':
-      return { heading: pick({ en: 'Word study is free with an account', es: 'El estudio de palabras es gratis con una cuenta', pt: 'O estudo de palavras é grátis com uma conta' }, lang), back: { href: '/study', label: `${pick(W.back, lang)} ${pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)}` } };
+      return { heading: pick({ en: 'Word study is free with an account', es: 'El estudio de palabras es gratis con una cuenta', pt: 'O estudo de palavras é grátis com uma conta' }, lang), back: { href: '/study', label: `${pick(W.back, lang)} ${pick({ en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' }, lang)}` } };
     case 'pathway':
-      return { heading: `${pick(GROUP_VERSION, lang)}: ${pick({ en: 'free with an account', es: 'gratis con una cuenta', pt: 'grátis com uma conta' }, lang)}`, back: { href: '/course', label: `${pick(W.back, lang)} ${pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)}` } };
+      return { heading: `${pick(GROUP_VERSION, lang)}: ${pick({ en: 'free with an account', es: 'gratis con una cuenta', pt: 'grátis com uma conta' }, lang)}`, back: { href: '/course', label: `${pick(W.back, lang)} ${pick({ en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' }, lang)}` } };
     case 'members':
-      return { heading: title ? `“${title}” ${free}` : pick({ en: 'This page is free with an account', es: 'Esta página es gratis con una cuenta', pt: 'Esta página é grátis com uma conta' }, lang), back: { href: '/course', label: `${pick(W.back, lang)} ${pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang)}` } };
+      return { heading: title ? `“${title}” ${free}` : pick({ en: 'This page is free with an account', es: 'Esta página es gratis con una cuenta', pt: 'Esta página é grátis com uma conta' }, lang), back: { href: '/course', label: `${pick(W.back, lang)} ${pick({ en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' }, lang)}` } };
   }
 }

@@ -152,7 +152,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
   const raises = questionsForSession(n, lang);
   const guide = s.practiceSlug ? getPractice(s.practiceSlug, lang) : null;
 
-  const courseName = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
+  const courseName = pick({ en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' }, lang);
   const ld = ldGraph(
     learningResourceLd({ path: `/course/${n}`, name: `${label(s)}: ${s.title}`, description: s.question, lang: textLang, minutes: s.minutes, position: n, course: { name: courseName, path: '/course' }, free: !gateFor(`/course/${n}`), published: s.published, updated: s.updated }),
     breadcrumbLd([{ name: 'Encounter', path: '/' }, { name: courseName, path: '/course' }, { name: `${label(s)}: ${s.title}`, path: `/course/${n}` }], lang),
@@ -425,7 +425,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
               <ul className="mt-6 grid list-none gap-3 p-0 md:grid-cols-2">
                 {[
                   { href: RHYTHM_HREF, icon: <Waves size={18} />, title: pick(STAGE_NAMES.rhythm, lang), body: pick(FOLLOW.rhythmBody, lang) },
-                  { href: '/study', icon: <NotebookPen size={18} />, title: pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang), body: withCounts(pick({ en: '{Lessons} lessons on reading any passage for yourself, with a notebook that keeps your work.', es: '{Lessons} lecciones para leer cualquier pasaje por tu cuenta, con un cuaderno que guarda tu trabajo.', pt: '{Lessons} lições para ler qualquer passagem por conta própria, com um caderno que guarda seu trabalho.' }, lang), lang) },
+                  { href: '/study', icon: <NotebookPen size={18} />, title: pick({ en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' }, lang), body: withCounts(pick({ en: '{Lessons} lessons on reading any passage for yourself, with a notebook that keeps your work.', es: '{Lessons} lecciones para leer cualquier pasaje por tu cuenta, con un cuaderno que guarda tu trabajo.', pt: '{Lessons} lições para ler qualquer passagem por conta própria, com um caderno que guarda seu trabalho.' }, lang), lang) },
                   { href: ASK_ABOUT_GROUP, icon: <Users size={18} />, title: pick({ en: 'Do it with a group', es: 'Hazlo con un grupo', pt: 'Faça com um grupo' }, lang), body: pick({ en: 'Some churches run this course as a weekly group, often over a meal. Ask us whether there is one near you.', es: 'Algunas iglesias hacen este curso como un grupo semanal, muchas veces alrededor de una comida. Pregúntanos si hay uno cerca de ti.', pt: 'Algumas igrejas fazem este curso como um grupo semanal, muitas vezes ao redor de uma refeição. Pergunte-nos se há um perto de você.' }, lang) },
                   { href: '/talk', icon: <MessageCircle size={18} />, title: t('navTalk', lang), body: pick({ en: 'Questions, doubts, or a decision you want to say out loud. A real person reads every message.', es: 'Preguntas, dudas o una decisión que quieres decir en voz alta. Una persona real lee cada mensaje.', pt: 'Perguntas, dúvidas ou uma decisão que você quer dizer em voz alta. Uma pessoa real lê cada mensagem.' }, lang) },
                 ].map((x) => (

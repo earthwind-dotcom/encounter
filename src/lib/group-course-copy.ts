@@ -2,7 +2,7 @@ import type { UiCopy, UiText } from './i18n';
 import type { Move, StudyPart } from './study';
 
 /**
- * A short note for the leader of a group running Reading the Bible Well, one per part of the course.
+ * A short note for the leader of a group running On Its Own Terms, one per part of the course.
  * Plain and pastoral, and it says nothing the lessons don't: how to hold the room for that part.
  * Shown on the group's "this week" page above the lesson. Portuguese is not yet reviewed by a
  * native speaker.

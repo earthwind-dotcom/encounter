@@ -12,7 +12,7 @@ sources:
     note: "On silence and other ways people can respond to what they've heard."
 related:
   - { href: "/practices/breath-prayer", label: "Practice: One sentence, said on a breath" }
-  - { href: "/study/1", label: "Reading the Bible Well: Why read slowly at all?" }
+  - { href: "/study/1", label: "On Its Own Terms: Why read slowly at all?" }
 published: 2026-11-30
 updated: 2026-12-12
 ---
@@ -63,7 +63,7 @@ You might spend the whole time thinking about something else. Write that down as
 "Couldn't stop thinking about work." Over a few weeks you'll see a pattern.
 
 You might find the passage confusing or even troubling. Good. Write the question down. That's
-how [Reading the Bible Well](/study) starts.
+how [On Its Own Terms](/study) starts.
 
 ## Where this leaves you
 

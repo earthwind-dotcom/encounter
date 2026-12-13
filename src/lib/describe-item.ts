@@ -16,7 +16,7 @@ const FIXED_NOTES: Record<string, { title: Record<Lang, string>; href: string }>
   [COURSE_CHANGED_KEY]: { title: { en: 'Has anything changed? (the course)', es: '¿Ha cambiado algo? (el curso)', pt: 'Algo mudou? (o curso)' }, href: '/course/complete' },
   [THRESHOLD_KEY]: { title: STAGE_NAMES.threshold, href: `${THRESHOLD_HREF}#notebook` },
   [SERVE_KEY]: { title: { en: `${RHYTHM.serveTitle.en} (${STAGE_NAMES.rhythm.en})`, es: `${RHYTHM.serveTitle.es} (${STAGE_NAMES.rhythm.es})`, pt: `${RHYTHM.serveTitle.pt} (${STAGE_NAMES.rhythm.pt})` }, href: `${RHYTHM_HREF}#serve` },
-  [STUDY_CHANGED_KEY]: { title: { en: 'Has anything changed? (Reading the Bible Well)', es: '¿Ha cambiado algo? (Leer bien la Biblia)', pt: 'Algo mudou? (Ler bem a Bíblia)' }, href: '/study/complete' },
+  [STUDY_CHANGED_KEY]: { title: { en: 'Has anything changed? (On Its Own Terms)', es: '¿Ha cambiado algo? (En sus propios términos)', pt: 'Algo mudou? (Nos termos dela)' }, href: '/study/complete' },
 };
 
 /** Turns an item key ('course:3', 'study:2', 'question:hell', 'library:roots/praus', 'practice:lament') back into a title and link. */

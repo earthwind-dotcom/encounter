@@ -30,7 +30,7 @@ export function CreateCohortForm({ lang, counts }: { lang: Lang; counts: Record<
 
 /**
  * The two courses a group can run, as two radio cards (no script needed: the checked card styles
- * itself with :has). Used when starting a group; the default is The Course.
+ * itself with :has). Used when starting a group; the default is Come and See.
  */
 export function CourseChoice({ lang, name, counts, value = 'course', className = '' }: { lang: Lang; name: string; counts: Record<GroupCourse, number>; value?: GroupCourse; className?: string }) {
   const legendId = useId();

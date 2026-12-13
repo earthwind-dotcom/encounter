@@ -29,7 +29,7 @@ const DESCRIPTION: Record<Lang, string> = { en: '{Sessions} sessions from first 
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  const title = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
+  const title = pick({ en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' }, lang);
   const description = withCounts(pick(DESCRIPTION, lang), lang);
   return { title, description, ...seo('/course', lang, { title, description }) };
 }
@@ -82,7 +82,7 @@ export default async function CoursePage() {
 
   const progressLabel = `${completed} ${pick({ en: 'of', es: 'de', pt: 'de' }, lang)} ${total} ${pick({ en: 'sessions done', es: 'sesiones hechas', pt: 'sessões feitas' }, lang)}`;
 
-  const courseName = pick({ en: 'The Course', es: 'El curso', pt: 'O curso' }, lang);
+  const courseName = pick({ en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' }, lang);
   const ld = ldGraph(
     courseLd({
       path: '/course',
@@ -165,7 +165,7 @@ export default async function CoursePage() {
           </p>
           <Link href={lhref(lang, '/study')} className="paper lift block rounded-surface p-5 text-[var(--ink)]">
             <p className="kicker kicker-accent flex items-center gap-2"><NotebookPen size={13} aria-hidden="true" /> {t('navStudy', lang)}</p>
-            <p className="mt-2 text-body font-medium leading-snug">{pick({ en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' }, lang)}</p>
+            <p className="mt-2 text-body font-medium leading-snug">{pick({ en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' }, lang)}</p>
             <p className="sans mt-1 text-small leading-snug text-[var(--ink-soft)]">{pick({ en: 'Lessons on reading any passage carefully, with a notebook for your own study.', es: 'Lecciones para leer con cuidado cualquier pasaje, con un cuaderno para tu propio estudio.', pt: 'Lições para ler com cuidado qualquer passagem, com um caderno para seu estudo.' }, lang)}</p>
           </Link>
         </aside>

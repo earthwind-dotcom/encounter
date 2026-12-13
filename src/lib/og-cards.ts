@@ -3,6 +3,7 @@ import { getQuestion, getQuestions, getSession, getSessions } from './content';
 import { LANGS, isLang, pick, type Lang } from './i18n';
 import { getPractice, getPractices } from './practices';
 import { getLesson, getLessons } from './study';
+import { TRACK_META } from './study-tracks';
 import type { CardText } from './og';
 
 /**
@@ -31,9 +32,9 @@ const HOME = {
   },
 } satisfies Record<string, Copy>;
 
-const COURSE: Copy = { en: 'The Course', es: 'El curso', pt: 'O curso' };
+const COURSE: Copy = { en: 'Come and See', es: 'Ven y ve', pt: 'Vem e vê' };
 const SESSION_OF: Copy = { en: 'Session {n} of {total}', es: 'Sesión {n} de {total}', pt: 'Sessão {n} de {total}' };
-const STUDY: Copy = { en: 'Reading the Bible Well', es: 'Leer bien la Biblia', pt: 'Ler bem a Bíblia' };
+const STUDY: Copy = { en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' };
 const LESSON: Copy = { en: 'Lesson', es: 'Lección', pt: 'Lição' };
 const QUESTION: Copy = { en: 'A hard question, answered straight', es: 'Una pregunta difícil, respondida sin rodeos', pt: 'Uma pergunta difícil, respondida sem rodeios' };
 const PRACTICE: Copy = { en: 'A practice you can try', es: 'Una práctica que puedes probar', pt: 'Uma prática que você pode experimentar' };
@@ -63,7 +64,7 @@ export function cardText(lang: Lang, card: string[]): CardText | null {
       if (!/^\d+$/.test(id)) return null;
       const l = getLesson(Number(id), lang);
       if (!l) return null;
-      return { kicker: `${pick(STUDY, lang)} · ${pick(LESSON, lang)} ${l.pos}`, title: first(l.title, getLesson(l.n)?.title, pick(STUDY, lang)), line: first(l.question, getLesson(l.n)?.question) || undefined };
+      return { kicker: `${pick(TRACK_META[l.track].name, lang)} · ${pick(LESSON, lang)} ${l.trackPos}`, title: first(l.title, getLesson(l.n)?.title, pick(STUDY, lang)), line: first(l.question, getLesson(l.n)?.question) || undefined };
     }
     case 'questions': {
       const q = getQuestion(id, lang);

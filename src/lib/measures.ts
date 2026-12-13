@@ -16,7 +16,7 @@ export const MEASURE_EVENTS = [
   'page_view', // a page was opened (client beacon, path only, no query string)
   'session_started', // a course session was opened by someone who can read it
   'session_done', // a course session was marked done (first time only)
-  'lesson_started', // a Reading the Bible Well lesson was opened by someone who can read it
+  'lesson_started', // a On Its Own Terms lesson was opened by someone who can read it
   'lesson_done', // a study lesson was marked done (first time only)
   'read_to_end', // the reader reached the end of a Hard Question, session or lesson
   'practice_checkin', // "I did it today" on a practice (first tap of the day only)
