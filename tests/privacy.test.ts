@@ -20,6 +20,9 @@ const COVERED: Record<string, string> = {
   journey_stage: 'a4',
   conversation_requests: 'messageP',
   cohort_members: 'groupP',
+  // Co-leaders and the register (migration 16): GROUP_PRIVACY says leaders keep a register only they see.
+  cohort_leaders: 'groupP',
+  cohort_attendance: 'groupP',
   password_resets: 'a9',
   practice_log: 'a6',
   identities: 'a5',

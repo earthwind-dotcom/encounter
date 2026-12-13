@@ -2020,6 +2020,7 @@ body:has(.leave-quickly) { padding-bottom: 4.5rem; }
   html:has(.tabbar) { --bottom-chrome: 76px; }
   html:has(.tabbar)[data-typing] { --bottom-chrome: 0px; }
   html:has(.tabbar) body:has(.leave-quickly) { padding-bottom: calc(76px + 4.5rem + max(8px, env(safe-area-inset-bottom))); }
+}
 
 /* ---------- a group's own page (/facilitate/groups/ID): Tonight, the register, the schedule ---------- */
 .btn-danger { background: var(--danger); color: #fff; box-shadow: none; }
