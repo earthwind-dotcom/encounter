@@ -31,8 +31,8 @@ related:
   - { href: "/questions/us-and-them", label: "¿Dios divide a la gente entre nosotros y ellos?" }
 sessions: [4, 7]
 published: 2026-11-30
-updated: 2026-11-30
-source_hash: 8563fad70ca2
+updated: 2026-12-12
+source_hash: 4edbcf64932f
 ---
 
 Mucha gente criada en Occidente oye la historia cristiana sobre todo como una historia de culpa:
@@ -44,7 +44,7 @@ mundo todavía funciona así.
 
 En el mundo de Jesús, tu valor no era sobre todo un sentimiento privado. Era público. Se llamaba
 honor, y venía de tu apellido, tu pueblo, tus modales y la gente que te respaldaba. La vergüenza
-era perderlo en público.
+era perderlo en público. *[consensus]*
 
 Parte del honor lo traías al nacer: de quién eras hijo o hija. Otra parte la ganabas o la perdías
 frente a los demás: cómo respondías a un desafío, si cumplías tu palabra, con quién te veían. Y era
@@ -52,7 +52,7 @@ compartido. Si un hijo se deshonraba, toda la familia lo sentía.
 
 Todavía puedes verlo en muchas familias hoy, en América Latina, África, Oriente Medio y Asia. "¿Qué
 va a decir la gente?" pesa de verdad. Si eso te suena conocido, puede que los Evangelios tengan
-más sentido para ti que para algunos especialistas.
+más sentido para ti que para algunos especialistas. *[our read]*
 
 ## Las comidas eran un mapa de quién importa
 
@@ -69,7 +69,7 @@ esa persona. Jesús seguía compartiendo el suyo con gente que no tenía ninguno
 
 Las discusiones públicas funcionaban como una competencia. Alguien hacía una pregunta difícil
 delante de la gente, y si no respondías bien, quedabas mal. Muchos debates en los Evangelios tienen
-esa forma. Cuando le preguntan a Jesús si hay que pagar impuestos al César (Marcos 12:13–17), la
+esa forma. *[strong majority]* Cuando le preguntan a Jesús si hay que pagar impuestos al César (Marcos 12:13–17), la
 pregunta es una trampa hecha para avergonzarlo respondiera lo que respondiera. Su respuesta le da
 la vuelta, y la gente queda asombrada.
 
@@ -85,13 +85,13 @@ física. Recibe otra vez un nombre y una familia.
 En la historia del hijo perdido (Lucas 15:11–32), el padre corre a encontrarse con su hijo. Muchos
 lectores, siguiendo a Kenneth Bailey, señalan que un hombre mayor corriendo en público habría
 perdido dignidad. Lo viera así o no cada pueblo, el sentido de la escena es claro: el padre carga
-con la vergüenza para que su hijo no tenga que pasar solo por las miradas del pueblo.
+con la vergüenza para que su hijo no tenga que pasar solo por las miradas del pueblo. *[debated]*
 
 ## La muerte más vergonzosa
 
 Los romanos usaban la crucifixión para mandar un mensaje. A la víctima la desnudaban, la colgaban
 junto a un camino y la dejaban para que se burlaran de ella. Estaba hecha para borrar el nombre de
-una persona además de acabar con su vida.
+una persona además de acabar con su vida. *[consensus]*
 
 Por eso los primeros cristianos tuvieron que esforzarse tanto para explicarla, y por eso llama
 tanto la atención que no la escondieran. Una carta temprana dice que Jesús "soportó la cruz,

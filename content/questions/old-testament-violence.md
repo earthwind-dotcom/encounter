@@ -33,7 +33,7 @@ related:
   - { href: "/questions/contradictions", label: "Isn't the Bible full of contradictions?" }
 sessions: [2]
 published: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-12
 ---
 
 If you've read Joshua, or the end of Psalm 137, you know. There are passages in the Bible where
@@ -47,10 +47,11 @@ It bothered Christians long before it bothered you. Here are the honest options.
 These are ancient war stories. Across the ancient Near East, kings wrote victory reports in
 sweeping language: "we utterly destroyed them," "not one survived." Scholars who compare them
 find it was a convention, like a sports fan saying their team "annihilated" the other one.
+*[strong majority]*
 
 The Bible shows signs of the same thing. Joshua says the land was completely conquered. The
 very next book, Judges, opens by listing all the peoples who were still there (Judges 1). And
-archaeology doesn't show a single sweeping conquest. That doesn't make the language less
+archaeology doesn't show a single sweeping conquest. *[strong majority]* That doesn't make the language less
 troubling, but it does mean you may be reading it more literally than its first audience did.
 
 ## Notice where the Bible argues back
@@ -61,7 +62,9 @@ The Old Testament isn't one voice. It's a conversation, and sometimes an argumen
   makes a Moabite woman the great-grandmother of King David.
 - **Jonah** is a story about a prophet furious that God showed mercy to Israel's most brutal
   enemy, Nineveh. The book ends with God asking Jonah: shouldn't I care about that great city?
-- The prophets repeatedly condemn violence done in God's name.
+- The prophets condemn cruelty in war (Amos 1:13). Hosea even announces judgment for "the bloodshed
+  of Jezreel" (Hosea 1:4), the massacre Jehu carried out after a prophet anointed him (2 Kings
+  9–10). *[our read]*
 
 The Bible doesn't hide its hardest texts. It also doesn't let them have the last word.
 
@@ -74,8 +77,8 @@ enemies. He died forgiving the people killing him.
 
 Christians disagree about exactly how to hold this together. Some defend the conquest texts as
 justice in a brutal world. Others see them as Israel's partial, human understanding of God,
-which Jesus corrects. What they share is this: the full picture of God isn't found in Joshua.
-It's found in Jesus.
+which Jesus corrects. *[debated]* What they share is this: the full picture of God isn't found in Joshua.
+It's found in Jesus. *[our read]*
 
 ## Where this leaves you
 
