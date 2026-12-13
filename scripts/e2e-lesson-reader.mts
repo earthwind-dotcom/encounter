@@ -87,7 +87,7 @@ async function context(browser: Browser, state: Awaited<ReturnType<BrowserContex
 // row to wrap, so its first line lands ~17px under the bar. Every other page, language and width is held to it.
 const FIRST_SCREEN_SKIP = new Set(['320 pt /study/3']);
 async function firstScreen(browser: Browser, state: Awaited<ReturnType<BrowserContext['storageState']>>, phase: 'not done' | 'done') {
-  for (const lang of ['en', 'es', 'pt']) {
+  for (const lang of ['en', 'es']) { // Portuguese isn't offered yet (OFFERED_LANGS)
     for (const width of [390, 320]) {
       const ctx = await context(browser, state, true, lang, width);
       const page = await ctx.newPage();
@@ -108,15 +108,6 @@ async function firstScreen(browser: Browser, state: Awaited<ReturnType<BrowserCo
         }
         expect(r.bottom <= r.bar, `${where} (${phase}): the passage's first line is above the phone bar (line ends ${Math.round(r.bottom)}, bar at ${Math.round(r.bar)})`);
         expect(r.wide <= 0, `${where} (${phase}): scrolls sideways by ${r.wide}px`);
-        // An untranslated lesson says so in a one-line chip that opens to the full note.
-        if (lang === 'pt') {
-          const chip = page.locator('[data-untranslated="chip"]');
-          expect((await chip.count()) === 1 && (await chip.isVisible()), `${where}: the "Em inglês" chip is shown`);
-          if (width === 390 && phase === 'not done') {
-            await chip.locator('summary').click();
-            expect(((await chip.innerText()) ?? '').includes('ainda não foi traduzida'), `${where}: the chip opens to the full "not translated yet" note`);
-          }
-        }
         // The byline moves under the passage on phones; it's still on the page.
         expect(await page.locator('[data-byline-phone] .byline').isVisible(), `${where}: the byline is shown (under the passage)`);
         if (width === 390) await page.screenshot({ path: join(SHOTS, `390-${lang}-${path.slice(1).replace('/', '-')}-${phase.replace(' ', '-')}.png`) });

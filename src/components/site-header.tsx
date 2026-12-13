@@ -42,7 +42,7 @@ export function Mark({ size = 30 }: { size?: number }) {
  * both themes. `height` is in px; the width follows the file's 9135:1506 box.
  */
 export function Wordmark({ height = 18, className = '' }: { height?: number; className?: string }) {
-  return <span data-wordmark="" aria-hidden="true" className={`wordmark ${className}`} style={{ height, width: Math.round((height * 9135) / 1506) }} />;
+  return <span data-wordmark="" aria-hidden="true" className={`wordmark ${className || 'inline-block'}`} style={{ height, width: Math.round((height * 9135) / 1506) }} />;
 }
 
 /** The app shell's own words. */
