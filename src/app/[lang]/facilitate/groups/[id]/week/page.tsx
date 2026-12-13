@@ -2,9 +2,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, HeartHandshake, MessagesSquare, Printer, Sprout } from 'lucide-react';
-import { requireFacilitator } from '@/lib/session';
+import { requireGroupLeader } from '@/lib/session';
 import { getDb } from '@/lib/db';
-import { cohortForFacilitator, cohortProgress } from '@/lib/cohorts';
+import { cohortProgress, getCohort, groupRole } from '@/lib/cohorts';
 import { GROUP_COURSES, suggestedUnitIndex } from '@/lib/group-course';
 import { GROUP_COURSE_COPY, MOVE_NAMES } from '@/lib/group-course-copy';
 import { groupUnits } from '@/lib/group-units';
@@ -73,11 +73,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GroupWeek({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ u?: string | string[] }> }) {
-  const me = await requireFacilitator();
   const { id } = await params;
+  const me = await requireGroupLeader(`/facilitate/groups/${id}/week`);
   const db = await getDb();
-  // Only a group this facilitator leads (or any, for an admin). Another facilitator gets a 404.
-  const cohort = /^\d{1,9}$/.test(id) ? await cohortForFacilitator(db, me, Number(id)) : null;
+  // Only this group's leader, its co-leaders, or an admin. Another facilitator gets a 404.
+  const ok = /^\d{1,9}$/.test(id) && !!(await groupRole(db, me, Number(id)));
+  const cohort = ok ? await getCohort(db, Number(id)) : null;
   if (!cohort) notFound();
   const lang = await getLang();
   const c = (k: keyof typeof C) => pick(C[k], lang);

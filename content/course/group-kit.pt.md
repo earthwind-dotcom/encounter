@@ -2,7 +2,7 @@
 title: "A noite de grupo: um kit para uma equipe pequena"
 published: 2026-11-30
 updated: 2026-12-12
-source_hash: e8b5b5c15ac0
+source_hash: b5be4838743e
 ---
 
 Tudo o que uma equipe pequena precisa para conduzir um grupo do Encounter em uma sala de estar, um
@@ -23,6 +23,8 @@ casa com algo para experimentar.
 | **Palavra** | 35 min | Ler a passagem da sessão em voz alta. Passar ou dar a palestra da sessão. De três a cinco minutos de silêncio. Duas ou três perguntas da sessão. |
 | **Mesa** | 25 min | Grupos menores de três ou quatro, ou o grupo todo se for pequeno. As perguntas mais difíceis da sessão, ou a prática da semana. |
 | **Envio** | 10 min | A prática da semana, em uma frase. Um pequeno próximo passo. Agradecer às pessoas e terminar no horário. |
+
+Além disso, o guia de cada sessão tem o seu próprio roteiro, com a refeição, a explicação e o convite cronometrados, e ele é mais longo: de 105 a 115 minutos. Se vocês seguirem o guia, contem com isso. O [roteiro da noite](/facilitate/group-kit/run-sheet) usa os tempos de cada sessão, então imprimam para a noite que vão conduzir.
 
 Terminem quando disseram que terminariam. As pessoas voltam para grupos que respeitam a noite delas.
 

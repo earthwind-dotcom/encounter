@@ -290,6 +290,36 @@ const SCENARIOS: Record<keyof Actions, Scenario> = {
     await settle(actions.setCohortCourseAction(w.cohort.id, form({ course: 'study' })));
     return (await count(`SELECT count(*)::int AS n FROM cohorts WHERE id = $1 AND course = 'study'`, [w.cohort.id])) === 1;
   },
+  scheduleAction: async (w) => {
+    await settle(actions.scheduleAction(w.cohort.id, undefined, form({ starts_on: '2027-01-07', weekday: '4', meets_at: '19:00', place: `Hall ${w.n}` })));
+    return (await count('SELECT count(*)::int AS n FROM cohorts WHERE id = $1 AND place = $2', [w.cohort.id, `Hall ${w.n}`])) === 1;
+  },
+  skipWeekAction: async (w) => {
+    await settle(actions.skipWeekAction(w.cohort.id, '2027-01-14', true));
+    return (await count('SELECT count(*)::int AS n FROM cohort_skips WHERE cohort_id = $1', [w.cohort.id])) === 1;
+  },
+  attendanceAction: async (w) => {
+    await settle(actions.attendanceAction(w.cohort.id, undefined, form({ session_n: '1', present: String(w.ids.other) })));
+    return (await count('SELECT count(*)::int AS n FROM cohort_attendance WHERE cohort_id = $1 AND user_id = $2 AND present', [w.cohort.id, w.ids.other])) === 1;
+  },
+  removeMemberAction: async (w) => {
+    await settle(actions.removeMemberAction(w.cohort.id, w.ids.other));
+    return (await count('SELECT count(*)::int AS n FROM cohort_members WHERE cohort_id = $1 AND user_id = $2', [w.cohort.id, w.ids.other])) === 0;
+  },
+  newCodeAction: async (w) => {
+    await settle(actions.newCodeAction(w.cohort.id));
+    return (await count('SELECT count(*)::int AS n FROM cohorts WHERE id = $1 AND code <> $2', [w.cohort.id, w.cohort.code])) === 1;
+  },
+  addCoLeaderAction: async (w) => {
+    await settle(actions.addCoLeaderAction(w.cohort.id, undefined, form({ email: `other-${w.n}@authz.test` })));
+    return (await count('SELECT count(*)::int AS n FROM cohort_leaders WHERE cohort_id = $1 AND user_id = $2', [w.cohort.id, w.ids.other])) === 1;
+  },
+  removeCoLeaderAction: async (w) => {
+    // 'other' co-leads; nobody under test is them, so only the group's owner (or an admin) can remove them.
+    await db.query('INSERT INTO cohort_leaders (cohort_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [w.cohort.id, w.ids.other]);
+    await settle(actions.removeCoLeaderAction(w.cohort.id, w.ids.other));
+    return (await count('SELECT count(*)::int AS n FROM cohort_leaders WHERE cohort_id = $1 AND user_id = $2', [w.cohort.id, w.ids.other])) === 0;
+  },
   requestPasswordReset: async (w) => {
     await settle(actions.requestPasswordReset(undefined, form({ email: `other-${w.n}@authz.test` })));
     return (await count('SELECT count(*)::int AS n FROM password_resets WHERE user_id = $1', [w.ids.other])) === 1;
@@ -431,7 +461,7 @@ async function visit(key: string, file: string, w: World): Promise<'allow' | 'de
     const { NextRequest } = await import('next/server');
     result = await settle(handler(new NextRequest(`http://localhost${url}`, init)));
   } else {
-    const params = key.startsWith('/facilitate/groups/[id]/') ? { id: String(w.cohort.id) } : (PARAMS[key] ?? {});
+    const params = key.startsWith('/facilitate/groups/[id]') ? { id: String(w.cohort.id) } : (PARAMS[key] ?? {});
     const Page = mod.default as (p: unknown) => unknown;
     result = await settle(Page({ params: Promise.resolve(params), searchParams: Promise.resolve({}) }));
   }

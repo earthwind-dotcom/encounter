@@ -87,6 +87,14 @@ export const ACTION_MATRIX = {
   leaveCohortAction: MEMBER,
   archiveCohortAction: GROUP_LEADER,
   setCohortCourseAction: GROUP_LEADER,
+  // a group's leaders' tools (co-leaders too: tests/groups.test.ts covers groupRole 'coleader')
+  scheduleAction: GROUP_LEADER,
+  skipWeekAction: GROUP_LEADER,
+  attendanceAction: GROUP_LEADER,
+  removeMemberAction: GROUP_LEADER,
+  newCodeAction: GROUP_LEADER,
+  addCoLeaderAction: GROUP_LEADER,
+  removeCoLeaderAction: GROUP_LEADER,
   // password reset
   requestPasswordReset: PUBLIC,
   issueResetLink: ADMIN,
@@ -158,6 +166,7 @@ export const ROUTE_MATRIX = {
   '/facilitate/group-kit': FACILITATOR,
   '/facilitate/group-kit/run-sheet': FACILITATOR,
   // one group's leader
+  '/facilitate/groups/[id]': GROUP_LEADER,
   '/facilitate/groups/[id]/card': GROUP_LEADER,
   '/facilitate/groups/[id]/week': GROUP_LEADER,
   // admins
