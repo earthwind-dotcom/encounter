@@ -319,6 +319,27 @@ with page markers, each mapped to its `content/bibliography.json` key. Used to c
 numbers, and to draft from; pages still only quote briefly, with author, title and page. See the
 plan in the 2026-12-13 conversation and the source check skill.
 
+#### Source check (the scholar-check skill), alongside the Wednesday build
+
+Built 2026-12-12: `~/.claude/skills/encounter-scholar-check` checks labelled claims, Bible references and
+the bibliography against tier A/B scholarship across the critical-to-evangelical spectrum, with a skeptic
+re-opening every piece of evidence. It is not a scholar review: it never touches a page's `reviews:`
+ledger or `status:`. Fix PRs from it are held for Irwin's read. First results: bibliography 170 match,
+13 differ, 49 short-form entries, 5 not found; a four-claim spot test found one wording fix.
+
+1. **P4 run:** a targeted check of the six history Hard Questions and Sessions 1, 3 and 9 (about 10 to 20
+   agents), producing the scholar packet for the paid second reader. Run first; it shapes P4's ten hours.
+2. **Josephus wording:** `questions/did-jesus-exist.md` line 55 says the passage was "touched up", which
+   assumes an authentic core: that is the majority view, not consensus (minority views both ways, incl.
+   T. C. Schmidt, OUP 2025). Fix in EN, ES and PT; held for Irwin.
+3. **Bibliography cleanup:** complete the 49 short-form entries (mostly Library apparatus: the check gives
+   the catalog record where it found one), confirm the 5 not found against publisher records, and decide
+   the 13 that differ (mostly reprint or translation dates).
+4. **Every content PR gets a check:** run the skill in diff mode on each content PR before Irwin's read,
+   starting with #110 (prophecy, LPU sources). The college-level courses are built on it from day one.
+5. **Whole site, after the P4 run:** priority-1 claims (about 340: consensus, strong majority, rejected),
+   about 43 agents. Irwin's go first.
+
 ### Phase 4: Guided conversation (AI, carefully)
 
 A "pastor AI" was raised in the vault. The honest version:
