@@ -280,6 +280,15 @@ In order:
   *Dictionary of Biblical Imagery* article "Day, Day of the Lord"? Lessons 35 and 36 wait on Irwin's
   scholarly read before merging.
 
+- **Book companions: in Encounter, or a separate build?** Decide Wednesday 2026-12-16. Irwin's
+  scans exist for The Search for Significance, Boundaries, Connected and Fearless (iCloud Documents,
+  with his facilitator guides). The idea: a group or cohort reads a book each member owns, and the app
+  carries the weekly plan by chapter and page, our own summaries and discussion questions (from
+  Irwin's guides), leader notes, and short quotes with page cites only. Weigh: these are pastoral
+  books, not scholarship (they never back a consensus claim), and Boundaries and Search for
+  Significance touch pain and recovery, so the Talk safeguarding rules apply. Also the pilot set for
+  the private source library below.
+
 #### Future: a private source library (proposed 2026-12-13)
 
 Irwin's own books, scanned to a private folder on his Mac (never in this repo, never served), OCR'd
