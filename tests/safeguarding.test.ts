@@ -29,7 +29,7 @@ describe('the safeguarding page tells the truth about the code', () => {
     expect(S.TALK_READ_BY).toBe(adminOnly ? 'admins' : 'facilitators');
     if (!adminOnly) {
       // Today: the desk with the inbox only needs the facilitator role, and so does marking a message.
-      expect(read('src/app/facilitate/page.tsx')).toContain('requireFacilitator()');
+      expect(read('src/app/[lang]/facilitate/page.tsx')).toContain('requireFacilitator()');
       expect(read('src/app/actions.ts')).toMatch(/setRequestStatus[\s\S]{0,200}user\.role !== 'facilitator' && user\.role !== 'admin'/);
     }
   });
@@ -83,7 +83,7 @@ describe('the way in', () => {
     expect(isPublic(S.SAFEGUARDING_PATH)).toBe(true);
   });
   it('is linked from the footer, Talk, Privacy, the join page and the facilitator desk', () => {
-    for (const f of ['src/components/site-footer.tsx', 'src/app/talk/page.tsx', 'src/app/privacy/page.tsx', 'src/app/join/[code]/page.tsx', 'src/app/facilitate/page.tsx']) {
+    for (const f of ['src/components/site-footer.tsx', 'src/app/[lang]/talk/page.tsx', 'src/app/[lang]/privacy/page.tsx', 'src/app/[lang]/join/[code]/page.tsx', 'src/app/[lang]/facilitate/page.tsx']) {
       expect(read(f), f).toContain('SAFEGUARDING_PATH');
     }
     expect(read('src/app/sitemap.ts')).toContain("'/safeguarding'");

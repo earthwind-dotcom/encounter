@@ -2,7 +2,7 @@
 title: "La noche de grupo: un kit para un equipo pequeño"
 published: 2026-11-30
 updated: 2026-12-12
-source_hash: 85ee0efe02f5
+source_hash: e8b5b5c15ac0
 ---
 
 Todo lo que un equipo pequeño necesita para llevar un grupo de Encounter en una sala de estar, un salón

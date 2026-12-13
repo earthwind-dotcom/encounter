@@ -9,7 +9,7 @@ import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
 import { ArrowRight, BarChart3, BookHeart, HeartHandshake, LayoutList, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
-import { DESK, DESK_STEPS, SAFEGUARDING_PATH } from '@/lib/safeguarding';
+import { DESK as SAFE_DESK, DESK_STEPS, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
 import { SUGGEST } from '@/lib/suggest-copy';
@@ -170,8 +170,8 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
         <div className="flex flex-wrap items-start gap-4">
           <IconTile><HeartHandshake size={19} /></IconTile>
           <div className="min-w-0 flex-1">
-            <p className="kicker kicker-accent">{pick(DESK.kicker, lang)}</p>
-            <h2 id="safe-h" className="mt-1 text-title font-medium leading-snug">{pick(DESK.title, lang)}</h2>
+            <p className="kicker kicker-accent">{pick(SAFE_DESK.kicker, lang)}</p>
+            <h2 id="safe-h" className="mt-1 text-title font-medium leading-snug">{pick(SAFE_DESK.title, lang)}</h2>
           </div>
         </div>
         <ol className="mt-5 grid list-none gap-x-8 gap-y-3 p-0 md:grid-cols-2">
@@ -183,8 +183,8 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
           ))}
         </ol>
         <p className="sans mt-5 flex flex-wrap gap-x-6 gap-y-2 text-small">
-          <Link href={lhref(lang, SAFEGUARDING_PATH)} className="inline-flex min-h-11 items-center gap-1.5 font-medium">{pick(DESK.more, lang)} <ArrowRight size={14} aria-hidden="true" /></Link>
-          <Link href={lhref(lang, '/facilitate/group-kit')} className="inline-flex min-h-11 items-center gap-1.5">{pick(DESK.kit, lang)}</Link>
+          <Link href={lhref(lang, SAFEGUARDING_PATH)} className="inline-flex min-h-11 items-center gap-1.5 font-medium">{pick(SAFE_DESK.more, lang)} <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href={lhref(lang, '/facilitate/group-kit')} className="inline-flex min-h-11 items-center gap-1.5">{pick(SAFE_DESK.kit, lang)}</Link>
         </p>
       </section>
 
