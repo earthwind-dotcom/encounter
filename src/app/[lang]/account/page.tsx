@@ -13,7 +13,8 @@ import { ThemeChoice } from '@/components/settings-menu';
 import { getLang } from '@/lib/lang';
 import { DELETE_WORD } from '@/lib/delete-confirm';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, Check, Download, KeyRound, LayoutDashboard, LogOut, ShieldCheck, SlidersHorizontal, Trash2, UserRound, Users } from 'lucide-react';
+import { ArrowRight, Check, Download, KeyRound, LayoutDashboard, LogOut, ShieldCheck, SlidersHorizontal, Trash2, UserRound, Users, MessagesSquare } from 'lucide-react';
+import { CLAUDE } from '@/lib/claude-copy';
 import { PageHeader } from '@/components/ui';
 import { lhref } from '@/lib/lang-url';
 
@@ -208,6 +209,12 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         {canFacilitate(user) && (
           <Row id="facilitating" icon={<LayoutDashboard size={18} />} title={c('facilitating')} hint={c('facilitatingHint')}>
             <Link href={lhref(lang, '/facilitate')} className="btn btn-ghost"><LayoutDashboard size={15} aria-hidden="true" /> {t('desk', lang)}</Link>
+          </Row>
+        )}
+
+        {user.role === 'admin' && (
+          <Row id="claude" icon={<MessagesSquare size={18} />} title={pick(CLAUDE.title, lang)} hint={pick(CLAUDE.accountHint, lang)}>
+            <Link href={lhref(lang, '/facilitate/claude')} className="btn btn-ghost"><MessagesSquare size={15} aria-hidden="true" /> {pick(CLAUDE.open, lang)}</Link>
           </Row>
         )}
 

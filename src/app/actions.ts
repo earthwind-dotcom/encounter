@@ -8,6 +8,8 @@ import { redirect } from 'next/navigation';
 import { refresh, revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { getDb } from '@/lib/db';
+import { endConnections } from '@/lib/connector/oauth';
+import { isPracticeDay, setDone, setPracticeDay, setTalkStatus, writeNote } from '@/lib/member-writes';
 import {
   MIN_PASSWORD_LENGTH,
   SESSION_COOKIE,
@@ -31,8 +33,8 @@ import { after } from 'next/server';
 import { getCurrentUser } from '@/lib/session';
 import { LANG_COOKIE, LANG_COOKIE_OPTIONS, isLang } from '@/lib/i18n';
 import { getLang, restoreSavedLang } from '@/lib/lang';
-import { appendLine, deleteStudy, MAX_ENTRY, getEntries, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
-import { getPassage, parseRefs } from '@/lib/bible';
+import { appendLine, deleteStudy, getEntries, normalizePassage, resumeStudy, saveEntry, startStudy } from '@/lib/notebook';
+import { studyPassage } from '@/lib/bible';
 import { doneEvent } from '@/lib/measures';
 import { recordMeasure } from '@/lib/measures-server';
 
@@ -208,12 +210,12 @@ export async function toggleProgress(itemKey: string, done: boolean): Promise<bo
   if (!user || !isItemKey(itemKey)) return false;
   const db = await getDb();
   if (done) {
-    const fresh = await db.query('INSERT INTO progress (user_id, item_key) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING item_key', [user.id, itemKey]);
+    const fresh = await setDone(db, user.id, itemKey, true);
     // An anonymous daily count, the first time only (unticking and ticking again isn't a second one).
     const ev = doneEvent(itemKey);
-    if (fresh.length && ev) await recordMeasure(db, ev, itemKey, await getLang());
+    if (fresh && ev) await recordMeasure(db, ev, itemKey, await getLang());
   } else {
-    await db.query('DELETE FROM progress WHERE user_id = $1 AND item_key = $2', [user.id, itemKey]);
+    await setDone(db, user.id, itemKey, false);
   }
   revalidatePath('/account');
   return done;
@@ -225,22 +227,10 @@ export async function toggleProgress(itemKey: string, done: boolean): Promise<bo
  */
 export async function logPractice(itemKey: string, day: string, on: boolean): Promise<boolean> {
   const user = await getCurrentUser();
-  if (!user || !isItemKey(itemKey) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return !on;
-  const drift = Math.abs(Date.parse(`${day}T12:00:00Z`) - Date.now());
-  if (!(drift < 36 * 3_600_000)) return !on;
+  if (!user || !isItemKey(itemKey) || !isPracticeDay(day)) return !on;
   const db = await getDb();
-  if (on) {
-    const before = await db.query('SELECT 1 FROM practice_log WHERE user_id = $1 AND day = $2', [user.id, day]);
-    await db.query(
-      `INSERT INTO practice_log (user_id, day, item_key) VALUES ($1, $2, $3)
-       ON CONFLICT (user_id, day) DO UPDATE SET item_key = EXCLUDED.item_key`,
-      [user.id, day, itemKey],
-    );
-    // Counted once per person per day, anonymously: the first "I did it today".
-    if (!before.length) await recordMeasure(db, 'practice_checkin', itemKey, await getLang());
-  } else {
-    await db.query('DELETE FROM practice_log WHERE user_id = $1 AND day = $2', [user.id, day]);
-  }
+  // Counted once per person per day, anonymously: the first "I did it today".
+  if (await setPracticeDay(db, user.id, itemKey, day, on)) await recordMeasure(db, 'practice_checkin', itemKey, await getLang());
   revalidatePath('/account');
   return on;
 }
@@ -257,19 +247,7 @@ export async function saveStep(itemKey: string, step: { id: string; index: numbe
 export async function saveNote(itemKey: string, body: string): Promise<boolean> {
   const user = await getCurrentUser();
   if (!user || !isItemKey(itemKey)) return false;
-  if (typeof body !== 'string' || body.length > MAX_ENTRY) return false;
-  const text = body;
-  const db = await getDb();
-  if (text.trim() === '') {
-    await db.query('DELETE FROM notes WHERE user_id = $1 AND item_key = $2', [user.id, itemKey]);
-  } else {
-    await db.query(
-      `INSERT INTO notes (user_id, item_key, body) VALUES ($1, $2, $3)
-       ON CONFLICT (user_id, item_key) DO UPDATE SET body = EXCLUDED.body, updated_at = now()`,
-      [user.id, itemKey, text],
-    );
-  }
-  return true;
+  return writeNote(await getDb(), user.id, itemKey, body);
 }
 
 // ---------- study notebook (On Its Own Terms) ----------
@@ -278,12 +256,9 @@ export async function saveNote(itemKey: string, body: string): Promise<boolean> 
 export async function startStudyAction(passage: string): Promise<number | null> {
   const user = await getCurrentUser();
   if (!user) return null;
-  const ref = normalizePassage(passage);
-  const refs = parseRefs(ref);
-  if (refs.length !== 1 || !refs[0].book) return null;
-  const verses = getPassage(refs[0], 200);
-  if (verses.length === 0 || verses.length > 60) return null;
-  const study = await startStudy(await getDb(), user.id, refs[0].label);
+  const ref = studyPassage(normalizePassage(passage));
+  if (!ref) return null;
+  const study = await startStudy(await getDb(), user.id, ref);
   revalidatePath('/study', 'layout');
   return study?.id ?? null;
 }
@@ -367,19 +342,16 @@ export async function requestConversation(_: FormState, form: FormData): Promise
 export async function setRequestStatus(id: number, status: 'new' | 'replied' | 'closed') {
   const user = await getCurrentUser();
   if (!canReadTalk(user)) return;
-  await (await getDb()).query(
-    `UPDATE conversation_requests SET status = $1,
-       replied_at = CASE WHEN $1 = 'replied' THEN COALESCE(replied_at, now()) ELSE replied_at END
-     WHERE id = $2`,
-    [status, id],
-  );
+  await setTalkStatus(await getDb(), id, status);
   revalidatePath('/facilitate');
 }
 
 export async function setRole(userId: number, role: 'learner' | 'facilitator' | 'admin') {
   const user = await getCurrentUser();
   if (!user || user.role !== 'admin' || user.id === userId) return;
-  await (await getDb()).query('UPDATE users SET role = $1 WHERE id = $2', [role, userId]);
+  const db = await getDb();
+  await db.query('UPDATE users SET role = $1 WHERE id = $2', [role, userId]);
+  if (role !== 'admin') await endConnections(db, userId); // only admins may have Claude connected
   revalidatePath('/facilitate');
 }
 

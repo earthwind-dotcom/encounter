@@ -49,11 +49,11 @@ describe('migration 16: group tools', () => {
     }
   });
 
-  it('is appended after 15 (the id 12 it once reserved stays unused) and is the newest', () => {
+  it('is appended after 15 (the id 12 it once reserved stays unused)', () => {
     const ids = MIGRATIONS.map((m) => m.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).not.toContain(12);
-    expect(ids.at(-1)).toBe(16);
+    expect(ids.indexOf(16)).toBe(ids.indexOf(15) + 1);
   });
 });
 

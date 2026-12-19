@@ -189,8 +189,8 @@ describe('helpers', () => {
   });
 
   it('isPagePath() leaves route handlers and files alone', () => {
-    for (const p of ['/api/search', '/og/en/home', '/auth/google', '/_next/data', '/robots.txt', '/icon.svg', '/photos/x.jpg']) expect(isPagePath(p), p).toBe(false);
-    for (const p of ['/', '/questions/hell', '/you', '/join/ABC123']) expect(isPagePath(p), p).toBe(true);
+    for (const p of ['/api/search', '/og/en/home', '/auth/google', '/oauth/start', '/.well-known/oauth-authorization-server', '/.well-known/oauth-protected-resource/api/mcp', '/_next/data', '/robots.txt', '/icon.svg', '/photos/x.jpg']) expect(isPagePath(p), p).toBe(false);
+    for (const p of ['/', '/questions/hell', '/you', '/join/ABC123', '/oauth/authorize']) expect(isPagePath(p), p).toBe(true);
   });
 
   it('routeBarePath() reads the bare route from a public or an internal address', () => {

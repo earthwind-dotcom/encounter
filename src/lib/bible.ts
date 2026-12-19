@@ -124,6 +124,14 @@ export function getPassage(ref: PassageRef, max = 80): Verse[] {
   return out;
 }
 
+/** One passage short enough to study closely (60 verses at most), as the notebook names it. Null for anything else. */
+export function studyPassage(text: string): string | null {
+  const refs = parseRefs(text);
+  if (refs.length !== 1 || !refs[0].book) return null;
+  const n = getPassage(refs[0], 200).length;
+  return n > 0 && n <= 60 ? refs[0].label : null;
+}
+
 export type PassageProblem =
   | { kind: 'format' }
   | { kind: 'book'; asked: string; suggestion: string | null }

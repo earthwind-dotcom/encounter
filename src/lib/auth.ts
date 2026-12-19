@@ -1,6 +1,7 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import type { Db } from './db';
+import { endConnections, purgeConnector } from './connector/oauth';
 
 /**
  * Accounts and sessions, with no third-party auth service. Sign in with Google (optional) is
@@ -270,6 +271,7 @@ export async function maybePurge(db: Db, now = Date.now()): Promise<boolean> {
   lastPurge = now;
   try {
     await purge(db, new Date(now));
+    await purgeConnector(db, new Date(now));
     return true;
   } catch (e) {
     console.error('[purge] failed', e instanceof Error ? e.message : e);
@@ -323,6 +325,7 @@ export async function redeemPasswordReset(db: Db, token: string, newPassword: st
     if (!userId) return null;
     await t.query('UPDATE users SET password_hash = $1 WHERE id = $2', [await hashPassword(newPassword), userId]);
     await t.query('DELETE FROM sessions WHERE user_id = $1', [userId]);
+    await endConnections(t, userId); // a new password disconnects Claude too
     return userId;
   });
 }

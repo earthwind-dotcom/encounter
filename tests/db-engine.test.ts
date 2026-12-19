@@ -64,6 +64,26 @@ describe(`migrations (${ENGINE})`, () => {
   });
 });
 
+describe(`two copies of the app starting together (${ENGINE})`, () => {
+  it('migrate once, in turn', async () => {
+    const db = await createTestDb(4);
+    const all = await tables(db);
+    await db.exec(all.map((t) => `DROP TABLE ${t} CASCADE;`).join(' '));
+    await Promise.all([migrate(db), migrate(db), migrate(db)]);
+    expect(await tables(db)).toEqual(all);
+    expect((await db.query('SELECT id FROM schema_migrations')).length).toBe(MIGRATIONS.length);
+  }, 30_000);
+
+  it('a migration that fails leaves nothing half done', async () => {
+    const db = await createTestDb();
+    await db.exec((await tables(db)).map((t) => `DROP TABLE ${t} CASCADE;`).join(' '));
+    await expect(migrate(failOn(db, /INSERT INTO schema_migrations/))).rejects.toThrow(/forced failure/);
+    expect(await tables(db)).toEqual([]);
+    await migrate(db);
+    expect(await tables(db)).toContain('claude_changes');
+  }, 30_000);
+});
+
 describe(`driver shapes (${ENGINE})`, () => {
   it('returns the JS types the code relies on', async () => {
     const db = await createTestDb();

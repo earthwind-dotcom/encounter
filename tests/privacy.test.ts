@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MIGRATIONS } from '@/lib/migrations';
 import { gateFor } from '@/lib/access';
+import { CLAUDE_RETENTION_DAYS } from '@/lib/connector/oauth';
 import { RESET_RETENTION_DAYS, SESSION_MAX_AGE_S } from '@/lib/auth';
 
 /**
@@ -28,6 +29,10 @@ const COVERED: Record<string, string> = {
   identities: 'a5',
   last_visited: 'a7',
   edit_suggestions: 'suggestP',
+  // Claude for admins (migration 17): connections and codes are the admin's own; a change can hold a group's register.
+  claude_connections: 'procClaude',
+  oauth_codes: 'procClaude',
+  claude_calls: 'procClaude',
 };
 
 const userTables = () => {
@@ -55,6 +60,7 @@ describe('privacy page matches the schema', () => {
     expect(SESSION_MAX_AGE_S / 86_400).toBe(60);
     expect(PAGE).toMatch(/lasts 60 days/);
     expect(PAGE).toMatch(new RegExp(`after ${RESET_RETENTION_DAYS} days`));
+    expect(PAGE).toMatch(new RegExp(`so it can be undone, for ${CLAUDE_RETENTION_DAYS} days`));
     // docs/OPS.md: the backup job (scripts/backup, #39) is not installed, so the page describes
     // what exists (the database on Railway, no copies of our own) and promises nothing planned.
     // When it is installed, rewrite procBackup and k4 (daily 14, weekly 8) and change this check.
@@ -70,6 +76,6 @@ describe('privacy page matches the schema', () => {
   });
 
   it('names who processes data, and no one else', () => {
-    for (const k of ['procRailway', 'procGoogle', 'procBackup', 'procNone']) expect(PAGE).toMatch(new RegExp(`c\\('${k}'\\)`));
+    for (const k of ['procRailway', 'procGoogle', 'procClaude', 'procBackup', 'procNone']) expect(PAGE).toMatch(new RegExp(`c\\('${k}'\\)`));
   });
 });

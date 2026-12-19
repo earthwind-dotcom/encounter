@@ -18,4 +18,22 @@ describe('security headers', () => {
       expect(keys).toContain(k);
     }
   });
+
+  it('lets the consent form go back to Claude, and nothing else', async () => {
+    const rules = await config.headers!();
+    const of = (source: string) => rules.filter((r) => r.source === source);
+    const csp = (r: (typeof rules)[number]) => r.headers.find((h) => h.key === 'Content-Security-Policy')!.value;
+    const strict = csp(of('/:path*')[0]);
+    expect(strict).not.toContain('claude');
+    for (const source of ['/oauth/:path*', '/signin', '/signup']) {
+      const [rule] = of(source);
+      expect(csp(rule).replace(/form-action[^;]*/, ''), source).toBe(strict.replace(/form-action[^;]*/, ''));
+      expect(csp(rule)).toMatch(/form-action 'self' https:\/\/accounts\.google\.com https:\/\/claude\.ai https:\/\/claude\.com http:\/\/localhost:\* http:\/\/127\.0\.0\.1:\*;/);
+      // The sign-in pages relax only while a connection is waiting.
+      if (source !== '/oauth/:path*') expect(rule.has).toEqual([{ type: 'cookie', key: 'enc_connect' }]);
+    }
+    expect(rules.filter((r) => csp2(r)?.includes('claude')).map((r) => r.source)).toEqual(['/oauth/:path*', '/signin', '/signup']);
+  });
 });
+
+const csp2 = (r: { headers: { key: string; value: string }[] }) => r.headers.find((h) => h.key === 'Content-Security-Policy')?.value;

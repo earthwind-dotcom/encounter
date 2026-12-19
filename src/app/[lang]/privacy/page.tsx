@@ -147,9 +147,9 @@ const COPY = {
   },
   cookies: { en: 'Cookies', es: 'Cookies', pt: 'Cookies' },
   cookiesP: {
-    en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started.',
-    es: 'Una para mantener tu sesión abierta y otra para recordar tu idioma. Si entras con Google, otra dura diez minutos, solo para asegurar que la entrada que regresa es la que tú empezaste.',
-    pt: 'Um para manter você conectado e outro para lembrar seu idioma. Se você entrar com o Google, mais um dura dez minutos, só para garantir que a entrada que volta é a que você começou.',
+    en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started. When an admin connects Claude, one holds that request for 15 minutes.',
+    es: 'Una para mantener tu sesión abierta y otra para recordar tu idioma. Si entras con Google, otra dura diez minutos, solo para asegurar que la entrada que regresa es la que tú empezaste. Cuando un administrador conecta Claude, otra guarda esa solicitud 15 minutos.',
+    pt: 'Um para manter você conectado e outro para lembrar seu idioma. Se você entrar com o Google, mais um dura dez minutos, só para garantir que a entrada que volta é a que você começou. Quando um administrador conecta o Claude, outro guarda esse pedido por 15 minutos.',
   },
   browserP: {
     en: 'A few things stay in your own browser and never reach us: your light or dark choice, where you stopped in a video, and a copy of a note you’re typing until it’s saved. Signing out clears those note copies.',
@@ -168,6 +168,12 @@ const COPY = {
     en: 'runs Sign in with Google, if you use it, and sends the emails the site sends, such as password reset links, through our Google Workspace account. An email from us passes through Google like any Gmail message.',
     es: 'opera la entrada con Google, si la usas, y envía los correos del sitio, como los enlaces para restablecer la contraseña, desde nuestra cuenta de Google Workspace. Un correo nuestro pasa por Google como cualquier mensaje de Gmail.',
     pt: 'opera o acesso com o Google, se você usar, e envia os e-mails do site, como os links para redefinir a senha, pela nossa conta do Google Workspace. Um e-mail nosso passa pelo Google como qualquer mensagem do Gmail.',
+  },
+  procClaudeB: { en: 'Anthropic', es: 'Anthropic', pt: 'Anthropic' },
+  procClaude: {
+    en: 'makes Claude, an AI assistant Encounter’s admins can use to help run the site. What an admin looks up with it is sent to Anthropic. That can include your name and email, what you’ve marked done, your groups and their attendance, and edits you’ve suggested. Never your notes, notebook, practice days, your answer about following Jesus, or your name, contact or words in a message to us. We keep a record of what Claude changed, so it can be undone, for 30 days.',
+    es: 'hace Claude, un asistente de inteligencia artificial que los administradores de Encounter pueden usar para ayudarse a llevar el sitio. Lo que un administrador consulta con él se envía a Anthropic. Eso puede incluir tu nombre y correo, lo que marcaste como hecho, tus grupos y su asistencia, y las correcciones que sugeriste. Nunca tus notas, tu cuaderno, tus días de práctica, tu respuesta sobre seguir a Jesús, ni tu nombre, contacto o palabras en un mensaje que nos enviaste. Guardamos un registro de lo que Claude cambió, para poder deshacerlo, durante 30 días.',
+    pt: 'faz o Claude, um assistente de inteligência artificial que os administradores do Encounter podem usar para ajudar a cuidar do site. O que um administrador consulta com ele é enviado à Anthropic. Isso pode incluir seu nome e e-mail, o que você marcou como feito, seus grupos e a presença neles, e as correções que você sugeriu. Nunca suas notas, seu caderno, seus dias de prática, sua resposta sobre seguir Jesus, nem seu nome, contato ou palavras numa mensagem para nós. Guardamos um registro do que o Claude mudou, para poder desfazer, por 30 dias.',
   },
   procBackupB: { en: 'Backups', es: 'Copias de seguridad', pt: 'Cópias de segurança' },
   procBackup: {
@@ -283,6 +289,7 @@ export default async function Privacy() {
           <ul>
             <li><strong>{c('procRailwayB')}</strong> {c('procRailway')}</li>
             <li><strong>{c('procGoogleB')}</strong> {c('procGoogle')}</li>
+            <li data-privacy-claude><strong>{c('procClaudeB')}</strong> {c('procClaude')}</li>
             <li><strong>{c('procBackupB')}</strong> {c('procBackup')}</li>
           </ul>
           <p>{c('procNone')}</p>
