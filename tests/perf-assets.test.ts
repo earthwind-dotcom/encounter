@@ -54,7 +54,8 @@ describe('images', () => {
 
   it('the first photo on home and /questions is preloaded at high priority', () => {
     expect(read('src/components/photo.tsx')).toMatch(/preload: true, fetchPriority: 'high'/);
-    expect(read('src/app/[lang]/page.tsx')).toMatch(/<PhotoFrame photo=\{PHOTOS\.hero\}[^>]*\bpriority\b/);
+    // The home page's first photo is the layered sunrise (concept/cinematic-home).
+    expect(read('src/components/cinema/home-cinema.tsx')).toMatch(/src\('arbel-before'\)\} alt="" fetchPriority="high"/);
     expect(read('src/app/[lang]/questions/page.tsx')).toMatch(/<PhotoFrame photo=\{PHOTOS\.questionsPage\} priority/);
     // Next 16 deprecates `priority` on <Image>.
     expect(read('src/components/photo.tsx')).not.toMatch(/<Image[^>]*priority=/);
