@@ -95,10 +95,16 @@ try {
   await paper.close();
 
   // An outsider can't tell the group is there.
-  const real = await zoe.page.goto(`${BASE}/groups/${id}`);
-  const realTitle = await zoe.page.title();
-  const none = await zoe.page.goto(`${BASE}/groups/999999`);
-  check(real?.status() === 404 && none?.status() === 404 && realTitle === (await zoe.page.title()) && !realTitle.includes('Thursday'), 'an outsider gets the same 404 as for a group that was never there');
+  // The browser sets a missing page's title a moment after the load, so each is read once it has settled.
+  const missing = async (path: string) => {
+    const res = await zoe.page.goto(`${BASE}${path}`);
+    await zoe.page.waitForFunction(() => document.title !== '', undefined, { timeout: 5000 }).catch(() => {});
+    await zoe.page.waitForLoadState('networkidle');
+    return { status: res?.status(), title: await zoe.page.title(), named: (await zoe.page.content()).includes('Thursday') };
+  };
+  const real = await missing(`/groups/${id}`);
+  const none = await missing('/groups/999999');
+  check(real.status === 404 && none.status === 404 && real.title === none.title && real.title === 'Group forum · Encounter' && !real.named, `an outsider gets the same 404 as for a group that was never there (${JSON.stringify([real, none])})`);
 
   const t1 = await startThread(ana.page, BASE, id, 'The father running still gets me', 'I’ve heard this story my whole life, and I never noticed that he runs before the son says a word.\n\nDid anyone else hear it differently this week? I read this too: https://example.org/prodigal and <b>it helped</b>.', 4);
   const body = ana.page.locator('[data-post-body]').first();

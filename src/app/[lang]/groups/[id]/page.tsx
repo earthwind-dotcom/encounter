@@ -16,7 +16,8 @@ type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ page?: s
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [lang, name] = await Promise.all([getLang(), forumTitle((await params).id)]);
-  return { title: name ? `${pick(FORUM.forum, lang)} · ${name}` : undefined, robots: { index: false, follow: false } };
+  // A group this person can't open, real or not, gets the same plain title: never its name, and never a blank tab.
+  return { title: name ? `${pick(FORUM.forum, lang)} · ${name}` : pick(FORUM.forum, lang), robots: { index: false, follow: false } };
 }
 
 export default async function Forum({ params, searchParams }: Props) {
