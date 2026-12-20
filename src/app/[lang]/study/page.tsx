@@ -21,7 +21,8 @@ import { breadcrumbLd, courseLd, ldGraph, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { lhref } from '@/lib/lang-url';
 import { CourseShelf } from '@/components/path/course-shelf';
-import { KIND_TRACKS, kindsOpen } from '@/lib/study-tracks';
+import { KIND_TRACKS, openLessonNumbers } from '@/lib/study-tracks';
+import { openCourses } from '@/lib/course-access';
 
 /** Cached for visitors (F205, src/lib/public-cache.ts); signed-in readers get signed-in/ twin. */
 export const dynamic = 'force-static';
@@ -58,11 +59,12 @@ export default async function StudyPage() {
     user && db ? currentStudy(db, user.id) : Promise.resolve(null),
     user && db ? lastVisits(db, user.id) : Promise.resolve({} as Awaited<ReturnType<typeof lastVisits>>),
   ]);
+  const open = await openCourses(db, user, done, every);
   const completed = lessons.filter((l) => done.has(lessonKey(l.n))).length;
   const total = lessons.length;
 
   // "Here" follows the member home's Continue card when it points into this course; visitors start at 1.
-  const current = user ? currentIn(pickUp(visits.lesson, done, { course: getSessions(lang).length, study: every.map((l) => l.n) }), 'study') : null;
+  const current = user ? currentIn(pickUp(visits.lesson, done, { course: getSessions(lang).length, study: openLessonNumbers(every, open) }), 'study') : null;
   const states = pathStates(lessons.map((l) => l.n), done, current, 'study');
   const visitorHere = lessons[0]?.n;
 
@@ -99,7 +101,6 @@ export default async function StudyPage() {
     .filter((p) => p.stops.length);
 
   const word = (n: number, capital = false) => numberWord(n, lang, { feminine: true, capital });
-  const open = kindsOpen(user, done, every);
   const shelf = KIND_TRACKS.map((k) => {
     const ls = every.filter((l) => l.track === k);
     return { track: k, question: pick(STUDY_PARTS[k].q, lang), lessons: ls.length, done: ls.filter((l) => done.has(lessonKey(l.n))).length };
@@ -166,7 +167,7 @@ export default async function StudyPage() {
           finish={{
             href: '/study/complete',
             title: pick({ en: 'Finish well', es: 'Termina bien', pt: 'Termine bem' }, lang),
-            body: pick({ en: 'After the last lesson: your whole study in one place, written by you, and six courses open, one for each kind of writing.', es: 'Después de la última lección: todo tu estudio en un lugar, escrito por ti, y se abren seis cursos, uno por cada tipo de escrito.', pt: 'Depois da última lição: todo o seu estudo num só lugar, escrito por você, e seis cursos se abrem, um para cada tipo de texto.' }, lang),
+            body: pick({ en: 'After the last lesson: your whole study in one place, written by you, and six more courses to read with a group, one for each kind of writing.', es: 'Después de la última lección: todo tu estudio en un lugar, escrito por ti, y seis cursos más para leer con un grupo, uno por cada tipo de escrito.', pt: 'Depois da última lição: todo o seu estudo num só lugar, escrito por você, e mais seis cursos para ler com um grupo, um para cada tipo de texto.' }, lang),
           }}
         />
 
@@ -254,7 +255,7 @@ export default async function StudyPage() {
           open={open}
           member={!!user}
           title={pick({ en: 'Then the same four steps, through each kind of writing', es: 'Luego los mismos cuatro pasos, en cada tipo de escrito', pt: 'Depois os mesmos quatro passos, em cada tipo de texto' }, lang)}
-          dek={pick({ en: 'A law, a story, a parable, a psalm, a prophet and a letter each ask to be read differently. Each is its own short course, and they open when you finish On Its Own Terms.', es: 'Una ley, una historia, una parábola, un salmo, un profeta y una carta piden leerse de manera distinta. Cada uno es su propio curso corto, y se abren cuando terminas En sus propios términos.', pt: 'Uma lei, uma história, uma parábola, um salmo, um profeta e uma carta pedem para ser lidos de jeitos diferentes. Cada um é seu próprio curso curto, e eles abrem quando você termina Nos termos dela.' }, lang)}
+          dek={pick({ en: 'A law, a story, a parable, a psalm, a prophet and a letter each ask to be read differently. Each is its own short course, read with a group after On Its Own Terms.', es: 'Una ley, una historia, una parábola, un salmo, un profeta y una carta piden leerse de manera distinta. Cada uno es su propio curso corto, y se lee con un grupo después de En sus propios términos.', pt: 'Uma lei, uma história, uma parábola, um salmo, um profeta e uma carta pedem para ser lidos de jeitos diferentes. Cada um é seu próprio curso curto, lido com um grupo depois de Nos termos dela.' }, lang)}
         />
       </div>
     </div>

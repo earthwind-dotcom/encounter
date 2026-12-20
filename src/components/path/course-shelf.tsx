@@ -13,7 +13,7 @@ export interface ShelfCourse {
 
 /**
  * The six kinds-of-writing courses as a shelf (on /study and at the end of each course): name, what
- * it reads, how far the reader has come, and a lock until On Its Own Terms is finished.
+ * it reads, how far the reader has come, and whether it waits for a group.
  */
 export function CourseShelf({
   lang,
@@ -27,8 +27,8 @@ export function CourseShelf({
 }: {
   lang: Lang;
   courses: ShelfCourse[];
-  /** The member has unlocked the six (src/lib/study-tracks.ts kindsOpen). */
-  open: boolean;
+  /** The courses open to this member (src/lib/course-access.ts). */
+  open: ReadonlySet<KindTrack>;
   member: boolean;
   /** The course this shelf sits in, left out of it. */
   current?: KindTrack;
@@ -42,7 +42,7 @@ export function CourseShelf({
   const L = {
     lessons: { en: 'lessons', es: 'lecciones', pt: 'lições' },
     of: { en: 'of', es: 'de', pt: 'de' },
-    locked: { en: 'Opens after On Its Own Terms', es: 'Se abre después de En sus propios términos', pt: 'Abre depois de Nos termos dela' },
+    locked: { en: 'Read with a group', es: 'Se lee con un grupo', pt: 'Lido com um grupo' },
     done: { en: 'Finished', es: 'Terminado', pt: 'Concluído' },
   };
   return (
@@ -54,7 +54,7 @@ export function CourseShelf({
         {shown.map((c) => {
           const meta = TRACK_META[c.track];
           const finished = member && c.done === c.lessons && c.lessons > 0;
-          const locked = member && !open;
+          const locked = member && !open.has(c.track);
           return (
             <li key={c.track} className="min-w-0">
               <Link href={lhref(lang, meta.path)} className="paper lift group flex h-full flex-col rounded-surface p-5 text-[var(--ink)]">

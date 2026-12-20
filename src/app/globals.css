@@ -323,6 +323,10 @@ a:hover { color: var(--ink); }
   box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 8px 22px -10px var(--accent-glow);
   transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
 }
+/* On the smallest phones a long label wraps instead of widening the page. */
+@media (max-width: 359px) {
+  .btn { max-width: 100%; white-space: normal; }
+}
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { color: var(--on-accent); transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 12px 28px -10px var(--accent-glow); }
 }
@@ -1022,6 +1026,25 @@ html[data-typing] .tabbar { transform: translateY(calc(100% + 16px)); opacity: 0
 .ruled > * + * { border-top: 1px solid var(--rule); }
 .ruled-row { transition: background-color .2s var(--ease); }
 .ruled-row:hover { background-color: color-mix(in srgb, var(--paper) 70%, transparent); }
+
+/* The syllabus tables (components/path/syllabus.tsx): hairline rows, stacked with their labels on a phone. */
+.syllabus-table { width: 100%; border-collapse: collapse; text-align: left; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+.syllabus-table th, .syllabus-table td { padding: .9rem 1.25rem .9rem 0; vertical-align: top; font-weight: 400; }
+.syllabus-table thead th { font-family: var(--sans); font-size: var(--text-micro); font-weight: 550; color: var(--ink-soft); padding-block: .6rem; }
+.syllabus-table tbody tr { border-top: 1px solid var(--rule); }
+.syllabus-table tbody th { white-space: nowrap; }
+.syllabus-n { display: inline-grid; min-width: 1.9rem; font-size: 1.35rem; line-height: 1; color: var(--accent-ink); vertical-align: -.1em; }
+.syllabus-criteria th, .syllabus-criteria td { font-size: var(--text-ui); line-height: 1.5; }
+.syllabus-criteria tbody th { font-weight: 550; }
+@media (max-width: 639px) {
+  .syllabus-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .syllabus-table, .syllabus-table tbody, .syllabus-table tr, .syllabus-table tbody th, .syllabus-table td { display: block; }
+  .syllabus-table tbody tr { padding: 1rem 0; }
+  .syllabus-table tbody tr:first-child { border-top: 0; }
+  .syllabus-table tbody th, .syllabus-table td { padding: 0; }
+  .syllabus-table td { margin-top: .6rem; }
+  .syllabus-table td::before { content: attr(data-label); display: block; font-family: var(--sans); font-size: var(--text-micro); color: var(--ink-soft); }
+}
 
 /* Ghost buttons on paper: a hairline, no frosting. */
 .btn-ghost {

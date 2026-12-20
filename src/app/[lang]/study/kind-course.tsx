@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
+import { getDb } from '@/lib/db';
+import { openGroups } from '@/lib/cohorts';
+import { openCourses } from '@/lib/course-access';
+import { kindCourse } from '@/lib/group-course';
 import { getLang } from '@/lib/lang';
 import { getCurrentUser } from '@/lib/session';
 import { completedKeys } from '@/lib/learner';
 import { getLessons, lessonKey, MOVES, STUDY_PARTS, isWholeStepPart } from '@/lib/study';
 import { pick, t } from '@/lib/i18n';
 import { canOpen } from '@/lib/access';
-import { kindsOpen, nextBasics, TRACK_META, KIND_TRACKS, type KindTrack } from '@/lib/study-tracks';
+import { nextBasics, TRACK_META, KIND_TRACKS, type KindTrack } from '@/lib/study-tracks';
 import { CoursePath, PathHero, PathSummary, type PathPart } from '@/components/path/course-path';
 import { CourseShelf } from '@/components/path/course-shelf';
+import { CourseSyllabus } from '@/components/path/syllabus';
 import { CourseLock } from '@/components/course-lock';
 import { JoinPanel } from '@/components/member-gate';
 import { PHOTOS, type Photo } from '@/lib/photos';
@@ -75,8 +80,11 @@ export async function KindCoursePage({ track }: { track: KindTrack }) {
   const lessons = every.filter((l) => l.track === track);
   const user = await getCurrentUser();
   const done = user ? await completedKeys(user.id) : new Set<string>();
-  const open = kindsOpen(user, done, every);
-  const locked = !!user && !open;
+  // Only a member's page opens the database: a visitor's copy is prerendered (src/lib/db.ts assertNotBuilding).
+  const db = user ? await getDb() : null;
+  const open = await openCourses(db, user, done, every);
+  const locked = !!user && !open.has(track);
+  const groups = locked && db ? await openGroups(db, kindCourse(track)) : [];
   const basics = every.filter((l) => l.track === 'basics');
   const basicsNext = nextBasics(every, done);
   const completed = lessons.filter((l) => done.has(lessonKey(l.n))).length;
@@ -135,7 +143,7 @@ export async function KindCoursePage({ track }: { track: KindTrack }) {
             facts={
               user
                 ? [pick({ en: 'The same four steps, on this kind of writing', es: 'Los mismos cuatro pasos, en este tipo de escrito', pt: 'Os mesmos quatro passos, neste tipo de texto' }, lang)]
-                : [`${count} ${pick(C.lessons, lang)}`, pick({ en: `After ${pick(TRACK_META.basics.name, 'en')}`, es: `Después de ${pick(TRACK_META.basics.name, 'es')}`, pt: `Depois de ${pick(TRACK_META.basics.name, 'pt')}` }, lang), pick({ en: 'Free', es: 'Gratis', pt: 'Grátis' }, lang)]
+                : [`${count} ${pick(C.lessons, lang)}`, pick({ en: 'Read with a group', es: 'Se lee con un grupo', pt: 'Lido com um grupo' }, lang), pick({ en: 'Free', es: 'Gratis', pt: 'Grátis' }, lang)]
             }
           />
         }
@@ -145,7 +153,9 @@ export async function KindCoursePage({ track }: { track: KindTrack }) {
         {locked && (
           <CourseLock
             lang={lang}
-            courseName={name}
+            track={track}
+            groups={groups}
+            returnTo={meta.path}
             doneN={basics.filter((l) => done.has(lessonKey(l.n))).length}
             total={basics.length}
             next={basicsNext && { href: `/study/${basicsNext.n}`, label: `${pick(C.lesson, lang)} ${basicsNext.trackPos}: ${basicsNext.title}` }}
@@ -157,7 +167,7 @@ export async function KindCoursePage({ track }: { track: KindTrack }) {
             next="/study/1"
             className="!p-5 sm:!p-6"
             title={pick({ en: 'Start with On Its Own Terms', es: 'Empieza con En sus propios términos', pt: 'Comece com Nos termos dela' }, lang)}
-            body={pick({ en: `${name} walks the four steps of On Its Own Terms through one kind of writing, so it opens once you have finished that course. A free account keeps your place and your notebook, private to you. No mailing list.`, es: `${name} recorre los cuatro pasos de En sus propios términos en un tipo de escrito, así que se abre cuando terminas ese curso. Una cuenta gratis guarda dónde vas y tu cuaderno, privado. Sin listas de correo.`, pt: `${name} percorre os quatro passos de Nos termos dela num tipo de texto, então abre quando você termina esse curso. Uma conta grátis guarda onde você está e seu caderno, privado. Sem lista de e-mails.` }, lang)}
+            body={pick({ en: `${name} walks the four steps of On Its Own Terms through one kind of writing, and it is read with a group. Finish that course first, then join one, or come in with a code from a leader. A free account keeps your place and your notebook, private to you. No mailing list.`, es: `${name} recorre los cuatro pasos de En sus propios términos en un tipo de escrito, y se lee con un grupo. Termina primero ese curso y luego únete a uno, o entra con un código de quien dirige. Una cuenta gratis guarda dónde vas y tu cuaderno, privado. Sin listas de correo.`, pt: `${name} percorre os quatro passos de Nos termos dela num tipo de texto, e é lido com um grupo. Termine primeiro esse curso e depois entre num grupo, ou venha com um código de quem conduz. Uma conta grátis guarda onde você está e seu caderno, privado. Sem lista de e-mails.` }, lang)}
           />
         )}
         <CoursePath
@@ -173,6 +183,8 @@ export async function KindCoursePage({ track }: { track: KindTrack }) {
           }}
         />
       </div>
+
+      <CourseSyllabus track={track} lang={lang} />
 
       <div id="finished" className="scroll-mt-24">
         <CourseShelf

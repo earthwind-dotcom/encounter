@@ -256,14 +256,16 @@ In order:
    LPU sources (Theology III's Day of the Lord worksheet and readings: Osborne, Kreitzer, Ryken;
    BIBL 113's prophetic writings unit and Goldingay and Scalise), then grown into a full course.
 2. **Groups run each course on its own.** A group picks Come and See, On Its Own Terms, or one of the
-   six; its week grid, register and leader notes follow that course (today a study group walks all
-   36 lessons in one sequence).
+   six; its week grid, register and leader notes follow that course. *Done 2026-12-19.*
 3. **A group or cohort to open the exegetical courses.** Joining a group (or an open, rolling cohort)
-   opens a course's content and material. Decide first: which courses need it (the six only, or On
-   Its Own Terms too), how a solo reader finds an open cohort, and what happens to readers already in
-   a course.
+   opens a course's content and material. *Done 2026-12-19:* the six only; On Its Own Terms stays open
+   to every member. A leader can list a group on its course's page, and anyone who has finished On Its
+   Own Terms joins from there (a code opens it right away). Whoever has finished a lesson in a course
+   keeps it, and so does a member of an archived group. Rule: `trackOpen` in `src/lib/study-tracks.ts`.
 4. **Modules and pages for each course**: a course page with a syllabus, learning objectives,
    readings (from content/bibliography.json), modules, and assessments fit for college-level work.
+   *Done 2026-12-19 for all six:* the syllabus on each course page (`src/lib/syllabus.ts`), listing only
+   books that course's lessons cite. Still thin: the number of lessons, prophecy first.
 5. **Discussion forums.** Decide first: per group (private to the cohort) or per course; who
    moderates (Irwin only, or leaders too). Needs reporting, safeguarding for disclosures (the Talk
    rules apply), notifications, and the privacy page updated in the same PR.
@@ -280,8 +282,6 @@ makes the age key pair), then run the restore drill once.
 - **The six courses are thin.** Law, story, parable, poetry and letter have 4 lessons each, prophecy
   2. College level means a plan per course: objectives, a lesson sequence, readings, assessments.
   Prophecy first (PR #110 is its first step), then one course at a time, each with a source check.
-- **Groups still walk all 36 lessons in one sequence.** Per-course groups (item 2 above) come before
-  the group requirement, since the requirement depends on it.
 - **The private source library** (below): set it up with the four scanned books as the pilot.
 - **Source check follow-ups** from the encounter-scholar-check skill (its block follows below).
 - **About, method: no Portuguese page.** `content/about/method.md` has EN and ES only, including the
@@ -294,9 +294,6 @@ makes the age key pair), then run the restore drill once.
 
 - **PR #110 (prophecy re-sourced): read and approve.** Optionally run the scholar check in diff mode
   on it first.
-- **Group requirement scope.** Which courses need a group or cohort: the six kinds-of-writing courses
-  only, or On Its Own Terms too? How does a solo reader find an open cohort? What happens to readers
-  already partway through a course when the rule lands?
 - **Forums.** Private to each group or cohort, or one forum per course?
 - **Moderation.** Irwin only, or group leaders and facilitators too?
 - **Prophecy sources (PR #110).** Which edition of Osborne, *The Hermeneutical Spiral* was read at

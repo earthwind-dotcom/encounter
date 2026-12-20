@@ -1,14 +1,15 @@
 import 'server-only';
 import type { Move } from './study';
-import type { GroupCourse } from './group-course';
+import { baseCourse, isStudyCourse, kindOf, type GroupCourse } from './group-course';
+import { KIND_TRACKS, trackOf } from './study-tracks';
 import type { Lang } from './i18n';
 import { COURSE_CONTENT } from './courses-content';
 
 export { lessonMoves } from './courses-content';
 
 /**
- * One week's unit of a group's course, in one shape for both courses: a session of Come and See or a
- * lesson of On Its Own Terms. Built from the content files, in course order.
+ * One week's unit of a group's course, in one shape for every course: a session of Come and See or a
+ * lesson of On Its Own Terms or one of the six. Built from the content files, in course order.
  */
 export interface GroupUnit {
   /** The session or lesson number: its id, URL and progress key. Not its place in the course. */
@@ -38,5 +39,11 @@ export interface GroupUnit {
 
 /** A group's course, week by week, in course order: read from the course registry's content adapter. */
 export function groupUnits(course: GroupCourse, lang: Lang): GroupUnit[] {
-  return COURSE_CONTENT[course].units(lang);
+  const units = COURSE_CONTENT[baseCourse(course)].units(lang);
+  if (!isStudyCourse(course)) return units;
+  // The study lessons are seven courses; a group walks one, numbered from 1 in its own order.
+  const kind = kindOf(course);
+  return units
+    .filter((u) => trackOf(u.section.id) === (kind ?? 'basics'))
+    .map((u, i) => ({ ...u, pos: i + 1, section: kind ? { ...u.section, badge: String(KIND_TRACKS.indexOf(kind) + 1) } : u.section }));
 }

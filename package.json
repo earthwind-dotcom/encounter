@@ -36,6 +36,8 @@
     "check:actions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-actions.mts",
     "check:cache": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-public-cache.mts",
     "check:groups": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-groups.mts",
+    "check:course-groups": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-course-groups.mts",
+    "check:syllabus": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-syllabus.mts",
     "check:claude": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-claude.mts"
   },
   "engines": {

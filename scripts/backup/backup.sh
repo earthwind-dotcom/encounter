@@ -5,12 +5,16 @@
 # Sundays (or the first run of an ISO week) also copy it to weekly/encounter-YYYY-Www.dump.age.
 # Keeps the newest 14 daily and 8 weekly copies. The plaintext dump never touches the disk.
 #
+# The production Postgres has no public address, so pg_dump runs inside its own container over
+# `railway ssh`, and its output streams back here. The container also sends a SHA-256 of what it
+# dumped; a copy that doesn't match (a dropped connection) is thrown away.
+#
 # Settings (environment, all optional):
 #   BACKUP_DIR           default ~/Backups/encounter
 #   AGE_RECIPIENTS_FILE  default ~/.config/encounter-backup/recipients.txt (age public key(s))
 #   KEEP_DAILY / KEEP_WEEKLY  default 14 / 8
-#   BACKUP_DATABASE_URL  only for testing; normally the URL is read from the macOS Keychain item
-#                        "encounter-database-url" (account "encounter").
+#   RAILWAY_PROJECT / RAILWAY_ENVIRONMENT / RAILWAY_DB_SERVICE  which database (defaults below)
+#   BACKUP_DATABASE_URL  only for testing: dump this URL with a local pg_dump instead.
 set -euo pipefail
 umask 077
 
@@ -26,27 +30,43 @@ TODAY="${BACKUP_DATE:-$(date +%Y-%m-%d)}"
 log() { printf '%s %s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$*"; }
 die() { log "ERROR: $*"; exit 1; }
 
-for bin in pg_dump age; do
-  command -v "$bin" >/dev/null || die "$bin not found. Install with: brew install age libpq"
+if [ -n "${BACKUP_DATABASE_URL:-}" ]; then need="age pg_dump"; else need="age railway shasum"; fi
+for bin in $need; do
+  command -v "$bin" >/dev/null || die "$bin not found (see docs/OPS.md)"
 done
 [ -s "$RECIPIENTS" ] || die "age recipients file missing or empty: $RECIPIENTS (see docs/OPS.md)"
 
-if [ -n "${BACKUP_DATABASE_URL:-}" ]; then
-  DB_URL="$BACKUP_DATABASE_URL"
-else
-  DB_URL="$(security find-generic-password -a encounter -s encounter-database-url -w 2>/dev/null)" \
-    || die "Keychain item encounter-database-url (account encounter) not found or not allowed"
-fi
-[ -n "$DB_URL" ] || die "empty database URL"
+PROJECT="${RAILWAY_PROJECT:-4cc7ccd6-36b9-42df-a182-9e0a8853ab2e}"
+ENVIRONMENT="${RAILWAY_ENVIRONMENT:-production}"
+SERVICE="${RAILWAY_DB_SERVICE:-Postgres}"
+
+# Runs in the database's container: the dump on stdout, then its SHA-256 on stderr.
+# --no-owner/--no-acl so the dump restores into any throwaway Postgres.
+REMOTE='set -o pipefail; exec 3>&1; sum=$(pg_dump --format=custom --no-owner --no-acl -U "$POSTGRES_USER" -d "$POSTGRES_DB" | tee /dev/fd/3 | sha256sum) || exit 1; echo "dump-sha256 ${sum%% *}" >&2'
 
 mkdir -p "$BACKUP_DIR/daily" "$BACKUP_DIR/weekly"
 out="$BACKUP_DIR/daily/encounter-$TODAY.dump.age"
 tmp="$out.partial"
-trap 'rm -f "$tmp"' EXIT
+work="$(mktemp -d "${TMPDIR:-/tmp}/encounter-backup.XXXXXX")" # holds messages and a checksum, never data
+trap 'rm -rf "$tmp" "$work"' EXIT
 
 log "dumping to $out"
-# --no-owner/--no-acl so the dump restores into any throwaway Postgres.
-pg_dump --format=custom --no-owner --no-acl --dbname="$DB_URL" | age -R "$RECIPIENTS" -o "$tmp"
+if [ -n "${BACKUP_DATABASE_URL:-}" ]; then
+  pg_dump --format=custom --no-owner --no-acl --dbname="$BACKUP_DATABASE_URL" | age -R "$RECIPIENTS" -o "$tmp"
+else
+  mkfifo "$work/copy"
+  shasum -a 256 <"$work/copy" >"$work/local" &
+  hasher=$!
+  if ! railway ssh -p "$PROJECT" -e "$ENVIRONMENT" -s "$SERVICE" -- "bash -c '$REMOTE'" </dev/null 2>"$work/err" \
+    | tee "$work/copy" | age -R "$RECIPIENTS" -o "$tmp"; then
+    cat "$work/err" >&2
+    die "the dump did not finish; keeping the previous copies"
+  fi
+  wait "$hasher"
+  want="$(awk '/^dump-sha256 /{print $2}' "$work/err" | tr -d '\r')"
+  got="$(awk '{print $1}' "$work/local")"
+  [ -n "$want" ] && [ "$want" = "$got" ] || { cat "$work/err" >&2; die "the dump arrived incomplete (checksum mismatch); keeping the previous copies"; }
+fi
 size=$(wc -c <"$tmp" | tr -d ' ')
 [ "$size" -gt 1024 ] || die "encrypted dump is only $size bytes; keeping the previous copies"
 chmod 600 "$tmp"

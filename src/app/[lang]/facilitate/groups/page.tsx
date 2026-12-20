@@ -5,7 +5,7 @@ import { buildSchedule, formatClock, formatMeetingDate, nextMeeting, todayIn } f
 import { getDb } from '@/lib/db';
 import { cohortProgress, cohortSkips, cohortsForFacilitator } from '@/lib/cohorts';
 import { archiveCohortAction, setCohortCourseAction } from '@/app/actions';
-import { GROUP_COURSES, GROUP_COURSE_IDS } from '@/lib/group-course';
+import { GROUP_COURSES, GROUP_COURSE_IDS, isStudyCourse, type GroupCourse } from '@/lib/group-course';
 import { GROUP_COURSE_COPY } from '@/lib/group-course-copy';
 import { groupUnits, type GroupUnit } from '@/lib/group-units';
 import { gridBands } from '@/lib/group-grid';
@@ -27,9 +27,9 @@ import { lhref } from '@/lib/lang-url';
 const COPY = {
   groups: { en: 'Groups', es: 'Grupos', pt: 'Grupos' },
   intro: {
-    en: 'A group is a table working through a course together: Come and See, or On Its Own Terms. Share the join link, or put the table card with its QR code on the table; people can also type the code on their own page. You’ll see which sessions or lessons each person has marked done, and you can keep a register of who came, which only the group’s leaders see, so you know who to check in with. You will never see their notes, their notebook or where they are with following Jesus. That stays theirs.',
-    es: 'Un grupo es una mesa que hace un curso junta: Ven y ve, o En sus propios términos. Comparte el enlace para unirse, o pon en la mesa la tarjeta con su código QR; también pueden escribir el código en su propia página. Verás qué sesiones o lecciones marcó como hechas cada persona, y puedes llevar una lista de quién vino, que solo ven quienes dirigen el grupo, para saber con quién conviene hablar. Nunca verás sus notas, su cuaderno ni dónde están en cuanto a seguir a Jesús. Eso es de ellos.',
-    pt: 'Um grupo é uma mesa que faz um curso junta: Vem e vê, ou Nos termos dela. Compartilhe o link para entrar, ou coloque na mesa o cartão com o código QR; as pessoas também podem digitar o código na própria página. Você verá quais sessões ou lições cada pessoa marcou como feitas, e pode manter uma lista de quem veio, que só quem conduz o grupo vê, para saber com quem conversar. Nunca verá as notas delas, o caderno delas nem onde estão em relação a seguir Jesus. Isso é delas.',
+    en: 'A group is a table working through a course together: Come and See, On Its Own Terms, or one of the six on a kind of writing, which people can only open with a group. Share the join link, or put the table card with its QR code on the table; people can also type the code on their own page. You’ll see which sessions or lessons each person has marked done, and you can keep a register of who came, which only the group’s leaders see, so you know who to check in with. You will never see their notes, their notebook or where they are with following Jesus. That stays theirs.',
+    es: 'Un grupo es una mesa que hace un curso junta: Ven y ve, En sus propios términos, o uno de los seis sobre un tipo de escrito, que solo se abren con un grupo. Comparte el enlace para unirse, o pon en la mesa la tarjeta con su código QR; también pueden escribir el código en su propia página. Verás qué sesiones o lecciones marcó como hechas cada persona, y puedes llevar una lista de quién vino, que solo ven quienes dirigen el grupo, para saber con quién conviene hablar. Nunca verás sus notas, su cuaderno ni dónde están en cuanto a seguir a Jesús. Eso es de ellos.',
+    pt: 'Um grupo é uma mesa que faz um curso junta: Vem e vê, Nos termos dela, ou um dos seis sobre um tipo de texto, que só se abrem com um grupo. Compartilhe o link para entrar, ou coloque na mesa o cartão com o código QR; as pessoas também podem digitar o código na própria página. Você verá quais sessões ou lições cada pessoa marcou como feitas, e pode manter uma lista de quem veio, que só quem conduz o grupo vê, para saber com quem conversar. Nunca verá as notas delas, o caderno delas nem onde estão em relação a seguir Jesus. Isso é delas.',
   },
   none: { en: 'No groups yet.', es: 'Todavía no hay grupos.', pt: 'Ainda não há grupos.' },
   code: { en: 'Code', es: 'Código', pt: 'Código' },
@@ -72,12 +72,13 @@ export default async function Groups() {
   const today = todayIn();
   const lang = await getLang();
   const tx = (k: keyof typeof COPY) => pick(COPY[k], lang);
-  const unitsFor = { course: groupUnits('course', lang), study: groupUnits('study', lang) };
+  const unitsFor = Object.fromEntries(GROUP_COURSE_IDS.map((id) => [id, groupUnits(id, lang)])) as Record<GroupCourse, GroupUnit[]>;
+  const counts = Object.fromEntries(GROUP_COURSE_IDS.map((id) => [id, unitsFor[id].length])) as Record<GroupCourse, number>;
 
   return (
     <div className="shell">
       <PageHeader crumb={{ href: lhref(lang, '/facilitate'), label: t('desk', lang) }} kicker={tx('groups')} title={tx('groups')} dek={tx('intro')} />
-      {canFacilitate(me) && <div className="mt-8"><CreateCohortForm lang={lang} counts={{ course: unitsFor.course.length, study: unitsFor.study.length }} /></div>}
+      {canFacilitate(me) && <div className="mt-8"><CreateCohortForm lang={lang} counts={counts} /></div>}
 
       {cohorts.length === 0 && (
         <div className="paper mt-8 flex flex-col items-center gap-3 p-12 text-center text-[var(--ink-soft)]">
@@ -91,7 +92,7 @@ export default async function Groups() {
         const course = GROUP_COURSES[c.course];
         const doneCount = members.reduce((n, m) => n + m.done.filter((d) => units.some((u) => u.n === d)).length, 0);
         const pct = members.length ? Math.round((doneCount / (members.length * units.length)) * 100) : 0;
-        const CourseIcon = c.course === 'study' ? BookOpenText : Compass;
+        const CourseIcon = isStudyCourse(c.course) ? BookOpenText : Compass;
         // Meeting N of the schedule is the Nth session or lesson in course order.
         const next = nextMeeting(buildSchedule({ startsOn: c.starts_on, weekday: c.meets_weekday, skips: skips[i], count: units.length }).meetings, today);
         const nextUnit = next ? units[next.n - 1] : null;

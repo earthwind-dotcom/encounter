@@ -32,6 +32,7 @@ const LOCAL_PATTERNS = [
   /^\/course\/\d+$/,
   /^\/course\/pathway\/offer$/,
   /^\/study\/\d+$/,
+  /^\/study\/(law|story|parable|poetry|prophecy|letter)$/,
   /^\/study\/families\/[^/]+$/,
   /^\/library\/[^/]+(\/[^/]+)?$/,
   /^\/practices\/[^/]+$/,

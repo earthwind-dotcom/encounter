@@ -298,6 +298,17 @@ const SCENARIOS: Record<keyof Actions, Scenario> = {
     await settle(actions.joinCohortAction(undefined, form({ code: w.cohort.code })));
     return (await count('SELECT count(*)::int AS n FROM cohort_members WHERE cohort_id = $1', [w.cohort.id])) > 1;
   },
+  joinOpenGroupAction: async (w, role) => {
+    const [{ id }] = await db.query<{ id: number }>(`INSERT INTO cohorts (name, code, facilitator_id, course, open_to_join) VALUES ('Open law', $1, $2, 'study-law', true) RETURNING id`, [`O${w.n}${role.slice(0, 3)}`.toUpperCase(), w.ids.other]);
+    const post = () => settle(actions.joinOpenGroupAction(undefined, form({ group: String(id), return: '/study/law' })));
+    const me = actor(w, role);
+    // Not before On Its Own Terms is finished, whoever asks.
+    await post();
+    expect(await count('SELECT count(*)::int AS n FROM cohort_members WHERE cohort_id = $1', [id])).toBe(0);
+    if (me) for (let n = 1; n <= 14; n++) await db.query('INSERT INTO progress (user_id, item_key) VALUES ($1, $2) ON CONFLICT DO NOTHING', [me, `study:${n}`]);
+    await post();
+    return (await count('SELECT count(*)::int AS n FROM cohort_members WHERE cohort_id = $1', [id])) === 1;
+  },
   leaveCohortAction: async (w) => {
     for (const id of w.all) await db.query('INSERT INTO cohort_members (cohort_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [w.cohort.id, id]);
     await settle(actions.leaveCohortAction(w.cohort.id));
@@ -326,6 +337,11 @@ const SCENARIOS: Record<keyof Actions, Scenario> = {
   removeMemberAction: async (w) => {
     await settle(actions.removeMemberAction(w.cohort.id, w.ids.other));
     return (await count('SELECT count(*)::int AS n FROM cohort_members WHERE cohort_id = $1 AND user_id = $2', [w.cohort.id, w.ids.other])) === 0;
+  },
+  openToJoinAction: async (w) => {
+    await db.query(`UPDATE cohorts SET course = 'study-law' WHERE id = $1`, [w.cohort.id]);
+    await settle(actions.openToJoinAction(w.cohort.id, true));
+    return (await count('SELECT count(*)::int AS n FROM cohorts WHERE id = $1 AND open_to_join', [w.cohort.id])) === 1;
   },
   newCodeAction: async (w) => {
     await settle(actions.newCodeAction(w.cohort.id));
