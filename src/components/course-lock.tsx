@@ -151,3 +151,7 @@ export function CourseLock({
     </section>
   );
 }
+
+/** How one of the six courses opens, said to a visitor: on its page, and on each of its lessons. */
+export const readWithGroup = (name: string, lang: Lang) =>
+  pick({ en: `${name} walks the four steps of On Its Own Terms through one kind of writing, and it is read with a group. Finish that course first, then join one, or come in with a code from a leader. A free account keeps your place and your notebook, private to you. No mailing list.`, es: `${name} recorre los cuatro pasos de En sus propios términos en un tipo de escrito, y se lee con un grupo. Termina primero ese curso y luego únete a uno, o entra con un código de quien dirige. Una cuenta gratis guarda dónde vas y tu cuaderno, privado. Sin listas de correo.`, pt: `${name} percorre os quatro passos de Nos termos dela num tipo de texto, e é lido com um grupo. Termine primeiro esse curso e depois entre num grupo, ou venha com um código de quem conduz. Uma conta grátis guarda onde você está e seu caderno, privado. Sem lista de e-mails.` }, lang);

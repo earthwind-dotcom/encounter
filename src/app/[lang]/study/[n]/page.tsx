@@ -38,7 +38,7 @@ import { nextBasics, TRACK_META } from '@/lib/study-tracks';
 import { openCourses } from '@/lib/course-access';
 import { openGroups } from '@/lib/cohorts';
 import { kindCourse } from '@/lib/group-course';
-import { CourseLock } from '@/components/course-lock';
+import { CourseLock, readWithGroup } from '@/components/course-lock';
 import { isKindTrack } from '@/lib/study-tracks';
 import { KindCoursePage, kindCourseMetadata } from '../kind-course';
 import { saveNote, saveStep, toggleProgress } from '@/app/actions';
@@ -208,7 +208,16 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
         ),
       } : {
         startHref: '/study/1',
-        join: (
+        join: kind ? (
+          // One of the six: an account alone doesn't open it, so this says what does, as the course's page does.
+          // `next` stays this lesson: a group's member signing in lands here, and anyone else meets the lock's way in.
+          <JoinPanel
+            lang={lang}
+            next={`/study/${n}`}
+            title={pick({ en: 'Start with On Its Own Terms', es: 'Empieza con En sus propios términos', pt: 'Comece com Nos termos dela' }, lang)}
+            body={readWithGroup(courseName, lang)}
+          />
+        ) : (
           <JoinPanel
             lang={lang}
             next={`/study/${n}`}
