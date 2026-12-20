@@ -1,5 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { getDb } from '@/lib/db';
+import { maybePurge } from '@/lib/auth';
 import { identify } from '@/lib/connector/oauth';
 import { allow, callerIp, json, preflight, publicOrigin, withCors } from '@/lib/connector/http';
 import { buildServer } from '@/lib/connector/server';
@@ -14,7 +15,9 @@ export const maxDuration = 120;
 export async function POST(request: Request): Promise<Response> {
   const origin = publicOrigin(request.headers);
   const token = request.headers.get('authorization')?.match(/^Bearer\s+(\S+)$/i)?.[1];
-  const who = await identify(await getDb(), token);
+  const db = await getDb();
+  await maybePurge(db); // at most once an hour: the 30 days hold even if nobody signs in
+  const who = await identify(db, token);
   if (!who) {
     if (!allow(`mcp-fail:${callerIp(request)}`, 30, 60_000)) return json({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
     const challenge = `Bearer realm="encounter", resource_metadata="${origin}/.well-known/oauth-protected-resource/api/mcp", scope="encounter"${token ? ', error="invalid_token"' : ''}`;

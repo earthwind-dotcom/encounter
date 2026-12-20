@@ -114,12 +114,18 @@ export async function checkAuthorize(q: Db, p: Record<string, string | undefined
   return { ok: { client, redirectUri, state, codeChallenge: p.code_challenge! } };
 }
 
-export async function issueCode(q: Db, r: AuthorizeRequest, userId: number): Promise<string> {
+/**
+ * A one-time code for the admin behind this browser session, or null. Finding the session and making the code are one
+ * statement: a password change that deletes the session either comes first (no code) or waits and deletes the code too.
+ */
+export async function issueCode(q: Db, r: AuthorizeRequest, sessionToken: string): Promise<string | null> {
   const code = random('code_');
   await q.query(`DELETE FROM oauth_codes WHERE expires_at < now() - interval '1 day'`);
-  await q.query('INSERT INTO oauth_codes (code_hash, client_id, user_id, redirect_uri, code_challenge, expires_at) VALUES ($1,$2,$3,$4,$5,$6)',
-    [sha(code), r.client.client_id, userId, r.redirectUri, r.codeChallenge, inFuture(CODE_TTL_S)]);
-  return code;
+  const made = await q.query(
+    `WITH s AS (SELECT s.user_id FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = $3 AND s.expires_at > now() AND u.role = 'admin' FOR KEY SHARE OF s)
+     INSERT INTO oauth_codes (code_hash, client_id, user_id, redirect_uri, code_challenge, expires_at) SELECT $1, $2, user_id, $4, $5, $6::timestamptz FROM s RETURNING 1`,
+    [sha(code), r.client.client_id, sha(sessionToken), r.redirectUri, r.codeChallenge, inFuture(CODE_TTL_S)]);
+  return made.length ? code : null;
 }
 
 export interface TokenResponse { access_token: string; token_type: 'Bearer'; expires_in: number; refresh_token: string; scope: string }
@@ -178,18 +184,21 @@ export async function refreshGrant(db: Db, client: OAuthClient, refreshToken: st
     const [row] = await q.query<{ id: number; user_id: number; client_id: string; live: boolean }>(
       'SELECT id, user_id, client_id, refresh_expires_at > now() AS live FROM claude_connections WHERE refresh_hash = $1 AND revoked_at IS NULL FOR UPDATE', [h]);
     if (!row) {
-      const [again] = await q.query<{ user_id: number; refresh_key: string }>(
-        'SELECT user_id, refresh_key FROM claude_connections WHERE prev_refresh_hash = $1 AND client_id = $2 AND revoked_at IS NULL AND refreshed_at > now() - $3::interval', [h, client.client_id, GRACE]);
-      if (again && (await isAdmin(q, again.user_id))) return response(tokensAfter(refreshToken, again.refresh_key));
-      await q.query('UPDATE claude_connections SET revoked_at = now() WHERE prev_refresh_hash = $1 AND revoked_at IS NULL', [h]);
+      const [used] = await q.query<{ connection_id: number; user_id: number; answer_key: string; again: boolean }>(
+        `SELECT t.connection_id, c.user_id, t.answer_key, (c.client_id = $2 AND t.used_at > now() - $3::interval) AS again
+           FROM claude_used_tokens t JOIN claude_connections c ON c.id = t.connection_id WHERE t.refresh_hash = $1 AND c.revoked_at IS NULL`, [h, client.client_id, GRACE]);
+      if (used?.again && (await isAdmin(q, used.user_id))) return response(tokensAfter(refreshToken, used.answer_key));
+      // Any used token, however old, means someone has a copy: the connection ends.
+      if (used) await q.query('UPDATE claude_connections SET revoked_at = now() WHERE id = $1 AND revoked_at IS NULL', [used.connection_id]);
       return fail('invalid_grant', 'Unknown, used or revoked refresh token.');
     }
     if (row.client_id !== client.client_id) return fail('invalid_grant', 'This refresh token belongs to another app.');
     if (!row.live || !(await isAdmin(q, row.user_id))) return fail('invalid_grant', 'This connection has expired; connect again.');
     const key = random('');
     const t = tokensAfter(refreshToken, key);
-    await q.query('UPDATE claude_connections SET refreshed_at = now(), refresh_key = $6, access_hash = $2, access_expires_at = $3, prev_refresh_hash = refresh_hash, refresh_hash = $4, refresh_expires_at = $5 WHERE id = $1',
-      [row.id, sha(t.access), inFuture(ACCESS_TTL_S), sha(t.refresh), inFuture(REFRESH_TTL_DAYS * 86_400), key]);
+    await q.query('INSERT INTO claude_used_tokens (refresh_hash, connection_id, answer_key) VALUES ($1, $2, $3)', [h, row.id, key]);
+    await q.query('UPDATE claude_connections SET access_hash = $2, access_expires_at = $3, refresh_hash = $4, refresh_expires_at = $5 WHERE id = $1',
+      [row.id, sha(t.access), inFuture(ACCESS_TTL_S), sha(t.refresh), inFuture(REFRESH_TTL_DAYS * 86_400)]);
     return response(t);
   });
 }

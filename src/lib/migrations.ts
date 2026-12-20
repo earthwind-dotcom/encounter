@@ -308,8 +308,7 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
         created_at    timestamptz NOT NULL DEFAULT now(),
         last_used_at  timestamptz
       );
-      -- One admin's connection. prev_refresh_hash seen again means a token leaked:
-      -- the connection ends. (Within 30 seconds it is a lost reply: refresh_key makes the same answer again.)
+      -- One admin's connection.
       CREATE TABLE IF NOT EXISTS claude_connections (
         id                 serial PRIMARY KEY,
         user_id            integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -318,15 +317,21 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
         access_hash        text NOT NULL UNIQUE,
         access_expires_at  timestamptz NOT NULL,
         refresh_hash       text NOT NULL UNIQUE,
-        prev_refresh_hash  text,
-        refresh_key        text,
-        refreshed_at       timestamptz,
         refresh_expires_at timestamptz NOT NULL,
         created_at         timestamptz NOT NULL DEFAULT now(),
         last_used_at       timestamptz,
         revoked_at         timestamptz
       );
       CREATE INDEX IF NOT EXISTS claude_connections_user_idx ON claude_connections(user_id) WHERE revoked_at IS NULL;
+      -- Every refresh token a connection has used up. One seen again means it leaked, so the connection ends.
+      -- (Within 30 seconds it is a lost reply: answer_key makes the same answer again.)
+      CREATE TABLE IF NOT EXISTS claude_used_tokens (
+        refresh_hash  text PRIMARY KEY,
+        connection_id integer NOT NULL REFERENCES claude_connections(id) ON DELETE CASCADE,
+        answer_key    text NOT NULL,
+        used_at       timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS claude_used_tokens_connection_idx ON claude_used_tokens(connection_id);
       CREATE TABLE IF NOT EXISTS oauth_codes (
         code_hash      text PRIMARY KEY,
         client_id      text NOT NULL REFERENCES oauth_clients(client_id) ON DELETE CASCADE,
@@ -346,11 +351,13 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
         status     text NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'ok', 'failed')),
         summary    text NOT NULL DEFAULT '',
         subject    text NOT NULL DEFAULT '',
-        undone_by  integer REFERENCES claude_calls(id) ON DELETE SET NULL,
+        undoes     integer REFERENCES claude_calls(id) ON DELETE SET NULL, -- for an undo: the call it put back
+        undone_by  integer REFERENCES claude_calls(id) ON DELETE SET NULL, -- the undo in force now, if any
         created_at timestamptz NOT NULL DEFAULT now()
       );
       CREATE INDEX IF NOT EXISTS claude_calls_user_idx ON claude_calls(user_id, id DESC);
       CREATE INDEX IF NOT EXISTS claude_calls_undone_idx ON claude_calls(undone_by) WHERE undone_by IS NOT NULL;
+      CREATE INDEX IF NOT EXISTS claude_calls_undoes_idx ON claude_calls(undoes) WHERE undoes IS NOT NULL;
       -- Each row a call touched. An edit keeps only the columns that changed, so marking a Talk
       -- message as replied never copies the message.
       CREATE TABLE IF NOT EXISTS claude_changes (
@@ -385,7 +392,9 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       END $f$;
 
       -- Every table a Claude tool writes to, with its key. A tool that writes to another table needs
-      -- that table added here in a new migration (tests/connector.test.ts checks).
+      -- that table added here in a new migration (tests/connector.test.ts checks). Each trigger
+      -- holds writes to its table, so answers come before notebooks: the order the running app saves them in.
+      -- (OR REPLACE, not DROP and CREATE: a DROP would also hold up saves that only point at the table.)
       DO $do$
       DECLARE t text[];
       BEGIN
@@ -398,11 +407,10 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
           ['progress', '''user_id'', ''item_key'''],
           ['notes', '''user_id'', ''item_key'''],
           ['practice_log', '''user_id'', ''day'''],
-          ['notebook_studies', '''id'''],
-          ['notebook_entries', '''study_id'', ''field''']
+          ['notebook_entries', '''study_id'', ''field'''],
+          ['notebook_studies', '''id''']
         ] LOOP
-          EXECUTE format('DROP TRIGGER IF EXISTS zz_claude_capture ON %I', t[1]);
-          EXECUTE format('CREATE TRIGGER zz_claude_capture AFTER INSERT OR UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION claude_capture(%s)', t[1], t[2]);
+          EXECUTE format('CREATE OR REPLACE TRIGGER zz_claude_capture AFTER INSERT OR UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION claude_capture(%s)', t[1], t[2]);
         END LOOP;
       END $do$;
 
@@ -413,8 +421,7 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
         DELETE FROM claude_changes WHERE tbl = 'cohort_attendance' AND row_key @> jsonb_build_object('cohort_id', OLD.cohort_id, 'user_id', OLD.user_id);
         RETURN NULL;
       END $f$;
-      DROP TRIGGER IF EXISTS zz_claude_forget_member ON cohort_members;
-      CREATE TRIGGER zz_claude_forget_member AFTER DELETE ON cohort_members FOR EACH ROW EXECUTE FUNCTION claude_forget_member();
+      CREATE OR REPLACE TRIGGER zz_claude_forget_member AFTER DELETE ON cohort_members FOR EACH ROW EXECUTE FUNCTION claude_forget_member();
     `,
   },
 ];

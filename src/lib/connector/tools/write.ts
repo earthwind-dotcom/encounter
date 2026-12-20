@@ -1,13 +1,13 @@
 import 'server-only';
 import { z } from 'zod';
 import { studyPassage } from '../../bible';
-import { cohortProgress, cohortSkips, createCohort, recordAttendance, setCohortCourse, setSchedule, setSkip, type GroupResult } from '../../cohorts';
+import { cohortProgress, cohortSkips, createCohort, holdMembers, recordAttendance, setCohortCourse, setSchedule, setSkip, type GroupResult } from '../../cohorts';
 import { describeItem } from '../../describe-item';
 import { GROUP_COURSE_IDS, GROUP_COURSES } from '../../group-course';
 import { groupUnits } from '../../group-units';
-import { isPracticeDay, setDone, setPracticeDay, setTalkStatus, TALK_STATUS, writeNote } from '../../member-writes';
-import { appendLine, deleteStudy, getEntries, getStudy, MAX_ENTRY, MAX_STUDIES, normalizePassage, resumeStudy, saveEntry, startStudy } from '../../notebook';
-import { isClockTime, isIsoDate, todayIn, weekdayOf } from '../../schedule';
+import { addToNote, isPracticeDay, setDone, setPracticeDay, setTalkStatus, TALK_STATUS, writeNote } from '../../member-writes';
+import { addToEntry, deleteStudy, getStudy, MAX_ENTRY, MAX_STUDIES, normalizePassage, resumeStudy, saveEntry, startStudy } from '../../notebook';
+import { buildSchedule, isClockTime, isIsoDate, todayIn, weekdayOf } from '../../schedule';
 import { allFields } from '../../study';
 import { LIMITS, listSuggestions, MAX_NOTE, noteSuggestion, reviewSuggestion, submitSuggestion } from '../../suggestions';
 import { houseRules } from '../house-rules';
@@ -60,9 +60,12 @@ export const WRITE_TOOLS = [
         if (!d) continue;
         const startsOn = a.starts_on === undefined ? g.starts_on : a.starts_on;
         const weekday = a.meets_on ? DAYS.indexOf(a.meets_on) : (a.meets_on === null ? null : g.meets_weekday) ?? (startsOn ? weekdayOf(startsOn) : null);
-        if (weekday === null) throw new ToolError('The group has no start date yet, so there is no week to skip.');
-        if ((await cohortSkips(db, g.id)).includes(d) === skip) throw new ToolError(skip ? `${d} is already skipped.` : `${d} isn’t a skipped week.`);
+        if (!startsOn || weekday === null) throw new ToolError('The group has no start date yet, so there is no week to skip.');
+        const skips = await cohortSkips(db, g.id);
+        if (skips.includes(d) === skip) throw new ToolError(skip ? `${d} is already skipped.` : `${d} isn’t a skipped week.`);
         if (skip && weekdayOf(d) !== weekday) throw new ToolError(`The group meets on a ${DAYS[weekday]}, and ${d} is a ${DAYS[weekdayOf(d)]}.`);
+        const { meetings } = buildSchedule({ startsOn, weekday, skips, count: groupUnits((a.course ?? g.course) as 'course' | 'study', 'en').length });
+        if (skip && !meetings.some((m) => m.date === d)) throw new ToolError(`The group doesn’t meet on ${d}. Its meetings run from ${meetings[0]?.date} to ${meetings.at(-1)?.date}.`);
         done(await setSkip(db, user, g.id, d, skip));
         did.push(skip ? `no meeting on ${d}` : `meeting again on ${d}`);
       }
@@ -73,16 +76,17 @@ export const WRITE_TOOLS = [
   }),
   tool({
     name: 'take_attendance', title: 'Take attendance', writes: 'removes',
-    description: 'Save who came to one meeting. Give everyone who was there: every other member is marked absent, and an earlier register for that meeting is replaced. Meeting numbers are in the group tool.',
+    description: 'Save who came to one meeting. Give everyone who was there: every other member is marked absent, and an earlier register for that meeting is replaced. Use whole names (a first or last name will do if only one member has it) or ids. Read the returned names back to the person. Meeting numbers are in the group tool.',
     input: { group, meeting: z.number().int().min(1).max(100), came: z.array(z.union([z.string().max(80), z.number().int()])).max(200).describe('Names or ids of the members who came') },
     async run(a, call) {
       const { db, user } = call;
       const g = await findGroupToChange(call, a.group);
+      await holdMembers(db, g.id);
       const members = (await cohortProgress(db, g.id, g.course)).map((m) => ({ id: m.user_id, name: m.name }));
       if (!members.length) throw new ToolError('Nobody has joined this group yet.');
       const ids = new Set(a.came.map((who) => pickOne(members, who, 'member').id));
       done(await recordAttendance(db, user, g.id, a.meeting, [...ids], groupUnits(g.course, 'en').length));
-      return { summary: `Saved attendance for ${g.name}, meeting ${a.meeting}: ${ids.size} of ${members.length} came`, subject: `${g.name}, ${a.meeting}`, absent: members.filter((m) => !ids.has(m.id)).map((m) => m.name) };
+      return { summary: `Saved attendance for ${g.name}, meeting ${a.meeting}: ${ids.size} of ${members.length} came`, subject: `${g.name}, ${a.meeting}`, present: members.filter((m) => ids.has(m.id)).map((m) => m.name), absent: members.filter((m) => !ids.has(m.id)).map((m) => m.name) };
     },
   }),
   tool({
@@ -136,9 +140,8 @@ export const WRITE_TOOLS = [
     input: { page: z.string().min(1).max(200), text: z.string().max(MAX_ENTRY), mode: z.enum(['add', 'replace']).default('add') },
     async run(a, { db, user }) {
       const { row, key } = keyOf(a.page);
-      const [cur] = a.mode === 'add' ? await db.query<{ body: string }>('SELECT body FROM notes WHERE user_id = $1 AND item_key = $2 FOR UPDATE', [user.id, key]) : [];
       if (a.mode === 'add' && !a.text.trim()) throw new ToolError('There is nothing to add.');
-      if (!(await writeNote(db, user.id, key, a.mode === 'add' ? appendLine(cur?.body ?? '', a.text) : a.text))) throw new ToolError(`A note can hold ${MAX_ENTRY.toLocaleString('en-US')} characters.`);
+      if (!(await (a.mode === 'add' ? addToNote : writeNote)(db, user.id, key, a.text))) throw new ToolError(`A note can hold ${MAX_ENTRY.toLocaleString('en-US')} characters.`);
       return { summary: `Saved your note on ${row.title}`, subject: row.title };
     },
   }),
@@ -186,9 +189,8 @@ export const WRITE_TOOLS = [
       const f = allFields('en').find((x) => x.id === a.field);
       if (!f) throw new ToolError(`No question is called “${a.field}”. my_learning with study ${s.id} lists them.`);
       if (a.mode === 'add' && !a.text.trim()) throw new ToolError('There is nothing to add.');
-      await db.query('SELECT 1 FROM notebook_studies WHERE id = $1 FOR UPDATE', [s.id]);
-      const body = a.mode === 'add' ? appendLine((await getEntries(db, user.id, s.id))[f.id] ?? '', a.text) : a.text;
-      if (!(await saveEntry(db, user.id, s.id, f.id, body))) throw new ToolError(`An answer can hold ${MAX_ENTRY.toLocaleString('en-US')} characters.`);
+      // No lock on the notebook first: the app writes the answer, then the notebook, and so do these.
+      if (!(await (a.mode === 'add' ? addToEntry : saveEntry)(db, user.id, s.id, f.id, a.text))) throw new ToolError(`An answer can hold ${MAX_ENTRY.toLocaleString('en-US')} characters.`);
       return { summary: `Saved “${f.label}” in your notebook on ${s.passage}`, subject: s.passage };
     },
   }),

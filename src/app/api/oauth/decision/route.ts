@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { getDb } from '@/lib/db';
+import { SESSION_COOKIE } from '@/lib/auth';
 import { getCurrentUser } from '@/lib/session';
 import { backToApp, checkAuthorize, issueCode } from '@/lib/connector/oauth';
 import { publicOrigin } from '@/lib/connector/http';
@@ -19,8 +20,9 @@ export async function POST(request: Request) {
   const origin = publicOrigin(h);
   const site = h.get('sec-fetch-site');
   if (site ? site !== 'same-origin' : h.get('origin') !== origin) return new Response('Cross-site request refused.', { status: 403 });
+  const signedOut = () => refuse(401, `/signin?next=${encodeURIComponent(CONNECT_PATH)}`);
   const user = await getCurrentUser();
-  if (!user) return refuse(401, `/signin?next=${encodeURIComponent(CONNECT_PATH)}`);
+  if (!user) return signedOut();
   if (user.role !== 'admin') return refuse(403, CONNECT_PATH);
   const pending = await pendingRequest();
   if (!pending) return go(origin + CONNECT_PATH);
@@ -29,9 +31,14 @@ export async function POST(request: Request) {
   const db = await getDb();
   const check = await checkAuthorize(db, pending, origin);
   if ('fatal' in check) return go(origin + CONNECT_PATH);
-  (await cookies()).delete(PENDING_COOKIE);
+  const jar = await cookies();
+  // Made from the session itself, so one that ended a moment ago (a new password, say) gets nothing.
+  const allowed = 'ok' in check && form.get('decision') === 'allow';
+  const code = allowed ? await issueCode(db, check.ok, jar.get(SESSION_COOKIE)?.value ?? '') : null;
+  if (allowed && !code) return signedOut();
+  jar.delete(PENDING_COOKIE);
   if ('back' in check) return go(check.back);
   const { redirectUri, state } = check.ok;
-  if (form.get('decision') !== 'allow') return go(backToApp(redirectUri, { error: 'access_denied', error_description: 'You chose not to connect.', state }, origin));
-  return go(backToApp(redirectUri, { code: await issueCode(db, check.ok, user.id), state }, origin));
+  if (!code) return go(backToApp(redirectUri, { error: 'access_denied', error_description: 'You chose not to connect.', state }, origin));
+  return go(backToApp(redirectUri, { code, state }, origin));
 }

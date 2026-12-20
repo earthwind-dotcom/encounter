@@ -9,6 +9,7 @@ import { refresh, revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { getDb } from '@/lib/db';
 import { endConnections } from '@/lib/connector/oauth';
+import { TALK_TOPICS } from '@/lib/talk-topics';
 import { isPracticeDay, setDone, setPracticeDay, setTalkStatus, writeNote } from '@/lib/member-writes';
 import {
   MIN_PASSWORD_LENGTH,
@@ -23,6 +24,7 @@ import {
   registerAccount,
   signupNoticeEmail,
   signupSameAnswer,
+  startSession,
   throttle,
   unlinkGoogle,
   canReadTalk,
@@ -82,9 +84,9 @@ async function clientIp() {
   return clientIpFrom(await headers());
 }
 
-async function startSession(userId: number) {
-  const ua = (await headers()).get('user-agent') ?? '';
-  const token = await createSession(await getDb(), userId, ua);
+const userAgent = async () => (await headers()).get('user-agent') ?? '';
+
+async function keepSession(token: string) {
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
@@ -139,7 +141,7 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
     });
     redirect(safeNext(form.get('next')));
   }
-  await startSession(result.user.id);
+  await keepSession(await createSession(db, result.user.id, await userAgent()));
   redirect(safeNext(form.get('next')));
 }
 
@@ -150,15 +152,16 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   if (throttle.isBlocked(ip, email) || throttle.accountBlocked(email)) return fail('Too many attempts. Please wait a few minutes.');
   const db = await getDb();
   await maybePurge(db); // housekeeping, at most once an hour; never blocks sign-in on failure
-  const user = await authenticate(db, email, password);
-  if (!user) {
+  const verified = await authenticate(db, email, password);
+  const token = verified && (await startSession(db, verified, await userAgent()));
+  if (!token) {
     throttle.fail(ip, email);
     throttle.accountFail(email);
     return fail('That email and password do not match.');
   }
   throttle.succeed(ip, email);
-  await startSession(user.id);
-  await restoreSavedLang(user.lang);
+  await keepSession(token);
+  await restoreSavedLang(verified.user.lang);
   redirect(safeNext(form.get('next')));
 }
 
@@ -315,7 +318,7 @@ export async function clearStageAction() {
 const Talk = z.object({
   name: z.string().trim().min(1, 'Tell us what to call you.').max(80),
   contact: z.string().trim().min(3, 'Leave an email or phone number so someone can reply.').max(160),
-  topic: z.string().trim().max(80).optional().default(''),
+  topic: z.enum(TALK_TOPICS).catch(''), // the form's own list; anything else is dropped, never a reason to turn a message away
   message: z.string().trim().min(1, 'Write a sentence or two, whatever you want to say.').max(5000),
   consent: z.literal('on', { error: 'Please agree to how we handle your message.' }),
   website: z.string().max(0).optional(), // honeypot: people leave it empty, bots fill it in
@@ -557,12 +560,14 @@ export async function resetPassword(_: FormState, form: FormData): Promise<FormS
   if (password.length < MIN_PASSWORD_LENGTH || password.length > 200) return fail(`Use at least ${MIN_PASSWORD_LENGTH} characters.`);
   const ip = await clientIp();
   if (throttle.isBlocked(ip, 'reset')) return fail('Too many attempts. Please wait a few minutes.');
-  const { redeemPasswordReset } = await import('@/lib/auth');
-  const userId = await redeemPasswordReset(await getDb(), token, password);
-  if (!userId) {
+  const { setPasswordWithReset } = await import('@/lib/auth');
+  const db = await getDb();
+  const verified = await setPasswordWithReset(db, token, password);
+  const session = verified && (await startSession(db, verified, await userAgent()));
+  if (!session) {
     throttle.fail(ip, 'reset');
     return fail('This link has expired or was already used. Ask for a new one.');
   }
-  await startSession(userId);
+  await keepSession(session);
   redirect('/');
 }

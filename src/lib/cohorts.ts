@@ -255,6 +255,13 @@ export async function cohortAttendance(db: Db, cohortId: number): Promise<Attend
 }
 
 /**
+ * Keeps everyone in the group until the transaction ends: someone leaving at that moment waits, and then takes their
+ * new register rows with them. Accounts first, then memberships, the order deleting an account goes in.
+ */
+export const holdMembers = (db: Db, cohortId: number) =>
+  db.query('SELECT 1 FROM users u JOIN cohort_members m ON m.user_id = u.id WHERE m.cohort_id = $1 ORDER BY u.id FOR KEY SHARE OF u, m', [cohortId]);
+
+/**
  * Take the register for one meeting: everyone in the group now is marked present if ticked,
  * absent if not. Ids that aren't members are ignored, so a forged form can't write about strangers.
  */

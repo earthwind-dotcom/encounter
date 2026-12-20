@@ -20,6 +20,7 @@ import { buildSchedule, missedTwoInARow, nextMeeting, pastMeetings, todayIn, wee
 import { fold, search, SEARCH_SCOPES } from '../../search';
 import { allFields } from '../../study';
 import { listSuggestions, openSuggestionsByPage, suggestionCounts, SUGGESTION_STATUS } from '../../suggestions';
+import { knownTopic } from '../../talk-topics';
 import { getLexiconEntry, getReaderVerses, getWordUses } from '../../word-study';
 import { houseRules } from '../house-rules';
 import { recentChanges } from '../undo';
@@ -186,7 +187,7 @@ export const READ_TOOLS = [
       if (a.group === undefined) {
         return { groups: (await cohortsForFacilitator(db, user)).map((g) => ({ id: g.id, name: g.name, course: GROUP_COURSES[g.course].name.en, leader: g.facilitator_name ?? null, starts_on: g.starts_on, archived: g.archived })) };
       }
-      const g = await findGroup(call, a.group);
+      const g = await findGroup(call, a.group, true);
       const units = groupUnits(g.course, 'en');
       const [members, skips, register, co] = await Promise.all([cohortProgress(db, g.id, g.course), cohortSkips(db, g.id), cohortAttendance(db, g.id), cohortLeaders(db, g.id)]);
       const { meetings, skipped } = buildSchedule({ startsOn: g.starts_on, weekday: g.meets_weekday, skips, count: units.length });
@@ -218,7 +219,7 @@ export const READ_TOOLS = [
       const rows = await db.query<{ id: number; topic: string; lang: string; status: string; created_at: Date; replied_at: Date | null }>(
         `SELECT id, topic, lang, status, created_at, replied_at FROM conversation_requests WHERE ($1::text IS NULL OR status = $1) ORDER BY (status = 'new') DESC, created_at DESC LIMIT $2`, [a.status ?? null, a.limit]);
       return {
-        messages: rows.map((r) => ({ id: r.id, topic: r.topic || 'just want to talk', language: r.lang, status: r.status, received: iso(r.created_at), first_marked_replied: iso(r.replied_at), ...(r.topic === 'hurt' && r.status === 'new' ? { urgent: 'Someone said something painful. Read and answer this one first.' } : {}) })),
+        messages: rows.map((r) => ({ id: r.id, topic: knownTopic(r.topic) || 'just want to talk', language: r.lang, status: r.status, received: iso(r.created_at), first_marked_replied: iso(r.replied_at), ...(r.topic === 'hurt' && r.status === 'new' ? { urgent: 'Someone said something painful. Read and answer this one first.' } : {}) })),
         read_them_at: link('/facilitate'),
       };
     },

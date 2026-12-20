@@ -5,7 +5,7 @@ import { NextRequest } from 'next/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { createTestDb, type Db } from '@/lib/db';
-import { createPasswordReset, createSession, createUser, redeemPasswordReset, SESSION_COOKIE, type Role, type User } from '@/lib/auth';
+import { createPasswordReset, createSession, createUser, redeemPasswordReset, resetPurgeClock, SESSION_COOKIE, type Role, type User } from '@/lib/auth';
 
 /**
  * The Claude connector (docs/CLAUDE-CONNECTOR.md): who can connect, what each tool does, that undo is exact, and that
@@ -75,7 +75,7 @@ describe('sign-in for Claude', () => {
     const client = await register();
     const check = await oauth.checkAuthorize(db, ask(client.client_id), origin);
     if (!('ok' in check)) throw new Error('refused');
-    return { client, code: await oauth.issueCode(db, check.ok, userId) };
+    return { client, code: (await oauth.issueCode(db, check.ok, await createSession(db, userId, 'vitest')))! };
   };
   const tokens = async (userId?: number) => {
     const { client, code } = await connect(userId);
@@ -105,7 +105,7 @@ describe('sign-in for Claude', () => {
     expect(await oauth.identify(db, b.access_token)).not.toBeNull();
     // A lost reply or two refreshes at once: the same answer again, and nothing disconnects.
     expect(await oauth.refreshGrant(db, client, a.refresh_token)).toEqual(b);
-    await db.query(`UPDATE claude_connections SET refreshed_at = now() - interval '1 minute'`);
+    await db.query(`UPDATE claude_used_tokens SET used_at = now() - interval '1 minute'`);
     expect(oauth.isFailure(await oauth.refreshGrant(db, client, a.refresh_token))).toBe(true);
     expect(await oauth.identify(db, b.access_token)).toBeNull();
     const c = await tokens();
@@ -127,8 +127,12 @@ describe('sign-in for Claude', () => {
       const res = await decide(new Request('http://localhost/api/oauth/decision', { method: 'POST', body: form, headers: { origin: 'http://localhost', host: 'localhost' } }));
       expect(res.status).toBe(403);
       expect(await db.query('SELECT 1 FROM oauth_codes WHERE user_id = $1', [theo.id])).toEqual([]);
-      // Even a code that somehow existed gets nothing.
+      // A session that isn't an admin's makes no code, and a code from when they were one gets nothing.
+      const own = await oauth.checkAuthorize(db, ask(client.client_id), origin);
+      expect('ok' in own && await oauth.issueCode(db, own.ok, await createSession(db, theo.id, 'vitest'))).toBeNull();
+      await db.query(`UPDATE users SET role = 'admin' WHERE id = $1`, [theo.id]);
       const { client: c, code } = await connect(theo.id);
+      await db.query('UPDATE users SET role = $1 WHERE id = $2', [role, theo.id]);
       expect(await oauth.exchangeCode(db, c, { code, redirectUri: cb, verifier }, origin)).toMatchObject({ error: 'invalid_grant' });
       await db.query('DELETE FROM oauth_codes');
       jar.clear();
@@ -233,8 +237,12 @@ describe('sign-in for Claude', () => {
       const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
       const claims = { iss: 'https://accounts.google.com', aud: 'client-123', exp: Math.floor(Date.now() / 1000) + 3600, sub: 'g-ada', email: 'ada@example.test', email_verified: true, hd: 'example.test', name: 'Ada Sample', nonce: google.searchParams.get('nonce') };
       vi.stubGlobal('fetch', vi.fn(async () => Response.json({ id_token: `${b64({ alg: 'RS256' })}.${b64(claims)}.sig` })));
+      // Signing in this way cleans up too: Claude's old changes, here 31 days on.
+      await db.query(`INSERT INTO claude_calls (user_id, tool, writes, status, created_at) VALUES ($1, 'mark_done', true, 'ok', now() - interval '31 days')`, [admin.id]);
+      resetPurgeClock();
       const back = keep(await callback(req(`http://localhost:3000/auth/google/callback?code=abc&state=${google.searchParams.get('state')}`)));
       expect(new URL(back.headers.get('location')!, 'http://localhost:3000').pathname).toBe('/oauth/authorize');
+      expect(await db.query(`SELECT 1 FROM claude_calls WHERE created_at < now() - interval '30 days'`)).toEqual([]);
       for (const [k, v] of browser) jar.set(k, v);
       expect((await requireUser('/oauth/authorize')).id).toBe(admin.id);
       const pending = await pendingRequest();

@@ -1,4 +1,6 @@
+import { holdMembers } from '../cohorts';
 import type { Db } from '../db';
+import { CLAUDE_RETENTION_DAYS } from './oauth';
 
 /**
  * Undo for anything Claude changed.
@@ -31,6 +33,8 @@ interface Step { tbl: string; key: Row; before: Row | null; after: Row | null }
 const CLOCK = 'updated_at';
 /** A call still "running" after this was cut off, by a restart say. Its transaction never finished, so it changed nothing. */
 const STUCK = '5 minutes';
+/** After this a change is as good as deleted, even if the hourly clean-up hasn't come round yet. */
+const KEPT = `${CLAUDE_RETENTION_DAYS} days`;
 /** Rows that vanish with their parent. An added parent is not removed while it holds any the same call didn't add. */
 const CHILDREN: Record<string, { tbl: string; col: string }[]> = {
   cohorts: ['cohort_members', 'cohort_leaders', 'cohort_skips', 'cohort_attendance'].map((tbl) => ({ tbl, col: 'cohort_id' })),
@@ -91,12 +95,19 @@ async function putBack(q: Db, { removed, edited, added }: Record<'removed' | 'ed
 export async function undoCall(q: Db, o: { userId: number; callId: number; undoCallId: number }): Promise<{ rows: number; tool: string; subject: string }> {
   // Your own changes only: an undo can bring back a private note, and only its writer may see that.
   const [call] = await q.query<{ tool: string; subject: string; status: string; writes: boolean; undone_by: number | null; stuck: boolean }>(
-    'SELECT tool, subject, status, writes, undone_by, created_at < now() - $3::interval AS stuck FROM claude_calls WHERE id = $1 AND user_id = $2 FOR UPDATE',
-    [o.callId, o.userId, STUCK],
+    'SELECT tool, subject, status, writes, undone_by, created_at < now() - $3::interval AS stuck FROM claude_calls WHERE id = $1 AND user_id = $2 AND created_at > now() - $4::interval FOR UPDATE',
+    [o.callId, o.userId, STUCK, KEPT],
   );
   if (!call || !call.writes) throw new UndoError('unknown');
   if (call.status === 'running' && !call.stuck) throw new UndoError('running');
   if (call.undone_by) throw new UndoError('already');
+  // A register: hold the group and its members as take_attendance does, before reading what to put back. Someone who
+  // leaves takes their undo copies with them (migration 17), so a row can't return after its person has gone.
+  const groups = await q.query<{ id: number }>(`SELECT DISTINCT (row_key ->> 'cohort_id')::int AS id FROM claude_changes WHERE call_id = $1 AND tbl = 'cohort_attendance' ORDER BY 1`, [o.callId]);
+  for (const { id } of groups) {
+    await q.query('SELECT 1 FROM cohorts WHERE id = $1 FOR NO KEY UPDATE', [id]);
+    await holdMembers(q, id);
+  }
   const steps = stepsFrom(await q.query<Change>('SELECT tbl, op, row_key, before, after FROM claude_changes WHERE call_id = $1 ORDER BY id', [o.callId]));
   if (!steps.length) throw new UndoError('nothing');
   const added = steps.filter((s) => !s.before), removed = steps.filter((s) => !s.after), edited = steps.filter((s) => s.before && s.after);
@@ -104,7 +115,8 @@ export async function undoCall(q: Db, o: { userId: number; callId: number; undoC
   // Check every row before touching any: putting one back can cascade into another.
   for (const r of steps) {
     const { t, where, args } = target(r);
-    const [cur] = await q.query<{ j: Row }>(`SELECT to_jsonb(x) AS j FROM ${t} x WHERE ${where} FOR UPDATE`, args);
+    // Only a row about to go blocks what points at it. An edited one mustn't hold up the app (see findGroupToChange).
+    const [cur] = await q.query<{ j: Row }>(`SELECT to_jsonb(x) AS j FROM ${t} x WHERE ${where} FOR ${r.before ? 'NO KEY ' : ''}UPDATE`, args);
     if (!r.after ? cur : !cur || Object.entries(r.after).some(([k, v]) => k !== CLOCK && stable(cur.j[k]) !== stable(v))) throw new UndoError('changed');
   }
   for (const r of added) {
@@ -118,15 +130,22 @@ export async function undoCall(q: Db, o: { userId: number; callId: number; undoC
   } catch (e) {
     // It belongs to something that has since gone, or something newer belongs to it.
     if ((e as { code?: string }).code === '23503') throw new UndoError('used');
+    // Someone made the same row again in the app this very moment.
+    if ((e as { code?: string }).code === '23505') throw new UndoError('changed');
     throw e;
   }
   // Deleting can reach further than the rows checked above. Then stop: throwing puts it all back.
   const known = new Set(steps.map((r) => `${r.tbl}:${stable(r.key)}`));
   const reached = await q.query<{ tbl: string; row_key: Row }>('SELECT tbl, row_key FROM claude_changes WHERE call_id = $1', [o.undoCallId]);
   if (reached.some((c) => !known.has(`${c.tbl}:${stable(c.row_key)}`))) throw new UndoError('used');
-  await q.query('UPDATE claude_calls SET undone_by = $2 WHERE id = $1', [o.callId, o.undoCallId]);
-  // Undoing an undo brings the original change back, so it can be undone again.
-  await q.query('UPDATE claude_calls SET undone_by = NULL WHERE undone_by = $1', [o.callId]);
+  await q.query('UPDATE claude_calls SET undoes = $2 WHERE id = $1', [o.undoCallId, o.callId]);
+  // Each undo flips everything before it: undoing an undo brings the original back, undoing that takes it away again.
+  let by: number | null = o.undoCallId;
+  for (let id: number | null = o.callId, undone = true; id; undone = !undone) {
+    const [c]: { undoes: number | null }[] = await q.query<{ undoes: number | null }>('UPDATE claude_calls SET undone_by = $2 WHERE id = $1 RETURNING undoes', [id, undone ? by : null]);
+    by = id;
+    id = c?.undoes ?? null;
+  }
   return { rows: steps.length, tool: call.tool, subject: call.subject };
 }
 
@@ -134,6 +153,6 @@ export interface ChangeRow { change: number; tool: string; summary: string; subj
 /** This admin's recent calls that changed something. Each admin sees their own. */
 export const recentChanges = (q: Db, userId: number, limit: number) => q.query<ChangeRow>(
   `SELECT c.id AS change, c.tool, c.summary, c.subject, c.created_at AS at, c.undone_by IS NOT NULL AS undone
-     FROM claude_calls c WHERE c.writes AND c.status = 'ok' AND c.user_id = $1 AND EXISTS (SELECT 1 FROM claude_changes x WHERE x.call_id = c.id) ORDER BY c.id DESC LIMIT $2`,
-  [userId, limit],
+     FROM claude_calls c WHERE c.writes AND c.status = 'ok' AND c.user_id = $1 AND c.created_at > now() - $3::interval AND EXISTS (SELECT 1 FROM claude_changes x WHERE x.call_id = c.id) ORDER BY c.id DESC LIMIT $2`,
+  [userId, limit, KEPT],
 );

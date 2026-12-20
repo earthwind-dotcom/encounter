@@ -30,23 +30,33 @@ export const link = (path: string) => `${siteUrl()}${path}`;
 let desk: DeskRow[] | null = null;
 export const allContent = () => (desk ??= buildDesk(process.cwd()));
 
-/** Finds one by id or name. An unknown or ambiguous name comes back with the choices. */
-export function pickOne<T extends { id: number; name: string }>(all: T[], ref: string | number, what: string): T {
-  const s = String(ref).trim().toLowerCase();
-  const exact = all.filter((x) => x.name.toLowerCase() === s);
-  if (exact.length === 1) return exact[0];
-  const byId = exact.length ? undefined : all.find((x) => String(x.id) === s);
-  if (byId) return byId;
-  const near = exact.length ? exact : s.length >= 2 ? all.filter((x) => x.name.toLowerCase().includes(s)) : [];
-  if (near.length === 1) return near[0];
+const plain = (s: string) => s.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+
+/**
+ * Finds one by id or name. A number is only ever an id, since anyone can rename themselves “3”. A name must be the
+ * whole name, or the first or last word of exactly one; with `loose` (reading only) part of a name will do. Otherwise
+ * it refuses and lists the choices.
+ */
+export function pickOne<T extends { id: number; name: string }>(all: T[], ref: string | number, what: string, loose = false): T {
+  const s = plain(String(ref));
+  const part = s.length >= 2 ? all.filter((x) => plain(x.name).includes(s)) : [];
+  const ways = /^\d+$/.test(s)
+    ? [all.filter((x) => x.id === Number(s))]
+    : [all.filter((x) => plain(x.name) === s), all.filter((x) => { const words = plain(x.name).split(' '); return s === words[0] || s === words.at(-1); }), ...(loose ? [part] : [])];
+  const found = ways.find((w) => w.length) ?? [];
+  if (found.length === 1) return found[0];
+  const near = found.length ? found : part;
   const list = (near.length ? near : all).slice(0, 20).map((x) => `${x.name} (id ${x.id})`).join(', ');
-  throw new ToolError(near.length ? `More than one ${what} matches “${ref}”: ${list}. Use the id.` : `No ${what} matches “${ref}”. ${list ? `There are: ${list}.` : 'There are none yet.'}`);
+  throw new ToolError(found.length ? `More than one ${what} matches “${ref}”: ${list}. Use the id.` : `No ${what} matches “${ref}”. ${!list ? 'There are none yet.' : near.length ? `Close: ${list}. Use the id.` : `There are: ${list}.`}`);
 }
-export const findGroup = async ({ db, user }: Call, ref: string | number): Promise<Cohort> => pickOne(await cohortsForFacilitator(db, user), ref, 'group');
-/** The group, held until the call is done: what is read is still true when it is written back, whoever else is at it. */
+export const findGroup = async ({ db, user }: Call, ref: string | number, loose = false): Promise<Cohort> => pickOne(await cohortsForFacilitator(db, user), ref, 'group', loose);
+/**
+ * The group, held until the call is done: what is read is still true when it is written back, whoever else is at it.
+ * NO KEY: a leader saving the same register in the app only needs the group to exist, and must not wait on this.
+ */
 export async function findGroupToChange(call: Call, ref: string | number): Promise<Cohort> {
   const { id } = await findGroup(call, ref);
-  await call.db.query('SELECT 1 FROM cohorts WHERE id = $1 FOR UPDATE', [id]);
+  await call.db.query('SELECT 1 FROM cohorts WHERE id = $1 FOR NO KEY UPDATE', [id]);
   return findGroup(call, id);
 }
 

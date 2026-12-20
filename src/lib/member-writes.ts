@@ -1,6 +1,7 @@
 import type { Db } from './db';
 import { isItemKey } from './courses';
 import { MAX_ENTRY } from './autosave';
+import { APPENDED } from './notebook';
 
 /**
  * The small writes behind the server actions (src/app/actions.ts) that the Claude connector makes
@@ -48,6 +49,20 @@ export async function writeNote(db: Db, userId: number, itemKey: string, body: s
     );
   }
   return true;
+}
+
+/**
+ * Adds to a note inside the one statement that writes it, so words saved in the same instant are kept. False means it
+ * came out too long: call this in a transaction and roll it back.
+ */
+export async function addToNote(db: Db, userId: number, itemKey: string, add: string): Promise<boolean> {
+  if (!isItemKey(itemKey)) return false;
+  const [row] = await db.query<{ body: string }>(
+    `INSERT INTO notes AS x (user_id, item_key, body) VALUES ($1, $2, $3)
+     ON CONFLICT (user_id, item_key) DO UPDATE SET body = ${APPENDED}, updated_at = now() RETURNING body`,
+    [userId, itemKey, add.trim()],
+  );
+  return row.body.length <= MAX_ENTRY;
 }
 
 export const TALK_STATUS = ['new', 'replied', 'closed'] as const;

@@ -31,6 +31,7 @@ const COVERED: Record<string, string> = {
   edit_suggestions: 'suggestP',
   // Claude for admins (migration 17): connections and codes are the admin's own; a change can hold a group's register.
   claude_connections: 'procClaude',
+  claude_used_tokens: 'procClaude',
   oauth_codes: 'procClaude',
   claude_calls: 'procClaude',
 };
@@ -77,5 +78,15 @@ describe('privacy page matches the schema', () => {
 
   it('names who processes data, and no one else', () => {
     for (const k of ['procRailway', 'procGoogle', 'procClaude', 'procBackup', 'procNone']) expect(PAGE).toMatch(new RegExp(`c\\('${k}'\\)`));
+  });
+
+  it('says everything Claude can be shown about a person, in all three languages', () => {
+    const [en, es, pt] = ['en', 'es', 'pt'].map((l) => PAGE.match(new RegExp(`procClaude: \\{[\\s\\S]*?\\n    ${l}: '([^']+)'`))![1]);
+    // list_learners and learner_progress, then talk_requests (src/lib/connector/tools/read.ts).
+    for (const [copy, says] of [
+      [en, ['name and email', 'when you joined', 'last active', 'marked done', 'groups', 'suggested', 'topic', 'language', 'date', 'replied', '30 days']],
+      [es, ['nombre y correo', 'cuándo te uniste', 'activo por última vez', 'marcaste como hecho', 'grupos', 'sugeriste', 'tema', 'idioma', 'fecha', 'respondimos', '30 días']],
+      [pt, ['nome e e-mail', 'quando você entrou', 'ativo pela última vez', 'marcou como feito', 'grupos', 'sugeriu', 'tema', 'idioma', 'data', 'respondemos', '30 dias']],
+    ] as const) for (const s of says) expect(copy).toContain(s);
   });
 });
