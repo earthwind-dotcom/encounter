@@ -1,6 +1,7 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import type { Db } from './db';
+import { endConnections, purgeConnector } from './connector/oauth';
 
 /**
  * Accounts and sessions, with no third-party auth service. Sign in with Google (optional) is
@@ -133,7 +134,10 @@ export function signupNoticeEmail(owner: Pick<User, 'email' | 'name'>, lang: Use
   };
 }
 
-export async function authenticate(db: Db, email: string, password: string): Promise<User | null> {
+/** Someone whose password was just checked, and the stored hash it matched. `startSession` signs them in only while that hash stands. */
+export interface Verified { user: User; hash: string }
+
+export async function authenticate(db: Db, email: string, password: string): Promise<Verified | null> {
   const rows = await db.query<User & { password_hash: string }>(
     `SELECT ${USER_COLUMNS}, password_hash FROM users WHERE email = $1`,
     [normalizeEmail(email)],
@@ -142,7 +146,21 @@ export async function authenticate(db: Db, email: string, password: string): Pro
   const ok = await verifyPassword(password, row?.password_hash ?? (await getDummyHash()));
   if (!row || !ok) return null;
   await db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [row.id]);
-  return { id: row.id, email: row.email, name: row.name, role: row.role, lang: row.lang };
+  return { user: { id: row.id, email: row.email, name: row.name, role: row.role, lang: row.lang }, hash: row.password_hash };
+}
+
+/**
+ * A session for someone who just gave their password. Null if the password was changed in between: checking it and
+ * making the session are one statement, so a sign-in with the old password can't slip past the change.
+ */
+export async function startSession(db: Db, v: Verified, userAgent = ''): Promise<string | null> {
+  const token = randomBytes(32).toString('base64url');
+  const made = await db.query(
+    `INSERT INTO sessions (id, user_id, expires_at, user_agent)
+     SELECT $1, id, $2::timestamptz, $3 FROM users WHERE id = $4 AND password_hash = $5 FOR SHARE RETURNING 1`,
+    [sha256(token), new Date(Date.now() + SESSION_DAYS * DAY_MS).toISOString(), userAgent.slice(0, 200), v.user.id, v.hash],
+  );
+  return made.length ? token : null;
 }
 
 export async function createSession(db: Db, userId: number, userAgent = ''): Promise<string> {
@@ -251,7 +269,8 @@ export const throttle = {
 /**
  * Data retention: deletes sessions past their expiry and password-reset links created more than
  * 7 days ago (used or not; a link lives an hour, or 24 hours when an admin issues it). Safe to run
- * any time; `maybePurge` runs it at most once an hour, from sign-in.
+ * any time; `maybePurge` runs it at most once an hour, from both ways of signing in, from each call Claude
+ * makes, and daily from housekeeping.ts.
  */
 export const RESET_RETENTION_DAYS = 7;
 export async function purge(db: Db, now = new Date()): Promise<{ sessions: number; resets: number }> {
@@ -270,6 +289,7 @@ export async function maybePurge(db: Db, now = Date.now()): Promise<boolean> {
   lastPurge = now;
   try {
     await purge(db, new Date(now));
+    await purgeConnector(db, new Date(now));
     return true;
   } catch (e) {
     console.error('[purge] failed', e instanceof Error ? e.message : e);
@@ -312,6 +332,11 @@ export async function checkPasswordReset(db: Db, token: string): Promise<{ id: n
 }
 
 export async function redeemPasswordReset(db: Db, token: string, newPassword: string): Promise<number | null> {
+  return (await setPasswordWithReset(db, token, newPassword))?.user.id ?? null;
+}
+
+/** The same, and what `startSession` needs to sign the person in with the password they just chose. */
+export async function setPasswordWithReset(db: Db, token: string, newPassword: string): Promise<Verified | null> {
   // One transaction: the link is spent only if the new password and the sign-out everywhere land too.
   return db.tx(async (t) => {
     const rows = await t.query<{ user_id: number }>(
@@ -321,7 +346,8 @@ export async function redeemPasswordReset(db: Db, token: string, newPassword: st
     );
     const userId = rows[0]?.user_id;
     if (!userId) return null;
-    await t.query('UPDATE users SET password_hash = $1 WHERE id = $2', [await hashPassword(newPassword), userId]);
+    const hash = await hashPassword(newPassword);
+    const [user] = await t.query<User>(`UPDATE users SET password_hash = $1 WHERE id = $2 RETURNING ${USER_COLUMNS}`, [hash, userId]);
     await t.query('DELETE FROM sessions WHERE user_id = $1', [userId]);
     // Someone with a stolen session could have connected their own Google account: only one with this account's own
     // email stays. Nobody is locked out, since the new password works, and they can connect another from their page.
@@ -329,7 +355,8 @@ export async function redeemPasswordReset(db: Db, token: string, newPassword: st
       `DELETE FROM identities i USING users u WHERE i.user_id = $1 AND u.id = i.user_id AND i.provider = 'google' AND lower(btrim(i.email)) <> lower(btrim(u.email))`,
       [userId],
     );
-    return userId;
+    await endConnections(t, userId); // a new password disconnects Claude too
+    return { user, hash };
   });
 }
 

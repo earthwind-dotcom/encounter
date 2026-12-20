@@ -1,14 +1,6 @@
 import 'server-only';
 import { sendEmail, siteUrl, type Email } from './email';
-
-const TOPIC: Record<string, string> = {
-  '': 'just want to talk',
-  question: 'a question',
-  follow: 'thinks they want to follow Jesus',
-  church: 'finding a church or a group',
-  hurt: 'something painful',
-  course: 'joining or running the course',
-};
+import { knownTopic, TALK_ABOUT } from './talk-topics';
 
 /** Who is told a message arrived: TALK_NOTIFY_EMAILS, else the admins. */
 export const talkNotifyRecipients = (env: NodeJS.ProcessEnv = process.env): string[] =>
@@ -24,7 +16,8 @@ export async function notifyNewTalk(
   env: NodeJS.ProcessEnv = process.env,
 ): Promise<number> {
   const to = talkNotifyRecipients(env);
-  const about = TOPIC[topic] ?? 'other';
+  const known = knownTopic(topic);
+  const about = known === 'other' ? known : TALK_ABOUT[known];
   const urgent = topic === 'hurt' || topic === 'follow';
   const subject = `${urgent ? 'Please check soon: ' : ''}a new Encounter message (${about})`;
   const text = [

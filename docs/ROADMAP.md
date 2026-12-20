@@ -389,6 +389,8 @@ counted, and `tests/measures.test.ts` fails if they ever are. Admins read it at 
   reviewed at `/facilitate/suggestions`) and the admin content desk at `/facilitate/content`
   (translations present, behind or missing; review ledger; open suggestions). The text itself still
   changes only in a pull request.
+  *2026-12-19:* admins can also connect Claude (`docs/CLAUDE-CONNECTOR.md`): it reads what the admin
+  pages show, runs groups and leaves suggested edits, every change undoable; it can't edit a page either.
 - **No auth vendor.** scrypt passwords, hashed session tokens, rate-limited sign-in.
   *Added 2026-11-29 (Irwin):* Sign in with Google, as plain OpenID Connect (code flow + PKCE) in
   `src/lib/google.ts`, no library or hosted service. Google only for now; Apple and Facebook were

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MIGRATIONS } from '@/lib/migrations';
 import { gateFor } from '@/lib/access';
+import { CLAUDE_RETENTION_DAYS } from '@/lib/connector/oauth';
 import { RESET_RETENTION_DAYS, SESSION_MAX_AGE_S } from '@/lib/auth';
 
 /**
@@ -28,6 +29,11 @@ const COVERED: Record<string, string> = {
   identities: 'a5',
   last_visited: 'a7',
   edit_suggestions: 'suggestP',
+  // Claude for admins (migration 17): connections and codes are the admin's own; a change can hold a group's register.
+  claude_connections: 'procClaude',
+  claude_used_tokens: 'procClaude',
+  oauth_codes: 'procClaude',
+  claude_calls: 'procClaude',
 };
 
 const userTables = () => {
@@ -55,10 +61,13 @@ describe('privacy page matches the schema', () => {
     expect(SESSION_MAX_AGE_S / 86_400).toBe(60);
     expect(PAGE).toMatch(/lasts 60 days/);
     expect(PAGE).toMatch(new RegExp(`after ${RESET_RETENTION_DAYS} days`));
-    // docs/OPS.md: the backup job (scripts/backup, #39) is not installed, so the page describes
-    // what exists (the database on Railway, no copies of our own) and promises nothing planned.
-    // When it is installed, rewrite procBackup and k4 (daily 14, weekly 8) and change this check.
-    expect(PAGE).toMatch(/we keep no separate copies of it anywhere else/);
+    expect(PAGE).toMatch(new RegExp(`so it can be undone, for ${CLAUDE_RETENTION_DAYS} days`));
+    // scripts/backup/backup.sh keeps the newest 14 daily and 8 weekly copies: about two months. Said twice, in each language.
+    const script = readFileSync(path.resolve(__dirname, '../scripts/backup/backup.sh'), 'utf8');
+    expect(script).toMatch(/KEEP_DAILY:-14/);
+    expect(script).toMatch(/KEEP_WEEKLY:-8/);
+    for (const says of [/backup copies for up to about two months/g, /hasta por unos dos meses/g, /por até cerca de dois meses/g]) expect(PAGE.match(says)).toHaveLength(2);
+    expect(PAGE).not.toMatch(/no backup copies|no separate copies/);
     expect(PAGE).not.toMatch(/being set up|en preparación|em preparação|Planned|Previsto|once they’re running|cuando funcionen|quando estiverem funcionando/i);
   });
 
@@ -70,6 +79,16 @@ describe('privacy page matches the schema', () => {
   });
 
   it('names who processes data, and no one else', () => {
-    for (const k of ['procRailway', 'procGoogle', 'procBackup', 'procNone']) expect(PAGE).toMatch(new RegExp(`c\\('${k}'\\)`));
+    for (const k of ['procRailway', 'procGoogle', 'procClaude', 'procBackup', 'procNone']) expect(PAGE).toMatch(new RegExp(`c\\('${k}'\\)`));
+  });
+
+  it('says everything Claude can be shown about a person, in all three languages', () => {
+    const [en, es, pt] = ['en', 'es', 'pt'].map((l) => PAGE.match(new RegExp(`procClaude: \\{[\\s\\S]*?\\n    ${l}: '([^']+)'`))![1]);
+    // list_learners and learner_progress, then talk_requests (src/lib/connector/tools/read.ts).
+    for (const [copy, says] of [
+      [en, ['name and email', 'when you joined', 'last active', 'marked done', 'groups', 'attendance', 'when and where they meet', 'admin’s own notes', 'suggested', 'topic', 'language', 'date', 'replied', 'want to follow Jesus, or that you just want to talk, Claude sees only “other.”', '30 days']],
+      [es, ['nombre y correo', 'cuándo te uniste', 'activo por última vez', 'marcaste como hecho', 'grupos', 'asistencia', 'cuándo y dónde se reúnen', 'del propio administrador', 'sugeriste', 'tema', 'idioma', 'fecha', 'respondimos', 'quieres seguir a Jesús, o que solo quieres platicar, Claude solo ve «otro»', '30 días']],
+      [pt, ['nome e e-mail', 'quando você entrou', 'ativo pela última vez', 'marcou como feito', 'grupos', 'presença', 'quando e onde se reúnem', 'do próprio administrador', 'sugeriu', 'tema', 'idioma', 'data', 'respondemos', 'quer seguir Jesus, ou que só quer conversar, o Claude vê apenas “outro”', '30 dias']],
+    ] as const) for (const s of says) expect(copy).toContain(s);
   });
 });

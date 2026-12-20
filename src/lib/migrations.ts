@@ -294,4 +294,134 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       );
     `,
   },
+  {
+    id: 17,
+    name: 'claude connector: sign-in for apps, what Claude did, and the copies that undo it',
+    sql: `
+      -- Sign-in for Claude (OAuth 2.1, src/lib/connector/oauth.ts). Only hashes of secrets are stored.
+      CREATE TABLE IF NOT EXISTS oauth_clients (
+        client_id     text PRIMARY KEY,
+        name          text NOT NULL,
+        redirect_uris jsonb NOT NULL,
+        secret_hash   text,
+        auth_method   text NOT NULL CHECK (auth_method IN ('none', 'client_secret_post', 'client_secret_basic')),
+        created_at    timestamptz NOT NULL DEFAULT now(),
+        last_used_at  timestamptz
+      );
+      -- One admin's connection.
+      CREATE TABLE IF NOT EXISTS claude_connections (
+        id                 serial PRIMARY KEY,
+        user_id            integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        client_id          text NOT NULL REFERENCES oauth_clients(client_id) ON DELETE CASCADE,
+        name               text NOT NULL,
+        access_hash        text NOT NULL UNIQUE,
+        access_expires_at  timestamptz NOT NULL,
+        refresh_hash       text NOT NULL UNIQUE,
+        refresh_expires_at timestamptz NOT NULL,
+        created_at         timestamptz NOT NULL DEFAULT now(),
+        last_used_at       timestamptz,
+        revoked_at         timestamptz
+      );
+      CREATE INDEX IF NOT EXISTS claude_connections_user_idx ON claude_connections(user_id) WHERE revoked_at IS NULL;
+      -- Every refresh token a connection has used up. One seen again means it leaked, so the connection ends.
+      -- (Within 30 seconds it is a lost reply: answer_key makes the same answer again.)
+      CREATE TABLE IF NOT EXISTS claude_used_tokens (
+        refresh_hash  text PRIMARY KEY,
+        connection_id integer NOT NULL REFERENCES claude_connections(id) ON DELETE CASCADE,
+        answer_key    text NOT NULL,
+        used_at       timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS claude_used_tokens_connection_idx ON claude_used_tokens(connection_id);
+      CREATE TABLE IF NOT EXISTS oauth_codes (
+        code_hash      text PRIMARY KEY,
+        client_id      text NOT NULL REFERENCES oauth_clients(client_id) ON DELETE CASCADE,
+        user_id        integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        redirect_uri   text NOT NULL,
+        code_challenge text NOT NULL,
+        expires_at     timestamptz NOT NULL,
+        used_at        timestamptz,
+        connection_id  integer REFERENCES claude_connections(id) ON DELETE SET NULL
+      );
+      -- What Claude did: the tool's name and, for a change, a short line about it. Never the questions asked.
+      CREATE TABLE IF NOT EXISTS claude_calls (
+        id         serial PRIMARY KEY,
+        user_id    integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        tool       text NOT NULL,
+        writes     boolean NOT NULL DEFAULT false,
+        status     text NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'ok', 'failed')),
+        summary    text NOT NULL DEFAULT '',
+        subject    text NOT NULL DEFAULT '',
+        undoes     integer REFERENCES claude_calls(id) ON DELETE SET NULL, -- for an undo: the call it put back
+        undone_by  integer REFERENCES claude_calls(id) ON DELETE SET NULL, -- the undo in force now, if any
+        created_at timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS claude_calls_user_idx ON claude_calls(user_id, id DESC);
+      CREATE INDEX IF NOT EXISTS claude_calls_undone_idx ON claude_calls(undone_by) WHERE undone_by IS NOT NULL;
+      CREATE INDEX IF NOT EXISTS claude_calls_undoes_idx ON claude_calls(undoes) WHERE undoes IS NOT NULL;
+      -- Each row a call touched. An edit keeps only the columns that changed, so marking a Talk
+      -- message as replied never copies the message.
+      CREATE TABLE IF NOT EXISTS claude_changes (
+        id      serial PRIMARY KEY,
+        call_id integer NOT NULL REFERENCES claude_calls(id) ON DELETE CASCADE,
+        tbl     text NOT NULL,
+        op      text NOT NULL CHECK (op IN ('INSERT', 'UPDATE', 'DELETE')),
+        row_key jsonb NOT NULL,
+        before  jsonb,
+        after   jsonb
+      );
+      CREATE INDEX IF NOT EXISTS claude_changes_call_idx ON claude_changes(call_id, id);
+
+      -- Writes a row above, but only inside a transaction a Claude tool tagged (src/lib/connector/server.ts).
+      CREATE OR REPLACE FUNCTION claude_capture() RETURNS trigger LANGUAGE plpgsql AS $f$
+      DECLARE
+        call text := nullif(current_setting('app.claude_call', true), '');
+        b jsonb; a jsonb; whole jsonb; k jsonb := '{}'; col text;
+      BEGIN
+        IF call IS NULL THEN RETURN NULL; END IF;
+        IF TG_OP <> 'INSERT' THEN b := to_jsonb(OLD); END IF;
+        IF TG_OP <> 'DELETE' THEN a := to_jsonb(NEW); END IF;
+        whole := coalesce(a, b);
+        FOREACH col IN ARRAY TG_ARGV LOOP k := k || jsonb_build_object(col, whole -> col); END LOOP;
+        IF TG_OP = 'UPDATE' THEN
+          IF a = b THEN RETURN NULL; END IF;
+          SELECT jsonb_object_agg(x.key, x.value), jsonb_object_agg(x.key, a -> x.key) INTO b, a
+            FROM jsonb_each(b) x WHERE a -> x.key IS DISTINCT FROM x.value;
+        END IF;
+        INSERT INTO claude_changes (call_id, tbl, op, row_key, before, after) VALUES (call::integer, TG_TABLE_NAME, TG_OP, k, b, a);
+        RETURN NULL;
+      END $f$;
+
+      -- Every table a Claude tool writes to, with its key. A tool that writes to another table needs
+      -- that table added here in a new migration (tests/connector.test.ts checks). Each trigger
+      -- holds writes to its table, so answers come before notebooks: the order the running app saves them in.
+      -- (OR REPLACE, not DROP and CREATE: a DROP would also hold up saves that only point at the table.)
+      DO $do$
+      DECLARE t text[];
+      BEGIN
+        FOREACH t SLICE 1 IN ARRAY ARRAY[
+          ['cohorts', '''id'''],
+          ['cohort_skips', '''cohort_id'', ''skip_on'''],
+          ['cohort_attendance', '''cohort_id'', ''session_n'', ''user_id'''],
+          ['conversation_requests', '''id'''],
+          ['edit_suggestions', '''id'''],
+          ['progress', '''user_id'', ''item_key'''],
+          ['notes', '''user_id'', ''item_key'''],
+          ['practice_log', '''user_id'', ''day'''],
+          ['notebook_entries', '''study_id'', ''field'''],
+          ['notebook_studies', '''id''']
+        ] LOOP
+          EXECUTE format('CREATE OR REPLACE TRIGGER zz_claude_capture AFTER INSERT OR UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION claude_capture(%s)', t[1], t[2]);
+        END LOOP;
+      END $do$;
+
+      -- Someone who leaves a group takes their register with them: the undo copies of it go too.
+      -- (Deleting an account removes the membership, so it ends here as well.)
+      CREATE OR REPLACE FUNCTION claude_forget_member() RETURNS trigger LANGUAGE plpgsql AS $f$
+      BEGIN
+        DELETE FROM claude_changes WHERE tbl = 'cohort_attendance' AND row_key @> jsonb_build_object('cohort_id', OLD.cohort_id, 'user_id', OLD.user_id);
+        RETURN NULL;
+      END $f$;
+      CREATE OR REPLACE TRIGGER zz_claude_forget_member AFTER DELETE ON cohort_members FOR EACH ROW EXECUTE FUNCTION claude_forget_member();
+    `,
+  },
 ];

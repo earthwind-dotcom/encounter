@@ -48,12 +48,13 @@ const actions = {
   ...(await import('@/app/actions')),
   ...(await import('@/app/measure-actions')),
   ...(await import('@/app/suggest-actions')),
+  ...(await import('@/app/claude-actions')),
 };
 type Actions = typeof actions;
 const { beaconThrottle } = await import('@/lib/measures-server');
 
 /** The files that declare server actions: every one must be imported above. */
-const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts', 'src/app/suggest-actions.ts'];
+const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts', 'src/app/suggest-actions.ts', 'src/app/claude-actions.ts'];
 
 /** Runs a call and swallows Next's redirect / not-found throws: they are outcomes, not errors. */
 async function settle<T>(p: Promise<T> | T): Promise<{ value?: T; redirect?: string; notFound?: boolean }> {
@@ -169,6 +170,26 @@ const SCENARIOS: Record<keyof Actions, Scenario> = {
     );
     await settle(actions.reviewSuggestionAction(form({ id: String(id), intent: 'accepted', note: 'thanks' })));
     return (await count(`SELECT count(*)::int AS n FROM edit_suggestions WHERE id = $1 AND status = 'accepted'`, [id])) === 1;
+  },
+  disconnectClaudeAction: async (w, role) => {
+    const client = `client-${w.n}`;
+    await db.query(`INSERT INTO oauth_clients (client_id, name, redirect_uris, auth_method) VALUES ($1, 'Claude', '[]', 'none')`, [client]);
+    const [{ id }] = await db.query<{ id: number }>(
+      `INSERT INTO claude_connections (user_id, client_id, name, access_hash, access_expires_at, refresh_hash, refresh_expires_at) VALUES ($1, $2, 'Claude', $3, now() + interval '1 hour', $4, now() + interval '1 day') RETURNING id`,
+      [actor(w, role) ?? w.ids.other, client, `a-${w.n}`, `r-${w.n}`],
+    );
+    await settle(actions.disconnectClaudeAction(form({ id: String(id) })));
+    return (await count('SELECT count(*)::int AS n FROM claude_connections WHERE id = $1 AND revoked_at IS NOT NULL', [id])) === 1;
+  },
+  undoClaudeChangeAction: async (w, role) => {
+    const id = actor(w, role) ?? w.ids.other;
+    const [{ call }] = await db.query<{ call: number }>(`INSERT INTO claude_calls (user_id, tool, writes, status) VALUES ($1, 'mark_done', true, 'ok') RETURNING id AS call`, [id]);
+    await db.tx(async (t) => {
+      await t.query(`SELECT set_config('app.claude_call', $1, true)`, [String(call)]);
+      await t.query(`INSERT INTO progress (user_id, item_key) VALUES ($1, 'course:3')`, [id]);
+    });
+    await settle(actions.undoClaudeChangeAction(undefined, form({ change: String(call) })));
+    return (await count('SELECT count(*)::int AS n FROM progress WHERE user_id = $1', [id])) === 0;
   },
   countBeacon: async () => {
     const total = () => count(`SELECT coalesce(sum(count), 0)::int AS n FROM measure_counts WHERE name = 'session_started' AND item_key = 'course:2'`);

@@ -98,16 +98,25 @@ async function connect(): Promise<Db> {
   return pgliteDb(new PGlite(dir));
 }
 
+/**
+ * Brings the schema up to date, all or nothing. Two copies of the app can start together during a deploy, so the
+ * second waits for the first. A table that stays busy fails the attempt after 10 seconds (the next request tries
+ * again) instead of holding up everyone queued behind it.
+ */
 export async function migrate(db: Db): Promise<void> {
-  await db.exec(`CREATE TABLE IF NOT EXISTS schema_migrations (
-    id integer PRIMARY KEY, name text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())`);
-  const done = new Set((await db.query<{ id: number }>('SELECT id FROM schema_migrations')).map((r) => r.id));
-  for (const m of MIGRATIONS) {
-    if (done.has(m.id)) continue;
-    // Each migration is written to be safe to re-run, so a crash between the two statements is harmless.
-    await db.exec(m.sql);
-    await db.query('INSERT INTO schema_migrations (id, name) VALUES ($1, $2) ON CONFLICT DO NOTHING', [m.id, m.name]);
-  }
+  await db.tx(async (t) => {
+    await t.query('SELECT pg_advisory_xact_lock(720517)');
+    await t.exec(`SET LOCAL lock_timeout = '10s'`);
+    await t.exec(`CREATE TABLE IF NOT EXISTS schema_migrations (
+      id integer PRIMARY KEY, name text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())`);
+    const done = new Set((await t.query<{ id: number }>('SELECT id FROM schema_migrations')).map((r) => r.id));
+    for (const m of MIGRATIONS) {
+      if (done.has(m.id)) continue;
+      // Each migration is still written to be safe to re-run.
+      await t.exec(m.sql);
+      await t.query('INSERT INTO schema_migrations (id, name) VALUES ($1, $2) ON CONFLICT DO NOTHING', [m.id, m.name]);
+    }
+  });
 }
 
 /**

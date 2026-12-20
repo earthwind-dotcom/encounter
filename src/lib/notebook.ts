@@ -32,6 +32,8 @@ export { MAX_ENTRY };
 
 /** An answer with one more paragraph at the end, the way "save to notebook" adds to it. */
 export const appendLine = (existing: string, add: string) => (existing.trim() ? `${existing.replace(/\s+$/, '')}\n\n${add.trim()}` : add.trim());
+/** The same, in an upsert's DO UPDATE on a table called x: what is there when it runs is what is added to. */
+export const APPENDED = `CASE WHEN x.body ~ '\\S' THEN regexp_replace(x.body, '\\s+$', '') || E'\\n\\n' || EXCLUDED.body ELSE EXCLUDED.body END`;
 export const MAX_STUDIES = 20;
 const FIELD_RE = /^[a-z][a-z0-9-]{0,40}$/;
 export const isFieldId = (v: unknown): v is string => typeof v === 'string' && FIELD_RE.test(v);
@@ -102,6 +104,19 @@ export async function getEntries(db: Db, userId: number, studyId: number): Promi
 }
 
 /** Saves one answer. An empty answer removes the row. Refuses a study that isn't theirs. */
+/** Adds to an answer inside the one statement that writes it. False means it came out too long: call this in a transaction and roll it back. */
+export async function addToEntry(db: Db, userId: number, studyId: number, field: string, add: string): Promise<boolean> {
+  if (!isFieldId(field) || !(await getStudy(db, userId, studyId))) return false;
+  // The answer before the notebook, as saveEntry does, so the two never wait for each other.
+  const [row] = await db.query<{ body: string }>(
+    `INSERT INTO notebook_entries AS x (study_id, field, body) VALUES ($1, $2, $3)
+     ON CONFLICT (study_id, field) DO UPDATE SET body = ${APPENDED}, updated_at = now() RETURNING body`,
+    [studyId, field, add.trim()],
+  );
+  await db.query(`UPDATE notebook_studies SET updated_at = ${TOUCH} WHERE id = $1`, [studyId]);
+  return row.body.length <= MAX_ENTRY;
+}
+
 export async function saveEntry(db: Db, userId: number, studyId: number, field: string, body: string): Promise<boolean> {
   if (!isFieldId(field) || typeof body !== 'string') return false;
   if (!(await getStudy(db, userId, studyId))) return false;

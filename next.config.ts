@@ -1,4 +1,6 @@
 import type { NextConfig } from 'next';
+import { CALLBACK_CSP } from './src/lib/connector/oauth';
+import { PENDING_COOKIE } from './src/lib/connector/pending-cookie';
 import { MOVED } from './src/lib/routes';
 
 // Baseline hardening for every response.
@@ -30,6 +32,13 @@ const securityHeaders = [
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
 ];
 
+// Connecting Claude (docs/CLAUDE-CONNECTOR.md): the consent form ends with a redirect back to Claude, and Claude may
+// open it in a popup it needs to hear back from.
+const connectHeaders = [
+  { key: 'Content-Security-Policy', value: contentSecurityPolicy.replace('https://accounts.google.com', `https://accounts.google.com ${CALLBACK_CSP}`) },
+  { key: 'Cross-Origin-Opener-Policy', value: 'unsafe-none' },
+];
+
 const nextConfig: NextConfig = {
   // AVIF first (about 20 to 30 percent smaller than WebP for these photos), WebP for browsers
   // without it; optimized photos stay cached for 30 days instead of 4 hours (F204). Quality 60 is
@@ -57,6 +66,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      { source: '/oauth/:path*', headers: connectHeaders },
+      // Signing in moves on to the consent page without a new document, so the sign-in page's policy is the one that
+      // counts there. Only while a connection is waiting; every other visit keeps the strict one.
+      ...['/signin', '/signup'].map((source) => ({ source, has: [{ type: 'cookie' as const, key: PENDING_COOKIE }], headers: connectHeaders })),
       // Self-hosted fonts (src/app/fonts.css): a file is never changed in place, so cache it for a year.
       { source: '/fonts/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       // Share cards (/og/<lang>/<card>, src/lib/og.tsx): unfurlers refetch often (F199); a day, then

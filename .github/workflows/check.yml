@@ -39,8 +39,8 @@ jobs:
           # must point at this server.
           # check:a11y signs this second address up to sweep the admin-only measures desk, and
           # check:first-night this third one to open the facilitator desk and the leader track, and
-          # check:groups this fourth one to start a group and run it.
-          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test
+          # check:groups this fourth one to start a group and run it, and check:claude this fifth one.
+          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test,claude-admin@example.test
           SITE_URL: http://localhost:3417
         run: |
           npx playwright install --with-deps chromium
@@ -75,6 +75,9 @@ jobs:
           # from the desk and the kit, EN/ES/PT, light/dark, 320-1280 with no sideways scroll, axe AA,
           # "I've done this" moves the path on, a learner is turned away, the summary prints on one page.
           BASE=http://localhost:3417 npm run check:first-night || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # Connecting Claude (scripts/check-claude.mts): sign in and approve, read, write, undo and
+          # disconnect; a learner is refused; both screens EN/ES, light/dark, 390/1280, axe AA.
+          BASE=http://localhost:3417 npm run check:claude || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
 
   # Production is Postgres on Railway; everything else runs on PGlite. This job runs every test file
   # that opens a database (createTestDb) against a real Postgres 16 through the production driver

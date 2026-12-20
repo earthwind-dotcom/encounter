@@ -8,7 +8,8 @@ import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, BarChart3, GraduationCap, BookHeart, HeartHandshake, LayoutList, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound } from 'lucide-react';
+import { ArrowRight, BarChart3, GraduationCap, BookHeart, HeartHandshake, LayoutList, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound, MessagesSquare } from 'lucide-react';
+import { CLAUDE } from '@/lib/claude-copy';
 import { DESK as SAFE_DESK, DESK_STEPS, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { GROUP_VERSION } from '@/lib/access';
 import { IconTile, PageHeader, Stat } from '@/components/ui';
@@ -168,6 +169,12 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
           <Link href={lhref(lang, '/facilitate/content')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-content-desk-link>
             <IconTile><LayoutList size={19} /></IconTile>
             <span className="flex-1"><span className="kicker">{pick(DESK.kicker, lang)}</span><span className="block font-medium">{pick(DESK.link, lang)}</span></span>
+          </Link>
+        )}
+        {me.role === 'admin' && (
+          <Link href={lhref(lang, '/facilitate/claude')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-claude-link>
+            <IconTile><MessagesSquare size={19} /></IconTile>
+            <span className="flex-1"><span className="kicker">{pick(CLAUDE.kicker, lang)}</span><span className="block font-medium">{pick(CLAUDE.deskHint, lang)}</span></span>
           </Link>
         )}
       </div>

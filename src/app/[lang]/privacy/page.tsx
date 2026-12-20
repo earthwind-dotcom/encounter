@@ -28,8 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * Every line here is checked against the code (critic panel F210, F235): who can open what is
  * src/lib/access.ts; what an account stores is the schema in src/lib/migrations.ts; who reads
  * Talk is #36 (admin only, topic-only alert); retention is purge() in src/lib/auth.ts (#50) and
- * docs/OPS.md for backups (#39: the backup job is not installed, so the page says no copies are kept
- * outside Railway; change procBackup and k4 when it is). tests/privacy.test.ts fails when a new
+ * docs/OPS.md for backups (encrypted, newest 14 daily and 8 weekly: procBackup and k4). tests/privacy.test.ts fails when a new
  * table holding a user_id appears without a line here. Change the code, change this page.
  */
 const COPY = {
@@ -147,9 +146,9 @@ const COPY = {
   },
   cookies: { en: 'Cookies', es: 'Cookies', pt: 'Cookies' },
   cookiesP: {
-    en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started.',
-    es: 'Una para mantener tu sesión abierta y otra para recordar tu idioma. Si entras con Google, otra dura diez minutos, solo para asegurar que la entrada que regresa es la que tú empezaste.',
-    pt: 'Um para manter você conectado e outro para lembrar seu idioma. Se você entrar com o Google, mais um dura dez minutos, só para garantir que a entrada que volta é a que você começou.',
+    en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started. When an admin connects Claude, one holds that request for 15 minutes.',
+    es: 'Una para mantener tu sesión abierta y otra para recordar tu idioma. Si entras con Google, otra dura diez minutos, solo para asegurar que la entrada que regresa es la que tú empezaste. Cuando un administrador conecta Claude, otra guarda esa solicitud 15 minutos.',
+    pt: 'Um para manter você conectado e outro para lembrar seu idioma. Se você entrar com o Google, mais um dura dez minutos, só para garantir que a entrada que volta é a que você começou. Quando um administrador conecta o Claude, outro guarda esse pedido por 15 minutos.',
   },
   browserP: {
     en: 'A few things stay in your own browser and never reach us: your light or dark choice, where you stopped in a video, and a copy of a note you’re typing until it’s saved. Signing out clears those note copies.',
@@ -169,11 +168,17 @@ const COPY = {
     es: 'opera la entrada con Google, si la usas, y envía los correos del sitio, como los enlaces para restablecer la contraseña, desde nuestra cuenta de Google Workspace. Un correo nuestro pasa por Google como cualquier mensaje de Gmail.',
     pt: 'opera o acesso com o Google, se você usar, e envia os e-mails do site, como os links para redefinir a senha, pela nossa conta do Google Workspace. Um e-mail nosso passa pelo Google como qualquer mensagem do Gmail.',
   },
+  procClaudeB: { en: 'Anthropic', es: 'Anthropic', pt: 'Anthropic' },
+  procClaude: {
+    en: 'makes Claude, an AI assistant Encounter’s admins can use to help run the site. What an admin looks up with it is sent to Anthropic. That can include your name and email, when you joined and when you were last active, what you’ve marked done and when, your groups (their attendance, and when and where they meet), and edits you’ve suggested. If you’ve sent us a message, it can also include the topic you chose, its language, its date and whether we’ve replied, but never your name, your contact or your words from it. If your topic was that you want to follow Jesus, or that you just want to talk, Claude sees only “other.” An admin’s Claude never gets your notes, notebook, practice days or your answer about following Jesus. The one exception is an admin’s own notes, notebook and practice days, which they can use with their own Claude. We keep a record of what Claude changed, so it can be undone, for 30 days.',
+    es: 'hace Claude, un asistente de inteligencia artificial que los administradores de Encounter pueden usar para ayudarse a llevar el sitio. Lo que un administrador consulta con él se envía a Anthropic. Eso puede incluir tu nombre y correo, cuándo te uniste y cuándo estuviste activo por última vez, lo que marcaste como hecho y cuándo, tus grupos (su asistencia, y cuándo y dónde se reúnen), y las correcciones que sugeriste. Si nos enviaste un mensaje, también puede incluir el tema que elegiste, su idioma, su fecha y si ya respondimos, pero nunca tu nombre, tu contacto ni tus palabras de ese mensaje. Si tu tema fue que quieres seguir a Jesús, o que solo quieres platicar, Claude solo ve «otro». El Claude de un administrador nunca recibe tus notas, tu cuaderno, tus días de práctica ni tu respuesta sobre seguir a Jesús. La única excepción son las notas, el cuaderno y los días de práctica del propio administrador, que puede usar con su propio Claude. Guardamos un registro de lo que Claude cambió, para poder deshacerlo, durante 30 días.',
+    pt: 'faz o Claude, um assistente de inteligência artificial que os administradores do Encounter podem usar para ajudar a cuidar do site. O que um administrador consulta com ele é enviado à Anthropic. Isso pode incluir seu nome e e-mail, quando você entrou e quando esteve ativo pela última vez, o que você marcou como feito e quando, seus grupos (a presença neles, e quando e onde se reúnem), e as correções que você sugeriu. Se você nos enviou uma mensagem, também pode incluir o tema que você escolheu, o idioma, a data e se já respondemos, mas nunca seu nome, seu contato nem suas palavras nessa mensagem. Se o seu tema foi que você quer seguir Jesus, ou que só quer conversar, o Claude vê apenas “outro”. O Claude de um administrador nunca recebe suas notas, seu caderno, seus dias de prática nem sua resposta sobre seguir Jesus. A única exceção são as notas, o caderno e os dias de prática do próprio administrador, que pode usá-los com o próprio Claude. Guardamos um registro do que o Claude mudou, para poder desfazer, por 30 dias.',
+  },
   procBackupB: { en: 'Backups', es: 'Copias de seguridad', pt: 'Cópias de segurança' },
   procBackup: {
-    en: 'The database lives on Railway, and we keep no separate copies of it anywhere else. What you delete is gone from it at once.',
-    es: 'La base de datos está en Railway, y no guardamos copias aparte en ningún otro lugar. Lo que borras desaparece de ella de inmediato.',
-    pt: 'O banco de dados fica na Railway, e não guardamos cópias à parte em nenhum outro lugar. O que você apaga some dele na hora.',
+    en: 'We keep encrypted backup copies for up to about two months, in case something breaks. Something you delete can stay in those until they expire.',
+    es: 'Guardamos copias de seguridad cifradas hasta por unos dos meses, por si algo falla. Lo que borres puede seguir en ellas hasta que venzan.',
+    pt: 'Guardamos cópias de segurança criptografadas por até cerca de dois meses, caso algo dê errado. O que você apagar pode continuar nelas até que expirem.',
   },
   procNone: {
     en: 'Nobody else. No analytics, advertising or tracking companies, and we never sell or share your data.',
@@ -197,9 +202,9 @@ const COPY = {
     pt: 'Para frear quem tenta adivinhar senhas, o servidor conta os acessos que falharam por endereço de rede e e-mail por até uma hora, só na memória. Nunca é gravado.',
   },
   k4: {
-    en: 'Anything you delete is gone from our database at once. We keep no backup copies of our own.',
-    es: 'Lo que borres desaparece de nuestra base de datos de inmediato. No guardamos copias de seguridad propias.',
-    pt: 'O que você apagar some do nosso banco de dados na hora. Não guardamos cópias de segurança próprias.',
+    en: 'Anything you delete is gone from our database at once. We keep encrypted backup copies for up to about two months, in case something breaks. Something you delete can stay in those until they expire.',
+    es: 'Lo que borres desaparece de nuestra base de datos de inmediato. Guardamos copias de seguridad cifradas hasta por unos dos meses, por si algo falla. Lo que borres puede seguir en ellas hasta que venzan.',
+    pt: 'O que você apagar some do nosso banco de dados na hora. Guardamos cópias de segurança criptografadas por até cerca de dois meses, caso algo dê errado. O que você apagar pode continuar nelas até que expirem.',
   },
   k5: {
     en: 'When something breaks, Irwin gets an email naming the page and the error. Never your details, and never anything you wrote.',
@@ -283,6 +288,7 @@ export default async function Privacy() {
           <ul>
             <li><strong>{c('procRailwayB')}</strong> {c('procRailway')}</li>
             <li><strong>{c('procGoogleB')}</strong> {c('procGoogle')}</li>
+            <li data-privacy-claude><strong>{c('procClaudeB')}</strong> {c('procClaude')}</li>
             <li><strong>{c('procBackupB')}</strong> {c('procBackup')}</li>
           </ul>
           <p>{c('procNone')}</p>

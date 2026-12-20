@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '@/lib/db';
-import { SESSION_COOKIE, SESSION_MAX_AGE_S, getSessionUser, signInWithGoogle, type GoogleOutcome } from '@/lib/auth';
+import { SESSION_COOKIE, SESSION_MAX_AGE_S, getSessionUser, maybePurge, signInWithGoogle, type GoogleOutcome } from '@/lib/auth';
 import { appOrigin, decodeFlow, exchangeCode, flowCookieName, googleEnabled, googleIsAuthoritative, readIdToken, redirectUri, type GoogleError } from '@/lib/google';
 import { LANG_COOKIE, LANG_COOKIE_OPTIONS, langFrom, langToRestore } from '@/lib/i18n';
 
@@ -33,6 +33,7 @@ export async function GET(request: NextRequest) {
   const state = q.get('state');
   if (!flow || !code || !state || !same(state, flow.state)) return fail('failed');
 
+  await maybePurge(db); // housekeeping, as on a password sign-in; never blocks signing in
   let outcome: GoogleOutcome, token: string | null;
   try {
     const idToken = await exchangeCode({ code, verifier: flow.verifier, redirect: redirectUri(origin) });
