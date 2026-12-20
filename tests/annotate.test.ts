@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { annotateStanding, marginLabels } from '@/lib/annotate';
+import { renderMarkdown } from '@/lib/content';
 import { createTestDb } from '@/lib/db';
 import { createUser } from '@/lib/auth';
 import { stageAnswered } from '@/lib/learner';
@@ -32,6 +33,38 @@ describe('marginLabels (the annotated edition)', () => {
   it('handles one block at a time', () => {
     const html = `<p>One. ${badge('consensus', 'Consensus')}</p><p>Two, unlabelled.</p>`;
     expect(marginLabels(html)).toBe(`<p><span class="margin-label">${badge('consensus', 'Consensus')}</span>One.</p><p>Two, unlabelled.</p>`);
+  });
+  it('keeps the words between two labels in their place when the first label has a note', () => {
+    const first = badge('debated', 'Debated', 'two views');
+    const last = badge('our-read', 'Our read', 'ours');
+    expect(marginLabels(`<p>One. ${first} Two. ${last}</p>`)).toBe(`<p><span class="margin-label">${last}</span>One. ${first} Two.</p>`);
+  });
+  it('never carries words from one block into another', () => {
+    const first = `<p>One. ${badge('debated', 'Debated', 'two views')} More.</p>`;
+    expect(marginLabels(`${first}<p>Two. ${badge('consensus', 'Consensus')}</p>`)).toBe(`${first}<p><span class="margin-label">${badge('consensus', 'Consensus')}</span>Two.</p>`);
+  });
+  it('moves one label and nothing else, in every published page', () => {
+    const dir = path.join(process.cwd(), 'content');
+    const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.md'));
+    const wrong = files.filter((f) => {
+      const lang = f.endsWith('.es.md') ? 'es' : f.endsWith('.pt.md') ? 'pt' : 'en';
+      const body = readFileSync(path.join(dir, f), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+      const html = marginLabels(renderMarkdown(body, lang));
+      return html.split('<span class="margin-label">').slice(1).some((rest) => {
+        // Walk to the wrapper's own end: inside it, one badge and no loose words.
+        let depth = 1, i = 0, badges = 0;
+        for (const m of rest.matchAll(/<(\/?)span\b[^>]*>/g)) {
+          if (depth === 1 && rest.slice(i, m.index).trim()) return true;
+          if (!m[1] && /class="conf"/.test(m[0])) badges++;
+          depth += m[1] ? -1 : 1;
+          i = m.index + m[0].length;
+          if (!depth) break;
+        }
+        return badges !== 1;
+      });
+    });
+    expect(files.length).toBeGreaterThan(100);
+    expect(wrong).toEqual([]);
   });
 });
 

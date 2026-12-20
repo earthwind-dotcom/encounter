@@ -5,8 +5,9 @@
  */
 import { CONFIDENCE, confInnerHtml, type Lang } from './i18n';
 
-// The badge holds its label and the hidden "Confidence:" prefix and full stop (F177).
-const BADGE = String.raw`<span class="conf"[^>]*>(?:[^<]|<span class="sr-only">[^<]*<\/span>)*<\/span>(?:<span class="conf-note">[\s\S]*?<\/span>)?`;
+// The badge holds its label and the hidden "Confidence:" prefix and full stop (F177). Its note stops at the
+// note's own end: a note that could run on would carry the sentences after it into the margin.
+const BADGE = String.raw`<span class="conf"[^>]*>(?:[^<]|<span class="sr-only">[^<]*<\/span>)*<\/span>(?:<span class="conf-note">(?:(?!<\/?(?:span|p|li)\b)[\s\S])*<\/span>)?`;
 
 /**
  * A confidence label that closes a paragraph or list item ("... from the 50s. [consensus]") moves
