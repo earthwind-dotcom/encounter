@@ -269,7 +269,8 @@ export const throttle = {
 /**
  * Data retention: deletes sessions past their expiry and password-reset links created more than
  * 7 days ago (used or not; a link lives an hour, or 24 hours when an admin issues it). Safe to run
- * any time; `maybePurge` runs it at most once an hour, from both ways of signing in and from each call Claude makes.
+ * any time; `maybePurge` runs it at most once an hour, from both ways of signing in, from each call Claude
+ * makes, and daily from housekeeping.ts.
  */
 export const RESET_RETENTION_DAYS = 7;
 export async function purge(db: Db, now = new Date()): Promise<{ sessions: number; resets: number }> {

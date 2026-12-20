@@ -84,9 +84,9 @@ describe('privacy page matches the schema', () => {
     const [en, es, pt] = ['en', 'es', 'pt'].map((l) => PAGE.match(new RegExp(`procClaude: \\{[\\s\\S]*?\\n    ${l}: '([^']+)'`))![1]);
     // list_learners and learner_progress, then talk_requests (src/lib/connector/tools/read.ts).
     for (const [copy, says] of [
-      [en, ['name and email', 'when you joined', 'last active', 'marked done', 'groups', 'suggested', 'topic', 'language', 'date', 'replied', '30 days']],
-      [es, ['nombre y correo', 'cuándo te uniste', 'activo por última vez', 'marcaste como hecho', 'grupos', 'sugeriste', 'tema', 'idioma', 'fecha', 'respondimos', '30 días']],
-      [pt, ['nome e e-mail', 'quando você entrou', 'ativo pela última vez', 'marcou como feito', 'grupos', 'sugeriu', 'tema', 'idioma', 'data', 'respondemos', '30 dias']],
+      [en, ['name and email', 'when you joined', 'last active', 'marked done', 'groups', 'attendance', 'when and where they meet', 'admin’s own notes', 'suggested', 'topic', 'language', 'date', 'replied', '30 days']],
+      [es, ['nombre y correo', 'cuándo te uniste', 'activo por última vez', 'marcaste como hecho', 'grupos', 'asistencia', 'cuándo y dónde se reúnen', 'del propio administrador', 'sugeriste', 'tema', 'idioma', 'fecha', 'respondimos', '30 días']],
+      [pt, ['nome e e-mail', 'quando você entrou', 'ativo pela última vez', 'marcou como feito', 'grupos', 'presença', 'quando e onde se reúnem', 'do próprio administrador', 'sugeriu', 'tema', 'idioma', 'data', 'respondemos', '30 dias']],
     ] as const) for (const s of says) expect(copy).toContain(s);
   });
 });

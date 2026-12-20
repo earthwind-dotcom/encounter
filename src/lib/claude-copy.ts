@@ -21,9 +21,9 @@ export const CLAUDE = {
   },
   changeT: { en: 'Make changes for you', es: 'Hacer cambios por ti', pt: 'Fazer mudanças por você' },
   change: {
-    en: 'To groups, attendance, suggested edits, and your own notes and notebook. It can’t publish or edit a page.',
-    es: 'En grupos, asistencia, correcciones sugeridas, y tus propias notas y cuaderno. No puede publicar ni editar una página.',
-    pt: 'Em grupos, presença, correções sugeridas, e nas suas próprias notas e caderno. Não pode publicar nem editar uma página.',
+    en: 'To groups, attendance, suggested edits, the status of Talk messages, and your own progress, practice days, notes and notebook. It can’t publish or edit a page.',
+    es: 'En grupos, asistencia, correcciones sugeridas, el estado de los mensajes de Habla con alguien, y tu propio avance, días de práctica, notas y cuaderno. No puede publicar ni editar una página.',
+    pt: 'Em grupos, presença, correções sugeridas, no status das mensagens do Fale com alguém, e no seu próprio progresso, dias de prática, notas e caderno. Não pode publicar nem editar uma página.',
   },
   undoT: { en: 'Let you undo it', es: 'Dejarte deshacerlos', pt: 'Deixar você desfazer' },
   undoBody: {
@@ -116,9 +116,9 @@ export const CLAUDE = {
   undone: { en: 'Undone', es: 'Deshecho', pt: 'Desfeito' },
   privacyT: { en: 'What it can’t reach', es: 'A lo que no llega', pt: 'O que ele não alcança' },
   privacy: {
-    en: 'Anyone else’s notes or notebook, their private answer, and the words, names and contacts in Talk messages. Passwords, roles, join codes and who belongs to a group stay in the app.',
-    es: 'Las notas o el cuaderno de otra persona, su respuesta privada, y las palabras, nombres y contactos de los mensajes de Habla con alguien. Las contraseñas, los roles, los códigos y quién pertenece a un grupo se quedan en la aplicación.',
-    pt: 'As notas ou o caderno de outra pessoa, a resposta particular dela, e as palavras, nomes e contatos das mensagens do Fale com alguém. Senhas, funções, códigos e quem pertence a um grupo ficam no aplicativo.',
+    en: 'Anyone else’s notes or notebook, their private answer, and the words, names and contacts in Talk messages. It can’t change passwords, roles, join codes or who belongs to a group.',
+    es: 'Las notas o el cuaderno de otra persona, su respuesta privada, y las palabras, nombres y contactos de los mensajes de Habla con alguien. No puede cambiar contraseñas, roles, códigos para unirse ni quién pertenece a un grupo.',
+    pt: 'As notas ou o caderno de outra pessoa, a resposta particular dela, e as palavras, nomes e contatos das mensagens do Fale com alguém. Ele não pode mudar senhas, funções, códigos de entrada nem quem pertence a um grupo.',
   },
 } satisfies UiCopy;
 

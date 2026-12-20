@@ -48,8 +48,8 @@ group exists, and a full lock makes the two deadlock. Hold a group's members (`h
 **Names:** a number is only ever an id. For a change, a name must be the whole name, or a first or last name only one
 has; otherwise the tool refuses and lists who it could be.
 
-**30 days:** older changes are not listed and can't be undone. The rows are deleted by a clean-up that runs at most once an
-hour, on a sign-in (password or Google) or a call from Claude.
+**30 days:** older changes are not listed and can't be undone. The rows are deleted by a clean-up that runs daily in the
+server (`src/lib/housekeeping.ts`), a minute after it starts, and at most once an hour on a sign-in or a call from Claude.
 
 **Adding a tool that writes to another table?** Add the trigger for that table in a new migration, and the table to
 `WATCHED` in the test. Call the app's own function with `call.db`, never `getDb()`: the outer connection would wait on
