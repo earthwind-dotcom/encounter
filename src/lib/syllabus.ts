@@ -71,11 +71,11 @@ export const SYLLABUS: Record<KindTrack, Syllabus> = {
     objectives: [
       { en: 'Work out who is speaking, to whom and when, and set out a vision in the order it is seen.', es: 'Averiguar quién habla, a quién y cuándo, y ordenar una visión tal como se va viendo.', pt: 'Descobrir quem fala, para quem e quando, e organizar uma visão na ordem em que é vista.' },
       { en: 'Place a prophecy or a vision in the crisis it was spoken into, and name who needed to hear it.', es: 'Situar una profecía o una visión en la crisis en que se dio, y nombrar a quién le hacía falta oírla.', pt: 'Situar uma profecia ou uma visão na crise em que foi dada, e dizer quem precisava ouvi-la.' },
-      { en: 'Separate what the text itself explains from what later readers have added.', es: 'Separar lo que el propio texto explica de lo que le añadieron lectores posteriores.', pt: 'Separar o que o próprio texto explica do que leitores posteriores acrescentaram.' },
+      { en: 'Read a prophecy at home first, then say what later readers, the New Testament among them, saw in it.', es: 'Leer primero una profecía en su propio contexto, y luego decir qué vieron en ella lectores posteriores, entre ellos el Nuevo Testamento.', pt: 'Ler primeiro uma profecia no seu próprio contexto, e depois dizer o que leitores posteriores viram nela, entre eles o Novo Testamento.' },
       { en: 'Hear a prophet’s charge as if you were in the crowd, before you aim it at anyone else.', es: 'Oír la acusación de un profeta como si estuvieras entre la gente, antes de apuntarla a otros.', pt: 'Ouvir a acusação de um profeta como se você estivesse na multidão, antes de apontá-la para outros.' },
     ],
     mainBook: 'fee-stuart-2014-how-to-read',
-    alsoBooks: ['heschel-1962-prophets', 'collins-2016-apocalyptic-imagination'],
+    alsoBooks: ['heschel-1962-prophets', 'collins-2016-apocalyptic-imagination', 'bauckham-1993-theology-revelation'],
     paper: { en: 'Say what the passage meant to its first hearers before you say anything about now, and label what is debated.', es: 'Di lo que el pasaje significó para sus primeros oyentes antes de decir nada sobre hoy, y marca lo que se debate.', pt: 'Diga o que a passagem significou para seus primeiros ouvintes antes de dizer algo sobre hoje, e marque o que é debatido.' },
   },
   letter: {
