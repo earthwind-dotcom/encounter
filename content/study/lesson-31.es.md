@@ -22,7 +22,7 @@ notebook:
     kind: long
 published: 2026-12-11
 updated: 2026-12-11
-source_hash: 883a9206f1ef
+source_hash: 9404bd12f161
 ---
 
 ## La idea
@@ -91,4 +91,4 @@ su nombre: "De día mandará el SEÑOR su misericordia, y de noche su canto esta
 - **Dejarlo en el cuaderno.** Un poema escrito para orarse no ha hecho su trabajo hasta que lo oras.
 
 La próxima parte lee a los profetas, que tomaron la ley y el poema y los convirtieron en una advertencia,
-y después una visión: dos lecciones, cada una con los cuatro pasos.
+y después una visión: seis lecciones, cada una con los cuatro pasos.

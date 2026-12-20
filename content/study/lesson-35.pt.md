@@ -1,6 +1,7 @@
 ---
 n: 35
 part: prophecy
+order: 1
 title: "Ler um profeta: quem está sendo advertido, e por quê?"
 question: "Se profecia não é adivinhar o futuro, o que ela é?"
 step: "Ler um profeta"

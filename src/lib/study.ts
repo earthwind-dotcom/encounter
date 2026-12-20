@@ -20,7 +20,7 @@ import { trackOf, type Track } from './study-tracks';
  * College (fall 2017). Parts 5 to 10 carry the method into the kinds of writing (law, story, parable,
  * poetry, prophecy and apocalyptic, letters), each a short course of its own that walks the same four
  * steps on that kind, starting from the passages of Irwin's BIBL 230B and Romans projects (2018, 2020).
- * Prophecy and apocalyptic (lessons 35 and 36, Amos 5 and Daniel 7) is two lessons that each walk all
+ * Prophecy and apocalyptic (Amos 5, Jeremiah 1 and 31, Isaiah 53, Daniel 7, Revelation 4 and 5) is six lessons that each walk all
  * four steps.
  * The lessons are written fresh for Encounter; none of those courses' text
  * is reproduced.
@@ -49,7 +49,7 @@ export const STUDY_PARTS = {
   story: { badge: '6', en: 'Story', es: 'La historia', pt: 'A história', q: { en: 'How does a story teach without telling you what to think?', es: '¿Cómo enseña una historia sin decirte qué pensar?', pt: 'Como uma história ensina sem dizer o que pensar?' } },
   parable: { badge: '7', en: 'Parable', es: 'La parábola', pt: 'A parábola', q: { en: 'What does a short story of Jesus do to the people who hear it?', es: '¿Qué le hace una historia corta de Jesús a quien la oye?', pt: 'O que uma história curta de Jesus faz com quem a ouve?' } },
   poetry: { badge: '8', en: 'Poetry', es: 'La poesía', pt: 'A poesia', q: { en: 'How do you read a prayer slowly enough to hear it?', es: '¿Cómo se lee una oración tan despacio que la puedas oír?', pt: 'Como ler uma oração devagar o bastante para ouvi-la?' } },
-  // Added 2026-12-11 (F14): a short part of two lessons, each walking all four steps on one passage.
+  // Added 2026-12-11 (F14): a part of two lessons, six since 2026-12-19, each walking all four steps on one passage.
   // It sits after Poetry because the prophets charge the people with breaking the law, in poems.
   prophecy: { badge: '9', en: 'Prophecy and apocalyptic', es: 'Profecía y apocalíptica', pt: 'Profecia e apocalíptica', q: { en: 'Who is being warned, and why?', es: '¿A quién se advierte, y por qué?', pt: 'Quem está sendo advertido, e por quê?' } },
   letter: { badge: '10', en: 'Letter', es: 'La carta', pt: 'A carta', q: { en: 'How do you read someone else’s mail?', es: '¿Cómo se lee el correo de otra persona?', pt: 'Como ler a correspondência de outra pessoa?' } },
@@ -114,6 +114,8 @@ export interface Lesson {
   part: StudyPart;
   /** In a kind-of-writing part, which of the four steps this lesson walks. */
   move?: Move;
+  /** Its place in its part when the numbers don't give it (Prophecy). */
+  order?: number;
   title: string;
   question: string;
   /** The step's name in the method ("Passage observations"). */
@@ -145,6 +147,7 @@ function readLesson(file: string, translated: boolean): Lesson {
     trackPos: 0,
     part: data.part,
     move: data.move,
+    order: data.order,
     title: smartQuotes(String(data.title)),
     question: smartQuotes(String(data.question ?? '')),
     step: String(data.step ?? ''),
@@ -162,17 +165,17 @@ function readLesson(file: string, translated: boolean): Lesson {
 
 /**
  * Course order: by part (STUDY_PARTS order), then by step inside a kind of writing (MOVES order),
- * then by number. Lessons 1 to 19 keep their numbers; each kind's first lesson (Observe) is its old
+ * then by `order` where the frontmatter gives one, else by number. Lessons 1 to 19 keep their numbers; each kind's first lesson (Observe) is its old
  * lesson (15 law, 16 story, 17 parable, 18 poetry, 19 letter), and the other three steps take new
  * numbers from 20 up (law 20 to 22, story 23 to 25, parable 26 to 28, poetry 29 to 31, letter 32 to
- * 34). Prophecy and apocalyptic, between Poetry and Letter, is 35 and 36. So a lesson's number is its
+ * 34). Prophecy and apocalyptic, between Poetry and Letter, is 35, 37, 38, 39, 36, 40. So a lesson's number is its
  * id, and `pos` is where it sits in the course: adding a part never changes a saved key.
  */
-export function courseOrder<T extends { n: number; part: StudyPart; move?: Move }>(lessons: T[]): (T & { pos: number })[] {
+export function courseOrder<T extends { n: number; part: StudyPart; move?: Move; order?: number }>(lessons: T[]): (T & { pos: number })[] {
   const parts = Object.keys(STUDY_PARTS);
   const step = (m?: Move) => (m ? MOVES.indexOf(m) : 0);
   return [...lessons]
-    .sort((a, b) => parts.indexOf(a.part) - parts.indexOf(b.part) || step(a.move) - step(b.move) || a.n - b.n)
+    .sort((a, b) => parts.indexOf(a.part) - parts.indexOf(b.part) || step(a.move) - step(b.move) || (a.order ?? a.n) - (b.order ?? b.n))
     .map((l, i) => ({ ...l, pos: i + 1 }));
 }
 
