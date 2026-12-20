@@ -32,6 +32,8 @@ import { lastVisits, pickUp } from '@/lib/last-visited';
 import { stageOf } from '@/lib/repo';
 import { courseKey } from '@/lib/courses';
 import { cohortsForMember } from '@/lib/cohorts';
+import { forumDoors } from '@/lib/forum';
+import { ForumDoors } from '@/components/forum/parts';
 import { currentIn, homeProgress, pathStates } from '@/lib/learner-home';
 import { loadWritings } from '@/lib/you-server';
 import { pgDate } from '@/lib/you';
@@ -190,7 +192,7 @@ export default async function YouPage() {
   const lang = await getLang();
   const c = (k: keyof typeof Y) => pick(Y[k], lang);
   const db = await getDb();
-  const [done, visits, writings, groups, stage, joined, practiceRows] = await Promise.all([
+  const [done, visits, writings, groups, stage, joined, practiceRows, doors] = await Promise.all([
     completedKeys(user.id),
     lastVisits(db, user.id),
     loadWritings(db, user.id, lang),
@@ -201,6 +203,7 @@ export default async function YouPage() {
       `SELECT item_key, max(day)::text AS last FROM practice_log WHERE user_id = $1 AND item_key LIKE 'practice:%' GROUP BY item_key ORDER BY max(day) DESC`,
       [user.id],
     ),
+    forumDoors(db, user),
   ]);
 
   const sessions = getSessions(lang);
@@ -434,12 +437,14 @@ export default async function YouPage() {
               <h2 id="you-group-h" className="mt-1.5 text-title font-medium leading-tight">{group.name}</h2>
               {group.facilitator_name && <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('with')} {group.facilitator_name}</p>}
               <p className="sans mt-3 flex gap-2 text-micro leading-relaxed text-[var(--ink-soft)]"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" /> {c(group.course === 'study' ? 'groupSeesStudy' : 'groupSees')}</p>
+              <ForumDoors doors={doors} lang={lang} named={doors.length > 1 || doors[0]?.id !== group.id} />
               <Link href={lhref(lang, '/account#group')} className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupManage')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </>
           ) : (
             <>
               <h2 id="you-group-h" className="sr-only">{c('group')}</h2>
               <p className="sans mt-3 text-small leading-relaxed text-[var(--ink-soft)]">{c('groupNone')}</p>
+              <ForumDoors doors={doors} lang={lang} named />
               <Link href={lhref(lang, '/account#group')} className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupJoin')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </>
           )}

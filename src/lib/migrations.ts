@@ -424,4 +424,93 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       CREATE OR REPLACE TRIGGER zz_claude_forget_member AFTER DELETE ON cohort_members FOR EACH ROW EXECUTE FUNCTION claude_forget_member();
     `,
   },
+  {
+    // 18 belongs to another branch (its courses). The runner works from the set of ids already applied, so either can
+    // ship first; keep this list in id order when the two meet.
+    id: 19,
+    name: 'group forums: threads, posts, what each person has seen, reports and moderation',
+    sql: `
+      -- A conversation in one group's forum. Nothing a person wrote is kept here: the title is on the
+      -- opening post, so deleting that post (or the account) takes the title with it.
+      CREATE TABLE IF NOT EXISTS forum_threads (
+        id         serial PRIMARY KEY,
+        cohort_id  integer NOT NULL REFERENCES cohorts(id) ON DELETE CASCADE,
+        item_key   text, -- the session or lesson it's about ('course:3', 'study:15'), if any
+        created_at timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS forum_threads_cohort_idx ON forum_threads(cohort_id, id DESC);
+
+      CREATE TABLE IF NOT EXISTS forum_posts (
+        id         serial PRIMARY KEY,
+        thread_id  integer NOT NULL REFERENCES forum_threads(id) ON DELETE CASCADE,
+        user_id    integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        opening    boolean NOT NULL DEFAULT false,
+        title      text CHECK (opening = (title IS NOT NULL)),
+        body       text NOT NULL CHECK (body <> ''),
+        created_at timestamptz NOT NULL DEFAULT now(),
+        edited_at  timestamptz,
+        hidden_at  timestamptz
+      );
+      CREATE INDEX IF NOT EXISTS forum_posts_thread_idx ON forum_posts(thread_id, id);
+      CREATE INDEX IF NOT EXISTS forum_posts_user_idx ON forum_posts(user_id);
+      CREATE UNIQUE INDEX IF NOT EXISTS forum_posts_opening_idx ON forum_posts(thread_id) WHERE opening;
+
+      -- The last post each person has seen in a conversation, for the unread count.
+      CREATE TABLE IF NOT EXISTS forum_reads (
+        user_id      integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        thread_id    integer NOT NULL REFERENCES forum_threads(id) ON DELETE CASCADE,
+        last_post_id integer NOT NULL,
+        PRIMARY KEY (user_id, thread_id)
+      );
+      CREATE INDEX IF NOT EXISTS forum_reads_thread_idx ON forum_reads(thread_id);
+
+      -- user_id is who reported it. A report outlives the post (post_id goes null), so deleting a
+      -- post can't make a report of harm disappear; it never holds a copy of the post.
+      CREATE TABLE IF NOT EXISTS forum_reports (
+        id         serial PRIMARY KEY,
+        cohort_id  integer NOT NULL REFERENCES cohorts(id) ON DELETE CASCADE,
+        post_id    integer REFERENCES forum_posts(id) ON DELETE SET NULL,
+        user_id    integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        reason     text NOT NULL CHECK (reason IN ('harm', 'unkind', 'private', 'spam', 'other')),
+        note       text NOT NULL DEFAULT '',
+        created_at timestamptz NOT NULL DEFAULT now(),
+        handled_at timestamptz,
+        handled_by integer REFERENCES users(id) ON DELETE SET NULL
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS forum_reports_once_idx ON forum_reports(post_id, user_id);
+      CREATE INDEX IF NOT EXISTS forum_reports_open_idx ON forum_reports(created_at) WHERE handled_at IS NULL;
+      CREATE INDEX IF NOT EXISTS forum_reports_user_idx ON forum_reports(user_id);
+      CREATE INDEX IF NOT EXISTS forum_reports_cohort_idx ON forum_reports(cohort_id);
+
+      -- Each time an admin hid or restored a post, and why.
+      CREATE TABLE IF NOT EXISTS forum_moderation (
+        id         serial PRIMARY KEY,
+        post_id    integer NOT NULL REFERENCES forum_posts(id) ON DELETE CASCADE,
+        admin_id   integer REFERENCES users(id) ON DELETE SET NULL,
+        action     text NOT NULL CHECK (action IN ('hide', 'restore')),
+        reason     text NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS forum_moderation_post_idx ON forum_moderation(post_id, id DESC);
+
+      -- A conversation goes with its last post, however that post was deleted (one by one, on leaving, or with
+      -- the account). The lock makes a reply arriving at that moment visible to the second check.
+      CREATE OR REPLACE FUNCTION forum_drop_empty_thread() RETURNS trigger LANGUAGE plpgsql AS $f$
+      BEGIN
+        IF EXISTS (SELECT 1 FROM forum_posts WHERE thread_id = OLD.thread_id) THEN RETURN NULL; END IF;
+        PERFORM 1 FROM forum_threads WHERE id = OLD.thread_id FOR UPDATE;
+        DELETE FROM forum_threads t WHERE t.id = OLD.thread_id AND NOT EXISTS (SELECT 1 FROM forum_posts p WHERE p.thread_id = t.id);
+        RETURN NULL;
+      END $f$;
+      CREATE OR REPLACE TRIGGER forum_drop_empty_thread AFTER DELETE ON forum_posts FOR EACH ROW EXECUTE FUNCTION forum_drop_empty_thread();
+
+      -- Leaving a group, or being taken out of it, forgets what the person had read there.
+      CREATE OR REPLACE FUNCTION forum_forget_reads() RETURNS trigger LANGUAGE plpgsql AS $f$
+      BEGIN
+        DELETE FROM forum_reads r USING forum_threads t WHERE r.thread_id = t.id AND t.cohort_id = OLD.cohort_id AND r.user_id = OLD.user_id;
+        RETURN NULL;
+      END $f$;
+      CREATE OR REPLACE TRIGGER forum_forget_reads AFTER DELETE ON cohort_members FOR EACH ROW EXECUTE FUNCTION forum_forget_reads();
+    `,
+  },
 ];

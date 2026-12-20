@@ -390,12 +390,14 @@ export async function joinCohortAction(_: FormState, form: FormData): Promise<Fo
   return { ok: true };
 }
 
-export async function leaveCohortAction(cohortId: number) {
+/** Leaves the group; `posts=delete` (the leave page's choice) also deletes what the person wrote in its forum. */
+export async function leaveCohortAction(cohortId: number, form?: FormData) {
   const user = await getCurrentUser();
   if (!user) return;
-  const { leaveCohort } = await import('@/lib/cohorts');
-  await leaveCohort(await getDb(), user.id, cohortId);
+  const { leaveGroup } = await import('@/lib/forum');
+  await leaveGroup(await getDb(), user.id, cohortId, form?.get('posts') === 'delete');
   revalidatePath('/account');
+  if (form?.has('posts')) redirect('/account?left=1#group');
 }
 
 export async function archiveCohortAction(cohortId: number, archived: boolean) {

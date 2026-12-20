@@ -100,6 +100,16 @@ export function accessRows(talk: TalkReaders = TALK_READ_BY): Row[] {
       cells: { you: 'yes', leader: 'yes', facilitators: 'no', admins: 'yes' },
     },
     {
+      key: 'forum',
+      what: { en: 'What you post in your group’s forum', es: 'Lo que publicas en el foro de tu grupo', pt: 'O que você publica no fórum do seu grupo' },
+      note: {
+        en: 'Everyone in the group can read it too, with your name. Only admins see reports.',
+        es: 'También lo pueden leer todos en el grupo, con tu nombre. Solo los administradores ven los reportes.',
+        pt: 'Todos no grupo também podem ler, com seu nome. Só os administradores veem as denúncias.',
+      },
+      cells: { you: 'yes', leader: 'yes', facilitators: 'no', admins: 'yes' },
+    },
+    {
       key: 'talk',
       what: { en: 'A message you send through Talk', es: 'Un mensaje que envías por Habla con alguien', pt: 'Uma mensagem que você envia por Fale com alguém' },
       note:
@@ -222,6 +232,14 @@ export function leaderRoutes(talk: TalkReaders = TALK_READ_BY): { title: L; body
       href: '/talk?topic=hurt',
     },
     {
+      title: { en: 'Report a forum post', es: 'Reporta una publicación del foro', pt: 'Denuncie uma publicação do fórum' },
+      body: {
+        en: 'If it happened in your group’s forum, use Report under the post. Only Encounter’s admins see it. The leaders aren’t told.',
+        es: 'Si pasó en el foro de tu grupo, usa Reportar debajo de la publicación. Solo lo ven los administradores de Encounter. A quienes dirigen no se les avisa.',
+        pt: 'Se aconteceu no fórum do seu grupo, use Denunciar abaixo da publicação. Só os administradores do Encounter veem. Quem conduz não fica sabendo.',
+      },
+    },
+    {
       title: { en: 'Go around the leader', es: 'Busca a alguien por encima de quien dirige', pt: 'Procure alguém acima de quem conduz' },
       body: {
         en: 'Tell the pastor or the safeguarding lead of the church hosting the group. If the concern is about church staff, go to someone they don’t answer to: the church’s board or elders, or the wider body the church belongs to.',
@@ -284,9 +302,9 @@ export const CARE_DOESNT: L[] = [
 
 export const YOUNG = {
   body: {
-    en: 'Encounter groups are for adults. If someone under 18 wants to come, the hosting church’s policy for young people applies: a parent or guardian knows and agrees, and two adults the church has checked are always in the room.',
-    es: 'Los grupos de Encounter son para adultos. Si alguien menor de 18 años quiere venir, se aplica la política de la iglesia anfitriona para jóvenes: su madre, padre o tutor lo sabe y está de acuerdo, y siempre hay en el lugar dos adultos que la iglesia ha verificado.',
-    pt: 'Os grupos do Encounter são para adultos. Se alguém com menos de 18 anos quiser vir, vale a política da igreja anfitriã para jovens: a mãe, o pai ou o responsável sabe e concorda, e sempre há no local dois adultos que a igreja verificou.',
+    en: 'Encounter groups are for adults. If someone under 18 wants to come, the hosting church’s policy for young people applies: a parent or guardian knows and agrees, and two adults the church has checked are always in the room. A group’s forum follows the same rule: it’s for adults, and the same policy applies there.',
+    es: 'Los grupos de Encounter son para adultos. Si alguien menor de 18 años quiere venir, se aplica la política de la iglesia anfitriona para jóvenes: su madre, padre o tutor lo sabe y está de acuerdo, y siempre hay en el lugar dos adultos que la iglesia ha verificado. El foro de un grupo sigue la misma regla: es para adultos, y ahí se aplica la misma política.',
+    pt: 'Os grupos do Encounter são para adultos. Se alguém com menos de 18 anos quiser vir, vale a política da igreja anfitriã para jovens: a mãe, o pai ou o responsável sabe e concorda, e sempre há no local dois adultos que a igreja verificou. O fórum de um grupo segue a mesma regra: é para adultos, e a mesma política vale ali.',
   },
 } satisfies Record<string, L>;
 

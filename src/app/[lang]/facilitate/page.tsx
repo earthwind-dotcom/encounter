@@ -7,8 +7,11 @@ import { getDb } from '@/lib/db';
 import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
 import { getLang } from '@/lib/lang';
+import { openReports } from '@/lib/forum';
+import { FORUM } from '@/lib/forum-copy';
+import { REPORTS_HREF } from '@/lib/forum-notify';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, BarChart3, GraduationCap, BookHeart, HeartHandshake, LayoutList, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound, MessagesSquare } from 'lucide-react';
+import { ArrowRight, BarChart3, GraduationCap, BookHeart, HeartHandshake, LayoutList, Flag, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound, MessagesSquare } from 'lucide-react';
 import { CLAUDE } from '@/lib/claude-copy';
 import { DESK as SAFE_DESK, DESK_STEPS, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { GROUP_VERSION } from '@/lib/access';
@@ -104,7 +107,7 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
   const after = cleanCursor(params.after);
   // Talk messages and the stage counts are for admins only: a table leader might know, or be,
   // the person a message is about.
-  const [requests, people, counts] = await Promise.all([
+  const [requests, people, counts, reports] = await Promise.all([
     admin
       ? db.query<Req>(`SELECT id, name, contact, topic, message, lang, status, created_at, replied_at FROM conversation_requests
                    ORDER BY (status = 'new') DESC, (status = 'new' AND topic IN ('hurt', 'follow')) DESC, created_at DESC LIMIT 100`)
@@ -112,6 +115,7 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
     me.role === 'admin' ? listUsers(db, { q, cursor: after }) : Promise.resolve({ users: [] as UserRow[], next: null }),
     // Aggregate only. Individual stages are private to each person.
     admin ? stageCounts(db) : Promise.resolve({ users: 0, ready: 0, following: 0 }),
+    openReports(db, me),
   ]);
   const fmt = (d: Date) => new Date(d).toLocaleString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -157,6 +161,13 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
           <Link href={lhref(lang, '/facilitate/suggestions')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-suggestions-link>
             <IconTile><PencilLine size={19} /></IconTile>
             <span className="flex-1"><span className="kicker">{pick(SUGGEST.deskKicker, lang)}</span><span className="block font-medium">{pick(SUGGEST.deskLink, lang)}</span></span>
+          </Link>
+        )}
+        {me.role === 'admin' && (
+          <Link href={lhref(lang, REPORTS_HREF)} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-forum-reports-link>
+            <IconTile><Flag size={19} /></IconTile>
+            <span className="flex-1"><span className="kicker">{pick(FORUM.qKicker, lang)}</span><span className="block font-medium">{pick(FORUM.qTitle, lang)}</span></span>
+            {reports > 0 && <span className="pill pill-danger">{pick(FORUM.qOpen, lang)}: {reports}</span>}
           </Link>
         )}
         {me.role === 'admin' && (

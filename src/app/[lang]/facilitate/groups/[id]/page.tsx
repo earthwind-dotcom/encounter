@@ -26,6 +26,8 @@ import { cohortAttendance, cohortLeaders, cohortProgress, cohortSkips, getCohort
 import { buildSchedule, formatClock, formatMeetingDate, missedTwoInARow, nextMeeting, pastMeetings, todayIn, weekdayNames, weekdayOf } from '@/lib/schedule';
 import { tableQuestions } from '@/lib/group-night';
 import { getSessions } from '@/lib/content';
+import { unreadIn } from '@/lib/forum';
+import { ForumCard } from '@/components/forum/parts';
 import { GROUP_COURSES } from '@/lib/group-course';
 import { GROUP_COURSE_COPY } from '@/lib/group-course-copy';
 import { groupUnits } from '@/lib/group-units';
@@ -133,13 +135,13 @@ const C = {
   yesRemove: { en: 'Yes, remove', es: 'Sí, quitar', pt: 'Sim, remover' },
   // Members
   members: { en: 'Members', es: 'Miembros', pt: 'Membros' },
-  membersHint: { en: 'Removing someone takes them out of the group and deletes their attendance. They can come back only with the code.', es: 'Quitar a alguien lo saca del grupo y borra su asistencia. Solo puede volver con el código.', pt: 'Remover alguém tira a pessoa do grupo e apaga a presença dela. Só pode voltar com o código.' },
+  membersHint: { en: 'Removing someone takes them out of the group and deletes their attendance. What they posted in the forum stays until they delete it. They can come back only with the code.', es: 'Quitar a alguien lo saca del grupo y borra su asistencia. Lo que publicó en el foro se queda hasta que lo borre. Solo puede volver con el código.', pt: 'Remover alguém tira a pessoa do grupo e apaga a presença dela. O que ela publicou no fórum fica até ela apagar. Só pode voltar com o código.' },
   markedDone: { en: 'marked done', es: 'marcadas como hechas', pt: 'marcadas como feitas' },
   removeQ: { en: 'Remove {name}?', es: '¿Quitar a {name}?', pt: 'Remover {name}?' },
   privacy: {
-    en: 'Members see only that they’re in this group and who leads it. They never see the attendance list, and you never see their notes or where they are with following Jesus.',
-    es: 'Los miembros solo ven que están en este grupo y quién lo dirige. Nunca ven la lista de asistencia, y tú nunca ves sus notas ni dónde están en cuanto a seguir a Jesús.',
-    pt: 'Os membros só veem que estão neste grupo e quem o conduz. Nunca veem a lista de presença, e você nunca vê as notas deles nem onde estão em relação a seguir Jesus.',
+    en: 'Members see that they’re in this group, who leads it, and the names of people who post in the forum. They never see the attendance list, and you never see their notes or where they are with following Jesus.',
+    es: 'Los miembros ven que están en este grupo, quién lo dirige y los nombres de quienes publican en el foro. Nunca ven la lista de asistencia, y tú nunca ves sus notas ni dónde están en cuanto a seguir a Jesús.',
+    pt: 'Os membros veem que estão neste grupo, quem o conduz e os nomes de quem publica no fórum. Nunca veem a lista de presença, e você nunca vê as notas deles nem onde estão em relação a seguir Jesus.',
   },
 } satisfies Record<string, Record<Lang, string>>;
 
@@ -421,6 +423,7 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
 
         {/* ---------- right: schedule, code, leaders ---------- */}
         <div className="grid min-w-0 gap-6">
+          <ForumCard groupId={id} unread={await unreadIn(db, me, id)} lang={lang} />
           <section id="schedule" className="paper scroll-mt-24 p-5 sm:p-7" aria-labelledby="sched-h">
             <h2 id="sched-h" className="m-0 flex items-center gap-2 text-title font-medium"><CalendarDays size={19} className="text-[var(--accent)]" aria-hidden="true" /> {tx('schedule')}</h2>
             <p className="sans m-0 mt-2 text-small text-[var(--ink-soft)]">{tx('scheduleHint')}</p>

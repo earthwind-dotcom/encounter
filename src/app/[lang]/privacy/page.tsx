@@ -57,6 +57,9 @@ const COPY = {
   g5: { en: 'A message you send through Talk', es: 'Un mensaje que envías en Habla con alguien', pt: 'Uma mensagem que você envia pelo Fale com alguém' },
   g5who: { en: 'Only Irwin', es: 'Solo Irwin', pt: 'Só o Irwin' },
   g5how: { en: 'Until you ask us to remove it', es: 'Hasta que nos pidas borrarlo', pt: 'Até você pedir para apagarmos' },
+  g6: { en: 'What you post in a group’s forum', es: 'Lo que publicas en el foro de un grupo', pt: 'O que você publica no fórum de um grupo' },
+  g6who: { en: 'Everyone in that group, its leaders, and the site’s admin', es: 'Todos en ese grupo, quienes lo dirigen y el administrador del sitio', pt: 'Todos naquele grupo, quem o conduz e o administrador do site' },
+  g6how: { en: 'Until you delete it or your account, even if you leave the group', es: 'Hasta que lo borres o borres tu cuenta, aunque salgas del grupo', pt: 'Até você apagar ou excluir sua conta, mesmo se sair do grupo' },
   reading: { en: 'Reading', es: 'Leer', pt: 'Ler' },
   readingP: {
     en: 'Most of Encounter is open without an account: the home page, About, Talk, every Hard Question in full, the practices, the course overview and Session 1, On Its Own Terms with its Lesson 1, the Library’s index and sections, and search. A free account opens the rest: Sessions 2 to 13, the other lessons, the full Library articles, the study notebook and word study. Reading without an account stores nothing about you. We don’t run advertising trackers, and no page here loads anything from another company’s servers.',
@@ -125,6 +128,22 @@ const COPY = {
     en: 'In a group working through On Its Own Terms, it’s which lessons you’ve marked done instead, and never your notebook.',
     es: 'En un grupo que hace En sus propios términos, en lugar de sesiones son las lecciones que marcaste como hechas, y nunca tu cuaderno.',
     pt: 'Num grupo que faz Nos termos dela, em vez de sessões são as lições que você marcou como feitas, e nunca o seu caderno.',
+  },
+  forum: { en: 'If you post in a group’s forum', es: 'Si publicas en el foro de un grupo', pt: 'Se você publicar no fórum de um grupo' },
+  forumP: {
+    en: 'Each group has its own forum. Everyone in that group, its leaders and co-leaders, and Encounter’s admins can read what you post, with your name beside it. Nobody else can open it or find it: it isn’t in search, and Claude can’t read it. We keep what you write, the session or lesson it’s about if you choose one, and when you posted or changed it. We also keep the last post you’ve seen in each conversation, so we can show you what’s new. We never email you about posts.',
+    es: 'Cada grupo tiene su propio foro. Todos en ese grupo, quienes lo dirigen, sus colíderes y los administradores de Encounter pueden leer lo que publicas, con tu nombre al lado. Nadie más puede abrirlo ni encontrarlo: no aparece en la búsqueda, y Claude no puede leerlo. Guardamos lo que escribes, la sesión o lección de la que se trata si eliges una, y cuándo lo publicaste o cambiaste. También guardamos la última publicación que viste en cada conversación, para mostrarte lo nuevo. Nunca te mandamos correos sobre las publicaciones.',
+    pt: 'Cada grupo tem seu próprio fórum. Todos naquele grupo, quem o conduz, seus colíderes e os administradores do Encounter podem ler o que você publica, com seu nome ao lado. Ninguém mais pode abrir nem encontrar: ele não aparece na busca, e o Claude não pode ler. Guardamos o que você escreve, a sessão ou lição de que se trata, se você escolher uma, e quando você publicou ou alterou. Também guardamos a última publicação que você viu em cada conversa, para mostrar o que é novo. Nunca enviamos e-mails sobre as publicações.',
+  },
+  forumLeaveP: {
+    en: 'You can change or delete your own posts at any time. If you leave a group, or a leader takes you out of it, you can’t open its forum any more, but your posts stay there with your name until you delete them. You can delete them all as you leave, or later from your page. Deleting your account deletes them, and deleting a group deletes its forum.',
+    es: 'Puedes cambiar o borrar tus propias publicaciones cuando quieras. Si sales de un grupo, o quien lo dirige te saca, ya no puedes abrir su foro, pero tus publicaciones se quedan ahí con tu nombre hasta que las borres. Puedes borrarlas todas al salir, o después desde tu página. Si borras tu cuenta se borran, y si se borra un grupo se borra su foro.',
+    pt: 'Você pode alterar ou apagar suas próprias publicações quando quiser. Se você sair de um grupo, ou quem o conduz remover você, não poderá mais abrir o fórum, mas suas publicações ficam lá com seu nome até você apagá-las. Você pode apagar todas ao sair, ou depois pela sua página. Se você excluir sua conta, elas são apagadas, e se um grupo for excluído, o fórum também é.',
+  },
+  forumReportP: {
+    en: 'If you report a post, the admins see your name, your reason and your note. We don’t tell your group, its leaders or the person who wrote it. The admins get an email saying only that something was reported, with no names and nothing anyone wrote. Your report stays until you delete your account or the group is deleted, even if the post is gone. An admin can hide a post; we keep who hid it, when and why, until the post is deleted.',
+    es: 'Si reportas una publicación, los administradores ven tu nombre, tu motivo y tu nota. No se lo decimos a tu grupo, ni a quienes lo dirigen, ni a quien la escribió. Los administradores reciben un correo que solo dice que algo se reportó, sin nombres y sin nada de lo que alguien escribió. Tu reporte se queda hasta que borres tu cuenta o se borre el grupo, aunque la publicación ya no esté. Un administrador puede ocultar una publicación; guardamos quién la ocultó, cuándo y por qué, hasta que la publicación se borre.',
+    pt: 'Se você denunciar uma publicação, os administradores veem seu nome, seu motivo e sua nota. Não contamos ao seu grupo, a quem o conduz nem a quem escreveu. Os administradores recebem um e-mail que diz apenas que algo foi denunciado, sem nomes e sem nada do que alguém escreveu. Sua denúncia fica até você excluir sua conta ou o grupo ser excluído, mesmo que a publicação não exista mais. Um administrador pode ocultar uma publicação; guardamos quem ocultou, quando e por quê, até a publicação ser apagada.',
   },
   message: { en: 'If you send a message', es: 'Si envías un mensaje', pt: 'Se você enviar uma mensagem' },
   messageP: {
@@ -197,9 +216,9 @@ const COPY = {
     pt: 'Acessos: 60 dias, renovados enquanto você usa o site. Registros de redefinição de senha: apagados depois de 7 dias.',
   },
   k3: {
-    en: 'To slow down password guessing, the server counts failed sign-ins by network address and email for up to an hour, in memory only. It’s never written down.',
-    es: 'Para frenar a quien intente adivinar contraseñas, el servidor cuenta las entradas fallidas por dirección de red y correo hasta por una hora, solo en memoria. Nunca se guarda.',
-    pt: 'Para frear quem tenta adivinhar senhas, o servidor conta os acessos que falharam por endereço de rede e e-mail por até uma hora, só na memória. Nunca é gravado.',
+    en: 'To slow down password guessing, the server counts failed sign-ins by network address and email for up to an hour, in memory only. It counts how many forum posts and reports an account makes the same way. It’s never written down.',
+    es: 'Para frenar a quien intente adivinar contraseñas, el servidor cuenta las entradas fallidas por dirección de red y correo hasta por una hora, solo en memoria. De la misma forma cuenta cuántas publicaciones y reportes hace una cuenta en los foros. Nunca se guarda.',
+    pt: 'Para frear quem tenta adivinhar senhas, o servidor conta os acessos que falharam por endereço de rede e e-mail por até uma hora, só na memória. Da mesma forma conta quantas publicações e denúncias uma conta faz nos fóruns. Nunca é gravado.',
   },
   k4: {
     en: 'Anything you delete is gone from our database at once. We keep encrypted backup copies for up to about two months, in case something breaks. Something you delete can stay in those until they expire.',
@@ -215,15 +234,15 @@ const COPY = {
   del1: { en: 'You can delete your account from', es: 'Puedes borrar tu cuenta desde', pt: 'Você pode excluir sua conta pela' },
   yourPage: { en: 'your page', es: 'tu página', pt: 'sua página' },
   del2: {
-    en: 'at any time. That removes your account, progress, notes, study notebook, practice days, where you left off, your answer and your group memberships at once. Messages you sent are kept so the conversation can be closed properly, but they’re no longer linked to an account; ask and we’ll remove them too.',
-    es: 'cuando quieras. Eso elimina de una vez tu cuenta, tu avance, tus notas, tu cuaderno de estudio, tus días de práctica, dónde te quedaste, tu respuesta y tus grupos. Los mensajes que enviaste se conservan para poder cerrar bien la conversación, pero ya no quedan ligados a ninguna cuenta; pídelo y también los borramos.',
-    pt: 'quando quiser. Isso remove de uma vez sua conta, seu progresso, suas notas, seu caderno de estudo, seus dias de prática, onde você parou, sua resposta e seus grupos. As mensagens que você enviou ficam guardadas para encerrar bem a conversa, mas deixam de estar ligadas a uma conta; peça e também as apagamos.',
+    en: 'at any time. That removes your account, progress, notes, study notebook, practice days, where you left off, your answer, your group memberships, and your forum posts and reports at once. Messages you sent are kept so the conversation can be closed properly, but they’re no longer linked to an account; ask and we’ll remove them too.',
+    es: 'cuando quieras. Eso elimina de una vez tu cuenta, tu avance, tus notas, tu cuaderno de estudio, tus días de práctica, dónde te quedaste, tu respuesta, tus grupos, y tus publicaciones y reportes en los foros. Los mensajes que enviaste se conservan para poder cerrar bien la conversación, pero ya no quedan ligados a ninguna cuenta; pídelo y también los borramos.',
+    pt: 'quando quiser. Isso remove de uma vez sua conta, seu progresso, suas notas, seu caderno de estudo, seus dias de prática, onde você parou, sua resposta, seus grupos, e suas publicações e denúncias nos fóruns. As mensagens que você enviou ficam guardadas para encerrar bem a conversa, mas deixam de estar ligadas a uma conta; peça e também as apagamos.',
   },
   ask1: { en: 'Questions about your data, or want a message removed?', es: '¿Preguntas sobre tus datos, o quieres que borremos un mensaje?', pt: 'Dúvidas sobre seus dados, ou quer que apaguemos uma mensagem?' },
   ask2: { en: 'Tell us here', es: 'Dínoslo aquí', pt: 'Fale com a gente aqui' },
 } satisfies Record<string, L>;
 
-const GLANCE = ['g1', 'g2', 'g3', 'g4', 'g5'] as const;
+const GLANCE = ['g1', 'g2', 'g3', 'g4', 'g6', 'g5'] as const;
 
 export default async function Privacy() {
   const lang = await getLang();
@@ -273,6 +292,10 @@ export default async function Privacy() {
           </ul>
           <h2>{c('group')}</h2>
           <p>{c('groupP')} {c('groupStudyP')}</p>
+          <h2>{c('forum')}</h2>
+          <p data-privacy-forum>{c('forumP')}</p>
+          <p>{c('forumLeaveP')}</p>
+          <p>{c('forumReportP')}</p>
           <h2>{c('message')}</h2>
           <p>{c('messageP')}</p>
           <h2>{c('suggest')}</h2>

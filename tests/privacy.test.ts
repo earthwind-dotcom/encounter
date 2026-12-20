@@ -29,6 +29,10 @@ const COVERED: Record<string, string> = {
   identities: 'a5',
   last_visited: 'a7',
   edit_suggestions: 'suggestP',
+  // Group forums (migration 19). forum_moderation holds no user_id (the admin who hid a post): forumReportP says so.
+  forum_posts: 'forumP',
+  forum_reads: 'forumP',
+  forum_reports: 'forumReportP',
   // Claude for admins (migration 17): connections and codes are the admin's own; a change can hold a group's register.
   claude_connections: 'procClaude',
   claude_used_tokens: 'procClaude',
