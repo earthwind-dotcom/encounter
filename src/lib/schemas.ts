@@ -103,6 +103,8 @@ export const LessonMeta = z
     n: posInt,
     part: z.enum(STUDY_PART_KEYS),
     move: z.enum(MOVE_KEYS).optional(),
+    /** Its place in its part, when that isn't the order of the numbers (Prophecy: 35, 37, 38, 39, 36, 40). */
+    order: posInt.optional(),
     title: text,
     question: text,
     step: text,

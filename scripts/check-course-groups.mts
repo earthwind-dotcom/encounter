@@ -73,6 +73,17 @@ async function finish(page: Page, n: number) {
 }
 
 try {
+  // Signed out, a lesson of one of the six never promises that an account alone opens it.
+  const visitor = await (await browser.newContext()).newPage();
+  for (const [at, says, never] of [['/study/36', 'read with a group', 'opens every other lesson'], ['/es/study/36', 'se lee con un grupo', 'abre todas las demás'], ['/signup?next=%2Fstudy%2F36', 'Come on in', 'free with an account']]) {
+    await visitor.goto(`${BASE}${at}`, { waitUntil: 'networkidle' });
+    const text = await visitor.locator('main').innerText();
+    check(text.includes(says) && !text.includes(never), `${at}: a visitor is told how the lesson opens`);
+  }
+  await visitor.goto(`${BASE}/study/36`, { waitUntil: 'networkidle' });
+  check((await visitor.locator('main a[href*="/signin"][href*="study%2F36"]').count()) > 0, 'signing in from a lesson comes back to that lesson');
+  await visitor.context().close();
+
   const [leader, ana] = await Promise.all([person('Lee Ortiz', LEADER), person('Ana Reed', `ana-${stamp}@example.test`)]);
 
   await ana.goto(`${BASE}/study/law`, { waitUntil: 'networkidle' });

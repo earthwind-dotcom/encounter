@@ -87,4 +87,4 @@ will still praise him.*
 - **Keeping it in the notebook.** A poem written to be prayed hasn't done its work until you pray it.
 
 The next part reads the prophets, who took the law and the poem and turned them into a warning, and then
-a vision: two lessons, each walking all four steps.
+a vision: six lessons, each walking all four steps.
