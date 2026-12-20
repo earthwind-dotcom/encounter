@@ -70,8 +70,7 @@ export default async function Thread({ params }: Props) {
         <header className="pt-12 sm:pt-16">
           <p className="kicker m-0 flex flex-wrap items-center gap-2">
             <Link href={lhref(lang, `/groups/${group.id}`)} className="kicker kicker-accent inline-flex min-h-11 items-center hover:text-[var(--ink)] [overflow-wrap:anywhere]">{group.name}</Link>
-            <span aria-hidden="true" className="text-[var(--rule-strong)]">/</span>
-            <span>{c('forum')}</span>
+            <span className="whitespace-nowrap max-sm:hidden"><span aria-hidden="true" className="mr-2 text-[var(--rule-strong)]">/</span>{c('forum')}</span>
           </p>
           <h1 tabIndex={-1} data-forum-top className={`m-0 mt-2 text-balance text-[clamp(1.75rem,1.3rem+1.9vw,2.75rem)] font-medium leading-[1.12] tracking-[-.018em] [overflow-wrap:anywhere] ${opening?.title ? '' : 'italic text-[var(--ink-soft)]'}`}>{title}</h1>
           {thread.item_key && <div className="mt-2"><AboutItem itemKey={thread.item_key} lang={lang} /></div>}
@@ -80,7 +79,7 @@ export default async function Thread({ params }: Props) {
         <div className="paper mt-6 p-5 sm:p-8">
           {opening ? (
             <div className="grid gap-x-4 gap-y-2 sm:grid-cols-[auto_minmax(0,1fr)]">
-              <span className="avatar hidden !h-11 !w-11 sm:inline-grid" aria-hidden="true">{initials(opening.author)}</span>
+              <span className="hidden sm:block" aria-hidden="true"><span className="avatar !h-11 !w-11">{initials(opening.author)}</span></span>
               <div className="min-w-0">{card(opening)}</div>
             </div>
           ) : (

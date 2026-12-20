@@ -64,9 +64,9 @@ export function CrisisStrip({ lang }: { lang: Lang }) {
         <LifeBuoy size={16} className="mt-0.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
         <span><strong className="font-semibold text-[var(--ink)]">{c.title}</strong> {c.lead}</span>
       </p>
-      <ul className="m-0 flex list-none flex-wrap gap-x-5 p-0 pl-6">
+      <ul className="m-0 grid list-none p-0 pl-6 sm:flex sm:flex-wrap sm:gap-x-5">
         {c.lines.map((l) => (
-          <li key={l.label}><a href={`tel:${l.tel}`} className="inline-flex min-h-11 min-w-11 items-center gap-2 text-small"><b>{l.number}</b> <span className="text-[var(--ink-soft)]">{l.label}</span></a></li>
+          <li key={l.label}><a href={`tel:${l.tel}`} className="inline-flex min-h-11 min-w-11 flex-wrap items-center gap-x-2 py-1.5 text-small leading-snug"><b className="whitespace-nowrap">{l.number}</b> <span className="text-[var(--ink-soft)]">{l.label}</span></a></li>
         ))}
       </ul>
     </aside>

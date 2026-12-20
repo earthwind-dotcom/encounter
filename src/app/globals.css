@@ -2039,8 +2039,8 @@ body:has(.leave-quickly) { padding-bottom: 4.5rem; }
 }
 
 /* ---------- a group's own page (/facilitate/groups/ID): Tonight, the register, the schedule ---------- */
-.btn-danger { background: var(--danger); color: #fff; box-shadow: none; }
-.btn-danger:hover { color: #fff; }
+.btn-danger { background: var(--danger); color: var(--on-accent); box-shadow: none; }
+.btn-danger:hover { color: var(--on-accent); }
 .tonight {
   position: relative; overflow: hidden; isolation: isolate;
   border-color: color-mix(in srgb, var(--accent) 30%, var(--rule-strong));
