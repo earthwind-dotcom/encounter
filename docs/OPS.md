@@ -30,9 +30,10 @@ Actions workflow in this (public) repo.
 
 ## Backups
 
-**What:** `scripts/backup/backup.sh` runs `pg_dump --format=custom` against production and pipes
-it straight into `age`, so the plaintext dump (private notebooks, notes, Talk requests) never
-touches the disk. Copies land in `~/Backups/encounter/`, off Railway:
+**What:** `scripts/backup/backup.sh` runs `pg_dump --format=custom` inside the production Postgres
+container (over `railway ssh`: the database has no public address, and shouldn't) and pipes it
+straight into `age`, so the plaintext dump (private notebooks, notes, Talk requests) never touches
+the disk. A SHA-256 made in the container has to match what arrived. Copies land in `~/Backups/encounter/`, off Railway:
 
 - `daily/encounter-YYYY-MM-DD.dump.age`, newest 14 kept
 - `weekly/encounter-YYYY-Www.dump.age`, newest 8 kept (Sunday's dump, or the first of a new week)
@@ -41,15 +42,10 @@ A failed or near-empty dump exits non-zero and leaves the earlier copies alone.
 
 ### Install (once, on the Mac)
 
-Nothing below has been done yet. Run it in order.
+Installed on Irwin's Mac on 2026-12-19. To do it again on another Mac:
 
-1. Tools. `libpq` gives `pg_dump`, `pg_restore` and `psql` (keg-only; the scripts add its path
-   themselves). `pg_dump` must be at least the server's major version; Homebrew's current libpq
-   is newer than Railway's Postgres, which is fine.
-
-   ```sh
-   brew install age libpq
-   ```
+1. `brew install age railway`, then `railway login`, and an SSH key Railway knows
+   (`railway ssh keys`).
 
 2. An age key pair just for these backups. The public half (recipient) encrypts; the private
    half (identity) is needed only to restore.
@@ -64,42 +60,26 @@ Nothing below has been done yet. Run it in order.
    **Put a copy of `identity.txt` somewhere that is not this Mac** (1Password, or printed and
    filed). Without it the backups cannot be opened; with it, anyone holding a backup can read it.
 
-3. The production database URL in the Keychain. In Railway, open the Postgres service,
-   Variables, and copy `DATABASE_PUBLIC_URL` (the public one: the Mac is outside Railway's
-   private network). Then:
-
-   ```sh
-   security add-generic-password -a encounter -s encounter-database-url -w 'postgresql://...'
-   ```
-
-4. Run it once by hand. macOS may ask whether `security` may read the item: choose **Always
-   Allow**, so the 03:30 run is not blocked by the prompt.
+3. Install the script and the launchd job (03:30 daily; if the Mac is asleep then, it runs on
+   wake). The job runs its own copy of the script, so switching branches can't break it: **run this
+   again after changing `backup.sh`.**
 
    ```sh
    mkdir -p ~/Backups/encounter
-   bash ~/Projects/encounter/scripts/backup/backup.sh
-   ls -l ~/Backups/encounter/daily ~/Backups/encounter/weekly
-   ```
-
-5. Install the launchd job (03:30 daily; if the Mac is asleep then, it runs on wake):
-
-   ```sh
-   sed -e "s|__HOME__|$HOME|g" \
-       -e "s|__SCRIPT__|$HOME/Projects/encounter/scripts/backup/backup.sh|g" \
-       ~/Projects/encounter/scripts/backup/com.irwin.encounter-backup.plist \
+   install -m 700 scripts/backup/backup.sh ~/.config/encounter-backup/backup.sh
+   sed -e "s|__HOME__|$HOME|g" -e "s|__SCRIPT__|$HOME/.config/encounter-backup/backup.sh|g" \
+       scripts/backup/com.irwin.encounter-backup.plist \
        > ~/Library/LaunchAgents/com.irwin.encounter-backup.plist
    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.irwin.encounter-backup.plist
    launchctl kickstart -k gui/$(id -u)/com.irwin.encounter-backup   # one run now, to test
    tail ~/Backups/encounter/backup.log
    ```
 
-   The job runs the script from the main checkout, so keep `~/Projects/encounter` on `main`
-   (or point `__SCRIPT__` at a copy outside the repo).
-
    To remove it: `launchctl bootout gui/$(id -u)/com.irwin.encounter-backup` and delete the plist.
 
 Optional settings (environment): `BACKUP_DIR`, `AGE_RECIPIENTS_FILE`, `KEEP_DAILY`,
-`KEEP_WEEKLY`. `BACKUP_DATABASE_URL` overrides the Keychain and exists only for testing.
+`KEEP_WEEKLY`, `RAILWAY_PROJECT`, `RAILWAY_ENVIRONMENT`, `RAILWAY_DB_SERVICE`.
+`BACKUP_DATABASE_URL` dumps that URL with a local `pg_dump` instead, for testing.
 
 **Optional off-site copy:** the files are encrypted, so `~/Backups/encounter` can also be synced
 to iCloud Drive or an external disk. A Mac-only copy does not survive losing the Mac.
