@@ -142,7 +142,7 @@ describe('Reading the Bible Well: content', () => {
     ]);
     expect(lessons.at(-1)!.n).toBe(34);
   });
-  it('reads the prophets in a short part between Poetry and Letter: Amos (35), then Daniel 7 (36)', () => {
+  it('reads the prophets in a part between Poetry and Letter: six lessons in the order of their history, not their numbers', () => {
     // F14: new ids from 35, so no saved key (study:NN) or field id changes meaning.
     expect(KIND_PARTS).toContain('prophecy');
     expect([...STEPPED_KIND_PARTS].sort()).toEqual(KIND_PARTS.filter((k) => !isWholeStepPart(k)).sort());
@@ -152,11 +152,15 @@ describe('Reading the Bible Well: content', () => {
     const inPart = lessons.filter((l) => l.part === 'prophecy');
     expect(inPart.map((l) => [l.n, l.example])).toEqual([
       [35, 'Amos 5:18–24'],
+      [37, 'Jeremiah 1:4–19'],
+      [38, 'Jeremiah 31:27–37'],
+      [39, 'Isaiah 52:13–53:12'],
       [36, 'Daniel 7:1–28'],
+      [40, 'Revelation 4:1–5:14'],
     ]);
     const lastPoem = lessons.filter((l) => l.part === 'poetry').at(-1)!;
     expect(inPart[0].pos).toBe(lastPoem.pos + 1);
-    expect(lessons.find((l) => l.n === 19)!.pos).toBe(inPart[1].pos + 1);
+    expect(lessons.find((l) => l.n === 19)!.pos).toBe(inPart.at(-1)!.pos + 1);
     for (const l of inPart) {
       expect(isWholeStepPart(l.part)).toBe(true);
       // Each walks all four steps on one passage, so it has no single step of its own.
@@ -168,7 +172,7 @@ describe('Reading the Bible Well: content', () => {
     }
     expect(inPart[0].notebook.map((f) => f.id)).toEqual(['prophet-passage', 'prophet-setting', 'prophet-charge', 'prophet-hope', 'prophet-now']);
     // Daniel 7 pays off lesson 8's long worked example on "Son of Man".
-    expect(inPart[1].body).toMatch(/\(\/study\/8\)/);
+    expect(inPart.find((l) => l.n === 36)!.body).toMatch(/\(\/study\/8\)/);
     expect(lessons.find((l) => l.n === 8)!.body).toMatch(/Daniel 7:13/);
   });
   it('keeps every notebook field a reader could have saved before the split, so no answer is lost', () => {

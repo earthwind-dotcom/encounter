@@ -52,7 +52,7 @@ No database to install: locally the app uses PGlite, an embedded Postgres, store
 content/            everything published (Markdown + JSON)
   questions/        Hard Questions; <slug>.es.md for Spanish
   course/           the 13 sessions; participant and facilitator parts
-  study/            Reading the Bible Well: 36 lessons, notebook fields in frontmatter
+  study/            Reading the Bible Well: 40 lessons, notebook fields in frontmatter
   library/          the imported Marginalia articles, one HTML file each (<section>/<slug>.html)
 src/app/            routes (Next.js 16 App Router)
 src/lib/            db, auth, content loading, i18n

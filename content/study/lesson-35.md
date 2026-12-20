@@ -1,6 +1,7 @@
 ---
 n: 35
 part: prophecy
+order: 1
 title: "Reading a prophet: who is being warned, and why?"
 question: "If prophecy isn't fortune-telling, what is it?"
 step: "Reading a prophet"

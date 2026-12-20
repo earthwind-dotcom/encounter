@@ -177,6 +177,9 @@ async function sweep(who: string, routes: string[]) {
           for (let attempt = 0; ; attempt++) {
             try {
               await page.goto(BASE + path, { waitUntil: 'load' });
+              // A page under a loading boundary (/you, /account) streams in after its skeleton: wait for its
+              // heading. One that never comes is still reported below, as one-h1.
+              await page.locator('h1').first().waitFor({ timeout: 5000 }).catch(() => {});
               await page.waitForTimeout(150);
               if (MODE !== 'target') await axe(page, where);
               await craft(page, where);

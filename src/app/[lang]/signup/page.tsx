@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The title of the page `next` points at, so sign-up can name it. */
-function titleFor(next: string, lang: Lang): { context?: string; title?: string } {
+function titleFor(next: string, lang: Lang): { context?: string; title?: string; grouped?: boolean } {
   const gate = gateFor(next);
   if (!gate) return {};
   if (gate.kind === 'session') {
@@ -30,6 +30,8 @@ function titleFor(next: string, lang: Lang): { context?: string; title?: string 
   }
   if (gate.kind === 'lesson') {
     const l = getLesson(gate.n, lang);
+    // One of the six courses is read with a group: an account alone doesn't open it, so the headline can't say so.
+    if (l && l.track !== 'basics') return { grouped: true };
     return l ? { context: `${pick({ en: 'Lesson', es: 'Lección', pt: 'Lição' }, lang)} ${l.pos}: ${l.title}`, title: l.title } : {};
   }
   if (gate.kind === 'library') {
@@ -51,8 +53,8 @@ export default async function SignUp({ searchParams }: { searchParams: Promise<{
   if (await getCurrentUser()) redirect(next);
   const lang = await getLang();
   // Coming from a locked page, the headline names what the account opens and a link goes back.
-  const { context, title } = asked ? titleFor(asked, lang) : {};
-  const unlock = unlockCopy(asked, lang, title);
+  const { context, title, grouped } = asked ? titleFor(asked, lang) : {};
+  const unlock = grouped ? null : unlockCopy(asked, lang, title);
   return (
     <AuthShell
       title={unlock ? `${unlock.heading}.` : pick({ en: 'Come on in.', es: 'Adelante.', pt: 'Pode entrar.' }, lang)}
