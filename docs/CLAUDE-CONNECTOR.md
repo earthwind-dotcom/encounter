@@ -17,7 +17,8 @@ Disconnect on the same page. A password reset, or losing the admin role, also di
   facilitator who follows the link gets a kind "this is for admins" page and no code is made.
 - **It shows no more than the admin pages do.** Completion, groups, attendance, suggested edits. Never anyone else's
   notes, notebook, practice days or stage answer, and never the name, contact or words of a Talk message (only topic,
-  language, status and dates, and the topic only if it is one of the form’s own, `src/lib/talk-topics.ts`). `tests/connector.test.ts` plants secrets in each of those and reads every tool's output.
+  language, status and dates, and the topic only if it is one of the form’s own, `src/lib/talk-topics.ts`. “I think I want to follow Jesus” comes back as
+  “other”, and so does the form’s default, so that “other” doesn’t give it away). `tests/connector.test.ts` plants secrets in each of those and reads every tool's output.
 - **Pages are read only.** They live in `content/`, so they change by pull request. Claude can leave a suggested edit,
   which waits on /facilitate/suggestions. Nothing here can publish.
 - **The editorial rules go with it.** `INSTRUCTIONS` in `src/lib/connector/server.ts` is a short form of

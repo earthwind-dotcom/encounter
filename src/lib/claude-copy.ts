@@ -41,9 +41,9 @@ export const CLAUDE = {
   deny: { en: 'Not now', es: 'Ahora no', pt: 'Agora não' },
   backTo: { en: 'You’ll go back to', es: 'Volverás a', pt: 'Você vai voltar para' },
   anthropic: {
-    en: 'What Claude looks up is sent to Anthropic, the company that makes it, as part of your chat. That can include learners’ names, emails, progress and last activity, and the topic and date of Talk messages.',
-    es: 'Lo que Claude consulta se envía a Anthropic, la empresa que lo hace, como parte de tu chat. Eso puede incluir nombres, correos, avance y última actividad de las personas, y el tema y la fecha de los mensajes de Habla con alguien.',
-    pt: 'O que o Claude consulta é enviado à Anthropic, a empresa que o faz, como parte do seu chat. Isso pode incluir nomes, e-mails, progresso e última atividade das pessoas, e o tema e a data das mensagens do Fale com alguém.',
+    en: 'What Claude looks up is sent to Anthropic, the company that makes it, as part of your chat. That can include learners’ names, emails, progress and last activity, and the topic and date of Talk messages. If someone’s topic is that they want to follow Jesus, Claude sees only “other.”',
+    es: 'Lo que Claude consulta se envía a Anthropic, la empresa que lo hace, como parte de tu chat. Eso puede incluir nombres, correos, avance y última actividad de las personas, y el tema y la fecha de los mensajes de Habla con alguien. Si el tema de alguien es que quiere seguir a Jesús, Claude solo ve «otro».',
+    pt: 'O que o Claude consulta é enviado à Anthropic, a empresa que o faz, como parte do seu chat. Isso pode incluir nomes, e-mails, progresso e última atividade das pessoas, e o tema e a data das mensagens do Fale com alguém. Se o tema de alguém é que quer seguir Jesus, o Claude vê apenas “outro”.',
   },
 
   // When it can't connect
