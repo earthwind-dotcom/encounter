@@ -22,7 +22,7 @@ notebook:
     kind: long
 published: 2026-12-11
 updated: 2026-12-11
-source_hash: 883a9206f1ef
+source_hash: 9404bd12f161
 ---
 
 ## A ideia
@@ -91,4 +91,4 @@ pelo nome: "De dia o SENHOR ordenará o seu amor, e de noite o seu cântico esta
 - **Deixar no caderno.** Um poema escrito para ser orado não fez seu trabalho até você orar com ele.
 
 A próxima parte lê os profetas, que pegaram a lei e o poema e os transformaram numa advertência, e depois
-numa visão: duas lições, cada uma com os quatro passos.
+numa visão: seis lições, cada uma com os quatro passos.

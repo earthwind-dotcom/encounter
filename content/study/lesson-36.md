@@ -1,6 +1,7 @@
 ---
 n: 36
 part: prophecy
+order: 5
 title: "Reading apocalyptic: Daniel 7 and the one like a son of man"
 question: "What if the beasts aren't a code for the news?"
 step: "Reading a vision"
@@ -211,6 +212,3 @@ G. B. Caird's "political cartoons." To go further: John J. Collins, *The Apocaly
 Ladd, *The Presence of the Future* (Eerdmans, rev. ed., 1974); and the chapter on Revelation in Fee and
 Stuart, *How to Read the Bible for All Its Worth* (Zondervan, 4th ed., 2014), which explains how
 apocalyptic works.
-
-The last part walks the four steps through a letter, the kind of writing behind most of the books of
-the New Testament.

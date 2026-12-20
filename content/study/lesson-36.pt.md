@@ -1,6 +1,7 @@
 ---
 n: 36
 part: prophecy
+order: 5
 title: "Ler o apocalíptico: Daniel 7 e aquele semelhante a um filho de homem"
 question: "E se as feras não forem um código do noticiário?"
 step: "Ler uma visão"
@@ -29,7 +30,7 @@ notebook:
     kind: long
 published: 2026-12-11
 updated: 2026-12-19
-source_hash: 01feb7a18f91
+source_hash: 8f6b24479096
 ---
 
 ## A ideia
@@ -210,6 +211,3 @@ e as "charges políticas" de G. B. Caird. Para ir mais longe: John J. Collins, *
 Imagination* (Eerdmans, 3ª ed., 2016); George Eldon Ladd, *The Presence of the Future* (Eerdmans, ed.
 rev., 1974); e o capítulo sobre Apocalipse em Fee e Stuart, *How to Read the Bible for All Its Worth*
 (Zondervan, 4ª ed., 2014), que explica como o apocalíptico funciona.
-
-A última parte percorre os quatro passos numa carta, o tipo de texto por trás da maioria dos livros do
-Novo Testamento.
