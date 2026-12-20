@@ -123,7 +123,8 @@ describe('who can open a forum', () => {
       await as(u);
       for (const Page of Object.values(pages)) for (const id of [w.a.id, 99_999_999, 'nope', '9'.repeat(30)]) await expect(Page(props(id))).rejects.toThrow('NEXT_NOT_FOUND');
       // The name of a private group never reaches the title.
-      expect((await generateMetadata(props(w.a.id))).title).toBeUndefined();
+      expect((await generateMetadata(props(w.a.id))).title).toBe('Group forum');
+      expect(JSON.stringify(await generateMetadata(props(w.a.id)))).toBe(JSON.stringify(await generateMetadata(props(99_999_999))));
       const leaders = await import('@/app/[lang]/facilitate/groups/[id]/page');
       expect(JSON.stringify(await leaders.generateMetadata(props(w.a.id)))).toBe(JSON.stringify(await leaders.generateMetadata(props(99_999_999))));
     }
