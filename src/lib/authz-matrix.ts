@@ -90,6 +90,7 @@ export const ACTION_MATRIX = {
   // groups
   createCohortAction: FACILITATOR,
   joinCohortAction: MEMBER,
+  joinOpenGroupAction: MEMBER, // a listed group only, once On Its Own Terms is finished
   leaveCohortAction: MEMBER,
   archiveCohortAction: GROUP_LEADER,
   setCohortCourseAction: GROUP_LEADER,
@@ -99,6 +100,7 @@ export const ACTION_MATRIX = {
   attendanceAction: GROUP_LEADER,
   removeMemberAction: GROUP_LEADER,
   newCodeAction: GROUP_LEADER,
+  openToJoinAction: GROUP_LEADER,
   addCoLeaderAction: GROUP_LEADER,
   removeCoLeaderAction: GROUP_LEADER,
   // password reset

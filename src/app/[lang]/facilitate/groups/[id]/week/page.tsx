@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, HeartHandshake, Messages
 import { requireGroupLeader } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { cohortProgress, getCohort, groupRole } from '@/lib/cohorts';
-import { GROUP_COURSES, suggestedUnitIndex } from '@/lib/group-course';
+import { GROUP_COURSES, isStudyCourse, suggestedUnitIndex } from '@/lib/group-course';
 import { GROUP_COURSE_COPY, MOVE_NAMES } from '@/lib/group-course-copy';
 import { groupUnits } from '@/lib/group-units';
 import { MOVES } from '@/lib/study';
@@ -95,7 +95,7 @@ export default async function GroupWeek({ params, searchParams }: { params: Prom
   const prev = units[i - 1];
   const next = units[i + 1];
   const unitWord = pick(course.unit, lang);
-  const isStudy = cohort.course === 'study';
+  const isStudy = isStudyCourse(cohort.course);
   const base = `/facilitate/groups/${cohort.id}/week`;
   const doneBy = members.filter((m) => m.done.includes(unit.n));
   const sections = units.reduce<{ title: string; badge: string; items: typeof units }[]>((acc, u) => {

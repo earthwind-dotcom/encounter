@@ -8,7 +8,9 @@ import { throttle } from '@/lib/auth';
 import { getCurrentUser } from '@/lib/session';
 import { cohortInvite, isCohortMember, normalizeCode } from '@/lib/cohorts';
 import { groupPrivacy, joinPath } from '@/lib/join';
-import { studyOrder } from '@/lib/study';
+import { groupUnits } from '@/lib/group-units';
+import { GROUP_COURSES, isStudyCourse, kindOf } from '@/lib/group-course';
+import { TRACK_META } from '@/lib/study-tracks';
 import { joinClientIp } from '@/lib/not-found-route';
 import { SAFE_LINK, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { signupHref } from '@/lib/access';
@@ -40,6 +42,11 @@ const C = {
     en: 'This group is working through On Its Own Terms, a free course on reading a passage of the Bible slowly and for yourself: observe, investigate, interpret, reflect. You don’t need to know the Bible already.',
     es: 'Este grupo está haciendo En sus propios términos, un curso gratis para leer un pasaje de la Biblia despacio y por tu cuenta: observar, investigar, interpretar, reflexionar. No necesitas conocer la Biblia de antemano.',
     pt: 'Este grupo está fazendo Nos termos dela, um curso grátis para ler uma passagem da Bíblia devagar e por conta própria: observar, investigar, interpretar, refletir. Você não precisa conhecer a Bíblia antes.',
+  },
+  whatKind: {
+    en: 'This group is working through {name}, a free course on {reading}. It uses the four steps from On Its Own Terms (observe, investigate, interpret, reflect), so a look at that course first will help. Joining opens every lesson for you.',
+    es: 'Este grupo está haciendo {name}, un curso gratis para {reading}. Usa los cuatro pasos de En sus propios términos (observar, investigar, interpretar, reflexionar), así que ayuda darle antes una mirada a ese curso. Al unirte se te abren todas las lecciones.',
+    pt: 'Este grupo está fazendo {name}, um curso grátis para {reading}. Ele usa os quatro passos de Nos termos dela (observar, investigar, interpretar, refletir), então ajuda dar uma olhada nesse curso antes. Ao entrar, todas as lições se abrem para você.',
   },
   joinedPStudy: {
     en: 'Your leader will see you on the group’s page. Start with Lesson 1 before the first night, or come as you are.',
@@ -109,8 +116,9 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
   }
   // One spelling of the link, so the code on a printed card and the address bar always match.
   const here = joinPath(invite.code);
-  const study = invite.course === 'study';
-  const firstLesson = study ? (studyOrder(lang)[0] ?? 1) : 1;
+  const study = isStudyCourse(invite.course);
+  const kind = kindOf(invite.course);
+  const first = groupUnits(invite.course, lang)[0]?.href ?? GROUP_COURSES[invite.course].path;
   const member = user ? await isCohortMember(await getDb(), user.id, invite.id) : false;
 
   return (
@@ -132,7 +140,7 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
             )}
             <li className="join-chip mono tracking-[.2em]">{invite.code}</li>
           </ul>
-          <p className="dek mt-6">{study ? tx('whatStudy') : withCounts(tx('what'), lang)}</p>
+          <p className="dek mt-6">{kind ? tx('whatKind').replace('{name}', pick(TRACK_META[kind].name, lang)).replace('{reading}', pick(TRACK_META[kind].kicker, lang).toLowerCase()) : study ? tx('whatStudy') : withCounts(tx('what'), lang)}</p>
 
           <section className="well mt-7 flex gap-4 p-5" aria-labelledby="join-privacy">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--ok-soft)] text-[var(--ok)]"><ShieldCheck size={19} aria-hidden="true" /></span>
@@ -154,7 +162,7 @@ export default async function JoinPage({ params, searchParams }: { params: Promi
                 </p>
                 <p className="mt-2 max-w-[56ch] text-ui text-[var(--ink-soft)]">{tx(study ? 'joinedPStudy' : 'joinedP')}</p>
                 <p className="mt-5 flex flex-wrap gap-3">
-                  <Link href={lhref(lang, study ? `/study/${firstLesson}` : '/course/1')} className="btn">{tx(study ? 'startStudy' : 'start')} <ArrowRight size={15} aria-hidden="true" /></Link>
+                  <Link href={lhref(lang, first)} className="btn">{tx(study ? 'startStudy' : 'start')} <ArrowRight size={15} aria-hidden="true" /></Link>
                   <Link href={lhref(lang, '/')} className="btn btn-ghost">{tx('home')}</Link>
                 </p>
               </div>

@@ -40,7 +40,7 @@ jobs:
           # check:a11y signs this second address up to sweep the admin-only measures desk, and
           # check:first-night this third one to open the facilitator desk and the leader track, and
           # check:groups this fourth one to start a group and run it, and check:claude this fifth one.
-          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test,claude-admin@example.test
+          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test,claude-admin@example.test,course-groups-leader@example.test
           SITE_URL: http://localhost:3417
         run: |
           npx playwright install --with-deps chromium
@@ -53,6 +53,9 @@ jobs:
           # Right after check:join: both open /join links, and the join page's per-address brake must not
           # be spent by the later sweeps.
           BASE=http://localhost:3417 npm run check:groups || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # The six courses are read with a group (scripts/check-course-groups.mts): the lock, a group for
+          # one course, opening it to join, joining from the course page or with a code, axe AA.
+          BASE=http://localhost:3417 npm run check:course-groups || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
           # Accessibility sweep: axe WCAG 2.2 AA, 44px targets, confidence prefixes, headings and
           # focus rings on ~30 routes, signed out and in, EN/ES, light/dark, 390/1280.
           BASE=http://localhost:3417 npm run check:a11y || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }

@@ -1,4 +1,6 @@
 import type { Lang } from './i18n';
+import { asGroupCourse, GROUP_COURSES, isStudyCourse } from './group-course';
+import { TRACK_META } from './study-tracks';
 
 /**
  * The group join link: /join/CODE. Pure, so pages, the table card and tests share it.
@@ -19,7 +21,11 @@ export const GROUP_PRIVACY_STUDY: Record<Lang, string> = {
 };
 
 /** What the leader of a group running `course` can see, in the member's language. */
-export const groupPrivacy = (course: string, lang: Lang) => (course === 'study' ? GROUP_PRIVACY_STUDY : GROUP_PRIVACY)[lang];
+export const groupPrivacy = (course: string, lang: Lang) => {
+  const c = asGroupCourse(course);
+  // The six say the same as On Its Own Terms, with their own name in it.
+  return isStudyCourse(c) ? GROUP_PRIVACY_STUDY[lang].replace(TRACK_META.basics.name[lang], GROUP_COURSES[c].name[lang]) : GROUP_PRIVACY[lang];
+};
 
 export const joinPath = (code: string) => `/join/${encodeURIComponent(code)}`;
 
