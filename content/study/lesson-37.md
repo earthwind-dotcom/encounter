@@ -53,13 +53,14 @@ This lesson walks all four steps in one sitting.
 ## What to look for in a call
 
 In 1965 the scholar Norman Habel compared the Bible's call stories and found the same six parts turning
-up again and again, most clearly with Moses, Gideon and Jeremiah. *[strong majority: the pattern is widely used; how fixed it was is less certain]*
+up again and again, most clearly with Moses, Gideon and Jeremiah. *[strong majority: the pattern is
+widely used; how fixed it was is less certain]*
 
 - **The meeting.** God turns up, often in the middle of ordinary work.
 - **The opening word.** Something about who God is, or what he already knows of the person.
 - **The job.** "Go." "I send you." Listen for the verbs.
 - **The objection.** Too small, too young, can't speak, who am I?
-- **The reassurance.** Nearly always the same one: "I will be with you."
+- **The reassurance.** With Moses, Gideon and Jeremiah it's the same one: "I will be with you."
 - **The sign.** Something seen or touched that backs up the word.
 
 Where a part is missing, ask why. Isaiah doesn't object to the job. He says "Here I am. Send me!"
@@ -93,14 +94,15 @@ God doesn't say "you're a fine speaker." He doesn't say "you're older than you t
 you" (1:7). And then: "Don't be afraid because of them, for I am with you to rescue you" (1:8). The
 objection was about talent. The answer is about company.
 
-Then a touch: "Behold, I have put my words in your mouth" (1:9). And the job, in six verbs:
+Then a touch, which is the sign: "Behold, I have put my words in your mouth" (1:9). And the job, in six
+verbs:
 
 > to uproot and to tear down, to destroy and to overthrow, to build and to plant. (1:10)
 
 Four of them knock down. Two build. Keep that count in mind. You'll need it in the next lesson.
 
-**The signs.** Two pictures follow. An almond branch (1:11), and a boiling pot "tipping away from the
-north" (1:13). The first one looks like nothing until you hear it in Hebrew. "Almond" is *shaqed*.
+**Two pictures.** An almond branch (1:11), and a boiling pot "tipping away from the
+north" (1:13). The almond looks like nothing until you hear it in Hebrew. "Almond" is *shaqed*.
 "I watch over my word" is *shoqed* (1:12). It's a pun: you see an almond, I am awake. *[consensus]* The
 almond is also among the first trees to bloom, while the rest of the hillside still looks dead.
 
@@ -111,8 +113,9 @@ almond is also among the first trees to bloom, while the rest of the hillside st
 yourself, God has a plan for your life. Hold that up against verse 19 and see if it fits.
 
 **Investigate.** The first verses date Jeremiah's work from "the thirteenth year" of King Josiah to the
-fall of Jerusalem (1:2-3), about 627 to 587 BC: forty years. *[strong majority: a few scholars think the thirteenth year is when he was born, not when he began]*
-He was from a family of priests in Anathoth, a village close to Jerusalem (1:1).
+fall of Jerusalem (1:2-3), about 627 to 587 BC: forty years. *[strong majority: a few scholars think the
+thirteenth year is when he was born, not when he began]* He was from a family of priests in Anathoth, a
+village close to Jerusalem (1:1).
 
 Forty years is long enough to watch everything go. The great power of his youth, Assyria, collapsed.
 Babylon rose in its place. Armies from Babylon reached Judah from the north, down the road that skirts
@@ -120,9 +123,9 @@ the desert, so "out of the north, evil will break out" (1:14) was a map as much 
 readers take the enemy from the north, in the book as we have it, to be Babylon. *[strong majority]* In
 587 or 586 BC Babylon burned Jerusalem and its temple (2 Kings 25:8-10). *[consensus]*
 
-Now the word "child." The Hebrew *na'ar* can mean anyone from a baby to a young man old enough to
-fight, or a servant. *[consensus]* So we can't tell Jeremiah's age from it. We can tell what he meant:
-*nobody will listen to me.*
+Now the word "child." The Hebrew *na'ar* can mean anyone from a baby to a young man old enough to fight,
+or a servant. *[consensus]* So we can't tell Jeremiah's age from it. We can tell what he was worried
+about: he's too young, he doesn't know how to speak, and (we'd guess) nobody will listen. *[our read]*
 
 Read it next to Moses. "I am not eloquent," says Moses, and God answers, "I will be with your mouth"
 (Exodus 4:10, 12). God had promised Israel a prophet like Moses: "I will put my words in his mouth"
@@ -135,7 +138,7 @@ says he'd be glad if it were true (28:6). It wasn't. Jeremiah's own answer is bl
 sent you, but you make this people trust in a lie" (28:15).
 
 **Interpret.** So this call isn't mainly about Jeremiah's confidence. It's the book's answer to *who sent
-you?*, set down before a single hard word is spoken. The claim: *these words are not his. He didn't want
+you?*, set down at the front of the book. The claim: *these words are not his. He didn't want
 them, he wasn't good at them, and they will cost him. Judge them by whether they come true, because God
 is awake and watching over them.* *[our read]*
 
@@ -150,7 +153,7 @@ that echo Jeremiah and Isaiah's servant (Isaiah 49:1). *[strong majority]*
 
 **Reflect.** You may never be asked to tell a king he's wrong. But most people know the moment when they
 see something true, know who won't like it, and reach for a reason to stay quiet. Jeremiah's reason was
-a good one. Notice that God doesn't argue with it.
+a good one. Notice that God doesn't tell him it's false. He tells him it isn't the thing that decides.
 
 And turn it around. Who do you let speak into your life? What do they gain if you believe them?
 
@@ -161,11 +164,12 @@ For readers who want the tools scholars use.
 - **Testing a prophet.** The Bible gives tests, and none of them is how sure the speaker sounds. Does it
   come true (Deuteronomy 18:21-22)? Does it lead away from God (Deuteronomy 13:1-3)? Jeremiah adds one
   of his own: earlier prophets mostly warned, so the one who promises peace has more to prove (28:8-9).
-- **Laments in Jeremiah.** Six or so passages in chapters 11 to 20 are Jeremiah's own complaints to God,
-  often called his "confessions." *[consensus]* They follow the shape of the lament psalms. Read 20:7-13
-  next to Psalm 13.
-- **Two editions.** The old Greek translation of Jeremiah is about one eighth shorter than the Hebrew and
-  puts some chapters in another order. Hebrew fragments found by the Dead Sea match each kind. Most
+- **Laments in Jeremiah.** Five or six passages in chapters 11 to 20 are complaints to God in Jeremiah's
+  voice, often called his "confessions." They follow the shape of the lament psalms. *[consensus]* Are
+  they his own words? *[debated: some scholars hear the man himself; others think they were written
+  later, to say what he and his people went through]* Read 20:7-13 next to Psalm 13.
+- **Two editions.** The old Greek translation of Jeremiah is about one eighth shorter than the Hebrew
+  and puts some chapters in another order. Hebrew fragments found by the Dead Sea match each kind. Most
   scholars think two editions of the book were in use at the same time. *[strong majority]*
 - **Call as credential.** Compare Amos 7:10-17. Amos tells his call story only when a priest orders him
   out. Where a call is told, and to whom, is part of what it means.
@@ -182,8 +186,8 @@ For readers who want the tools scholars use.
   [talk it over with someone else](/talk).
 - **Skipping the cost.** "I am with you" is said to a man who is about to be hurt.
 
-Sources. This lesson follows the Jeremiah unit of Introduction to Biblical Literature (BIBL 113) at Life
-Pacific, and Norman Habel's article "The Form and Significance of the Call Narratives," *Zeitschrift für
-die alttestamentliche Wissenschaft* 77 (1965): 297-323, for the six parts. To go further: Walter
-Brueggemann, *A Commentary on Jeremiah: Exile and Homecoming* (Eerdmans, 1998), and Abraham Joshua
-Heschel, *The Prophets* (Harper & Row, 1962), on what it was like to be one.
+Sources. This lesson starts from the Jeremiah unit of Introduction to Biblical Literature (BIBL 113) at
+Life Pacific. The six parts were set out by Norman Habel in "The Form and Significance of the Call
+Narratives," *Zeitschrift für die alttestamentliche Wissenschaft* 77 (1965): 297-323. To go further:
+Walter Brueggemann, *A Commentary on Jeremiah: Exile and Homecoming* (Eerdmans, 1998), and Abraham
+Joshua Heschel, *The Prophets* (Harper & Row, 1962), on what it was like to be one.

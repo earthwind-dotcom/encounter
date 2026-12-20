@@ -245,5 +245,6 @@
   {"id": "brueggemann-1998-jeremiah", "author": "Walter Brueggemann", "title": "A Commentary on Jeremiah: Exile and Homecoming", "year": "1998", "publisher": "Eerdmans"},
   {"id": "keown-1995-jeremiah-26-52", "author": "Gerald L. Keown, Pamela J. Scalise and Thomas G. Smothers", "title": "Jeremiah 26-52", "year": "1995", "publisher": "Word", "series": "Word Biblical Commentary"},
   {"id": "janowski-stuhlmacher-2004-suffering-servant", "author": "Bernd Janowski and Peter Stuhlmacher, eds.", "title": "The Suffering Servant: Isaiah 53 in Jewish and Christian Sources", "year": "2004", "publisher": "Eerdmans"},
-  {"id": "bauckham-1993-theology-revelation", "author": "Richard Bauckham", "title": "The Theology of the Book of Revelation", "year": "1993", "publisher": "Cambridge University Press"}
+  {"id": "bauckham-1993-theology-revelation", "author": "Richard Bauckham", "title": "The Theology of the Book of Revelation", "year": "1993", "publisher": "Cambridge University Press"},
+  {"id": "brettler-levine-2019-suffering-servant", "author": "Marc Brettler and Amy-Jill Levine", "title": "Isaiah's Suffering Servant: Before and After Christianity", "type": "article", "journal": "Interpretation", "volume": "73.2", "year": "2019", "pages": "158–173"}
 ]

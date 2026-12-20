@@ -34,15 +34,18 @@ updated: 2026-12-19
 
 ## The idea
 
-Amos warned a kingdom that thought it was safe. Jeremiah did the same for forty years. Then it
-happened. The city burned, the temple was gone, and the people who lived were marched to Babylon.
+Amos warned a kingdom that thought it was safe. Jeremiah did the same for forty years. Then it happened.
+The city burned, the temple was gone, and many of the people who lived were marched to Babylon. The
+poorest were left behind in the ruins (2 Kings 25:12).
 
 What does a prophet say the day after?
 
-The prophets change their tune. The same voices that tore down start to build. You can see it in Hosea,
-in Ezekiel and in the second half of Isaiah, and the hinge is nearly always the disaster itself: before
-it, warning; after it, comfort. *[strong majority]* It makes sense once you think about the listeners.
-People who feel safe need to be shaken. People who have lost everything already know they were wrong.
+The prophets change their tune. The same voices that tore down start to build. You can see it most
+clearly in Ezekiel and in the second half of Isaiah, where the hinge is the disaster itself: before it,
+mostly warning; after it, mostly comfort. *[strong majority]* It isn't a strict rule. Hosea and Jeremiah
+both have words of hope set before the end came, and scholars argue over which of them were added later.
+*[debated]* The pattern makes sense once you think about the listeners. People who feel safe need to be
+shaken. People who have lost everything already know they were wrong.
 
 A **promise** in the prophets isn't optimism. It doesn't say things weren't that bad. It starts from the
 ruin, names it, and then says what God is going to do about it.
@@ -81,8 +84,8 @@ say now. This lesson tries to do neither. It walks all four steps in one sitting
 > It will happen that, like as I have watched over them to pluck up and to break down and to overthrow
 > and to destroy and to afflict, so I will watch over them to build and to plant. (31:28)
 
-Those are the verbs from Jeremiah's call (1:10), with one more added, and so is the watching (1:12). The ones that knock down
-have done their work. Now it's the turn of the two that build.
+Those are the verbs from Jeremiah's call (1:10), with one more added, and so is the watching (1:12). The
+ones that knock down have done their work. Now it's the turn of the two that build.
 
 Then the center:
 
@@ -107,11 +110,13 @@ the New, and the Jewish people with the church. Keep that in mind as you look at
 
 **Investigate.** These verses sit in chapters 30 to 31, often called the Book of Consolation: the
 brightest pages in a dark book. *[consensus]* They speak to people for whom the worst has happened or is
-about to. Did Jeremiah say them himself? *[debated: some scholars hear Jeremiah's own voice; many others think that later writers who carried on his work composed or reshaped the passage during or after the exile]*
+about to. Did Jeremiah say them himself? *[debated: some scholars hear Jeremiah's own voice; many others
+think that later writers who carried on his work composed or reshaped the passage during or after the
+exile]*
 
 A **covenant** is a binding agreement that makes two parties belong to each other. The one in view is
 Sinai, where the law was written on stone (Exodus 24:12; 31:18). Jeremiah says it was broken by one
-side only, and describes the breaking as the end of a marriage: "although I was a husband to them"
+side only, and talks about it like a marriage: "although I was a husband to them"
 (31:32).
 
 Why the heart? Because that is where Jeremiah says the trouble is. Earlier he had written: "The sin of
@@ -131,7 +136,9 @@ the same: "I will also give you a new heart, and I will put a new spirit within 
 - *New:* where it is written, who knows God (everyone, "from their least to their greatest"), and what
   it stands on: forgiveness.
 
-Is it a brand-new covenant, then, or the old one made new? *[debated: some stress the break, since the text says "not according to" the old one; others stress that the law, the partners and the promise are the same]*
+Is it a brand-new covenant, then, or the old one made new? *[debated: some stress the break, since the
+text says "not according to" the old one; others stress that the law, the partners and the promise are
+the same]*
 
 **Interpret.** *After the covenant has been broken past mending, God promises to mend it from his side. He
 will forgive, and he will change people from the inside, so that they want what he wants.* *[our read]*
@@ -139,7 +146,9 @@ The little word "for" in verse 34 carries the weight. They will know God *for*, 
 Forgiveness isn't the reward at the end. It's the floor.
 
 And the common first reading runs into verses 35 to 37. Straight after the new covenant, God swears that
-Israel will not stop being his people. Whatever "new" means here, it can't mean that.
+Israel will not stop being his people. Whatever "new" means here, it can't mean that God is finished
+with Israel. *[our read]* Some Christians would say the promise to Israel is kept in Jesus, and opened
+to everyone who belongs to him. That's a different claim from saying God swapped one people for another.
 
 **Where it goes next.** At his last supper Jesus lifts a cup and says, "This cup is the new covenant in my
 blood, which is poured out for you" (Luke 22:20; compare 1 Corinthians 11:25). The letter to the Hebrews
@@ -147,9 +156,11 @@ quotes Jeremiah 31:31-34 in full, the longest quotation from the Old Testament a
 (Hebrews 8:8-12). *[consensus]* The early Christians believed this promise had begun to come true in
 Jesus. The name "New Testament" comes from it: *testament* is an old word for covenant.
 
-Jewish readers have never stopped reading it too. Many read it as God's promise to renew his covenant with
-Israel, still to be completed. Both readings point at the same evidence: look around, and not everyone
-knows the LORD yet.
+Jewish readers read it too, though it has never been as central for them as it became for Christians.
+When they take it up, many stress that it isn't a new law. It's the same Torah, God's teaching, written
+so deep that people will finally keep it, and the promise is still ahead. *[strong majority]* Christians
+who say it has begun also have to admit it isn't finished: look around, and not everyone knows the LORD
+yet. *[our read]*
 
 Hebrews also says that "new" makes the first covenant "obsolete" (Hebrews 8:13), and Christians have used
 that line to say that God threw the Jewish people away. That reading has done terrible harm. Paul, asked
@@ -186,7 +197,7 @@ For readers who want the tools scholars use.
   lost everything, sit with them first.
 - **Law bad, heart good.** The promise isn't that the law goes away. It's that it gets inside.
 
-Sources. This lesson follows the Jeremiah and Ezekiel unit of Introduction to Biblical Literature (BIBL
+Sources. This lesson starts from the Jeremiah and Ezekiel unit of Introduction to Biblical Literature (BIBL
 113) at Life Pacific. To go further: Gerald L. Keown, Pamela J. Scalise and Thomas G. Smothers, *Jeremiah
 26-52* (Word, 1995), a full commentary, and Walter Brueggemann, *A Commentary on Jeremiah: Exile and
 Homecoming* (Eerdmans, 1998).
