@@ -41,6 +41,11 @@ Keep the secret in Railway and the Keychain, never in this repo.
   is authoritative for that address (Gmail, or a Google Workspace domain). Otherwise the person is
   asked to sign in with their password once and press "Connect Google" on their page. That stops
   someone whose Google account carries an old address of yours from getting into your account.
+- Connecting from a page needs that session to be live when the link is made, and an address Google has verified.
+- A connected Google account is never replaced. The person disconnects the old one first.
+- Setting a new password (by email link or from an admin) removes a Google account whose email isn't the account's own,
+  in case someone else connected it. The person can connect it again from their page. Someone who only ever used Google
+  and whose Google address has since changed signs in with the new password from then on, or connects Google again.
 - Disconnecting Google is allowed only when the account has a password, so nobody locks
   themselves out. Deleting the account deletes the link.
 - `ADMIN_EMAILS` applies to Google sign-ups exactly as to password sign-ups.

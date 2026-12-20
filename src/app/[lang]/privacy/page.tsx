@@ -28,8 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * Every line here is checked against the code (critic panel F210, F235): who can open what is
  * src/lib/access.ts; what an account stores is the schema in src/lib/migrations.ts; who reads
  * Talk is #36 (admin only, topic-only alert); retention is purge() in src/lib/auth.ts (#50) and
- * docs/OPS.md for backups (#39: the backup job is not installed, so the page says no copies are kept
- * outside Railway; change procBackup and k4 when it is). tests/privacy.test.ts fails when a new
+ * docs/OPS.md for backups (encrypted, newest 14 daily and 8 weekly: procBackup and k4). tests/privacy.test.ts fails when a new
  * table holding a user_id appears without a line here. Change the code, change this page.
  */
 const COPY = {
@@ -50,10 +49,10 @@ const COPY = {
   g2who: { en: 'Only you, in the app', es: 'Solo tú, en la aplicación', pt: 'Só você, no aplicativo' },
   g2how: { en: 'Until you delete them or your account', es: 'Hasta que las borres o borres tu cuenta', pt: 'Até você apagá-las ou excluir sua conta' },
   g3: { en: 'Where you are with following Jesus', es: 'Dónde estás en cuanto a seguir a Jesús', pt: 'Onde você está em relação a seguir Jesus' },
-  g3who: { en: 'Only you. The admin sees totals, never names', es: 'Solo tú. El administrador ve totales, nunca nombres', pt: 'Só você. O administrador vê totais, nunca nomes' },
+  g3who: { en: 'You and the site’s admin. Never facilitators or groups', es: 'Tú y el administrador del sitio. Nunca facilitadores ni grupos', pt: 'Você e o administrador do site. Nunca facilitadores ou grupos' },
   g3how: { en: 'Until you change it, pick “I’d rather not say”, or delete your account', es: 'Hasta que la cambies, elijas «Prefiero no decirlo» o borres tu cuenta', pt: 'Até você mudar, escolher “Prefiro não dizer” ou excluir sua conta' },
   g4: { en: 'Sessions or lessons you’ve marked done, and whether you came to a group meeting', es: 'Sesiones o lecciones que marcaste como hechas, y si viniste a una reunión de grupo', pt: 'Sessões ou lições que você marcou como feitas, e se você veio a um encontro do grupo' },
-  g4who: { en: 'You, and the leaders of a group you join', es: 'Tú, y quienes dirigen un grupo al que te unas', pt: 'Você, e quem conduz um grupo em que você entrar' },
+  g4who: { en: 'You, the leaders of a group you join, and the site’s admin', es: 'Tú, quienes dirigen un grupo al que te unas, y el administrador del sitio', pt: 'Você, quem conduz um grupo em que você entrar, e o administrador do site' },
   g4how: { en: 'Until you delete your account; a group’s register, until you leave the group', es: 'Hasta que borres tu cuenta; la lista de un grupo, hasta que salgas del grupo', pt: 'Até você excluir sua conta; a lista de um grupo, até você sair do grupo' },
   g5: { en: 'A message you send through Talk', es: 'Un mensaje que envías en Habla con alguien', pt: 'Uma mensagem que você envia pelo Fale com alguém' },
   g5who: { en: 'Only Irwin', es: 'Solo Irwin', pt: 'Só o Irwin' },
@@ -77,7 +76,11 @@ const COPY = {
     pt: 'Não conseguimos ver sua senha. Também guardamos seu idioma, quando você entrou e quando acessou pela última vez.',
   },
   a2b: { en: 'What you’ve marked as done', es: 'Lo que has marcado como hecho', pt: 'O que você marcou como feito' },
-  a2: { en: ', so we can show you where you are.', es: ', para mostrarte dónde vas.', pt: ', para mostrar onde você está.' },
+  a2: {
+    en: ', so we can show you where you are. The site’s admin can see which sessions and lessons you’ve completed and when, which Hard Questions and Library articles you’ve marked read, which groups you’re in, and when you were last active. Not what you wrote: your notes, notebook and messages stay out of that view.',
+    es: ', para mostrarte dónde vas. El administrador del sitio puede ver qué sesiones y lecciones completaste y cuándo, qué Preguntas difíciles y artículos de la biblioteca marcaste como leídos, en qué grupos estás y cuándo estuviste activo por última vez. No lo que escribiste: tus notas, tu cuaderno y tus mensajes quedan fuera de esa vista.',
+    pt: ', para mostrar onde você está. O administrador do site pode ver quais sessões e lições você concluiu e quando, quais Perguntas difíceis e artigos da biblioteca você marcou como lidos, em quais grupos você está e quando esteve ativo pela última vez. Não o que você escreveu: suas notas, seu caderno e suas mensagens ficam fora dessa visão.',
+  },
   a3b: { en: 'Your notes and your study notebook.', es: 'Tus notas y tu cuaderno de estudio.', pt: 'Suas notas e seu caderno de estudo.' },
   a3: {
     en: 'Private to you: no facilitator or group can see them, and no page in the app shows them to anyone else. They’re stored on our server as ordinary text, not encrypted, so the person who runs the database (Irwin) could technically open them. He doesn’t, and we never share them.',
@@ -87,12 +90,16 @@ const COPY = {
   a6b: { en: 'The days you check in on a practice', es: 'Los días que registras una práctica', pt: 'Os dias em que você registra uma prática' },
   a6: { en: ', to show your week. No facilitator or group sees them.', es: ', para mostrarte tu semana. Ningún facilitador ni grupo los ve.', pt: ', para mostrar sua semana. Nenhum facilitador ou grupo vê.' },
   a7b: { en: 'Where you left off', es: 'Dónde te quedaste', pt: 'Onde você parou' },
-  a7: { en: ': the last lesson and Library article you opened, so your page can say “pick up here.”', es: ': la última lección y el último artículo de la biblioteca que abriste, para que tu página te diga «sigue aquí».', pt: ': a última lição e o último artigo da biblioteca que você abriu, para sua página dizer “continue daqui”.' },
+  a7: {
+    en: ': the last lesson and Library article you opened, so your page can say “pick up here.” The admin sees only when, as your last activity, never which one.',
+    es: ': la última lección y el último artículo de la biblioteca que abriste, para que tu página te diga «sigue aquí». El administrador solo ve cuándo, como tu última actividad, nunca cuál.',
+    pt: ': a última lição e o último artigo da biblioteca que você abriu, para sua página dizer “continue daqui”. O administrador só vê quando, como sua última atividade, nunca qual.',
+  },
   a4b: { en: 'Where you are with following Jesus', es: 'Dónde estás en cuanto a seguir a Jesús', pt: 'Onde você está em relação a seguir Jesus' },
   a4: {
-    en: ', only if you choose to say. It’s for you, not a scoreboard. Choosing “I’d rather not say” deletes it. The admin sees only how many people chose “Ready to start” or “Following,” never who.',
-    es: ', solo si decides decirlo. Es para ti, no es un marcador. Elegir «Prefiero no decirlo» la borra. El administrador solo ve cuántas personas eligieron «Listo para empezar» o «Siguiéndolo», nunca quiénes.',
-    pt: ', só se você quiser dizer. É para você, não um placar. Escolher “Prefiro não dizer” apaga a resposta. O administrador só vê quantas pessoas escolheram “Pronto para começar” ou “Seguindo”, nunca quem.',
+    en: ', only if you choose to say. It’s for you, not a scoreboard. Choosing “I’d rather not say” deletes it. The site’s admin can see your answer, to care for you and follow up if you want that; facilitators and groups never see it.',
+    es: ', solo si decides decirlo. Es para ti, no es un marcador. Elegir «Prefiero no decirlo» la borra. El administrador del sitio puede ver tu respuesta, para cuidarte y darte seguimiento si lo quieres; los facilitadores y los grupos nunca la ven.',
+    pt: ', só se você quiser dizer. É para você, não um placar. Escolher “Prefiro não dizer” apaga a resposta. O administrador do site pode ver sua resposta, para cuidar de você e acompanhar se você quiser; facilitadores e grupos nunca veem.',
   },
   a8b: { en: 'Each place you’re signed in.', es: 'Cada lugar donde tienes la sesión abierta.', pt: 'Cada lugar em que você está conectado.' },
   a8: {
@@ -139,9 +146,9 @@ const COPY = {
   },
   cookies: { en: 'Cookies', es: 'Cookies', pt: 'Cookies' },
   cookiesP: {
-    en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started.',
-    es: 'Una para mantener tu sesión abierta y otra para recordar tu idioma. Si entras con Google, otra dura diez minutos, solo para asegurar que la entrada que regresa es la que tú empezaste.',
-    pt: 'Um para manter você conectado e outro para lembrar seu idioma. Se você entrar com o Google, mais um dura dez minutos, só para garantir que a entrada que volta é a que você começou.',
+    en: 'One to keep you signed in, one to remember your language. If you sign in with Google, one more lasts ten minutes, only to make sure the sign-in that comes back is the one you started. When an admin connects Claude, one holds that request for 15 minutes.',
+    es: 'Una para mantener tu sesión abierta y otra para recordar tu idioma. Si entras con Google, otra dura diez minutos, solo para asegurar que la entrada que regresa es la que tú empezaste. Cuando un administrador conecta Claude, otra guarda esa solicitud 15 minutos.',
+    pt: 'Um para manter você conectado e outro para lembrar seu idioma. Se você entrar com o Google, mais um dura dez minutos, só para garantir que a entrada que volta é a que você começou. Quando um administrador conecta o Claude, outro guarda esse pedido por 15 minutos.',
   },
   browserP: {
     en: 'A few things stay in your own browser and never reach us: your light or dark choice, where you stopped in a video, and a copy of a note you’re typing until it’s saved. Signing out clears those note copies.',
@@ -161,11 +168,17 @@ const COPY = {
     es: 'opera la entrada con Google, si la usas, y envía los correos del sitio, como los enlaces para restablecer la contraseña, desde nuestra cuenta de Google Workspace. Un correo nuestro pasa por Google como cualquier mensaje de Gmail.',
     pt: 'opera o acesso com o Google, se você usar, e envia os e-mails do site, como os links para redefinir a senha, pela nossa conta do Google Workspace. Um e-mail nosso passa pelo Google como qualquer mensagem do Gmail.',
   },
+  procClaudeB: { en: 'Anthropic', es: 'Anthropic', pt: 'Anthropic' },
+  procClaude: {
+    en: 'makes Claude, an AI assistant Encounter’s admins can use to help run the site. What an admin looks up with it is sent to Anthropic. That can include your name and email, when you joined and when you were last active, what you’ve marked done and when, your groups (their attendance, and when and where they meet), and edits you’ve suggested. If you’ve sent us a message, it can also include the topic you chose, its language, its date and whether we’ve replied, but never your name, your contact or your words from it. If your topic was that you want to follow Jesus, or that you just want to talk, Claude sees only “other.” An admin’s Claude never gets your notes, notebook, practice days or your answer about following Jesus. The one exception is an admin’s own notes, notebook and practice days, which they can use with their own Claude. We keep a record of what Claude changed, so it can be undone, for 30 days.',
+    es: 'hace Claude, un asistente de inteligencia artificial que los administradores de Encounter pueden usar para ayudarse a llevar el sitio. Lo que un administrador consulta con él se envía a Anthropic. Eso puede incluir tu nombre y correo, cuándo te uniste y cuándo estuviste activo por última vez, lo que marcaste como hecho y cuándo, tus grupos (su asistencia, y cuándo y dónde se reúnen), y las correcciones que sugeriste. Si nos enviaste un mensaje, también puede incluir el tema que elegiste, su idioma, su fecha y si ya respondimos, pero nunca tu nombre, tu contacto ni tus palabras de ese mensaje. Si tu tema fue que quieres seguir a Jesús, o que solo quieres platicar, Claude solo ve «otro». El Claude de un administrador nunca recibe tus notas, tu cuaderno, tus días de práctica ni tu respuesta sobre seguir a Jesús. La única excepción son las notas, el cuaderno y los días de práctica del propio administrador, que puede usar con su propio Claude. Guardamos un registro de lo que Claude cambió, para poder deshacerlo, durante 30 días.',
+    pt: 'faz o Claude, um assistente de inteligência artificial que os administradores do Encounter podem usar para ajudar a cuidar do site. O que um administrador consulta com ele é enviado à Anthropic. Isso pode incluir seu nome e e-mail, quando você entrou e quando esteve ativo pela última vez, o que você marcou como feito e quando, seus grupos (a presença neles, e quando e onde se reúnem), e as correções que você sugeriu. Se você nos enviou uma mensagem, também pode incluir o tema que você escolheu, o idioma, a data e se já respondemos, mas nunca seu nome, seu contato nem suas palavras nessa mensagem. Se o seu tema foi que você quer seguir Jesus, ou que só quer conversar, o Claude vê apenas “outro”. O Claude de um administrador nunca recebe suas notas, seu caderno, seus dias de prática nem sua resposta sobre seguir Jesus. A única exceção são as notas, o caderno e os dias de prática do próprio administrador, que pode usá-los com o próprio Claude. Guardamos um registro do que o Claude mudou, para poder desfazer, por 30 dias.',
+  },
   procBackupB: { en: 'Backups', es: 'Copias de seguridad', pt: 'Cópias de segurança' },
   procBackup: {
-    en: 'The database lives on Railway, and we keep no separate copies of it anywhere else. What you delete is gone from it at once.',
-    es: 'La base de datos está en Railway, y no guardamos copias aparte en ningún otro lugar. Lo que borras desaparece de ella de inmediato.',
-    pt: 'O banco de dados fica na Railway, e não guardamos cópias à parte em nenhum outro lugar. O que você apaga some dele na hora.',
+    en: 'We keep encrypted backup copies for up to about two months, in case something breaks. Something you delete can stay in those until they expire.',
+    es: 'Guardamos copias de seguridad cifradas hasta por unos dos meses, por si algo falla. Lo que borres puede seguir en ellas hasta que venzan.',
+    pt: 'Guardamos cópias de segurança criptografadas por até cerca de dois meses, caso algo dê errado. O que você apagar pode continuar nelas até que expirem.',
   },
   procNone: {
     en: 'Nobody else. No analytics, advertising or tracking companies, and we never sell or share your data.',
@@ -189,9 +202,9 @@ const COPY = {
     pt: 'Para frear quem tenta adivinhar senhas, o servidor conta os acessos que falharam por endereço de rede e e-mail por até uma hora, só na memória. Nunca é gravado.',
   },
   k4: {
-    en: 'Anything you delete is gone from our database at once. We keep no backup copies of our own.',
-    es: 'Lo que borres desaparece de nuestra base de datos de inmediato. No guardamos copias de seguridad propias.',
-    pt: 'O que você apagar some do nosso banco de dados na hora. Não guardamos cópias de segurança próprias.',
+    en: 'Anything you delete is gone from our database at once. We keep encrypted backup copies for up to about two months, in case something breaks. Something you delete can stay in those until they expire.',
+    es: 'Lo que borres desaparece de nuestra base de datos de inmediato. Guardamos copias de seguridad cifradas hasta por unos dos meses, por si algo falla. Lo que borres puede seguir en ellas hasta que venzan.',
+    pt: 'O que você apagar some do nosso banco de dados na hora. Guardamos cópias de segurança criptografadas por até cerca de dois meses, caso algo dê errado. O que você apagar pode continuar nelas até que expirem.',
   },
   k5: {
     en: 'When something breaks, Irwin gets an email naming the page and the error. Never your details, and never anything you wrote.',
@@ -275,6 +288,7 @@ export default async function Privacy() {
           <ul>
             <li><strong>{c('procRailwayB')}</strong> {c('procRailway')}</li>
             <li><strong>{c('procGoogleB')}</strong> {c('procGoogle')}</li>
+            <li data-privacy-claude><strong>{c('procClaudeB')}</strong> {c('procClaude')}</li>
             <li><strong>{c('procBackupB')}</strong> {c('procBackup')}</li>
           </ul>
           <p>{c('procNone')}</p>

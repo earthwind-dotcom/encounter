@@ -242,6 +242,104 @@ Kept out: personal and family disclosures in the coursework, the abortion paper 
 claim that sin causes most mental illness, gendered-roles material, and the church-history paper
 (date errors).
 
+### The reading courses, college level (Irwin, 2026-12-13). **Build starts Wednesday 2026-12-16.**
+
+Shipped 2026-12-13 (PR #108): Come and See (was The Course), On Its Own Terms (was Reading the Bible
+Well, lessons 1 to 14), and six kinds-of-writing courses that open after it (Rescue Before Rules, The
+Quiet Narrator, Ears to Hear, Lines That Echo, Warning and Vision, Someone Else's Mail). Admin learner
+progress, with each learner's own stage answer, in PR #107. The aim now: **college-level exegetical
+courses**, grounded in the LPU material and our own research, inside academic, scholarly bounds.
+
+In order:
+
+1. **Prophecy and apocalyptic, re-sourced** (started 2026-12-13): lessons 35 and 36 rebuilt on the
+   LPU sources (Theology III's Day of the Lord worksheet and readings: Osborne, Kreitzer, Ryken;
+   BIBL 113's prophetic writings unit and Goldingay and Scalise), then grown into a full course.
+2. **Groups run each course on its own.** A group picks Come and See, On Its Own Terms, or one of the
+   six; its week grid, register and leader notes follow that course (today a study group walks all
+   36 lessons in one sequence).
+3. **A group or cohort to open the exegetical courses.** Joining a group (or an open, rolling cohort)
+   opens a course's content and material. Decide first: which courses need it (the six only, or On
+   Its Own Terms too), how a solo reader finds an open cohort, and what happens to readers already in
+   a course.
+4. **Modules and pages for each course**: a course page with a syllabus, learning objectives,
+   readings (from content/bibliography.json), modules, and assessments fit for college-level work.
+5. **Discussion forums.** Decide first: per group (private to the cohort) or per course; who
+   moderates (Irwin only, or leaders too). Needs reporting, safeguarding for disclosures (the Talk
+   rules apply), notifications, and the privacy page updated in the same PR.
+
+#### Wednesday 2026-12-16 circle-back
+
+**Do first: production backups are not running.** As of 2026-12-13 the launchd job
+`com.irwin.encounter-backup` is not loaded and `~/Backups/encounter/backup.log` does not exist.
+Encounter is live with real learners and no database backup. Install it per `docs/OPS.md` (Irwin
+makes the age key pair), then run the restore drill once.
+
+**Work still to do**
+
+- **The six courses are thin.** Law, story, parable, poetry and letter have 4 lessons each, prophecy
+  2. College level means a plan per course: objectives, a lesson sequence, readings, assessments.
+  Prophecy first (PR #110 is its first step), then one course at a time, each with a source check.
+- **Groups still walk all 36 lessons in one sequence.** Per-course groups (item 2 above) come before
+  the group requirement, since the requirement depends on it.
+- **The private source library** (below): set it up with the four scanned books as the pilot.
+- **Source check follow-ups** from the encounter-scholar-check skill (its block follows below).
+- **About, method: no Portuguese page.** `content/about/method.md` has EN and ES only, including the
+  new "The words for it" section.
+- **Local checks not in CI:** `check:follow` fails on Portuguese pages locally (not yet looked at,
+  probably older than 2026-12-13); `check:measures` and `check:stage` weren't confirmed. Look, fix
+  or drop.
+
+**Decisions for Irwin**
+
+- **PR #110 (prophecy re-sourced): read and approve.** Optionally run the scholar check in diff mode
+  on it first.
+- **Group requirement scope.** Which courses need a group or cohort: the six kinds-of-writing courses
+  only, or On Its Own Terms too? How does a solo reader find an open cohort? What happens to readers
+  already partway through a course when the rule lands?
+- **Forums.** Private to each group or cohort, or one forum per course?
+- **Moderation.** Irwin only, or group leaders and facilitators too?
+- **Prophecy sources (PR #110).** Which edition of Osborne, *The Hermeneutical Spiral* was read at
+  LPU (the vault file says ch. 11, pp. 275-90; the scan shows ch. 10, pp. 221-34)? Who wrote the
+  *Dictionary of Biblical Imagery* article "Day, Day of the Lord"? Lessons 35 and 36 wait on Irwin's
+  scholarly read before merging.
+- **Book companions: in Encounter, or a separate build?** Decide Wednesday 2026-12-16. Irwin's
+  scans exist for The Search for Significance, Boundaries, Connected and Fearless (iCloud Documents,
+  with his facilitator guides). The idea: a group or cohort reads a book each member owns, and the app
+  carries the weekly plan by chapter and page, our own summaries and discussion questions (from
+  Irwin's guides), leader notes, and short quotes with page cites only. Weigh: these are pastoral
+  books, not scholarship (they never back a consensus claim), and Boundaries and Search for
+  Significance touch pain and recovery, so the Talk safeguarding rules apply. Also the pilot set for
+  the private source library below.
+
+#### Future: a private source library (proposed 2026-12-13)
+
+Irwin's own books, scanned to a private folder on his Mac (never in this repo, never served), OCR'd
+with page markers, each mapped to its `content/bibliography.json` key. Used to check claims and page
+numbers, and to draft from; pages still only quote briefly, with author, title and page. See the
+plan in the 2026-12-13 conversation and the source check skill.
+
+#### Source check (the scholar-check skill), alongside the Wednesday build
+
+Built 2026-12-12: `~/.claude/skills/encounter-scholar-check` checks labelled claims, Bible references and
+the bibliography against tier A/B scholarship across the critical-to-evangelical spectrum, with a skeptic
+re-opening every piece of evidence. It is not a scholar review: it never touches a page's `reviews:`
+ledger or `status:`. Fix PRs from it are held for Irwin's read. First results: bibliography 170 match,
+13 differ, 49 short-form entries, 5 not found; a four-claim spot test found one wording fix.
+
+1. **P4 run:** a targeted check of the six history Hard Questions and Sessions 1, 3 and 9 (about 10 to 20
+   agents), producing the scholar packet for the paid second reader. Run first; it shapes P4's ten hours.
+2. **Josephus wording:** `questions/did-jesus-exist.md` line 55 says the passage was "touched up", which
+   assumes an authentic core: that is the majority view, not consensus (minority views both ways, incl.
+   T. C. Schmidt, OUP 2025). Fix in EN, ES and PT; held for Irwin.
+3. **Bibliography cleanup:** complete the 49 short-form entries (mostly Library apparatus: the check gives
+   the catalog record where it found one), confirm the 5 not found against publisher records, and decide
+   the 13 that differ (mostly reprint or translation dates).
+4. **Every content PR gets a check:** run the skill in diff mode on each content PR before Irwin's read,
+   starting with #110 (prophecy, LPU sources). The college-level courses are built on it from day one.
+5. **Whole site, after the P4 run:** priority-1 claims (about 340: consensus, strong majority, rejected),
+   about 43 agents. Irwin's go first.
+
 ### Phase 4: Guided conversation (AI, carefully)
 
 A "pastor AI" was raised in the vault. The honest version:
@@ -291,6 +389,8 @@ counted, and `tests/measures.test.ts` fails if they ever are. Admins read it at 
   reviewed at `/facilitate/suggestions`) and the admin content desk at `/facilitate/content`
   (translations present, behind or missing; review ledger; open suggestions). The text itself still
   changes only in a pull request.
+  *2026-12-19:* admins can also connect Claude (`docs/CLAUDE-CONNECTOR.md`): it reads what the admin
+  pages show, runs groups and leaves suggested edits, every change undoable; it can't edit a page either.
 - **No auth vendor.** scrypt passwords, hashed session tokens, rate-limited sign-in.
   *Added 2026-11-29 (Irwin):* Sign in with Google, as plain OpenID Connect (code flow + PKCE) in
   `src/lib/google.ts`, no library or hosted service. Google only for now; Apple and Facebook were

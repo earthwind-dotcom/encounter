@@ -41,8 +41,8 @@ describe('accounts', () => {
   it('authenticates case-insensitively and never returns the hash', async () => {
     await createUser(db, { email: 'x@example.org', name: 'X', password: 'long enough pw' });
     const u = await authenticate(db, ' X@Example.org ', 'long enough pw');
-    expect(u?.email).toBe('x@example.org');
-    expect(u && 'password_hash' in u).toBe(false);
+    expect(u?.user.email).toBe('x@example.org');
+    expect(u && 'password_hash' in u.user).toBe(false);
     expect(await authenticate(db, 'x@example.org', 'nope')).toBeNull();
     expect(await authenticate(db, 'nobody@example.org', 'long enough pw')).toBeNull();
   });

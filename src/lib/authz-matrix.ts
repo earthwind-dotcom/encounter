@@ -44,9 +44,12 @@ export const FACILITATOR = row('deny', 'deny', 'allow', 'allow', 'allow');
 export const GROUP_LEADER = row('deny', 'deny', 'deny', 'allow', 'allow');
 /** Admins only. */
 export const ADMIN = row('deny', 'deny', 'deny', 'deny', 'allow');
+/** Nobody's browser session: only a connection's own token, which only an admin can get (tests/connector.test.ts). */
+export const BEARER = row('deny', 'deny', 'deny', 'deny', 'deny');
 
 /**
- * Every export of every 'use server' module (src/app/actions.ts, src/app/measure-actions.ts, src/app/suggest-actions.ts). The
+ * Every export of every 'use server' module (src/app/actions.ts, src/app/measure-actions.ts, src/app/suggest-actions.ts,
+ * src/app/claude-actions.ts). The
  * type makes a missing row a compile error too; the test also finds new 'use server' files.
  */
 export const ACTION_MATRIX = {
@@ -55,6 +58,9 @@ export const ACTION_MATRIX = {
   // suggest an edit (src/app/suggest-actions.ts): members send, admins review
   suggestEditAction: MEMBER,
   reviewSuggestionAction: ADMIN,
+  // Claude (src/app/claude-actions.ts): an admin's own connections and changes
+  disconnectClaudeAction: ADMIN,
+  undoClaudeChangeAction: ADMIN,
   // language and accounts
   setLanguage: PUBLIC,
   signUp: PUBLIC,
@@ -99,7 +105,7 @@ export const ACTION_MATRIX = {
   requestPasswordReset: PUBLIC,
   issueResetLink: ADMIN,
   resetPassword: PUBLIC,
-} as const satisfies Record<keyof typeof import('@/app/actions') | keyof typeof import('@/app/measure-actions') | keyof typeof import('@/app/suggest-actions'), AuthzRow>;
+} as const satisfies Record<keyof typeof import('@/app/actions') | keyof typeof import('@/app/measure-actions') | keyof typeof import('@/app/suggest-actions') | keyof typeof import('@/app/claude-actions'), AuthzRow>;
 
 /**
  * Every page.tsx and route.ts under src/app, by its route path. Public pages are listed too, so
@@ -142,6 +148,17 @@ export const ROUTE_MATRIX = {
   'GET /auth/google': PUBLIC,
   'GET /auth/google/callback': PUBLIC,
   'GET /og/[lang]/[...card]': PUBLIC,
+  // Claude's sign-in (src/lib/connector): how it finds and proves itself; no one's data without an admin's yes
+  'GET /.well-known/oauth-authorization-server': PUBLIC,
+  'GET /.well-known/oauth-protected-resource': PUBLIC,
+  'GET /.well-known/oauth-protected-resource/api/mcp': PUBLIC,
+  'GET /oauth/start': PUBLIC,
+  'POST /api/oauth/register': PUBLIC,
+  'POST /api/oauth/token': PUBLIC,
+  'POST /api/oauth/revoke': PUBLIC,
+  'GET /api/mcp': BEARER,
+  'POST /api/mcp': BEARER,
+  'DELETE /api/mcp': BEARER,
   // a preview for visitors, in full for members (src/lib/access.ts)
   '/course/[n]': PREVIEW,
   '/study/[n]': PREVIEW,
@@ -149,6 +166,8 @@ export const ROUTE_MATRIX = {
   // members
   '/account': MEMBER,
   '/you': MEMBER,
+  // anyone but an admin is told it isn't for them; no code is made (src/app/[lang]/oauth/authorize)
+  '/oauth/authorize': MEMBER,
   '/course/complete': MEMBER,
   '/study/complete': MEMBER,
   '/study/notebook': MEMBER,
@@ -173,5 +192,10 @@ export const ROUTE_MATRIX = {
   '/facilitate/measures': ADMIN,
   '/facilitate/suggestions': ADMIN,
   '/facilitate/content': ADMIN,
+  '/facilitate/claude': ADMIN,
+  'POST /api/oauth/decision': ADMIN,
+  // learner progress: completion only, never notes (src/lib/learner-progress.ts)
+  '/facilitate/learners': ADMIN,
+  '/facilitate/learners/[id]': ADMIN,
   'GET /api/debug/ip': ADMIN,
 } as const satisfies Record<string, AuthzRow>;

@@ -194,6 +194,8 @@ try {
   check(anaAccount.includes(groupName), 'a member sees that they are in the group');
   check(!/\b(present|absent)\b|1\/2 came|Attendance saved/i.test(anaAccount), 'a member sees nothing of the register');
   const coDesk = await co.page.goto(`${BASE}/facilitate/groups`);
+  // This page streams under the groups loading boundary too: wait for it before counting.
+  await co.page.getByRole('heading', { name: groupName }).first().waitFor({ timeout: 15_000 }).catch(() => {});
   check(coDesk?.ok() && (await co.page.getByRole('heading', { name: groupName }).count()) === 1, 'co-leader: sees the group in their groups list');
   check((await co.page.getByRole('button', { name: 'Start a group' }).count()) === 0, 'co-leader: cannot start groups of their own');
 

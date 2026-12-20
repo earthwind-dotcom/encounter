@@ -97,7 +97,7 @@ export function isStaticPublic(href: string): boolean {
 
 /** Paths the proxy leaves alone: route handlers, Next's own files and anything with an extension. */
 export function isPagePath(pathname: string): boolean {
-  if (/^\/(api|og|auth|_next)(\/|$)/.test(pathname)) return false;
+  if (/^\/(api|og|auth|_next|\.well-known|oauth\/start)(\/|$)/.test(pathname)) return false;
   const last = pathname.slice(pathname.lastIndexOf('/') + 1);
   return !last.includes('.');
 }

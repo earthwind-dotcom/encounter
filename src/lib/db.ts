@@ -98,16 +98,25 @@ async function connect(): Promise<Db> {
   return pgliteDb(new PGlite(dir));
 }
 
+/**
+ * Brings the schema up to date, all or nothing. Two copies of the app can start together during a deploy, so the
+ * second waits for the first. A table that stays busy fails the attempt after 10 seconds (the next request tries
+ * again) instead of holding up everyone queued behind it.
+ */
 export async function migrate(db: Db): Promise<void> {
-  await db.exec(`CREATE TABLE IF NOT EXISTS schema_migrations (
-    id integer PRIMARY KEY, name text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())`);
-  const done = new Set((await db.query<{ id: number }>('SELECT id FROM schema_migrations')).map((r) => r.id));
-  for (const m of MIGRATIONS) {
-    if (done.has(m.id)) continue;
-    // Each migration is written to be safe to re-run, so a crash between the two statements is harmless.
-    await db.exec(m.sql);
-    await db.query('INSERT INTO schema_migrations (id, name) VALUES ($1, $2) ON CONFLICT DO NOTHING', [m.id, m.name]);
-  }
+  await db.tx(async (t) => {
+    await t.query('SELECT pg_advisory_xact_lock(720517)');
+    await t.exec(`SET LOCAL lock_timeout = '10s'`);
+    await t.exec(`CREATE TABLE IF NOT EXISTS schema_migrations (
+      id integer PRIMARY KEY, name text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())`);
+    const done = new Set((await t.query<{ id: number }>('SELECT id FROM schema_migrations')).map((r) => r.id));
+    for (const m of MIGRATIONS) {
+      if (done.has(m.id)) continue;
+      // Each migration is still written to be safe to re-run.
+      await t.exec(m.sql);
+      await t.query('INSERT INTO schema_migrations (id, name) VALUES ($1, $2) ON CONFLICT DO NOTHING', [m.id, m.name]);
+    }
+  });
 }
 
 /**
@@ -143,9 +152,11 @@ export function getDb(): Promise<Db> {
  * Tests only: a fresh, migrated database. In-memory PGlite by default. With TEST_DATABASE_URL set
  * (CI's Postgres job), a fresh schema on that real Postgres server instead, through the same
  * postgres.js driver and options production uses, so dialect and driver differences fail in CI.
+ * `connections` above 1 lets calls really overlap there, for tests about things happening at once
+ * (PGlite always takes turns).
  */
-export async function createTestDb(): Promise<Db> {
-  const db = process.env.TEST_DATABASE_URL ? await createPostgresTestDb(process.env.TEST_DATABASE_URL) : await createPgliteTestDb();
+export async function createTestDb(connections = 1): Promise<Db> {
+  const db = process.env.TEST_DATABASE_URL ? await createPostgresTestDb(process.env.TEST_DATABASE_URL, connections) : await createPgliteTestDb();
   await migrate(db);
   return db;
 }
@@ -155,16 +166,16 @@ async function createPgliteTestDb(): Promise<Db> {
   return pgliteDb(new PGlite());
 }
 
-async function createPostgresTestDb(url: string): Promise<Db> {
+async function createPostgresTestDb(url: string, connections: number): Promise<Db> {
   const { default: postgres } = await import('postgres');
   const { randomUUID } = await import('node:crypto');
   const schema = `test_${randomUUID().replace(/-/g, '')}`;
   const admin = postgres(url, { max: 1, onnotice: () => {} });
   await admin.unsafe(`CREATE SCHEMA ${schema}`);
   await admin.end();
-  // One connection per test database: a statement that wrongly skips the transaction's own handle
+  // One connection per test database unless asked: a statement that wrongly skips the transaction's own handle
   // hangs here, as it would in PGlite, instead of passing by luck on a second connection.
   return postgresDb(
-    postgres(url, { max: 1, idle_timeout: 2, prepare: false, onnotice: () => {}, connection: { search_path: schema } }),
+    postgres(url, { max: connections, idle_timeout: 2, prepare: false, onnotice: () => {}, connection: { search_path: schema } }),
   );
 }

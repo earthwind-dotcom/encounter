@@ -41,10 +41,20 @@ export const GOOGLE_MESSAGES: Record<GoogleError | 'connected', Record<Lang, str
     es: 'Esa cuenta de Google ya está conectada a otra cuenta de Encounter.',
     pt: 'Essa conta do Google já está conectada a outra conta do Encounter.',
   },
+  already_linked: {
+    en: 'A different Google account is already connected here. Disconnect it on your page first, then connect this one. If you can’t sign in, reset your password by email.',
+    es: 'Aquí ya hay otra cuenta de Google conectada. Primero desconéctala en tu página y luego conecta esta. Si no puedes entrar, restablece tu contraseña por correo.',
+    pt: 'Já existe outra conta do Google conectada aqui. Primeiro desconecte-a na sua página e depois conecte esta. Se não conseguir entrar, redefina sua senha por e-mail.',
+  },
   unverified: {
-    en: 'Google hasn’t verified that email address yet, so we can’t use it. Create an account with your email instead.',
-    es: 'Google todavía no ha verificado ese correo, así que no podemos usarlo. Crea una cuenta con tu correo.',
-    pt: 'O Google ainda não verificou esse e-mail, então não podemos usá-lo. Crie uma conta com seu e-mail.',
+    en: 'Google hasn’t verified that email address yet, so we can’t use it. Use your email and a password instead.',
+    es: 'Google todavía no ha verificado ese correo, así que no podemos usarlo. Usa tu correo y una contraseña.',
+    pt: 'O Google ainda não verificou esse e-mail, então não podemos usá-lo. Use seu e-mail e uma senha.',
+  },
+  signed_out: {
+    en: 'You were signed out before Google finished, so nothing was connected. Sign in and try again.',
+    es: 'Tu sesión se cerró antes de que Google terminara, así que no se conectó nada. Entra e inténtalo de nuevo.',
+    pt: 'Sua sessão foi encerrada antes de o Google terminar, então nada foi conectado. Entre e tente de novo.',
   },
 };
 

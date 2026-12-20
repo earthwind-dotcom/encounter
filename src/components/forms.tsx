@@ -7,6 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { requestConversation, requestPasswordReset, signIn, signUp, type FormState } from '@/app/actions';
 import type { Lang } from '@/lib/i18n';
 import { lhref } from '@/lib/lang-url';
+import type { TalkTopic } from '@/lib/talk-topics';
 
 const COPY = {
   email: { en: 'Email', es: 'Correo', pt: 'E-mail' },
@@ -52,7 +53,7 @@ const COPY = {
   leaveEmpty: { en: 'Leave this empty', es: 'Deja esto vacío', pt: 'Deixe isto vazio' },
 } satisfies Record<string, Record<Lang, string>>;
 
-const TOPICS: [string, Record<Lang, string>][] = [
+const TOPICS: [TalkTopic, Record<Lang, string>][] = [
   ['', { en: 'Just want to talk', es: 'Solo quiero platicar', pt: 'Só quero conversar' }],
   ['question', { en: 'A question I can’t get past', es: 'Una pregunta que no logro superar', pt: 'Uma pergunta que não consigo superar' }],
   ['follow', { en: 'I think I want to follow Jesus', es: 'Creo que quiero seguir a Jesús', pt: 'Acho que quero seguir Jesus' }],
