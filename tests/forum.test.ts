@@ -95,6 +95,19 @@ describe('who can open a forum', () => {
     for (const id of [0, -1, 1.5, NaN, 99_999_999, 2 ** 40]) expect(await role(w.root, id)).toBeNull();
   });
 
+  it('a member, a co-leader, the leader and an admin can each read, post, report, and change or delete their own', async () => {
+    const w = await world();
+    const { thread, post } = await w.start(w.ben);
+    for (const u of [w.ana, w.cole, w.lea, w.root]) {
+      expect((await F.getThread(db, await w.see(u), u.id, thread))!.posts[0].body, u.name).toBe('First words');
+      await w.start(u);
+      const mine = await w.reply(u, thread, `from ${u.name}`);
+      expect(await F.editPost(db, u, w.a.id, mine, { body: 'changed' }), u.name).toEqual({ ok: true });
+      expect(await F.reportPost(db, u, w.a.id, post, { reason: 'other' }), u.name).toEqual({ ok: true });
+      expect(await F.deletePost(db, u, mine), u.name).toMatchObject({ ok: true });
+    }
+  });
+
   it('an outsider gets the same page answer for a real group and one that never was', async () => {
     const w = await world();
     const { thread } = await w.start(w.ana);
