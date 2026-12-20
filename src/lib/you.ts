@@ -100,6 +100,9 @@ const EXPORT: Record<string, Record<Lang, string>> = {
     pt: 'Tudo o que você escreveu no Encounter, o mais recente primeiro. Este arquivo é seu: ninguém mais recebeu uma cópia.',
   },
   pageNotes: { en: 'Notes on pages', es: 'Notas en páginas', pt: 'Notas em páginas' },
+  forum: { en: 'Group forum posts', es: 'Publicaciones en foros de grupo', pt: 'Publicações em fóruns de grupo' },
+  posted: { en: 'Posted', es: 'Publicado el', pt: 'Publicado em' },
+  leftGroup: { en: 'A group you’ve left', es: 'Un grupo del que saliste', pt: 'Um grupo de que você saiu' },
   studies: { en: 'Study notebook', es: 'Cuaderno de estudio', pt: 'Caderno de estudo' },
   edited: { en: 'Last edited', es: 'Última edición', pt: 'Última edição' },
   none: { en: 'Nothing written yet.', es: 'Todavía no has escrito nada.', pt: 'Você ainda não escreveu nada.' },
@@ -128,13 +131,14 @@ const day = (iso: string, lang: Lang) => {
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim().replace(/^#/, '\\#');
 
 /** The whole export: a title, then page notes, then study answers grouped by passage. */
-export function writingsToMarkdown(items: Writing[], opts: { lang: Lang; name: string; origin: string; now: Date }): string {
+export function writingsToMarkdown(items: Writing[], opts: { lang: Lang; name: string; origin: string; now: Date; forum?: { title: string | null; body: string; group: string | null; at: string }[] }): string {
   const { lang, origin } = opts;
   const p = (k: keyof typeof EXPORT) => EXPORT[k][lang];
   const out: string[] = [`# ${p('title')}`, '', `${oneLine(opts.name)} · ${p('exported')} ${day(opts.now.toISOString(), lang)}`, '', `_${p('private')}_`, ''];
   const pages = items.filter((w) => w.kind === 'page');
   const study = items.filter((w) => w.kind === 'study');
-  if (!items.length) out.push(p('none'), '');
+  const forum = opts.forum ?? [];
+  if (!items.length && !forum.length) out.push(p('none'), '');
   const entry = (w: Writing, heading: string) => {
     out.push(`### ${oneLine(heading)}`, '', `${p('edited')}: ${day(w.at, lang)} · ${origin}${w.href}`, '', w.body.trim(), '');
   };
@@ -145,6 +149,11 @@ export function writingsToMarkdown(items: Writing[], opts: { lang: Lang; name: s
   if (study.length) {
     out.push(`## ${p('studies')}`, '');
     for (const w of study) entry(w, w.context);
+  }
+  // Their own posts only: never what anyone else wrote in the group.
+  if (forum.length) {
+    out.push(`## ${p('forum')}`, '');
+    for (const f of forum) out.push(`### ${oneLine(f.title ?? f.group ?? p('leftGroup'))}`, '', `${p('posted')}: ${day(f.at, lang)} · ${oneLine(f.group ?? p('leftGroup'))}`, '', f.body.trim(), '');
   }
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }

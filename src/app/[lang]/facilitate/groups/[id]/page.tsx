@@ -20,12 +20,14 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react';
-import { requireGroupLeader } from '@/lib/session';
+import { getCurrentUser, requireGroupLeader } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { cohortAttendance, cohortLeaders, cohortProgress, cohortSkips, getCohort, groupRole } from '@/lib/cohorts';
 import { buildSchedule, formatClock, formatMeetingDate, missedTwoInARow, nextMeeting, pastMeetings, todayIn, weekdayNames, weekdayOf } from '@/lib/schedule';
 import { tableQuestions } from '@/lib/group-night';
 import { getSessions } from '@/lib/content';
+import { unreadIn } from '@/lib/forum';
+import { ForumCard } from '@/components/forum/parts';
 import { GROUP_COURSES, isStudyCourse, kindOf } from '@/lib/group-course';
 import { GROUP_COURSE_COPY } from '@/lib/group-course-copy';
 import { groupUnits } from '@/lib/group-units';
@@ -119,9 +121,9 @@ const C = {
   listed: { en: 'Open to join', es: 'Abierto para unirse', pt: 'Aberto para entrar' },
   notListed: { en: 'Not listed', es: 'No aparece en la lista', pt: 'Fora da lista' },
   listHint: {
-    en: 'An open group is listed on the {course} page with its name, your first name, and its day, time and start date. Never the place. Anyone who has finished On Its Own Terms can join it without the code.',
-    es: 'Un grupo abierto aparece en la página de {course} con su nombre, tu nombre de pila, y su día, hora y fecha de inicio. Nunca el lugar. Cualquiera que haya terminado En sus propios términos puede unirse sin el código.',
-    pt: 'Um grupo aberto aparece na página de {course} com o nome dele, seu primeiro nome, e o dia, horário e data de início. Nunca o local. Quem terminou Nos termos dela pode entrar sem o código.',
+    en: 'An open group is listed on the {course} page with its name, your first name, and its day, time and start date. Never the place. Anyone who has finished On Its Own Terms can join it without the code, and read everything already in its forum.',
+    es: 'Un grupo abierto aparece en la página de {course} con su nombre, tu nombre de pila, y su día, hora y fecha de inicio. Nunca el lugar. Cualquiera que haya terminado En sus propios términos puede unirse sin el código, y leer todo lo que ya está en su foro.',
+    pt: 'Um grupo aberto aparece na página de {course} com o nome dele, seu primeiro nome, e o dia, horário e data de início. Nunca o local. Quem terminou Nos termos dela pode entrar sem o código, e ler tudo o que já está no fórum.',
   },
   list: { en: 'Open it to join', es: 'Abrirlo para que se unan', pt: 'Abrir para que entrem' },
   unlist: { en: 'Take it off the list', es: 'Quitarlo de la lista', pt: 'Tirar da lista' },
@@ -142,13 +144,19 @@ const C = {
   yesRemove: { en: 'Yes, remove', es: 'Sí, quitar', pt: 'Sim, remover' },
   // Members
   members: { en: 'Members', es: 'Miembros', pt: 'Membros' },
-  membersHint: { en: 'Removing someone takes them out of the group and deletes their attendance. They can come back only with the code.', es: 'Quitar a alguien lo saca del grupo y borra su asistencia. Solo puede volver con el código.', pt: 'Remover alguém tira a pessoa do grupo e apaga a presença dela. Só pode voltar com o código.' },
+  membersHint: { en: 'Removing someone takes them out of the group and deletes their attendance. What they posted in the forum stays until they delete it.', es: 'Quitar a alguien lo saca del grupo y borra su asistencia. Lo que publicó en el foro se queda hasta que lo borre.', pt: 'Remover alguém tira a pessoa do grupo e apaga a presença dela. O que ela publicou no fórum fica até ela apagar.' },
+  backCode: { en: 'They can come back only with the code.', es: 'Solo puede volver con el código.', pt: 'Só pode voltar com o código.' },
+  backOpen: {
+    en: 'This group is open, so they could join it again. To keep someone out, take it off the list and make a new code.',
+    es: 'Este grupo está abierto, así que podría unirse otra vez. Para que alguien no vuelva, quítalo de la lista y haz un código nuevo.',
+    pt: 'Este grupo está aberto, então a pessoa poderia entrar de novo. Para que alguém não volte, tire-o da lista e faça um código novo.',
+  },
   markedDone: { en: 'marked done', es: 'marcadas como hechas', pt: 'marcadas como feitas' },
   removeQ: { en: 'Remove {name}?', es: '¿Quitar a {name}?', pt: 'Remover {name}?' },
   privacy: {
-    en: 'Members see only that they’re in this group and who leads it. They never see the attendance list, and you never see their notes or where they are with following Jesus.',
-    es: 'Los miembros solo ven que están en este grupo y quién lo dirige. Nunca ven la lista de asistencia, y tú nunca ves sus notas ni dónde están en cuanto a seguir a Jesús.',
-    pt: 'Os membros só veem que estão neste grupo e quem o conduz. Nunca veem a lista de presença, e você nunca vê as notas deles nem onde estão em relação a seguir Jesus.',
+    en: 'Members see that they’re in this group, who leads it, and the names of people who post in the forum. They never see the attendance list, and you never see their notes or where they are with following Jesus.',
+    es: 'Los miembros ven que están en este grupo, quién lo dirige y los nombres de quienes publican en el foro. Nunca ven la lista de asistencia, y tú nunca ves sus notas ni dónde están en cuanto a seguir a Jesús.',
+    pt: 'Os membros veem que estão neste grupo, quem o conduz e os nomes de quem publica no fórum. Nunca veem a lista de presença, e você nunca vê as notas deles nem onde estão em relação a seguir Jesus.',
   },
 } satisfies Record<string, Record<Lang, string>>;
 
@@ -156,8 +164,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const lang = await getLang();
   const id = Number((await params).id);
   const db = await getDb();
-  const c = Number.isInteger(id) ? await getCohort(db, id) : null;
-  // The name only reaches the tab title of a leader's own browser; the page itself checks the role.
+  // Worked out apart from the page, so it checks the role itself: the title must not tell an outsider the group is real.
+  const c = Number.isInteger(id) && (await groupRole(db, await getCurrentUser(), id)) ? await getCohort(db, id) : null;
   return { title: c ? `${c.name} · ${pick(C.group, lang)}` : pick(C.groups, lang), robots: { index: false } };
 }
 
@@ -400,7 +408,7 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
 
           <section className="paper p-5 sm:p-7" aria-labelledby="mem-h">
             <h2 id="mem-h" className="m-0 flex items-center gap-2 text-title font-medium"><Users size={19} className="text-[var(--accent)]" aria-hidden="true" /> {tx('members')} <span className="sans text-small font-normal text-[var(--faint)]">{members.length}</span></h2>
-            <p className="sans m-0 mt-2 text-small text-[var(--ink-soft)]">{tx('membersHint')}</p>
+            <p className="sans m-0 mt-2 text-small text-[var(--ink-soft)]">{tx('membersHint')} {tx(cohort.open_to_join ? 'backOpen' : 'backCode')}</p>
             {members.length > 0 && (
               <ul className="ruled m-0 mt-4 list-none p-0" data-testid="members">
                 {members.map((m) => (
@@ -430,6 +438,7 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
 
         {/* ---------- right: schedule, code, leaders ---------- */}
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
+          <ForumCard groupId={id} unread={await unreadIn(db, me, id)} lang={lang} />
           <section id="schedule" className="paper scroll-mt-24 p-5 sm:p-7" aria-labelledby="sched-h">
             <h2 id="sched-h" className="m-0 flex items-center gap-2 text-title font-medium"><CalendarDays size={19} className="text-[var(--accent)]" aria-hidden="true" /> {tx('schedule')}</h2>
             <p className="sans m-0 mt-2 text-small text-[var(--ink-soft)]">{tx('scheduleHint')}</p>

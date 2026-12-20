@@ -65,6 +65,9 @@ describe('isGatedView', () => {
 describe('routes, for crawlers', () => {
   it('has no top-level loading boundary, so <main> carries the page and notFound() can send a 404', () => {
     expect(existsSync(path.join(APP, 'loading.tsx'))).toBe(false);
+    // A skeleton would answer 200 before the forum's 404, telling an outsider the group is real.
+    expect(pages().filter((p) => rel(p).startsWith('groups/')).length).toBeGreaterThan(3);
+    for (const d of ['groups', 'groups/[id]', 'groups/[id]/[thread]']) expect(existsSync(path.join(APP, d, 'loading.tsx')), d).toBe(false);
     // Only member segments stream a skeleton.
     for (const d of ['account', 'facilitate/groups', 'study/notebook', 'study/words']) expect(existsSync(path.join(APP, d, 'loading.tsx')), d).toBe(true);
     for (const d of ['questions', 'practices', 'course', 'study', 'library', 'about', 'facilitate']) expect(existsSync(path.join(APP, d, 'loading.tsx')), d).toBe(false);
@@ -73,10 +76,10 @@ describe('routes, for crawlers', () => {
   it('returns a real 404 for unknown slugs on every content route', () => {
     // Routes keyed by database rows (a group's join code or id) can't list their params at build
     // time; they must call notFound() for a row that isn't there.
-    const byRow = (r: string) => r.startsWith('join/') || r.startsWith('facilitate/groups/') || r.startsWith('facilitate/learners/');
+    const byRow = (r: string) => r.startsWith('join/') || r.startsWith('facilitate/groups/') || r.startsWith('facilitate/learners/') || r.startsWith('groups/');
     const dynamic = pages().filter((p) => /\[[^\]]+\]/.test(rel(p)) && !rel(p).startsWith('reset/') && !byRow(rel(p)));
     expect(dynamic.length).toBeGreaterThanOrEqual(10);
-    for (const p of pages().filter((p) => byRow(rel(p)) && /\[/.test(rel(p)))) expect(readFileSync(p, 'utf8'), rel(p)).toMatch(/notFound\(\)/);
+    for (const p of pages().filter((p) => byRow(rel(p)) && /\[/.test(rel(p)))) expect(readFileSync(p, 'utf8'), rel(p)).toMatch(/notFound\(\)|await requireForum\(/); // requireForum (src/lib/forum-page.ts) calls it
     for (const p of dynamic) {
       const src = readFileSync(p, 'utf8');
       expect(src, rel(p)).toMatch(/export function generateStaticParams/);

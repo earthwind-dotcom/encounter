@@ -49,12 +49,13 @@ const actions = {
   ...(await import('@/app/measure-actions')),
   ...(await import('@/app/suggest-actions')),
   ...(await import('@/app/claude-actions')),
+  ...(await import('@/app/forum-actions')),
 };
 type Actions = typeof actions;
 const { beaconThrottle } = await import('@/lib/measures-server');
 
 /** The files that declare server actions: every one must be imported above. */
-const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts', 'src/app/suggest-actions.ts', 'src/app/claude-actions.ts'];
+const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts', 'src/app/suggest-actions.ts', 'src/app/claude-actions.ts', 'src/app/forum-actions.ts'];
 
 /** Runs a call and swallows Next's redirect / not-found throws: they are outcomes, not errors. */
 async function settle<T>(p: Promise<T> | T): Promise<{ value?: T; redirect?: string; notFound?: boolean }> {
@@ -157,7 +158,63 @@ const inWorld = (w: World) => `(${w.all.join(',')})`;
 
 type Scenario = (w: World, role: AuthzRole) => Promise<boolean>;
 
+/** A conversation in the world's group, by `by` (the group's member unless said), and its opening post. */
+async function makeThread(w: World, by = w.ids.other): Promise<{ thread: number; post: number }> {
+  const [{ id: thread }] = await db.query<{ id: number }>('INSERT INTO forum_threads (cohort_id) VALUES ($1) RETURNING id', [w.cohort.id]);
+  const [{ id: post }] = await db.query<{ id: number }>(`INSERT INTO forum_posts (thread_id, user_id, opening, title, body) VALUES ($1, $2, true, 'Hello', 'First words') RETURNING id`, [thread, by]);
+  return { thread, post };
+}
+
 const SCENARIOS: Record<keyof Actions, Scenario> = {
+  startThreadAction: async (w) => {
+    await settle(actions.startThreadAction(undefined, form({ group: String(w.cohort.id), title: 'Hi', body: 'All' })));
+    return (await count('SELECT count(*)::int AS n FROM forum_threads WHERE cohort_id = $1', [w.cohort.id])) === 1;
+  },
+  replyAction: async (w) => {
+    const { thread } = await makeThread(w);
+    await settle(actions.replyAction(undefined, form({ group: String(w.cohort.id), thread: String(thread), body: 'Me too' })));
+    return (await count('SELECT count(*)::int AS n FROM forum_posts WHERE thread_id = $1', [thread])) === 2;
+  },
+  editPostAction: async (w, role) => {
+    // Their own post, so what's tested is whether they're (still) in the group.
+    const { post } = await makeThread(w, actor(w, role) ?? w.ids.other);
+    await settle(actions.editPostAction(undefined, form({ group: String(w.cohort.id), post: String(post), title: 'Hello', body: 'Changed' })));
+    return (await count(`SELECT count(*)::int AS n FROM forum_posts WHERE id = $1 AND body = 'Changed'`, [post])) === 1;
+  },
+  deletePostAction: async (w, role) => {
+    const { post } = await makeThread(w, actor(w, role) ?? w.ids.other);
+    await settle(actions.deletePostAction(undefined, form({ group: String(w.cohort.id), post: String(post) })));
+    return (await count('SELECT count(*)::int AS n FROM forum_posts WHERE id = $1', [post])) === 0;
+  },
+  deleteLeftPostsAction: async (w, role) => {
+    // In a group none of them can open any more (an admin can open every group, so nothing is "left" for one).
+    const { post } = await makeThread(w, actor(w, role) ?? w.ids.other);
+    if (role === 'groupLeader') await db.query('UPDATE cohorts SET facilitator_id = NULL WHERE id = $1', [w.cohort.id]);
+    const { value } = await settle(actions.deleteLeftPostsAction());
+    if (role === 'admin') return !!(value as { ok?: boolean }).ok;
+    return (await count('SELECT count(*)::int AS n FROM forum_posts WHERE id = $1', [post])) === 0;
+  },
+  markForumReadAction: async (w) => {
+    const { thread, post } = await makeThread(w);
+    await settle(actions.markForumReadAction(w.cohort.id, thread, post));
+    return (await count('SELECT count(*)::int AS n FROM forum_reads WHERE thread_id = $1', [thread])) === 1;
+  },
+  reportPostAction: async (w) => {
+    const { post } = await makeThread(w);
+    await settle(actions.reportPostAction(undefined, form({ group: String(w.cohort.id), post: String(post), reason: 'harm', note: '' })));
+    return (await count('SELECT count(*)::int AS n FROM forum_reports WHERE post_id = $1', [post])) === 1;
+  },
+  moderatePostAction: async (w) => {
+    const { post } = await makeThread(w);
+    await settle(actions.moderatePostAction(undefined, form({ post: String(post), do: 'hide', reason: 'unkind' })));
+    return (await count('SELECT count(*)::int AS n FROM forum_posts WHERE id = $1 AND hidden_at IS NOT NULL', [post])) === 1;
+  },
+  handleReportAction: async (w) => {
+    const { post } = await makeThread(w);
+    const [{ id }] = await db.query<{ id: number }>(`INSERT INTO forum_reports (cohort_id, post_id, user_id, reason) VALUES ($1, $2, $3, 'spam') RETURNING id`, [w.cohort.id, post, w.ids.groupLeader]);
+    await settle(actions.handleReportAction(undefined, form({ report: String(id) })));
+    return (await count('SELECT count(*)::int AS n FROM forum_reports WHERE id = $1 AND handled_at IS NOT NULL', [id])) === 1;
+  },
   suggestEditAction: async (w, role) => {
     const wrong = `Typo ${w.n} ${role}`;
     await settle(actions.suggestEditAction(undefined, form({ page: '/course/3', wrong, suggested: 'Fixed' })));
@@ -498,7 +555,9 @@ async function visit(key: string, file: string, w: World): Promise<'allow' | 'de
     const { NextRequest } = await import('next/server');
     result = await settle(handler(new NextRequest(`http://localhost${url}`, init)));
   } else {
-    const params = key.startsWith('/facilitate/groups/[id]')
+    const params = key.startsWith('/groups/[id]')
+      ? { id: String(w.cohort.id), thread: String((await makeThread(w)).thread) }
+      : key.startsWith('/facilitate/groups/[id]')
       ? { id: String(w.cohort.id) }
       : key === '/facilitate/learners/[id]'
         ? { id: String(w.ids.other) }

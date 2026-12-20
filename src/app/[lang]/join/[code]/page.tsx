@@ -54,7 +54,7 @@ const C = {
     pt: 'Quem conduz verá você na página do grupo. Comece pela Lição 1 antes da primeira noite, ou venha como está.',
   },
   startStudy: { en: 'Start Lesson 1', es: 'Empezar la Lección 1', pt: 'Começar a Lição 1' },
-  privacyTitle: { en: 'What your leader sees', es: 'Lo que ve quien dirige', pt: 'O que quem conduz vê' },
+  privacyTitle: { en: 'Who sees what', es: 'Quién ve qué', pt: 'Quem vê o quê' },
   privacyLink: { en: 'The full privacy notice', es: 'El aviso de privacidad completo', pt: 'O aviso de privacidade completo' },
   join: { en: 'Join this group', es: 'Unirme a este grupo', pt: 'Entrar neste grupo' },
   signedInAs: { en: 'Signed in as', es: 'Entraste como', pt: 'Conectado como' },

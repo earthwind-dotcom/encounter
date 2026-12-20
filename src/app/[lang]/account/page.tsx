@@ -5,8 +5,10 @@ import { getDb } from '@/lib/db';
 import { canFacilitate, signInMethods } from '@/lib/auth';
 import { googleEnabled, isGoogleError } from '@/lib/google';
 import { GoogleButton, GoogleNotice } from '@/components/google-button';
-import { deleteAccount, leaveCohortAction, signOut, unlinkGoogleAction, updateName } from '@/app/actions';
+import { deleteAccount, signOut, unlinkGoogleAction, updateName } from '@/app/actions';
 import { cohortsForMember } from '@/lib/cohorts';
+import { countMyPosts } from '@/lib/forum';
+import { FORUM } from '@/lib/forum-copy';
 import { JoinCohortForm } from '@/components/cohort-forms';
 import { LangSwitch } from '@/components/lang-switch';
 import { ThemeChoice } from '@/components/settings-menu';
@@ -62,9 +64,9 @@ const COPY = {
   with: { en: 'with', es: 'con', pt: 'com' },
   leave: { en: 'Leave', es: 'Salir', pt: 'Sair' },
   facSees: {
-    en: 'Your group’s leaders will see which sessions or lessons you’ve marked done and whether you came to each meeting, so they know how you’re getting on. Only they see that. Never your notes, and never your answer to the private question.',
-    es: 'Quienes dirigen tu grupo verán qué sesiones o lecciones marcaste como hechas y si viniste a cada reunión, para saber cómo vas. Solo ellos lo ven. Nunca tus notas, y nunca tu respuesta a la pregunta privada.',
-    pt: 'Quem conduz seu grupo verá quais sessões ou lições você marcou como feitas e se você veio a cada encontro, para saber como você está indo. Só eles veem isso. Nunca suas notas, e nunca sua resposta à pergunta privada.',
+    en: 'Your group’s leaders will see which sessions or lessons you’ve marked done and whether you came to each meeting, so they know how you’re getting on. Only they see that. Never your notes, and never your answer to the private question. What you post in the group’s forum, everyone in the group can read.',
+    es: 'Quienes dirigen tu grupo verán qué sesiones o lecciones marcaste como hechas y si viniste a cada reunión, para saber cómo vas. Solo ellos lo ven. Nunca tus notas, y nunca tu respuesta a la pregunta privada. Lo que publiques en el foro del grupo lo puede leer todo el grupo.',
+    pt: 'Quem conduz seu grupo verá quais sessões ou lições você marcou como feitas e se você veio a cada encontro, para saber como você está indo. Só eles veem isso. Nunca suas notas, e nunca sua resposta à pergunta privada. O que você publicar no fórum do grupo, todos no grupo podem ler.',
   },
   facilitating: { en: 'Facilitating', es: 'Facilitar', pt: 'Facilitar' },
   facilitatingHint: { en: 'Your groups, requests to talk, and the guides.', es: 'Tus grupos, las solicitudes para hablar y las guías.', pt: 'Seus grupos, os pedidos de conversa e os guias.' },
@@ -74,9 +76,9 @@ const COPY = {
   dangerHint: { en: 'Everything goes, for good.', es: 'Todo se borra, para siempre.', pt: 'Tudo é apagado, para sempre.' },
   deleteMine: { en: 'Delete my account', es: 'Borrar mi cuenta', pt: 'Excluir minha conta' },
   deleteWarn: {
-    en: 'This permanently deletes your account, progress, notes, notebook and answers. It can’t be undone.',
-    es: 'Esto borra para siempre tu cuenta, tu avance, tus notas, tu cuaderno y tus respuestas. No se puede deshacer.',
-    pt: 'Isto exclui para sempre sua conta, seu progresso, suas notas, seu caderno e suas respostas. Não pode ser desfeito.',
+    en: 'This permanently deletes your account, progress, notes, notebook, answers and group forum posts. It can’t be undone.',
+    es: 'Esto borra para siempre tu cuenta, tu avance, tus notas, tu cuaderno, tus respuestas y lo que publicaste en foros de grupo. No se puede deshacer.',
+    pt: 'Isto exclui para sempre sua conta, seu progresso, suas notas, seu caderno, suas respostas e o que você publicou em fóruns de grupo. Não pode ser desfeito.',
   },
   deleteAll: { en: 'Delete everything', es: 'Borrar todo', pt: 'Excluir tudo' },
   typeToConfirm: { en: 'To confirm, type {word}', es: 'Para confirmar, escribe {word}', pt: 'Para confirmar, digite {word}' },
@@ -104,14 +106,14 @@ function Row({ id, icon, title, hint, children }: { id: string; icon: React.Reac
   );
 }
 
-export default async function Account({ searchParams }: { searchParams: Promise<{ google?: string; saved?: string; delete?: string }> }) {
+export default async function Account({ searchParams }: { searchParams: Promise<{ google?: string; saved?: string; delete?: string; left?: string }> }) {
   const user = await requireUser('/account');
   const params = await searchParams;
   const notice = params.google === 'connected' || isGoogleError(params.google) ? params.google : null;
   const lang = await getLang();
   const c = (k: keyof typeof COPY) => pick(COPY[k], lang);
   const db = await getDb();
-  const [groups, methods] = await Promise.all([cohortsForMember(db, user.id), signInMethods(db, user.id)]);
+  const [groups, methods, forumPosts] = await Promise.all([cohortsForMember(db, user.id), signInMethods(db, user.id), countMyPosts(db, user.id)]);
   const themeLabels = {
     settings: t('settings', lang),
     theme: t('theme', lang),
@@ -186,6 +188,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </Row>
 
         <Row id="group" icon={<Users size={18} />} title={c('group')} hint={groups.length ? undefined : c('groupHint')}>
+          {params.left && <p className="sans mb-3 inline-flex items-center gap-1.5 text-small text-[var(--ok)]" role="status"><Check size={15} aria-hidden="true" /> {pick(FORUM.left, lang)}</p>}
           {groups.length > 0 && (
             <ul className="m-0 mb-2 list-none space-y-2 p-0">
               {groups.map((g) => (
@@ -194,13 +197,15 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                     <span className="font-medium">{g.name}</span>
                     {g.facilitator_name && <span className="sans block text-small text-[var(--ink-soft)]">{c('with')} {g.facilitator_name}</span>}
                   </span>
-                  <form action={leaveCohortAction.bind(null, g.id)}>
-                    <button className="btn btn-ghost btn-sm">{c('leave')}</button>
-                  </form>
+                  <span className="flex flex-wrap gap-2">
+                    <Link href={lhref(lang, `/groups/${g.id}`)} className="btn btn-ghost btn-sm min-h-11">{pick(FORUM.forum, lang)}<span className="sr-only">, {g.name}</span></Link>
+                    <Link href={lhref(lang, `/groups/${g.id}/leave`)} className="btn btn-ghost btn-sm min-h-11" data-leave-group>{c('leave')}<span className="sr-only"> {g.name}</span></Link>
+                  </span>
                 </li>
               ))}
             </ul>
           )}
+          {forumPosts > 0 && <p className="sans m-0"><Link href={lhref(lang, '/groups/posts')} className="inline-flex min-h-11 items-center gap-1.5 text-small font-medium" data-my-forum-posts>{pick(FORUM.mine, lang)} ({forumPosts}) <ArrowRight size={14} aria-hidden="true" /></Link></p>}
           <JoinCohortForm lang={lang} />
           <p className="sans mt-4 flex gap-2 text-micro leading-relaxed text-[var(--faint)]"><ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden="true" /> {c('facSees')}</p>
         </Row>

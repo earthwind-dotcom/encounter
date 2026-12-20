@@ -266,9 +266,10 @@ In order:
    readings (from content/bibliography.json), modules, and assessments fit for college-level work.
    *Done 2026-12-19 for all six:* the syllabus on each course page (`src/lib/syllabus.ts`), listing only
    books that course's lessons cite. Still thin: the number of lessons, prophecy first.
-5. **Discussion forums.** Decide first: per group (private to the cohort) or per course; who
-   moderates (Irwin only, or leaders too). Needs reporting, safeguarding for disclosures (the Talk
-   rules apply), notifications, and the privacy page updated in the same PR.
+5. **Discussion forums.** *Done 2026-12-19:* one per group, private to its members, leaders, co-leaders and
+   admins (`src/lib/forum.ts`, `/groups/[id]`). Only admins hide posts (`/facilitate/forum-reports`). Posts
+   stay when someone leaves, until they delete them. People who join later can read what came before, and
+   every place someone writes says so. No emails to members. Checked by `npm run check:forum`.
 
 #### Wednesday 2026-12-16 circle-back
 
@@ -294,8 +295,6 @@ makes the age key pair), then run the restore drill once.
 
 - **PR #110 (prophecy re-sourced): read and approve.** Optionally run the scholar check in diff mode
   on it first.
-- **Forums.** Private to each group or cohort, or one forum per course?
-- **Moderation.** Irwin only, or group leaders and facilitators too?
 - **Prophecy sources (PR #110).** Which edition of Osborne, *The Hermeneutical Spiral* was read at
   LPU (the vault file says ch. 11, pp. 275-90; the scan shows ch. 10, pp. 221-34)? Who wrote the
   *Dictionary of Biblical Imagery* article "Day, Day of the Lord"? Lessons 35 and 36 wait on Irwin's

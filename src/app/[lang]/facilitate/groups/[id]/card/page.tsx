@@ -15,7 +15,7 @@ import { lhref } from '@/lib/lang-url';
 
 /**
  * The printable table card for one group: its name, a QR code of the join link, the short link and
- * code to type, and what the leader can and can't see. On paper, four cards to a page with cut lines.
+ * code to type, and who can see what. On paper, four cards to a page with cut lines.
  */
 
 const C = {
@@ -31,7 +31,7 @@ const C = {
   ledBy: { en: 'Led by', es: 'Dirige', pt: 'Conduzido por' },
   scan: { en: 'Scan with your phone’s camera, or type', es: 'Escanea con la cámara de tu teléfono, o escribe', pt: 'Escaneie com a câmera do celular, ou digite' },
   code: { en: 'Group code', es: 'Código del grupo', pt: 'Código do grupo' },
-  sees: { en: 'What your leader sees', es: 'Lo que ve quien dirige', pt: 'O que quem conduz vê' },
+  sees: { en: 'Who sees what', es: 'Quién ve qué', pt: 'Quem vê o quê' },
   qr: { en: 'QR code for the join link', es: 'Código QR del enlace para unirse', pt: 'Código QR do link para entrar' },
 } satisfies Record<string, Record<Lang, string>>;
 
@@ -62,7 +62,7 @@ export default async function TableCard({ params }: { params: Promise<{ id: stri
         </svg>
         <span className="mono text-[.68rem] font-medium tracking-[.28em] text-[var(--ink-soft)]">ENCOUNTER</span>
       </div>
-      <p className="kicker kicker-accent mt-5">{tx('kicker')}</p>
+      <p className="table-card-kicker kicker kicker-accent mt-5">{tx('kicker')}</p>
       <h2 className="table-card-name mt-1.5">{invite.name}</h2>
       {invite.leader && <p className="sans mt-1 text-small text-[var(--ink-soft)]">{tx('ledBy')} {invite.leader}</p>}
       <QrCode value={url} label={`${tx('qr')}: ${invite.name}`} className="table-card-qr mx-auto mt-4" />
