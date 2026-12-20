@@ -264,6 +264,8 @@ In order:
    keeps it, and so does a member of an archived group. Rule: `trackOpen` in `src/lib/study-tracks.ts`.
 4. **Modules and pages for each course**: a course page with a syllabus, learning objectives,
    readings (from content/bibliography.json), modules, and assessments fit for college-level work.
+   *Done 2026-12-19 for all six:* the syllabus on each course page (`src/lib/syllabus.ts`), listing only
+   books that course's lessons cite. Still thin: the number of lessons, prophecy first.
 5. **Discussion forums.** Decide first: per group (private to the cohort) or per course; who
    moderates (Irwin only, or leaders too). Needs reporting, safeguarding for disclosures (the Talk
    rules apply), notifications, and the privacy page updated in the same PR.
