@@ -41,11 +41,14 @@ export async function makeGroup(page: Page, base: string, name: string): Promise
   return { id, code };
 }
 
+/** Joins with the link, from an address of its own: the sweeps open /join/ABC234 over and over, and use up the shared one's tries. */
 export async function joinGroup(page: Page, base: string, code: string) {
+  await page.setExtraHTTPHeaders({ 'x-forwarded-for': `198.51.100.${1 + Math.floor(Math.random() * 250)}` });
   await page.goto(`${base}/join/${code}`);
   await page.waitForLoadState('networkidle');
   await page.getByRole('button', { name: 'Join this group' }).click();
   await page.getByText('You’re in.').waitFor();
+  await page.setExtraHTTPHeaders({});
 }
 
 /** Starts a conversation and returns its id. `lesson` picks that option (by position) in the list of sessions. */

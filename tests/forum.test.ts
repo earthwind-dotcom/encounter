@@ -162,6 +162,13 @@ describe('who can open a forum', () => {
     expect(await F.forumAccess(db, w.out, w.a.id)).toBeNull();
     expect(JSON.stringify(await openGroups(db, 'study-law'))).not.toMatch(/Before|written|forum/);
     expect(await forumPage(w.ana)).toContain('data-forum-open');
+    // Only a closed group needs the code to come back.
+    const Leave = (await import('@/app/[lang]/groups/[id]/leave/page')).default;
+    const leave = async () => renderToStaticMarkup(await Leave({ params: Promise.resolve({ id: String(w.a.id) }) }));
+    expect(await leave()).not.toContain(FORUM.leaveCode.en);
+    await setOpenToJoin(db, w.lea, w.a.id, false);
+    expect(await leave()).toContain(FORUM.leaveCode.en);
+    await setOpenToJoin(db, w.lea, w.a.id, true);
 
     await joinOpenGroup(db, w.out.id, w.a.id);
     const t = (await F.getThread(db, await w.see(w.out), w.out.id, thread))!;

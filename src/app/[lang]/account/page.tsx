@@ -64,9 +64,9 @@ const COPY = {
   with: { en: 'with', es: 'con', pt: 'com' },
   leave: { en: 'Leave', es: 'Salir', pt: 'Sair' },
   facSees: {
-    en: 'Your group’s leaders will see which sessions or lessons you’ve marked done and whether you came to each meeting, so they know how you’re getting on. Only they see that. Never your notes, and never your answer to the private question.',
-    es: 'Quienes dirigen tu grupo verán qué sesiones o lecciones marcaste como hechas y si viniste a cada reunión, para saber cómo vas. Solo ellos lo ven. Nunca tus notas, y nunca tu respuesta a la pregunta privada.',
-    pt: 'Quem conduz seu grupo verá quais sessões ou lições você marcou como feitas e se você veio a cada encontro, para saber como você está indo. Só eles veem isso. Nunca suas notas, e nunca sua resposta à pergunta privada.',
+    en: 'Your group’s leaders will see which sessions or lessons you’ve marked done and whether you came to each meeting, so they know how you’re getting on. Only they see that. Never your notes, and never your answer to the private question. What you post in the group’s forum, everyone in the group can read.',
+    es: 'Quienes dirigen tu grupo verán qué sesiones o lecciones marcaste como hechas y si viniste a cada reunión, para saber cómo vas. Solo ellos lo ven. Nunca tus notas, y nunca tu respuesta a la pregunta privada. Lo que publiques en el foro del grupo lo puede leer todo el grupo.',
+    pt: 'Quem conduz seu grupo verá quais sessões ou lições você marcou como feitas e se você veio a cada encontro, para saber como você está indo. Só eles veem isso. Nunca suas notas, e nunca sua resposta à pergunta privada. O que você publicar no fórum do grupo, todos no grupo podem ler.',
   },
   facilitating: { en: 'Facilitating', es: 'Facilitar', pt: 'Facilitar' },
   facilitatingHint: { en: 'Your groups, requests to talk, and the guides.', es: 'Tus grupos, las solicitudes para hablar y las guías.', pt: 'Seus grupos, os pedidos de conversa e os guias.' },

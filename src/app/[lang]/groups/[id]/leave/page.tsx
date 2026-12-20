@@ -39,7 +39,7 @@ export default async function Leave({ params }: Props) {
       <div className="mx-auto max-w-[44rem]">
         <PageHeader kicker={c('leaveKicker')} title={fill(c('leaveTitle'), { group: group.name })} className="[overflow-wrap:anywhere]" />
         <ul className="m-0 mt-7 list-none space-y-2.5 p-0 leading-relaxed text-[var(--ink-soft)]">
-          {(['leave1', 'leave2', 'leave3'] as const).map((k) => <li key={k} className="flex gap-3"><span aria-hidden="true" className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" /> {c(k)}</li>)}
+          {([...(['leave1', 'leave2', 'leave3'] as const), ...(group.open_to_join ? [] : (['leaveCode'] as const))]).map((k) => <li key={k} className="flex gap-3"><span aria-hidden="true" className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" /> {c(k)}</li>)}
         </ul>
         <form action={leaveCohortAction.bind(null, group.id)} className="paper mt-8 p-5 sm:p-7" data-leave-form>
           {n > 0 ? (

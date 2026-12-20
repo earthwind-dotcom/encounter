@@ -144,7 +144,13 @@ const C = {
   yesRemove: { en: 'Yes, remove', es: 'Sí, quitar', pt: 'Sim, remover' },
   // Members
   members: { en: 'Members', es: 'Miembros', pt: 'Membros' },
-  membersHint: { en: 'Removing someone takes them out of the group and deletes their attendance. What they posted in the forum stays until they delete it. They can come back only with the code.', es: 'Quitar a alguien lo saca del grupo y borra su asistencia. Lo que publicó en el foro se queda hasta que lo borre. Solo puede volver con el código.', pt: 'Remover alguém tira a pessoa do grupo e apaga a presença dela. O que ela publicou no fórum fica até ela apagar. Só pode voltar com o código.' },
+  membersHint: { en: 'Removing someone takes them out of the group and deletes their attendance. What they posted in the forum stays until they delete it.', es: 'Quitar a alguien lo saca del grupo y borra su asistencia. Lo que publicó en el foro se queda hasta que lo borre.', pt: 'Remover alguém tira a pessoa do grupo e apaga a presença dela. O que ela publicou no fórum fica até ela apagar.' },
+  backCode: { en: 'They can come back only with the code.', es: 'Solo puede volver con el código.', pt: 'Só pode voltar com o código.' },
+  backOpen: {
+    en: 'This group is open, so they could join it again. To keep someone out, take it off the list and make a new code.',
+    es: 'Este grupo está abierto, así que podría unirse otra vez. Para que alguien no vuelva, quítalo de la lista y haz un código nuevo.',
+    pt: 'Este grupo está aberto, então a pessoa poderia entrar de novo. Para que alguém não volte, tire-o da lista e faça um código novo.',
+  },
   markedDone: { en: 'marked done', es: 'marcadas como hechas', pt: 'marcadas como feitas' },
   removeQ: { en: 'Remove {name}?', es: '¿Quitar a {name}?', pt: 'Remover {name}?' },
   privacy: {
@@ -402,7 +408,7 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
 
           <section className="paper p-5 sm:p-7" aria-labelledby="mem-h">
             <h2 id="mem-h" className="m-0 flex items-center gap-2 text-title font-medium"><Users size={19} className="text-[var(--accent)]" aria-hidden="true" /> {tx('members')} <span className="sans text-small font-normal text-[var(--faint)]">{members.length}</span></h2>
-            <p className="sans m-0 mt-2 text-small text-[var(--ink-soft)]">{tx('membersHint')}</p>
+            <p className="sans m-0 mt-2 text-small text-[var(--ink-soft)]">{tx('membersHint')} {tx(cohort.open_to_join ? 'backOpen' : 'backCode')}</p>
             {members.length > 0 && (
               <ul className="ruled m-0 mt-4 list-none p-0" data-testid="members">
                 {members.map((m) => (
