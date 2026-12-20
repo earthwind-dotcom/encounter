@@ -30,7 +30,7 @@ notebook:
     kind: long
 published: 2026-12-19
 updated: 2026-12-19
-source_hash: 70787f47870c
+source_hash: 2e4ab30d1e98
 ---
 
 ## La idea
@@ -54,7 +54,7 @@ una sentada.
 ## Qué buscar en Apocalipsis
 
 - **Lo visto y lo oído.** Juan muchas veces *oye* una cosa y *se vuelve y ve* otra. La segunda explica la primera.
-  *[strong majority: para el León y el Cordero; se debate en otros lugares, como el capítulo 7]*
+  *[strong majority: para el León y el Cordero; hay menos acuerdo en otros lugares, como el capítulo 7]*
 - **Imágenes prestadas.** Apocalipsis casi nunca cita el Antiguo Testamento por su nombre, y alude a él cientos de
   veces. *[consensus]* Si una imagen parece caprichosa, probablemente viene de Ezequiel, Daniel, Isaías o Éxodo.
 - **Números que significan algo.** Siete, cuatro, doce y sus múltiplos, como en [Daniel](/study/36).
@@ -78,8 +78,7 @@ está sentado en él, solo colores: jaspe, sardio, un arcoíris como una esmeral
 tronos con ancianos, y cuatro seres vivientes: como un león, un becerro, un hombre, un águila (4:4-7). Delante hay
 "algo como un mar de vidrio" (4:6). Y hay un canto que no se detiene:
 
-> Santo, santo, santo es el Señor Dios, el Todopoderoso, el que era, el que es y el que ha de venir. (4:8;
-> traducción nuestra)
+> Santo, santo, santo es el Señor Dios, el Todopoderoso, el que era, el que es y el que ha de venir. (4:8; traducción nuestra)
 
 Entonces, el problema. El que está en el trono tiene un libro sellado con siete sellos, y un ángel poderoso grita:
 "¿Quién es digno de abrir el libro y de romper sus sellos?" (5:2). Nadie. Ni en el cielo ni en la tierra. Juan se

@@ -99,8 +99,7 @@ sobre la compañía.
 Luego un toque, que es la señal: "Mira, he puesto mis palabras en tu boca" (1:9). Y la tarea, en seis
 verbos:
 
-> para arrancar y derribar, para destruir y echar abajo, para edificar y plantar. (1:10; traducción
-> nuestra)
+> para arrancar y derribar, para destruir y echar abajo, para edificar y plantar. (1:10; traducción nuestra)
 
 Cuatro de ellos derrumban. Dos construyen. Guarda esa cuenta. La vas a necesitar en la próxima lección.
 

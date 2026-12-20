@@ -53,7 +53,7 @@ all four steps in one sitting.
 ## What to look for in Revelation
 
 - **Seen and heard.** John often *hears* one thing and *turns and sees* another. The second explains the
-  first. *[strong majority: for the Lion and the Lamb; it is debated elsewhere, as in chapter 7]*
+  first. *[strong majority: for the Lion and the Lamb; less agreed elsewhere, as in chapter 7]*
 - **Borrowed pictures.** Revelation hardly ever quotes the Old Testament by name, and alludes to it
   hundreds of times. *[consensus]* If a picture seems random, it's probably from Ezekiel, Daniel, Isaiah
   or Exodus.
