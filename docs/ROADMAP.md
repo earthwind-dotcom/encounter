@@ -255,6 +255,8 @@ In order:
 1. **Prophecy and apocalyptic, re-sourced** (started 2026-12-13): lessons 35 and 36 rebuilt on the
    LPU sources (Theology III's Day of the Lord worksheet and readings: Osborne, Kreitzer, Ryken;
    BIBL 113's prophetic writings unit and Goldingay and Scalise), then grown into a full course.
+   *35 and 36 live 2026-12-19* (PR #110; #118 keeps "one like a son of man" debated and says why some
+   doubt Mark 14:62). Lessons 37 to 40 read and approved by Irwin the same day (PR #121): six lessons now.
 2. **Groups run each course on its own.** A group picks Come and See, On Its Own Terms, or one of the
    six; its week grid, register and leader notes follow that course. *Done 2026-12-19.*
 3. **A group or cohort to open the exegetical courses.** Joining a group (or an open, rolling cohort)
@@ -273,16 +275,15 @@ In order:
 
 #### Wednesday 2026-12-16 circle-back
 
-**Do first: production backups are not running.** As of 2026-12-13 the launchd job
-`com.irwin.encounter-backup` is not loaded and `~/Backups/encounter/backup.log` does not exist.
-Encounter is live with real learners and no database backup. Install it per `docs/OPS.md` (Irwin
-makes the age key pair), then run the restore drill once.
+**Production backups: set up 2026-12-19** (PR #115), scheduled nightly at 03:30; first copy and restore drill passed.
+Setup and drill: `docs/OPS.md`. Irwin still owes a copy of the key somewhere off the Mac: without it
+the backups can't be opened.
 
 **Work still to do**
 
 - **The six courses are thin.** Law, story, parable, poetry and letter have 4 lessons each, prophecy
-  2. College level means a plan per course: objectives, a lesson sequence, readings, assessments.
-  Prophecy first (PR #110 is its first step), then one course at a time, each with a source check.
+  6. College level means a plan per course: objectives, a lesson sequence, readings, assessments.
+  Prophecy was first; next, one course at a time, each with a source check.
 - **The private source library** (below): set it up with the four scanned books as the pilot.
 - **Source check follow-ups** from the encounter-scholar-check skill (its block follows below).
 - **About, method: no Portuguese page.** `content/about/method.md` has EN and ES only, including the
@@ -293,20 +294,14 @@ makes the age key pair), then run the restore drill once.
 
 **Decisions for Irwin**
 
-- **PR #110 (prophecy re-sourced): read and approve.** Optionally run the scholar check in diff mode
-  on it first.
-- **Prophecy sources (PR #110).** Which edition of Osborne, *The Hermeneutical Spiral* was read at
-  LPU (the vault file says ch. 11, pp. 275-90; the scan shows ch. 10, pp. 221-34)? Who wrote the
-  *Dictionary of Biblical Imagery* article "Day, Day of the Lord"? Lessons 35 and 36 wait on Irwin's
-  scholarly read before merging.
-- **Book companions: in Encounter, or a separate build?** Decide Wednesday 2026-12-16. Irwin's
-  scans exist for The Search for Significance, Boundaries, Connected and Fearless (iCloud Documents,
-  with his facilitator guides). The idea: a group or cohort reads a book each member owns, and the app
-  carries the weekly plan by chapter and page, our own summaries and discussion questions (from
-  Irwin's guides), leader notes, and short quotes with page cites only. Weigh: these are pastoral
-  books, not scholarship (they never back a consensus claim), and Boundaries and Search for
-  Significance touch pain and recovery, so the Talk safeguarding rules apply. Also the pilot set for
-  the private source library below.
+- **Prophecy sources.** Which edition of Osborne, *The Hermeneutical Spiral* was read at LPU (the vault
+  file says ch. 11, pp. 275-90; the scan shows ch. 10, pp. 221-34)? Who wrote the *Dictionary of
+  Biblical Imagery* article "Day, Day of the Lord"?
+
+**Decided**
+
+- **Book companions: a separate build, not in Encounter** (Irwin, 2026-12-19). The scans (The Search for
+  Significance, Boundaries, Connected, Fearless) can still be the pilot for the private source library below.
 
 #### Future: a private source library (proposed 2026-12-13)
 
