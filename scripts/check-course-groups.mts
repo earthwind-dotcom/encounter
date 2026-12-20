@@ -80,6 +80,8 @@ try {
     const text = await visitor.locator('main').innerText();
     check(text.includes(says) && !text.includes(never), `${at}: a visitor is told how the lesson opens`);
   }
+  await visitor.goto(`${BASE}/study/36`, { waitUntil: 'networkidle' });
+  check((await visitor.locator('main a[href*="/signin"][href*="study%2F36"]').count()) > 0, 'signing in from a lesson comes back to that lesson');
   await visitor.context().close();
 
   const [leader, ana] = await Promise.all([person('Lee Ortiz', LEADER), person('Ana Reed', `ana-${stamp}@example.test`)]);

@@ -210,9 +210,10 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
         startHref: '/study/1',
         join: kind ? (
           // One of the six: an account alone doesn't open it, so this says what does, as the course's page does.
+          // `next` stays this lesson: a group's member signing in lands here, and anyone else meets the lock's way in.
           <JoinPanel
             lang={lang}
-            next="/study/1"
+            next={`/study/${n}`}
             title={pick({ en: 'Start with On Its Own Terms', es: 'Empieza con En sus propios términos', pt: 'Comece com Nos termos dela' }, lang)}
             body={readWithGroup(courseName, lang)}
           />
