@@ -30,7 +30,7 @@ notebook:
     kind: long
 published: 2026-12-11
 updated: 2026-12-19
-source_hash: 415fef335c0b
+source_hash: 8f6b24479096
 ---
 
 ## La idea
@@ -160,15 +160,18 @@ poder real es del Anciano de Días, que dará un reino eterno a una figura human
 por su fidelidad.* La visión no es un calendario del futuro. Es una manera de ver el presente como es, y
 un llamado a resistir. *[our read]*
 
-**Hacia dónde va.** Escritores judíos posteriores también retomaron la figura de Daniel: las Parábolas de
-Enoc y 4 Esdras (hacia el siglo I) presentan a un "Hijo del Hombre" o un "Hombre" celestial que juzga al
-final. *[consensus]* El nombre que Jesús más usa para sí mismo en los Evangelios es "el Hijo del Hombre".
-En su juicio dice: "Verán al Hijo del Hombre sentado a la derecha del Poder, y viniendo con las nubes del
-cielo" (Marcos 14:62). Es Daniel 7:13, aplicado a sí mismo, delante del tribunal que lo entregará a Roma.
-*[strong majority]* En Daniel, lo que se le da al humano se le da al pueblo fiel de Dios; Jesús toma el título como
-suyo, como aquel en quien la historia de Israel llega a su punto culminante. *[our read]* El que está de
-pie ante el poder de la bestia y es condenado por él es aquel a quien se le da el reino. Apocalipsis
-retoma la misma imagen: "viene con las nubes, y todo ojo lo verá" (Apocalipsis 1:7).
+**Hacia dónde va.** Escritores judíos posteriores también retomaron la figura de Daniel: las Parábolas
+de Enoc y 4 Esdras (hacia el siglo I) presentan a un "Hijo del Hombre" o un "Hombre" celestial que juzga
+al final. *[consensus]* El nombre que Jesús más usa para sí mismo en los Evangelios es "el Hijo del
+Hombre". En su juicio dice: "Verán al Hijo del Hombre sentado a la derecha del Poder, y viniendo con las
+nubes del cielo" (Marcos 14:62). Es Daniel 7:13, aplicado a sí mismo, delante del tribunal que lo
+entregará a Roma. *[strong majority]* ¿Dijo Jesús estas palabras exactas? *[debated: algunos
+especialistas piensan que los primeros cristianos formaron la frase a partir de Daniel 7 y el Salmo 110;
+otros piensan que viene del propio Jesús]* En cualquier caso, así quiere Marcos que lo veas. En Daniel,
+lo que se le da al humano se le da al pueblo fiel de Dios; Jesús toma el título como suyo, como aquel en
+quien la historia de Israel llega a su punto culminante. *[our read]* El que está de pie ante el poder
+de la bestia y es condenado por él es aquel a quien se le da el reino. Apocalipsis retoma la misma
+imagen: "viene con las nubes, y todo ojo lo verá" (Apocalipsis 1:7).
 
 **Reflexiona.** Daniel 7 te pide que mires otra vez lo que parece invencible: un sistema, un jefe, un
 hábito, un miedo. Visto desde la sala del trono, es una bestia con poco tiempo. Y te pregunta cómo sería
