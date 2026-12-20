@@ -142,7 +142,7 @@ for (const lang of LANGS) {
   // A new learner meets a kinds lesson locked until On Its Own Terms is done, pointed back to lesson 1.
   await page.goto(`${BASE}/study/19`);
   await page.waitForLoadState('networkidle');
-  const lock = page.locator('[aria-label$="opens after On Its Own Terms"]');
+  const lock = page.locator('[data-course-lock]');
   expect((await lock.count()) === 1, 'study: /study/19 should show the course lock to a new learner');
   expect((await lock.locator('a[href="/study/1"]').count()) === 1, 'study: the lock on /study/19 should point to lesson 1');
   expect((await page.locator('#notebook').count()) === 0, 'study: a locked lesson still shows its notebook');

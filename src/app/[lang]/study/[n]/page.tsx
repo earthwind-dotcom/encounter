@@ -34,7 +34,10 @@ import { SuggestEdit } from '@/components/suggest-edit';
 import { KNOWN } from '@/lib/known-paths';
 import { lhref, localizeLinks } from '@/lib/lang-url';
 import { COURSES } from '@/lib/courses';
-import { kindsOpen, nextBasics, TRACK_META } from '@/lib/study-tracks';
+import { nextBasics, TRACK_META } from '@/lib/study-tracks';
+import { openCourses } from '@/lib/course-access';
+import { openGroups } from '@/lib/cohorts';
+import { kindCourse } from '@/lib/group-course';
 import { CourseLock } from '@/components/course-lock';
 import { isKindTrack } from '@/lib/study-tracks';
 import { KindCoursePage, kindCourseMetadata } from '../kind-course';
@@ -98,8 +101,10 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
     user ? completedKeys(user.id) : Promise.resolve(new Set<string>()),
     user && db ? currentStudy(db, user.id) : Promise.resolve(null),
   ]);
-  // A kinds-of-writing lesson waits until On Its Own Terms is finished.
-  const courseLocked = !!user && isKind && !kindsOpen(user, done, every);
+  // A lesson of one of the six is read with a group (src/lib/study-tracks.ts trackOpen).
+  const kind = isKindTrack(l.track) ? l.track : null;
+  const courseLocked = !!user && !!kind && !(await openCourses(db, user, done, every)).has(kind);
+  const groups = courseLocked && db && kind ? await openGroups(db, kindCourse(kind)) : [];
   const locked = access.locked || courseLocked;
   const basics = every.filter((x) => x.track === 'basics');
   const basicsNext = nextBasics(every, done);
@@ -188,12 +193,14 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
       }}
       question={{ text: l.question }}
       steps={toc}
-      gate={courseLocked ? {
+      gate={courseLocked && kind ? {
         startHref: basicsNext ? `/study/${basicsNext.n}` : '/study',
         join: (
           <CourseLock
             lang={lang}
-            courseName={courseName}
+            track={kind}
+            groups={groups}
+            returnTo={`/study/${n}`}
             doneN={basics.filter((x) => done.has(lessonKey(x.n))).length}
             total={basics.length}
             next={basicsNext && { href: `/study/${basicsNext.n}`, label: `${pick(C.lesson, lang)} ${basicsNext.trackPos}: ${basicsNext.title}` }}

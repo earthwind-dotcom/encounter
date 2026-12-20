@@ -26,7 +26,7 @@ import { cohortAttendance, cohortLeaders, cohortProgress, cohortSkips, getCohort
 import { buildSchedule, formatClock, formatMeetingDate, missedTwoInARow, nextMeeting, pastMeetings, todayIn, weekdayNames, weekdayOf } from '@/lib/schedule';
 import { tableQuestions } from '@/lib/group-night';
 import { getSessions } from '@/lib/content';
-import { GROUP_COURSES } from '@/lib/group-course';
+import { GROUP_COURSES, isStudyCourse, kindOf } from '@/lib/group-course';
 import { GROUP_COURSE_COPY } from '@/lib/group-course-copy';
 import { groupUnits } from '@/lib/group-units';
 import { lhref } from '@/lib/lang-url';
@@ -40,7 +40,7 @@ import { ConfirmButton, GroupForm, SubmitButton } from '@/components/group-tools
 import {
   addCoLeaderAction,
   attendanceAction,
-  newCodeAction,
+  newCodeAction, openToJoinAction,
   removeCoLeaderAction,
   removeMemberAction,
   scheduleAction,
@@ -116,6 +116,15 @@ const C = {
   newCodeQ: { en: 'The old link, QR code and printed cards stop working. Go ahead?', es: 'El enlace, el código QR y las tarjetas impresas anteriores dejarán de funcionar. ¿Seguir?', pt: 'O link, o código QR e os cartões impressos antigos param de funcionar. Continuar?' },
   newCodeYes: { en: 'Yes, new code', es: 'Sí, código nuevo', pt: 'Sim, código novo' },
   keep: { en: 'Keep it', es: 'Dejarlo', pt: 'Manter' },
+  listed: { en: 'Open to join', es: 'Abierto para unirse', pt: 'Aberto para entrar' },
+  notListed: { en: 'Not listed', es: 'No aparece en la lista', pt: 'Fora da lista' },
+  listHint: {
+    en: 'An open group is listed on the {course} page with its name, your first name, and its day, time and start date. Never the place. Anyone who has finished On Its Own Terms can join it without the code.',
+    es: 'Un grupo abierto aparece en la página de {course} con su nombre, tu nombre de pila, y su día, hora y fecha de inicio. Nunca el lugar. Cualquiera que haya terminado En sus propios términos puede unirse sin el código.',
+    pt: 'Um grupo aberto aparece na página de {course} com o nome dele, seu primeiro nome, e o dia, horário e data de início. Nunca o local. Quem terminou Nos termos dela pode entrar sem o código.',
+  },
+  list: { en: 'Open it to join', es: 'Abrirlo para que se unan', pt: 'Abrir para que entrem' },
+  unlist: { en: 'Take it off the list', es: 'Quitarlo de la lista', pt: 'Tirar da lista' },
   newCodeHint: { en: 'If the code has spread further than you meant, a new one closes the old link. Everyone already in stays in.', es: 'Si el código llegó más lejos de lo que querías, uno nuevo cierra el enlace anterior. Quienes ya están dentro siguen dentro.', pt: 'Se o código foi mais longe do que você queria, um novo fecha o link antigo. Quem já está dentro continua.' },
   // Leaders
   leaders: { en: 'Leaders', es: 'Quienes dirigen', pt: 'Quem conduz' },
@@ -173,11 +182,11 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
   const lang = await getLang();
   const tx = (k: keyof typeof C) => pick(C[k], lang);
   // Meeting N of the schedule is the Nth unit of the group's course: a session of Come and See, or a
-  // lesson of On Its Own Terms. The register is kept by meeting number.
+  // lesson of a reading course. The register is kept by meeting number, per course.
   const course = GROUP_COURSES[cohort.course];
   const unitWord = pick(course.unit, lang);
   const units = groupUnits(cohort.course, lang);
-  const isStudy = cohort.course === 'study';
+  const isStudy = isStudyCourse(cohort.course);
   const sessions = getSessions(lang);
   const [members, skips, attendance, coLeaders] = await Promise.all([cohortProgress(db, id, cohort.course), cohortSkips(db, id), cohortAttendance(db, id), cohortLeaders(db, id)]);
 
@@ -242,7 +251,7 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
 
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         {/* ---------- left: Tonight, the register ---------- */}
-        <div className="grid min-w-0 gap-6">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
           <section className="paper tonight rise rise-1 p-5 sm:p-8" aria-labelledby="tonight-h" data-testid="tonight">
             <span className="tonight-glow" aria-hidden="true" />
             {!cohort.starts_on ? (
@@ -338,10 +347,10 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
           <section id="attendance" className="paper scroll-mt-24 p-5 sm:p-7" aria-labelledby="att-h">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 id="att-h" className="m-0 flex items-center gap-2 text-title font-medium"><ClipboardList size={19} className="text-[var(--accent)]" aria-hidden="true" /> {tx('register')}</h2>
-              <form method="get" action="#attendance" className="flex items-end gap-2">
-                <label className="sans flex flex-col gap-1 text-micro font-medium text-[var(--ink-soft)]">
+              <form method="get" action="#attendance" className="flex min-w-0 max-w-full items-end gap-2">
+                <label className="sans flex min-w-0 flex-col gap-1 text-micro font-medium text-[var(--ink-soft)]">
                   {tx('registerFor')}
-                  <select name="register" defaultValue={regN} className="input min-h-11 !w-auto !py-2 text-small">
+                  <select name="register" defaultValue={regN} className="input min-h-11 !w-full min-w-0 !py-2 text-small">
                     {units.map((u) => {
                       const m = meetings.find((x) => x.n === u.pos);
                       return <option key={u.pos} value={u.pos}>{unitWord} {u.pos}{m ? ` · ${formatMeetingDate(m.date, lang)}` : ''}</option>;
@@ -420,7 +429,7 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
         </div>
 
         {/* ---------- right: schedule, code, leaders ---------- */}
-        <div className="grid min-w-0 gap-6">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
           <section id="schedule" className="paper scroll-mt-24 p-5 sm:p-7" aria-labelledby="sched-h">
             <h2 id="sched-h" className="m-0 flex items-center gap-2 text-title font-medium"><CalendarDays size={19} className="text-[var(--accent)]" aria-hidden="true" /> {tx('schedule')}</h2>
             <p className="sans m-0 mt-2 text-small text-[var(--ink-soft)]">{tx('scheduleHint')}</p>
@@ -480,6 +489,15 @@ export default async function GroupPage({ params, searchParams }: { params: Prom
                 <CopyLink value={joinUrl(siteUrl(), cohort.code)} label={tx('copy')} done={tx('copied')} />
                 <Link href={lhref(lang, `/facilitate/groups/${id}/card`)} className="btn btn-ghost btn-sm min-h-11"><Printer size={14} aria-hidden="true" /> {tx('card')}</Link>
               </p>
+            )}
+            {kindOf(cohort.course) && owner && !cohort.archived && (
+              <div className="well mt-5 p-4" data-testid="open-to-join">
+                <p className="m-0 flex flex-wrap items-center gap-2 font-medium">{tx(cohort.open_to_join ? 'listed' : 'notListed')}</p>
+                <p className="sans m-0 mt-1 text-small leading-relaxed text-[var(--ink-soft)]">{tx('listHint').replace('{course}', pick(course.name, lang))}</p>
+                <GroupForm action={openToJoinAction.bind(null, id, !cohort.open_to_join)} className="mt-3">
+                  <SubmitButton className="btn btn-ghost btn-sm min-h-11">{tx(cohort.open_to_join ? 'unlist' : 'list')}</SubmitButton>
+                </GroupForm>
+              </div>
             )}
             <div className="well mt-5 p-4">
               <p className="sans m-0 text-small leading-relaxed text-[var(--ink-soft)]">{tx('newCodeHint')}</p>

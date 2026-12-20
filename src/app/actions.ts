@@ -1,13 +1,13 @@
 'use server';
 
 import { cleanStep, recordStep } from '@/lib/last-visited';
-import { isItemKey } from '@/lib/courses';
+import { isItemKey, parseCourseKey } from '@/lib/courses';
 import { clearStage, saveStage } from '@/lib/journey';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { refresh, revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { getDb } from '@/lib/db';
+import { getDb, type Db } from '@/lib/db';
 import { endConnections } from '@/lib/connector/oauth';
 import { TALK_TOPICS } from '@/lib/talk-topics';
 import { isPracticeDay, setDone, setPracticeDay, setTalkStatus, writeNote } from '@/lib/member-writes';
@@ -62,6 +62,8 @@ const ERRORS: Record<string, { es: string; pt: string }> = {
   'Only this group’s leaders can do that.': { es: 'Solo quienes dirigen este grupo pueden hacer eso.', pt: 'Só quem conduz este grupo pode fazer isso.' },
   'Only the group’s leader can change its co-leaders.': { es: 'Solo quien dirige el grupo puede cambiar a sus colíderes.', pt: 'Só quem conduz o grupo pode mudar os colíderes.' },
   'Pick a start date.': { es: 'Elige una fecha de inicio.', pt: 'Escolha uma data de início.' },
+  'Finish On Its Own Terms first. Then you can join.': { es: 'Primero termina En sus propios términos. Después puedes unirte.', pt: 'Primeiro termine Nos termos dela. Depois você pode entrar.' },
+  'That group isn’t open any more. Try another, or ask us about one.': { es: 'Ese grupo ya no está abierto. Prueba con otro o pregúntanos por uno.', pt: 'Esse grupo não está mais aberto. Tente outro ou pergunte para nós sobre um.' },
   'Pick a session.': { es: 'Elige una sesión.', pt: 'Escolha uma sessão.' },
   'No account uses that email yet. Ask them to make a free account first.': { es: 'Ninguna cuenta usa ese correo todavía. Pídele que primero cree una cuenta gratis.', pt: 'Nenhuma conta usa esse e-mail ainda. Peça que primeiro crie uma conta grátis.' },
   'They already lead this group.': { es: 'Esa persona ya dirige este grupo.', pt: 'Essa pessoa já conduz este grupo.' },
@@ -212,6 +214,8 @@ export async function toggleProgress(itemKey: string, done: boolean): Promise<bo
   const user = await getCurrentUser();
   if (!user || !isItemKey(itemKey)) return false;
   const db = await getDb();
+  // A lesson of a course that isn't open to this reader can't be marked done: doing one keeps the course open.
+  if (done && !(await lessonIsOpen(db, user, itemKey))) return false;
   if (done) {
     const fresh = await setDone(db, user.id, itemKey, true);
     // An anonymous daily count, the first time only (unticking and ticking again isn't a second one).
@@ -222,6 +226,19 @@ export async function toggleProgress(itemKey: string, done: boolean): Promise<bo
   }
   revalidatePath('/account');
   return done;
+}
+
+/** False only for a lesson of one of the six courses this reader can't open (src/lib/course-access.ts). */
+async function lessonIsOpen(db: Db, user: { id: number; role: string }, itemKey: string): Promise<boolean> {
+  // A lesson's key can carry a sub-key (study:15/...); the number is what counts.
+  const k = parseCourseKey(itemKey.split('/')[0]);
+  if (k?.course !== 'study') return true;
+  const [{ getLessons }, { isKindTrack }] = await Promise.all([import('@/lib/study'), import('@/lib/study-tracks')]);
+  const lessons = getLessons('en');
+  const part = lessons.find((l) => l.n === k.n)?.part;
+  if (!isKindTrack(part)) return true;
+  const [{ completedKeys }, { openCourses }] = await Promise.all([import('@/lib/learner'), import('@/lib/course-access')]);
+  return (await openCourses(db, user, await completedKeys(user.id), lessons)).has(part);
 }
 
 /**
@@ -390,6 +407,24 @@ export async function joinCohortAction(_: FormState, form: FormData): Promise<Fo
   return { ok: true };
 }
 
+/** Join a group its leader has listed on one of the six courses' pages. Takes On Its Own Terms finished. */
+export async function joinOpenGroupAction(_: FormState, form: FormData): Promise<FormState> {
+  const user = await getCurrentUser();
+  if (!user) return fail('Sign in first.');
+  const db = await getDb();
+  const [{ joinOpenGroup }, { completedKeys }, { getLessons }, { basicsDone }] = await Promise.all([
+    import('@/lib/cohorts'),
+    import('@/lib/learner'),
+    import('@/lib/study'),
+    import('@/lib/study-tracks'),
+  ]);
+  if (!basicsDone(getLessons('en'), await completedKeys(user.id))) return fail('Finish On Its Own Terms first. Then you can join.');
+  const cohort = await joinOpenGroup(db, user.id, Number(form.get('group')));
+  if (!cohort) return fail('That group isn’t open any more. Try another, or ask us about one.');
+  revalidatePath('/account');
+  redirect(safeNext(form.get('return')));
+}
+
 export async function leaveCohortAction(cohortId: number) {
   const user = await getCurrentUser();
   if (!user) return;
@@ -475,6 +510,13 @@ export async function removeMemberAction(cohortId: number, userId: number): Prom
   const c = await leaderContext();
   if (!c) return fail('Sign in first.');
   return groupDone(cohortId, await c.lib.removeMember(c.db, c.user, cohortId, userId));
+}
+
+/** List a group on its course's page, or take it off (its leader or an admin). */
+export async function openToJoinAction(cohortId: number, open: boolean): Promise<FormState> {
+  const c = await leaderContext();
+  if (!c) return fail('Sign in first.');
+  return groupDone(cohortId, await c.lib.setOpenToJoin(c.db, c.user, cohortId, open === true));
 }
 
 export async function newCodeAction(cohortId: number): Promise<FormState> {

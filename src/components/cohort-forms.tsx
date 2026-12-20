@@ -1,10 +1,10 @@
 'use client';
 
-import { useActionState, useEffect, useId, useRef } from 'react';
-import { createCohortAction, joinCohortAction, type FormState } from '@/app/actions';
+import { Fragment, useActionState, useEffect, useId, useRef } from 'react';
+import { createCohortAction, joinCohortAction, joinOpenGroupAction, type FormState } from '@/app/actions';
 import { pick, type Lang } from '@/lib/i18n';
 import { BookOpenText, Compass } from 'lucide-react';
-import { GROUP_COURSES, GROUP_COURSE_IDS, type GroupCourse } from '@/lib/group-course';
+import { GROUP_COURSES, GROUP_COURSE_IDS, isStudyCourse, kindOf, type GroupCourse } from '@/lib/group-course';
 import { GROUP_COURSE_COPY } from '@/lib/group-course-copy';
 
 export function CreateCohortForm({ lang, counts }: { lang: Lang; counts: Record<GroupCourse, number> }) {
@@ -29,7 +29,7 @@ export function CreateCohortForm({ lang, counts }: { lang: Lang; counts: Record<
 }
 
 /**
- * The two courses a group can run, as two radio cards (no script needed: the checked card styles
+ * The two courses a group can run, as radio cards: Come and See and On Its Own Terms, then the six (no script needed: the checked card styles
  * itself with :has). Used when starting a group; the default is Come and See.
  */
 export function CourseChoice({ lang, name, counts, value = 'course', className = '' }: { lang: Lang; name: string; counts: Record<GroupCourse, number>; value?: GroupCourse; className?: string }) {
@@ -38,11 +38,12 @@ export function CourseChoice({ lang, name, counts, value = 'course', className =
     <fieldset className={`min-w-0 ${className}`} aria-labelledby={legendId}>
       <legend id={legendId} className="sans mb-2 text-micro font-[550] text-[var(--ink-soft)]">{pick(GROUP_COURSE_COPY.chooseCourse, lang)}</legend>
       <div className="grid gap-2 sm:grid-cols-2">
-        {GROUP_COURSE_IDS.map((id) => {
-          const Icon = id === 'study' ? BookOpenText : Compass;
+        {GROUP_COURSE_IDS.map((id, i) => {
+          const Icon = isStudyCourse(id) ? BookOpenText : Compass;
           return (
+            <Fragment key={id}>
+            {kindOf(id) && !kindOf(GROUP_COURSE_IDS[i - 1]) && <p className="sans m-0 mt-3 text-micro font-[550] text-[var(--ink-soft)] sm:col-span-2">{pick(GROUP_COURSE_COPY.theSix, lang)}</p>}
             <label
-              key={id}
               className="course-choice well relative flex min-h-11 cursor-pointer items-start gap-3 p-4 pr-10 transition-colors hover:!bg-[var(--glass-inner-hover)] has-[:checked]:!border-[var(--accent)] has-[:checked]:!bg-[var(--accent-soft)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)]"
             >
               <input type="radio" name={name} value={id} defaultChecked={id === value} className="peer sr-only" />
@@ -53,6 +54,7 @@ export function CourseChoice({ lang, name, counts, value = 'course', className =
                 <span className="sans mt-0.5 block text-small leading-snug text-[var(--ink-soft)]">{pick(GROUP_COURSES[id].short, lang).replace('{n}', String(counts[id]))}</span>
               </span>
             </label>
+            </Fragment>
           );
         })}
       </div>
@@ -72,6 +74,21 @@ export function JoinCohortForm({ lang }: { lang: Lang }) {
       <button className="btn btn-ghost" disabled={pending}>{pick({ en: 'Join', es: 'Unirme', pt: 'Entrar' }, lang)}</button>
       {state?.error && <p id={errId} className="error w-full" role="alert">{state.error}</p>}
       {state?.ok && <p className="w-full text-ui text-[var(--ok)]" role="status">{pick({ en: 'You’re in.', es: 'Ya estás dentro.', pt: 'Você está dentro.' }, lang)}</p>}
+    </form>
+  );
+}
+
+/** Join a listed group from its course's page (src/components/course-lock.tsx). Joining opens the course. */
+export function JoinOpenGroupForm({ id, name, returnTo, lang }: { id: number; name: string; returnTo: string; lang: Lang }) {
+  const [state, action, pending] = useActionState<FormState, FormData>(joinOpenGroupAction, undefined);
+  return (
+    <form action={action} className="shrink-0">
+      <input type="hidden" name="group" value={id} />
+      <input type="hidden" name="return" value={returnTo} />
+      <button className="btn min-h-11 w-full sm:w-auto" disabled={pending} aria-label={`${pick({ en: 'Join', es: 'Unirme a', pt: 'Entrar em' }, lang)} ${name}`}>
+        {pending ? pick({ en: 'Joining…', es: 'Uniéndote…', pt: 'Entrando…' }, lang) : pick({ en: 'Join', es: 'Unirme', pt: 'Entrar' }, lang)}
+      </button>
+      {state?.error && <p className="error mt-2" role="alert">{state.error}</p>}
     </form>
   );
 }

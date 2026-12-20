@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { studyPassage } from '../../bible';
 import { cohortProgress, cohortSkips, createCohort, holdMembers, recordAttendance, setCohortCourse, setSchedule, setSkip, type GroupResult } from '../../cohorts';
 import { describeItem } from '../../describe-item';
-import { GROUP_COURSE_IDS, GROUP_COURSES } from '../../group-course';
+import { GROUP_COURSE_IDS, GROUP_COURSES, type GroupCourse } from '../../group-course';
 import { groupUnits } from '../../group-units';
 import { addToNote, isPracticeDay, setDone, setPracticeDay, setTalkStatus, TALK_STATUS, writeNote } from '../../member-writes';
 import { addToEntry, deleteStudy, getStudy, MAX_ENTRY, MAX_STUDIES, normalizePassage, resumeStudy, saveEntry, startStudy } from '../../notebook';
@@ -17,7 +17,7 @@ import { findContent, findGroupToChange, itemKey, link, pickOne, tool, ToolError
 const group = z.union([z.string().max(80), z.number().int()]).describe('Name or id');
 const date = z.string().refine(isIsoDate, 'Use YYYY-MM-DD');
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const;
-const course = z.enum(GROUP_COURSE_IDS as unknown as [string, ...string[]]).describe('course: Come and See. study: On Its Own Terms.');
+const course = z.enum(GROUP_COURSE_IDS as unknown as [string, ...string[]]).describe(GROUP_COURSE_IDS.map((c) => `${c}: ${GROUP_COURSES[c].name.en}.`).join(' '));
 const done = (r: GroupResult) => { if ('error' in r) throw new ToolError(r.error); };
 /** A page that keeps a person's progress and notes. */
 const keyOf = (page: string) => {
@@ -33,7 +33,7 @@ export const WRITE_TOOLS = [
     description: 'Start a new group, led by you. People join with the link on the group’s page, which this returns; the join code itself isn’t shown here.',
     input: { name: z.string().trim().min(1).max(80), course: course.default('course'), starts_on: date.optional() },
     async run(a, { db, user }) {
-      const g = await createCohort(db, a.name, user.id, a.starts_on ?? null, a.course as 'course' | 'study');
+      const g = await createCohort(db, a.name, user.id, a.starts_on ?? null, a.course as GroupCourse);
       return { summary: `Started the group ${g.name}`, subject: g.name, id: g.id, page: link(`/facilitate/groups/${g.id}`) };
     },
   }),
@@ -48,7 +48,7 @@ export const WRITE_TOOLS = [
       const { db, user } = call;
       const g = await findGroupToChange(call, a.group);
       const did: string[] = [];
-      if (a.course && a.course !== g.course) { await setCohortCourse(db, g.id, a.course as 'course' | 'study'); did.push(`course is now ${GROUP_COURSES[a.course as 'course'].name.en}`); }
+      if (a.course && a.course !== g.course) { await setCohortCourse(db, g.id, a.course as GroupCourse); did.push(`course is now ${GROUP_COURSES[a.course as GroupCourse].name.en}`); }
       if ([a.starts_on, a.meets_on, a.time, a.place].some((v) => v !== undefined)) {
         done(await setSchedule(db, user, g.id, {
           startsOn: a.starts_on === undefined ? g.starts_on : a.starts_on, weekday: a.meets_on === undefined ? (g.meets_weekday ?? null) : a.meets_on && DAYS.indexOf(a.meets_on),
@@ -64,7 +64,7 @@ export const WRITE_TOOLS = [
         const skips = await cohortSkips(db, g.id);
         if (skips.includes(d) === skip) throw new ToolError(skip ? `${d} is already skipped.` : `${d} isn’t a skipped week.`);
         if (skip && weekdayOf(d) !== weekday) throw new ToolError(`The group meets on a ${DAYS[weekday]}, and ${d} is a ${DAYS[weekdayOf(d)]}.`);
-        const { meetings } = buildSchedule({ startsOn, weekday, skips, count: groupUnits((a.course ?? g.course) as 'course' | 'study', 'en').length });
+        const { meetings } = buildSchedule({ startsOn, weekday, skips, count: groupUnits((a.course ?? g.course) as GroupCourse, 'en').length });
         if (skip && !meetings.some((m) => m.date === d)) throw new ToolError(`The group doesn’t meet on ${d}. Its meetings run from ${meetings[0]?.date} to ${meetings.at(-1)?.date}.`);
         done(await setSkip(db, user, g.id, d, skip));
         did.push(skip ? `no meeting on ${d}` : `meeting again on ${d}`);

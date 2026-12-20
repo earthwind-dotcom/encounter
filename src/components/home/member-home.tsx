@@ -9,6 +9,10 @@ import { completedKeys } from '@/lib/learner';
 import { lastVisits, pickUp, type PickUp } from '@/lib/last-visited';
 import { describeItem } from '@/lib/describe-item';
 import { cohortsForMember } from '@/lib/cohorts';
+import { openCourses } from '@/lib/course-access';
+import { openLessonNumbers } from '@/lib/study-tracks';
+import { GROUP_COURSES, isStudyCourse } from '@/lib/group-course';
+import { groupUnits } from '@/lib/group-units';
 import { practiceDays } from '@/lib/practice';
 import { currentStudy } from '@/lib/notebook';
 import { pick, sessionTime, t, type Lang } from '@/lib/i18n';
@@ -89,9 +93,9 @@ const H = {
     pt: 'Seu facilitador vê quais sessões você marcou como feitas. Nunca suas notas.',
   },
   groupSeesStudy: {
-    en: 'Your group is working through On Its Own Terms. Your facilitator sees which lessons you’ve marked done. Never your notes or notebook.',
-    es: 'Tu grupo está haciendo En sus propios términos. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas ni tu cuaderno.',
-    pt: 'Seu grupo está fazendo Nos termos dela. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas nem seu caderno.',
+    en: 'Your group is working through {course}. Your facilitator sees which lessons you’ve marked done. Never your notes or notebook.',
+    es: 'Tu grupo está haciendo {course}. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas ni tu cuaderno.',
+    pt: 'Seu grupo está fazendo {course}. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas nem seu caderno.',
   },
   manage: { en: 'Manage', es: 'Administrar', pt: 'Gerenciar' },
   progress: { en: 'How far you’ve come', es: 'Cuánto has avanzado', pt: 'Quanto você avançou' },
@@ -185,7 +189,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   const sessions = getSessions(lang);
   const lessons = getLessons(lang);
   const orders = courseOrders(lang);
-  const target = pickUp(visits.lesson, done, orders);
+  // Continue offers only what's open: a course read with a group waits until they're in one.
+  const target = pickUp(visits.lesson, done, { ...orders, study: openLessonNumbers(lessons, await openCourses(db, user, done, lessons)) });
   // The study ring is On Its Own Terms; the six kinds-of-writing courses keep their own progress.
   const rings = homeProgress(done, { ...orders, study: lessons.filter((l) => l.track === 'basics').map((l) => l.n) });
 
@@ -232,8 +237,8 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   const group = groups.find((g) => !g.archived) ?? null;
   // A group reading On Its Own Terms meets once a week for each lesson; its nights don't
   // belong to a course session, so the course line below doesn't name them.
-  const groupNight = group ? nextGroupNight(group.starts_on, today, group.course === 'study' ? lessons.length : sessions.length) : null;
-  const courseNight = group?.course === 'study' ? null : groupNight;
+  const groupNight = group ? nextGroupNight(group.starts_on, today, groupUnits(group.course, lang).length) : null;
+  const courseNight = group && isStudyCourse(group.course) ? null : groupNight;
   const backOn = comeBackOn(last?.day ?? null, courseNight, today);
   const backLine = hereN
     ? courseNight
@@ -309,6 +314,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             <div className="well p-4 sm:p-5" aria-labelledby="group-h">
               <h3 id="group-h" className="kicker flex items-center gap-2"><Users size={14} aria-hidden="true" /> {c('group')}</h3>
               <p className="mt-2 text-title font-medium leading-snug">{group.name}</p>
+              <p className="sans mt-0.5 text-small"><Link href={lhref(lang, GROUP_COURSES[group.course].path)} className="hit font-medium">{pick(GROUP_COURSES[group.course].name, lang)}</Link></p>
               {group.facilitator_name && <p className="sans text-small text-[var(--ink-soft)]">{c('with')} {group.facilitator_name}</p>}
               {groupNight && (
                 <p className="sans mt-3 flex items-baseline gap-2 text-small">
@@ -317,7 +323,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
                 </p>
               )}
               <p className="sans mt-3 text-micro leading-relaxed text-[var(--ink-soft)]">
-                {c(group.course === 'study' ? 'groupSeesStudy' : 'groupSees')} <Link href={lhref(lang, '/account#group')}>{c('manage')}</Link>
+                {c(isStudyCourse(group.course) ? 'groupSeesStudy' : 'groupSees').replace('{course}', pick(GROUP_COURSES[group.course].name, lang))} <Link href={lhref(lang, '/account#group')}>{c('manage')}</Link>
               </p>
             </div>
           )}
