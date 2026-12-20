@@ -28,8 +28,8 @@ notebook:
     hint: "No una predicción que descifrar. ¿Dónde cae la misma acusación en tu semana, tu dinero, tu forma de adorar?"
     kind: long
 published: 2026-12-11
-updated: 2026-12-13
-source_hash: 60c8c7b7a1cb
+updated: 2026-12-19
+source_hash: 9956269084fa
 ---
 
 ## La idea
@@ -131,9 +131,10 @@ destruiría ese reino (2 Reyes 17:5-6, hacia el 722 a. C.). *[consensus]*
 Amós no era un profesional. "Yo no era profeta, ni hijo de profeta, sino pastor de ganado, y cultivaba
 higos de sicómoro" (7:14). Era alguien de fuera, del sur, diciéndole a un reino rico lo que no quería oír.
 
-Ahora, la frase que tiende la trampa: **"el día del SEÑOR"**. La mayoría de los especialistas piensa que
+Ahora, la frase que tiende la trampa: **"el día del SEÑOR"**. Muchos especialistas piensan que
 nació de los recuerdos de Israel sobre la guerra santa, los días en que Dios peleaba por su pueblo y
-derrotaba a sus enemigos. *[strong majority]* Así que la gente oía "el día del SEÑOR" y pensaba: *el día
+derrotaba a sus enemigos. *[debated: la guerra santa es una respuesta común; otros ven el origen de la frase en una fiesta de culto, en las maldiciones del pacto o en los relatos en que Dios se aparece]*
+En cualquier caso, la gente lo esperaba con ganas (5:18). Oía "el día del SEÑOR" y pensaba: *el día
 en que Dios por fin gana, y nuestros enemigos pierden.* Amós ya había usado esa expectativa en su contra.
 Su libro abre con juicios sobre las naciones alrededor de Israel, una tras otra, la clase de discurso que
 una multitud aplaude. Luego la última acusación, la más larga, cae sobre el propio Israel (1:3 a 2:16).
@@ -160,7 +161,8 @@ lluvias y desaparecían en verano. El hebreo habla de un torrente *perenne*, que
 Y queda una puerta abierta. Unos versículos antes: "Búsquenme y vivirán" (5:4), y "Odien el mal, amen el
 bien, y establezcan el derecho en los tribunales. Tal vez el SEÑOR, el Dios de los Ejércitos, tenga piedad"
 (5:15). La advertencia está hecha para ser respondida. El libro también termina con esperanza: "Levantaré
-la tienda caída de David" (9:11).
+la tienda caída de David" (9:11). Muchos especialistas piensan que un editor posterior añadió ese final,
+cuando Judá también había caído; otros oyen en él al propio Amós. *[debated]*
 
 **Hacia dónde va.** El Nuevo Testamento también lee a Amós. Esteban cita los versículos que siguen en este
 mismo capítulo (Hechos 7:42-43), y Santiago cita la última promesa de Amós, la de la tienda caída de
@@ -181,7 +183,7 @@ tu propio pasaje.
   forma: el *discurso de juicio* (acusación, luego "por tanto", luego sentencia), el *oráculo de ay* (un
   grito de funeral sobre los vivos), el *pleito del pacto* (Dios lleva a su pueblo a juicio, a veces
   llamando al cielo y a la tierra como testigos, como en Miqueas 6:1-8), y el *oráculo de salvación*
-  ("No tengas miedo"). *[strong majority: las formas son ampliamente reconocidas; no hay acuerdo sobre qué tan fija era la forma del "pleito del pacto"]*
+  ("No tengas miedo"). *[strong majority: las formas son ampliamente reconocidas; no hay acuerdo sobre qué tan fija era la forma del "pleito del pacto", ni sobre si el oráculo de ay nació en los funerales]*
 - **La profecía condicional.** Como una advertencia estaba hecha para ser respondida, una profecía que
   "no se cumplió" pudo haber hecho exactamente aquello para lo que existía (Jeremías 18:7-10; Jonás 3).
   Pregúntate si tu pasaje es una sentencia ya dictada o una advertencia todavía abierta.
@@ -199,7 +201,7 @@ tu propio pasaje.
   la gente de Samaria que lo oyó.
 - **Apuntarlo a otros.** La acusación de un profeta se oye más fácil cuando es sobre otro grupo. Léela
   como si estuvieras entre la gente.
-- **Saltarte la esperanza.** Casi todo profeta termina con una promesa. Una profecía leída solo por sus
+- **Saltarte la esperanza.** La mayoría de los libros proféticos también guarda una promesa. Una profecía leída solo por sus
   amenazas está leída a medias.
 - **Convertir la justicia en eslogan.** Amós se refiere a cosas concretas: tribunales honestos, precios
   justos, nada de sobornos, nada de vender a la gente por deudas. Nombra la cosa concreta.
@@ -207,6 +209,6 @@ tu propio pasaje.
 Fuentes. Esta lección sigue la unidad sobre los profetas de Introducción a la Literatura Bíblica (BIBL 113)
 y el trabajo sobre el Día del Señor de Teología III (THEO 420) en Life Pacific, con el artículo "Day, Day
 of the Lord" del *Dictionary of Biblical Imagery* (InterVarsity, 1998) y, sobre la profecía condicional,
-el capítulo sobre lo apocalíptico en Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity).
+el capítulo sobre lo apocalíptico en Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity, 1991).
 Para ir más lejos: el capítulo sobre los profetas en Fee y Stuart, *How to Read the Bible for All Its Worth*
 (Zondervan, 4.ª ed., 2014), y Abraham Joshua Heschel, *The Prophets* (Harper & Row, 1962).

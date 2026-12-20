@@ -28,8 +28,8 @@ notebook:
     hint: "¿Qué se parece a la bestia en tu mundo, y qué parece humano? ¿Qué sería vivir como si la sala del trono fuera real?"
     kind: long
 published: 2026-12-11
-updated: 2026-12-13
-source_hash: f3a6d345ee7c
+updated: 2026-12-19
+source_hash: d8cb74a64ffd
 ---
 
 ## La idea
@@ -135,13 +135,14 @@ verdaderamente humano.
 cuatro grandes bestias son cuatro reyes" (7:17). Y "los santos del Altísimo recibirán el reino, y lo
 poseerán para siempre" (7:18). Al final, el reino se da "al pueblo de los santos del Altísimo" (7:27). En
 la propia explicación del capítulo, la figura humana y el pueblo fiel de Dios van juntos: lo que se le
-da a él se les da a ellos. Muchos especialistas leen la figura como representante de todo el pueblo
-fiel, igual que cada bestia representa un reino. *[strong majority]* Otros ven a un individuo, una figura
-celestial o un rey por venir, que los representa. *[debated]*
+da a él se les da a ellos. Entonces, ¿quién es la figura? Muchos
+especialistas la leen como símbolo de todo el pueblo fiel, igual que cada bestia representa un reino. Muchos
+otros ven a un ser celestial, a menudo el ángel Miguel, que defiende al pueblo en Daniel 12:1. Otros ven a
+un rey por venir. *[debated]*
 
 **Investiga.** Daniel 2:4 a 7:28 está escrito en arameo, no en hebreo. *[consensus]* Las historias de la
-primera mitad se sitúan en Babilonia y Persia en el siglo VI a. C. Los especialistas no se ponen de acuerdo sobre cuándo se escribieron las visiones.
-*[debated: la mayoría de los especialistas críticos fechan las visiones en la década de 160 a. C., cuando el rey griego Antíoco IV prohibió el culto judío, y leen el cuerno pequeño como él; muchos especialistas evangélicos y tradicionales, entre ellos Osborne, fechan el libro en el siglo VI a. C., como él mismo se presenta]*
+primera mitad se sitúan en Babilonia y Persia, casi todas en el siglo VI a. C. Los especialistas no se ponen de acuerdo sobre cuándo se escribieron las visiones.
+*[debated: la mayoría de los especialistas críticos fechan las visiones en la década de 160 a. C., cuando el rey griego Antíoco IV prohibió el culto judío, y leen el cuerno pequeño como él; muchos especialistas evangélicos y tradicionales fechan el libro en el siglo VI a. C., como él mismo se presenta, y Osborne llama "dudosa" a la fecha más tardía]*
 
 Qué cuatro imperios
 representan las bestias depende de esa elección (Babilonia, Media, Persia y Grecia, o Babilonia,
@@ -151,8 +152,7 @@ Fíjate en lo que comparten las dos lecturas. En cualquier caso, el capítulo se
 un imperio que parecía invencible, y algunos sufrían por su fe ("este cuerno hacía guerra contra los
 santos", 7:21). En cualquier caso, su punto es el mismo.
 
-En la Biblia judía, Daniel está entre los Escritos, no entre los Profetas. *[consensus]* Es una de las
-razones por las que los especialistas tratan lo apocalíptico como un tipo de escrito propio.
+En la Biblia judía, Daniel está entre los Escritos, no entre los Profetas. *[consensus]*
 
 **Interpreta.** *Los imperios del mundo son bestias: impresionantes, hambrientos y de vida corta. El
 poder real es del Anciano de Días, que dará un reino eterno a una figura humana y al pueblo que sufrió
@@ -164,7 +164,7 @@ Enoc y 4 Esdras (hacia el siglo I) presentan a un "Hijo del Hombre" o un "Hombre
 final. *[consensus]* El nombre que Jesús más usa para sí mismo en los Evangelios es "el Hijo del Hombre".
 En su juicio dice: "Verán al Hijo del Hombre sentado a la derecha del Poder, y viniendo con las nubes del
 cielo" (Marcos 14:62). Es Daniel 7:13, aplicado a sí mismo, delante del tribunal que lo entregará a Roma.
-*[strong majority]* En Daniel, el humano representa al pueblo fiel de Dios; Jesús toma el título como
+*[strong majority]* En Daniel, lo que se le da al humano se le da al pueblo fiel de Dios; Jesús toma el título como
 suyo, como aquel en quien la historia de Israel llega a su punto culminante. *[our read]* El que está de
 pie ante el poder de la bestia y es condenado por él es aquel a quien se le da el reino. Apocalipsis
 retoma la misma imagen: "viene con las nubes, y todo ojo lo verá" (Apocalipsis 1:7).
@@ -208,7 +208,7 @@ Para quien quiera las herramientas que usan los especialistas.
 
 Fuentes. Esta lección sigue el material sobre lo apocalíptico y Daniel de Introducción a la Literatura
 Bíblica (BIBL 113) y las lecturas de escatología de Teología III (THEO 420) en Life Pacific: el capítulo
-sobre lo apocalíptico en Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity), cuyos cinco
+sobre lo apocalíptico en Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity, 1991), cuyos cinco
 principios dan forma a los pasos de arriba, y el artículo de Larry J. Kreitzer "Apocalyptic,
 Apocalypticism" en el *Dictionary of the Later New Testament and Its Developments* (InterVarsity, 1997),
 para la definición, el contexto de crisis y las "caricaturas políticas" de G. B. Caird.

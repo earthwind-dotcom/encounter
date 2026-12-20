@@ -28,8 +28,8 @@ notebook:
     hint: "O que se parece com a fera no seu mundo, e o que parece humano? O que seria viver como se a sala do trono fosse real?"
     kind: long
 published: 2026-12-11
-updated: 2026-12-13
-source_hash: f3a6d345ee7c
+updated: 2026-12-19
+source_hash: d8cb74a64ffd
 ---
 
 ## A ideia
@@ -130,13 +130,13 @@ um ser humano". *[consensus]* O governo dos impérios é bestial; Deus dá o rei
 quatro grandes feras são quatro reis" (7:17). E "os santos do Altíssimo receberão o reino, e o possuirão
 para sempre" (7:18). No fim, o reino é dado "ao povo dos santos do Altíssimo" (7:27). Na própria
 explicação do capítulo, a figura humana e o povo fiel de Deus andam juntos: o que é dado a ele é dado a
-eles. Muitos especialistas leem a figura como representando todo o povo fiel, do mesmo jeito que cada
-fera representa um reino. *[strong majority]* Outros veem um indivíduo, uma figura celestial ou um rei
-que virá, que os representa. *[debated]*
+eles. Quem é a figura, então? Muitos especialistas a leem como símbolo de todo o povo fiel, do mesmo jeito
+que cada fera representa um reino. Muitos outros veem um ser celestial, muitas vezes o anjo Miguel, que
+defende o povo em Daniel 12:1. Outros veem um rei que virá. *[debated]*
 
 **Investigue.** Daniel 2:4 a 7:28 está escrito em aramaico, não em hebraico. *[consensus]* As histórias
-da primeira metade se passam na Babilônia e na Pérsia no século VI a.C. Os especialistas não concordam sobre quando as visões foram escritas.
-*[debated: a maioria dos especialistas críticos data as visões da década de 160 a.C., quando o rei grego Antíoco IV proibiu o culto judaico, e lê o chifre pequeno como ele; muitos especialistas evangélicos e tradicionais, Osborne entre eles, datam o livro do século VI a.C., como ele mesmo se apresenta]*
+da primeira metade se passam na Babilônia e na Pérsia, quase todas no século VI a.C. Os especialistas não concordam sobre quando as visões foram escritas.
+*[debated: a maioria dos especialistas críticos data as visões da década de 160 a.C., quando o rei grego Antíoco IV proibiu o culto judaico, e lê o chifre pequeno como ele; muitos especialistas evangélicos e tradicionais datam o livro do século VI a.C., como ele mesmo se apresenta, e Osborne chama a data mais tardia de "duvidosa"]*
 
 Quais quatro impérios as feras representam depende dessa escolha
 (Babilônia, Média, Pérsia e Grécia, ou Babilônia, Medo-Pérsia, Grécia e Roma). *[debated]*
@@ -145,8 +145,7 @@ Repare no que as duas leituras têm em comum. De qualquer forma, o capítulo foi
 um império que parecia invencível, e alguns sofriam pela fé ("esse chifre fazia guerra contra os santos",
 7:21). De qualquer forma, o ponto é o mesmo.
 
-Na Bíblia judaica, Daniel está entre os Escritos, não entre os Profetas. *[consensus]* É um dos motivos
-pelos quais os especialistas tratam o apocalíptico como um tipo de texto próprio.
+Na Bíblia judaica, Daniel está entre os Escritos, não entre os Profetas. *[consensus]*
 
 **Interprete.** *Os impérios do mundo são feras: impressionantes, famintos e de vida curta. O poder de
 verdade é do Ancião de Dias, que dará um reino eterno a uma figura humana e ao povo que sofreu por sua
@@ -158,7 +157,7 @@ Enoque e 4 Esdras (por volta do primeiro século) imaginam um "Filho do Homem" o
 julga no fim. *[consensus]* O nome que Jesus mais usa para si mesmo nos Evangelhos é "o Filho do Homem".
 No seu julgamento ele diz: "Vocês verão o Filho do Homem assentado à direita do Poder, e vindo com as
 nuvens do céu" (Marcos 14:62). É Daniel 7:13, aplicado a si mesmo, diante do tribunal que o entregará a
-Roma. *[strong majority]* Em Daniel, o humano representa o povo fiel de Deus; Jesus toma o título para
+Roma. *[strong majority]* Em Daniel, o que é dado ao humano é dado ao povo fiel de Deus; Jesus toma o título para
 si, como aquele em quem a história de Israel chega ao seu ponto mais alto. *[our read]* Aquele que fica
 de pé diante do poder da fera e é condenado por ele é aquele a quem o reino é dado. Apocalipse retoma a
 mesma imagem: "ele vem com as nuvens, e todo olho o verá" (Apocalipse 1:7).
@@ -201,7 +200,7 @@ Para quem quer as ferramentas que os especialistas usam.
 
 Fontes. Esta lição segue o material sobre o apocalíptico e Daniel de Introduction to Biblical Literature
 (BIBL 113) e as leituras de escatologia de Theology III (THEO 420) na Life Pacific: o capítulo sobre o
-apocalíptico em Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity), cujos cinco princípios
+apocalíptico em Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity, 1991), cujos cinco princípios
 moldam os passos acima, e o verbete de Larry J. Kreitzer "Apocalyptic, Apocalypticism" no *Dictionary of
 the Later New Testament and Its Developments* (InterVarsity, 1997), para a definição, o contexto de crise
 e as "charges políticas" de G. B. Caird. Para ir mais longe: John J. Collins, *The Apocalyptic

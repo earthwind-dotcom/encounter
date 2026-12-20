@@ -28,7 +28,7 @@ notebook:
     hint: "Who looks like the beast in your world, and who looks human? What would it mean to live as if the throne room were real?"
     kind: long
 published: 2026-12-11
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## The idea
@@ -132,15 +132,14 @@ human being." *[consensus]* Rule by the empires is beastly; God gives the kingdo
 great animals, which are four, are four kings" (7:17). And "the saints of the Most High will receive the
 kingdom, and possess the kingdom forever" (7:18). By the end, the kingdom is given "to the people of the
 saints of the Most High" (7:27). In the chapter's own explanation, the human figure and God's faithful
-people belong together: what is given to him is given to them. Many scholars read the figure as standing
-for the whole faithful people, the way each beast stands for a kingdom. *[strong majority]* Others see an
-individual, a heavenly figure or a coming king, who represents them. *[debated]*
+people belong together: what is given to him is given to them. Who is the figure, then? Many scholars
+read him as a symbol of the whole faithful people, the way each beast stands for a kingdom. Many others see
+a heavenly being, often the angel Michael, who stands up for them in Daniel 12:1. Others see a coming king.
+*[debated]*
 
 **Investigate.** Daniel 2:4 to 7:28 is written in Aramaic, not Hebrew. *[consensus]* The stories in
-the first half are set in Babylon and Persia in the 500s BC. Scholars disagree about when the visions were written.
-*[debated: most critical scholars date the visions to the 160s BC, when the Greek king Antiochus IV
-banned Jewish worship, and read the little horn as him; many evangelical and traditional scholars,
-Osborne among them, date the book to the 500s BC, as it presents itself]*
+the first half are set in Babylon and Persia, mostly in the 500s BC. Scholars disagree about when the visions were written.
+*[debated: most critical scholars date the visions to the 160s BC, when the Greek king Antiochus IV banned Jewish worship, and read the little horn as him; many evangelical and traditional scholars date the book to the 500s BC, as it presents itself, and Osborne calls the later date "dubious"]*
 
 Which four empires the beasts stand for depends on that choice
 (Babylon, Media, Persia and Greece, or Babylon, Medo-Persia, Greece and Rome). *[debated]*
@@ -149,8 +148,7 @@ Notice what both readings share. Either way, the chapter was given to people liv
 that seemed unbeatable, some of them suffering for their faith ("the same horn made war with the
 saints," 7:21). Either way, its point is the same.
 
-In the Jewish Bible, Daniel sits with the Writings, not with the Prophets. *[consensus]* That's one
-reason scholars treat apocalyptic as its own kind of writing.
+In the Jewish Bible, Daniel sits with the Writings, not with the Prophets. *[consensus]*
 
 **Interpret.** *The empires of the world are beasts: impressive, hungry and short-lived. The real power
 belongs to the Ancient of Days, who will give an everlasting kingdom to a human figure and to the
@@ -162,7 +160,7 @@ seeing the present truly, and a call to hold on. *[our read]*
 *[consensus]* Jesus' favorite name for himself in the Gospels is "the Son of Man." At his trial he says:
 "You will see the Son of Man sitting at the right hand of Power, and coming with the clouds of the sky"
 (Mark 14:62). That's Daniel 7:13, applied to himself, in front of the court that will hand him to Rome.
-*[strong majority]* In Daniel the human one stands for God's faithful people; Jesus takes the title as
+*[strong majority]* In Daniel what is given to the human one is given to God's faithful people; Jesus takes the title as
 his own, as the one in whom Israel's story comes to its climax. *[our read]* The one who stands before
 the beast's power and is condemned by it is the one to whom the kingdom is given. Revelation picks up
 the same picture: "he is coming with the clouds, and every eye will see him" (Revelation 1:7).
@@ -203,7 +201,7 @@ For readers who want the tools scholars use.
 
 Sources. This lesson follows the apocalyptic and Daniel material of Introduction to Biblical Literature
 (BIBL 113) and the eschatology readings of Theology III (THEO 420) at Life Pacific: the chapter on
-apocalyptic in Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity), whose five principles shape
+apocalyptic in Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity, 1991), whose five principles shape
 the steps above, and Larry J. Kreitzer's article "Apocalyptic, Apocalypticism" in the *Dictionary of the
 Later New Testament and Its Developments* (InterVarsity, 1997), for the definition, the crisis setting and
 G. B. Caird's "political cartoons." To go further: John J. Collins, *The Apocalyptic Imagination* (Eerdmans, 3rd ed., 2016); George Eldon

@@ -28,8 +28,8 @@ notebook:
     hint: "Não uma previsão para decifrar. Onde a mesma acusação cai na sua semana, no seu dinheiro, no seu jeito de adorar?"
     kind: long
 published: 2026-12-11
-updated: 2026-12-13
-source_hash: 60c8c7b7a1cb
+updated: 2026-12-19
+source_hash: 9956269084fa
 ---
 
 ## A ideia
@@ -129,9 +129,10 @@ reino (2 Reis 17:5-6, por volta de 722 a.C.). *[consensus]*
 Amós não era profissional. "Eu não era profeta, nem filho de profeta, mas era vaqueiro e cultivava figos
 de sicômoro" (7:14). Era alguém de fora, do sul, dizendo a um reino rico o que ele não queria ouvir.
 
-Agora a expressão que arma a armadilha: **"o dia do SENHOR"**. A maioria dos especialistas pensa que ela
+Agora a expressão que arma a armadilha: **"o dia do SENHOR"**. Muitos especialistas pensam que ela
 nasceu das memórias de Israel sobre a guerra santa, os dias em que Deus lutou pelo seu povo e derrotou
-os inimigos. *[strong majority]* Então a multidão ouvia "o dia do SENHOR" e pensava: *o dia em que Deus
+os inimigos. *[debated: a guerra santa é uma resposta comum; outros veem a origem da expressão numa festa de culto, nas maldições da aliança ou nos relatos em que Deus aparece]*
+De qualquer forma, a multidão esperava por ele com vontade (5:18). Ouvia "o dia do SENHOR" e pensava: *o dia em que Deus
 enfim vence, e os nossos inimigos perdem.* Amós já tinha usado essa expectativa contra eles. O livro
 começa com juízo sobre as nações em volta de Israel, uma depois da outra, o tipo de discurso que a
 multidão aplaude. Depois a última e mais longa acusação cai sobre o próprio Israel (1:3 a 2:16). Aqui
@@ -158,7 +159,8 @@ um impulso de caridade na festa. Pede uma justiça que continue correndo.
 E fica uma porta aberta. Alguns versículos antes: "Busquem-me e vivam" (5:4), e "Odeiem o mal, amem o
 bem, e estabeleçam o direito nos tribunais. Talvez o SENHOR, o Deus dos Exércitos, tenha compaixão"
 (5:15). A advertência foi feita para ser respondida. O livro também termina com esperança: "Levantarei a
-tenda caída de Davi" (9:11).
+tenda caída de Davi" (9:11). Muitos especialistas pensam que um editor posterior acrescentou esse final,
+quando Judá também já tinha caído; outros ouvem nele o próprio Amós. *[debated]*
 
 **Para onde vai.** O Novo Testamento também lê Amós. Estêvão cita os versículos seguintes deste mesmo
 capítulo (Atos 7:42-43), e Tiago cita a última promessa de Amós, a da tenda caída de Davi, quando as
@@ -179,7 +181,7 @@ própria passagem.
   *discurso de juízo* (acusação, depois "por isso", depois a sentença), o *oráculo de ai* (um lamento
   fúnebre sobre os vivos), o *processo da aliança* (Deus leva seu povo ao tribunal, às vezes chamando o
   céu e a terra como testemunhas, como em Miqueias 6:1-8) e o *oráculo de salvação* ("Não tenha medo").
-  *[strong majority: as formas são amplamente reconhecidas; os estudiosos discordam sobre o quanto a forma do "processo da aliança" era fixa]*
+  *[strong majority: as formas são amplamente reconhecidas; os estudiosos discordam sobre o quanto a forma do "processo da aliança" era fixa, e sobre se o oráculo de ai nasceu nos funerais]*
 - **Profecia condicional.** Como uma advertência foi feita para ser respondida, uma profecia que "não
   aconteceu" pode ter feito exatamente aquilo para que servia (Jeremias 18:7-10; Jonas 3). Pergunte se
   a sua passagem é uma sentença já dada, ou uma advertência ainda aberta.
@@ -197,7 +199,7 @@ própria passagem.
   significou para o povo de Samaria que o ouviu.
 - **Apontar para os outros.** A acusação de um profeta é mais fácil de ouvir quando é sobre outro grupo.
   Leia como se você estivesse na multidão.
-- **Pular a esperança.** Quase todo profeta termina com uma promessa. Uma profecia lida só pelas ameaças
+- **Pular a esperança.** A maioria dos livros proféticos também guarda uma promessa. Uma profecia lida só pelas ameaças
   foi lida pela metade.
 - **Transformar justiça em slogan.** Amós fala de coisas concretas: tribunais honestos, preços justos,
   nada de suborno, nada de vender gente por dívida. Dê nome à coisa concreta.
@@ -205,6 +207,6 @@ própria passagem.
 Fontes. Esta lição segue a unidade sobre os profetas de Introduction to Biblical Literature (BIBL 113) e
 o estudo do Dia do Senhor em Theology III (THEO 420) na Life Pacific, com o verbete "Day, Day of the
 Lord" no *Dictionary of Biblical Imagery* (InterVarsity, 1998) e o capítulo sobre o apocalíptico em
-Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity), sobre a profecia condicional. Para ir mais
+Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity, 1991), sobre a profecia condicional. Para ir mais
 longe: o capítulo sobre os profetas em Fee e Stuart, *How to Read the Bible for All Its Worth*
 (Zondervan, 4ª ed., 2014), e Abraham Joshua Heschel, *The Prophets* (Harper & Row, 1962).

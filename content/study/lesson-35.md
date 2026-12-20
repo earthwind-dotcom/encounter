@@ -28,7 +28,7 @@ notebook:
     hint: "Not a prediction to decode. Where does the same charge land in your week, your money, your worship?"
     kind: long
 published: 2026-12-11
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## The idea
@@ -127,9 +127,9 @@ Amos wasn't a professional. "I was no prophet, neither was I a prophet's son, bu
 and a farmer of sycamore figs" (7:14). He was an outsider from the south, telling a rich kingdom what
 it didn't want to hear.
 
-Now the phrase that sets the trap: **"the day of the LORD."** Most scholars think it grew out of
+Now the phrase that sets the trap: **"the day of the LORD."** Many scholars think it grew out of
 Israel's memories of holy war, the days when God fought for his people and defeated their enemies.
-*[strong majority]* So the crowd heard "the day of the LORD" and thought: *the day God finally wins,
+*[debated: holy war is a common answer; others trace the phrase to a worship festival, to the covenant's curses, or to stories of God appearing]* Either way, the crowd was looking forward to it (5:18). They heard "the day of the LORD" and thought: *the day God finally wins,
 and our enemies lose.* Amos had already used that expectation against them. His book opens with
 judgment on the nations around Israel, one after another, the kind of speech a crowd cheers. Then the
 last and longest charge lands on Israel itself (1:3 to 2:16). Here he does it again: the day will come,
@@ -156,7 +156,8 @@ God isn't asking for a burst of charity at the festival. He's asking for justice
 And there's a door left open. A few verses earlier: "Seek me, and you will live" (5:4), and "Hate evil,
 love good, and establish justice in the courts. It may be that the LORD, the God of Armies, will be
 gracious" (5:15). The warning is meant to be answered. The book also ends with hope: "I will raise up
-the tent of David who is fallen" (9:11).
+the tent of David who is fallen" (9:11). Many scholars think a later editor added that ending, after Judah
+fell too; others hear Amos himself in it. *[debated]*
 
 **Where it goes next.** The New Testament reads Amos too. Stephen quotes the next verses of this very
 chapter (Acts 7:42-43), and James quotes Amos's last promise, about the fallen tent of David, when the
@@ -175,8 +176,7 @@ For readers who want the tools scholars use. Each one is something you can check
 - **Forms of prophetic speech.** Scholars sort the prophets' sayings by form: the *judgment speech*
   (accusation, then "therefore," then sentence), the *woe oracle* (a funeral cry over the living), the
   *covenant lawsuit* (God takes his people to court, sometimes calling heaven and earth as witnesses, as
-  in Micah 6:1-8), and the *salvation oracle* ("Don't be afraid"). *[strong majority: the forms are
-  widely recognized; scholars disagree on how fixed the "covenant lawsuit" form was]*
+  in Micah 6:1-8), and the *salvation oracle* ("Don't be afraid"). *[strong majority: the forms are widely recognized; scholars disagree on how fixed the "covenant lawsuit" form was, and on whether the woe oracle began at funerals]*
 - **Conditional prophecy.** Because a warning was meant to be answered, a prophecy that "didn't
   happen" may have done exactly what it was for (Jeremiah 18:7-10; Jonah 3). Ask whether your passage
   is a sentence already passed, or a warning still open.
@@ -194,7 +194,7 @@ For readers who want the tools scholars use. Each one is something you can check
   in Samaria who heard it.
 - **Pointing it at someone else.** A prophet's charge is easiest to hear when it's about another
   group. Read it as if you were in the crowd.
-- **Skipping the hope.** Almost every prophet ends with a promise. A prophecy read only for its
+- **Skipping the hope.** Most of the prophetic books hold a promise too. A prophecy read only for its
   threats is read in half.
 - **Turning justice into a slogan.** Amos means specific things: honest courts, fair prices, no bribes,
   no selling people for debt. Name the specific thing.
@@ -202,5 +202,5 @@ For readers who want the tools scholars use. Each one is something you can check
 Sources. This lesson follows the prophets unit of Introduction to Biblical Literature (BIBL 113) and the
 Day of the Lord work in Theology III (THEO 420) at Life Pacific, with the article "Day, Day of the
 Lord" in the *Dictionary of Biblical Imagery* (InterVarsity, 1998) and the chapter on apocalyptic in
-Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity), on conditional prophecy. To go further: the prophets chapter in Fee and Stuart, *How to Read the Bible for All Its Worth*
+Grant R. Osborne, *The Hermeneutical Spiral* (InterVarsity, 1991), on conditional prophecy. To go further: the prophets chapter in Fee and Stuart, *How to Read the Bible for All Its Worth*
 (Zondervan, 4th ed., 2014), and Abraham Joshua Heschel, *The Prophets* (Harper & Row, 1962).
