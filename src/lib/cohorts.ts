@@ -255,21 +255,33 @@ export async function cohortAttendance(db: Db, cohortId: number): Promise<Attend
 }
 
 /**
+ * Keeps everyone in the group until the transaction ends: someone leaving at that moment waits, and then takes their
+ * new register rows with them. Accounts first, then memberships, the order deleting an account goes in.
+ */
+export const holdMembers = (db: Db, cohortId: number) =>
+  db.query('SELECT 1 FROM users u JOIN cohort_members m ON m.user_id = u.id WHERE m.cohort_id = $1 ORDER BY u.id FOR KEY SHARE OF u, m', [cohortId]);
+
+/**
  * Take the register for one meeting: everyone in the group now is marked present if ticked,
  * absent if not. Ids that aren't members are ignored, so a forged form can't write about strangers.
  */
 export async function recordAttendance(db: Db, actor: Actor, cohortId: number, sessionN: number, presentIds: number[], sessionCount: number): Promise<GroupResult> {
   if (!(await groupRole(db, actor, cohortId))) return forbidden;
   if (!Number.isInteger(sessionN) || sessionN < 1 || sessionN > sessionCount) return { error: 'Pick a session.' };
-  const members = (await db.query<{ user_id: number }>('SELECT user_id FROM cohort_members WHERE cohort_id = $1', [cohortId])).map((r) => r.user_id);
   const present = new Set(presentIds);
-  for (const id of members) {
-    await db.query(
-      `INSERT INTO cohort_attendance (cohort_id, session_n, user_id, present, recorded_by) VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (cohort_id, session_n, user_id) DO UPDATE SET present = EXCLUDED.present, recorded_by = EXCLUDED.recorded_by, recorded_at = now()`,
-      [cohortId, sessionN, id, present.has(id), actor.id],
-    );
-  }
+  await db.tx(async (t) => {
+    // One register at a time per group, then its members. NO KEY: saves that only need the group to exist don't wait.
+    await t.query('SELECT 1 FROM cohorts WHERE id = $1 FOR NO KEY UPDATE', [cohortId]);
+    await holdMembers(t, cohortId);
+    const members = (await t.query<{ user_id: number }>('SELECT user_id FROM cohort_members WHERE cohort_id = $1 ORDER BY user_id', [cohortId])).map((r) => r.user_id);
+    for (const id of members) {
+      await t.query(
+        `INSERT INTO cohort_attendance (cohort_id, session_n, user_id, present, recorded_by) VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (cohort_id, session_n, user_id) DO UPDATE SET present = EXCLUDED.present, recorded_by = EXCLUDED.recorded_by, recorded_at = now()`,
+        [cohortId, sessionN, id, present.has(id), actor.id],
+      );
+    }
+  });
   return { ok: true };
 }
 

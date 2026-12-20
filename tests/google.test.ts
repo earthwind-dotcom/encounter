@@ -128,9 +128,9 @@ describe('matching Google accounts', () => {
 
   it('connects Google to whoever is signed in, but not one already linked elsewhere', async () => {
     const bo = await createUser(db, { email: 'bo@yahoo.com', name: 'Bo', password: 'long enough pw' });
-    expect(await resolveGoogleSignIn(db, profile({ email: 'bo.other@gmail.com' }), { currentUserId: bo.id })).toEqual({ userId: bo.id, created: false });
+    expect(await resolveGoogleSignIn(db, profile({ email: 'bo.other@gmail.com' }), { sessionToken: await createSession(db, bo.id) })).toEqual({ userId: bo.id, created: false });
     const cy = await createUser(db, { email: 'cy@example.org', name: 'Cy', password: 'long enough pw' });
-    expect(await resolveGoogleSignIn(db, profile(), { currentUserId: cy.id })).toEqual({ error: 'linked_elsewhere' });
+    expect(await resolveGoogleSignIn(db, profile(), { sessionToken: await createSession(db, cy.id) })).toEqual({ error: 'linked_elsewhere' });
   });
 
   it('won’t create an account from an unverified email', async () => {
@@ -158,7 +158,7 @@ describe('matching Google accounts', () => {
     const created = (await resolveGoogleSignIn(db, profile())) as { userId: number };
     expect(await unlinkGoogle(db, created.userId)).toBe(false);
     const bo = await createUser(db, { email: 'bo@yahoo.com', name: 'Bo', password: 'long enough pw' });
-    await resolveGoogleSignIn(db, profile({ sub: 'g-2' }), { currentUserId: bo.id });
+    await resolveGoogleSignIn(db, profile({ sub: 'g-2' }), { sessionToken: await createSession(db, bo.id) });
     expect(await unlinkGoogle(db, bo.id)).toBe(true);
     expect((await signInMethods(db, bo.id)).googleEmail).toBeNull();
     await db.query('DELETE FROM users WHERE id = $1', [created.userId]);

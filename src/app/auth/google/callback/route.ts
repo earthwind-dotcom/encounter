@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '@/lib/db';
-import { SESSION_COOKIE, SESSION_MAX_AGE_S, createSession, getSessionUser, resolveGoogleSignIn } from '@/lib/auth';
+import { SESSION_COOKIE, SESSION_MAX_AGE_S, getSessionUser, signInWithGoogle, type GoogleOutcome } from '@/lib/auth';
 import { appOrigin, decodeFlow, exchangeCode, flowCookieName, googleEnabled, googleIsAuthoritative, readIdToken, redirectUri, type GoogleError } from '@/lib/google';
 import { LANG_COOKIE, LANG_COOKIE_OPTIONS, langFrom, langToRestore } from '@/lib/i18n';
 
@@ -13,7 +13,8 @@ export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams;
   const flow = decodeFlow(request.cookies.get(flowCookieName())?.value);
   const db = await getDb();
-  const current = await getSessionUser(db, request.cookies.get(SESSION_COOKIE)?.value);
+  const session = request.cookies.get(SESSION_COOKIE)?.value;
+  const current = await getSessionUser(db, session);
 
   const finish = (path: string) => {
     const res = NextResponse.redirect(new URL(path, origin));
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
     return res;
   };
   const fail = (code: GoogleError) => {
-    const back = current ? '/account' : `/signin?next=${encodeURIComponent(flow?.next ?? '/')}`;
+    const back = current && code !== 'signed_out' ? '/account' : `/signin?next=${encodeURIComponent(flow?.next ?? '/')}`;
     return finish(`${back}${back.includes('?') ? '&' : '?'}google=${code}`);
   };
 
@@ -32,25 +33,28 @@ export async function GET(request: NextRequest) {
   const state = q.get('state');
   if (!flow || !code || !state || !same(state, flow.state)) return fail('failed');
 
-  let outcome;
+  let outcome: GoogleOutcome, token: string | null;
   try {
     const idToken = await exchangeCode({ code, verifier: flow.verifier, redirect: redirectUri(origin) });
     const claims = readIdToken(idToken, { clientId: process.env.GOOGLE_CLIENT_ID!, nonce: flow.nonce });
-    outcome = await resolveGoogleSignIn(
+    ({ outcome, token } = await signInWithGoogle(
       db,
       { ...claims, authoritative: googleIsAuthoritative(claims) },
       // A new account keeps the language the reader is seeing: their choice, else their browser's.
-      { currentUserId: current?.id ?? null, lang: langFrom(request.cookies.get(LANG_COOKIE)?.value, request.headers.get('accept-language')) },
-    );
+      {
+        sessionToken: current ? session : null,
+        lang: langFrom(request.cookies.get(LANG_COOKIE)?.value, request.headers.get('accept-language')),
+        userAgent: request.headers.get('user-agent') ?? '',
+      },
+    ));
   } catch (err) {
     console.error('[google] sign-in failed:', err instanceof Error ? err.message : err);
     return fail('failed');
   }
   if ('error' in outcome) return fail(outcome.error);
 
-  if (current) return finish('/account?google=connected');
+  if (!token) return finish('/account?google=connected');
   const res = finish(flow.next);
-  const token = await createSession(db, outcome.userId, request.headers.get('user-agent') ?? '');
   res.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',

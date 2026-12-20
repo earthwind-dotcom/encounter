@@ -323,6 +323,12 @@ export async function redeemPasswordReset(db: Db, token: string, newPassword: st
     if (!userId) return null;
     await t.query('UPDATE users SET password_hash = $1 WHERE id = $2', [await hashPassword(newPassword), userId]);
     await t.query('DELETE FROM sessions WHERE user_id = $1', [userId]);
+    // Someone with a stolen session could have connected their own Google account: only one with this account's own
+    // email stays. Nobody is locked out, since the new password works, and they can connect another from their page.
+    await t.query(
+      `DELETE FROM identities i USING users u WHERE i.user_id = $1 AND u.id = i.user_id AND i.provider = 'google' AND lower(btrim(i.email)) <> lower(btrim(u.email))`,
+      [userId],
+    );
     return userId;
   });
 }
@@ -338,59 +344,92 @@ export interface GoogleProfile {
   authoritative: boolean;
 }
 
-export type GoogleOutcome = { userId: number; created: boolean } | { error: 'email_exists' | 'linked_elsewhere' | 'unverified' };
+export type GoogleOutcome =
+  | { userId: number; created: boolean }
+  | { error: 'email_exists' | 'linked_elsewhere' | 'already_linked' | 'unverified' | 'signed_out' };
+
+/** Held by everything that links Google, and by a password reset, so one always sees what the other did. The account, then its sessions, then its links. */
+const holdAccount = (t: Db, userId: number) => t.query('SELECT 1 FROM users WHERE id = $1 FOR NO KEY UPDATE', [userId]);
+
+/** The account behind a session that is live right now, held so it can't end until the transaction does. Null if it has ended. */
+async function holdSession(t: Db, token: string): Promise<number | null> {
+  const id = sha256(token);
+  const [s] = await t.query<{ user_id: number }>('SELECT user_id FROM sessions WHERE id = $1', [id]);
+  if (!s) return null;
+  await holdAccount(t, s.user_id);
+  const live = await t.query('SELECT 1 FROM sessions WHERE id = $1 AND expires_at > now() FOR KEY SHARE', [id]);
+  return live.length ? s.user_id : null;
+}
 
 /**
- * Decides who a Google sign-in is. In order:
+ * Decides who a Google sign-in is, in one transaction. In order:
  * 1. The Google account is already linked: that account (or, if someone else is signed in and it
  *    belongs to a different account, refuse).
- * 2. Someone is signed in (connecting from their page): link it to them.
+ * 2. Someone is signed in (connecting from their page): link it to them, if their session is still
+ *    live. A password reset ends it, so a stolen one can't leave a way back in.
  * 3. An account already has this email: link only when Google is authoritative for the address
  *    (Gmail or Workspace). Otherwise the person signs in with their password and connects Google
  *    from their page, so an old address on someone else's Google account can't take an account over.
  * 4. Nobody: a new account, with no password, if Google has verified the email.
+ *
+ * A link is never replaced: with a different Google account already connected, 2 and 3 refuse.
  */
 export async function resolveGoogleSignIn(
   db: Db,
   p: GoogleProfile,
-  { currentUserId = null, lang = 'en' }: { currentUserId?: number | null; lang?: User['lang'] } = {},
+  { sessionToken = null, lang = 'en' }: { sessionToken?: string | null; lang?: User['lang'] } = {},
 ): Promise<GoogleOutcome> {
   const email = normalizeEmail(p.email);
-  const linked = await db.query<{ user_id: number }>("SELECT user_id FROM identities WHERE provider = 'google' AND subject = $1", [p.sub]);
-  if (linked[0]) {
-    const userId = linked[0].user_id;
-    if (currentUserId !== null && currentUserId !== userId) return { error: 'linked_elsewhere' };
-    await db.query("UPDATE identities SET email = $1 WHERE provider = 'google' AND subject = $2", [email, p.sub]);
-    await db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [userId]);
-    return { userId, created: false };
-  }
+  return db.tx(async (t): Promise<GoogleOutcome> => {
+    const current = sessionToken === null ? null : await holdSession(t, sessionToken);
+    if (sessionToken !== null && current === null) return { error: 'signed_out' };
 
-  const link = async (userId: number) => {
-    // Replaces an earlier Google account on the same Encounter account, if any.
-    await db.query("DELETE FROM identities WHERE provider = 'google' AND user_id = $1", [userId]);
-    await db.query("INSERT INTO identities (provider, subject, user_id, email) VALUES ('google', $1, $2, $3)", [p.sub, userId, email]);
-    await db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [userId]);
-  };
+    const linkedTo = async () => (await t.query<{ user_id: number }>("SELECT user_id FROM identities WHERE provider = 'google' AND subject = $1", [p.sub]))[0]?.user_id ?? null;
+    let userId = await linkedTo();
+    if (userId !== null && current !== null && current !== userId) return { error: 'linked_elsewhere' };
+    if (userId !== null && current === null) {
+      // A password reset may be removing this very link: wait for it, then look again.
+      await holdAccount(t, userId);
+      userId = await linkedTo();
+    }
+    if (userId !== null) {
+      // Only an address Google has verified is kept: a reset trusts it to tell the person's own link from another.
+      if (p.emailVerified) await t.query("UPDATE identities SET email = $1 WHERE provider = 'google' AND subject = $2", [email, p.sub]);
+      await t.query('UPDATE users SET last_login_at = now() WHERE id = $1', [userId]);
+      return { userId, created: false };
+    }
 
-  if (currentUserId !== null) {
-    await link(currentUserId);
-    return { userId: currentUserId, created: false };
-  }
+    const link = async (id: number, created = false): Promise<GoogleOutcome> => {
+      if ((await t.query("SELECT 1 FROM identities WHERE provider = 'google' AND user_id = $1", [id])).length) return { error: 'already_linked' };
+      await t.query("INSERT INTO identities (provider, subject, user_id, email) VALUES ('google', $1, $2, $3)", [p.sub, id, email]);
+      await t.query('UPDATE users SET last_login_at = now() WHERE id = $1', [id]);
+      return { userId: id, created };
+    };
 
-  const existing = await findUserByEmail(db, email);
-  if (existing) {
-    if (!p.authoritative) return { error: 'email_exists' };
-    await link(existing.id);
-    return { userId: existing.id, created: false };
-  }
+    if (current !== null) return p.emailVerified ? link(current) : { error: 'unverified' };
 
-  if (!p.emailVerified) return { error: 'unverified' };
-  const rows = await db.query<{ id: number }>(
-    'INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, NULL, $3, $4) RETURNING id',
-    [email, p.name.trim() || email.split('@')[0], lang, await defaultRole(db, email)],
-  );
-  await link(rows[0].id);
-  return { userId: rows[0].id, created: true };
+    const existing = await findUserByEmail(t, email);
+    if (existing) {
+      if (!p.authoritative) return { error: 'email_exists' };
+      await holdAccount(t, existing.id);
+      return link(existing.id);
+    }
+
+    if (!p.emailVerified) return { error: 'unverified' };
+    const rows = await t.query<{ id: number }>(
+      'INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, NULL, $3, $4) RETURNING id',
+      [email, p.name.trim() || email.split('@')[0], lang, await defaultRole(t, email)],
+    );
+    return link(rows[0].id, true);
+  });
+}
+
+/** The same, and the new session for someone who wasn't signed in. One transaction, so a password reset at that moment ends the session too. */
+export async function signInWithGoogle(db: Db, p: GoogleProfile, o: { sessionToken?: string | null; lang?: User['lang']; userAgent?: string }): Promise<{ outcome: GoogleOutcome; token: string | null }> {
+  return db.tx(async (t) => {
+    const outcome = await resolveGoogleSignIn(t, p, o);
+    return { outcome, token: 'error' in outcome || o.sessionToken ? null : await createSession(t, outcome.userId, o.userAgent) };
+  });
 }
 
 /** How a person can sign in, for their account page. */
