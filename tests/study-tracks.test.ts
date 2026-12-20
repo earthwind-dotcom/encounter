@@ -3,6 +3,7 @@ import { getLessons } from '@/lib/study';
 import { basicsDone, KIND_TRACKS, nextBasics, openLessonNumbers, openTracks, trackOpen, type KindTrack, TRACK_META, TRACKS, trackOf } from '@/lib/study-tracks';
 import { gateFor } from '@/lib/access';
 import { isStaticPublic } from '@/lib/public-cache';
+import { lhref } from '@/lib/lang-url';
 
 /**
  * The reading courses (2026-12-12): On Its Own Terms, then six kinds-of-writing courses, each
@@ -76,6 +77,8 @@ describe('the reading courses', () => {
     for (const k of KIND_TRACKS) {
       expect(gateFor(TRACK_META[k].path)).toBeNull();
       expect(isStaticPublic(TRACK_META[k].path)).toBe(true);
+      // And has its own Spanish address (it redirected to the English page until 2026-12-19).
+      expect(lhref('es', TRACK_META[k].path)).toBe(`/es${TRACK_META[k].path}`);
     }
   });
 });

@@ -12,6 +12,7 @@ import { canOpen } from '@/lib/access';
 import { nextBasics, TRACK_META, KIND_TRACKS, type KindTrack } from '@/lib/study-tracks';
 import { CoursePath, PathHero, PathSummary, type PathPart } from '@/components/path/course-path';
 import { CourseShelf } from '@/components/path/course-shelf';
+import { CourseSyllabus } from '@/components/path/syllabus';
 import { CourseLock } from '@/components/course-lock';
 import { JoinPanel } from '@/components/member-gate';
 import { PHOTOS, type Photo } from '@/lib/photos';
@@ -182,6 +183,8 @@ export async function KindCoursePage({ track }: { track: KindTrack }) {
           }}
         />
       </div>
+
+      <CourseSyllabus track={track} lang={lang} />
 
       <div id="finished" className="scroll-mt-24">
         <CourseShelf
