@@ -13,7 +13,7 @@
  * - The page has one h1 and headings never skip a level going down.
  * - Keyboard focus is visible: the first 50 Tab stops each draw a ring (English, light).
  *
- * QUICK=1 runs English light only; ROUTES=/,/talk limits the run; ONLY=axe|target narrows it; JSON=<file> writes every finding.
+ * QUICK=1 runs English light only; ROUTES=/,/talk limits the run (ROUTES=forum: a group's forum); ONLY=axe|target narrows it; JSON=<file> writes every finding.
  * The measures desk is admin-only: start the server with ADMIN_EMAILS including a11y-admin@example.test
  * (or set A11Y_ADMIN). The member-home reminder (HomeNudgeCard) needs a session finished two or more
  * days ago, which a fresh database can't have, so tests/a11y-nudge.test.tsx covers it instead.
@@ -22,6 +22,7 @@
  * server only (BASE defaults to http://localhost:3417 and anything else is refused).
  */
 import { chromium, type Page } from 'playwright';
+import { FORUM_ADMIN, joinGroup, makeGroup, replyTo, report, signInAdmin, startThread } from './forum-fixture.mts';
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
 
@@ -32,8 +33,8 @@ const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const PUBLIC = ['/', '/questions', '/questions/bible-changed', '/course', '/course/1', '/course/3', '/study', '/study/3', '/study/law', '/study/prophecy', '/practices', '/practices/lament', '/study/families/hesed', '/follow', '/follow/rhythm', '/library', '/library/reflections/meek', '/about', '/talk', '/signin', '/signup', '/search?q=forgive', '/join/ABC234', '/does-not-exist'];
 const MEMBER = ['/', '/you', '/account', '/course/1', '/course/5', '/course/7', '/study/3', '/study/words?ref=Psalm%2023', '/study/notebook', '/facilitate', '/facilitate/group-kit', '/facilitate/first-night', '/facilitate/first-night/hard-questions'];
 // The admin-only desks (measures, suggested edits, content desk, Claude): an account whose email is in the server's ADMIN_EMAILS.
-const ADMIN = ['/facilitate/measures', '/facilitate/suggestions', '/facilitate/content', '/facilitate/learners', '/facilitate/claude'];
-const ADMIN_EMAIL = process.env.A11Y_ADMIN ?? 'a11y-admin@example.test';
+const ADMIN = ['/facilitate/measures', '/facilitate/suggestions', '/facilitate/content', '/facilitate/learners', '/facilitate/claude', '/facilitate/forum-reports'];
+const ADMIN_EMAIL = FORUM_ADMIN;
 const only = process.env.ROUTES?.split(',').filter(Boolean);
 const pick = (list: string[]) => (only ? list.filter((p) => only.includes(p)) : list);
 // QUICK=1 for a fast local pass: English, light only.
@@ -192,8 +193,19 @@ async function sweep(who: string, routes: string[]) {
 }
 
 await sweep('out', pick(PUBLIC));
+// A group with a conversation in it. Its ids aren't known ahead, so ROUTES=forum asks for these screens.
+const wantForum = !only || only.includes('forum');
+let group: { id: number; code: string } | null = null;
+let thread = 0;
+if (wantForum) {
+  const a = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US' })).newPage();
+  if (await signInAdmin(a, BASE)) {
+    group = await makeGroup(a, BASE, `A11y group ${Date.now().toString(36)}`);
+    thread = await startThread(a, BASE, group.id, 'What stayed with you?', 'The father running. See https://example.org for the painting.', 3);
+  } else findings.push({ kind: 'craft', rule: 'admin-account', where: 'forum', nodes: [`${ADMIN_EMAIL} is not an admin: start the server with ADMIN_EMAILS including it`] });
+}
 const member = pick(MEMBER);
-if (member.length) {
+if (member.length || group) {
   await ctx.addCookies([{ name: 'enc_lang', value: 'en', url: BASE }]);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${BASE}/signup?next=/account`);
@@ -202,36 +214,22 @@ if (member.length) {
   await page.fill('input[name=password]', `a11y-check-${Date.now()}`);
   await page.check('input[name=consent]');
   await Promise.all([page.waitForURL((u) => u.pathname === '/account'), page.locator('form button[class*=btn]').last().click()]);
-  await sweep('member', member);
-}
-
-/** Signs the admin in: signs up on a fresh database, signs in when the account already exists. */
-async function signInAdmin(email: string) {
-  const password = 'a11y-check-admin-password';
-  await ctx.clearCookies();
-  await ctx.addCookies([{ name: 'enc_lang', value: 'en', url: BASE }]);
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(`${BASE}/signup?next=/account`);
-  await page.fill('input[name=name]', 'A11y Admin');
-  await page.fill('input[name=email]', email);
-  await page.fill('input[name=password]', password);
-  await page.check('input[name=consent]');
-  await page.locator('form button[class*=btn]').last().click();
-  try {
-    await page.waitForURL((u) => u.pathname === '/account', { timeout: 8000 });
-    return true;
-  } catch {
-    await page.goto(`${BASE}/signin?next=/account`);
-    await page.fill('input[name=email]', email);
-    await page.fill('input[name=password]', password);
-    await page.locator('form button[class*=btn]').last().click();
-    return page.waitForURL((u) => u.pathname === '/account', { timeout: 8000 }).then(() => true, () => false);
+  if (group) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await joinGroup(page, BASE, group.code);
+    await replyTo(page, BASE, group.id, thread, 'The son had a speech ready, and never got to finish it.');
+    await report(page, BASE, group.id, thread, 'other', 'Just checking');
+    member.push(`/groups/${group.id}`, `/groups/${group.id}/new`, `/groups/${group.id}/${thread}`, `/groups/${group.id}/leave`, '/groups/posts');
   }
+  await sweep('member', member);
 }
 
 const admin = pick(ADMIN);
 if (admin.length) {
-  if (!(await signInAdmin(ADMIN_EMAIL))) findings.push({ kind: 'craft', rule: 'admin-account', where: ADMIN_EMAIL, nodes: ['could not sign up or sign in the admin account'] });
+  await ctx.clearCookies();
+  await ctx.addCookies([{ name: 'enc_lang', value: 'en', url: BASE }]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  if (!(await signInAdmin(page, BASE))) findings.push({ kind: 'craft', rule: 'admin-account', where: ADMIN_EMAIL, nodes: ['could not sign up or sign in the admin account'] });
   else {
     const res = await page.goto(BASE + admin[0]);
     if (new URL(page.url()).pathname !== admin[0] || !res?.ok())

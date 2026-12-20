@@ -37,7 +37,7 @@ jobs:
           PGLITE_DIR: ${{ runner.temp }}/pglite
           # check:join signs this address up as the admin who starts a group, and its QR codes
           # must point at this server.
-          # check:a11y signs this second address up to sweep the admin-only measures desk, and
+          # check:layout, check:forum and check:a11y sign this second address up to sweep the admin-only measures desk, and
           # check:first-night this third one to open the facilitator desk and the leader track, and
           # check:groups this fourth one to start a group and run it, and check:claude this fifth one.
           ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test,claude-admin@example.test,course-groups-leader@example.test
@@ -53,6 +53,9 @@ jobs:
           # Right after check:join: both open /join links, and the join page's per-address brake must not
           # be spent by the later sweeps.
           BASE=http://localhost:3417 npm run check:groups || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # A group's forum (scripts/check-forum.mts): write, reply, edit, report, hide, leave and delete;
+          # outsiders get a 404; every screen EN/ES, light/dark, 320-1280, axe AA.
+          BASE=http://localhost:3417 npm run check:forum || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
           # The six courses are read with a group (scripts/check-course-groups.mts): the lock, a group for
           # one course, opening it to join, joining from the course page or with a code, axe AA.
           BASE=http://localhost:3417 npm run check:course-groups || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }

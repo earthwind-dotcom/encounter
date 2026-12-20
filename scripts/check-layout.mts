@@ -6,9 +6,11 @@
  *   npm run build && npx next start -p 3417 &   then   npm run check:layout
  *
  * Signs up a throwaway account on whatever database the server uses, so run it against a local
- * server only (BASE defaults to http://localhost:3417 and anything else is refused).
+ * server only, started with ADMIN_EMAILS including a11y-admin@example.test, who starts a group so its forum can be
+ * opened (BASE defaults to http://localhost:3417 and anything else is refused).
  */
 import { chromium, type Page } from 'playwright';
+import { joinGroup, makeGroup, replyTo, report, signInAdmin, startThread } from './forum-fixture.mts';
 
 const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:layout runs against a local server only, not ${BASE}`);
@@ -33,6 +35,13 @@ async function overflow(page: Page) {
 
 const browser = await chromium.launch();
 const failures: string[] = [];
+// A group with a conversation in it, for the forum's screens. Long words and addresses are what push a page sideways.
+const LONG = 'https://example.org/' + 'averylongaddress'.repeat(8) + ' ' + 'x'.repeat(200);
+const adminPage = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US' })).newPage();
+if (!(await signInAdmin(adminPage, BASE))) throw new Error('check:layout: start the server with ADMIN_EMAILS=a11y-admin@example.test');
+const group = await makeGroup(adminPage, BASE, `Layout group ${Date.now().toString(36)}`);
+const thread = await startThread(adminPage, BASE, group.id, 'W'.repeat(110), LONG, 3);
+const FORUM = [`/groups/${group.id}`, `/groups/${group.id}/new`, `/groups/${group.id}/${thread}`, `/groups/${group.id}/leave`, '/groups/posts', '/you', '/account'];
 for (const width of WIDTHS) {
   const ctx = await browser.newContext({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
@@ -51,6 +60,14 @@ for (const width of WIDTHS) {
   await page.check('input[name=consent]');
   await Promise.all([page.waitForURL((u) => u.pathname === '/account'), page.locator('form button[class*=btn]').last().click()]);
   for (const p of MEMBER) await visit('signed in', p);
+  await joinGroup(page, BASE, group.code);
+  await replyTo(page, BASE, group.id, thread, LONG);
+  await report(page, BASE, group.id, thread, 'other', LONG);
+  for (const p of FORUM) await visit('in a group', p);
+  await adminPage.setViewportSize({ width, height: 800 });
+  await adminPage.goto(`${BASE}/facilitate/forum-reports`);
+  const o = await overflow(adminPage);
+  if (o) failures.push(`${width}px admin /facilitate/forum-reports: page is ${o.sw}px wide\n      ${o.leaves.join('\n      ')}`);
   await ctx.close();
 }
 await browser.close();
@@ -59,4 +76,4 @@ if (failures.length) {
   console.error(`Pages wider than a phone screen:\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`Layout OK: ${(PUBLIC.length + MEMBER.length) * WIDTHS.length} page views fit at ${WIDTHS.join(' and ')}px.`);
+console.log(`Layout OK: ${(PUBLIC.length + MEMBER.length + FORUM.length + 1) * WIDTHS.length} page views fit at ${WIDTHS.join(' and ')}px.`);

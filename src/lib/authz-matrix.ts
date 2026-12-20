@@ -42,6 +42,11 @@ export const MEMBER = row('deny', 'allow', 'allow', 'allow', 'allow');
 export const FACILITATOR = row('deny', 'deny', 'allow', 'allow', 'allow');
 /** The group's own leader, and admins. Another facilitator is refused. */
 export const GROUP_LEADER = row('deny', 'deny', 'deny', 'allow', 'allow');
+/**
+ * A group's forum: that group's members (tests/forum.test.ts covers the 'member' and 'coleader' roles,
+ * ex-members and another group's members), its leaders, and admins. The learner here isn't in the group.
+ */
+export const GROUP_FORUM = row('deny', 'deny', 'deny', 'allow', 'allow');
 /** Admins only. */
 export const ADMIN = row('deny', 'deny', 'deny', 'deny', 'allow');
 /** Nobody's browser session: only a connection's own token, which only an admin can get (tests/connector.test.ts). */
@@ -49,7 +54,7 @@ export const BEARER = row('deny', 'deny', 'deny', 'deny', 'deny');
 
 /**
  * Every export of every 'use server' module (src/app/actions.ts, src/app/measure-actions.ts, src/app/suggest-actions.ts,
- * src/app/claude-actions.ts). The
+ * src/app/claude-actions.ts, src/app/forum-actions.ts). The
  * type makes a missing row a compile error too; the test also finds new 'use server' files.
  */
 export const ACTION_MATRIX = {
@@ -103,11 +108,21 @@ export const ACTION_MATRIX = {
   openToJoinAction: GROUP_LEADER,
   addCoLeaderAction: GROUP_LEADER,
   removeCoLeaderAction: GROUP_LEADER,
+  // a group's forum (src/app/forum-actions.ts)
+  startThreadAction: GROUP_FORUM,
+  replyAction: GROUP_FORUM,
+  editPostAction: GROUP_FORUM,
+  reportPostAction: GROUP_FORUM,
+  markForumReadAction: GROUP_FORUM,
+  deletePostAction: MEMBER, // their own post, even after leaving the group
+  deleteLeftPostsAction: MEMBER,
+  moderatePostAction: ADMIN, // leaders and co-leaders can't hide posts
+  handleReportAction: ADMIN,
   // password reset
   requestPasswordReset: PUBLIC,
   issueResetLink: ADMIN,
   resetPassword: PUBLIC,
-} as const satisfies Record<keyof typeof import('@/app/actions') | keyof typeof import('@/app/measure-actions') | keyof typeof import('@/app/suggest-actions') | keyof typeof import('@/app/claude-actions'), AuthzRow>;
+} as const satisfies Record<keyof typeof import('@/app/actions') | keyof typeof import('@/app/measure-actions') | keyof typeof import('@/app/suggest-actions') | keyof typeof import('@/app/claude-actions') | keyof typeof import('@/app/forum-actions'), AuthzRow>;
 
 /**
  * Every page.tsx and route.ts under src/app, by its route path. Public pages are listed too, so
@@ -168,6 +183,8 @@ export const ROUTE_MATRIX = {
   // members
   '/account': MEMBER,
   '/you': MEMBER,
+  // their own forum posts, in every group
+  '/groups/posts': MEMBER,
   // anyone but an admin is told it isn't for them; no code is made (src/app/[lang]/oauth/authorize)
   '/oauth/authorize': MEMBER,
   '/course/complete': MEMBER,
@@ -190,7 +207,14 @@ export const ROUTE_MATRIX = {
   '/facilitate/groups/[id]': GROUP_LEADER,
   '/facilitate/groups/[id]/card': GROUP_LEADER,
   '/facilitate/groups/[id]/week': GROUP_LEADER,
+  // a group's forum: members too. A 404 for everyone else, as for a group that doesn't exist
+  '/groups/[id]': GROUP_FORUM,
+  '/groups/[id]/new': GROUP_FORUM,
+  '/groups/[id]/[thread]': GROUP_FORUM,
+  // only for a member of the group: none of these roles is one
+  '/groups/[id]/leave': row('deny', 'deny', 'deny', 'deny', 'deny'),
   // admins
+  '/facilitate/forum-reports': ADMIN,
   '/facilitate/measures': ADMIN,
   '/facilitate/suggestions': ADMIN,
   '/facilitate/content': ADMIN,
