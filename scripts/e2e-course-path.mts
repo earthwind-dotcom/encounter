@@ -116,7 +116,7 @@ const law = await page.locator('.course-path [data-part="law"] [data-stop]').eva
 expect(law.join(',') === '15,20,21,22', `member /study/law: Law should walk lessons 15, 20, 21, 22 in that order (got ${law.join(',')})`);
 expect(/Lesson 2/.test((await stop(page, 20).textContent()) ?? ''), 'member /study/law: lesson 20 shows as Lesson 2, its place in its course');
 expect(/Step 2 · Investigate/.test((await stop(page, 20).textContent()) ?? ''), 'member /study/law: a kind lesson says which step it walks');
-expect((await page.locator('[aria-label$="opens after On Its Own Terms"]').count()) === 1, 'member /study/law: a new learner sees the course lock');
+expect((await page.locator('[data-course-lock]').count()) === 1, 'member /study/law: a new learner sees the course lock');
 await axe(page, 'member /study/law');
 
 // Dark theme: the same path keeps AA contrast.

@@ -29,6 +29,9 @@ import { getLessons, STUDY_PARTS, type StudyPart } from '@/lib/study';
 import { getPractices } from '@/lib/practices';
 import { completedKeys } from '@/lib/learner';
 import { lastVisits, pickUp } from '@/lib/last-visited';
+import { openCourses } from '@/lib/course-access';
+import { openLessonNumbers } from '@/lib/study-tracks';
+import { GROUP_COURSES, isStudyCourse } from '@/lib/group-course';
 import { stageOf } from '@/lib/repo';
 import { courseKey } from '@/lib/courses';
 import { cohortsForMember } from '@/lib/cohorts';
@@ -126,9 +129,9 @@ const Y = {
     pt: 'Seu facilitador vê quais sessões você marcou como feitas. Nunca suas notas, e nunca a pergunta privada.',
   },
   groupSeesStudy: {
-    en: 'Your group is working through On Its Own Terms. Your facilitator sees which lessons you’ve marked done. Never your notes, your notebook or the private question.',
-    es: 'Tu grupo está haciendo En sus propios términos. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas, tu cuaderno ni la pregunta privada.',
-    pt: 'Seu grupo está fazendo Nos termos dela. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas, seu caderno nem a pergunta privada.',
+    en: 'Your group is working through {course}. Your facilitator sees which lessons you’ve marked done. Never your notes, your notebook or the private question.',
+    es: 'Tu grupo está haciendo {course}. Tu facilitador ve qué lecciones marcaste como hechas. Nunca tus notas, tu cuaderno ni la pregunta privada.',
+    pt: 'Seu grupo está fazendo {course}. Seu facilitador vê quais lições você marcou como feitas. Nunca suas notas, seu caderno nem a pergunta privada.',
   },
   groupNone: { en: 'Doing this with a group? Join with the code your facilitator gave you.', es: '¿Lo haces con un grupo? Únete con el código que te dio tu facilitador.', pt: 'Está fazendo isso com um grupo? Entre com o código que seu facilitador deu.' },
   groupManage: { en: 'Manage', es: 'Administrar', pt: 'Gerenciar' },
@@ -211,7 +214,7 @@ export default async function YouPage() {
   // The study card is On Its Own Terms; the six kinds-of-writing courses have their own pages.
   const lessons = allLessons.filter((l) => l.track === 'basics');
   const rings = homeProgress(done, { course: sessions.length, study: lessons.map((l) => l.n) });
-  const target = pickUp(visits.lesson, done, { course: sessions.length, study: allLessons.map((l) => l.n) });
+  const target = pickUp(visits.lesson, done, { course: sessions.length, study: openLessonNumbers(allLessons, await openCourses(db, user, done, allLessons)) });
   const courseStates = pathStates(sessions.map((s) => s.n), done, currentIn(target, 'course'), 'course');
   const studyStates = pathStates(lessons.map((l) => l.n), done, currentIn(target, 'study'), 'study');
 
@@ -436,7 +439,7 @@ export default async function YouPage() {
             <>
               <h2 id="you-group-h" className="mt-1.5 text-title font-medium leading-tight">{group.name}</h2>
               {group.facilitator_name && <p className="sans mt-1 text-small text-[var(--ink-soft)]">{c('with')} {group.facilitator_name}</p>}
-              <p className="sans mt-3 flex gap-2 text-micro leading-relaxed text-[var(--ink-soft)]"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" /> {c(group.course === 'study' ? 'groupSeesStudy' : 'groupSees')}</p>
+              <p className="sans mt-3 flex gap-2 text-micro leading-relaxed text-[var(--ink-soft)]"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" /> {c(isStudyCourse(group.course) ? 'groupSeesStudy' : 'groupSees').replace('{course}', pick(GROUP_COURSES[group.course].name, lang))}</p>
               <ForumDoors doors={doors} lang={lang} named={doors.length > 1 || doors[0]?.id !== group.id} />
               <Link href={lhref(lang, '/account#group')} className="hit sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium">{c('groupManage')} <ArrowRight size={14} aria-hidden="true" /></Link>
             </>

@@ -425,8 +425,33 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
     `,
   },
   {
-    // 18 belongs to another branch (its courses). The runner works from the set of ids already applied, so either can
-    // ship first; keep this list in id order when the two meet.
+    id: 18,
+    name: 'groups: each reading course on its own, a register per course, and groups open to join',
+    sql: `
+      ALTER TABLE cohorts DROP CONSTRAINT IF EXISTS cohorts_course_check;
+      ALTER TABLE cohorts ADD CONSTRAINT cohorts_course_check CHECK (course IN ('course', 'study', 'study-law', 'study-story', 'study-parable', 'study-poetry', 'study-prophecy', 'study-letter'));
+      -- Listed on its course's page for a reader without a group to join. Off until its leader says so.
+      ALTER TABLE cohorts ADD COLUMN IF NOT EXISTS open_to_join boolean NOT NULL DEFAULT false;
+
+      -- A meeting's number means nothing without its course: a group that goes on to its next course
+      -- starts a new register, and the old one stays with the course it was for.
+      DO $do$
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'cohort_attendance' AND column_name = 'course') THEN
+          ALTER TABLE cohort_attendance ADD COLUMN course text;
+          UPDATE cohort_attendance a SET course = c.course FROM cohorts c WHERE c.id = a.cohort_id;
+          ALTER TABLE cohort_attendance ALTER COLUMN course SET NOT NULL;
+          ALTER TABLE cohort_attendance DROP CONSTRAINT cohort_attendance_pkey;
+          ALTER TABLE cohort_attendance ADD PRIMARY KEY (cohort_id, course, session_n, user_id);
+          -- The undo copies name a row by its key, so they need the course too.
+          UPDATE claude_changes x SET row_key = x.row_key || jsonb_build_object('course', c.course) FROM cohorts c
+           WHERE x.tbl = 'cohort_attendance' AND c.id = (x.row_key ->> 'cohort_id')::int AND NOT x.row_key ? 'course';
+        END IF;
+      END $do$;
+      CREATE OR REPLACE TRIGGER zz_claude_capture AFTER INSERT OR UPDATE OR DELETE ON cohort_attendance FOR EACH ROW EXECUTE FUNCTION claude_capture('cohort_id', 'course', 'session_n', 'user_id');
+    `,
+  },
+  {
     id: 19,
     name: 'group forums: threads, posts, what each person has seen, reports and moderation',
     sql: `

@@ -41,7 +41,7 @@ export default async function NewThread({ params, searchParams }: Props) {
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-10">
         <div className="grid gap-5">
           <CrisisHelp lang={lang} />
-          <WhoReads lang={lang} className="px-1" />
+          <WhoReads lang={lang} open={!!group.open_to_join} className="px-1" />
         </div>
         <div className="paper rounded-surface p-5 sm:p-9">
           <StartForm lang={lang} group={group.id} lessons={lessons} title={cleanLine(sp.title).slice(0, LIMITS.title)} item={item} />

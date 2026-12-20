@@ -104,7 +104,7 @@ export default async function Thread({ params }: Props) {
         ) : (
           <div className="paper mt-6 grid gap-5 p-5 sm:p-8" id="reply">
             <CrisisStrip lang={lang} />
-            <WhoReads lang={lang} />
+            <WhoReads lang={lang} open={!!group.open_to_join} />
             <div className="border-t border-[var(--rule)] pt-5"><ReplyForm lang={lang} group={group.id} thread={thread.id} /></div>
           </div>
         )}

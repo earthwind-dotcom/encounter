@@ -1,12 +1,14 @@
 import { randomInt } from 'node:crypto';
 import type { Db } from './db';
 import { firstName } from './join';
-import { asGroupCourse, progressPrefix, unitNumber, type GroupCourse } from './group-course';
+import { asGroupCourse, kindOf, progressPrefix, unitNumber, type GroupCourse } from './group-course';
+import { groupUnits } from './group-units';
+import type { KindTrack } from './study-tracks';
 import { isClockTime, isIsoDate } from './schedule';
 
 /**
- * Cohorts: a group working through a course with a facilitator (and any co-leaders): Come and See or
- * On Its Own Terms (`course`, migration 15). A member shares which sessions or lessons of that
+ * Cohorts: a group working through a course with a facilitator (and any co-leaders): Come and See,
+ * On Its Own Terms or one of the six kinds-of-writing courses (`course`, migrations 15 and 18). A member shares which sessions or lessons of that
  * course they've marked done, and the leaders keep a register of who came to each meeting
  * (migration 16). Notes and "where are you with Jesus" stay private: nothing in this file reads them.
  */
@@ -18,8 +20,10 @@ export interface Cohort {
   facilitator_name?: string | null;
   starts_on: string | null;
   archived: boolean;
-  /** Which course the group runs: 'course' (Come and See) or 'study' (On Its Own Terms). */
+  /** Which course the group runs (src/lib/group-course.ts). */
   course: GroupCourse;
+  /** Listed on its course's page, so a reader without a group can join it there (migration 18). */
+  open_to_join?: boolean;
   /** 0 = Sunday … 6 = Saturday; null means the weekday of starts_on. */
   meets_weekday?: number | null;
   /** '19:00', or null. */
@@ -29,7 +33,7 @@ export interface Cohort {
   coleads?: boolean;
 }
 
-const COLS = 'c.id, c.name, c.code, c.facilitator_id, c.starts_on::text, c.archived, c.course, c.meets_weekday, c.meets_at, c.place';
+const COLS = 'c.id, c.name, c.code, c.facilitator_id, c.starts_on::text, c.archived, c.course, c.open_to_join, c.meets_weekday, c.meets_at, c.place';
 const withCourse = <T extends { course: unknown }>(r: T) => ({ ...r, course: asGroupCourse(r.course) });
 
 // No 0/O, 1/I/L: codes are read aloud across a table and typed on phones.
@@ -94,6 +98,44 @@ export async function isCohortMember(db: Db, userId: number, cohortId: number): 
   return rows.length > 0;
 }
 
+/**
+ * The kinds-of-writing courses this person's groups run: as a member or a co-leader, archived groups
+ * included (they read it together; putting the group away doesn't close the course).
+ */
+export async function groupTracks(db: Db, userId: number): Promise<Set<KindTrack>> {
+  const rows = await db.query<{ course: string }>(
+    `SELECT DISTINCT c.course FROM cohorts c
+      WHERE EXISTS (SELECT 1 FROM cohort_members m WHERE m.cohort_id = c.id AND m.user_id = $1)
+         OR EXISTS (SELECT 1 FROM cohort_leaders l WHERE l.cohort_id = c.id AND l.user_id = $1)`,
+    [userId],
+  );
+  return new Set(rows.map((r) => kindOf(asGroupCourse(r.course))).filter((k) => k !== null));
+}
+
+/**
+ * Groups their leader has listed for a course, for a member who has no group for it. Never the place
+ * (it can be someone's home), the code, or who is in it; the leader by first name only.
+ */
+export interface OpenGroup { id: number; name: string; leader: string | null; starts_on: string | null; meets_weekday: number | null; meets_at: string | null }
+export async function openGroups(db: Db, course: GroupCourse): Promise<OpenGroup[]> {
+  const rows = await db.query<OpenGroup>(
+    `SELECT c.id, c.name, u.name AS leader, c.starts_on::text, c.meets_weekday, c.meets_at
+       FROM cohorts c LEFT JOIN users u ON u.id = c.facilitator_id
+      WHERE c.course = $1 AND c.open_to_join AND NOT c.archived ORDER BY c.starts_on NULLS LAST, c.id`,
+    [course],
+  );
+  return rows.map((r) => ({ ...r, leader: firstName(r.leader) || null }));
+}
+
+/** Join a listed group from its course's page. The caller has checked On Its Own Terms is finished. */
+export async function joinOpenGroup(db: Db, userId: number, cohortId: number): Promise<Cohort | null> {
+  if (!Number.isInteger(cohortId) || cohortId <= 0) return null;
+  const rows = await db.query<Cohort>(`SELECT ${COLS} FROM cohorts c WHERE c.id = $1 AND c.open_to_join AND NOT c.archived`, [cohortId]);
+  if (!rows[0] || !kindOf(asGroupCourse(rows[0].course))) return null;
+  await db.query('INSERT INTO cohort_members (cohort_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [cohortId, userId]);
+  return withCourse(rows[0]);
+}
+
 export async function leaveCohort(db: Db, userId: number, cohortId: number): Promise<void> {
   await db.query('DELETE FROM cohort_members WHERE cohort_id = $1 AND user_id = $2', [cohortId, userId]);
   // Their register goes with them: a leader keeps no record of someone who has left.
@@ -134,10 +176,11 @@ export async function cohortForFacilitator(db: Db, user: { id: number; role: str
 
 /**
  * Switch the course a group runs. Nothing a member did is touched: their progress in both courses
- * is theirs and stays; the leader's grid simply reads the other course's keys.
+ * is theirs and stays; the leader's grid and register show the course it runs now, and going back
+ * shows the old ones again. The group stops being listed until its leader lists it for the new course.
  */
 export async function setCohortCourse(db: Db, cohortId: number, course: GroupCourse): Promise<void> {
-  await db.query('UPDATE cohorts SET course = $1 WHERE id = $2', [asGroupCourse(course), cohortId]);
+  await db.query('UPDATE cohorts SET open_to_join = open_to_join AND course = $1, course = $1 WHERE id = $2', [asGroupCourse(course), cohortId]);
 }
 
 /** One group, for its leaders' page. Callers check groupRole first. */
@@ -166,6 +209,15 @@ export async function groupRole(db: Db, user: { id: number; role: string } | nul
   return null;
 }
 
+/** List a group on its course's page, or take it off. The leader and admins only; only the six are listed. */
+export async function setOpenToJoin(db: Db, actor: Actor, cohortId: number, open: boolean): Promise<GroupResult> {
+  if (!(await canManageCohort(db, actor, cohortId))) return forbidden;
+  const cohort = await getCohort(db, cohortId);
+  if (!cohort || !kindOf(cohort.course)) return forbidden;
+  await db.query('UPDATE cohorts SET open_to_join = $2 WHERE id = $1', [cohortId, open]);
+  return { ok: true };
+}
+
 /** The leader and admins own a group: they archive it and choose its co-leaders. */
 export async function canManageCohort(db: Db, user: { id: number; role: string }, cohortId: number): Promise<boolean> {
   const role = await groupRole(db, user, cohortId);
@@ -186,8 +238,8 @@ export interface MemberProgress {
 }
 
 /**
- * Which sessions (Come and See) or lessons (On Its Own Terms) each member has marked done, for
- * the course the group runs. Deliberately nothing else: `done` holds session or lesson numbers (the
+ * Which sessions (Come and See) or lessons (a reading course) each member has marked done, for
+ * the course the group runs: never another course's. Deliberately nothing else: `done` holds session or lesson numbers (the
  * lesson's id, `study:N`), never notes, notebook entries, practices or the stage question.
  */
 export async function cohortProgress(db: Db, cohortId: number, course: GroupCourse = 'course'): Promise<MemberProgress[]> {
@@ -199,11 +251,12 @@ export async function cohortProgress(db: Db, cohortId: number, course: GroupCour
       ORDER BY u.name`,
     [cohortId, progressPrefix(course)],
   );
+  const own = new Set(groupUnits(course, 'en').map((u) => u.n));
   const byUser = new Map<number, MemberProgress>();
   for (const r of rows) {
     const m = byUser.get(r.user_id) ?? { user_id: r.user_id, name: r.name, joined_at: new Date(r.joined_at).toISOString(), done: [] };
     const n = r.item_key ? unitNumber(course, r.item_key) : null;
-    if (n !== null) m.done.push(n);
+    if (n !== null && own.has(n)) m.done.push(n);
     byUser.set(r.user_id, m);
   }
   return [...byUser.values()];
@@ -249,9 +302,9 @@ export async function setSkip(db: Db, actor: Actor, cohortId: number, date: stri
 
 export interface AttendanceRow { session_n: number; user_id: number; present: boolean }
 
-/** The register, for the group's leaders only. Callers check groupRole first. */
+/** The register for the course the group runs now, for its leaders only. Callers check groupRole first. */
 export async function cohortAttendance(db: Db, cohortId: number): Promise<AttendanceRow[]> {
-  return db.query<AttendanceRow>('SELECT session_n, user_id, present FROM cohort_attendance WHERE cohort_id = $1 ORDER BY session_n', [cohortId]);
+  return db.query<AttendanceRow>('SELECT a.session_n, a.user_id, a.present FROM cohort_attendance a JOIN cohorts c ON c.id = a.cohort_id AND c.course = a.course WHERE a.cohort_id = $1 ORDER BY a.session_n, a.user_id', [cohortId]);
 }
 
 /**
@@ -271,14 +324,14 @@ export async function recordAttendance(db: Db, actor: Actor, cohortId: number, s
   const present = new Set(presentIds);
   await db.tx(async (t) => {
     // One register at a time per group, then its members. NO KEY: saves that only need the group to exist don't wait.
-    await t.query('SELECT 1 FROM cohorts WHERE id = $1 FOR NO KEY UPDATE', [cohortId]);
+    const [{ course }] = await t.query<{ course: string }>('SELECT course FROM cohorts WHERE id = $1 FOR NO KEY UPDATE', [cohortId]);
     await holdMembers(t, cohortId);
     const members = (await t.query<{ user_id: number }>('SELECT user_id FROM cohort_members WHERE cohort_id = $1 ORDER BY user_id', [cohortId])).map((r) => r.user_id);
     for (const id of members) {
       await t.query(
-        `INSERT INTO cohort_attendance (cohort_id, session_n, user_id, present, recorded_by) VALUES ($1, $2, $3, $4, $5)
-         ON CONFLICT (cohort_id, session_n, user_id) DO UPDATE SET present = EXCLUDED.present, recorded_by = EXCLUDED.recorded_by, recorded_at = now()`,
-        [cohortId, sessionN, id, present.has(id), actor.id],
+        `INSERT INTO cohort_attendance (cohort_id, course, session_n, user_id, present, recorded_by) VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (cohort_id, course, session_n, user_id) DO UPDATE SET present = EXCLUDED.present, recorded_by = EXCLUDED.recorded_by, recorded_at = now()`,
+        [cohortId, course, sessionN, id, present.has(id), actor.id],
       );
     }
   });

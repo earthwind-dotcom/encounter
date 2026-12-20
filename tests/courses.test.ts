@@ -125,11 +125,12 @@ describe('everything else reads the registry', () => {
   });
 
   it('groups can run every course in the registry, with its prefix and words', () => {
-    expect(GROUP_COURSE_IDS).toEqual(COURSE_IDS);
+    // Plus the six kinds-of-writing courses, which share the study's lessons (tests/group-course.test.ts).
+    expect(GROUP_COURSE_IDS.slice(0, COURSE_IDS.length)).toEqual(COURSE_IDS);
     for (const c of COURSE_IDS) {
       expect(progressPrefix(c)).toBe(coursePrefix(c));
       expect(GROUP_COURSES[c].name).toBe(COURSES[c].labels.name);
-      expect(groupUnits(c, 'en')).toEqual(COURSE_CONTENT[c].units('en'));
+      if (c !== 'study') expect(groupUnits(c, 'en')).toEqual(COURSE_CONTENT[c].units('en'));
     }
   });
 
@@ -159,7 +160,7 @@ describe('group progress per course', () => {
       await joinCohort(db, member.id, g.code);
       const [row] = await cohortProgress(db, g.id, c);
       expect(row.user_id).toBe(member.id);
-      expect([...row.done].sort((a, b) => a - b), c).toEqual(c === 'course' ? [1, 2] : [1, 20]);
+      expect([...row.done].sort((a, b) => a - b), c).toEqual(c === 'course' ? [1, 2] : [1]);
     }
   });
 });

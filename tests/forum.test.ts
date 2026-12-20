@@ -4,14 +4,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestDb, migrate, type Db } from '@/lib/db';
 import { createSession, SESSION_COOKIE, throttle } from '@/lib/auth';
-import { joinCohort, leaveCohort, removeCoLeader, removeMember } from '@/lib/cohorts';
+import { joinCohort, joinOpenGroup, leaveCohort, openGroups, removeCoLeader, removeMember, setOpenToJoin } from '@/lib/cohorts';
 import { MIGRATIONS } from '@/lib/migrations';
 import * as F from '@/lib/forum';
 import { FORUM, ERRORS, REASONS, ago } from '@/lib/forum-copy';
 import { LIMITS, cleanBody, cleanLine, excerpt, linkify, toId } from '@/lib/forum-text';
 import { notifyForumReport } from '@/lib/forum-notify';
 import { PlainText } from '@/components/forum/parts';
-import { GROUP_PRIVACY, GROUP_PRIVACY_STUDY } from '@/lib/join';
+import { GROUP_COURSE_IDS } from '@/lib/group-course';
+import { GROUP_PRIVACY, GROUP_PRIVACY_STUDY, groupPrivacy } from '@/lib/join';
 import { groupUnits } from '@/lib/group-units';
 import { writingsToMarkdown } from '@/lib/you';
 import { LANGS } from '@/lib/i18n';
@@ -110,6 +111,8 @@ describe('who can open a forum', () => {
       for (const Page of Object.values(pages)) for (const id of [w.a.id, 99_999_999, 'nope', '9'.repeat(30)]) await expect(Page(props(id))).rejects.toThrow('NEXT_NOT_FOUND');
       // The name of a private group never reaches the title.
       expect((await generateMetadata(props(w.a.id))).title).toBeUndefined();
+      const leaders = await import('@/app/[lang]/facilitate/groups/[id]/page');
+      expect(JSON.stringify(await leaders.generateMetadata(props(w.a.id)))).toBe(JSON.stringify(await leaders.generateMetadata(props(99_999_999))));
     }
     // Signed out: sign in, for any id.
     await as(null);
@@ -142,6 +145,33 @@ describe('who can open a forum', () => {
     await shut(w.cole);
     await db.query('UPDATE cohorts SET facilitator_id = NULL WHERE id = $1', [w.a.id]);
     await shut(w.lea);
+  });
+
+  it('an open group: a newcomer without a code reads what came before, the page warns everyone, and leaving or removal shuts it', async () => {
+    const w = await world();
+    await db.query(`UPDATE cohorts SET course = 'study-law' WHERE id = $1`, [w.a.id]);
+    const { thread, post } = await w.start(w.ana, w.a, 'Before', 'written before they came');
+    const forumPage = async (u: U) => {
+      await as(u);
+      const Page = (await import('@/app/[lang]/groups/[id]/page')).default;
+      return renderToStaticMarkup(await Page({ params: Promise.resolve({ id: String(w.a.id) }), searchParams: Promise.resolve({}) }));
+    };
+    expect(await forumPage(w.ana)).not.toContain('data-forum-open');
+    expect(await setOpenToJoin(db, w.lea, w.a.id, true)).toEqual({ ok: true });
+    // Being listed shows an outsider the group's name, and nothing of its forum.
+    expect(await F.forumAccess(db, w.out, w.a.id)).toBeNull();
+    expect(JSON.stringify(await openGroups(db, 'study-law'))).not.toMatch(/Before|written|forum/);
+    expect(await forumPage(w.ana)).toContain('data-forum-open');
+
+    await joinOpenGroup(db, w.out.id, w.a.id);
+    const t = (await F.getThread(db, await w.see(w.out), w.out.id, thread))!;
+    expect(t.posts[0]).toMatchObject({ body: 'written before they came', unread: false });
+    await leaveCohort(db, w.out.id, w.a.id);
+    expect(await F.forumAccess(db, w.out, w.a.id)).toBeNull();
+    await joinOpenGroup(db, w.out.id, w.a.id);
+    await removeMember(db, w.lea, w.a.id, w.out.id);
+    expect(await F.forumAccess(db, w.out, w.a.id)).toBeNull();
+    expect(await F.reportPost(db, w.out, w.a.id, post, { reason: 'spam' })).toEqual({ error: 'gone' });
   });
 
   it('a leader whose facilitator role is taken away loses it too', async () => {
@@ -195,8 +225,13 @@ describe('writing', () => {
     const key = groupUnits('course', 'en')[2].key;
     expect(await F.startThread(db, w.ana, w.a.id, { title: 'a', body: 'b', item: key })).toMatchObject({ ok: true });
     for (const item of ['study:3', 'course:999', 'question:hell', '../etc', 'course:3 ']) expect(await F.startThread(db, w.ana, w.a.id, { title: 'a', body: 'b', item })).toEqual({ error: 'lesson' });
-    await db.query(`UPDATE cohorts SET course = 'study' WHERE id = $1`, [w.a.id]);
-    expect(await F.startThread(db, w.ana, w.a.id, { title: 'a', body: 'b', item: groupUnits('study', 'en')[0].key })).toMatchObject({ ok: true });
+    // Every course a group can run takes its own lessons, and not another course's.
+    for (const [i, course] of GROUP_COURSE_IDS.entries()) {
+      await db.query('UPDATE cohorts SET course = $2 WHERE id = $1', [w.a.id, course]);
+      const other = GROUP_COURSE_IDS[(i + 1) % GROUP_COURSE_IDS.length];
+      expect(await F.startThread(db, w.ana, w.a.id, { title: 'a', body: 'b', item: groupUnits(course, 'en')[0].key }), course).toMatchObject({ ok: true });
+      expect(await F.startThread(db, w.ana, w.a.id, { title: 'a', body: 'b', item: groupUnits(other, 'en')[0].key }), course).toEqual({ error: 'lesson' });
+    }
   });
 
   it('keeps to the limits, without cutting anyone off silently', async () => {
@@ -495,9 +530,16 @@ describe('promises', () => {
   });
   it('the join page says who reads a post and that it outlasts leaving', () => {
     for (const g of [GROUP_PRIVACY, GROUP_PRIVACY_STUDY]) {
-      expect(g.en).toMatch(/forum, everyone in the group, its leaders and Encounter’s admins can read it.*stays there if you leave/);
-      expect(g.es).toMatch(/foro del grupo.*ahí se queda si sales/);
-      expect(g.pt).toMatch(/fórum do grupo.*fica lá se você sair/);
+      expect(g.en).toMatch(/forum, everyone in the group, people who join later, its leaders and Encounter’s admins can read it with your name.*stays there if you leave/);
+      expect(g.es).toMatch(/foro del grupo.*quienes se unan después.*Ahí se queda si sales/);
+      expect(g.pt).toMatch(/fórum do grupo.*quem entrar depois.*fica lá se você sair/);
+    }
+  });
+  it('every course’s privacy sentence names the course and carries the forum promise', () => {
+    for (const c of GROUP_COURSE_IDS) {
+      expect(groupPrivacy(c, 'en'), c).toContain('forum, everyone in the group, people who join later, its leaders and Encounter’s admins can read it');
+      expect(groupPrivacy(c, 'es'), c).toContain('foro del grupo');
+      expect(groupPrivacy(c, 'pt'), c).toContain('fórum do grupo');
     }
   });
   it('crisis help and who reads it come before every writing box', () => {

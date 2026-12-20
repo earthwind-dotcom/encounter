@@ -104,7 +104,7 @@ export default async function Forum({ params, searchParams }: Props) {
         </section>
 
         <aside className="lg:sticky lg:top-28">
-          <div className="well p-5"><WhoReads lang={lang} /></div>
+          <div className="well p-5"><WhoReads lang={lang} open={!!group.open_to_join} /></div>
           {mine > 0 && <Link href={lhref(lang, '/groups/posts')} className="sans mt-3 inline-flex min-h-11 items-center gap-1.5 px-1 text-small font-medium">{c('mine')} <ArrowRight size={14} aria-hidden="true" /></Link>}
         </aside>
       </div>

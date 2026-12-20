@@ -2,7 +2,7 @@ import type { UiCopy, UiText } from './i18n';
 import type { Move, StudyPart } from './study';
 
 /**
- * A short note for the leader of a group running On Its Own Terms, one per part of the course.
+ * A short note for the leader of a group running On Its Own Terms or one of the six, one per part.
  * Plain and pastoral, and it says nothing the lessons don't: how to hold the room for that part.
  * Shown on the group's "this week" page above the lesson. Portuguese is not yet reviewed by a
  * native speaker.
@@ -77,11 +77,12 @@ export const MOVE_NAMES: Record<Move, UiText> = {
 export const GROUP_COURSE_COPY = {
   courseLabel: { en: 'Course', es: 'Curso', pt: 'Curso' },
   chooseCourse: { en: 'What will the group work through?', es: '¿Qué va a trabajar el grupo?', pt: 'O que o grupo vai estudar?' },
+  theSix: { en: 'Six courses, one for each kind of writing', es: 'Seis cursos, uno por cada tipo de escrito', pt: 'Seis cursos, um para cada tipo de texto' },
   change: { en: 'Change course', es: 'Cambiar de curso', pt: 'Mudar de curso' },
   changeHint: {
-    en: 'Switching keeps everyone’s own progress. Your grid just shows the other course.',
-    es: 'Al cambiar, cada persona conserva su propio avance. Tu cuadro simplemente muestra el otro curso.',
-    pt: 'Ao mudar, cada pessoa mantém o próprio progresso. Seu quadro só passa a mostrar o outro curso.',
+    en: 'Switching keeps everyone’s own progress. Your grid and your register start fresh for the new course, and the old ones are here if you switch back. Set a new start date after you switch.',
+    es: 'Al cambiar, cada persona conserva su propio avance. Tu cuadro y tu lista empiezan de nuevo con el otro curso, y los de antes siguen aquí si vuelves. Después de cambiar, pon una nueva fecha de inicio.',
+    pt: 'Ao mudar, cada pessoa mantém o próprio progresso. Seu quadro e sua lista começam do zero no novo curso, e os antigos continuam aqui se você voltar. Depois de mudar, defina uma nova data de início.',
   },
   save: { en: 'Save', es: 'Guardar', pt: 'Salvar' },
   thisWeek: { en: 'This week', es: 'Esta semana', pt: 'Esta semana' },

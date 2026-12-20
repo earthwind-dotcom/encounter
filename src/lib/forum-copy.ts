@@ -20,9 +20,14 @@ export const FORUM = {
   // Who reads it
   whoTitle: { en: 'Who can read this', es: 'Quién puede leer esto', pt: 'Quem pode ler isto' },
   who: {
-    en: 'This isn’t private with one person. Everyone in this group, its leaders and Encounter’s admins can read what you post, with your name.',
-    es: 'Esto no es una conversación privada con una sola persona. Todos en este grupo, quienes lo dirigen y los administradores de Encounter pueden leer lo que publicas, con tu nombre.',
-    pt: 'Esta não é uma conversa particular com uma só pessoa. Todos neste grupo, quem o conduz e os administradores do Encounter podem ler o que você publica, com seu nome.',
+    en: 'This isn’t private with one person. Everyone in this group, its leaders and Encounter’s admins can read what you post, with your name. So can people who join later.',
+    es: 'Esto no es una conversación privada con una sola persona. Todos en este grupo, quienes lo dirigen y los administradores de Encounter pueden leer lo que publicas, con tu nombre. También quienes se unan después.',
+    pt: 'Esta não é uma conversa particular com uma só pessoa. Todos neste grupo, quem o conduz e os administradores do Encounter podem ler o que você publica, com seu nome. Quem entrar depois também.',
+  },
+  openGroup: {
+    en: 'This group is open right now: people can join it without being given a code.',
+    es: 'Este grupo está abierto ahora: la gente puede unirse sin que le den un código.',
+    pt: 'Este grupo está aberto agora: as pessoas podem entrar sem receber um código.',
   },
   others: {
     en: 'Tell your own story, and leave other people’s stories to them.',

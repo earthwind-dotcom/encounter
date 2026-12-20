@@ -43,12 +43,12 @@ export function AboutItem({ itemKey, lang }: { itemKey: string; lang: Lang }) {
  * Who reads a post, said before anyone writes one, and where to take something private instead.
  * Same promises as Talk and the safeguarding page.
  */
-export function WhoReads({ lang, className = '' }: { lang: Lang; className?: string }) {
+export function WhoReads({ lang, open = false, className = '' }: { lang: Lang; /** Listed on its course's page, so strangers to the leader can join. */ open?: boolean; className?: string }) {
   const c = (k: keyof typeof FORUM) => pick(FORUM[k], lang);
   return (
     <section aria-labelledby="who-reads" className={`sans ${className}`} data-forum-who>
       <h2 id="who-reads" className="flex items-center gap-2 text-ui font-semibold"><Eye size={17} className="shrink-0 text-[var(--accent)]" aria-hidden="true" /> {c('whoTitle')}</h2>
-      <p className="m-0 mt-1.5 text-small leading-relaxed text-[var(--ink-soft)]">{c('who')} {c('others')}</p>
+      <p className="m-0 mt-1.5 text-small leading-relaxed text-[var(--ink-soft)]">{c('who')} {open && <strong className="font-semibold text-[var(--ink)]" data-forum-open>{c('openGroup')} </strong>}{c('others')}</p>
       <p className="m-0 mt-2.5 text-small leading-relaxed text-[var(--ink-soft)]">{c('painful')} <Link href={lhref(lang, '/talk?topic=hurt')} className="font-medium underline underline-offset-2">{c('talk')}</Link>.</p>
       <p className="m-0 mt-2.5 text-small leading-relaxed text-[var(--ink-soft)]">{c('adults')} <Link href={lhref(lang, SAFEGUARDING_PATH)} className="font-medium underline underline-offset-2">{pick(SAFE_LINK, lang)}</Link>.</p>
     </section>
