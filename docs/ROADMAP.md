@@ -256,7 +256,7 @@ In order:
    LPU sources (Theology III's Day of the Lord worksheet and readings: Osborne, Kreitzer, Ryken;
    BIBL 113's prophetic writings unit and Goldingay and Scalise), then grown into a full course.
    *35 and 36 live 2026-12-19* (PR #110; #118 keeps "one like a son of man" debated and says why some
-   doubt Mark 14:62). Lessons 37 to 40 are written and held for Irwin's read (PR #121).
+   doubt Mark 14:62). Lessons 37 to 40 read and approved by Irwin the same day (PR #121): six lessons now.
 2. **Groups run each course on its own.** A group picks Come and See, On Its Own Terms, or one of the
    six; its week grid, register and leader notes follow that course. *Done 2026-12-19.*
 3. **A group or cohort to open the exegetical courses.** Joining a group (or an open, rolling cohort)
@@ -282,9 +282,8 @@ the backups can't be opened.
 **Work still to do**
 
 - **The six courses are thin.** Law, story, parable, poetry and letter have 4 lessons each, prophecy
-  2. College level means a plan per course: objectives, a lesson sequence, readings, assessments.
-  Prophecy first (two lessons live, four more in PR #121), then one course at a time, each with a
-  source check.
+  6. College level means a plan per course: objectives, a lesson sequence, readings, assessments.
+  Prophecy was first; next, one course at a time, each with a source check.
 - **The private source library** (below): set it up with the four scanned books as the pilot.
 - **Source check follow-ups** from the encounter-scholar-check skill (its block follows below).
 - **About, method: no Portuguese page.** `content/about/method.md` has EN and ES only, including the
@@ -295,8 +294,6 @@ the backups can't be opened.
 
 **Decisions for Irwin**
 
-- **PR #121 (prophecy lessons 37 to 40): read and approve.** The calls to judge: Isaiah 53:10, whether
-  the servant dies, Jeremiah 31 and Israel, the sword in Revelation 19, Revelation as a timetable.
 - **Prophecy sources.** Which edition of Osborne, *The Hermeneutical Spiral* was read at LPU (the vault
   file says ch. 11, pp. 275-90; the scan shows ch. 10, pp. 221-34)? Who wrote the *Dictionary of
   Biblical Imagery* article "Day, Day of the Lord"?
