@@ -80,6 +80,20 @@ try {
   for (const p of [ana, ben]) await joinGroup(p.page, BASE, code);
   await look(ana.ctx, `/groups/${id}`, 'empty');
 
+  // The printed table card carries the forum's promise too: every word fits inside the cut lines.
+  // 758px is a letter page inside its margins.
+  const paper = await browser.newContext({ viewport: { width: 758, height: 1000 }, storageState: await admin.storageState() });
+  for (const lang of ['en', 'es']) {
+    await paper.addCookies([{ name: 'enc_lang', value: lang, url: BASE }]);
+    const p = await paper.newPage();
+    await p.goto(`${BASE}/facilitate/groups/${id}/card`, { waitUntil: 'networkidle' });
+    await p.locator('.table-card-name').first().evaluate((e) => (e.textContent = 'Wednesday night at the old public library'));
+    await p.emulateMedia({ media: 'print' });
+    check(await p.locator('.table-card').first().evaluate((e) => e.scrollHeight <= e.clientHeight), `the table card prints whole (${lang})`);
+    await p.close();
+  }
+  await paper.close();
+
   // An outsider can't tell the group is there.
   const real = await zoe.page.goto(`${BASE}/groups/${id}`);
   const realTitle = await zoe.page.title();

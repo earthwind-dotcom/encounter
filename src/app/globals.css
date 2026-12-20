@@ -1439,13 +1439,16 @@ html:has(.annotated) .dawn i { opacity: .38; }
   }
   .table-card-sheet .table-card, .table-card-sheet .table-card + .table-card {
     display: flex; flex-direction: column; justify-content: flex-start; width: auto; margin: 0; border-radius: 0; overflow: hidden;
-    box-shadow: none; outline: 1px dashed #999; outline-offset: -.5px; padding: .25in .32in .22in; break-inside: avoid; font-size: 9pt;
+    box-shadow: none; outline: 1px dashed #999; outline-offset: -.5px; padding: .17in .3in .15in; break-inside: avoid; font-size: 9pt;
   }
-  .table-card-qr { width: 1.6in; height: 1.6in; flex-shrink: 0; margin-top: .1in !important; }
-  .table-card-privacy { margin-top: auto !important; }
-  .table-card-privacy p + p { font-size: 7.5pt !important; line-height: 1.35 !important; }
+  .table-card-kicker { margin-top: .09in !important; }
+  .table-card-qr { width: 1.3in; height: 1.3in; flex-shrink: 0; margin-top: .05in !important; }
+  .table-card-qr ~ p { margin-top: .03in !important; }
+  .table-card-qr ~ p.mono { font-size: 9pt; }
+  .table-card-privacy { margin-top: auto !important; padding-top: .07in; }
+  .table-card-privacy p + p { font-size: 7.2pt !important; line-height: 1.28 !important; margin-top: .02in !important; }
   .shell:has(> .table-card-sheet) { padding-top: 0 !important; }
-  .table-card-name { font-size: 18pt; }
+  .table-card-name { font-size: 16pt; margin-top: .03in !important; }
 }
 
 /* ---------- index pages (/questions, /library, /practices): filter row, entries, shelves ---------- */
