@@ -42,11 +42,15 @@ async function person(name: string): Promise<{ ctx: BrowserContext; page: Page }
   return { ctx, page };
 }
 
-/** Looks at a page at four widths, light and dark: fits the screen, axe clean, and a picture of it. */
+/**
+ * Looks at a page at four widths, light and dark: fits the screen and axe clean. With SHOTS it takes a
+ * picture of every one; without (CI) it opens the widest and narrowest, since check:a11y and
+ * check:layout sweep these screens too.
+ */
 async function look(ctx: BrowserContext, path: string, name: string, langs: readonly string[] = ['en', 'es']) {
   for (const lang of langs) {
     for (const scheme of ['light', 'dark'] as const) {
-      for (const width of [320, 390, 768, 1280]) {
+      for (const width of SHOTS ? [320, 390, 768, 1280] : [320, 1280]) {
         const c = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce', storageState: await ctx.storageState() });
         await c.addCookies([{ name: 'enc_lang', value: lang, url: BASE }]);
         const p = await c.newPage();
@@ -66,7 +70,7 @@ async function look(ctx: BrowserContext, path: string, name: string, langs: read
       }
     }
   }
-  console.log(`  ok  ${name}: fits 320 to 1280, axe clean, light and dark`);
+  console.log(`  ok  ${name}: fits ${SHOTS ? '320 to 1280' : 'the screen'}, axe clean, light and dark`);
 }
 
 try {

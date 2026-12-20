@@ -1,6 +1,7 @@
 ---
 n: 36
 part: prophecy
+order: 5
 title: "Leer lo apocalíptico: Daniel 7 y el que era como un hijo de hombre"
 question: "¿Y si las bestias no son un código de las noticias?"
 step: "Leer una visión"
@@ -29,7 +30,7 @@ notebook:
     kind: long
 published: 2026-12-11
 updated: 2026-12-19
-source_hash: 01feb7a18f91
+source_hash: 8f6b24479096
 ---
 
 ## La idea
@@ -219,6 +220,3 @@ Para ir más lejos: John J. Collins, *The Apocalyptic Imagination* (Eerdmans, 3.
 Ladd, *The Presence of the Future* (Eerdmans, ed. rev., 1974); y el capítulo sobre Apocalipsis en Fee y
 Stuart, *How to Read the Bible for All Its Worth* (Zondervan, 4.ª ed., 2014), que explica cómo funciona
 lo apocalíptico.
-
-La última parte recorre los cuatro pasos en una carta, el tipo de escrito detrás de la mayoría de los
-libros del Nuevo Testamento.
