@@ -62,10 +62,12 @@ describe('privacy page matches the schema', () => {
     expect(PAGE).toMatch(/lasts 60 days/);
     expect(PAGE).toMatch(new RegExp(`after ${RESET_RETENTION_DAYS} days`));
     expect(PAGE).toMatch(new RegExp(`so it can be undone, for ${CLAUDE_RETENTION_DAYS} days`));
-    // docs/OPS.md: the backup job (scripts/backup, #39) is not installed, so the page describes
-    // what exists (the database on Railway, no copies of our own) and promises nothing planned.
-    // When it is installed, rewrite procBackup and k4 (daily 14, weekly 8) and change this check.
-    expect(PAGE).toMatch(/we keep no separate copies of it anywhere else/);
+    // scripts/backup/backup.sh keeps the newest 14 daily and 8 weekly copies: about two months. Said twice, in each language.
+    const script = readFileSync(path.resolve(__dirname, '../scripts/backup/backup.sh'), 'utf8');
+    expect(script).toMatch(/KEEP_DAILY:-14/);
+    expect(script).toMatch(/KEEP_WEEKLY:-8/);
+    for (const says of [/backup copies for up to about two months/g, /hasta por unos dos meses/g, /por até cerca de dois meses/g]) expect(PAGE.match(says)).toHaveLength(2);
+    expect(PAGE).not.toMatch(/no backup copies|no separate copies/);
     expect(PAGE).not.toMatch(/being set up|en preparación|em preparação|Planned|Previsto|once they’re running|cuando funcionen|quando estiverem funcionando/i);
   });
 

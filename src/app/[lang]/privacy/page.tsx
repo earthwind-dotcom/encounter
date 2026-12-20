@@ -28,8 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * Every line here is checked against the code (critic panel F210, F235): who can open what is
  * src/lib/access.ts; what an account stores is the schema in src/lib/migrations.ts; who reads
  * Talk is #36 (admin only, topic-only alert); retention is purge() in src/lib/auth.ts (#50) and
- * docs/OPS.md for backups (#39: the backup job is not installed, so the page says no copies are kept
- * outside Railway; change procBackup and k4 when it is). tests/privacy.test.ts fails when a new
+ * docs/OPS.md for backups (encrypted, newest 14 daily and 8 weekly: procBackup and k4). tests/privacy.test.ts fails when a new
  * table holding a user_id appears without a line here. Change the code, change this page.
  */
 const COPY = {
@@ -177,9 +176,9 @@ const COPY = {
   },
   procBackupB: { en: 'Backups', es: 'Copias de seguridad', pt: 'Cópias de segurança' },
   procBackup: {
-    en: 'The database lives on Railway, and we keep no separate copies of it anywhere else. What you delete is gone from it at once.',
-    es: 'La base de datos está en Railway, y no guardamos copias aparte en ningún otro lugar. Lo que borras desaparece de ella de inmediato.',
-    pt: 'O banco de dados fica na Railway, e não guardamos cópias à parte em nenhum outro lugar. O que você apaga some dele na hora.',
+    en: 'We keep encrypted backup copies for up to about two months, in case something breaks. Something you delete can stay in those until they expire.',
+    es: 'Guardamos copias de seguridad cifradas hasta por unos dos meses, por si algo falla. Lo que borres puede seguir en ellas hasta que venzan.',
+    pt: 'Guardamos cópias de segurança criptografadas por até cerca de dois meses, caso algo dê errado. O que você apagar pode continuar nelas até que expirem.',
   },
   procNone: {
     en: 'Nobody else. No analytics, advertising or tracking companies, and we never sell or share your data.',
@@ -203,9 +202,9 @@ const COPY = {
     pt: 'Para frear quem tenta adivinhar senhas, o servidor conta os acessos que falharam por endereço de rede e e-mail por até uma hora, só na memória. Nunca é gravado.',
   },
   k4: {
-    en: 'Anything you delete is gone from our database at once. We keep no backup copies of our own.',
-    es: 'Lo que borres desaparece de nuestra base de datos de inmediato. No guardamos copias de seguridad propias.',
-    pt: 'O que você apagar some do nosso banco de dados na hora. Não guardamos cópias de segurança próprias.',
+    en: 'Anything you delete is gone from our database at once. We keep encrypted backup copies for up to about two months, in case something breaks. Something you delete can stay in those until they expire.',
+    es: 'Lo que borres desaparece de nuestra base de datos de inmediato. Guardamos copias de seguridad cifradas hasta por unos dos meses, por si algo falla. Lo que borres puede seguir en ellas hasta que venzan.',
+    pt: 'O que você apagar some do nosso banco de dados na hora. Guardamos cópias de segurança criptografadas por até cerca de dois meses, caso algo dê errado. O que você apagar pode continuar nelas até que expirem.',
   },
   k5: {
     en: 'When something breaks, Irwin gets an email naming the page and the error. Never your details, and never anything you wrote.',

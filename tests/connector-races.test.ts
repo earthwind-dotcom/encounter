@@ -6,6 +6,7 @@ import { MIGRATIONS } from '@/lib/migrations';
 import { authenticate, createPasswordReset, createSession, createUser, redeemPasswordReset, resetPurgeClock, SESSION_COOKIE, startSession, throttle, type User } from '@/lib/auth';
 import { leaveCohort, recordAttendance, setSkip } from '@/lib/cohorts';
 import { saveEntry } from '@/lib/notebook';
+import { LANG_HEADER } from '@/lib/lang-url';
 
 /**
  * The Claude connector while other things happen at the same moment: a leader saving the same register, someone leaving
@@ -14,6 +15,7 @@ import { saveEntry } from '@/lib/notebook';
  */
 const REAL = !!process.env.TEST_DATABASE_URL;
 const jar = new Map<string, string>();
+let pageLang = ''; // the language in the address of the page a form is sent from
 let raw: Db; // what the app uses
 let db: Db; // what the code under test is given: `raw`, or `raw` with something happening part way
 vi.mock('next/headers', () => ({
@@ -23,7 +25,7 @@ vi.mock('next/headers', () => ({
     set: (name: string, value: string) => void jar.set(name, value),
     delete: (name: string) => void jar.delete(name),
   }),
-  headers: async () => new Headers({ host: 'localhost' }),
+  headers: async () => new Headers({ host: 'localhost', ...(pageLang ? { [LANG_HEADER]: pageLang } : {}) }),
 }));
 vi.mock('next/cache', async (orig) => ({ ...(await orig<typeof import('next/cache')>()), refresh: () => {}, revalidatePath: () => {} }));
 vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>()), getDb: async () => db }));
@@ -295,9 +297,10 @@ describe('a Talk topic', () => {
     await raw.query('DELETE FROM conversation_requests');
     // Sent from the form in each language, and the words themselves in case an old row holds them.
     for (const lang of ['en', 'es', 'pt']) {
-      jar.set('enc_lang', lang);
+      pageLang = lang;
       for (const topic of ['follow', '']) expect(await send(topic)).toEqual({ ok: true });
     }
+    pageLang = '';
     for (const words of ['I think I want to follow Jesus', 'Creo que quiero seguir a Jesús', 'Acho que quero seguir Jesus']) await raw.query(`INSERT INTO conversation_requests (name, contact, topic, message) VALUES ('Sam', 'sam@example.test', $1, 'Hello')`, [words]);
     const rows = await raw.query<{ id: number; topic: string; lang: string }>('SELECT id, topic, lang FROM conversation_requests ORDER BY id');
     expect(rows.map((r) => [r.topic, r.lang]).slice(0, 6)).toEqual([['follow', 'en'], ['', 'en'], ['follow', 'es'], ['', 'es'], ['follow', 'pt'], ['', 'pt']]);
