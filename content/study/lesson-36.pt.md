@@ -29,7 +29,7 @@ notebook:
     kind: long
 published: 2026-12-11
 updated: 2026-12-19
-source_hash: d8cb74a64ffd
+source_hash: 01feb7a18f91
 ---
 
 ## A ideia
@@ -157,10 +157,13 @@ Enoque e 4 Esdras (por volta do primeiro século) imaginam um "Filho do Homem" o
 julga no fim. *[consensus]* O nome que Jesus mais usa para si mesmo nos Evangelhos é "o Filho do Homem".
 No seu julgamento ele diz: "Vocês verão o Filho do Homem assentado à direita do Poder, e vindo com as
 nuvens do céu" (Marcos 14:62). É Daniel 7:13, aplicado a si mesmo, diante do tribunal que o entregará a
-Roma. *[strong majority]* Em Daniel, o que é dado ao humano é dado ao povo fiel de Deus; Jesus toma o título para
-si, como aquele em quem a história de Israel chega ao seu ponto mais alto. *[our read]* Aquele que fica
-de pé diante do poder da fera e é condenado por ele é aquele a quem o reino é dado. Apocalipse retoma a
-mesma imagem: "ele vem com as nuvens, e todo olho o verá" (Apocalipse 1:7).
+Roma. *[strong majority]* Jesus disse exatamente estas palavras? *[debated: alguns especialistas pensam
+que os primeiros cristãos formaram a frase a partir de Daniel 7 e do Salmo 110; outros pensam que ela
+vem do próprio Jesus]* De qualquer modo, é assim que Marcos quer que você o veja. Em Daniel, o que é
+dado ao humano é dado ao povo fiel de Deus; Jesus toma o título para si, como aquele em quem a história
+de Israel chega ao seu ponto mais alto. *[our read]* Aquele que fica de pé diante do poder da fera e é
+condenado por ele é aquele a quem o reino é dado. Apocalipse retoma a mesma imagem: "ele vem com as
+nuvens, e todo olho o verá" (Apocalipse 1:7).
 
 **Reflita.** Daniel 7 pede que você olhe de novo para o que parece invencível: um sistema, um chefe, um
 hábito, um medo. Visto da sala do trono, é uma fera com pouco tempo. E pergunta como seria você ser humano

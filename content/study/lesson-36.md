@@ -155,15 +155,18 @@ belongs to the Ancient of Days, who will give an everlasting kingdom to a human 
 people who suffered for their faithfulness.* The vision isn't a calendar of the future. It's a way of
 seeing the present truly, and a call to hold on. *[our read]*
 
-**Where it goes next.** Later Jewish writers took up Daniel's figure too: the Similitudes of Enoch and
-4 Ezra (around the first century) picture a heavenly "Son of Man" or "Man" who judges at the end.
+**Where it goes next.** Later Jewish writers took up Daniel's figure too: the Similitudes of Enoch and 4
+Ezra (around the first century) picture a heavenly "Son of Man" or "Man" who judges at the end.
 *[consensus]* Jesus' favorite name for himself in the Gospels is "the Son of Man." At his trial he says:
 "You will see the Son of Man sitting at the right hand of Power, and coming with the clouds of the sky"
 (Mark 14:62). That's Daniel 7:13, applied to himself, in front of the court that will hand him to Rome.
-*[strong majority]* In Daniel what is given to the human one is given to God's faithful people; Jesus takes the title as
-his own, as the one in whom Israel's story comes to its climax. *[our read]* The one who stands before
-the beast's power and is condemned by it is the one to whom the kingdom is given. Revelation picks up
-the same picture: "he is coming with the clouds, and every eye will see him" (Revelation 1:7).
+*[strong majority]* Did Jesus say these exact words? *[debated: some scholars think the first Christians
+shaped the line out of Daniel 7 and Psalm 110; others think it goes back to Jesus himself]* Either way,
+this is how Mark wants you to see him. In Daniel what is given to the human one is given to God's
+faithful people; Jesus takes the title as his own, as the one in whom Israel's story comes to its
+climax. *[our read]* The one who stands before the beast's power and is condemned by it is the one to
+whom the kingdom is given. Revelation picks up the same picture: "he is coming with the clouds, and
+every eye will see him" (Revelation 1:7).
 
 **Reflect.** Daniel 7 asks you to look again at what seems unbeatable: a system, an employer, a
 habit, a fear. Seen from the throne room, it's a beast with a short time. And it asks what it would
