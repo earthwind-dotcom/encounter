@@ -10,6 +10,7 @@ import { getCurrentUser } from '@/lib/session';
 import { siteUrl } from '@/lib/site';
 import { HOME_TITLE, OG_LOCALE, SITE_DESCRIPTION, SITE_NAME, shareImage } from '@/lib/seo';
 import { SiteBody } from '@/components/site-body';
+import { ThemeKeeper } from '@/components/theme-keeper';
 
 /**
  * The fonts are self-hosted (src/app/fonts.css, F204). Only the two faces of the first screen are
@@ -65,6 +66,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={HTML_LANG[lang]} data-elang={lang} suppressHydrationWarning>
       <body>
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
+        {/* The script above runs once a document. A language switch mounts this layout again: see theme-keeper.tsx. */}
+        <ThemeKeeper />
         <SiteBody lang={lang} user={user}>{children}</SiteBody>
       </body>
     </html>
