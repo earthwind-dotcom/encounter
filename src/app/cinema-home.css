@@ -407,6 +407,12 @@ main:has(.cin-home) + footer { margin-top: 4rem; }
   .cin-hero .cin-stage { padding-bottom: calc(76px + 6rem); }
   .cin-hero .cin-foot { position: relative; bottom: auto; margin-top: 2.5rem; }
 }
+/* Stacked on a phone, the session list runs to the foot of the course scene and nothing is pinned above the tab
+   bar: the credit sits under the list, not on its last lines. */
+@media (scripting: none) and (max-width: 1023px), (prefers-reduced-motion: reduce) and (max-width: 1023px) {
+  .cin-course .cin-course-in { padding-bottom: 4.2rem; }
+  .cin-course .cin-credit { bottom: 1rem; }
+}
 
 /* ============================================================
    Touch screens: one flick, one beat.
