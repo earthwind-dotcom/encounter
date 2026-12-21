@@ -1,3 +1,4 @@
+import type { Lang } from './i18n';
 import type { Photo } from './photos';
 
 /**
@@ -33,3 +34,19 @@ export const CINEMA = {
     href: `${C}View_from_the_Mount_of_Beatitudes_panorama,_2019_(01).jpg`,
   },
 } as const;
+
+/**
+ * The place names in the credits of the cinematic home page, for its other two languages (a photograph's own
+ * record is in English). Spellings follow the site's Spanish and Portuguese: Capernaúm and Cafarnaum, mar de
+ * Galilea and mar da Galileia. A place that is not listed here is printed as recorded.
+ */
+const PLACES: Record<string, Record<Exclude<Lang, 'en'>, string>> = {
+  'Mount Arbel, over the Sea of Galilee': { es: 'Monte Arbel, sobre el mar de Galilea', pt: 'Monte Arbel, sobre o mar da Galileia' },
+  'Sea of Galilee': { es: 'Mar de Galilea', pt: 'Mar da Galileia' },
+  'Sea of Galilee from the Mount of Beatitudes': { es: 'El mar de Galilea desde el monte de las Bienaventuranzas', pt: 'O mar da Galileia visto do monte das Bem-aventuranças' },
+  'Wadi Qelt, Judean wilderness': { es: 'Wadi Qelt, desierto de Judea', pt: 'Wadi Qelt, deserto da Judeia' },
+  'Capernaum, Sea of Galilee': { es: 'Capernaúm, mar de Galilea', pt: 'Cafarnaum, mar da Galileia' },
+  Jerusalem: { es: 'Jerusalén', pt: 'Jerusalém' },
+  'British Library, London': { es: 'British Library, Londres', pt: 'British Library, Londres' },
+};
+export const placeName = (place: string, lang: Lang): string => (lang === 'en' ? place : (PLACES[place]?.[lang] ?? place));

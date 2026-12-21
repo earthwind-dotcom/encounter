@@ -7,7 +7,7 @@ import { OFFER_HREF } from '@/lib/routes';
 import { withBadges } from '@/lib/content';
 import type { Photo } from '@/lib/photos';
 import { PHOTOS } from '@/lib/photos';
-import { CINEMA } from '@/lib/cinema-photos';
+import { CINEMA, placeName } from '@/lib/cinema-photos';
 import type { OutlineModule } from '@/components/lms/types';
 import { CinemaMotion } from './cinema-motion';
 
@@ -37,9 +37,9 @@ const W = {
 /** A wide photo filling a tall phone is drawn about 1.5 screens high across, so 100vw would ask for a soft one. */
 const TALL = '(max-aspect-ratio: 3/4) 75vh, max(110vw, 160vh)';
 
-const Credit = ({ p, lang, className = '', note }: { p: Pick<Photo, 'place' | 'credit' | 'license' | 'href'>; lang: Lang; className?: string; note?: string }) => (
+const Credit = ({ p, lang, className = '', note, plate }: { p: Pick<Photo, 'place' | 'credit' | 'license' | 'href'>; lang: Lang; className?: string; note?: string; plate?: string }) => (
   <p className={`cin-credit ${className}`}>
-    {p.place}. {pick(W.photo, lang)}: <a href={p.href} rel="noopener">{p.credit}</a>, {p.license}{note ? ` (${note})` : ''}
+    {plate ? `${plate}, ` : ''}{placeName(p.place, lang)}. {pick(W.photo, lang)}: <a href={p.href} rel="noopener">{p.credit}</a>, {p.license}{note ? ` (${note})` : ''}
   </p>
 );
 
@@ -268,7 +268,7 @@ export function CodexScene({ lang, kicker, title, body, cta, cta2, steps }: { la
             ))}
           </ol>
         </div>
-        <Credit p={{ ...p, place: p.plate ? `${p.plate.object[lang]}, ${p.place}` : p.place }} lang={lang} />
+        <Credit p={p} lang={lang} plate={p.plate?.object[lang]} />
       </Stage>
       <Rests at={[0, 0.44, 1]} />
     </section>
