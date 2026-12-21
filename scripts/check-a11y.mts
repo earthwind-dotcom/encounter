@@ -240,6 +240,40 @@ if (admin.length) {
     else await sweep('admin', admin);
   }
 }
+// A theme chosen by hand survives a language switch. / and /es are one layout, so the switch mounts <html>
+// again and the data-theme the head script set was cleared: a reader on Light dropped to the device's dark
+// until a reload (2026-12-21). Checked on every painted frame, so a flash of the wrong theme fails too.
+if (!only) {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce' });
+  await c.addInitScript(() => { try { localStorage.setItem('enc-theme', 'light'); } catch {} });
+  const p = await c.newPage();
+  await p.goto(`${BASE}/`, { waitUntil: 'load' });
+  await p.evaluate(() => {
+    const w = window as unknown as { __themes: (string | null)[] };
+    w.__themes = [];
+    const tick = () => { w.__themes.push(document.documentElement.dataset.theme ?? null); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  // The button does nothing until the page has hydrated, so press it until the address changes.
+  for (let i = 0; i < 8 && !new URL(p.url()).pathname.startsWith('/es'); i++) {
+    await p.locator('button[lang="es"]').first().evaluate((b) => (b as HTMLButtonElement).click());
+    await p.waitForURL((u) => u.pathname.startsWith('/es'), { timeout: 4000 }).catch(() => {});
+  }
+  await p.waitForTimeout(600);
+  const seen = await p.evaluate(() => ({
+    path: location.pathname,
+    now: document.documentElement.dataset.theme ?? null,
+    frames: (window as unknown as { __themes?: (string | null)[] }).__themes ?? null,
+  }));
+  await c.close();
+  // No frame list means the switch loaded a new document: the head script covers that, so only the end state counts.
+  const wrong = seen.frames ? seen.frames.filter((t) => t !== 'light').length : 0;
+  if (!seen.path.startsWith('/es') || seen.now !== 'light' || wrong !== 0) {
+    await browser.close();
+    console.error(`\nTheme lost on a language switch: chose Light on a dark device, switched to Spanish, and ended on ${seen.path} with data-theme=${seen.now}; ${wrong} of ${seen.frames?.length ?? 0} frames were not Light.`);
+    process.exit(1);
+  }
+}
 await browser.close();
 
 if (process.env.JSON) writeFileSync(process.env.JSON, JSON.stringify(findings, null, 1));
