@@ -444,7 +444,9 @@ async function parity() {
         // The script fallback eases toward the scroll, as the page always did: wait until it has arrived (a slow renderer takes longer).
         if (!native) {
           const where = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'paused').map((a) => Number(a.currentTime).toFixed(2)).join()); // the paused ones are the ones the script moves
-          for (let i = 0, was = await where(); i < 40; i++) { await page.waitForTimeout(250); const now = await where(); if (now === was) break; was = now; }
+          // Three readings in a row that agree, not two: a software renderer (headless Firefox on a heavy scene) can go
+          // a quarter of a second without drawing a frame, and two equal readings then only mean "no frame yet".
+          for (let i = 0, same = 0, was = await where(); i < 140 && same < 3; i++) { await page.waitForTimeout(250); const now = await where(); same = now === was ? same + 1 : 0; was = now; }
         }
         for (const q of mine.filter((k) => `${k.scene}|${k.at[0]}|${k.at[1]}` === spot)) {
           const got = await page.evaluate(({ q }) => {
