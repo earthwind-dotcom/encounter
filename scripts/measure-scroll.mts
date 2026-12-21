@@ -440,7 +440,12 @@ async function parity() {
         const y = kind === 'page' ? f * total : !s ? -1 : kind === 'p' ? s.top + f * s.span : kind === 'arrive' ? s.top - (1 - f) * s.stage : kind === 'handoff' ? s.top + s.span + f * s.stage : s.top - vh * 0.85 + f * Math.max(vh * 0.6, s.height);
         if (y < 0 || (kind === 'p' && s && !s.pinned)) continue;
         await page.evaluate((top) => scrollTo({ top, behavior: 'instant' as ScrollBehavior }), y);
-        await page.waitForTimeout(native ? 350 : 1600); // the script fallback eases toward the scroll, as the page always did
+        await page.waitForTimeout(350);
+        // The script fallback eases toward the scroll, as the page always did: wait until it has arrived (a slow renderer takes longer).
+        if (!native) {
+          const where = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'paused').map((a) => Number(a.currentTime).toFixed(2)).join()); // the paused ones are the ones the script moves
+          for (let i = 0, was = await where(); i < 40; i++) { await page.waitForTimeout(250); const now = await where(); if (now === was) break; was = now; }
+        }
         for (const q of mine.filter((k) => `${k.scene}|${k.at[0]}|${k.at[1]}` === spot)) {
           const got = await page.evaluate(({ q }) => {
             const root = document.querySelector<HTMLElement>(`.${q.scene}`);

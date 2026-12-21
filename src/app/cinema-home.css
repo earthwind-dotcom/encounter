@@ -181,7 +181,8 @@ main:has(.cin-home) + footer { margin-top: 4rem; }
     animation-timeline: --scene; animation-range: contain calc(var(--a) * (100% - var(--u))) contain calc(var(--b) * (100% - var(--u)));
   }
   /* The arrival, measured back from the moment the stage docks. */
-  .cin-open, .cin-open-in { --a: 0; --b: 1; animation: 1s linear both; animation-play-state: var(--cs-play, running); animation-timeline: --scene; animation-range: contain calc((var(--a) - 1) * var(--H)) contain 0px; }
+  /* Longhands on purpose: the build's minifier turns a shorthand without a name (`animation: 1s linear both`) into `animation: none`. */
+  .cin-open, .cin-open-in { --a: 0; --b: 1; animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: var(--cs-play, running); animation-timeline: --scene; animation-range: contain calc((var(--a) - 1) * var(--H)) contain 0px; }
   /* The hand-off: the stage dims and what is on it rises a little while the next scene slides over. */
   .cin-lift { display: block; position: absolute; inset: 0; animation: cx-lift 1s linear both; animation-play-state: var(--cs-play, running); animation-timeline: --scene; animation-range: contain calc(100% - var(--u)) contain 100%; }
   [data-under] > .cin-stage::after { content: ""; position: absolute; inset: 0; z-index: 20; background: #06060f; pointer-events: none; opacity: 0; animation: cx-dim 1s linear both; animation-play-state: var(--cs-play, running); animation-timeline: --scene; animation-range: contain calc(100% - var(--u)) contain 100%; }
