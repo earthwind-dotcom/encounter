@@ -116,8 +116,14 @@ export function SunriseHero({ lang, badge, title, body, ctaQ, ctaC, stats }: { l
           <div className="cin-actions">
             <Link href={lhref(lang, '/questions')} className="btn">{ctaQ} <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link href={lhref(lang, '/course')} className="btn cin-ghost">{ctaC}</Link>
+            {/* The scroll cue, in the empty sky above the buttons. A press goes to the first rest (cinema-motion.tsx);
+                hidden from the keyboard and screen readers, who have the page itself. */}
+            <div className="cin-hint" data-cue aria-hidden="true">
+              <i className="cin-cue" />
+              <span>{pick(W.scroll, lang)}</span>
+              <ArrowDown size={18} />
+            </div>
           </div>
-          <p className="cin-hint" aria-hidden="true"><ArrowDown size={14} /> {pick(W.scroll, lang)}</p>
         </div>
         <Credit p={CINEMA.arbel} lang={lang} note={pick(W.edited, lang)} className="cin-credit-hero" />
       </Stage>

@@ -250,6 +250,10 @@ export function CinemaMotion() {
     if (still) home.querySelectorAll('.cin-part').forEach((n) => n.classList.add('is-lit', 'is-now'));
     redraw();
     settle();
+    // The scroll cue answers a press too: on to the first sentence, where a flick would have stopped.
+    const cue = hero?.el.querySelector<HTMLElement>('[data-cue]');
+    const onCue = () => { if (hero && scrollY < hero.top + hero.span * 0.06) scrollTo({ top: hero.top + hero.span * 0.27, behavior: 'smooth' }); };
+    cue?.addEventListener('click', onCue);
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', onResize);
     addEventListener('pointermove', onMove, { passive: true });
@@ -260,6 +264,7 @@ export function CinemaMotion() {
     return () => {
       cancelAnimationFrame(raf);
       cancelAnimationFrame(wave);
+      cue?.removeEventListener('click', onCue);
       document.removeEventListener('visibilitychange', float);
       doors?.el.removeEventListener('touchstart', onDown);
       doors?.el.removeEventListener('touchend', onUp);
