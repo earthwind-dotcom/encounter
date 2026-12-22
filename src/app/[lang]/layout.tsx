@@ -11,6 +11,7 @@ import { siteUrl } from '@/lib/site';
 import { HOME_TITLE, OG_LOCALE, SITE_DESCRIPTION, SITE_NAME, shareImage } from '@/lib/seo';
 import { SiteBody } from '@/components/site-body';
 import { ThemeKeeper } from '@/components/theme-keeper';
+import { SamePageTop } from '@/components/same-page-top';
 
 /**
  * The fonts are self-hosted (src/app/fonts.css, F204). Only the two faces of the first screen are
@@ -68,6 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
         {/* The script above runs once a document. A language switch mounts this layout again: see theme-keeper.tsx. */}
         <ThemeKeeper />
+        <SamePageTop />
         <SiteBody lang={lang} user={user}>{children}</SiteBody>
       </body>
     </html>
