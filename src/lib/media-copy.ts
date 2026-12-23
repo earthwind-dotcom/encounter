@@ -1,9 +1,6 @@
 import type { UiCopy } from './i18n';
 
-/**
- * The words around a lesson's talk or film, in all three languages (src/components/lesson-talk.tsx).
- * `notice` is a promise the privacy page repeats (procYouTube): change one, change the other.
- */
+/** The words around a lesson's film or talk, in all three languages (src/components/lesson-talk.tsx). */
 export const MEDIA_COPY = {
   speed: { en: 'Playback speed', es: 'Velocidad', pt: 'Velocidade' },
   resumed: { en: 'Picked up where you stopped', es: 'Sigues donde te quedaste', pt: 'Continuando de onde parou' },
@@ -11,10 +8,10 @@ export const MEDIA_COPY = {
   video: { en: 'Video', es: 'Video', pt: 'Vídeo' },
   play: { en: 'Play the video', es: 'Reproducir el video', pt: 'Reproduzir o vídeo' },
   min: { en: 'min', es: 'min', pt: 'min' },
-  notice: {
-    en: 'Plays from YouTube. Nothing loads from YouTube until you press play.',
-    es: 'Se reproduce desde YouTube. Nada se carga desde YouTube hasta que presiones reproducir.',
-    pt: 'O vídeo é reproduzido pelo YouTube. Nada é carregado do YouTube até você apertar o play.',
+  failed: {
+    en: 'The video didn’t load. Check your connection and try again.',
+    es: 'El video no se cargó. Revisa tu conexión e inténtalo de nuevo.',
+    pt: 'O vídeo não carregou. Verifique sua conexão e tente de novo.',
   },
-  watchOn: { en: 'Watch on YouTube', es: 'Ver en YouTube', pt: 'Ver no YouTube' },
+  retry: { en: 'Try again', es: 'Intentar de nuevo', pt: 'Tentar de novo' },
 } satisfies UiCopy;

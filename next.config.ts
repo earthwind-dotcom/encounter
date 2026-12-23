@@ -2,14 +2,15 @@ import type { NextConfig } from 'next';
 import { CALLBACK_CSP } from './src/lib/connector/oauth';
 import { PENDING_COOKIE } from './src/lib/connector/pending-cookie';
 import { MOVED } from './src/lib/routes';
-import { YOUTUBE_EMBED_ORIGIN } from './src/components/lms/youtube';
+import { MEDIA_ORIGIN } from './src/lib/media';
 
 // Baseline hardening for every response.
 // Content-Security-Policy: only our own origin. Next.js needs inline scripts/styles for hydration and the
 // theme snippet; dev mode also needs eval. Checked by the Security Checkup fleet job (web.csp).
-// One exception, for frames only: a lesson film plays from YouTube's privacy-enhanced player, and that
-// frame is asked for only after the reader presses play (src/components/lms/lesson-youtube.tsx). No
-// script, picture or request of ours goes to YouTube; tests/lesson-video.test.ts holds that line.
+// One address beside our own, for sound and video only: the bucket the lesson films are kept in
+// (src/lib/media.ts, docs/MEDIA.md). It is ours, it serves files and nothing else, and it is asked
+// for one only when a reader presses play. No script, picture, frame or request goes off the site;
+// tests/lesson-video.test.ts holds that line.
 const isDev = process.env.NODE_ENV !== 'production';
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -18,7 +19,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "connect-src 'self'",
-  `frame-src 'self' ${YOUTUBE_EMBED_ORIGIN}`,
+  `media-src 'self' ${MEDIA_ORIGIN}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' https://accounts.google.com",

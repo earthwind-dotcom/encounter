@@ -4,7 +4,7 @@ import path from 'node:path';
 import { cache } from 'react';
 import { readContentFile } from './frontmatter';
 import { LessonMeta } from './schemas';
-import { outlineMedia, readingMinutes, type LessonMedia } from './content';
+import { readingMinutes, type LessonMedia } from './content';
 import { smartQuotes } from './typography';
 import { pick, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
@@ -126,7 +126,7 @@ export interface Lesson {
   /** The worked example's passage when it isn't Mark 2:1–12 (part two works a new passage per lesson). */
   example: string;
   body: string;
-  /** Optional talk or film for the lesson: a file we host, or a film on YouTube. See docs/MEDIA.md. */
+  /** Optional film or talk for the lesson. See docs/MEDIA.md. */
   media?: LessonMedia;
   minutes: number;
   translated: boolean;
@@ -230,7 +230,7 @@ export function studyModules(lang: Lang, done: Set<string>, lessons: Lesson[] = 
       title: pick(STUDY_PARTS[p], lang),
       lessons: lessons
         .filter((l) => l.part === p)
-        .map((l) => ({ id: lessonKey(l.n), href: `/study/${l.n}`, n: l.trackPos, title: l.title, done: done.has(lessonKey(l.n)), minutes: l.minutes, media: outlineMedia(l.media), ...englishChip(lang, l.translated) })),
+        .map((l) => ({ id: lessonKey(l.n), href: `/study/${l.n}`, n: l.trackPos, title: l.title, done: done.has(lessonKey(l.n)), minutes: l.minutes, media: l.media?.kind, ...englishChip(lang, l.translated) })),
     }))
     .filter((m) => m.lessons.length);
 }

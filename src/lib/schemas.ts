@@ -50,38 +50,38 @@ export const DATES = { published: isoDate, updated: isoDate };
 export const Href = z.string().refine((h) => h.startsWith('/') || /^https:\/\//.test(h), 'must start with / or https://');
 export const Related = z.strictObject({ href: Href, label: text });
 
-/** The 11 characters after `watch?v=`. Mirrors YOUTUBE_ID in src/components/lms/youtube.ts (tests/lesson-video.test.ts). */
-export const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+/** Where the lesson films are kept. Mirrors MEDIA_ORIGIN in src/lib/media.ts (tests/lesson-video.test.ts holds the two together). */
+export const MEDIA_ORIGIN = 'https://media.encounter.understaffed.tech';
+const onThisSite = (s: string) => /^\/(?!\/)/.test(s);
+const mediaFile = (s: string) => onThisSite(s) || s.startsWith(`${MEDIA_ORIGIN}/`);
 
 /**
- * A talk or film for a session or lesson: a file we host (`video`, `audio`) or a film on YouTube
- * (`youtube`). Captions are required for a hosted video so every talk is accessible; a YouTube
- * film's captions are uploaded to YouTube (docs/MEDIA.md). A YouTube film's poster is a picture
- * on this site, so nothing is asked of YouTube until the reader presses play.
+ * A film or talk for a session or lesson (docs/MEDIA.md). The file is on this site (/media/...) or
+ * in our own bucket; the page's policy plays nothing from anywhere else. A film may add a `tall`
+ * (9:16) cut of the same length for a phone held upright, with a poster for each shape. Posters and
+ * captions are small and stay on this site. Captions are required for a video so every film is accessible.
  */
 export const Media = z
   .strictObject({
-    kind: z.enum(['video', 'audio', 'youtube']),
-    src: text.optional(),
-    id: text.optional(),
+    kind: z.enum(['video', 'audio']),
+    src: text,
+    tall: text.optional(),
     poster: text.optional(),
+    tallPoster: text.optional(),
     captions: text.optional(),
-    subtitles: z.boolean().optional(),
     minutes: z.number().positive().optional(),
   })
   .superRefine((m, ctx) => {
     const issue = (path: string, message: string) => ctx.addIssue({ code: 'custom', message, path: [path] });
-    if (m.kind === 'youtube') {
-      if (!m.id || !YOUTUBE_ID.test(m.id)) issue('id', 'a YouTube film needs its id: the 11 characters after watch?v=');
-      if (m.src) issue('src', 'a YouTube film has an id, not a src');
-      if (m.captions) issue('captions', 'a YouTube film keeps its captions on YouTube: upload them there');
-      if (m.poster && !/^\/(?!\/)/.test(m.poster)) issue('poster', 'must be a picture on this site (/media/...), so nothing loads from YouTube before play');
-      return;
-    }
-    if (!m.src) issue('src', 'is missing');
-    if (m.id) issue('id', 'only a YouTube film has an id');
-    if (m.subtitles !== undefined) issue('subtitles', 'only a YouTube film takes subtitles: true');
+    const file = `must be a file on this site (/media/...) or in our bucket (${MEDIA_ORIGIN}/...)`;
+    const here = 'must be a file on this site (/media/...)';
+    if (!mediaFile(m.src)) issue('src', file);
+    if (m.tall !== undefined && !mediaFile(m.tall)) issue('tall', file);
+    for (const k of ['poster', 'tallPoster', 'captions'] as const) if (m[k] !== undefined && !onThisSite(m[k])) issue(k, here);
     if (m.kind === 'video' && !m.captions) issue('captions', 'a video needs captions (a .vtt file)');
+    if (m.kind === 'audio' && (m.tall !== undefined || m.tallPoster !== undefined)) issue(m.tall !== undefined ? 'tall' : 'tallPoster', 'only a video has a tall cut');
+    if (m.tallPoster !== undefined && m.tall === undefined) issue('tallPoster', 'is the poster of a tall cut: add tall, or take this out');
+    if (m.tall !== undefined) for (const k of ['poster', 'tallPoster'] as const) if (m[k] === undefined) issue(k, 'a film with a tall cut needs both posters: poster (16:9) and tallPoster (9:16)');
   });
 
 /** On a translation only: the hash of the English it was translated from (F240, src/lib/source-hash.ts). */

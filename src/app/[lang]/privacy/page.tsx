@@ -29,9 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * src/lib/access.ts; what an account stores is the schema in src/lib/migrations.ts; who reads
  * Talk is #36 (admin only, topic-only alert); retention is purge() in src/lib/auth.ts (#50) and
  * docs/OPS.md for backups (encrypted, newest 14 daily and 8 weekly: procBackup and k4). tests/privacy.test.ts fails when a new
- * table holding a user_id appears without a line here. Lesson videos on YouTube are procYouTube: the player
- * (src/components/lms/lesson-youtube.tsx) loads nothing from YouTube before play, and tests/lesson-video.test.ts
- * holds this page to that. Change the code, change this page.
+ * table holding a user_id appears without a line here. Lesson films are procCloudflare: they are kept in our
+ * own bucket there (src/lib/media.ts), the player (src/components/lms/lesson-film.tsx) asks it for nothing
+ * before play, and our cookies are never sent to it; tests/lesson-video.test.ts holds this page to that.
+ * Change the code, change this page.
  */
 const COPY = {
   heading: { en: 'What we keep, and why', es: 'Qué guardamos, y por qué', pt: 'O que guardamos, e por quê' },
@@ -114,9 +115,9 @@ const COPY = {
   },
   a5b: { en: 'If you sign in with Google:', es: 'Si entras con Google:', pt: 'Se você entrar com o Google:' },
   a5: {
-    en: 'Google tells us your name, your email and an ID number for your Google account, so we know it’s you next time. We ask for nothing else. We never see your Google password, contacts, files or anything in your Google account, and signing in this way doesn’t tell Google what you read here. You can disconnect it from your page.',
-    es: 'Google nos da tu nombre, tu correo y un número que identifica tu cuenta de Google, para reconocerte la próxima vez. No pedimos nada más. Nunca vemos tu contraseña de Google, tus contactos, tus archivos ni nada de tu cuenta de Google, y entrar así no le dice a Google lo que lees aquí. Puedes desconectarlo desde tu página.',
-    pt: 'O Google nos informa seu nome, seu e-mail e um número que identifica sua conta do Google, para reconhecermos você da próxima vez. Não pedimos mais nada. Nunca vemos sua senha do Google, seus contatos, seus arquivos nem nada da sua conta do Google, e entrar assim não conta ao Google o que você lê aqui. Você pode desconectá-lo pela sua página.',
+    en: 'Google tells us your name, your email and an ID number for your Google account, so we know it’s you next time. We ask for nothing else. We never see your Google password, contacts, files or anything in your Google account, and Google isn’t told what you read here. You can disconnect it from your page.',
+    es: 'Google nos da tu nombre, tu correo y un número que identifica tu cuenta de Google, para reconocerte la próxima vez. No pedimos nada más. Nunca vemos tu contraseña de Google, tus contactos, tus archivos ni nada de tu cuenta de Google, y Google no se entera de lo que lees aquí. Puedes desconectarlo desde tu página.',
+    pt: 'O Google nos informa seu nome, seu e-mail e um número que identifica sua conta do Google, para reconhecermos você da próxima vez. Não pedimos mais nada. Nunca vemos sua senha do Google, seus contatos, seus arquivos nem nada da sua conta do Google, e o Google não fica sabendo o que você lê aqui. Você pode desconectá-lo pela sua página.',
   },
   a9b: { en: 'If you reset your password:', es: 'Si restableces tu contraseña:', pt: 'Se você redefinir sua senha:' },
   a9: {
@@ -189,11 +190,11 @@ const COPY = {
     es: 'opera la entrada con Google, si la usas, y envía los correos del sitio, como los enlaces para restablecer la contraseña, desde nuestra cuenta de Google Workspace. Un correo nuestro pasa por Google como cualquier mensaje de Gmail.',
     pt: 'opera o acesso com o Google, se você usar, e envia os e-mails do site, como os links para redefinir a senha, pela nossa conta do Google Workspace. Um e-mail nosso passa pelo Google como qualquer mensagem do Gmail.',
   },
-  procYouTubeB: { en: 'YouTube', es: 'YouTube', pt: 'YouTube' },
-  procYouTube: {
-    en: 'plays the lesson videos. Nothing loads from YouTube until you press play on a video. When you do, YouTube, which Google owns, learns your internet address, which video you played and that you came from Encounter, and its player may keep its own cookies. We send it nothing about your account. Reading a lesson without playing its video tells YouTube nothing.',
-    es: 'reproduce los videos de las lecciones. Nada se carga desde YouTube hasta que presionas reproducir en un video. Cuando lo haces, YouTube, que es de Google, conoce tu dirección de internet, qué video reprodujiste y que llegaste desde Encounter, y su reproductor puede guardar sus propias cookies. No le enviamos nada sobre tu cuenta. Leer una lección sin reproducir su video no le dice nada a YouTube.',
-    pt: 'reproduz os vídeos das lições. Nada é carregado do YouTube até você apertar o play em um vídeo. Quando você faz isso, o YouTube, que é do Google, fica sabendo seu endereço de internet, qual vídeo você reproduziu e que você veio do Encounter, e o reprodutor dele pode guardar seus próprios cookies. Não enviamos a ele nada sobre a sua conta. Ler uma lição sem reproduzir o vídeo não diz nada ao YouTube.',
+  procCloudflareB: { en: 'Cloudflare', es: 'Cloudflare', pt: 'Cloudflare' },
+  procCloudflare: {
+    en: 'stores the lesson videos and sends one to you when you press play. Nothing is asked of Cloudflare until then. When you play a video, Cloudflare learns your internet address, which video you asked for and that you came from Encounter, as any web host would. We send it nothing about your account.',
+    es: 'guarda los videos de las lecciones y te envía uno cuando presionas reproducir. Hasta entonces no se le pide nada a Cloudflare. Cuando reproduces un video, Cloudflare conoce tu dirección de internet, qué video pediste y que llegaste desde Encounter, como lo haría cualquier servidor web. No le enviamos nada sobre tu cuenta.',
+    pt: 'guarda os vídeos das lições e envia um a você quando você aperta o play. Até lá, nada é pedido à Cloudflare. Quando você reproduz um vídeo, a Cloudflare fica sabendo seu endereço de internet, qual vídeo você pediu e que você veio do Encounter, como qualquer servidor web ficaria. Não enviamos a ela nada sobre a sua conta.',
   },
   procClaudeB: { en: 'Anthropic', es: 'Anthropic', pt: 'Anthropic' },
   procClaude: {
@@ -208,9 +209,9 @@ const COPY = {
     pt: 'Guardamos cópias de segurança criptografadas por até cerca de dois meses, caso algo dê errado. O que você apagar pode continuar nelas até que expirem.',
   },
   procNone: {
-    en: 'Nobody else. Apart from a video you choose to play, no analytics, advertising or tracking company sees you here, and we never sell or share your data.',
-    es: 'Nadie más. Salvo un video que tú decidas reproducir, ninguna empresa de analíticas, publicidad o rastreo te ve aquí, y nunca vendemos ni compartimos tus datos.',
-    pt: 'Mais ninguém. Fora um vídeo que você escolha reproduzir, nenhuma empresa de análise, publicidade ou rastreamento vê você aqui, e nunca vendemos nem compartilhamos seus dados.',
+    en: 'Nobody else. No analytics, advertising or tracking companies, and we never sell or share your data.',
+    es: 'Nadie más. Ninguna empresa de analíticas, publicidad o rastreo, y nunca vendemos ni compartimos tus datos.',
+    pt: 'Mais ninguém. Nenhuma empresa de análise, publicidade ou rastreamento, e nunca vendemos nem compartilhamos seus dados.',
   },
   keep: { en: 'How long we keep things', es: 'Cuánto tiempo guardamos las cosas', pt: 'Por quanto tempo guardamos as coisas' },
   k1: {
@@ -319,7 +320,7 @@ export default async function Privacy() {
           <ul>
             <li><strong>{c('procRailwayB')}</strong> {c('procRailway')}</li>
             <li><strong>{c('procGoogleB')}</strong> {c('procGoogle')}</li>
-            <li data-privacy-youtube><strong>{c('procYouTubeB')}</strong> {c('procYouTube')}</li>
+            <li data-privacy-films><strong>{c('procCloudflareB')}</strong> {c('procCloudflare')}</li>
             <li data-privacy-claude><strong>{c('procClaudeB')}</strong> {c('procClaude')}</li>
             <li><strong>{c('procBackupB')}</strong> {c('procBackup')}</li>
           </ul>

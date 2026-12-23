@@ -40,6 +40,7 @@
     "check:course-groups": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-course-groups.mts",
     "check:syllabus": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-syllabus.mts",
     "check:video": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-video.mts",
+    "film:upload": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/upload-film.mts",
     "check:claude": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-claude.mts",
     "measure:scroll": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/measure-scroll.mts"
   },

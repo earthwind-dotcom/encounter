@@ -183,9 +183,9 @@ The platform's worth is its content.
 - **Video and audio**: a short (5 to 8 minute) talk per session and per Hard Question, the thing
   Alpha and RightNow do well. Audio versions for commuters. *The player is built (2026-11-27): add a
   `media` block to a session's frontmatter; see `src/components/lms/README.md`. 2026-12-22: lesson
-  videos live on YouTube (Irwin's call, for reach), one landscape film per lesson, shown behind our
-  own poster on both lesson pages; nothing loads from YouTube until play. Standard in
-  `docs/MEDIA.md`; no film attached yet.*
+  films play in our own player from our own bucket at Cloudflare (Irwin's call: no advertisements),
+  on both lesson pages, with an optional tall cut for a phone held upright; nothing is asked of the
+  bucket until play. Standard in `docs/MEDIA.md`; no film attached yet.*
 - **Accessibility**: WCAG 2.2 AA audit; screen-reader pass. *Partly done 2026-10-29: an automated
   axe WCAG 2.1 AA scan is clean on 18 screens in light and dark. The manual 2.2 audit and the
   screen-reader pass are still to do.*
@@ -369,8 +369,9 @@ We count people, not scalps. Track what shows real engagement, and never inflate
 
 *How they are counted (2026-12-11, F226 F227 F232):* a home-grown table of anonymous daily counts
 (`measure_counts`, migration 13: day, event, page or lesson, language, count), not Plausible, so no
-third party sees a reader and the CSP stays self-only (one exception since 2026-12-22: the YouTube
-frame a reader asks for by pressing play on a lesson film, `docs/MEDIA.md`). The events are a closed list in
+third party sees a reader and the CSP stays self-only (one address beside our own since 2026-12-22,
+for sound and video only: our own film bucket, asked for a film when a reader presses play,
+`docs/MEDIA.md`). The events are a closed list in
 `src/lib/measures.ts` and the database CHECK; stage answers, the offer, yes/no and Talk are never
 counted, and `tests/measures.test.ts` fails if they ever are. Admins read it at /facilitate/measures.
 

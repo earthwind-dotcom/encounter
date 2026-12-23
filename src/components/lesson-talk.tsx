@@ -1,12 +1,12 @@
 import { pick, type Lang } from '@/lib/i18n';
-import type { LessonMedia as Media } from '@/lib/content';
+import type { LessonMedia } from '@/lib/content';
 import { MEDIA_COPY as C } from '@/lib/media-copy';
-import { LessonMedia } from '@/components/lms/lesson-media';
-import { LessonYouTube } from '@/components/lms/lesson-youtube';
+import { LessonAudio } from '@/components/lms/lesson-audio';
+import { LessonFilm } from '@/components/lms/lesson-film';
 
 /**
- * A lesson's talk or film, above its passage: a film on YouTube behind our own poster, or a file we
- * host in the site's own player (docs/MEDIA.md). One landscape film for every screen. Every course's
+ * A lesson's film or talk, above its passage, in the site's own player (docs/MEDIA.md). A film
+ * plays its wide cut, or its tall cut on a phone held upright when it has one. Every course's
  * lesson page puts this in the `before` slot of LessonPage.
  */
 export function LessonTalk({
@@ -16,37 +16,28 @@ export function LessonTalk({
   textLang,
   listen,
 }: {
-  media: Media;
+  media: LessonMedia;
   /** "Session 1: What are we holding?": the player's name for screen readers. */
   title: string;
   lang: Lang;
-  /** The language the lesson's text is in: a hosted talk's captions are in it. */
+  /** The language the lesson's text is in: the film's captions are in it. */
   textLang: Lang;
   /** Over an audio talk: "Listen to this session". */
   listen: string;
 }) {
-  if (media.kind === 'youtube') {
-    return (
-      <LessonYouTube
-        id={media.id}
-        poster={media.poster}
-        title={title}
-        minutes={media.minutes}
-        subtitles={media.subtitles}
-        lang={lang}
-        labels={{ kicker: pick(C.video, lang), play: pick(C.play, lang), min: pick(C.min, lang), notice: pick(C.notice, lang), watchOn: pick(C.watchOn, lang) }}
-      />
-    );
-  }
+  const t = (k: keyof typeof C) => pick(C[k], lang);
+  if (media.kind === 'audio') return <LessonAudio src={media.src} title={title} labels={{ speed: t('speed'), resumed: t('resumed'), listen }} />;
   return (
-    <LessonMedia
-      kind={media.kind}
+    <LessonFilm
       src={media.src}
+      tall={media.tall}
       poster={media.poster}
+      tallPoster={media.tallPoster}
       captions={media.captions}
       captionsLang={textLang}
       title={title}
-      labels={{ speed: pick(C.speed, lang), resumed: pick(C.resumed, lang), captions: pick(C.captions, lang), listen }}
+      minutes={media.minutes}
+      labels={{ kicker: t('video'), play: t('play'), min: t('min'), speed: t('speed'), resumed: t('resumed'), captions: t('captions'), failed: t('failed'), retry: t('retry') }}
     />
   );
 }
