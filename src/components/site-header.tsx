@@ -17,7 +17,11 @@ import { AccountMenu, type AccountMenuItem } from './account-menu';
 import { LearnMenu, NotOnHome, ReaderBack, SignUpLink, TabBar, YouButton, type ContinueTarget, type LearnTrack, type ShellLabels, type YouLink } from './app-shell';
 import { lhref } from '@/lib/lang-url';
 
-/** The brand mark: the favicon's "E" in Fraunces (the Understaffed wordmark's face), lit like the dawn behind it. */
+/**
+ * The brand mark: the favicon's "E" in Fraunces (the Understaffed wordmark's face), lit like the dawn
+ * behind it. It stands on its own (the sign-in pages, a group's join page, the footer). The header
+ * shows the name alone: the mark beside the name said the same thing twice (Irwin, 2026-12-23).
+ */
 export function Mark({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0 drop-shadow-[0_6px_14px_var(--accent-glow)]">
@@ -110,11 +114,12 @@ async function memberPlace(user: HeaderUser, lang: Lang) {
 }
 
 /**
- * The app shell. Desktop (1024px and up): the logo, Learn (a disclosure with the two courses and
+ * The app shell. Desktop (1024px and up): the name, Learn (a disclosure with the two courses and
  * their progress, plus Practices), Bible, Questions and Library; then search, theme and language,
  * Talk to someone, and Continue plus the avatar menu for members (Sign in and Create free account
- * for visitors). Phones: a slim top bar (logo, search, Talk, avatar or Sign in) and the bottom tab
- * bar from <TabBar>, which the lesson pages swap for their own bar.
+ * for visitors). Phones: a slim top bar (the name, search, Talk, avatar or Sign in) and the bottom
+ * tab bar from <TabBar>, which the lesson pages swap for their own bar. On a phone's lesson page the
+ * way back to the course stands where the name was (globals.css, [data-home]).
  */
 export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser | null }) {
   const c = (k: keyof typeof S) => pick(S[k], lang);
@@ -214,9 +219,11 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
               (filled by LessonReader through a portal; empty, it takes no room). */}
           <div className="header-glass glass-strong relative rounded-[28px]">
           <div className="header-row flex h-14 items-center gap-1 pl-2.5 pr-1.5 sm:gap-1.5 sm:pl-4 lg:pr-2">
-            <Link href={lhref(lang, '/')} className="hit group mr-1 flex shrink-0 items-center gap-2.5 rounded-full text-[var(--ink)]" aria-label={t('homeLabel', lang)}>
-              <Mark />
-              <Wordmark height={18} className="hidden min-[360px]:inline-block lg:hidden xl:inline-block" />
+            {/* The name alone, at every width (no mark beside it). Under 360px it is a size down and
+                sits closer in, so Sign in still fits inside the bar; the size classes need "!" to beat
+                the size Wordmark sets inline. */}
+            <Link href={lhref(lang, '/')} data-home="" className="hit group mr-1 flex h-11 shrink-0 items-center rounded-full px-2 text-[var(--ink)] max-[359.98px]:px-1" aria-label={t('homeLabel', lang)}>
+              <Wordmark height={18} className="inline-block max-[359.98px]:!h-4 max-[359.98px]:!w-[97px]" />
             </Link>
             <ReaderBack labels={labels.back} />
 

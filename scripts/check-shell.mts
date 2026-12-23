@@ -13,7 +13,10 @@
  * - The bar never covers the end of a page or a form's submit button.
  * - The desktop header fits at 1024 and 1280 in EN, ES and PT, signed out and in.
  * - The ⌘K palette keeps its height while typing and a bare "/" doesn't open it (F147, F184).
- * - Create account returns to the page it was clicked on; the wordmark shows at 360 and 390 (F168, F145).
+ * - Create account returns to the page it was clicked on (F168).
+ * - The header shows the name alone, with no mark beside it, at every width from 320 up (F145, and
+ *   Irwin 2026-12-23: the mark next to the name was redundant). On a phone's lesson page the way back
+ *   to the course stands in its place and no empty home link is left behind.
  *
  * Signs up a throwaway account on whatever database the server uses, so run it against a local
  * server only (BASE defaults to http://localhost:3417 and anything else is refused).
@@ -98,6 +101,8 @@ async function phone(page: Page, who: string) {
   expect((await page.locator('nav.tabbar').count()) === 0, `${who} 390 /course/1: tab bar should be hidden`);
   expect(await page.locator('.lesson-bar').isVisible(), `${who} 390 /course/1: the lesson bar should stay`);
   expect(await page.locator('header a[data-reader-back][href="/course"]').isVisible(), `${who} 390 /course/1: the top bar should link back to the course`);
+  // The back link stands where the name was; the home link is gone whole, not left empty.
+  expect(!(await page.locator('header a[data-home]').isVisible()), `${who} 390 /course/1: the home link should give its place to the back link`);
 }
 
 async function submitClear(page: Page) {
@@ -171,6 +176,7 @@ async function headerFits(page: Page, who: string) {
         expect(o.sw <= o.W, `${who} ${lang} ${width} ${path}: page is ${o.sw}px wide (viewport ${o.W})`);
         expect(o.out.length === 0, `${who} ${lang} ${width} ${path}: header content spills past the bar: ${o.out.join(' | ')}`);
         expect(o.wraps.length === 0, `${who} ${lang} ${width} ${path}: nav items wrap: ${o.wraps.join(' | ')}`);
+        expect(await page.locator('header a[data-home] [data-wordmark]').isVisible(), `${who} ${lang} ${width} ${path}: the name should show in the desktop header`);
       }
     }
   }
@@ -223,20 +229,36 @@ async function palette(page: Page, who: string) {
   await page.keyboard.press('Escape');
 }
 
-/** "Create free account" comes back to the page it was clicked on (F168); the phone header shows the name (F145). */
+/**
+ * "Create free account" comes back to the page it was clicked on (F168). The phone header shows the
+ * name (F145), alone: no mark beside it, and room left before search, down to 320px.
+ */
 async function signupAndWordmark(page: Page) {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(BASE + '/questions/trinity', { waitUntil: 'load' });
   const href = await page.locator('header a[href^="/signup"]').first().getAttribute('href');
   expect(href === '/signup?next=%2Fquestions%2Ftrinity', `signed out: header Create account should return to the page (got ${href})`);
-  for (const width of [360, 390]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto(BASE + '/questions', { waitUntil: 'load' });
-    const word = page.locator('header a[href="/"] [data-wordmark]');
-    expect(await word.isVisible(), `${width}: the wordmark should show in the phone header`);
-    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(sw <= width, `${width}: page is ${sw}px wide with the wordmark`);
+  for (const lang of ['en', 'es', 'pt']) {
+    await page.context().addCookies([{ name: 'enc_lang', value: lang, url: BASE }]);
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(BASE + '/questions', { waitUntil: 'load' });
+      const home = page.locator('header a[data-home]');
+      expect(await home.locator('[data-wordmark]').isVisible(), `${lang} ${width}: the wordmark should show in the phone header`);
+      expect((await home.locator('svg').count()) === 0, `${lang} ${width}: the header shows the name alone, no mark beside it`);
+      const o = await page.evaluate(() => {
+        const word = document.querySelector('header a[data-home] [data-wordmark]')!.getBoundingClientRect();
+        const next = document.querySelector('header .header-row > .ml-auto')!.getBoundingClientRect();
+        const bar = document.querySelector('header .glass-strong')!.getBoundingClientRect();
+        return { sw: document.documentElement.scrollWidth, room: next.left - word.right, over: next.right - bar.right };
+      });
+      expect(o.sw <= width, `${lang} ${width}: page is ${o.sw}px wide with the wordmark`);
+      expect(o.room >= 4, `${lang} ${width}: the wordmark runs into search (${Math.round(o.room)}px between them)`);
+      // Found 2026-12-23: at 320 the name pushed Sign in past the end of the bar while the page stayed 320 wide.
+      expect(o.over <= 0.5, `${lang} ${width}: Sign in spills ${Math.round(o.over)}px past the end of the bar`);
+    }
   }
+  await page.context().addCookies([{ name: 'enc_lang', value: 'en', url: BASE }]);
 }
 
 const browser = await chromium.launch();
