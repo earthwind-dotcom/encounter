@@ -50,16 +50,39 @@ export const DATES = { published: isoDate, updated: isoDate };
 export const Href = z.string().refine((h) => h.startsWith('/') || /^https:\/\//.test(h), 'must start with / or https://');
 export const Related = z.strictObject({ href: Href, label: text });
 
-/** A talk for a session or lesson. Captions are required for video so every talk is accessible. */
+/** The 11 characters after `watch?v=`. Mirrors YOUTUBE_ID in src/components/lms/youtube.ts (tests/lesson-video.test.ts). */
+export const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/**
+ * A talk or film for a session or lesson: a file we host (`video`, `audio`) or a film on YouTube
+ * (`youtube`). Captions are required for a hosted video so every talk is accessible; a YouTube
+ * film's captions are uploaded to YouTube (docs/MEDIA.md). A YouTube film's poster is a picture
+ * on this site, so nothing is asked of YouTube until the reader presses play.
+ */
 export const Media = z
   .strictObject({
-    kind: z.enum(['video', 'audio']),
-    src: text,
+    kind: z.enum(['video', 'audio', 'youtube']),
+    src: text.optional(),
+    id: text.optional(),
     poster: text.optional(),
     captions: text.optional(),
+    subtitles: z.boolean().optional(),
     minutes: z.number().positive().optional(),
   })
-  .refine((m) => m.kind !== 'video' || !!m.captions, { message: 'a video needs captions (a .vtt file)', path: ['captions'] });
+  .superRefine((m, ctx) => {
+    const issue = (path: string, message: string) => ctx.addIssue({ code: 'custom', message, path: [path] });
+    if (m.kind === 'youtube') {
+      if (!m.id || !YOUTUBE_ID.test(m.id)) issue('id', 'a YouTube film needs its id: the 11 characters after watch?v=');
+      if (m.src) issue('src', 'a YouTube film has an id, not a src');
+      if (m.captions) issue('captions', 'a YouTube film keeps its captions on YouTube: upload them there');
+      if (m.poster && !/^\/(?!\/)/.test(m.poster)) issue('poster', 'must be a picture on this site (/media/...), so nothing loads from YouTube before play');
+      return;
+    }
+    if (!m.src) issue('src', 'is missing');
+    if (m.id) issue('id', 'only a YouTube film has an id');
+    if (m.subtitles !== undefined) issue('subtitles', 'only a YouTube film takes subtitles: true');
+    if (m.kind === 'video' && !m.captions) issue('captions', 'a video needs captions (a .vtt file)');
+  });
 
 /** On a translation only: the hash of the English it was translated from (F240, src/lib/source-hash.ts). */
 export const SourceHash = z.string().regex(/^[0-9a-f]{12}$/, 'must be the 12-character hash npm run i18n:stamp writes').optional();

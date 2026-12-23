@@ -29,7 +29,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * src/lib/access.ts; what an account stores is the schema in src/lib/migrations.ts; who reads
  * Talk is #36 (admin only, topic-only alert); retention is purge() in src/lib/auth.ts (#50) and
  * docs/OPS.md for backups (encrypted, newest 14 daily and 8 weekly: procBackup and k4). tests/privacy.test.ts fails when a new
- * table holding a user_id appears without a line here. Change the code, change this page.
+ * table holding a user_id appears without a line here. Lesson videos on YouTube are procYouTube: the player
+ * (src/components/lms/lesson-youtube.tsx) loads nothing from YouTube before play, and tests/lesson-video.test.ts
+ * holds this page to that. Change the code, change this page.
  */
 const COPY = {
   heading: { en: 'What we keep, and why', es: 'Qué guardamos, y por qué', pt: 'O que guardamos, e por quê' },
@@ -112,9 +114,9 @@ const COPY = {
   },
   a5b: { en: 'If you sign in with Google:', es: 'Si entras con Google:', pt: 'Se você entrar com o Google:' },
   a5: {
-    en: 'Google tells us your name, your email and an ID number for your Google account, so we know it’s you next time. We ask for nothing else. We never see your Google password, contacts, files or anything in your Google account, and Google isn’t told what you read here. You can disconnect it from your page.',
-    es: 'Google nos da tu nombre, tu correo y un número que identifica tu cuenta de Google, para reconocerte la próxima vez. No pedimos nada más. Nunca vemos tu contraseña de Google, tus contactos, tus archivos ni nada de tu cuenta de Google, y Google no se entera de lo que lees aquí. Puedes desconectarlo desde tu página.',
-    pt: 'O Google nos informa seu nome, seu e-mail e um número que identifica sua conta do Google, para reconhecermos você da próxima vez. Não pedimos mais nada. Nunca vemos sua senha do Google, seus contatos, seus arquivos nem nada da sua conta do Google, e o Google não fica sabendo o que você lê aqui. Você pode desconectá-lo pela sua página.',
+    en: 'Google tells us your name, your email and an ID number for your Google account, so we know it’s you next time. We ask for nothing else. We never see your Google password, contacts, files or anything in your Google account, and signing in this way doesn’t tell Google what you read here. You can disconnect it from your page.',
+    es: 'Google nos da tu nombre, tu correo y un número que identifica tu cuenta de Google, para reconocerte la próxima vez. No pedimos nada más. Nunca vemos tu contraseña de Google, tus contactos, tus archivos ni nada de tu cuenta de Google, y entrar así no le dice a Google lo que lees aquí. Puedes desconectarlo desde tu página.',
+    pt: 'O Google nos informa seu nome, seu e-mail e um número que identifica sua conta do Google, para reconhecermos você da próxima vez. Não pedimos mais nada. Nunca vemos sua senha do Google, seus contatos, seus arquivos nem nada da sua conta do Google, e entrar assim não conta ao Google o que você lê aqui. Você pode desconectá-lo pela sua página.',
   },
   a9b: { en: 'If you reset your password:', es: 'Si restableces tu contraseña:', pt: 'Se você redefinir sua senha:' },
   a9: {
@@ -187,6 +189,12 @@ const COPY = {
     es: 'opera la entrada con Google, si la usas, y envía los correos del sitio, como los enlaces para restablecer la contraseña, desde nuestra cuenta de Google Workspace. Un correo nuestro pasa por Google como cualquier mensaje de Gmail.',
     pt: 'opera o acesso com o Google, se você usar, e envia os e-mails do site, como os links para redefinir a senha, pela nossa conta do Google Workspace. Um e-mail nosso passa pelo Google como qualquer mensagem do Gmail.',
   },
+  procYouTubeB: { en: 'YouTube', es: 'YouTube', pt: 'YouTube' },
+  procYouTube: {
+    en: 'plays the lesson videos. Nothing loads from YouTube until you press play on a video. When you do, YouTube, which Google owns, learns your internet address, which video you played and that you came from Encounter, and its player may keep its own cookies. We send it nothing about your account. Reading a lesson without playing its video tells YouTube nothing.',
+    es: 'reproduce los videos de las lecciones. Nada se carga desde YouTube hasta que presionas reproducir en un video. Cuando lo haces, YouTube, que es de Google, conoce tu dirección de internet, qué video reprodujiste y que llegaste desde Encounter, y su reproductor puede guardar sus propias cookies. No le enviamos nada sobre tu cuenta. Leer una lección sin reproducir su video no le dice nada a YouTube.',
+    pt: 'reproduz os vídeos das lições. Nada é carregado do YouTube até você apertar o play em um vídeo. Quando você faz isso, o YouTube, que é do Google, fica sabendo seu endereço de internet, qual vídeo você reproduziu e que você veio do Encounter, e o reprodutor dele pode guardar seus próprios cookies. Não enviamos a ele nada sobre a sua conta. Ler uma lição sem reproduzir o vídeo não diz nada ao YouTube.',
+  },
   procClaudeB: { en: 'Anthropic', es: 'Anthropic', pt: 'Anthropic' },
   procClaude: {
     en: 'makes Claude, an AI assistant Encounter’s admins can use to help run the site. What an admin looks up with it is sent to Anthropic. That can include your name and email, when you joined and when you were last active, what you’ve marked done and when, your groups (their attendance, and when and where they meet), and edits you’ve suggested. If you’ve sent us a message, it can also include the topic you chose, its language, its date and whether we’ve replied, but never your name, your contact or your words from it. If your topic was that you want to follow Jesus, or that you just want to talk, Claude sees only “other.” An admin’s Claude never gets your notes, notebook, practice days or your answer about following Jesus. The one exception is an admin’s own notes, notebook and practice days, which they can use with their own Claude. We keep a record of what Claude changed, so it can be undone, for 30 days.',
@@ -200,9 +208,9 @@ const COPY = {
     pt: 'Guardamos cópias de segurança criptografadas por até cerca de dois meses, caso algo dê errado. O que você apagar pode continuar nelas até que expirem.',
   },
   procNone: {
-    en: 'Nobody else. No analytics, advertising or tracking companies, and we never sell or share your data.',
-    es: 'Nadie más. Ninguna empresa de analíticas, publicidad o rastreo, y nunca vendemos ni compartimos tus datos.',
-    pt: 'Mais ninguém. Nenhuma empresa de análise, publicidade ou rastreamento, e nunca vendemos nem compartilhamos seus dados.',
+    en: 'Nobody else. Apart from a video you choose to play, no analytics, advertising or tracking company sees you here, and we never sell or share your data.',
+    es: 'Nadie más. Salvo un video que tú decidas reproducir, ninguna empresa de analíticas, publicidad o rastreo te ve aquí, y nunca vendemos ni compartimos tus datos.',
+    pt: 'Mais ninguém. Fora um vídeo que você escolha reproduzir, nenhuma empresa de análise, publicidade ou rastreamento vê você aqui, e nunca vendemos nem compartilhamos seus dados.',
   },
   keep: { en: 'How long we keep things', es: 'Cuánto tiempo guardamos las cosas', pt: 'Por quanto tempo guardamos as coisas' },
   k1: {
@@ -311,6 +319,7 @@ export default async function Privacy() {
           <ul>
             <li><strong>{c('procRailwayB')}</strong> {c('procRailway')}</li>
             <li><strong>{c('procGoogleB')}</strong> {c('procGoogle')}</li>
+            <li data-privacy-youtube><strong>{c('procYouTubeB')}</strong> {c('procYouTube')}</li>
             <li data-privacy-claude><strong>{c('procClaudeB')}</strong> {c('procClaude')}</li>
             <li><strong>{c('procBackupB')}</strong> {c('procBackup')}</li>
           </ul>

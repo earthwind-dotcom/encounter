@@ -21,7 +21,7 @@ import { LessonPage } from '@/components/lms/lesson-page';
 import { MeasureOnce, ReadToEnd } from '@/components/measure-beacon';
 import { behindId, depthIds, readerEntries } from '@/lib/reader-entries';
 import { READER, readerLabels } from '@/lib/reader-copy';
-import { LessonMedia } from '@/components/lms/lesson-media';
+import { LessonTalk } from '@/components/lesson-talk';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { PassageReader } from '@/components/lms/passage-reader';
 import { BehindThis } from '@/components/behind-this';
@@ -252,17 +252,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
       }}
       beacon={<MeasureOnce event="session_started" item={key} />}
       before={
-        s.media && (
-          <LessonMedia
-            kind={s.media.kind}
-            src={s.media.src}
-            poster={s.media.poster}
-            captions={s.media.captions}
-            captionsLang={textLang}
-            title={`${sessionLabel}: ${s.title}`}
-            labels={{ speed: pick(L.speed, lang), resumed: pick(L.resumed, lang), captions: pick(L.captions, lang), listen: pick(L.listen, lang) }}
-          />
-        )
+        s.media && <LessonTalk media={s.media} title={`${sessionLabel}: ${s.title}`} lang={lang} textLang={textLang} listen={pick(L.listen, lang)} />
       }
       passage={
         <>

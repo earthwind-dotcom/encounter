@@ -12,6 +12,7 @@ fails the build if a file here imports `@/app/*` or `@/lib/i18n`; `Lang` lives i
 | `CourseOutline` | Rail beside a lesson: modules, lessons, ticks, progress bar. Collapses to a panel on phones. Pass `key={currentId}`. |
 | `LessonReader` | The lesson reader's frame (L4): a step rail (sticky on desktop; a row in the top bar plus a sheet on phones) lit by scroll-spy, docked autosaving notes, and j/k between steps. Feed it `readerEntries()` (src/lib/reader-entries.ts). |
 | `LessonMedia` | Video or audio talk: native controls, captions track, resume where you stopped (localStorage), speed, `onMostlyDone` at 90%. |
+| `LessonYouTube` | A film on YouTube behind your own poster: the play button sits in a bar under the picture, and YouTube's privacy-enhanced player is asked for only when the reader presses it. `youtube.ts` holds the addresses; the host's Content-Security-Policy must let `YOUTUBE_EMBED_ORIGIN` in as a frame. |
 | `LessonComplete` | End-of-lesson panel: one action ("Done, next lesson", then "Next: <title>"); moves on only after a confirmed save and announces it. A phone bar with prev / the same action / next, which hides while the end card is on screen, while scrolling down and while typing. |
 | `step-signal.ts` | Tells the phone bar which step the reader is on: its centre button reads "Next step" (jumps to the next step) until the last step, then "Finish". Finishing shows a done state for `DONE_STATE_MS` (650ms) before moving on, the last lesson to the host's `finishHref`. |
 | `JourneyTrack` | The whole course as one path of nodes, done ones filled and the next one glowing. For the course home. |
@@ -31,7 +32,19 @@ fails the build if a file here imports `@/app/*` or `@/lib/i18n`; `Lang` lives i
 
 ## Lesson media
 
-Lessons take an optional `media` block in their frontmatter:
+Lessons take an optional `media` block in their frontmatter. A film on YouTube, which is where
+Encounter's lesson videos live (docs/MEDIA.md):
+
+```yaml
+media:
+  kind: youtube
+  id: aqz-KE-bpKQ                     # the 11 characters after watch?v=
+  poster: /media/lesson-01.jpg        # your own 16:9 picture, shown until play
+  subtitles: true                     # optional: subtitles on from the start, in the page's language
+  minutes: 8
+```
+
+Or a file you host:
 
 ```yaml
 media:
@@ -42,10 +55,18 @@ media:
   minutes: 8
 ```
 
-Host the files yourself (or on a storage bucket / CDN you control), as H.264 MP4 at 1080p and
-720p if bandwidth matters, so there is no third-party player, tracking or ads. Every video ships
-with a WebVTT captions file. For a course of ~50 videos, Cloudflare R2 or Stream is the likely
-home; only `src` changes.
+**YouTube** costs nothing to serve and puts the films where people already look for them. The
+price is a third party: so the poster is yours, nothing is asked of YouTube until the reader
+presses play, and the host's privacy notice says what YouTube learns then. One landscape film
+serves every screen. A course of ~50 videos fits this as it is.
+
+**Hosting the files yourself** (or on a storage bucket / CDN you control), as H.264 MP4 at 1080p and
+720p if bandwidth matters, means no third-party player, tracking or ads, and resume and the 90%
+signal work. Every hosted video ships with a WebVTT captions file. Cloudflare R2 is the likely home
+for many files; only `src` changes, plus `media-src` in the host's Content-Security-Policy.
+
+The host picks between the two players from the block's `kind` (Encounter:
+`src/components/lesson-talk.tsx`) and puts the result in `LessonPage`'s `before` slot.
 
 ## Adding a course: the one place it plugs in
 

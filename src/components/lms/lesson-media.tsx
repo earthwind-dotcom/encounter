@@ -77,7 +77,7 @@ export function LessonMedia({
   const track = captions ? <track kind="captions" src={captions} srcLang={captionsLang} label={labels.captions} default /> : null;
 
   return (
-    <figure className="paper no-print m-0 overflow-hidden !rounded-surface">
+    <figure className="paper no-print overflow-hidden !rounded-surface">
       {kind === 'video' ? (
         <div className="relative aspect-video bg-black">
           <video ref={ref} className="h-full w-full" controls preload="metadata" playsInline poster={poster} aria-label={title}>

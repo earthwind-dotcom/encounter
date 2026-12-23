@@ -1,8 +1,65 @@
-# Media standard: session talks and audio
+# Media standard: lesson films, session talks and audio
 
-Every session of The Course, and later every Hard Question, can carry one short talk. This page is
-the standard a talk meets before it goes live. It comes from Irwin's Worship Tech and Digital Media
-coursework at Life Pacific and from the player already built (`src/components/lms/README.md`).
+Every lesson can carry one film or talk, shown above its passage. There are two kinds:
+
+- **A film on YouTube** (the session films, and any lesson's video). See "Lesson films on YouTube"
+  below. This is where video goes (Irwin, 2026-12-22: YouTube, for reach).
+- **A talk we host ourselves** (audio, or a video file). The rest of this page is its standard. It
+  comes from Irwin's Worship Tech and Digital Media coursework at Life Pacific and from the player
+  already built (`src/components/lms/README.md`).
+
+## Lesson films on YouTube
+
+**One film, one shape.** Each lesson has one landscape (16:9) film, and every screen plays the same
+one: a phone plays it in the page, and turns to fill the screen from the player's own full-screen
+button. There is no vertical cut for lessons (Irwin, 2026-12-22).
+
+**Nothing loads from YouTube until the reader presses play.** The lesson shows our own poster and a
+play button. Pressing it brings in YouTube's privacy-enhanced player (`youtube-nocookie.com`), the
+only outside address the site's Content-Security-Policy lets a frame come from. The privacy page
+says so in plain words (`procYouTube`), and the line under each film repeats it. Three things hold
+that promise: `tests/lesson-video.test.ts` (the schema, the policy, and that YouTube's addresses are
+written in one file only), `npm run check:video` (a real browser: no request leaves the site before
+play), and the schema, which refuses a poster that is not on this site.
+
+**Putting a film on a lesson**
+
+1. Upload it to the Encounter channel on YouTube. Settings: **not made for kids**, **embedding
+   allowed** (the default), Public or Unlisted. Upload the captions file (checked by hand, the
+   script corrected to what is said), in every language the film has. A film without captions does
+   not go on a lesson.
+2. Put its poster in `public/media/` (for example `public/media/session-01.jpg`): 16:9, 1920 by
+   1080, a JPEG under about 400 KB. The film's title card works as it is: nothing is drawn over the
+   poster, the play button sits in a bar under it. Never use one of YouTube's own thumbnails; the
+   schema refuses it. With no poster the lesson's title stands in on a plain field.
+3. Add the block to the lesson's frontmatter (`content/course/session-NN.md`,
+   `content/study/lesson-NN.md`). The id is the 11 characters after `watch?v=`:
+
+   ```yaml
+   media:
+     kind: youtube
+     id: aqz-KE-bpKQ
+     poster: /media/session-01.jpg
+     minutes: 8
+   ```
+
+4. **Another language.** Each language's file carries its own block, so a Spanish film goes in
+   `session-NN.es.md`. To show the English film on a Spanish or Portuguese page until then, upload
+   that language's subtitles to YouTube, put the same block in the translation's file and add
+   `subtitles: true`: the player then starts with subtitles on, in the page's language.
+5. `npm run check:content`, then start the site and run `npm run check:video` (it opens every lesson
+   that has a film). Press play on a real phone too: on an iPhone the player may ask for a second
+   tap, which is YouTube's rule for sound, not a fault.
+
+**What YouTube adds that we do not control.** YouTube may show an advertisement before a film, and
+suggests more films when one ends (`rel=0` keeps those to our own channel). Readers who would sooner
+watch there have "Watch on YouTube" beside the play button.
+
+**The voice.** "Who speaks" below was written for talks: a real, named person, no synthetic voice.
+Irwin has said a synthetic voice can be acceptable for the films if it is top quality (2026-12-22).
+That rule's wording for films is his to settle here before the first film goes on a lesson page.
+
+## Talks we host
 
 ## What a talk is
 
@@ -57,7 +114,7 @@ copyrighted worship songs.
 ## Publishing
 
 1. Put the files under `public/media/` (or the storage bucket once there are many; only `src`
-   changes).
+   changes, and the bucket's address then has to be let in by `media-src` in `next.config.ts`).
 2. Add the `media` block to the session's frontmatter:
 
    ```yaml
@@ -76,3 +133,5 @@ then a Spanish or Portuguese page shows no talk.
 ## Status
 
 - Script for Session 1: `docs/talks/session-01.md` (2026-11-30). Waiting on Irwin to record it.
+- Lesson films: the YouTube player is built and on both lesson pages, `/course/[n]` and `/study/[n]`
+  (2026-12-22). No film is attached yet; the films themselves are made in `~/Projects/encounter-films`.

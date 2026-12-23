@@ -61,6 +61,10 @@ jobs:
           BASE=http://localhost:3417 npm run check:course-groups || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
           # The syllabus on the six courses' pages: there, axe AA, no sideways scroll (scripts/check-syllabus.mts).
           BASE=http://localhost:3417 npm run check:syllabus || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          # Lesson films (scripts/check-video.mts): for every lesson with a YouTube film, nothing is asked
+          # of another site before play, the bar fits from 320 up, axe AA, and play brings in the
+          # privacy-enhanced player and nothing else. YouTube is never reached. Passes with no film yet.
+          BASE=http://localhost:3417 npm run check:video || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
           # Accessibility sweep: axe WCAG 2.2 AA, 44px targets, confidence prefixes, headings and
           # focus rings on ~30 routes, signed out and in, EN/ES, light/dark, 390/1280.
           BASE=http://localhost:3417 npm run check:a11y || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }

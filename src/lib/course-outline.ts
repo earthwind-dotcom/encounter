@@ -1,5 +1,5 @@
 import 'server-only';
-import { getSessions, UNITS, type Session } from './content';
+import { getSessions, outlineMedia, UNITS, type Session } from './content';
 import { pick, t, type Lang } from './i18n';
 import type { OutlineModule } from '@/components/lms/types';
 
@@ -24,7 +24,7 @@ export function courseModules(lang: Lang, done: Set<string>, sessions: Session[]
         title: s.title,
         done: done.has(sessionKey(s.n)),
         minutes: s.minutes,
-        media: s.media?.kind,
+        media: outlineMedia(s.media),
         ...englishChip(lang, s.translated),
       })),
   }));
