@@ -83,7 +83,7 @@ describe('privacy page matches the schema', () => {
   });
 
   it('names who processes data, and no one else', () => {
-    for (const k of ['procRailway', 'procGoogle', 'procClaude', 'procBackup', 'procNone']) expect(PAGE).toMatch(new RegExp(`c\\('${k}'\\)`));
+    for (const k of ['procRailway', 'procGoogle', 'procCloudflare', 'procClaude', 'procBackup', 'procNone']) expect(PAGE).toMatch(new RegExp(`c\\('${k}'\\)`));
   });
 
   it('says everything Claude can be shown about a person, in all three languages', () => {

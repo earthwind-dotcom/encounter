@@ -15,6 +15,7 @@ import { pick } from '@/lib/i18n';
 import { withToc } from '@/lib/toc';
 import { marginLabels } from '@/lib/annotate';
 import { LessonPage } from '@/components/lms/lesson-page';
+import { LessonTalk } from '@/components/lesson-talk';
 import { readerEntries } from '@/lib/reader-entries';
 import { READER, readerLabels as readerCopy } from '@/lib/reader-copy';
 import { WordReader } from '@/components/word-study/word-reader';
@@ -249,6 +250,7 @@ export default async function StudyLessonRoute({ params }: { params: Promise<{ n
         toggle: toggleProgress,
       }}
       beacon={<MeasureOnce event="lesson_started" item={key} />}
+      before={l.media && <LessonTalk media={l.media} title={`${lessonLabel}: ${l.title}`} lang={lang} textLang={textLang} listen={pick(C.listen, lang)} />}
       passage={
         <WordReader
           passages={passages}

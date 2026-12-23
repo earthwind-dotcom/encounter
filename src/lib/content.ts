@@ -282,7 +282,7 @@ export interface Session {
   nextStep: string;
   invitation?: string;
   status: 'outline' | 'draft' | 'reviewed' | 'published';
-  /** Optional talk for the lesson (video or audio), self-hosted, with captions. See src/components/lms/README.md. */
+  /** Optional film or talk for the lesson. See docs/MEDIA.md. */
   media?: LessonMedia;
   /**
    * Minutes for the whole session: the guide, the passage read slowly, the questions (F53, F61, F103).
@@ -301,12 +301,18 @@ export interface Session {
   updated: string;
 }
 
+/** A lesson's film or talk (docs/MEDIA.md). */
 export interface LessonMedia {
   kind: 'video' | 'audio';
-  /** Path under /public (e.g. /media/session-01.mp4) or an absolute https URL. */
+  /** The file: on this site (/media/...) or in our bucket. A film's wide (16:9) cut. */
   src: string;
+  /** A film's tall (9:16) cut, the same length: a phone held upright plays it. */
+  tall?: string;
+  /** A picture on this site. Without one the lesson's title stands in. */
   poster?: string;
-  /** WebVTT captions; required for video so every talk is accessible. */
+  /** The tall cut's poster (9:16). */
+  tallPoster?: string;
+  /** WebVTT captions on this site; required for video so every film is accessible. One file serves both cuts. */
   captions?: string;
   /** Length in minutes, shown before play. */
   minutes?: number;

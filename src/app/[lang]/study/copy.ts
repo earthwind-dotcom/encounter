@@ -10,6 +10,7 @@ import type { LessonPageLabels } from '@/components/lms/lesson-page';
 export const STUDY_COPY = {
   course: { en: 'On Its Own Terms', es: 'En sus propios términos', pt: 'Nos termos dela' },
   lesson: { en: 'Lesson', es: 'Lección', pt: 'Lição' },
+  listen: { en: 'Listen to this lesson', es: 'Escucha esta lección', pt: 'Ouça esta lição' },
   lessons: { en: 'lessons', es: 'lecciones', pt: 'lições' },
   done: { en: 'done', es: 'hechas', pt: 'feitas' },
   of: { en: 'of', es: 'de', pt: 'de' },

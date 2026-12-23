@@ -29,7 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * src/lib/access.ts; what an account stores is the schema in src/lib/migrations.ts; who reads
  * Talk is #36 (admin only, topic-only alert); retention is purge() in src/lib/auth.ts (#50) and
  * docs/OPS.md for backups (encrypted, newest 14 daily and 8 weekly: procBackup and k4). tests/privacy.test.ts fails when a new
- * table holding a user_id appears without a line here. Change the code, change this page.
+ * table holding a user_id appears without a line here. Lesson films are procCloudflare: they are kept in our
+ * own bucket there (src/lib/media.ts), the player (src/components/lms/lesson-film.tsx) asks it for nothing
+ * before play, and our cookies are never sent to it; tests/lesson-video.test.ts holds this page to that.
+ * Change the code, change this page.
  */
 const COPY = {
   heading: { en: 'What we keep, and why', es: 'Qué guardamos, y por qué', pt: 'O que guardamos, e por quê' },
@@ -187,6 +190,12 @@ const COPY = {
     es: 'opera la entrada con Google, si la usas, y envía los correos del sitio, como los enlaces para restablecer la contraseña, desde nuestra cuenta de Google Workspace. Un correo nuestro pasa por Google como cualquier mensaje de Gmail.',
     pt: 'opera o acesso com o Google, se você usar, e envia os e-mails do site, como os links para redefinir a senha, pela nossa conta do Google Workspace. Um e-mail nosso passa pelo Google como qualquer mensagem do Gmail.',
   },
+  procCloudflareB: { en: 'Cloudflare', es: 'Cloudflare', pt: 'Cloudflare' },
+  procCloudflare: {
+    en: 'stores the lesson videos and sends one to you when you press play. Nothing is asked of Cloudflare until then. When you play a video, Cloudflare learns your internet address, which video you asked for and that you came from Encounter, as any web host would. We send it nothing about your account.',
+    es: 'guarda los videos de las lecciones y te envía uno cuando presionas reproducir. Hasta entonces no se le pide nada a Cloudflare. Cuando reproduces un video, Cloudflare conoce tu dirección de internet, qué video pediste y que llegaste desde Encounter, como lo haría cualquier servidor web. No le enviamos nada sobre tu cuenta.',
+    pt: 'guarda os vídeos das lições e envia um a você quando você aperta o play. Até lá, nada é pedido à Cloudflare. Quando você reproduz um vídeo, a Cloudflare fica sabendo seu endereço de internet, qual vídeo você pediu e que você veio do Encounter, como qualquer servidor web ficaria. Não enviamos a ela nada sobre a sua conta.',
+  },
   procClaudeB: { en: 'Anthropic', es: 'Anthropic', pt: 'Anthropic' },
   procClaude: {
     en: 'makes Claude, an AI assistant Encounter’s admins can use to help run the site. What an admin looks up with it is sent to Anthropic. That can include your name and email, when you joined and when you were last active, what you’ve marked done and when, your groups (their attendance, and when and where they meet), and edits you’ve suggested. If you’ve sent us a message, it can also include the topic you chose, its language, its date and whether we’ve replied, but never your name, your contact or your words from it. If your topic was that you want to follow Jesus, or that you just want to talk, Claude sees only “other.” An admin’s Claude never gets your notes, notebook, practice days or your answer about following Jesus. The one exception is an admin’s own notes, notebook and practice days, which they can use with their own Claude. We keep a record of what Claude changed, so it can be undone, for 30 days.',
@@ -311,6 +320,7 @@ export default async function Privacy() {
           <ul>
             <li><strong>{c('procRailwayB')}</strong> {c('procRailway')}</li>
             <li><strong>{c('procGoogleB')}</strong> {c('procGoogle')}</li>
+            <li data-privacy-films><strong>{c('procCloudflareB')}</strong> {c('procCloudflare')}</li>
             <li data-privacy-claude><strong>{c('procClaudeB')}</strong> {c('procClaude')}</li>
             <li><strong>{c('procBackupB')}</strong> {c('procBackup')}</li>
           </ul>
