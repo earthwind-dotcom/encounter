@@ -1403,9 +1403,10 @@ html:has(.annotated) .dawn i { opacity: .38; }
 .answer-section { scroll-margin-top: 6.5rem; }
 .answer-section:target { box-shadow: 0 0 0 2px var(--accent), var(--shadow-lift); }
 
-/* Phones on a lesson page: the way back to the course takes the wordmark's place (F145). */
+/* Phones on a lesson page: the way back to the course takes the name's place (F145). The whole home
+   link goes, not only the wordmark inside it, so no empty link is left to tab to. */
 @media (max-width: 1023.98px) {
-  .site-header:has([data-reader-back]) [data-wordmark] { display: none; }
+  .site-header:has([data-reader-back]) [data-home] { display: none; }
 }
 /* ---------- group join link (/join/CODE) and the table card ---------- */
 .join-glow {

@@ -168,15 +168,17 @@ export function CommandPalette({ lang, links, signedIn = false }: { lang: Lang; 
 
   return (
     <>
-      {/* Phones and tablets: a round search button in the slim top bar. */}
-      <button type="button" onClick={open} className="icon-btn !h-11 !w-11 lg:!hidden" aria-label={c('search')}>
+      {/* Under 1280px: a round search button. Phones and tablets have the slim top bar; from 1024px
+          the header also carries the name and the whole nav, and in Spanish, signed out, there is no
+          room for the ⌘K pill too (it pushed "Crear cuenta gratis" past the bar, 2026-12-23). */}
+      <button type="button" onClick={open} className="icon-btn !h-11 !w-11 lg:!h-9 lg:!w-9 xl:!hidden" aria-label={c('search')}>
         <Search size={18} />
       </button>
       <button
         type="button"
         onClick={open}
         aria-label={c('search')}
-        className="hit sans hidden h-9 items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--glass-inner)] pl-3 pr-1.5 text-small text-[var(--faint)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] lg:inline-flex"
+        className="hit sans hidden h-9 items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--glass-inner)] pl-3 pr-1.5 text-small text-[var(--faint)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] xl:inline-flex"
       >
         <Search size={15} aria-hidden="true" />
         <kbd>⌘K</kbd>
