@@ -19,8 +19,9 @@ import { lhref } from '@/lib/lang-url';
 
 /**
  * The brand mark: the favicon's "E" in Fraunces (the Understaffed wordmark's face), lit like the dawn
- * behind it. It stands on its own (the sign-in pages, a group's join page, the footer). The header
- * shows the name alone: the mark beside the name said the same thing twice (Irwin, 2026-12-23).
+ * behind it. It stands on its own (the sign-in pages, a group's join page, the favicon). The header
+ * and the footer show the name alone: the mark beside the name said the same thing twice (Irwin,
+ * 2026-12-23).
  */
 export function Mark({ size = 30 }: { size?: number }) {
   return (

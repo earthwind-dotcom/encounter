@@ -16,7 +16,8 @@
  * - Create account returns to the page it was clicked on (F168).
  * - The header shows the name alone, with no mark beside it, at every width from 320 up (F145, and
  *   Irwin 2026-12-23: the mark next to the name was redundant). On a phone's lesson page the way back
- *   to the course stands in its place and no empty home link is left behind.
+ *   to the course stands in its place and no empty home link is left behind. The footer shows the
+ *   name alone too.
  *
  * Signs up a throwaway account on whatever database the server uses, so run it against a local
  * server only (BASE defaults to http://localhost:3417 and anything else is refused).
@@ -250,8 +251,13 @@ async function signupAndWordmark(page: Page) {
         const word = document.querySelector('header a[data-home] [data-wordmark]')!.getBoundingClientRect();
         const next = document.querySelector('header .header-row > .ml-auto')!.getBoundingClientRect();
         const bar = document.querySelector('header .glass-strong')!.getBoundingClientRect();
-        return { sw: document.documentElement.scrollWidth, room: next.left - word.right, over: next.right - bar.right };
+        // Wherever the name is written out (header, footer), nothing is drawn beside it.
+        const beside = [...document.querySelectorAll('[data-wordmark]')].filter((w) => w.parentElement!.querySelector('svg')).length;
+        const foot = document.querySelector('footer [data-wordmark]')?.getBoundingClientRect();
+        return { sw: document.documentElement.scrollWidth, room: next.left - word.right, over: next.right - bar.right, beside, foot: !!foot && foot.width > 0 };
       });
+      expect(o.foot, `${lang} ${width}: the footer should show the name`);
+      expect(o.beside === 0, `${lang} ${width}: a mark sits beside the name in ${o.beside} place(s); the name stands alone`);
       expect(o.sw <= width, `${lang} ${width}: page is ${o.sw}px wide with the wordmark`);
       expect(o.room >= 4, `${lang} ${width}: the wordmark runs into search (${Math.round(o.room)}px between them)`);
       // Found 2026-12-23: at 320 the name pushed Sign in past the end of the bar while the page stayed 320 wide.
