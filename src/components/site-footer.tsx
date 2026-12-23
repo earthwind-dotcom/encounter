@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { Mark, Wordmark } from './site-header';
+import { Wordmark } from './site-header';
 import { SignUpLink } from './app-shell';
 import { OFFER_HREF, OFFER_NAME } from '@/lib/routes';
 import { FOLLOW, FOLLOW_HREF } from '@/lib/follow-copy';
@@ -46,8 +46,8 @@ export function SiteFooter({ lang, signedIn }: { lang: Lang; signedIn: boolean }
     <footer className="shell mt-28 pb-6">
       <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[var(--rule-strong)] pt-10 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-10">
         <div className="col-span-2 md:col-span-1">
-          <div className="flex items-center gap-2.5">
-            <Mark size={28} />
+          {/* The name alone, as in the header: no mark beside it. */}
+          <div className="flex items-center">
             <Wordmark height={20} />
             <span className="sr-only">Encounter</span>
           </div>
