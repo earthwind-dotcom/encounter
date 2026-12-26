@@ -126,8 +126,9 @@ try {
   const secondLabel = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${secondDate}T00:00:00Z`));
   await leader.waitForLoadState('networkidle');
   await ready(leader);
-  await leader.getByRole('button', { name: `Skip the week of ${secondLabel}` }).click();
-  await leader.getByRole('button', { name: `Meet again the week of ${secondLabel}` }).waitFor({ timeout: 10_000 }).catch(async (e) => {
+  // exact: "January 2" is also the start of "January 23", so without it this failed whenever week two fell on the 1st, 2nd or 3rd.
+  await leader.getByRole('button', { name: `Skip the week of ${secondLabel}`, exact: true }).click();
+  await leader.getByRole('button', { name: `Meet again the week of ${secondLabel}`, exact: true }).waitFor({ timeout: 10_000 }).catch(async (e) => {
     if (SHOTS) await leader.screenshot({ path: `${SHOTS}/fail-skip.png`, fullPage: true });
     console.log(leader.url(), (await leader.getByTestId('schedule').innerText()).slice(0, 200));
     throw e;

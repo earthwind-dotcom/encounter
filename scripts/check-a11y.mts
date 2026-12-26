@@ -13,7 +13,7 @@
  * - The page has one h1 and headings never skip a level going down.
  * - Keyboard focus is visible: the first 50 Tab stops each draw a ring (English, light).
  *
- * QUICK=1 runs English light only; ROUTES=/,/talk limits the run (ROUTES=forum: a group's forum); ONLY=axe|target narrows it; JSON=<file> writes every finding.
+ * QUICK=1 runs English light only; A11Y_LANGS=en or es runs one language; ROUTES=/,/talk limits the run (ROUTES=forum: a group's forum); ONLY=axe|target narrows it; JSON=<file> writes every finding.
  * The measures desk is admin-only: start the server with ADMIN_EMAILS including a11y-admin@example.test
  * (or set A11Y_ADMIN). The member-home reminder (HomeNudgeCard) needs a session finished two or more
  * days ago, which a fresh database can't have, so tests/a11y-nudge.test.tsx covers it instead.
@@ -39,7 +39,10 @@ const only = process.env.ROUTES?.split(',').filter(Boolean);
 const pick = (list: string[]) => (only ? list.filter((p) => only.includes(p)) : list);
 // QUICK=1 for a fast local pass: English, light only.
 const QUICK = !!process.env.QUICK;
-const LANGS = QUICK ? (['en'] as const) : (['en', 'es'] as const);
+// A11Y_LANGS=en (or es) runs one language: CI gives each its own machine (check.yml). Empty or unset runs both.
+const asked = process.env.A11Y_LANGS?.split(',').filter(Boolean) ?? [];
+for (const l of asked) if (l !== 'en' && l !== 'es') throw new Error(`check:a11y: A11Y_LANGS takes en, es or both, not ${l}`);
+const LANGS = QUICK ? ['en'] : asked.length ? asked : ['en', 'es'];
 const SCHEMES = QUICK ? (['light'] as const) : (['light', 'dark'] as const);
 const WIDTHS = [390, 1280];
 const MODE = process.env.ONLY ?? 'all';

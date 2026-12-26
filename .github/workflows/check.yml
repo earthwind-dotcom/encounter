@@ -5,8 +5,12 @@ on:
   pull_request:
 
 jobs:
-  app:
+  # The checks run side by side, each part on its own machine, and `app` at the bottom is the one check a
+  # merge waits for: it is green only when every part is. Nothing is skipped by path: every part runs on
+  # every pull request and on main. Before 2026-12-26 these ran one after another in 23 minutes (docs/OPS.md).
+  code:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,9 +34,44 @@ jobs:
         run: npm run check:content
       - name: Tests (auth, content rules, links, translations)
         run: npm test
+
+  browser:
+    name: browser (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # Let every part finish, so one push shows every failure.
+      fail-fast: false
+      matrix:
+        include:
+          # Keep the parts about the same length: the slowest one is how long a pull request waits.
+          # The accessibility sweep is the longest, so each language gets a machine.
+          - part: a11y-en
+            checks: check:a11y
+            a11y_langs: en
+          - part: a11y-es
+            checks: check:a11y
+            a11y_langs: es
+          - part: layout-forum
+            checks: check:layout check:forum
+          # check:groups comes right after check:join: both open /join links, and the join page's
+          # per-address brake must not be spent by later sweeps.
+          - part: groups
+            checks: check:join check:groups check:course-groups check:syllabus check:video check:actions check:cache
+          - part: reader
+            checks: e2e:reader check:finish check:first-night check:claude
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
       - name: Build
         run: npm run build
-      - name: Phone layout (no page wider than 320 or 390px), the group join link, the a11y sweep, actions settle and 404s render on the server, the lesson reader end to end, finishing well, the first-night leader track and the leaders' group tools
+      - run: npx playwright install --with-deps chromium
+      # What each one covers is written at the top of its script (scripts/check-*.mts, scripts/e2e-*.mts).
+      - name: ${{ matrix.checks }}
         env:
           PGLITE_DIR: ${{ runner.temp }}/pglite
           # check:join signs this address up as the admin who starts a group, and its QR codes
@@ -42,55 +81,32 @@ jobs:
           # check:groups this fourth one to start a group and run it, and check:claude this fifth one.
           ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test,claude-admin@example.test,course-groups-leader@example.test
           SITE_URL: http://localhost:3417
+          BASE: http://localhost:3417
+          SHOTS_DIR: ${{ runner.temp }}/shots
+          A11Y_LANGS: ${{ matrix.a11y_langs }}
         run: |
-          npx playwright install --with-deps chromium
           npx next start -p 3417 > "$RUNNER_TEMP/next.log" 2>&1 &
           for i in $(seq 1 60); do curl -sf http://localhost:3417/api/health && break; sleep 1; done
-          npm run check:layout || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          BASE=http://localhost:3417 npm run check:join || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # Leaders' group tools (scripts/check-groups.mts): schedule and a skipped week, co-leaders,
-          # attendance, the Tonight card, the run sheet, removing a member and a new code.
-          # Right after check:join: both open /join links, and the join page's per-address brake must not
-          # be spent by the later sweeps.
-          BASE=http://localhost:3417 npm run check:groups || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # A group's forum (scripts/check-forum.mts): write, reply, edit, report, hide, leave and delete;
-          # outsiders get a 404; every screen EN/ES, light/dark, 320-1280, axe AA.
-          BASE=http://localhost:3417 npm run check:forum || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # The six courses are read with a group (scripts/check-course-groups.mts): the lock, a group for
-          # one course, opening it to join, joining from the course page or with a code, axe AA.
-          BASE=http://localhost:3417 npm run check:course-groups || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # The syllabus on the six courses' pages: there, axe AA, no sideways scroll (scripts/check-syllabus.mts).
-          BASE=http://localhost:3417 npm run check:syllabus || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # Lesson films (scripts/check-video.mts): for every lesson with a film, nothing is asked of the
-          # bucket or any other site before play, the frame fits every screen, axe AA, and play brings in
-          # the right cut and nothing else. In the browser a stand-in film answers for the bucket; the
-          # bucket itself is asked once, from here, whether each file is there. Passes with no film yet.
-          BASE=http://localhost:3417 npm run check:video || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # Accessibility sweep: axe WCAG 2.2 AA, 44px targets, confidence prefixes, headings and
-          # focus rings on ~30 routes, signed out and in, EN/ES, light/dark, 390/1280.
-          BASE=http://localhost:3417 npm run check:a11y || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # Every key server action settles on an emulated phone connection, and unknown slugs and
-          # join codes get a server-rendered 404 (scripts/check-actions.mts).
-          BASE=http://localhost:3417 npm run check:actions || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # Cached public pages (F205, scripts/check-public-cache.mts): the same bytes for every
-          # visitor and no reader's data in them; private pages stay private; gates and 404s hold.
-          BASE=http://localhost:3417 npm run check:cache || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # The lesson reader end to end (scripts/e2e-lesson-reader.mts): rail and scroll-spy, j/k,
-          # notes dock/save/reload/fold, the phone bar and sheets, the text in the first phone screen,
-          # Mark done advancing, and axe on the reader in EN/ES, light/dark, 390/1280.
-          SHOTS_DIR="$RUNNER_TEMP/e2e-reader" BASE=http://localhost:3417 npm run e2e:reader || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # Finishing well (scripts/check-finish.mts): the phone bar walks Session 13 to Finish, the done
-          # state (no scale under reduced motion), /course/complete reads back the first impression, and
-          # its three doors open the offer page in the reader's language (/es, /pt); the last study
-          # lesson lands on /study/complete. EN/ES/PT.
-          BASE=http://localhost:3417 npm run check:finish || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # Before your first night (scripts/check-first-night.mts): the leader track and every piece
-          # from the desk and the kit, EN/ES/PT, light/dark, 320-1280 with no sideways scroll, axe AA,
-          # "I've done this" moves the path on, a learner is turned away, the summary prints on one page.
-          BASE=http://localhost:3417 npm run check:first-night || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
-          # Connecting Claude (scripts/check-claude.mts): sign in and approve, read, write, undo and
-          # disconnect; a learner is refused; both screens EN/ES, light/dark, 390/1280, axe AA.
-          BASE=http://localhost:3417 npm run check:claude || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+          for c in ${{ matrix.checks }}; do
+            echo "::group::$c"
+            npm run "$c" || { tail -50 "$RUNNER_TEMP/next.log"; exit 1; }
+            echo "::endgroup::"
+          done
+
+  # The required check. always(): without it a failed part would leave this job "skipped", and GitHub counts a
+  # skipped required check as passed.
+  app:
+    if: always()
+    needs: [code, browser, postgres]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "code, browser, postgres: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
 
   # Production is Postgres on Railway; everything else runs on PGlite. This job runs every test file
   # that opens a database (createTestDb) against a real Postgres 16 through the production driver

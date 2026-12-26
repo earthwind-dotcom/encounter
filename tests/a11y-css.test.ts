@@ -35,7 +35,8 @@ describe('accessibility layer (a11y.css)', () => {
   });
 
   it('runs the a11y sweep in CI', () => {
-    expect(ci).toContain('npm run check:a11y');
+    // One machine per language (check.yml); tests/ci-parts.test.ts holds the rest of the list.
+    for (const lang of ['en', 'es']) expect(ci).toMatch(new RegExp(`checks: check:a11y\\n\\s+a11y_langs: ${lang}\\n`));
   });
 });
 
