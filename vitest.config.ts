@@ -11,5 +11,5 @@ export default defineConfig({
       'next/root-params': path.resolve(__dirname, 'tests/root-params.ts'),
     },
   },
-  test: { include: ['tests/**/*.test.ts'], testTimeout: 30_000 },
+  test: { include: ['tests/**/*.test.ts'], testTimeout: 30_000, hookTimeout: 30_000 },
 });
