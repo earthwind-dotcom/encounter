@@ -44,7 +44,7 @@ export function FollowSpread({
           )}
           <span className={crumb ? '' : 'kicker-accent'}>{kicker}</span>
         </p>
-        <h1 id="follow-h" className="page-title mt-5 max-w-[17ch]">{title}</h1>
+        <h2 id="follow-h" className="page-title mt-5 max-w-[17ch]">{title}</h2>
         <div className="dek mt-6">{dek}</div>
         {children}
       </div>
