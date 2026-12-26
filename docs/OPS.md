@@ -176,6 +176,26 @@ Notes:
   repo goes quiet, re-enable it under Actions, uptime.
 - The repo is public, so these runs cost no Actions minutes.
 
+## The checks on a pull request
+
+`.github/workflows/check.yml` runs in parts, side by side, each on its own GitHub machine:
+
+| Part | What it runs |
+|---|---|
+| `code` | secrets scan, types, lint, content, unit tests |
+| `browser (a11y-en)`, `browser (a11y-es)` | the accessibility sweep, one language each |
+| `browser (layout-forum)` | phone layout, group forums |
+| `browser (groups)` | join links, leaders' tools, course groups, syllabus, films, actions, page cache |
+| `browser (reader)` | the lesson reader, finishing, the first-night track, Claude |
+| `postgres` | the database tests on a real Postgres 16 |
+| `app` | nothing of its own: green only when every part above is green. **This is the one the merge rule and the deploy wait for** |
+
+- Every part runs on every pull request and on `main`. Nothing is skipped by which files changed: a filter sees the files, not what depends on them.
+- A new browser check goes in the shortest `browser` part. If one part grows well past the others, split it: the slowest part is how long everyone waits.
+- `check:groups` must come right after `check:join`, in the same part.
+- To rerun one part: open it in GitHub and choose "Re-run failed jobs".
+- The repository is public, so the extra machines cost nothing. In a private repository the same split would use more paid minutes, because each part installs and builds for itself.
+
 ## Public pages cache and a CDN in front (F205)
 
 What the app does today, with no CDN (src/lib/public-cache.ts, src/proxy.ts):
