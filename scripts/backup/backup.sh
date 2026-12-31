@@ -30,7 +30,7 @@ TODAY="${BACKUP_DATE:-$(date +%Y-%m-%d)}"
 log() { printf '%s %s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$*"; }
 die() { log "ERROR: $*"; exit 1; }
 
-if [ -n "${BACKUP_DATABASE_URL:-}" ]; then need="age pg_dump"; else need="age railway shasum"; fi
+if [ -n "${BACKUP_DATABASE_URL:-}" ]; then need="age pg_dump"; else need="age railway shasum jq"; fi
 for bin in $need; do
   command -v "$bin" >/dev/null || die "$bin not found (see docs/OPS.md)"
 done
@@ -41,8 +41,10 @@ ENVIRONMENT="${RAILWAY_ENVIRONMENT:-production}"
 SERVICE="${RAILWAY_DB_SERVICE:-Postgres}"
 
 # Runs in the database's container: the dump on stdout, then its SHA-256 on stderr.
+# The current password arrives as the first line on stdin. The container's own PGPASSWORD is only
+# as new as its last start, so after a password change it is the old one until a restart.
 # --no-owner/--no-acl so the dump restores into any throwaway Postgres.
-REMOTE='set -o pipefail; exec 3>&1; sum=$(pg_dump --format=custom --no-owner --no-acl -U "$POSTGRES_USER" -d "$POSTGRES_DB" | tee /dev/fd/3 | sha256sum) || exit 1; echo "dump-sha256 ${sum%% *}" >&2'
+REMOTE='set -o pipefail; IFS= read -r PGPASSWORD; export PGPASSWORD; exec 3>&1; sum=$(pg_dump --format=custom --no-owner --no-acl -U "$POSTGRES_USER" -d "$POSTGRES_DB" | tee /dev/fd/3 | sha256sum) || exit 1; echo "dump-sha256 ${sum%% *}" >&2'
 
 mkdir -p "$BACKUP_DIR/daily" "$BACKUP_DIR/weekly"
 out="$BACKUP_DIR/daily/encounter-$TODAY.dump.age"
@@ -54,10 +56,15 @@ log "dumping to $out"
 if [ -n "${BACKUP_DATABASE_URL:-}" ]; then
   pg_dump --format=custom --no-owner --no-acl --dbname="$BACKUP_DATABASE_URL" | age -R "$RECIPIENTS" -o "$tmp"
 else
+  # Held in memory only: never printed, never on a command line, never on the disk.
+  password="$(railway variable list -p "$PROJECT" -e "$ENVIRONMENT" -s "$SERVICE" --json 2>"$work/err" \
+    | jq -r '.POSTGRES_PASSWORD // empty')" || { cat "$work/err" >&2; die "could not read the database settings from Railway"; }
+  [ -n "$password" ] || die "Railway has no POSTGRES_PASSWORD for $SERVICE"
   mkfifo "$work/copy"
   shasum -a 256 <"$work/copy" >"$work/local" &
   hasher=$!
-  if ! railway ssh -p "$PROJECT" -e "$ENVIRONMENT" -s "$SERVICE" -- "bash -c '$REMOTE'" </dev/null 2>"$work/err" \
+  if ! printf '%s\n' "$password" \
+    | railway ssh -p "$PROJECT" -e "$ENVIRONMENT" -s "$SERVICE" -- "bash -c '$REMOTE'" 2>"$work/err" \
     | tee "$work/copy" | age -R "$RECIPIENTS" -o "$tmp"; then
     cat "$work/err" >&2
     die "the dump did not finish; keeping the previous copies"
