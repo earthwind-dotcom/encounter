@@ -40,11 +40,15 @@ the disk. A SHA-256 made in the container has to match what arrived. Copies land
 
 A failed or near-empty dump exits non-zero and leaves the earlier copies alone.
 
+The script reads the current database password from Railway on every run and hands it over on stdin,
+so changing the password needs no change here. (The container's own copy stays old until it restarts,
+which is what stopped the backup on 2026-12-31.)
+
 ### Install (once, on the Mac)
 
 Installed on Irwin's Mac on 2026-12-19. To do it again on another Mac:
 
-1. `brew install age railway`, then `railway login`, and an SSH key Railway knows
+1. `brew install age railway jq`, then `railway login`, and an SSH key Railway knows
    (`railway ssh keys`).
 
 2. An age key pair just for these backups. The public half (recipient) encrypts; the private

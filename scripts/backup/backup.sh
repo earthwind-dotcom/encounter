@@ -58,7 +58,7 @@ if [ -n "${BACKUP_DATABASE_URL:-}" ]; then
 else
   # Held in memory only: never printed, never on a command line, never on the disk.
   password="$(railway variable list -p "$PROJECT" -e "$ENVIRONMENT" -s "$SERVICE" --json 2>"$work/err" \
-    | jq -r '.POSTGRES_PASSWORD // empty')" || die "could not read the database settings from Railway"
+    | jq -r '.POSTGRES_PASSWORD // empty')" || { cat "$work/err" >&2; die "could not read the database settings from Railway"; }
   [ -n "$password" ] || die "Railway has no POSTGRES_PASSWORD for $SERVICE"
   mkfifo "$work/copy"
   shasum -a 256 <"$work/copy" >"$work/local" &
