@@ -38,7 +38,7 @@ export function CourseLand({ lang, kicker, title, dek, dekShort, parts, member, 
     <Land scenes={['lake', ...parts.map((p) => PLACE[p.id])]} className="ld-course">
       <header data-scene="lake" className="ld-on ld-cover shell">
         <p className="kicker">{kicker}</p>
-        <div className="ld-lines">
+        <div className="ld-lines" style={{ ['--n' as string]: parts.length }}>
         <h1>
           {lines.map((line, i) => {
             const p = parts[i];

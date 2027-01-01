@@ -6,6 +6,9 @@ html:has(.ld) .dawn i { animation-play-state: paused; }
 html:has(.ld) footer { position: relative; z-index: 1; margin-top: 0 !important; padding-top: 3.5rem; background: var(--dawn-base); box-shadow: 0 0 0 100vmax var(--dawn-base); clip-path: inset(0 -100vmax -12rem); }
 html:has(.ld) { overflow-x: clip; }
 
+/* The bars pass over photo, glass and words. Safari doesn't always blur behind them, so they are nearly solid by themselves. */
+html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-bar .glass-strong, html:has(.ld) .lesson-bar.glass-strong { background: light-dark(rgb(251 246 238 / .95), rgb(20 17 30 / .95)); }
+
 /* ---------- the landscape ---------- */
 .ld-stage { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: clip; pointer-events: none; background: #1a1a2c; }
 .ld-sc { position: absolute; inset: 0 0 auto; height: 134%; overflow: clip; visibility: hidden; }
@@ -140,11 +143,12 @@ html:has(.ld) { overflow-x: clip; }
 
 /* ---------- the course cover ---------- */
 .ld-cover { display: flex; flex-direction: column; min-height: 100svh; padding-top: clamp(7.5rem, 17svh, 11rem); padding-bottom: 1.1rem; }
-.ld-lines { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
-.ld-cover h1 { display: contents; font-size: clamp(2.5rem, min(6.4vw, 10.6svh), 6.2rem); line-height: 1.02; }
+.ld-lines { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(calc(var(--n) * 2), auto); margin-top: 1rem; }
+/* The title keeps a box of its own, over the same rows as the strands: some screen readers skip a heading without one. */
+.ld-cover h1 { display: grid; grid-column: 1; grid-row: 1 / -1; grid-template-rows: subgrid; margin: 0; pointer-events: none; font-size: clamp(2.5rem, min(6.4vw, 10.6svh), 6.2rem); line-height: 1.02; }
 .ld-cover h1 > span { display: block; grid-row: calc(var(--i) * 2 + 1); font-size: clamp(2.5rem, min(6.4vw, 10.6svh), 6.2rem); line-height: 1.02; font-weight: 420; letter-spacing: -.032em; }
 .ld-cover h1 svg { display: none; }
-.ld-beads { grid-row: calc(var(--i) * 2 + 2); display: flex; gap: 18px; width: fit-content; margin: .3rem 0 1.05rem; }
+.ld-beads { z-index: 1; grid-column: 1; grid-row: calc(var(--i) * 2 + 2); display: flex; gap: 18px; width: fit-content; margin: .3rem 0 1.05rem; }
 .ld-beads .drop { position: relative; display: grid; place-items: center; width: 44px; height: 44px; --r: 40px; font: 650 .9375rem/1 var(--sans); font-variant-numeric: tabular-nums; }
 .ld-beads [data-state="done"], .ld-beads [data-state="here"] { color: #2a1708; }
 .ld:not([data-glass]) .ld-beads [data-state="done"], .ld:not([data-glass]) .ld-beads [data-state="here"] { background: #ffd9ae; }
@@ -153,7 +157,8 @@ html:has(.ld) { overflow-x: clip; }
 @media (hover: hover) { .ld-beads .drop:hover::after { opacity: 1; translate: 50% 0; } }
 .ld-beads .drop:focus-visible::after { opacity: 1; translate: 50% 0; }
 @media (min-width: 900px) {
-  .ld-lines { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .ld-lines { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: repeat(var(--n), auto); align-items: center; }
+  .ld-cover h1 { align-items: center; }
   .ld-cover h1 > span { grid-row: calc(var(--i) + 1); }
   .ld-beads { grid-column: 2; grid-row: calc(var(--i) + 1); margin: 0; gap: 26px; justify-self: start; }
   .ld-beads .drop { width: 58px; height: 58px; font-size: 1.125rem; }
@@ -259,6 +264,7 @@ html:has(.ld) { overflow-x: clip; }
   .ld-state { margin-top: .3rem; font-size: var(--text-small); }
   .ld-arc-in h1 { font-size: 1.25rem; }
   .ld-card .ld-where { display: none; }
+  .ld-arc-in::before { background: radial-gradient(closest-side, light-dark(rgb(255 250 242 / .3), rgb(20 12 28 / .74)) 46%, transparent); }
   .ld-card { min-height: 17.4rem; }
   .ld-plates { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
   .ld-plate { padding: .8rem .95rem; }
