@@ -30,22 +30,23 @@ type PgLite = import('@electric-sql/pglite').PGlite;
 type PgLiteTx = import('@electric-sql/pglite').Transaction;
 
 /**
- * A refused write comes back with the whole row in it ("Failing row contains ..."), and a bad value is quoted in the
- * message. Whoever logs the error would be writing down someone's note, so both are taken out here, for both engines.
+ * A refused write comes back with the whole row in it ("Failing row contains ..."), the values sent, and a bad value
+ * quoted in the message. Whoever logs the error would be writing down someone's note. The driver locks some of those
+ * fields so they can't be removed: what goes on from here is a new error, with only what is safe to write down.
  */
+const SAFE = ['code', 'severity', 'table_name', 'column_name', 'constraint_name', 'table', 'column', 'constraint'];
 async function clean<T>(running: PromiseLike<T>): Promise<T> {
   try {
     return await running;
   } catch (e) {
-    if (e instanceof Error && 'code' in e) {
-      for (const k of ['detail', 'where', 'params', 'parameters', 'args', 'internalQuery']) if (k in e) Reflect.deleteProperty(e, k);
-      if (String(e.code).startsWith('22')) {
-        const short = e.message.replace(/: "[^]*$/, '');
-        e.stack = e.stack?.replace(e.message, short);
-        e.message = short;
-      }
-    }
-    throw e;
+    if (!(e instanceof Error) || !('code' in e)) throw e;
+    // Class 22 is a bad value: 'invalid input syntax for type integer: "..."'.
+    const message = String(e.code).startsWith('22') ? e.message.replace(/: "[^]*$/, '') : e.message;
+    const safe = new Error(message);
+    safe.name = e.name;
+    safe.stack = e.stack?.replace(e.message, message);
+    for (const k of SAFE) if (k in e) Object.assign(safe, { [k]: (e as unknown as Record<string, unknown>)[k] });
+    throw safe;
   }
 }
 
