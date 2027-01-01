@@ -85,12 +85,24 @@ export function assertProductionDatabase(env: NodeJS.ProcessEnv = process.env): 
 /** Which engine this process uses: shown by /api/health. */
 export const dbEngine = (env: NodeJS.ProcessEnv = process.env): 'postgres' | 'pglite' => (env.DATABASE_URL ? 'postgres' : 'pglite');
 
+/**
+ * Callers hand over JSON that is already written out. Left alone, this driver writes it out a second time, and a list
+ * or an object is stored as one piece of text, unless the query says `$n::text::jsonb`. Every query does today. This
+ * covers the one that forgets. PGlite doesn't write it twice, so only a real server shows the fault.
+ */
+const JSON_TYPE = {
+  to: 3802,
+  from: [114, 3802],
+  serialize: (v: unknown) => (typeof v === 'string' ? v : JSON.stringify(v)),
+  parse: (text: string) => JSON.parse(text) as unknown,
+};
+
 async function connect(): Promise<Db> {
   assertProductionDatabase();
   const url = process.env.DATABASE_URL;
   if (url) {
     const { default: postgres } = await import('postgres');
-    return postgresDb(postgres(url, { max: 10, idle_timeout: 30, prepare: false, onnotice: () => {} }));
+    return postgresDb(postgres(url, { max: 10, idle_timeout: 30, prepare: false, onnotice: () => {}, types: { json: JSON_TYPE } }));
   }
   const { PGlite } = await import('@electric-sql/pglite');
   const dir = process.env.PGLITE_DIR ?? (process.env.NODE_ENV === 'test' ? undefined : '.data/pglite');
@@ -176,6 +188,6 @@ async function createPostgresTestDb(url: string, connections: number): Promise<D
   // One connection per test database unless asked: a statement that wrongly skips the transaction's own handle
   // hangs here, as it would in PGlite, instead of passing by luck on a second connection.
   return postgresDb(
-    postgres(url, { max: connections, idle_timeout: 2, prepare: false, onnotice: () => {}, connection: { search_path: schema } }),
+    postgres(url, { max: connections, idle_timeout: 2, prepare: false, onnotice: () => {}, types: { json: JSON_TYPE }, connection: { search_path: schema } }),
   );
 }

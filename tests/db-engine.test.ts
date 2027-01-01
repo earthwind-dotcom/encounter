@@ -181,3 +181,14 @@ describe(`multi-statement writes are all-or-nothing (${ENGINE})`, () => {
     expect((await getEntries(db, u.id, study.id)).observe).toBe('something I saw');
   });
 });
+
+describe(`JSON (${ENGINE})`, () => {
+  it('JSON arrives as what it is, even from a query that forgets ::text', async () => {
+    const db = await createTestDb();
+    const [r] = await db.query<{ a: string; b: string; c: string; back: unknown }>(
+      `SELECT jsonb_typeof($1::jsonb) AS a, jsonb_typeof($1::text::jsonb) AS b, jsonb_typeof($2::jsonb) AS c, $1::jsonb AS back`,
+      [JSON.stringify(['one', 'two']), JSON.stringify({ one: 1 })],
+    );
+    expect(r).toEqual({ a: 'array', b: 'array', c: 'object', back: ['one', 'two'] });
+  });
+});
