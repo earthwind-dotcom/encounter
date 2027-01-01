@@ -6,11 +6,23 @@ const PHOTO = { en: 'Photo', es: 'Foto', pt: 'Foto' } as const;
 /** Cropped, and for two of them layered: the licenses ask that changes be said. */
 const EDITED = { en: 'cropped', es: 'recortada', pt: 'recortada' } as const;
 
+type Box = { as?: 'div' | 'section' | 'aside' | 'nav'; r?: number; className?: string; children: React.ReactNode } & React.HTMLAttributes<HTMLElement>;
+
 /** A pane cut from the landscape's own glass. The canvas is drawn by land.tsx; the frost stands in until then. */
-export function Slab({ as: Tag = 'div', r = 28, className = '', children, ...rest }: { as?: 'div' | 'section' | 'aside' | 'nav'; r?: number; className?: string; children: React.ReactNode } & React.HTMLAttributes<HTMLElement>) {
+export function Slab({ as: Tag = 'div', r = 28, className = '', children, ...rest }: Box) {
   return (
-    <Tag className={`slab ${className}`} style={{ ['--r' as string]: `${r}px` }} {...rest}>
-      <canvas aria-hidden="true" data-r={r} />
+    <Tag className={`slab ${className}`} style={{ ['--r' as string]: `${r}px` }} data-pool="" data-drop="" data-r={r} {...rest}>
+      <canvas aria-hidden="true" className="pool-c" />
+      {children}
+    </Tag>
+  );
+}
+
+/** Drops on one strand of glass: every child with data-drop, joined to the next by a neck. */
+export function Strand({ as: Tag = 'div', className = '', children, ...rest }: Box) {
+  return (
+    <Tag className={`strand ${className}`} data-pool="strand" {...rest}>
+      <canvas aria-hidden="true" className="pool-c" />
       {children}
     </Tag>
   );

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { HelpCircle } from 'lucide-react';
 import { lhref } from '@/lib/lang-url';
 import { Land } from '@/components/land/land';
-import { SceneCredit } from '@/components/land/parts';
+import { SceneCredit, Slab, Strand } from '@/components/land/parts';
 import type { SceneName } from '@/components/land/scenes';
 import { LessonReader } from './lesson-reader';
 import { LessonComplete, type LessonCompleteLabels } from './lesson-complete';
@@ -166,7 +166,15 @@ export function LessonPage({
         <Land scenes={[scene]} className="ld-lesson">
           <div data-scene={scene} className="ld-on ld-open shell">
             {head}
-            {ask}
+            <Slab className="ld-question" r={30}>{ask}</Slab>
+            <nav className="ld-steps max-lg:hidden" aria-label={labels.steps}>
+              <p className="ld-label" aria-hidden="true">{labels.steps}</p>
+              <Strand className="ld-walk">
+                {steps.slice(0, 6).map((s) => (
+                  <a key={s.id} href={`#${s.id}`} data-drop="" data-r="26" className="drop"><span lang={textLang}>{s.text}</span></a>
+                ))}
+              </Strand>
+            </nav>
             <SceneCredit scene={scene} lang={lang} />
           </div>
           <div className="ld-book shell">

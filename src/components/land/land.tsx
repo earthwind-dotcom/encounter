@@ -2,11 +2,12 @@
 
 /**
  * One landscape behind a page (2027-01-01, sample screens). The photograph stays while the page moves through it, the next one
- * comes up like a tide with the section it belongs to, and the slabs of glass (slab.ts) are cut from it. Only transform and
- * opacity move. Every scene is a real place, credited in its own section. Without scripts the sections stand on plain grounds.
+ * comes up like a tide with the section it belongs to, and the glass (liquid.ts) is cut from it: it swells toward the pointer,
+ * gives under a press and runs together along a strand. Only transform, translate and opacity move. Every scene is a real place, credited in its own section. Without scripts the sections stand on plain grounds.
  */
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Slabs, type Rect, type Scene as Drawn } from './slab';
+import { Hand } from './hand';
+import { Liquid, Spring, type Group, type Pool, type Rect, type Scene as Drawn, type Shape } from './liquid';
 import { LAND, type SceneName } from './scenes';
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -15,6 +16,85 @@ const ease = (x: number) => x * x * (3 - 2 * x);
 const PHONE = '(max-aspect-ratio: 3/4)';
 /** How much of the window the next scene takes to come up. */
 const SOFT = 0.34;
+/** Room round a pool for its shadow and for swelling. */
+const PAD = 32;
+
+const reach = (px: number, py: number, x: number, y: number, w: number, h: number, far: number) =>
+  Math.max(0, 1 - Math.hypot(Math.max(0, Math.abs(px - x) - w / 2), Math.max(0, Math.abs(py - y) - h / 2)) / far);
+
+/** One piece of glass: an element with data-drop, or a button standing in one. */
+class Plate {
+  private s = new Spring(0, 300, 18);
+  private ox = new Spring(0, 220, 16);
+  private oy = new Spring(0, 220, 16);
+  /** Left, top, width, height inside its pool. */
+  box: Rect = [0, 0, 0, 0];
+  readonly btn: boolean;
+  constructor(readonly el: HTMLElement, private pool: HTMLElement, readonly up: Plate | null) {
+    this.btn = !!up;
+  }
+  measure(px: number, py: number) {
+    const r = this.el.getBoundingClientRect();
+    const lean = this.up ?? this;
+    const self = lean.el === this.pool;
+    this.box = [r.left - px - (self ? 0 : lean.ox.x), r.top - py - (self ? 0 : lean.oy.x), r.width, r.height];
+  }
+  step(h: number, ptr: { x: number; y: number; on: boolean; down: Element | null }, px: number, py: number, calm: boolean) {
+    const [l, t, w, hh] = this.box;
+    const x = px + l + w / 2;
+    const y = py + t + hh / 2;
+    const big = w * hh > 150000;
+    const p = calm || !ptr.on ? 0 : reach(ptr.x, ptr.y, x, y, w, hh, 60);
+    this.s.to = ptr.down === this.el ? -1 : big ? p * 0.5 : p;
+    const k = this.btn ? 0 : big ? 2.5 : 5;
+    this.ox.to = p * clamp((ptr.x - x) * 0.03, -k, k);
+    this.oy.to = p * clamp((ptr.y - y) * 0.06, -k, k);
+    const a = this.s.step(h);
+    const b = this.ox.step(h);
+    const c = this.oy.step(h);
+    if (b || c) this.el.style.translate = `${this.ox.x.toFixed(2)}px ${this.oy.x.toFixed(2)}px`;
+    return a || b || c;
+  }
+  shape(px: number, py: number): Shape {
+    const [l, t, w, h] = this.box;
+    const lean = this.up ?? this;
+    const self = lean.el === this.pool;
+    const g = this.s.x * (this.btn ? 5 : 7);
+    const d = this.el.dataset;
+    return {
+      x: px + l + w / 2 + (self ? 0 : lean.ox.x), y: py + t + h / 2 + (self ? 0 : lean.oy.x), w: w + g, h: h + g, r: this.btn ? 40 : Number(d.r) || 28,
+      steady: this.btn ? (this.el.classList.contains('btn-ghost') ? 0.8 : 0.94) : undefined, signal: Number(d.signal) || 0, clear: Number(d.clear) || 0,
+    };
+  }
+}
+
+/** A canvas with its glass. `hand` is the first screen of the home page, which has a context of its own. */
+class Water {
+  plates: Plate[] = [];
+  buttons: Plate[] = [];
+  constructor(readonly el: HTMLElement, readonly canvas: HTMLCanvasElement, readonly hand: Hand | null) {}
+  measure() {
+    const r = this.el.getBoundingClientRect();
+    const old = new Map([...this.plates, ...this.buttons].map((p) => [p.el, p]));
+    const shown = (e: HTMLElement) => e.offsetWidth > 0;
+    const drops = [this.el, ...this.el.querySelectorAll<HTMLElement>('[data-drop]')].filter((e) => e.hasAttribute('data-drop') && e.closest('[data-pool]') === this.el && shown(e));
+    this.plates = drops.map((e) => old.get(e) ?? new Plate(e, this.el, null));
+    this.buttons = this.plates.flatMap((p) => [...p.el.querySelectorAll<HTMLElement>('.btn')].filter(shown).map((e) => old.get(e) ?? new Plate(e, this.el, p)));
+    for (const p of [...this.plates, ...this.buttons]) p.measure(r.left, r.top);
+  }
+}
+
+/** Main and quiet buttons, in the site's own accents. */
+const BUTTON: Record<'light' | 'dark', [[number, number, number], [number, number, number]]> = {
+  light: [[0.522, 0.231, 0.106], [1, 0.99, 0.975]],
+  dark: [[0.965, 0.698, 0.494], [0.25, 0.22, 0.37]],
+};
+
+/** The light over the home page's sky while the sun is held: cold and dim at the first session, warm and clear at the last. */
+function morning(dark: boolean, t: number) {
+  const [a, b] = dark ? [{ ink: [0.035, 0.04, 0.12], all: 0.7, low: 0.5 }, { ink: [0.12, 0.065, 0.1], all: 0.44, low: 0.42 }] : [{ ink: [0.9, 0.94, 1], all: 0.6, low: 0.42 }, { ink: [1, 0.96, 0.88], all: 0.46, low: 0.46 }];
+  return { ink: a.ink.map((c, i) => mix(c, b.ink[i], t)) as [number, number, number], all: mix(a.all, b.all, t), low: mix(a.low, b.low, t) };
+}
 
 export function Land({ scenes, className = '', children }: { scenes: SceneName[]; className?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -32,22 +112,59 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
     }));
     const starts = [...el.querySelectorAll<HTMLElement>('[data-scene]')];
     const paper = el.querySelector<HTMLElement>('[data-paper]');
-    const sun = el.querySelector<HTMLElement>('[data-sun]');
     const horizon = el.querySelector<HTMLElement>('[data-horizon]');
-    const canvases = [...el.querySelectorAll<HTMLCanvasElement>('.slab > canvas')];
     const phone = matchMedia(PHONE);
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     const night = matchMedia('(prefers-color-scheme: dark)');
     let raf = 0;
     let over = false;
-    let light = -0.7;
-    const wake = () => {
-      if (!raf && !over) raf = requestAnimationFrame(draw);
+    let last = 0;
+    let until = 0;
+    let stale = true;
+    const ptr = { x: -999, y: -999, on: false, down: null as Element | null };
+    const lit = new Spring(0, 120, 20);
+    const waves: { x: number; y: number; t: number; k: number }[] = [];
+    const wake = (ms = 0) => {
+      until = Math.max(until, performance.now() + ms);
+      if (raf || over) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
     };
-    const glass = Slabs.make(wake);
+    const nudge = () => wake();
+    const calm = () => still.matches;
+    const waters = [...el.querySelectorAll<HTMLElement>('[data-pool]')].map((p) => {
+      const hand = p.dataset.hand === undefined ? null : new Hand(p, wake, calm);
+      if (hand) hand.onland = (x, y) => waves.push({ x, y, t: performance.now(), k: 9 });
+      return new Water(p, p.querySelector<HTMLCanvasElement>('canvas.pool-c')!, hand);
+    });
+    const held = waters.find((w) => w.hand) ?? null;
+    const sheet = waters.length > (held ? 1 : 0) ? Liquid.make(nudge) : null;
+    const own = held && Liquid.make(nudge, held.canvas);
 
-    function draw() {
+    function tick(t: number) {
       raf = 0;
+      const dt = Math.min(0.032, Math.max(0.001, (t - last) / 1000));
+      last = t;
+      if (stale) {
+        stale = false;
+        for (const w of waters) w.measure();
+      }
+      let busy = false;
+      const near = waters.map((w) => [w, w.el.getBoundingClientRect()] as const).filter(([, r]) => r.bottom > -80 && r.top < innerHeight + 80);
+      for (let i = 0; i < 4; i++) {
+        busy = lit.step(dt / 4) || busy;
+        for (const [w, r] of near) {
+          for (const p of [...w.plates, ...w.buttons]) busy = p.step(dt / 4, ptr, r.left, r.top, calm()) || busy;
+          if (w.hand) busy = w.hand.step(dt / 4, t) || busy;
+        }
+      }
+      while (waves.length && t - waves[0].t > 1100) waves.shift();
+      draw(t);
+      if (busy || waves.length || t < until) raf ||= requestAnimationFrame(tick);
+    }
+
+    function draw(t: number) {
+      held?.hand!.place();
       const w = stage.clientWidth;
       const h = stage.clientHeight;
       const top = stage.getBoundingClientRect().top;
@@ -90,13 +207,12 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
           let x = (w - W) * (ph ? L.phone.x : L.x);
           let Y = mix((h - H) * L.y[0], (h - H) * L.y[1], ease(q));
           // Before dawn the light on the water lies under the sun, and the far shore on the arc's own horizon.
-          if (L.glow && sun && horizon) {
-            const s = sun.getBoundingClientRect();
-            x = clamp(s.left + s.width / 2 - (ph ? 0.5 : L.glow[0]) * W, w - W, 0);
+          if (L.glow && held && horizon) {
+            x = clamp(held.hand!.at[0] - (ph ? 0.5 : L.glow[0]) * W, w - W, 0);
             const line = horizon.getBoundingClientRect().top - top - tops[0];
             Y = mix(clamp(line - L.glow[1] * H, h - H, 0), h - H, ease(q) * 0.8);
           }
-          const v = dark ? L.dark : L.light;
+          const v = L.glow && held ? morning(dark, held.hand!.dawn) : dark ? L.dark : L.light;
           const ink = rest ? (v.ink.map((c, k) => mix(c, (dark ? [0.063, 0.055, 0.09] : [0.95, 0.915, 0.87])[k], rest)) as [number, number, number]) : v.ink;
           const all = mix(v.all, dark ? 0.9 : 0.8, rest);
           const low = mix(v.low, 0, rest);
@@ -110,48 +226,119 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
           }
           seen.push({ s: { src: l.im.currentSrc || l.im.src, rect: [x, Y + top, W, H] as Rect, veil: [...ink, all], low }, y: y + top });
         });
-      doc.dataset.land = paper && rest > 0.5 ? 'paper' : box.bottom < 60 ? 'end' : 'scene';
-      doc.dataset.landFoot = page && page.top < innerHeight - 90 && leave < 0.9 ? 'paper' : box.bottom < innerHeight - 40 ? 'end' : 'scene';
-      if (!glass || !seen.length) return;
-      for (const l of layers) if (l.im.complete) glass.take(l.im.currentSrc || l.im.src);
+      if (!seen.length) return;
+      for (const l of layers)
+        if (l.im.complete) {
+          sheet?.take(l.im.currentSrc || l.im.src);
+          if (l === layers[0] || l === layers[1]) own?.take(l.im.currentSrc || l.im.src);
+        }
       const [a, b] = seen.slice(-2);
-      const ok = glass.draw(canvases, { from: a.s, to: b ? b.s : null, y: b ? b.y : 0, soft, top, tall: h, dark, light });
-      el.toggleAttribute('data-slabs', ok);
+      const hand = held?.hand;
+      const view = {
+        from: a.s, to: b ? b.s : null, y: b ? b.y : 0, soft, top, tall: h, dark,
+        pointer: [ptr.x, ptr.y, lit.x] as [number, number, number],
+        sun: hand ? ([...hand.at, 1, ph ? 150 : 240] as Rect) : null,
+        ripples: waves.map(({ x, y, t: t0, k }): Rect => [x, y, 14 + ((t - t0) / 1100) * 380, k * (1 - (t - t0) / 1100) ** 2]),
+      };
+      const pools: Pool[] = [];
+      let front: Pool | null = null;
+      for (const w of waters) {
+        const r = w.el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > innerHeight + 80) continue;
+        const steady = dark ? 0.66 : 0.72;
+        const shapes = w.plates.map((p): Shape => {
+          const s = p.shape(r.left, r.top);
+          return { ...s, steady: steady + (Number(p.el.dataset.steady) || 0) };
+        });
+        const made = w.hand?.groups(shapes[0], ph);
+        // Along a strand the drops are joined by a neck; everywhere else each piece stands by itself.
+        const strand = w.el.dataset.pool === 'strand';
+        const necks = strand
+          ? shapes.slice(1).map((s, i): Shape => {
+              const q = shapes[i];
+              const down = s.y - s.h / 2 > q.y + q.h / 2 - 2;
+              return down
+                ? { x: Math.max(q.x - q.w / 2, s.x - s.w / 2) + 43, y: (q.y + q.h / 2 + s.y - s.h / 2) / 2, w: 7, h: s.y - s.h / 2 - q.y - q.h / 2 + 12, r: 4, steady: 0.4 }
+                : { x: (q.x + q.w / 2 + s.x - s.w / 2) / 2, y: (q.y + s.y) / 2, w: s.x - s.w / 2 - q.x - q.w / 2 + 12, h: 7, r: 4, steady: 0.4 };
+            })
+          : [];
+        const glass: Group[] = strand
+          ? [{ join: 24, rim: 20, bend: 1.5, shapes: [...necks, ...shapes] }]
+          : shapes.map((s, i) => ({ join: 40, rim: i || !w.hand ? 26 : 34, bend: 1.4, shapes: [s, ...(i ? [] : (made?.inCard ?? []))] }));
+        const tones = dark ? BUTTON.dark : BUTTON.light;
+        const buttons: Group[] = w.buttons.map((p) => ({ join: 8, rim: 13, bend: 1.3, tint: p.el.classList.contains('btn-ghost') ? tones[1] : tones[0], shapes: [p.shape(r.left, r.top)] }));
+        const box = w.hand ? w.canvas.getBoundingClientRect() : new DOMRect(r.left - PAD, r.top - PAD, r.width + PAD * 2, r.height + PAD * 2);
+        const pool = { canvas: w.canvas, box, groups: [...(made?.under ?? []), ...glass, ...buttons, ...(made?.over ?? [])] };
+        if (w.hand) front = pool;
+        else pools.push(pool);
+      }
+      if (sheet) el.toggleAttribute('data-glass', sheet.draw(pools, view));
+      if (own && held && front) held.el.toggleAttribute('data-wet', own.draw([front], view));
     }
 
     const point = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
-      light = Math.atan2(e.clientX - innerWidth / 2, innerHeight / 2 - e.clientY);
+      ptr.x = e.clientX;
+      ptr.y = e.clientY;
+      ptr.on = true;
+      lit.to = 1;
+      wake(60);
+    };
+    const press = (e: PointerEvent) => {
+      const on = (e.target as Element).closest?.('.btn, [data-drop]');
+      if (!on || !el.contains(on) || calm()) return;
+      ptr.down = on;
+      waves.push({ x: e.clientX, y: e.clientY, t: performance.now(), k: 5 });
+      wake(200);
+    };
+    const lift = () => {
+      ptr.down = null;
+      wake(200);
+    };
+    const leave = () => {
+      ptr.on = false;
+      lit.to = 0;
+      lift();
+    };
+    const again = () => {
+      stale = true;
       wake();
     };
-    addEventListener('scroll', wake, { passive: true });
-    addEventListener('resize', wake);
+    addEventListener('scroll', nudge, { passive: true });
+    addEventListener('resize', again);
     addEventListener('pointermove', point, { passive: true });
-    for (const m of [phone, still, night]) m.addEventListener('change', wake);
-    const ro = new ResizeObserver(wake);
+    addEventListener('pointerdown', press, { passive: true });
+    for (const t of ['pointerup', 'pointercancel']) addEventListener(t, lift, { passive: true });
+    doc.addEventListener('pointerleave', leave);
+    for (const m of [phone, still, night]) m.addEventListener('change', again);
+    const ro = new ResizeObserver(again);
     ro.observe(el);
-    for (const c of canvases) ro.observe(c.parentElement!);
-    const mo = new MutationObserver(wake);
+    for (const w of waters) for (const d of [w.el, ...w.el.querySelectorAll('[data-drop]')]) ro.observe(d);
+    // The card's words change as the sun moves, and with them its size and its buttons.
+    const words = new MutationObserver(again);
+    for (const w of waters) words.observe(w.el, { childList: true, subtree: true, characterData: true });
+    const mo = new MutationObserver(nudge);
     mo.observe(doc, { attributes: true, attributeFilter: ['data-theme'] });
-    for (const l of layers) l.im.addEventListener('load', wake);
-    const arrived = () => wake();
-    sun?.addEventListener('animationend', arrived);
-    draw();
+    for (const l of layers) l.im.addEventListener('load', nudge);
+    document.fonts.ready.then(again);
+    draw(performance.now());
+    wake();
     el.setAttribute('data-live', '');
     return () => {
       over = true;
       cancelAnimationFrame(raf);
-      ro.disconnect();
-      mo.disconnect();
-      glass?.destroy();
-      removeEventListener('scroll', wake);
-      removeEventListener('resize', wake);
+      for (const o of [ro, words, mo]) o.disconnect();
+      sheet?.destroy();
+      own?.destroy();
+      held?.hand!.destroy();
+      removeEventListener('scroll', nudge);
+      removeEventListener('resize', again);
       removeEventListener('pointermove', point);
-      for (const m of [phone, still, night]) m.removeEventListener('change', wake);
-      for (const l of layers) l.im.removeEventListener('load', wake);
-      sun?.removeEventListener('animationend', arrived);
-      delete doc.dataset.land;
-      delete doc.dataset.landFoot;
+      removeEventListener('pointerdown', press);
+      for (const t of ['pointerup', 'pointercancel']) removeEventListener(t, lift);
+      doc.removeEventListener('pointerleave', leave);
+      for (const m of [phone, still, night]) m.removeEventListener('change', again);
+      for (const l of layers) l.im.removeEventListener('load', nudge);
     };
   }, []);
 

@@ -4,7 +4,7 @@ import { pick, type Lang } from '@/lib/i18n';
 import { lhref } from '@/lib/lang-url';
 import { OpenStop, partCount, Stop, type PathPart } from '@/components/path/course-path';
 import { Land } from './land';
-import { SceneCredit, Slab } from './parts';
+import { SceneCredit, Slab, Strand } from './parts';
 import type { SceneName } from './scenes';
 
 const L = {
@@ -38,6 +38,7 @@ export function CourseLand({ lang, kicker, title, dek, dekShort, parts, member, 
     <Land scenes={['lake', ...parts.map((p) => PLACE[p.id])]} className="ld-course">
       <header data-scene="lake" className="ld-on ld-cover shell">
         <p className="kicker">{kicker}</p>
+        <div className="ld-lines">
         <h1>
           {lines.map((line, i) => {
             const p = parts[i];
@@ -50,6 +51,20 @@ export function CourseLand({ lang, kicker, title, dek, dekShort, parts, member, 
             );
           })}
         </h1>
+        {/* Each sentence with its sessions, the whole course on one screen. The same sessions are listed by name further down. */}
+        {parts.map((p, i) => (
+          <Strand key={p.id} className="ld-beads" style={{ ['--i' as string]: i }}>
+            {p.stops.map((s) => (
+              <Link
+                key={s.n} href={lhref(lang, s.href)} prefetch={false} data-drop="" data-r="40" data-state={member ? s.state : 'open'} data-signal={member && s.state === 'done' ? 0.84 : s.state === 'here' ? 1 : 0}
+                className="drop" data-name={s.title} aria-label={`${pick(L.session, lang)} ${s.n}: ${s.title}`}
+              >
+                <span aria-hidden="true">{s.n}</span>
+              </Link>
+            ))}
+          </Strand>
+        ))}
+        </div>
         <div className="ld-cover-foot">
           <p className="ld-dek"><span className="sm:hidden">{dekShort}</span><span className="max-sm:hidden">{dek}</span></p>
           <div className="ld-go">
@@ -79,17 +94,17 @@ export function CourseLand({ lang, kicker, title, dek, dekShort, parts, member, 
                   <p className="ld-ask">{part.question}</p>
                   <SceneCredit scene={PLACE[part.id]} lang={lang} />
                 </div>
-                <Slab className="ld-stops">
+                <Strand className="ld-stops">
                   <ol aria-labelledby={`part-${part.id}`}>
                     {part.stops.map((s) =>
                       s.state === 'here' ? (
-                        <OpenStop key={s.n} stop={s} kind="course" member={member} started={started} lang={lang} />
+                        <OpenStop key={s.n} stop={s} kind="course" member={member} started={started} lang={lang} drop={{ 'data-drop': '', 'data-r': 30, 'data-signal': 0.14 }} />
                       ) : (
-                        <Stop key={s.n} stop={s} kind="course" member={member} lang={lang} quiet={s.n !== firstLocked} />
+                        <Stop key={s.n} stop={s} kind="course" member={member} lang={lang} quiet={s.n !== firstLocked} drop={{ 'data-drop': '', 'data-r': 28, 'data-steady': member && s.state === 'done' ? -0.12 : 0 }} />
                       ),
                     )}
                   </ol>
-                </Slab>
+                </Strand>
               </li>
             );
           })}
