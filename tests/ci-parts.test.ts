@@ -13,7 +13,7 @@ const lists = [...ci.matchAll(/^\s+checks: (.+)$/gm)].map((m) => m[1].trim().spl
 
 const BROWSER = [
   'check:layout', 'check:join', 'check:groups', 'check:forum', 'check:course-groups', 'check:syllabus', 'check:video', 'check:a11y',
-  'check:actions', 'check:cache', 'e2e:reader', 'check:finish', 'check:first-night', 'check:claude',
+  'check:actions', 'check:cache', 'e2e:reader', 'check:finish', 'check:first-night', 'check:claude', 'check:activity',
 ];
 
 describe('the parts of the pull request check', () => {

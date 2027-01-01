@@ -63,6 +63,9 @@ const COPY = {
   g6: { en: 'What you post in a group’s forum', es: 'Lo que publicas en el foro de un grupo', pt: 'O que você publica no fórum de um grupo' },
   g6who: { en: 'Everyone in that group, now or later, its leaders, and the site’s admin', es: 'Todos en ese grupo, ahora o después, quienes lo dirigen y el administrador del sitio', pt: 'Todos naquele grupo, agora ou depois, quem o conduz e o administrador do site' },
   g6how: { en: 'Until you delete it or your account, even if you leave the group', es: 'Hasta que lo borres o borres tu cuenta, aunque salgas del grupo', pt: 'Até você apagar ou excluir sua conta, mesmo se sair do grupo' },
+  g7: { en: 'When you sign in, and when an admin opens your page or changes your role', es: 'Cuándo entras, y cuándo un administrador abre tu página o cambia tu rol', pt: 'Quando você entra, e quando um administrador abre sua página ou muda seu papel' },
+  g7who: { en: 'Only the site’s admins', es: 'Solo los administradores del sitio', pt: 'Só os administradores do site' },
+  g7how: { en: 'One year, as account numbers only', es: 'Un año, solo como números de cuenta', pt: 'Um ano, só como números de conta' },
   reading: { en: 'Reading', es: 'Leer', pt: 'Ler' },
   readingP: {
     en: 'Most of Encounter is open without an account: the home page, About, Talk, every Hard Question in full, the practices, the course overview and Session 1, On Its Own Terms with its Lesson 1, the Library’s index and sections, and search. A free account opens the rest: Sessions 2 to 13, the other lessons, the full Library articles, the study notebook and word study. Reading without an account stores nothing about you. We don’t run advertising trackers, and no page here loads anything from another company’s servers.',
@@ -124,6 +127,12 @@ const COPY = {
     en: 'the link works once, for an hour (24 hours if an admin makes it for you). We keep only a scrambled form of it, and delete the record after 7 days.',
     es: 'el enlace funciona una vez, durante una hora (24 horas si te lo crea un administrador). Guardamos solo una forma cifrada, y borramos el registro después de 7 días.',
     pt: 'o link funciona uma vez, por uma hora (24 horas se um administrador criar para você). Guardamos só uma forma cifrada, e apagamos o registro depois de 7 dias.',
+  },
+  a10b: { en: 'A record of sign-ins and of what admins do.', es: 'Un registro de las entradas y de lo que hacen los administradores.', pt: 'Um registro dos acessos e do que os administradores fazem.' },
+  a10: {
+    en: 'It notes when you sign in, when a sign-in to your account is refused, when you reset your password, connect or disconnect Google or delete your account, and when an admin changes your role, makes you a reset link or opens your progress page. It also notes when an admin opens the Talk messages. It’s there so we can spot someone getting in who shouldn’t, and so admins answer for what they open. Each line holds account numbers, what happened and when: never your name, your email, your internet address or anything you wrote. Only admins can read it, nobody can change it, and each line is deleted after we’ve kept it for one year. If you delete your account, its lines stay for the rest of that year with only the number, which no longer leads to you.',
+    es: 'Anota cuándo entras, cuándo se niega una entrada a tu cuenta, cuándo restableces tu contraseña, conectas o desconectas Google o borras tu cuenta, y cuándo un administrador cambia tu rol, te crea un enlace para restablecerla o abre tu página de progreso. También anota cuándo un administrador abre los mensajes de Habla con alguien. Sirve para darnos cuenta si entra alguien que no debe, y para que los administradores respondan por lo que abren. Cada línea tiene números de cuenta, qué pasó y cuándo: nunca tu nombre, tu correo, tu dirección de internet ni nada que hayas escrito. Solo los administradores pueden leerlo, nadie puede cambiarlo, y cada línea se guarda durante un año y luego se borra. Si borras tu cuenta, sus líneas se quedan lo que falte de ese año solo con el número, que ya no lleva a ti.',
+    pt: 'Ele anota quando você entra, quando um acesso à sua conta é recusado, quando você redefine sua senha, conecta ou desconecta o Google ou exclui sua conta, e quando um administrador muda seu papel, cria um link de redefinição para você ou abre sua página de progresso. Também anota quando um administrador abre as mensagens do Fale com alguém. Serve para percebermos se alguém entrar sem dever, e para que os administradores respondam pelo que abrem. Cada linha tem números de conta, o que aconteceu e quando: nunca seu nome, seu e-mail, seu endereço de internet nem nada que você escreveu. Só os administradores podem ler, ninguém pode mudar, e cada linha fica guardada por um ano e depois é apagada. Se você excluir sua conta, as linhas dela ficam pelo resto desse ano só com o número, que não leva mais a você.',
   },
   group: { en: 'If you join a group', es: 'Si te unes a un grupo', pt: 'Se você entrar em um grupo' },
   groupP: GROUP_PRIVACY,
@@ -220,14 +229,14 @@ const COPY = {
     pt: 'Sua conta e tudo o que está nela: até você excluir.',
   },
   k2: {
-    en: 'Sign-ins: 60 days. Password reset records: deleted after 7 days.',
-    es: 'Sesiones: 60 días. Registros de restablecimiento de contraseña: se borran después de 7 días.',
-    pt: 'Acessos: 60 dias. Registros de redefinição de senha: apagados depois de 7 dias.',
+    en: 'Sign-ins: 60 days. Password reset records: deleted after 7 days. The record of sign-ins and of what admins do: one year.',
+    es: 'Sesiones: 60 días. Registros de restablecimiento de contraseña: se borran después de 7 días. El registro de las entradas y de lo que hacen los administradores: un año.',
+    pt: 'Acessos: 60 dias. Registros de redefinição de senha: apagados depois de 7 dias. O registro dos acessos e do que os administradores fazem: um ano.',
   },
   k3: {
-    en: 'To slow down password guessing, the server counts failed sign-ins by network address and email for up to an hour, in memory only. It counts how many forum posts and reports an account makes the same way. It’s never written down.',
-    es: 'Para frenar a quien intente adivinar contraseñas, el servidor cuenta las entradas fallidas por dirección de red y correo hasta por una hora, solo en memoria. De la misma forma cuenta cuántas publicaciones y reportes hace una cuenta en los foros. Nunca se guarda.',
-    pt: 'Para frear quem tenta adivinhar senhas, o servidor conta os acessos que falharam por endereço de rede e e-mail por até uma hora, só na memória. Da mesma forma conta quantas publicações e denúncias uma conta faz nos fóruns. Nunca é gravado.',
+    en: 'To slow down password guessing, the server counts failed sign-ins by network address and email for up to an hour, in memory only. It counts how many forum posts and reports an account makes the same way. Those addresses and emails are never written down.',
+    es: 'Para frenar a quien intente adivinar contraseñas, el servidor cuenta las entradas fallidas por dirección de red y correo hasta por una hora, solo en memoria. De la misma forma cuenta cuántas publicaciones y reportes hace una cuenta en los foros. Esas direcciones y correos nunca se guardan.',
+    pt: 'Para frear quem tenta adivinhar senhas, o servidor conta os acessos que falharam por endereço de rede e e-mail por até uma hora, só na memória. Da mesma forma conta quantas publicações e denúncias uma conta faz nos fóruns. Esses endereços e e-mails nunca são gravados.',
   },
   k4: {
     en: 'Anything you delete is gone from our database at once. We keep encrypted backup copies for up to about two months, in case something breaks. Something you delete can stay in those until they expire.',
@@ -243,15 +252,15 @@ const COPY = {
   del1: { en: 'You can delete your account from', es: 'Puedes borrar tu cuenta desde', pt: 'Você pode excluir sua conta pela' },
   yourPage: { en: 'your page', es: 'tu página', pt: 'sua página' },
   del2: {
-    en: 'at any time. That removes your account, progress, notes, study notebook, practice days, where you left off, your answer, your group memberships, and your forum posts and reports at once. Messages you sent are kept so the conversation can be closed properly, but they’re no longer linked to an account; ask and we’ll remove them too.',
-    es: 'cuando quieras. Eso elimina de una vez tu cuenta, tu avance, tus notas, tu cuaderno de estudio, tus días de práctica, dónde te quedaste, tu respuesta, tus grupos, y tus publicaciones y reportes en los foros. Los mensajes que enviaste se conservan para poder cerrar bien la conversación, pero ya no quedan ligados a ninguna cuenta; pídelo y también los borramos.',
-    pt: 'quando quiser. Isso remove de uma vez sua conta, seu progresso, suas notas, seu caderno de estudo, seus dias de prática, onde você parou, sua resposta, seus grupos, e suas publicações e denúncias nos fóruns. As mensagens que você enviou ficam guardadas para encerrar bem a conversa, mas deixam de estar ligadas a uma conta; peça e também as apagamos.',
+    en: 'at any time. That removes your account, progress, notes, study notebook, practice days, where you left off, your answer, your group memberships, and your forum posts and reports at once. Messages you sent are kept so the conversation can be closed properly, but they’re no longer linked to an account; ask and we’ll remove them too. The record of sign-ins keeps your old account number, and nothing else about you, until its year is up.',
+    es: 'cuando quieras. Eso elimina de una vez tu cuenta, tu avance, tus notas, tu cuaderno de estudio, tus días de práctica, dónde te quedaste, tu respuesta, tus grupos, y tus publicaciones y reportes en los foros. Los mensajes que enviaste se conservan para poder cerrar bien la conversación, pero ya no quedan ligados a ninguna cuenta; pídelo y también los borramos. El registro de las entradas conserva tu antiguo número de cuenta, y nada más sobre ti, hasta que se cumpla su año.',
+    pt: 'quando quiser. Isso remove de uma vez sua conta, seu progresso, suas notas, seu caderno de estudo, seus dias de prática, onde você parou, sua resposta, seus grupos, e suas publicações e denúncias nos fóruns. As mensagens que você enviou ficam guardadas para encerrar bem a conversa, mas deixam de estar ligadas a uma conta; peça e também as apagamos. O registro dos acessos guarda seu antigo número de conta, e nada mais sobre você, até completar o ano.',
   },
   ask1: { en: 'Questions about your data, or want a message removed?', es: '¿Preguntas sobre tus datos, o quieres que borremos un mensaje?', pt: 'Dúvidas sobre seus dados, ou quer que apaguemos uma mensagem?' },
   ask2: { en: 'Tell us here', es: 'Dínoslo aquí', pt: 'Fale com a gente aqui' },
 } satisfies Record<string, L>;
 
-const GLANCE = ['g1', 'g2', 'g3', 'g4', 'g6', 'g5'] as const;
+const GLANCE = ['g1', 'g2', 'g3', 'g4', 'g6', 'g5', 'g7'] as const;
 
 export default async function Privacy() {
   const lang = await getLang();
@@ -298,6 +307,7 @@ export default async function Privacy() {
             <li><strong>{c('a8b')}</strong> {c('a8')}</li>
             <li><strong>{c('a5b')}</strong> {c('a5')}</li>
             <li><strong>{c('a9b')}</strong> {c('a9')}</li>
+            <li data-privacy-activity><strong>{c('a10b')}</strong> {c('a10')}</li>
           </ul>
           <h2>{c('group')}</h2>
           <p>{c('groupP')} {c('groupStudyP')}</p>

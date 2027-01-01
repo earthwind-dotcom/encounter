@@ -12,7 +12,7 @@ import { RESET_RETENTION_DAYS, SESSION_MAX_AGE_S } from '@/lib/auth';
  */
 const PAGE = readFileSync(path.resolve(__dirname, '../src/app/[lang]/privacy/page.tsx'), 'utf8');
 
-/** Every table with a user_id, and the COPY key on the privacy page that names it. */
+/** Every table that says whose a row is, and the COPY key on the privacy page that names it. */
 const COVERED: Record<string, string> = {
   sessions: 'a8',
   progress: 'a2',
@@ -38,13 +38,14 @@ const COVERED: Record<string, string> = {
   claude_used_tokens: 'procClaude',
   oauth_codes: 'procClaude',
   claude_calls: 'procClaude',
+  activity: 'a10',
 };
 
 const userTables = () => {
   const out = new Set<string>();
   for (const m of MIGRATIONS) {
     for (const t of m.sql.matchAll(/CREATE TABLE IF NOT EXISTS (\w+) \(([\s\S]*?)\n\s*\);/g)) {
-      if (/\buser_id\b/.test(t[2])) out.add(t[1]);
+      if (/\b(user_id|actor_id|subject_id)\b/.test(t[2])) out.add(t[1]);
     }
   }
   return out;

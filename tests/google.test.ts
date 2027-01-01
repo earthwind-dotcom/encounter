@@ -118,7 +118,7 @@ describe('matching Google accounts', () => {
 
   it('links an existing account by email only when Google is authoritative', async () => {
     const gmail = await createUser(db, { email: 'ana@gmail.com', name: 'Ana', password: 'long enough pw' });
-    expect(await resolveGoogleSignIn(db, profile())).toEqual({ userId: gmail.id, created: false });
+    expect(await resolveGoogleSignIn(db, profile())).toEqual({ userId: gmail.id, created: false, linked: true });
 
     await createUser(db, { email: 'bo@yahoo.com', name: 'Bo', password: 'long enough pw' });
     expect(await resolveGoogleSignIn(db, profile({ sub: 'g-2', email: 'bo@yahoo.com', authoritative: false }))).toEqual({ error: 'email_exists' });
@@ -128,7 +128,7 @@ describe('matching Google accounts', () => {
 
   it('connects Google to whoever is signed in, but not one already linked elsewhere', async () => {
     const bo = await createUser(db, { email: 'bo@yahoo.com', name: 'Bo', password: 'long enough pw' });
-    expect(await resolveGoogleSignIn(db, profile({ email: 'bo.other@gmail.com' }), { sessionToken: await createSession(db, bo.id) })).toEqual({ userId: bo.id, created: false });
+    expect(await resolveGoogleSignIn(db, profile({ email: 'bo.other@gmail.com' }), { sessionToken: await createSession(db, bo.id) })).toEqual({ userId: bo.id, created: false, linked: true });
     const cy = await createUser(db, { email: 'cy@example.org', name: 'Cy', password: 'long enough pw' });
     expect(await resolveGoogleSignIn(db, profile(), { sessionToken: await createSession(db, cy.id) })).toEqual({ error: 'linked_elsewhere' });
   });

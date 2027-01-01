@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { FIRST_NIGHT_HREF, FN } from '@/lib/first-night-copy';
 import { requireFacilitator } from '@/lib/session';
 import { canReadTalk } from '@/lib/auth';
+import { noteOpened } from '@/lib/activity';
+import { ACTIVITY_COPY } from '@/lib/activity-copy';
 import { getDb } from '@/lib/db';
 import { setRequestStatus, setRole } from '@/app/actions';
 import { ResetLinkButton } from '@/components/reset-form';
@@ -11,7 +13,7 @@ import { openReports } from '@/lib/forum';
 import { FORUM } from '@/lib/forum-copy';
 import { REPORTS_HREF } from '@/lib/forum-notify';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { ArrowRight, BarChart3, GraduationCap, BookHeart, HeartHandshake, LayoutList, Flag, Footprints, Inbox, PencilLine, Route, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound, MessagesSquare } from 'lucide-react';
+import { ArrowRight, BarChart3, GraduationCap, BookHeart, HeartHandshake, LayoutList, Flag, Footprints, Inbox, PencilLine, Route, ScrollText, Search, ShieldCheck, Sofa, Sunrise, Users, UsersRound, MessagesSquare } from 'lucide-react';
 import { CLAUDE } from '@/lib/claude-copy';
 import { DESK as SAFE_DESK, DESK_STEPS, SAFEGUARDING_PATH } from '@/lib/safeguarding';
 import { GROUP_VERSION } from '@/lib/access';
@@ -116,6 +118,7 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
     // Aggregate only. Individual stages are private to each person.
     admin ? stageCounts(db) : Promise.resolve({ users: 0, ready: 0, following: 0 }),
     openReports(db, me),
+    admin ? noteOpened(db, 'talk_opened', me.id) : Promise.resolve(),
   ]);
   const fmt = (d: Date) => new Date(d).toLocaleString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -186,6 +189,12 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
           <Link href={lhref(lang, '/facilitate/claude')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-claude-link>
             <IconTile><MessagesSquare size={19} /></IconTile>
             <span className="flex-1"><span className="kicker">{pick(CLAUDE.kicker, lang)}</span><span className="block font-medium">{pick(CLAUDE.deskHint, lang)}</span></span>
+          </Link>
+        )}
+        {me.role === 'admin' && (
+          <Link href={lhref(lang, '/facilitate/activity')} className="paper lift flex items-center gap-4 p-5 text-[var(--ink)]" data-activity-link>
+            <IconTile><ScrollText size={19} /></IconTile>
+            <span className="flex-1"><span className="kicker">{pick(ACTIVITY_COPY.kicker, lang)}</span><span className="block font-medium">{pick(ACTIVITY_COPY.link, lang)}</span></span>
           </Link>
         )}
       </div>

@@ -158,6 +158,19 @@ to find the full stack trace.
 To set who gets alerts, add `ALERT_EMAILS` to the `web` service variables in Railway. If
 `/api/health` shows `email: false`, no alerts are being sent.
 
+## Activity record
+
+`/facilitate/activity` (admins only) lists sign-ins, refused sign-ins, and what admins did with other people's accounts,
+for a year. Read it once a month, on the day of the restore drill, and write the date in `CONTROLS.md` row 11. Look for:
+
+- a sign-in, a role change or a reset link that nobody remembers;
+- many refused sign-ins on one account;
+- an admin opening pages they had no reason to.
+
+If something is wrong: make that person a reset link (using it signs them out everywhere), or take their role away on the
+desk. Rows hold account numbers only and can't be changed. If a row can't be written, people still get in, and the log says
+`[activity] not written`; role changes and reset links are refused instead.
+
 ## Uptime
 
 `.github/workflows/uptime.yml` runs every 15 minutes (and on demand from the Actions tab: **Run
@@ -190,7 +203,7 @@ Notes:
 | `browser (a11y-en)`, `browser (a11y-es)` | the accessibility sweep, one language each |
 | `browser (layout-forum)` | phone layout, group forums |
 | `browser (groups)` | join links, leaders' tools, course groups, syllabus, films, actions, page cache |
-| `browser (reader)` | the lesson reader, finishing, the first-night track, Claude |
+| `browser (reader)` | the lesson reader, finishing, the first-night track, Claude, the activity record |
 | `postgres` | the database tests on a real Postgres 16 |
 | `app` | nothing of its own: green only when every part above is green. **This is the one the merge rule and the deploy wait for** |
 

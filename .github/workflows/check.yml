@@ -59,7 +59,7 @@ jobs:
           - part: groups
             checks: check:join check:groups check:course-groups check:syllabus check:video check:actions check:cache
           - part: reader
-            checks: e2e:reader check:finish check:first-night check:claude
+            checks: e2e:reader check:finish check:first-night check:claude check:activity
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
