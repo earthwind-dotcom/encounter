@@ -109,9 +109,9 @@ const COPY = {
   },
   a8b: { en: 'Each place you’re signed in.', es: 'Cada lugar donde tienes la sesión abierta.', pt: 'Cada lugar em que você está conectado.' },
   a8: {
-    en: 'A random sign-in key, kept only in scrambled form, and the browser name your device reports, so sign-ins can be told apart. A sign-in lasts 60 days and renews while you use the site. Signing out ends it at once, and expired ones are deleted automatically.',
-    es: 'Una clave de entrada al azar, guardada solo en forma cifrada, y el nombre del navegador que reporta tu dispositivo, para distinguir una entrada de otra. Una sesión dura 60 días y se renueva mientras usas el sitio. Cerrar sesión la termina de inmediato, y las vencidas se borran solas.',
-    pt: 'Uma chave de acesso aleatória, guardada só em forma cifrada, e o nome do navegador que seu aparelho informa, para diferenciar um acesso de outro. Um acesso dura 60 dias e se renova enquanto você usa o site. Sair encerra na hora, e os vencidos são apagados automaticamente.',
+    en: 'A random sign-in key, kept only in scrambled form, and the browser name your device reports, so sign-ins can be told apart. A sign-in lasts 60 days, then you sign in again. Signing out ends it at once, and expired ones are deleted automatically.',
+    es: 'Una clave de entrada al azar, guardada solo en forma cifrada, y el nombre del navegador que reporta tu dispositivo, para distinguir una entrada de otra. Una sesión dura 60 días; después vuelves a entrar. Cerrar sesión la termina de inmediato, y las vencidas se borran solas.',
+    pt: 'Uma chave de acesso aleatória, guardada só em forma cifrada, e o nome do navegador que seu aparelho informa, para diferenciar um acesso de outro. Um acesso dura 60 dias; depois você entra de novo. Sair encerra na hora, e os vencidos são apagados automaticamente.',
   },
   a5b: { en: 'If you sign in with Google:', es: 'Si entras con Google:', pt: 'Se você entrar com o Google:' },
   a5: {
@@ -220,9 +220,9 @@ const COPY = {
     pt: 'Sua conta e tudo o que está nela: até você excluir.',
   },
   k2: {
-    en: 'Sign-ins: 60 days, renewed while you use the site. Password reset records: deleted after 7 days.',
-    es: 'Sesiones: 60 días, renovados mientras usas el sitio. Registros de restablecimiento de contraseña: se borran después de 7 días.',
-    pt: 'Acessos: 60 dias, renovados enquanto você usa o site. Registros de redefinição de senha: apagados depois de 7 dias.',
+    en: 'Sign-ins: 60 days. Password reset records: deleted after 7 days.',
+    es: 'Sesiones: 60 días. Registros de restablecimiento de contraseña: se borran después de 7 días.',
+    pt: 'Acessos: 60 dias. Registros de redefinição de senha: apagados depois de 7 dias.',
   },
   k3: {
     en: 'To slow down password guessing, the server counts failed sign-ins by network address and email for up to an hour, in memory only. It counts how many forum posts and reports an account makes the same way. It’s never written down.',

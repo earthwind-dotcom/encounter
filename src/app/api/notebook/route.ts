@@ -1,8 +1,17 @@
 import type { NextRequest } from 'next/server';
 import { saveNote, saveNotebookEntry } from '@/app/actions';
 import { MAX_ENTRY } from '@/lib/autosave';
+import { readCapped } from '@/lib/read-capped';
 import { isSameOrigin } from '@/lib/same-origin';
 import { getCurrentUser } from '@/lib/session';
+
+const parse = (text: string): unknown => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+};
 
 /**
  * The stable save route for notes and notebook answers. Two callers:
@@ -20,7 +29,10 @@ export async function POST(req: NextRequest) {
   }
   if (!(req.headers.get('content-type') ?? '').startsWith('application/json')) return Response.json({ ok: false }, { status: 415 });
   if (!(await getCurrentUser())) return Response.json({ ok: false, reason: 'signed_out' }, { status: 401 });
-  const data = (await req.json().catch(() => null)) as { kind?: string; studyId?: unknown; field?: unknown; itemKey?: unknown; body?: unknown } | null;
+  // Room for the longest entry with every character escaped; what it holds is measured below.
+  const text = await readCapped(req, MAX_ENTRY * 6 + 2_000);
+  if (text === null) return Response.json({ ok: false, reason: 'too_long', max: MAX_ENTRY }, { status: 413 });
+  const data = parse(text) as { kind?: string; studyId?: unknown; field?: unknown; itemKey?: unknown; body?: unknown } | null;
   if (!data || typeof data.body !== 'string') return Response.json({ ok: false }, { status: 400 });
   if (data.body.length > MAX_ENTRY) return Response.json({ ok: false, reason: 'too_long', max: MAX_ENTRY }, { status: 413 });
   let ok = false;

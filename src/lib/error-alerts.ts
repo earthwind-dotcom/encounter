@@ -7,7 +7,7 @@ import { sendEmail, siteUrl, type Email } from '@/lib/email';
  * per error digest per hour, an email to ALERT_EMAILS (or ADMIN_EMAILS when that is unset).
  *
  * Privacy: the alert carries only the error's name and first line, the digest, the method, the
- * path WITHOUT its query string (reset links carry tokens there), and Next's route context.
+ * path WITHOUT its query string or the key in a reset or group link, and Next's route context.
  * Never request headers, cookies or bodies.
  */
 
@@ -43,8 +43,8 @@ export function alertRecipients(env: Record<string, string | undefined> = proces
   return alerts.length ? alerts : list(env.ADMIN_EMAILS);
 }
 
-/** The path a person asked for, minus the query string and fragment. */
-export const safePath = (path: string) => (path || '/').split(/[?#]/)[0].slice(0, 300);
+/** The path a person asked for, minus the query string and fragment, and minus the key in a reset or group link. */
+export const safePath = (path: string) => (path || '/').split(/[?#]/)[0].replace(/(\/(?:reset|join)\/)[^/]+/gi, '$1[hidden]').slice(0, 300);
 
 /** The digest Next attaches to the error, or a stable hash of what the error was and where. */
 export function errorDigest(err: unknown, context: RequestContext = {}): string {

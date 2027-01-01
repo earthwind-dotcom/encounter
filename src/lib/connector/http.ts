@@ -1,4 +1,5 @@
 import { clientIpFrom } from '../client-ip';
+import { readCapped } from '../read-capped';
 import { siteUrl } from '../site';
 
 /** Plumbing shared by the connector's endpoints. None of them read the session cookie except the consent answer. */
@@ -44,7 +45,7 @@ const MAX_BODY = 100_000;
 /** Token and revocation requests: form-encoded (or JSON), credentials from HTTP Basic or the body. */
 export async function readOAuthForm(request: Request): Promise<{ params: Record<string, string | undefined>; clientId: string | null; clientSecret: string | null }> {
   const params: Record<string, string | undefined> = {};
-  const text = (await request.text()).slice(0, MAX_BODY);
+  const text = (await readCapped(request, MAX_BODY)) ?? '';
   try {
     const entries = (request.headers.get('content-type') ?? '').includes('application/json') ? Object.entries(JSON.parse(text) as object) : [...new URLSearchParams(text)];
     for (const [k, v] of entries) if (typeof v === 'string') params[k] = v;
