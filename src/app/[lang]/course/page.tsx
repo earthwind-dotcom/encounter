@@ -14,9 +14,10 @@ import { pick, sessionTime, t, type Lang } from '@/lib/i18n';
 import { withCounts } from '@/lib/counts';
 import { NotebookPen, Users } from 'lucide-react';
 import { JoinPanel } from '@/components/member-gate';
-import { CoursePath, PathHero, PathSummary, type PathPart } from '@/components/path/course-path';
+import type { PathPart } from '@/components/path/course-path';
+import { CourseLand } from '@/components/land/course-land';
+import '@/app/land.css';
 import { canOpen } from '@/lib/access';
-import { PHOTOS } from '@/lib/photos';
 import { breadcrumbLd, courseLd, ldGraph, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { lhref } from '@/lib/lang-url';
@@ -95,9 +96,10 @@ export default async function CoursePage() {
   );
 
   return (
-    <div className="shell pb-16">
+    <>
       <JsonLd data={ld} />
-      <PathHero
+      <CourseLand
+        lang={lang}
         kicker={t('navCourse', lang)}
         title={pick({ en: 'Trust the sources. Meet the person. Weigh the claim. Start the life.', es: 'Confía en las fuentes. Conoce a la persona. Sopesa la afirmación. Empieza la vida.', pt: 'Confie nas fontes. Conheça a pessoa. Pese a afirmação. Comece a vida.' }, lang)}
         dek={withCounts(pick(
@@ -109,44 +111,27 @@ export default async function CoursePage() {
           lang,
         ), lang)}
         dekShort={withCounts(pick({ en: '{Sessions} sessions, each built around one honest question and one primary text.', es: '{Sessions} sesiones, cada una alrededor de una pregunta honesta y un texto primario.', pt: '{Sessions} sessões, cada uma em torno de uma pergunta honesta e um texto primário.' }, lang), lang)}
-        photo={PHOTOS.course}
-        position="50% 55%"
-        lang={lang}
-        summary={
-          <PathSummary
-            member={!!user}
-            done={completed}
-            total={total}
-            progressLabel={progressLabel}
-            facts={
-              user
+        parts={parts}
+        member={!!user}
+        done={completed}
+        total={total}
+        progressLabel={progressLabel}
+        facts={user
                 ? [pick({ en: 'Four parts, one session a week', es: 'Cuatro partes, una sesión por semana', pt: 'Quatro partes, uma sessão por semana' }, lang)]
                 : [
                     `${sessions.length} ${pick({ en: 'sessions', es: 'sesiones', pt: 'sessões' }, lang)}`,
                     pick({ en: '4 parts', es: '4 partes', pt: '4 partes' }, lang),
                     pick({ en: 'One a week, at your pace', es: 'Una por semana, a tu ritmo', pt: 'Uma por semana, no seu ritmo' }, lang),
                     pick({ en: 'Free', es: 'Gratis', pt: 'Grátis' }, lang),
-                  ]
-            }
-          />
-        }
-      />
-
-      <div className="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
-        <CoursePath
-          kind="course"
-          parts={parts}
-          member={!!user}
-          lang={lang}
-          label={pick({ en: 'The course, session by session', es: 'El curso, sesión por sesión', pt: 'O curso, sessão por sessão' }, lang)}
-          finish={{
+                  ]}
+        label={pick({ en: 'The course, session by session', es: 'El curso, sesión por sesión', pt: 'O curso, sessão por sessão' }, lang)}
+        finish={{
             href: '/course/complete',
             title: pick({ en: 'Finish well', es: 'Termina bien', pt: 'Termine bem' }, lang),
             body: pick({ en: 'After session 13: look back over the sessions and the notes you kept, and choose your next step at your own pace.', es: 'Después de la sesión 13: mira atrás, a las sesiones y a las notas que guardaste, y elige tu siguiente paso a tu ritmo.', pt: 'Depois da sessão 13: olhe para trás, para as sessões e as notas que você guardou, e escolha seu próximo passo no seu ritmo.' }, lang),
           }}
-        />
-
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      >
+        <aside className="ld-aside">
           {!user && (
             <JoinPanel
               lang={lang}
@@ -169,7 +154,7 @@ export default async function CoursePage() {
             <p className="sans mt-1 text-small leading-snug text-[var(--ink-soft)]">{pick({ en: 'Lessons on reading any passage carefully, with a notebook for your own study.', es: 'Lecciones para leer con cuidado cualquier pasaje, con un cuaderno para tu propio estudio.', pt: 'Lições para ler com cuidado qualquer passagem, com um caderno para seu estudo.' }, lang)}</p>
           </Link>
         </aside>
-      </div>
-    </div>
+      </CourseLand>
+    </>
   );
 }

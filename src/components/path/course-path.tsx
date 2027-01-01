@@ -147,7 +147,7 @@ function Rail({ done, from, to }: { done?: boolean; from?: 'badge'; to?: 'node' 
   return <span aria-hidden="true" className={`path-seg${done ? ' is-done' : ''}${from ? ` from-${from}` : ''}${to ? ` to-${to}` : ''}`} />;
 }
 
-function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind: PathKind; member: boolean; started: boolean; lang: Lang }) {
+export function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind: PathKind; member: boolean; started: boolean; lang: Lang }) {
   const unit = pick(kind === 'course' ? L.session : kind === 'track' ? L.step : L.lesson, lang);
   const cta = member && started ? pick(L.continue, lang) : pick(L.begin, lang);
   const PIcon = stop.practice?.icon === 'notebook' ? NotebookPen : Sprout;
@@ -208,7 +208,7 @@ function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind:
   );
 }
 
-function Stop({ stop, kind, member, lang, quiet }: { stop: PathStop; kind: PathKind; member: boolean; lang: Lang; quiet?: boolean }) {
+export function Stop({ stop, kind, member, lang, quiet }: { stop: PathStop; kind: PathKind; member: boolean; lang: Lang; quiet?: boolean }) {
   const unit = pick(kind === 'course' ? L.session : kind === 'track' ? L.step : L.lesson, lang);
   return (
     <li id={`stop-${stop.n}`} data-stop={stop.n} data-state={member ? stop.state : stop.locked ? 'locked' : 'open'} className="path-row relative">

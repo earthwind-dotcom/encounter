@@ -32,6 +32,8 @@ import { practiceDays } from '@/lib/practice';
 import { hasStage } from '@/lib/learner';
 import { StageAsk } from '@/components/stage-ask';
 import { Marked } from 'marked';
+import type { SceneName } from '@/components/land/scenes';
+import '@/app/land.css';
 import { breadcrumbLd, ldGraph, learningResourceLd, editionsOf, seo } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { Byline } from '@/components/byline';
@@ -78,6 +80,9 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
   const title = `${pick(SESSION, lang)} ${s.n}: ${s.title}`;
   return { title, description: s.question, ...seo(path, lang, { title, description: s.question, type: 'article', gated: await isGatedView(path), editions: editionsOf((l) => getSession(s.n, l)?.translated) }) };
 }
+
+/** The place each part of the course opens on. Session 6 reads the Sermon on the Mount, so it has the hillside tradition gives to it. */
+const PLACE: Record<string, SceneName> = { A: 'synagogue', B: 'hillside', C: 'walls', D: 'boat' };
 
 export default async function SessionPage({ params, searchParams }: { params: Promise<{ n: string }>; searchParams: Promise<{ guide?: string }> }) {
   const n = Number((await params).n);
@@ -179,6 +184,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
   return (
     <LessonPage
       lang={lang}
+      scene={PLACE[s.unit]}
       itemKey={key}
       textLang={textLang}
       returnTo={`/course/${n}`}

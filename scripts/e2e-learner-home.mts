@@ -28,7 +28,7 @@ await page.check('input[name=consent]');
 await Promise.all([page.waitForURL((u) => u.pathname === '/'), page.locator('form button[class*=btn]').last().click()]);
 
 const ring = page.locator('#progress-h + div a[href="/course"]');
-const node1 = page.locator('.journey-map ol.lg\\:flex li[data-session="1"]');
+const node1 = page.locator('.ld-marks li[data-session="1"]');
 if ((await ring.innerText()).replace(/\s+/g, '').indexOf('0/13') < 0) fail(`new member ring reads "${await ring.innerText()}"`);
 if ((await node1.getAttribute('data-state')) !== 'here') fail('Session 1 is not "here" for a new member');
 
@@ -45,7 +45,7 @@ if (!(await ring.innerText()).includes('1 of 13')) fail('the ring has no text eq
 if ((await node1.getAttribute('data-state')) !== 'done') fail('Session 1 is not done on the journey map');
 const label = await node1.locator('a').getAttribute('aria-label');
 if (!label?.endsWith(', done')) fail(`Session 1's node says "${label}"`);
-if ((await page.locator('.journey-map ol.lg\\:flex li[data-session="2"]').getAttribute('data-state')) !== 'here') fail('Session 2 is not "here"');
+if ((await page.locator('.ld-marks li[data-session="2"]').getAttribute('data-state')) !== 'here') fail('Session 2 is not "here"');
 
 // The Continue card lists the next session's steps, each linking into it.
 const stepLinks = page.locator('nav[aria-labelledby="steps-h"] a');

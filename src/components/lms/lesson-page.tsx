@@ -2,6 +2,9 @@ import type { ComponentProps, ReactNode } from 'react';
 import Link from 'next/link';
 import { HelpCircle } from 'lucide-react';
 import { lhref } from '@/lib/lang-url';
+import { Land } from '@/components/land/land';
+import { SceneCredit } from '@/components/land/parts';
+import type { SceneName } from '@/components/land/scenes';
 import { LessonReader } from './lesson-reader';
 import { LessonComplete, type LessonCompleteLabels } from './lesson-complete';
 import { PrintButton } from './print-button';
@@ -60,6 +63,7 @@ export function LessonPage({
   aside,
   sheet,
   after,
+  scene,
 }: {
   lang: Lang;
   itemKey: string;
@@ -103,6 +107,8 @@ export function LessonPage({
   aside?: ReactNode;
   sheet: ReactNode;
   after?: ReactNode;
+  /** The place this lesson opens on. With one, the title and the question stand in the landscape and the text lies on paper over it. */
+  scene?: SceneName;
 }) {
   // On phones the byline moves out of the header: under the passage when reading, straight under the
   // header on a locked preview (where there's no passage to keep in the first screen).
@@ -152,6 +158,43 @@ export function LessonPage({
       </article>
     );
   }
+
+  if (scene)
+    return (
+      <article>
+        {ld}
+        <Land scenes={[scene]} className="ld-lesson">
+          <div data-scene={scene} className="ld-on ld-open shell">
+            {head}
+            {ask}
+            <SceneCredit scene={scene} lang={lang} />
+          </div>
+          <div className="ld-book shell">
+            <LessonReader {...reader} itemKey={itemKey} lang={lang} textLang={textLang} returnTo={returnTo}>
+              {beacon}
+              <div className="ld-paper" data-paper="">
+                {before}
+                <div id="passage" className="scroll-mt-36">{passage}</div>
+                {phoneByline}
+                {aside}
+                <div className="annotated">
+                  <div className="annot-main reading-sheet" style={{ ['--sec-word' as string]: labels.stepWord }}>
+                    {sheet}
+                  </div>
+                </div>
+              </div>
+              <div className="ld-after">
+                {after}
+                <LessonComplete {...complete} itemKey={itemKey} returnTo={returnTo} labels={labels.complete} />
+                <p className="no-print text-center">
+                  <PrintButton label={labels.print} />
+                </p>
+              </div>
+            </LessonReader>
+          </div>
+        </Land>
+      </article>
+    );
 
   return (
     <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
