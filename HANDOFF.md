@@ -1,6 +1,7 @@
 # Handoff: the full look (branch `concept/full-look`)
 
-Three sample screens, not merged and not live: the member home, the course cover and a session. Updated 2027-01-01.
+Three sample screens, not merged and not live: the member home, the course cover and a session. Updated 2027-01-02.
+**The direction is decided: keep it** (the owner, 2027-01-02). `main` is merged in up to #139.
 This repo is public, so the owner's notes, the picture page and the plan are in the private vault note "App Remodel", step 4b.
 
 ## What's done
@@ -8,6 +9,7 @@ This repo is public, so the owner's notes, the picture page and the plan are in 
 - **Course cover:** the four title sentences with each part's sessions as joined drops. Further down, each part is a strand over its own place.
 - **Session:** the question in glass, the steps as a strand on wide screens, then plain paper for reading. No words changed.
 - **Light theme** is a clear morning with dark ink. **Dark theme** is the hour before dawn.
+- **The light home photo has its own color now** (2027-01-02). A pale veil over the pre-dawn photo had turned it grey. `public/photos/land/arbel-morning*.webp` is the same frame graded for daylight: in OKLab, shadows lifted to a floor of .49, curve .88, color times 1.45 with a soft limit at .12. `LAND.arbel.day` in `scenes.ts` points at it, and `sky()` in `land.tsx` switches it when a theme is picked by hand. The first screen's photo also stays whole now: the next place comes up after it.
 - **A bug fixed on the way** (commit f337aa0, `src/lib/db.ts`, with a test): pages and API routes could each open their own local PGlite on one folder and miss each other's writes. Local and test only; production is Postgres. It can go to `main` on its own.
 
 ## Where things are
@@ -30,22 +32,24 @@ The helper scripts are in `.data/`, which git ignores, so they're only in the wo
 ```
 Changed the code? `.data/stop.sh 4744 && lockf -k ~/.claude/state/heavy.lock memcap 8 npm run build && .data/show.sh`
 
-## Checked on the final screens
-Types, lint and build. Browser check: lesson reader. Accessibility: the full sweep in English and Spanish had one finding (the course title), fixed; the three sample pages were run again and are clean. Contrast of every line over photo or glass on the home, both themes, phone and laptop, with the sun at its last stop.
-
-## Checked just before the last style changes (bars, and the shade under the greeting)
-Home and course path browser checks. Dragging, tapping, keys and opening a session, on phone and laptop sizes. Safari's engine: glass on all three, no sideways scroll. Contrast with the sun at its first and middle stops, and on the course. Layout and shell checks.
+## Checked on a6f80b2, 2027-01-02 (only this file changed after it)
+- Types, lint (everything git tracks), build. Unit suite: 1,332 passed, 1 skipped.
+- Browser checks: home, course path, lesson reader, follow, shell, stage, finish, layout, cache. Accessibility: the full sweep, 384 views, English and Spanish, clean.
+- Contrast of every line over photo or glass: the home at all thirteen stops of the sun, and all three screens down the page; light and dark, 390 and 1440. Also once without WebGL2, where the plain frost stands in.
+- Smoothness with the processor slowed four times, a steady scroll: 60 frames a second on all three screens at both sizes (`.data/smooth.mts`).
+- The right photo for the theme, whether the system or the person picks it.
 
 ## Not checked
-- A real iPhone.
-- Smoothness of this version. The first version held 60 frames a second with the processor slowed four times; this one draws more.
-- The fallback without WebGL2, and reduced motion, by eye.
-- The whole unit suite passed (1,318) just before the database fix; after it, only the new test was run.
+- A real iPhone, and Safari's engine since the new photo.
+- Smoothness while the sun is dragged (only scrolling was measured).
+- Reduced motion, and the fallback without WebGL2, by eye.
+- The suites CI runs besides these: join, groups, forum, course groups, syllabus, video, actions, first night, Claude.
 
 ## Next step
-1. The owner's look decides: keep the direction, or what to change.
-2. Try it on a real iPhone, then measure smoothness: `.data/smooth.mts`.
-3. Before a merge: `CONTROLS.md` (missing), the full checks again (`npx vitest run --maxWorkers=3`, because more workers go past the 8 GB cap), an independent review, then a pull request.
-4. Then the rest of the app, one group of pages at a time, English first.
+1. An independent review of the branch, then a pull request. Nothing has been opened yet.
+2. Try it on a real iPhone.
+3. Then the rest of the app, one group of pages at a time, English first.
 
-Known: `check:follow` still looks for a Portuguese page that was withdrawn in December. Its test needs updating; the page is fine.
+`CONTROLS.md` came in with #139 and is left as `main` has it: open pull requests are changing it. Nothing on this branch changes an answer in it.
+
+The unit suite goes past a 6 GB cap with three workers; `npx vitest run --maxWorkers=2` stays under it.
