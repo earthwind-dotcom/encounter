@@ -363,9 +363,10 @@ export function Land({ scenes, className = '', style, children }: { scenes: Scen
     mo.observe(doc, { attributes: true, attributeFilter: ['data-theme'] });
     for (const l of layers) l.im.addEventListener('load', nudge);
     document.fonts.ready.then(again);
+    // Live first: the photo is measured in the style it will keep, so it doesn't jump for a frame.
+    el.setAttribute('data-live', '');
     draw(performance.now());
     wake();
-    el.setAttribute('data-live', '');
     return () => {
       over = true;
       cancelAnimationFrame(raf);
