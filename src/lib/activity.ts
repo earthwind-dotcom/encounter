@@ -24,6 +24,14 @@ export const ACTIVITY = [
   'learner_opened',
   'talk_opened',
   'activity_opened',
+  // the second sign-in step for admins (second-step.ts)
+  'second_step_passed',
+  'second_step_refused',
+  'recovery_code_used',
+  'second_step_on',
+  'second_step_off',
+  'recovery_codes_made',
+  'second_step_reset', // from the server, for someone who lost their phone and codes: nobody to name as doing it
 ] as const;
 export type Activity = (typeof ACTIVITY)[number];
 
@@ -61,8 +69,8 @@ export const noteOpened = (db: Db, event: Extract<Activity, `${string}_opened`>,
 
 /** What the page can be narrowed to. */
 export const ACTIVITY_KINDS = {
-  signins: ['sign_in_password', 'sign_in_google', 'password_reset', 'google_connected', 'google_disconnected', 'account_deleted'],
-  refused: ['sign_in_refused'],
+  signins: ['sign_in_password', 'sign_in_google', 'password_reset', 'google_connected', 'google_disconnected', 'account_deleted', 'second_step_passed', 'recovery_code_used', 'second_step_on', 'second_step_off', 'recovery_codes_made', 'second_step_reset'],
+  refused: ['sign_in_refused', 'second_step_refused'],
   admins: ['role_learner', 'role_facilitator', 'role_admin', 'reset_link_made', 'learner_opened', 'talk_opened', 'activity_opened'],
 } as const satisfies Record<string, readonly Activity[]>;
 export type ActivityKind = keyof typeof ACTIVITY_KINDS;

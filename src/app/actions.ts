@@ -16,7 +16,6 @@ import { TALK_STATUS, isPracticeDay, setDone, setPracticeDay, setTalkStatus, wri
 import {
   MIN_PASSWORD_LENGTH,
   SESSION_COOKIE,
-  SESSION_MAX_AGE_S,
   checkPassword,
   createSession,
   deleteSession,
@@ -24,6 +23,7 @@ import {
   maybePurge,
   normalizeEmail,
   registerAccount,
+  sessionCookieOptions,
   signupNoticeEmail,
   signupSameAnswer,
   startSession,
@@ -33,6 +33,9 @@ import {
   type Role,
 } from '@/lib/auth';
 import { safeNext } from '@/lib/access';
+import { stepHref } from '@/lib/second-step';
+import { afterSignIn } from '@/lib/second-step-db';
+import { askAgain } from '@/lib/ask-again';
 import { clientIpFrom } from '@/lib/client-ip';
 import { isDeleteConfirmation } from '@/lib/delete-confirm';
 import { after } from 'next/server';
@@ -87,13 +90,7 @@ async function clientIp() {
 const userAgent = async () => (await headers()).get('user-agent') ?? '';
 
 async function keepSession(token: string) {
-  (await cookies()).set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-    maxAge: SESSION_MAX_AGE_S,
-  });
+  (await cookies()).set(SESSION_COOKIE, token, sessionCookieOptions());
 }
 
 // ---------- language ----------
@@ -141,9 +138,10 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
     });
     redirect(safeNext(form.get('next')));
   }
-  await keepSession(await createSession(db, result.user.id, await userAgent()));
+  const token = await createSession(db, result.user.id, await userAgent());
+  await keepSession(token);
   afterAnswer(() => noteActivity(db, 'sign_in_password', result.user.id));
-  redirect(safeNext(form.get('next')));
+  redirect(await afterSignIn(db, token, safeNext(form.get('next'))));
 }
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
@@ -167,7 +165,7 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   await keepSession(token);
   afterAnswer(() => noteActivity(db, 'sign_in_password', verified.user.id));
   await restoreSavedLang(verified.user.lang);
-  redirect(safeNext(form.get('next')));
+  redirect(await afterSignIn(db, token, safeNext(form.get('next'))));
 }
 
 export async function signOut() {
@@ -192,6 +190,7 @@ export async function updateName(form: FormData) {
 export async function unlinkGoogleAction() {
   const user = await getCurrentUser();
   if (!user) redirect('/signin');
+  await askAgain('/account');
   const db = await getDb();
   if (await unlinkGoogle(db, user.id)) afterAnswer(() => noteActivity(db, 'google_disconnected', user.id));
   revalidatePath('/account');
@@ -203,6 +202,7 @@ export async function deleteAccount(form: FormData) {
   if (!user) redirect('/');
   // Typed confirmation, so a session left open on a shared device can't wipe it with two clicks.
   if (!isDeleteConfirmation(form.get('confirm'))) redirect('/account?delete=confirm#delete');
+  if (user.step === 'enter') redirect(stepHref('enter', '/account')); // an admin's account needs the second step too
   const db = await getDb();
   await db.query('DELETE FROM users WHERE id = $1', [user.id]);
   afterAnswer(() => noteActivity(db, 'account_deleted', user.id));
@@ -378,6 +378,7 @@ const ROLES: readonly Role[] = ['learner', 'facilitator', 'admin'];
 export async function setRole(userId: number, role: 'learner' | 'facilitator' | 'admin') {
   const user = await getCurrentUser();
   if (!user || user.role !== 'admin' || user.id === userId || !isId(userId) || !ROLES.includes(role)) return;
+  await askAgain('/facilitate');
   // One transaction: a role never changes without its row in the activity record.
   await (await getDb()).tx(async (t) => {
     const changed = await t.query('UPDATE users SET role = $1 WHERE id = $2 AND role <> $1 RETURNING 1', [role, userId]);
@@ -610,6 +611,7 @@ export async function requestPasswordReset(_: FormState, form: FormData): Promis
 export async function issueResetLink(userId: number): Promise<string | null> {
   const user = await getCurrentUser();
   if (!user || user.role !== 'admin' || !isId(userId)) return null;
+  await askAgain('/facilitate');
   const { createPasswordReset } = await import('@/lib/auth');
   const token = await (await getDb()).tx(async (t) => {
     await writeActivity(t, 'reset_link_made', user.id, userId);
@@ -637,5 +639,5 @@ export async function resetPassword(_: FormState, form: FormData): Promise<FormS
     await noteActivity(db, 'password_reset', verified.user.id);
     if (verified.googleRemoved) await noteActivity(db, 'google_disconnected', verified.user.id);
   });
-  redirect('/');
+  redirect(await afterSignIn(db, session, '/'));
 }

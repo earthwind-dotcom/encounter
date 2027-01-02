@@ -15,6 +15,8 @@ const COPY = {
   },
 } satisfies Record<string, Record<Lang, string>>;
 
+export const GOOGLE_CONNECT = COPY.connect;
+
 export const GOOGLE_MESSAGES: Record<GoogleError | 'connected', Record<Lang, string>> = {
   connected: {
     en: 'Google is connected. You can use it to sign in from now on.',
@@ -50,6 +52,11 @@ export const GOOGLE_MESSAGES: Record<GoogleError | 'connected', Record<Lang, str
     en: 'Google hasn’t verified that email address yet, so we can’t use it. Use your email and a password instead.',
     es: 'Google todavía no ha verificado ese correo, así que no podemos usarlo. Usa tu correo y una contraseña.',
     pt: 'O Google ainda não verificou esse e-mail, então não podemos usá-lo. Use seu e-mail e uma senha.',
+  },
+  confirm_first: {
+    en: 'Please confirm it’s you first, then connect Google again. Nothing was connected.',
+    es: 'Primero confirma que eres tú y luego conecta Google otra vez. No se conectó nada.',
+    pt: 'Primeiro confirme que é você e depois conecte o Google de novo. Nada foi conectado.',
   },
   signed_out: {
     en: 'You were signed out before Google finished, so nothing was connected. Sign in and try again.',

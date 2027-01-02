@@ -59,7 +59,7 @@ jobs:
           - part: groups
             checks: check:join check:groups check:course-groups check:syllabus check:video check:actions check:cache
           - part: reader
-            checks: e2e:reader check:finish check:first-night check:claude check:activity
+            checks: e2e:reader check:finish check:first-night check:claude check:activity check:second-step
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -78,13 +78,16 @@ jobs:
           # must point at this server.
           # check:layout, check:forum and check:a11y sign this second address up to sweep the admin-only measures desk, and
           # check:first-night this third one to open the facilitator desk and the leader track, and
-          # check:groups this fourth one to start a group and run it, and check:claude this fifth one.
-          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test,claude-admin@example.test,course-groups-leader@example.test
+          # check:groups this fourth one to start a group and run it, and check:claude this fifth one. check:second-step
+          # has the last to itself: it turns the second sign-in step on.
+          ADMIN_EMAILS: join-leader@example.test,a11y-admin@example.test,first-night-leader@example.test,groups-leader@example.test,claude-admin@example.test,course-groups-leader@example.test,second-step-admin@example.test
           SITE_URL: http://localhost:3417
           BASE: http://localhost:3417
           SHOTS_DIR: ${{ runner.temp }}/shots
           A11Y_LANGS: ${{ matrix.a11y_langs }}
         run: |
+          # A key made for this run only, so the second sign-in step can be set up (docs/OPS.md).
+          export SECOND_STEP_KEY=$(openssl rand -base64 32)
           npx next start -p 3417 > "$RUNNER_TEMP/next.log" 2>&1 &
           for i in $(seq 1 60); do curl -sf http://localhost:3417/api/health && break; sleep 1; done
           for c in ${{ matrix.checks }}; do

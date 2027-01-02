@@ -46,5 +46,12 @@ export const ACTIVITY_LABEL: Record<Activity, UiText> = {
   reset_link_made: { en: 'Made a password reset link', es: 'Creó un enlace para restablecer la contraseña', pt: 'Criou um link para redefinir a senha' },
   learner_opened: { en: 'Opened a person’s progress page', es: 'Abrió la página de progreso de una persona', pt: 'Abriu a página de progresso de uma pessoa' },
   talk_opened: { en: 'Opened the Talk messages', es: 'Abrió los mensajes de Habla con alguien', pt: 'Abriu as mensagens do Fale com alguém' },
+  second_step_passed: { en: 'Passed the second step', es: 'Pasó el segundo paso', pt: 'Passou pela segunda etapa' },
+  second_step_refused: { en: 'Second step refused', es: 'Segundo paso negado', pt: 'Segunda etapa recusada' },
+  recovery_code_used: { en: 'Used a recovery code', es: 'Usó un código de recuperación', pt: 'Usou um código de recuperação' },
+  second_step_on: { en: 'Set up the second step', es: 'Configuró el segundo paso', pt: 'Configurou a segunda etapa' },
+  second_step_off: { en: 'Turned off the second step', es: 'Desactivó el segundo paso', pt: 'Desativou a segunda etapa' },
+  recovery_codes_made: { en: 'Made new recovery codes', es: 'Creó códigos de recuperación nuevos', pt: 'Criou novos códigos de recuperação' },
+  second_step_reset: { en: 'Second step turned off from the server', es: 'Segundo paso desactivado desde el servidor', pt: 'Segunda etapa desativada pelo servidor' },
   activity_opened: { en: 'Opened this record', es: 'Abrió este registro', pt: 'Abriu este registro' },
 };

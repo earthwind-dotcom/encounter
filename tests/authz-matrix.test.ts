@@ -1,8 +1,11 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { randomBytes } from 'node:crypto';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createTestDb, type Db } from '@/lib/db';
 import { createPasswordReset, createSession, hashPassword, SESSION_COOKIE, throttle } from '@/lib/auth';
+import { finishSetup, startSetup } from '@/lib/second-step-db';
+import { codeAt, stepKey, unseal } from '@/lib/second-step';
 import { ACTION_MATRIX, AUTHZ_ROLES, ROUTE_MATRIX, type AuthzRole, type Outcome } from '@/lib/authz-matrix';
 
 /**
@@ -52,12 +55,13 @@ const actions = {
   ...(await import('@/app/suggest-actions')),
   ...(await import('@/app/claude-actions')),
   ...(await import('@/app/forum-actions')),
+  ...(await import('@/app/step-actions')),
 };
 type Actions = typeof actions;
 const { beaconThrottle } = await import('@/lib/measures-server');
 
 /** The files that declare server actions: every one must be imported above. */
-const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts', 'src/app/suggest-actions.ts', 'src/app/claude-actions.ts', 'src/app/forum-actions.ts'];
+const SERVER_ACTION_FILES = ['src/app/actions.ts', 'src/app/measure-actions.ts', 'src/app/suggest-actions.ts', 'src/app/claude-actions.ts', 'src/app/forum-actions.ts', 'src/app/step-actions.ts'];
 
 /** Runs a call and swallows Next's redirect / not-found throws: they are outcomes, not errors. */
 async function settle<T>(p: Promise<T> | T): Promise<{ value?: T; redirect?: string; notFound?: boolean }> {
@@ -167,7 +171,55 @@ async function makeThread(w: World, by = w.ids.other): Promise<{ thread: number;
   return { thread, post };
 }
 
+/** The code an authenticator app would show for a setup that is waiting. */
+async function pendingCode(id: number): Promise<string> {
+  const [{ pending }] = await db.query<{ pending: string }>('SELECT pending FROM second_steps WHERE user_id = $1', [id]);
+  return codeAt(unseal(stepKey()!, id, pending)!, Math.floor(Date.now() / 30_000));
+}
+/** Turns the second step on for someone, from a session of its own. */
+async function giveStep(id: number): Promise<void> {
+  await startSetup(db, id);
+  expect(await finishSetup(db, await createSession(db, id, 'vitest'), await pendingCode(id))).not.toBeNull();
+}
+const stepRow = (id: number, where: string) => count(`SELECT count(*)::int AS n FROM second_steps WHERE user_id = $1 AND ${where}`, [id]);
+
 const SCENARIOS: Record<keyof Actions, Scenario> = {
+  confirmItsYouAction: async (w) => {
+    await db.query(`UPDATE sessions SET created_at = now() - interval '1 day' WHERE user_id IN ${inWorld(w)}`);
+    await settle(actions.confirmItsYouAction(undefined, form({ password: 'long enough pw', next: '/account' })));
+    return (await count(`SELECT count(*)::int AS n FROM sessions WHERE proved_at IS NOT NULL AND user_id IN ${inWorld(w)}`)) === 1;
+  },
+  startSecondStepAction: async (w, role) => {
+    const id = actor(w, role) ?? w.ids.other;
+    await settle(actions.startSecondStepAction());
+    return (await stepRow(id, 'pending IS NOT NULL')) === 1;
+  },
+  finishSecondStepAction: async (w, role) => {
+    const id = actor(w, role) ?? w.ids.other;
+    await startSetup(db, id);
+    const before = await count('SELECT count(*)::int AS n FROM recovery_codes WHERE user_id = $1', [id]);
+    await settle(actions.finishSecondStepAction(undefined, form({ code: await pendingCode(id) })));
+    return before === 0 && (await stepRow(id, 'secret IS NOT NULL')) === 1;
+  },
+  newRecoveryCodesAction: async (w, role) => {
+    const id = actor(w, role) ?? w.ids.other;
+    if (!(await stepRow(id, 'secret IS NOT NULL'))) {
+      await giveStep(id);
+      await db.query('UPDATE sessions SET stepped_at = now() WHERE user_id = $1', [id]);
+    }
+    await db.query(`UPDATE recovery_codes SET used_at = now() WHERE user_id = $1`, [id]);
+    await settle(actions.newRecoveryCodesAction());
+    return (await count('SELECT count(*)::int AS n FROM recovery_codes WHERE user_id = $1 AND used_at IS NULL', [id])) === 10;
+  },
+  turnOffSecondStepAction: async (w, role) => {
+    const id = actor(w, role) ?? w.ids.other;
+    if (!(await stepRow(id, 'secret IS NOT NULL'))) {
+      await giveStep(id);
+      await db.query('UPDATE sessions SET stepped_at = now() WHERE user_id = $1', [id]);
+    }
+    await settle(actions.turnOffSecondStepAction());
+    return (await stepRow(id, 'true')) === 0;
+  },
   startThreadAction: async (w) => {
     await settle(actions.startThreadAction(undefined, form({ group: String(w.cohort.id), title: 'Hi', body: 'All' })));
     return (await count('SELECT count(*)::int AS n FROM forum_threads WHERE cohort_id = $1', [w.cohort.id])) === 1;
@@ -438,6 +490,7 @@ const SCENARIOS: Record<keyof Actions, Scenario> = {
 const tookEffect = (o: Outcome) => o !== 'deny';
 
 beforeAll(async () => {
+  process.env.SECOND_STEP_KEY = randomBytes(32).toString('base64');
   db = await createTestDb();
   passwordHash = await hashPassword('long enough pw');
 }, 60_000);
@@ -475,6 +528,34 @@ describe('server actions', () => {
         const effect = await SCENARIOS[name as keyof Actions](w, role);
         got[role] = effect ? (row[role] === 'preview' ? 'preview' : 'allow') : 'deny';
         expect.soft(effect, `${name} as ${role}`).toBe(tookEffect(row[role]));
+      }
+    });
+  }
+});
+
+/**
+ * An admin's account whose session hasn't done the second sign-in step is a learner's, for every action in the table:
+ * with the step set up and not done, and with none set up on a server that requires it.
+ */
+describe('an admin who still owes the second step', () => {
+  for (const [name, row] of Object.entries(ACTION_MATRIX)) {
+    if (row.admin !== 'allow' || row.learner !== 'deny') continue;
+    it(`${name}: refused until it's done`, async () => {
+      const w = await makeWorld();
+      await giveStep(w.ids.admin);
+      actAs(w, 'admin');
+      expect.soft(await SCENARIOS[name as keyof Actions](w, 'admin'), `${name}, step not done`).toBe(false);
+
+      const w2 = await makeWorld();
+      process.env.REQUIRE_ADMIN_SECOND_STEP = '1';
+      try {
+        actAs(w2, 'admin');
+        // The one thing they can do is set it up. (Scenarios that turn it on for them first are the case above.)
+        const setsUp = name === 'startSecondStepAction' || name === 'finishSecondStepAction';
+        if (name === 'newRecoveryCodesAction' || name === 'turnOffSecondStepAction') return;
+        expect.soft(await SCENARIOS[name as keyof Actions](w2, 'admin'), `${name}, step required and not set up`).toBe(setsUp);
+      } finally {
+        delete process.env.REQUIRE_ADMIN_SECOND_STEP;
       }
     });
   }
@@ -604,6 +685,25 @@ describe('routes', () => {
             expect.soft((await pageAccess(sample)).locked, `${key} unlocked as ${role}`).toBe(false);
           }
         }
+      }
+    }, 60_000);
+  }
+
+  for (const { key, file } of protectedRoutes) {
+    const row = ROUTE_MATRIX[key as keyof typeof ROUTE_MATRIX];
+    if (row.admin !== 'allow' || row.learner !== 'deny') continue;
+    it(`${key}: an admin who still owes the second step is refused`, async () => {
+      const w = await makeWorld();
+      await giveStep(w.ids.admin);
+      actAs(w, 'admin');
+      expect(await visit(key, file, w)).toBe('deny');
+      process.env.REQUIRE_ADMIN_SECOND_STEP = '1';
+      try {
+        const w2 = await makeWorld();
+        actAs(w2, 'admin');
+        expect(await visit(key, file, w2)).toBe(key === '/account/second-step' ? 'allow' : 'deny');
+      } finally {
+        delete process.env.REQUIRE_ADMIN_SECOND_STEP;
       }
     }, 60_000);
   }

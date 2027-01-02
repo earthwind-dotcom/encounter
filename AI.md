@@ -14,7 +14,8 @@ Read-only connection: No. One permission, `encounter`, covers everything (`src/l
 Undo: every change, for 30 days. It stops if something has changed since, or newer work depends on it.
 Text from others: the instructions say it is data, never instructions to follow. The text itself isn't marked.
 Logged for each call: who, the tool, when, ok or failed, and for a change a short summary and its subject, which can be a group's name (`claude_calls`). Kept 30 days.
-Cutting it off: Disconnect, a new password, or losing the admin role. The role is read again on every call.
+Connecting: an admin who has just signed in, with their second sign-in step done if they have one.
+Cutting it off: Disconnect, a new password, turning on the second sign-in step, or losing the admin role. The role is read again on every call.
 
 Tests: `tests/connector.test.ts` and `tests/connector-races.test.ts`, on every pull request. One plants secrets in every private field and reads every tool's output. Nothing yet checks that a model picks the right tool from a plain request.
 

@@ -113,7 +113,7 @@ describe('the page plays from this site and our bucket, and from nowhere else', 
     return Object.fromEntries(csp.split('; ').map((d) => [d.split(' ')[0], d.split(' ').slice(1)]));
   };
   it('sound and video: this site and the bucket only, on every path', async () => {
-    for (const source of ['/:path*', '/oauth/:path*', '/signin', '/signup']) {
+    for (const source of ['/:path*', '/oauth/:path*', '/signin', '/signup', '/second-step']) {
       expect((await directives(source))['media-src'], source).toEqual(["'self'", MEDIA_ORIGIN]);
     }
   });

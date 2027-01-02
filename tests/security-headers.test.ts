@@ -25,14 +25,14 @@ describe('security headers', () => {
     const csp = (r: (typeof rules)[number]) => r.headers.find((h) => h.key === 'Content-Security-Policy')!.value;
     const strict = csp(of('/:path*')[0]);
     expect(strict).not.toContain('claude');
-    for (const source of ['/oauth/:path*', '/signin', '/signup']) {
+    for (const source of ['/oauth/:path*', '/signin', '/signup', '/second-step']) {
       const [rule] = of(source);
       expect(csp(rule).replace(/form-action[^;]*/, ''), source).toBe(strict.replace(/form-action[^;]*/, ''));
       expect(csp(rule)).toMatch(/form-action 'self' https:\/\/accounts\.google\.com https:\/\/claude\.ai https:\/\/claude\.com http:\/\/localhost:\* http:\/\/127\.0\.0\.1:\*;/);
       // The sign-in pages relax only while a connection is waiting.
       if (source !== '/oauth/:path*') expect(rule.has).toEqual([{ type: 'cookie', key: 'enc_connect' }]);
     }
-    expect(rules.filter((r) => csp2(r)?.includes('claude')).map((r) => r.source)).toEqual(['/oauth/:path*', '/signin', '/signup']);
+    expect(rules.filter((r) => csp2(r)?.includes('claude')).map((r) => r.source)).toEqual(['/oauth/:path*', '/signin', '/signup', '/second-step']);
   });
 });
 

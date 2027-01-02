@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { requireUser } from '@/lib/session';
 import { getDb } from '@/lib/db';
-import { canFacilitate, signInMethods } from '@/lib/auth';
+import { seesDesk, signInMethods } from '@/lib/auth';
+import { isRecent } from '@/lib/ask-again';
+import { stepHref, STEP_SETUP_PATH } from '@/lib/second-step';
+import { STEP } from '@/lib/step-copy';
 import { googleEnabled, isGoogleError } from '@/lib/google';
-import { GoogleButton, GoogleNotice } from '@/components/google-button';
+import { GOOGLE_CONNECT, GoogleButton, GoogleNotice } from '@/components/google-button';
 import { deleteAccount, signOut, unlinkGoogleAction, updateName } from '@/app/actions';
 import { cohortsForMember } from '@/lib/cohorts';
 import { countMyPosts } from '@/lib/forum';
@@ -113,7 +116,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const lang = await getLang();
   const c = (k: keyof typeof COPY) => pick(COPY[k], lang);
   const db = await getDb();
-  const [groups, methods, forumPosts] = await Promise.all([cohortsForMember(db, user.id), signInMethods(db, user.id), countMyPosts(db, user.id)]);
+  const [groups, methods, forumPosts, recent] = await Promise.all([cohortsForMember(db, user.id), signInMethods(db, user.id), countMyPosts(db, user.id), isRecent()]);
   const themeLabels = {
     settings: t('settings', lang),
     theme: t('theme', lang),
@@ -167,8 +170,22 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                     <span className="w-full text-micro text-[var(--faint)]">{c('keepOne')}</span>
                   )
                 ) : (
-                  googleEnabled() && <span className="w-full sm:w-auto"><GoogleButton lang={lang} connect /></span>
+                  googleEnabled() && (
+                    <span className="w-full sm:w-auto">
+                      {/* Signed in a while ago: they say who they are first, then connect. */}
+                      {recent ? <GoogleButton lang={lang} connect /> : <Link href={lhref(lang, stepHref('enter', '/account'))} className="btn btn-ghost w-full">{GOOGLE_CONNECT[lang]}</Link>}
+                    </span>
+                  )
                 )}
+              </li>
+            )}
+            {(user.role === 'admin' || user.step) && (
+              <li className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-[var(--rule)] px-4 py-3.5">
+                <span className="min-w-0 flex-1 basis-52">
+                  <span className="block text-ui font-medium">{pick(STEP.name, lang)}</span>
+                  <span className="block text-small text-[var(--ink-soft)]">{pick(STEP.hint, lang)}</span>
+                </span>
+                <Link href={lhref(lang, STEP_SETUP_PATH)} className="btn btn-ghost btn-sm" data-second-step-link>{pick(STEP.open, lang)}</Link>
               </li>
             )}
           </ul>
@@ -211,7 +228,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </Row>
 
 
-        {canFacilitate(user) && (
+        {seesDesk(user) && (
           <Row id="facilitating" icon={<LayoutDashboard size={18} />} title={c('facilitating')} hint={c('facilitatingHint')}>
             <Link href={lhref(lang, '/facilitate')} className="btn btn-ghost"><LayoutDashboard size={15} aria-hidden="true" /> {t('desk', lang)}</Link>
           </Row>

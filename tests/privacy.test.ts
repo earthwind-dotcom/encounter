@@ -39,6 +39,9 @@ const COVERED: Record<string, string> = {
   oauth_codes: 'procClaude',
   claude_calls: 'procClaude',
   activity: 'a10',
+  // The second sign-in step for admins (migration 21).
+  second_steps: 'a11',
+  recovery_codes: 'a11',
 };
 
 const userTables = () => {

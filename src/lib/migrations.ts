@@ -565,4 +565,34 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       CREATE OR REPLACE TRIGGER activity_keep_all BEFORE TRUNCATE ON activity FOR EACH STATEMENT EXECUTE FUNCTION activity_keep();
     `,
   },
+  {
+    id: 21,
+    name: 'second sign-in step for admins: authenticator secret, recovery codes, and when a session did it',
+    sql: `
+      -- secret and pending are sealed with a key only the host has (src/lib/second-step.ts). pending is a new one
+      -- waiting for its first code; the one in use keeps working until then.
+      CREATE TABLE IF NOT EXISTS second_steps (
+        user_id       integer PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        secret        text,
+        set_up_at     timestamptz,
+        last_counter  integer NOT NULL DEFAULT 0, -- the last 30-second step used: a code works once
+        recovery_salt text NOT NULL DEFAULT '',
+        pending       text,
+        pending_at    timestamptz,
+        misses        integer NOT NULL DEFAULT 0,
+        misses_from   timestamptz,
+        locked_until  timestamptz
+      );
+      -- Hashes only. A used one stays, marked, so it can be counted.
+      CREATE TABLE IF NOT EXISTS recovery_codes (
+        user_id   integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        code_hash text NOT NULL,
+        used_at   timestamptz,
+        PRIMARY KEY (user_id, code_hash)
+      );
+      -- When this session did the second step, and when its person last said again who they are.
+      ALTER TABLE sessions ADD COLUMN IF NOT EXISTS stepped_at timestamptz;
+      ALTER TABLE sessions ADD COLUMN IF NOT EXISTS proved_at timestamptz;
+    `,
+  },
 ];

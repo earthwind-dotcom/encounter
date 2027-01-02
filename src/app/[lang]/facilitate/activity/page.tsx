@@ -83,7 +83,7 @@ export default async function ActivityRecord({ searchParams }: { searchParams: P
             return (
               <li key={r.id} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-3" data-event={r.event}>
                 <div className="min-w-0 flex-1 basis-60">
-                  <p className={`text-ui font-medium leading-snug ${r.event === 'sign_in_refused' ? 'text-[var(--danger)]' : ''}`}>{pick(ACTIVITY_LABEL[r.event], lang) || r.event}</p>
+                  <p className={`text-ui font-medium leading-snug ${r.event === 'sign_in_refused' || r.event === 'second_step_refused' ? 'text-[var(--danger)]' : ''}`}>{pick(ACTIVITY_LABEL[r.event], lang) || r.event}</p>
                   <p className="sans mt-0.5 flex flex-wrap items-center gap-x-2 break-words text-small text-[var(--ink-soft)]">
                     {r.actor_id !== null && person(r.actor_id, r.actor)}
                     {r.actor_id !== null && whom && <ArrowRight size={13} aria-hidden="true" />}

@@ -3,6 +3,7 @@ import { promisify } from 'node:util';
 import type { Db } from './db';
 import { purgeActivity } from './activity';
 import { endConnections, purgeConnector } from './connector/oauth';
+import { HAS_STEP, purgeSetups, RECENT_MINUTES_AWAY, STEPPED, stepRequired, type StepOwed } from './second-step';
 
 /**
  * Accounts and sessions, with no third-party auth service. Sign in with Google (optional) is
@@ -12,7 +13,8 @@ import { endConnections, purgeConnector } from './connector/oauth';
  * - Sessions: a random 256-bit token in an httpOnly cookie. The database stores only its
  *   SHA-256, so a leaked database can't be replayed as a login, and sign-out revokes at once.
  * - Roles: `learner` (everyone), `facilitator` (sees facilitator guides and conversation
- *   requests), `admin` (also manages roles).
+ *   requests), `admin` (also manages roles). An admin who still owes the second sign-in step
+ *   (second-step.ts) is a `learner` until it's done: see `getSessionUser`.
  */
 const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number, opts: object) => Promise<Buffer>;
 
@@ -23,6 +25,8 @@ export interface User {
   name: string;
   role: Role;
   lang: 'en' | 'es' | 'pt';
+  /** An admin with the second step still to do. `role` says learner until then. */
+  step?: StepOwed;
 }
 
 export const SESSION_COOKIE = 'enc_session';
@@ -30,6 +34,7 @@ const SESSION_DAYS = 60;
 const DAY_MS = 86_400_000;
 export const SESSION_MAX_AGE_S = SESSION_DAYS * 86_400;
 export const MIN_PASSWORD_LENGTH = 10;
+export const sessionCookieOptions = () => ({ httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: SESSION_MAX_AGE_S }) as const;
 
 const SCRYPT = { N: 16384, r: 8, p: 1 } as const;
 const KEYLEN = 64;
@@ -178,12 +183,16 @@ export async function createSession(db: Db, userId: number, userAgent = ''): Pro
   return token;
 }
 
-/** The user behind a session token, or null. A sign-in ends 60 days after it began, used or not, as its cookie does. */
+/**
+ * The user behind a session token, or null. A sign-in ends 60 days after it began, used or not, as its cookie does.
+ * An admin whose session hasn't done the second step comes back as a learner with `step` set, so everything that checks
+ * for an admin refuses them without having to know about it.
+ */
 export async function getSessionUser(db: Db, token: string | undefined | null): Promise<User | null> {
   if (!token) return null;
   const id = sha256(token);
-  const rows = await db.query<User & { live: boolean }>(
-    `SELECT u.id, u.email, u.name, u.role, u.lang, (s.expires_at > now() AND s.created_at > now() - $2 * interval '1 day') AS live
+  const rows = await db.query<User & { live: boolean; has_step: boolean; stepped: boolean }>(
+    `SELECT u.id, u.email, u.name, u.role, u.lang, ${HAS_STEP} AS has_step, ${STEPPED} AS stepped, (s.expires_at > now() AND s.created_at > now() - $2 * interval '1 day') AS live
        FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = $1`,
     [id, SESSION_DAYS],
   );
@@ -193,7 +202,9 @@ export async function getSessionUser(db: Db, token: string | undefined | null): 
     await db.query('DELETE FROM sessions WHERE id = $1', [id]);
     return null;
   }
-  return { id: row.id, email: row.email, name: row.name, role: row.role, lang: row.lang };
+  const user: User = { id: row.id, email: row.email, name: row.name, role: row.role, lang: row.lang };
+  const step = row.role !== 'admin' ? null : row.has_step ? (row.stepped ? null : 'enter') : stepRequired() ? 'setup' : null;
+  return step ? { ...user, role: 'learner', step } : user;
 }
 
 export async function deleteSession(db: Db, token: string | undefined | null): Promise<void> {
@@ -201,6 +212,8 @@ export async function deleteSession(db: Db, token: string | undefined | null): P
 }
 
 export const canFacilitate = (user: Pick<User, 'role'> | null) => user?.role === 'facilitator' || user?.role === 'admin';
+/** Only whether to show the way to the desk: an admin with the second step still to do is sent there first. */
+export const seesDesk = (user: Pick<User, 'role' | 'step'> | null) => canFacilitate(user) || !!user?.step;
 /** Talk messages can hold disclosures of harm, sometimes by someone in a church: admins only, never table leaders. */
 export const canReadTalk = (user: Pick<User, 'role'> | null) => user?.role === 'admin';
 
@@ -288,6 +301,7 @@ export async function maybePurge(db: Db, now = Date.now()): Promise<boolean> {
     await purge(db, new Date(now));
     await purgeConnector(db, new Date(now));
     await purgeActivity(db);
+    await purgeSetups(db);
     return true;
   } catch (e) {
     console.error('[purge] failed', e instanceof Error ? e.message : e);
@@ -371,7 +385,7 @@ export interface GoogleProfile {
 
 export type GoogleOutcome =
   | { userId: number; created: boolean; /** Connected to an account that was already here. */ linked?: true }
-  | { error: 'email_exists' | 'linked_elsewhere' | 'already_linked' | 'unverified' | 'signed_out' };
+  | { error: 'email_exists' | 'linked_elsewhere' | 'already_linked' | 'unverified' | 'signed_out' | 'confirm_first' };
 
 /** Held by everything that links Google, and by a password reset, so one always sees what the other did. The account, then its sessions, then its links. */
 const holdAccount = (t: Db, userId: number) => t.query('SELECT 1 FROM users WHERE id = $1 FOR NO KEY UPDATE', [userId]);
@@ -391,7 +405,7 @@ async function holdSession(t: Db, token: string): Promise<number | null> {
  * 1. The Google account is already linked: that account (or, if someone else is signed in and it
  *    belongs to a different account, refuse).
  * 2. Someone is signed in (connecting from their page): link it to them, if their session is still
- *    live. A password reset ends it, so a stolen one can't leave a way back in.
+ *    live and they have just said who they are. A password reset ends it, so a stolen one can't leave a way back in.
  * 3. An account already has this email: link only when Google is authoritative for the address
  *    (Gmail or Workspace). Otherwise the person signs in with their password and connects Google
  *    from their page, so an old address on someone else's Google account can't take an account over.
@@ -421,6 +435,8 @@ export async function resolveGoogleSignIn(
       // Only an address Google has verified is kept: a reset trusts it to tell the person's own link from another.
       if (p.emailVerified) await t.query("UPDATE identities SET email = $1 WHERE provider = 'google' AND subject = $2", [email, p.sub]);
       await t.query('UPDATE users SET last_login_at = now() WHERE id = $1', [userId]);
+      // Signed in already, and Google has just said again who they are.
+      if (sessionToken !== null) await t.query('UPDATE sessions SET proved_at = now() WHERE id = $1', [sha256(sessionToken)]);
       return { userId, created: false };
     }
 
@@ -431,7 +447,11 @@ export async function resolveGoogleSignIn(
       return created ? { userId: id, created } : { userId: id, created, linked: true };
     };
 
-    if (current !== null) return p.emailVerified ? link(current) : { error: 'unverified' };
+    if (current !== null) {
+      if (!p.emailVerified) return { error: 'unverified' };
+      const { provedRecently } = await import('./second-step-db');
+      return (await provedRecently(t, sessionToken!, RECENT_MINUTES_AWAY)) ? link(current) : { error: 'confirm_first' };
+    }
 
     const existing = await findUserByEmail(t, email);
     if (existing) {

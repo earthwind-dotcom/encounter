@@ -171,6 +171,52 @@ If something is wrong: make that person a reset link (using it signs them out ev
 desk. Rows hold account numbers only and can't be changed. If a row can't be written, people still get in, and the log says
 `[activity] not written`; role changes and reset links are refused instead.
 
+## Second sign-in step
+
+Admins can add a code from an authenticator app to their sign-in (`src/lib/second-step.ts`). Until the code is entered, an
+admin's session opens nothing a learner's wouldn't. It is asked for again after 24 hours. Nobody is made to use it until
+`REQUIRE_ADMIN_SECOND_STEP` says so.
+
+Two settings on the `web` service in Railway:
+
+| Setting | What it does | Without it |
+|---|---|---|
+| `SECOND_STEP_KEY` | Encrypts the authenticator keys in the database. 32 random bytes: `openssl rand -base64 32` | The step can't be set up, and the page says so. Signing in works as before |
+| `REQUIRE_ADMIN_SECOND_STEP` | `1`: an admin without the step is sent to set it up before any admin page opens | Admins are asked, not made to |
+
+### Turning it on, in this order
+
+1. Make the key (`openssl rand -base64 32`) and **save it in the password manager first**. Then add it to Railway as
+   `SECOND_STEP_KEY` and let the service redeploy.
+2. Check the way back in works: open a shell on the service (`railway ssh --service web`) and run
+   `npm run second-step:reset -- your@email`. Without `--yes` it changes nothing. It should say the account doesn't have
+   the step on.
+3. On the site: Account settings, Second sign-in step, Start. Scan, type the code, and save the ten recovery codes
+   somewhere that isn't the phone. Connect Claude again if you use it.
+4. Sign out, sign in, and enter a code. Then do it once more with a recovery code.
+5. Ask every other admin to do step 3. The activity record shows "Set up the second step" for each.
+6. Only then, if it should be required, set `REQUIRE_ADMIN_SECOND_STEP` to `1`. To undo that, remove the setting.
+
+### Someone lost their phone
+
+1. **A recovery code.** On the code page: "I don't have my phone". Then "Move to a new phone" on the setup page.
+2. **No codes either.** Make sure it is really them, by voice or in person. Then, in a shell on the service:
+
+   ```sh
+   npm run second-step:reset -- person@example.org          # says what it would do
+   npm run second-step:reset -- person@example.org --yes    # does it
+   ```
+
+   It turns the step off for that account, signs it out everywhere and disconnects its Claude, and the activity record
+   says "Second step turned off from the server". They sign in and set it up again. Only someone who can open a shell on
+   the server can do this; no page can.
+
+### The key is lost or changed
+
+Codes from the app can't be checked. Signing in still works, and so do recovery codes; the admin pages stay closed
+without one. Put the old key back if you have it. Otherwise set a new one, and each admin uses a recovery code (or the
+command above) and sets the step up again.
+
 ## Uptime
 
 `.github/workflows/uptime.yml` runs every 15 minutes (and on demand from the Actions tab: **Run
@@ -203,7 +249,7 @@ Notes:
 | `browser (a11y-en)`, `browser (a11y-es)` | the accessibility sweep, one language each |
 | `browser (layout-forum)` | phone layout, group forums |
 | `browser (groups)` | join links, leaders' tools, course groups, syllabus, films, actions, page cache |
-| `browser (reader)` | the lesson reader, finishing, the first-night track, Claude, the activity record |
+| `browser (reader)` | the lesson reader, finishing, the first-night track, Claude, the activity record, the second sign-in step |
 | `postgres` | the database tests on a real Postgres 16 |
 | `app` | nothing of its own: green only when every part above is green. **This is the one the merge rule and the deploy wait for** |
 
