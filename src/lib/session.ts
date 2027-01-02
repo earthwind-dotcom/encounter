@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { getDb } from './db';
 import { SESSION_COOKIE, canFacilitate, getSessionUser, type User } from './auth';
 import { canOpen } from './access';
+import { stepHref } from './second-step';
 
 /** Server Components' view of the session. Cached per request. */
 export const getCurrentUser = cache(async (): Promise<User | null> => {
@@ -16,6 +17,8 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
 export async function requireUser(next = '/account'): Promise<User> {
   const user = await getCurrentUser();
   if (!user) redirect(`/signin?next=${encodeURIComponent(next)}`);
+  // An admin with the second step still to do is asked for it, rather than told the page isn't there.
+  if (user.step && (next.startsWith('/facilitate') || next.startsWith('/oauth/'))) redirect(stepHref(user.step, next));
   return user;
 }
 

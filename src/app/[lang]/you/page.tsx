@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { requireUser } from '@/lib/session';
 import { getDb } from '@/lib/db';
-import { canFacilitate } from '@/lib/auth';
+import { seesDesk } from '@/lib/auth';
 import { getLang } from '@/lib/lang';
 import { OFFER_HREF } from '@/lib/routes';
 import { pick, t, type Lang } from '@/lib/i18n';
@@ -242,7 +242,7 @@ export default async function YouPage() {
   const group = groups.find((g) => !g.archived) ?? groups[0] ?? null;
   const showStage = stage !== null || done.has(courseKey('course', 1));
   const since = joined[0]?.created_at ? pgDate(joined[0].created_at).toLocaleDateString(LOCALE[lang], { month: 'long', year: 'numeric', timeZone: 'UTC' }) : null;
-  const facilitator = canFacilitate(user);
+  const facilitator = seesDesk(user);
   const themeLabels = { settings: t('settings', lang), theme: t('theme', lang), language: t('language', lang), light: t('themeLight', lang), dark: t('themeDark', lang), system: t('themeSystem', lang) };
 
   const stats = [

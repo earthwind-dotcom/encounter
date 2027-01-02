@@ -9,7 +9,10 @@ Claude changes is listed on **/facilitate/claude** for 30 days with an Undo butt
 On the desk, open **Claude** and follow the three steps: add a custom connector in Claude, paste
 `https://<the site>/api/mcp`, choose Connect, sign in (password or Google), approve.
 
-Disconnect on the same page. A password reset, or losing the admin role, also disconnects it.
+Disconnect on the same page. A password reset, turning on the second sign-in step, or losing the admin role also
+disconnects it. Approving is asked only of someone who signed in (or confirmed it's them) in the last ten minutes, with
+their second step done if they have one. Where the server requires the step (`REQUIRE_ADMIN_SECOND_STEP=1`), a
+connection works only while its admin has it on.
 
 ## Who and what
 

@@ -77,7 +77,7 @@ const S = {
   backStudy: { en: 'Lessons', es: 'Lecciones', pt: 'Lições' },
 } satisfies Record<string, Record<Lang, string>>;
 
-type HeaderUser = { id: number; name: string; email: string; role: string };
+type HeaderUser = { id: number; name: string; email: string; role: string; step?: string };
 
 /**
  * A member's place in the two courses, for the Learn menu and the Continue button. Progress counts
@@ -142,7 +142,7 @@ export async function SiteHeader({ lang, user }: { lang: Lang; user: HeaderUser 
   const bible = { href: '/study/words', label: c('bible'), match: ['/study/words', '/study/families'] };
   const questions = { href: '/questions', label: t('navQuestions', lang) };
   const library = { href: '/library', label: t('navLibrary', lang) };
-  const facilitator = !!user && (user.role === 'facilitator' || user.role === 'admin');
+  const facilitator = !!user && (user.role === 'facilitator' || user.role === 'admin' || !!user.step);
   const talk = { href: '/talk', label: t('navTalk', lang) };
 
   const yours: AccountMenuItem[] = [

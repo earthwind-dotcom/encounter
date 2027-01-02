@@ -12,6 +12,7 @@ import { getDb } from '@/lib/db';
 import { pick } from '@/lib/i18n';
 import { getLang } from '@/lib/lang';
 import { lhref } from '@/lib/lang-url';
+import { askAgain } from '@/lib/ask-again';
 import { requireUser } from '@/lib/session';
 
 /**
@@ -38,6 +39,8 @@ export default async function Authorize() {
   if (!pending) return stop(c('stopTitle'), c('expired'));
   const check = await checkAuthorize(await getDb(), pending, publicOrigin(await headers()));
   if ('back' in check) redirect(check.back);
+  // Connecting Claude lasts for weeks, so it's asked of someone who has just said who they are.
+  if ('ok' in check) await askAgain(CONNECT_PATH);
   if ('fatal' in check) return stop(c('stopTitle'), c(check.fatal === 'unknown_client' ? 'unknownApp' : 'badAddress'));
 
   const rows = [

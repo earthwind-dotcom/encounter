@@ -75,7 +75,7 @@ const nextConfig: NextConfig = {
       { source: '/oauth/:path*', headers: connectHeaders },
       // Signing in moves on to the consent page without a new document, so the sign-in page's policy is the one that
       // counts there. Only while a connection is waiting; every other visit keeps the strict one.
-      ...['/signin', '/signup'].map((source) => ({ source, has: [{ type: 'cookie' as const, key: PENDING_COOKIE }], headers: connectHeaders })),
+      ...['/signin', '/signup', '/second-step'].map((source) => ({ source, has: [{ type: 'cookie' as const, key: PENDING_COOKIE }], headers: connectHeaders })),
       // Self-hosted fonts (src/app/fonts.css): a file is never changed in place, so cache it for a year.
       { source: '/fonts/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       // Share cards (/og/<lang>/<card>, src/lib/og.tsx): unfurlers refetch often (F199); a day, then

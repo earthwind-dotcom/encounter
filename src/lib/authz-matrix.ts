@@ -9,7 +9,8 @@
  *   learner      a signed-in member
  *   facilitator  role 'facilitator', but NOT the leader of the group in question
  *   groupLeader  role 'facilitator' and the leader (cohorts.facilitator_id) of the group in question
- *   admin        role 'admin'
+ *   admin        role 'admin', with the second sign-in step done if they have one. Until it's done they get what a
+ *                learner gets (src/lib/second-step.ts); the test walks this table for them too
  * (Co-leaders arrive with PR #73; add the column when it merges.)
  *
  * Outcomes: 'allow' (it takes effect / the page renders), 'deny' (no effect: refused, redirected
@@ -54,7 +55,7 @@ export const BEARER = row('deny', 'deny', 'deny', 'deny', 'deny');
 
 /**
  * Every export of every 'use server' module (src/app/actions.ts, src/app/measure-actions.ts, src/app/suggest-actions.ts,
- * src/app/claude-actions.ts, src/app/forum-actions.ts). The
+ * src/app/claude-actions.ts, src/app/forum-actions.ts, src/app/step-actions.ts). The
  * type makes a missing row a compile error too; the test also finds new 'use server' files.
  */
 export const ACTION_MATRIX = {
@@ -74,6 +75,12 @@ export const ACTION_MATRIX = {
   updateName: MEMBER,
   unlinkGoogleAction: MEMBER,
   deleteAccount: MEMBER,
+  // the second sign-in step (src/app/step-actions.ts): anyone may be asked who they are; only admins set the step up
+  confirmItsYouAction: MEMBER,
+  startSecondStepAction: ADMIN,
+  finishSecondStepAction: ADMIN,
+  newRecoveryCodesAction: ADMIN,
+  turnOffSecondStepAction: ADMIN,
   // progress, notes, stage (own data only)
   toggleProgress: MEMBER,
   logPractice: MEMBER,
@@ -122,7 +129,7 @@ export const ACTION_MATRIX = {
   requestPasswordReset: PUBLIC,
   issueResetLink: ADMIN,
   resetPassword: PUBLIC,
-} as const satisfies Record<keyof typeof import('@/app/actions') | keyof typeof import('@/app/measure-actions') | keyof typeof import('@/app/suggest-actions') | keyof typeof import('@/app/claude-actions') | keyof typeof import('@/app/forum-actions'), AuthzRow>;
+} as const satisfies Record<keyof typeof import('@/app/actions') | keyof typeof import('@/app/measure-actions') | keyof typeof import('@/app/suggest-actions') | keyof typeof import('@/app/claude-actions') | keyof typeof import('@/app/forum-actions') | keyof typeof import('@/app/step-actions'), AuthzRow>;
 
 /**
  * Every page.tsx and route.ts under src/app, by its route path. Public pages are listed too, so
@@ -183,6 +190,7 @@ export const ROUTE_MATRIX = {
   // members
   '/account': MEMBER,
   '/you': MEMBER,
+  '/second-step': MEMBER,
   // their own forum posts, in every group
   '/groups/posts': MEMBER,
   // anyone but an admin is told it isn't for them; no code is made (src/app/[lang]/oauth/authorize)
@@ -225,5 +233,6 @@ export const ROUTE_MATRIX = {
   '/facilitate/learners/[id]': ADMIN,
   // sign-ins and what admins did, by account number (src/lib/activity.ts); opening it is written down too
   '/facilitate/activity': ADMIN,
+  '/account/second-step': ADMIN,
   'GET /api/debug/ip': ADMIN,
 } as const satisfies Record<string, AuthzRow>;

@@ -19,7 +19,7 @@ export function SiteBody({ lang, user, children }: { lang: Lang; user: User | nu
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn">
         {t('skipToContent', lang)}
       </a>
-      <SiteHeader lang={lang} user={user ? { id: user.id, name: user.name, email: user.email, role: user.role } : null} />
+      <SiteHeader lang={lang} user={user ? { id: user.id, name: user.name, email: user.email, role: user.role, step: user.step } : null} />
       <DraftJanitor userId={user?.id ?? null} />
       <main id="main" className="min-h-[60vh]">{children}</main>
       <SiteFooter lang={lang} signedIn={!!user} />

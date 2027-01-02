@@ -1,6 +1,7 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { Db } from '../db';
 import type { User } from '../auth';
+import { HAS_STEP, provedWithin, RECENT_MINUTES_AWAY, stepDone, stepRequired } from '../second-step';
 
 /**
  * OAuth 2.1 for the Claude connector, the way the MCP spec asks for it:
@@ -10,7 +11,8 @@ import type { User } from '../auth';
  *   - one-hour access tokens; refresh tokens work once, and a reused one ends the connection
  * Only SHA-256 hashes of secrets, codes and tokens are stored. A connection acts as the person who approved it.
  * Admins only: the role is read again when a code is exchanged, when a token is refreshed and on every call,
- * so someone who stops being an admin loses Claude at the same moment.
+ * so someone who stops being an admin loses Claude at the same moment. The approval itself needs a session that has done
+ * the second sign-in step, if the admin has one or this server requires one (src/lib/second-step.ts).
  */
 export const SCOPE = 'encounter';
 export const ACCESS_TTL_S = 3600;
@@ -115,16 +117,16 @@ export async function checkAuthorize(q: Db, p: Record<string, string | undefined
 }
 
 /**
- * A one-time code for the admin behind this browser session, or null. Finding the session and making the code are one
+ * A one-time code for the admin behind this browser session, who has just said who they are, or null. Finding the session and making the code are one
  * statement: a password change that deletes the session either comes first (no code) or waits and deletes the code too.
  */
 export async function issueCode(q: Db, r: AuthorizeRequest, sessionToken: string): Promise<string | null> {
   const code = random('code_');
   await q.query(`DELETE FROM oauth_codes WHERE expires_at < now() - interval '1 day'`);
   const made = await q.query(
-    `WITH s AS (SELECT s.user_id FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = $3 AND s.expires_at > now() AND u.role = 'admin' FOR KEY SHARE OF s)
+    `WITH s AS (SELECT s.user_id FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = $3 AND s.expires_at > now() AND u.role = 'admin' AND ${stepDone('$7')} AND ${provedWithin('$8')} FOR KEY SHARE OF s)
      INSERT INTO oauth_codes (code_hash, client_id, user_id, redirect_uri, code_challenge, expires_at) SELECT $1, $2, user_id, $4, $5, $6::timestamptz FROM s RETURNING 1`,
-    [sha(code), r.client.client_id, sha(sessionToken), r.redirectUri, r.codeChallenge, inFuture(CODE_TTL_S)]);
+    [sha(code), r.client.client_id, sha(sessionToken), r.redirectUri, r.codeChallenge, inFuture(CODE_TTL_S), stepRequired(), RECENT_MINUTES_AWAY]);
   return made.length ? code : null;
 }
 
@@ -147,7 +149,9 @@ export function pkceMatches(verifier: unknown, challenge: string): boolean {
   return same(createHash('sha256').update(verifier).digest('base64url'), challenge);
 }
 
-const isAdmin = async (q: Db, userId: number) => !!(await q.query(`SELECT 1 FROM users WHERE id = $1 AND role = 'admin'`, [userId])).length;
+/** An admin today, with the second step set up where this server requires it. */
+const ADMIN_NOW = (required: string) => `u.role = 'admin' AND (${HAS_STEP} OR NOT ${required}::boolean)`;
+const isAdmin = async (q: Db, userId: number) => !!(await q.query(`SELECT 1 FROM users u WHERE u.id = $1 AND ${ADMIN_NOW('$2')}`, [userId, stepRequired()])).length;
 
 export async function exchangeCode(db: Db, client: OAuthClient, p: { code?: string; redirectUri?: string; verifier?: string; resource?: string }, origin: string): Promise<TokenResponse | OAuthFailure> {
   if (!p.code) return fail('invalid_request', 'code is required.');
@@ -216,7 +220,7 @@ export async function identify(q: Db, token: string | undefined): Promise<Bearer
   if (!token || token.length > 200) return null;
   const [r] = await q.query<User & { connection: number }>(
     `SELECT c.id AS connection, u.id, u.email, u.name, u.role, u.lang FROM claude_connections c JOIN users u ON u.id = c.user_id
-      WHERE c.access_hash = $1 AND c.revoked_at IS NULL AND c.access_expires_at > now() AND u.role = 'admin'`, [sha(token)]);
+      WHERE c.access_hash = $1 AND c.revoked_at IS NULL AND c.access_expires_at > now() AND ${ADMIN_NOW('$2')}`, [sha(token), stepRequired()]);
   if (!r) return null;
   await q.query(`UPDATE claude_connections SET last_used_at = now() WHERE id = $1 AND (last_used_at IS NULL OR last_used_at < now() - interval '1 minute')`, [r.connection]);
   return { connectionId: r.connection, user: { id: r.id, email: r.email, name: r.name, role: r.role, lang: r.lang } };

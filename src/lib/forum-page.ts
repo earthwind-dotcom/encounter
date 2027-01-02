@@ -1,10 +1,11 @@
 import 'server-only';
 import { cache } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getDb } from './db';
 import { forumAccess } from './forum';
 import { toId } from './forum-text';
 import { getCurrentUser, requireUser } from './session';
+import { stepHref } from './second-step';
 
 /**
  * The door every forum page goes through. Signed out: sign in first, whatever the id, so the answer
@@ -15,6 +16,8 @@ export async function requireForum(raw: string, path: string) {
   const user = await requireUser(path);
   const db = await getDb();
   const access = await forumAccess(db, user, toId(raw));
+  // For any id alike, so it says nothing about which groups exist.
+  if (!access && user.step) redirect(stepHref(user.step, path));
   if (!access) notFound();
   return { user, db, access };
 }

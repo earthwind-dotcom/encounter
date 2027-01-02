@@ -149,6 +149,6 @@ export async function exchangeCode(
   return body.id_token;
 }
 
-export type GoogleError = 'cancelled' | 'failed' | 'email_exists' | 'linked_elsewhere' | 'already_linked' | 'unverified' | 'signed_out';
-export const GOOGLE_ERRORS: readonly GoogleError[] = ['cancelled', 'failed', 'email_exists', 'linked_elsewhere', 'already_linked', 'unverified', 'signed_out'];
+export type GoogleError = 'cancelled' | 'failed' | 'email_exists' | 'linked_elsewhere' | 'already_linked' | 'unverified' | 'signed_out' | 'confirm_first';
+export const GOOGLE_ERRORS: readonly GoogleError[] = ['cancelled', 'failed', 'email_exists', 'linked_elsewhere', 'already_linked', 'unverified', 'signed_out', 'confirm_first'];
 export const isGoogleError = (v: unknown): v is GoogleError => GOOGLE_ERRORS.includes(v as GoogleError);

@@ -42,6 +42,8 @@
     "check:video": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-video.mts",
     "film:upload": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/upload-film.mts",
     "check:activity": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-activity.mts",
+    "check:second-step": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-second-step.mts",
+    "second-step:reset": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/second-step-reset.mts",
     "check:claude": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-claude.mts",
     "measure:scroll": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/measure-scroll.mts"
   },

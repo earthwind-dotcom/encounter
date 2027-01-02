@@ -21,6 +21,9 @@ import { IconTile, PageHeader, Stat } from '@/components/ui';
 import { SUGGEST } from '@/lib/suggest-copy';
 import { DESK } from '@/lib/desk-copy';
 import { lhref } from '@/lib/lang-url';
+import { stepKey, STEP_SETUP_PATH } from '@/lib/second-step';
+import { stepStatus } from '@/lib/second-step-db';
+import { STEP } from '@/lib/step-copy';
 import { cleanCursor, cleanPeopleQuery, listUsers, stageCounts, type UserRow } from '@/lib/repo';
 import { LEARNERS } from '@/lib/learner-copy';
 
@@ -109,7 +112,7 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
   const after = cleanCursor(params.after);
   // Talk messages and the stage counts are for admins only: a table leader might know, or be,
   // the person a message is about.
-  const [requests, people, counts, reports] = await Promise.all([
+  const [requests, people, counts, reports, unprotected] = await Promise.all([
     admin
       ? db.query<Req>(`SELECT id, name, contact, topic, message, lang, status, created_at, replied_at FROM conversation_requests
                    ORDER BY (status = 'new') DESC, (status = 'new' AND topic IN ('hurt', 'follow')) DESC, created_at DESC LIMIT 100`)
@@ -118,6 +121,8 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
     // Aggregate only. Individual stages are private to each person.
     admin ? stageCounts(db) : Promise.resolve({ users: 0, ready: 0, following: 0 }),
     openReports(db, me),
+    // Ask only when they could do it now.
+    admin && stepKey() ? stepStatus(db, me.id).then((s) => !s.on) : Promise.resolve(false),
     admin ? noteOpened(db, 'talk_opened', me.id) : Promise.resolve(),
   ]);
   const fmt = (d: Date) => new Date(d).toLocaleString({ en: 'en-US', es: 'es-MX', pt: 'pt-BR' }[lang], { dateStyle: 'medium', timeStyle: 'short' });
@@ -129,8 +134,18 @@ export default async function Facilitate({ searchParams }: { searchParams: Promi
     <div className="shell">
       <PageHeader kicker={t('desk', lang)} title={admin ? c('conversations') : c('guides')} dek={admin ? c('intro') : c('facIntro')}><p className="sans mt-4"><Link href={lhref(lang, FIRST_NIGHT_HREF)} className="inline-flex min-h-11 items-center text-ui font-medium" data-first-night>{pick(FN.deskLine, lang)} →</Link></p></PageHeader>
 
+      {unprotected && (
+        <section aria-labelledby="protect-h" className="paper mt-10 flex flex-wrap items-center gap-4 p-5 sm:px-7" data-second-step-ask>
+          <IconTile><ShieldCheck size={19} /></IconTile>
+          <div className="min-w-0 flex-1 basis-60">
+            <h2 id="protect-h" className="text-ui font-medium">{pick(STEP.deskAsk, lang)}</h2>
+            <p className="sans mt-0.5 text-small text-[var(--ink-soft)]">{pick(STEP.deskAskBody, lang)}</p>
+          </div>
+          <Link href={lhref(lang, STEP_SETUP_PATH)} className="btn min-h-11">{pick(STEP.setUp, lang)}</Link>
+        </section>
+      )}
       {admin && (
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={`${unprotected ? 'mt-4' : 'mt-10'} grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
           <Stat label={c('waiting')} value={fresh} icon={<Inbox size={19} />} />
           <Stat label={c('accounts')} value={counts.users} icon={<UsersRound size={19} />} />
           <Stat label={c('sayReady')} value={counts.ready} icon={<Sunrise size={19} />} />

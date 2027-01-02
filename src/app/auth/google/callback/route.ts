@@ -3,8 +3,10 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '@/lib/db';
 import { noteActivity } from '@/lib/activity';
 import { afterAnswer } from '@/lib/after-answer';
-import { SESSION_COOKIE, SESSION_MAX_AGE_S, getSessionUser, maybePurge, signInWithGoogle, type GoogleOutcome } from '@/lib/auth';
+import { SESSION_COOKIE, getSessionUser, maybePurge, sessionCookieOptions, signInWithGoogle, type GoogleOutcome } from '@/lib/auth';
 import { appOrigin, decodeFlow, exchangeCode, flowCookieName, googleEnabled, googleIsAuthoritative, readIdToken, redirectUri, type GoogleError } from '@/lib/google';
+import { STEP_PATH } from '@/lib/second-step';
+import { afterSignIn } from '@/lib/second-step-db';
 import { LANG_COOKIE, LANG_COOKIE_OPTIONS, langFrom, langToRestore } from '@/lib/i18n';
 
 const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
@@ -62,18 +64,18 @@ export async function GET(request: NextRequest) {
   const { userId, linked } = outcome;
   afterAnswer(async () => {
     if (linked) await noteActivity(db, 'google_connected', userId);
-    if (token) await noteActivity(db, 'sign_in_google', userId);
+    if (token && !current) await noteActivity(db, 'sign_in_google', userId);
   });
 
-  if (!token) return finish('/account?google=connected');
-  const res = finish(flow.next);
-  res.cookies.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-    maxAge: SESSION_MAX_AGE_S,
-  });
+  // Signed in already: they connected Google, or used it to say again who they are (the page that asked is next).
+  // The second gives the session a new key, as a password or a code does.
+  if (current || !token) {
+    const back = finish(!linked && flow.next.startsWith(`${STEP_PATH}?`) ? flow.next : '/account?google=connected');
+    if (token) back.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
+    return back;
+  }
+  const res = finish(await afterSignIn(db, token, flow.next));
+  res.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
   // A browser with no language cookie gets the one saved on the account (F86, F94).
   const saved = await db.query<{ lang: string }>('SELECT lang FROM users WHERE id = $1', [outcome.userId]);
   const lang = langToRestore(request.cookies.get(LANG_COOKIE)?.value, saved[0]?.lang);

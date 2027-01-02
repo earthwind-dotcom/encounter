@@ -13,6 +13,7 @@ Why level 3: people write private notes about their faith and can send messages 
 | Name, email, scrambled password, language, joined and last signed in | Sign-in | The person, admins. Name only: leaders of a group they join, and its forum | They delete the account |
 | Google account ID, for people who use Google sign-in | Sign-in | Nobody in the app | They disconnect it or delete the account |
 | Sign-in sessions: scrambled key, browser name | Keep someone signed in | Nobody in the app | 60 days after signing in, or at sign-out |
+| Second sign-in step, admins only: the authenticator app's key, encrypted with a key that lives with the host and not in the database; ten recovery codes, scrambled; a count of wrong codes, cleared within three days | Keep admin pages closed to someone with a stolen password | Nobody. The person sees the key once while setting up, and the codes once | They turn it off, stop being an admin or delete the account; an unfinished setup, after a day or two |
 | Password reset records | Reset links | Nobody | 7 days |
 | Notes and study notebook (stored as plain text) | Their own study | The person. The database owner could technically read them and doesn't | They delete them or the account |
 | Lessons done, last page opened, practice days | Show where they are | The person; group leaders and admins see lessons done; admins see last activity, never which page | They delete the account |
@@ -22,7 +23,7 @@ Why level 3: people write private notes about their faith and can send messages 
 | Forum reports | Safety | Admins | The account or the group is deleted |
 | Talk messages: name, contact, what they wrote | So Irwin can reply | Irwin only | When they ask |
 | Suggested edits | Fix the content | Admins | They delete the account |
-| Activity record: sign-ins, refused sign-ins, password resets, Google connected or disconnected, account deletions, role changes, an account that starts as an admin, reset links an admin made, and an admin opening a person's page, the Talk messages or the record itself. Account numbers, what and when only (`src/lib/activity.ts`) | Spot someone getting in who shouldn't; admins answer for what they open | Admins | A year. The app can't change a row or delete it sooner: the database refuses. Reading someone's progress through Claude is in Claude's log instead (`claude_calls`: who, which tool, when; 30 days). A deleted account leaves its bare number until then, so deleting an account can't wipe the trace of what was done to it |
+| Activity record: sign-ins, refused sign-ins, password resets, Google connected or disconnected, account deletions, role changes, an account that starts as an admin, reset links an admin made, an admin opening a person's page, the Talk messages or the record itself, and an admin's second sign-in step being passed, refused or changed. Account numbers, what and when only (`src/lib/activity.ts`) | Spot someone getting in who shouldn't; admins answer for what they open | Admins | A year. The app can't change a row or delete it sooner: the database refuses. Reading someone's progress through Claude is in Claude's log instead (`claude_calls`: who, which tool, when; 30 days). A deleted account leaves its bare number until then, so deleting an account can't wipe the trace of what was done to it |
 | Daily page counts | See what is used | Admins | Nothing in them about a person |
 
 ## Vendors that touch it
@@ -43,6 +44,9 @@ Why level 3: people write private notes about their faith and can send messages 
 
 ## Rules that apply
 - FTC Act (we do what the privacy page says) and Montana's breach notice law.
+
+## Keys
+- `SECOND_STEP_KEY`, in the host's settings only, opens the authenticator keys above. Keep a copy in the password manager. What happens if it's lost: `docs/OPS.md`, "Second sign-in step".
 
 ## Open items
 - `CONTROLS.md` lists what isn't met yet, with dates.
