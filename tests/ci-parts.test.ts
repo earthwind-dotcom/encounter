@@ -11,10 +11,9 @@ const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts as Reco
 const jobs = [...ci.slice(ci.indexOf('\njobs:')).matchAll(/^ {2}([\w-]+):$/gm)].map((m) => m[1]);
 const lists = [...ci.matchAll(/^\s+checks: (.+)$/gm)].map((m) => m[1].trim().split(/\s+/));
 
-const BROWSER = [
-  'check:layout', 'check:join', 'check:groups', 'check:forum', 'check:course-groups', 'check:syllabus', 'check:video', 'check:a11y',
-  'check:actions', 'check:cache', 'e2e:reader', 'check:finish', 'check:first-night', 'check:claude', 'check:activity',
-];
+// Read from package.json, never typed here: a typed list left ten checks out of every pull request until 2027-01-02.
+// check:content needs no browser and runs in the code job.
+const BROWSER = Object.keys(scripts).filter((c) => /^(check|e2e):/.test(c) && c !== 'check:content');
 
 describe('the parts of the pull request check', () => {
   it('runs every browser check, in one part each (the accessibility sweep in two, one per language)', () => {
