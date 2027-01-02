@@ -538,4 +538,31 @@ export const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       CREATE OR REPLACE TRIGGER forum_forget_reads AFTER DELETE ON cohort_members FOR EACH ROW EXECUTE FUNCTION forum_forget_reads();
     `,
   },
+  {
+    id: 20,
+    name: 'activity record: sign-ins and what admins did, by account number',
+    sql: `
+      -- Account numbers only (src/lib/activity.ts): who did it, what, to whom, when. No foreign keys, on purpose: a
+      -- row keeps its bare numbers when an account is deleted, and the check lets nothing but a short code into event.
+      CREATE TABLE IF NOT EXISTS activity (
+        id         serial PRIMARY KEY,
+        event      text NOT NULL CHECK (event ~ '^[a-z_]{1,40}$'),
+        actor_id   integer,
+        subject_id integer,
+        created_at timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS activity_event_idx ON activity(event, id DESC);
+
+      -- No code path can change a row, or remove one before its year is up.
+      CREATE OR REPLACE FUNCTION activity_keep() RETURNS trigger LANGUAGE plpgsql AS $f$
+      BEGIN
+        IF TG_OP = 'DELETE' THEN
+          IF OLD.created_at < now() - interval '1 year' THEN RETURN OLD; END IF;
+        END IF;
+        RAISE EXCEPTION 'activity rows are kept for a year and never changed';
+      END $f$;
+      CREATE OR REPLACE TRIGGER activity_keep_row BEFORE UPDATE OR DELETE ON activity FOR EACH ROW EXECUTE FUNCTION activity_keep();
+      CREATE OR REPLACE TRIGGER activity_keep_all BEFORE TRUNCATE ON activity FOR EACH STATEMENT EXECUTE FUNCTION activity_keep();
+    `,
+  },
 ];
