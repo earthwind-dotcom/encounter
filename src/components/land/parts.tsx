@@ -5,6 +5,7 @@ import { LAND, type SceneName } from './scenes';
 const PHOTO = { en: 'Photo', es: 'Foto', pt: 'Foto' } as const;
 /** Cropped, and for two of them layered: the licenses ask that changes be said. */
 const EDITED = { en: 'cropped', es: 'recortada', pt: 'recortada' } as const;
+const GRADED = { en: 'cropped, colors adjusted', es: 'recortada, colores ajustados', pt: 'recortada, cores ajustadas' } as const;
 
 type Box = { as?: 'div' | 'section' | 'aside' | 'nav'; r?: number; className?: string; children: React.ReactNode } & React.HTMLAttributes<HTMLElement>;
 
@@ -36,7 +37,7 @@ export function SceneCredit({ scene, lang, className = '' }: { scene: SceneName;
       <span className="ld-place">{c.plate ? c.plate.object[lang] : placeName(c.place, lang)}</span>
       {c.plate && <span>{c.plate.tag[lang]}</span>}
       <span>
-        {PHOTO[lang]}: <a href={c.href} rel="noopener">{c.credit}</a>, {c.license}, {EDITED[lang]}
+        {PHOTO[lang]}: <a href={c.href} rel="noopener">{c.credit}</a>, {c.license}, {(LAND[scene].day ? GRADED : EDITED)[lang]}
       </span>
     </p>
   );

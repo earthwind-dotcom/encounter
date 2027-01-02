@@ -17,6 +17,8 @@ export interface LandShot {
   /** In the light theme every place is a bright morning with dark words on it; in the dark one it's the hour before dawn. */
   light: Veil;
   dark: Veil;
+  /** The same frame graded for the light theme, where a pale veil over the night one would only turn it grey. */
+  day?: { src: string; phone: string };
   credit: Pick<Photo, 'place' | 'credit' | 'license' | 'href'> & { plate?: Photo['plate'] };
 }
 const f = (n: string) => ({ src: `/photos/land/${n}.webp`, phone: `/photos/land/${n}-phone.webp` });
@@ -24,11 +26,14 @@ const NIGHT: Veil['ink'] = [0.045, 0.045, 0.11];
 const PALE: Veil['ink'] = [1, 0.965, 0.915];
 
 export const LAND = {
-  /** Mount Arbel, minutes before sunrise (the same frame the home page opens on). */
+  /**
+   * Mount Arbel, minutes before sunrise (the same frame the home page opens on). By day its shadows are lifted into morning light and
+   * its own colors kept, so dark words can lie on it with hardly any veil. How much veil there is follows the sun (land.tsx, morning).
+   */
   arbel: {
     src: '/photos/cinema/arbel-before-2560.webp', ratio: 2560 / 1706, phone: { src: '/photos/cinema/arbel-before-tall.webp', ratio: 1331 / 1706, x: 0.5 },
     x: 0.5, y: [0.5, 1], zoom: [1.3, 1.36], glow: [0.505, 0.512],
-    light: { ink: PALE, all: 0.4, low: 0.2 }, dark: { ink: NIGHT, all: 0.5, low: 0.4 }, credit: CINEMA.arbel,
+    light: { ink: PALE, all: 0.4, low: 0.2 }, dark: { ink: NIGHT, all: 0.5, low: 0.4 }, day: f('arbel-morning'), credit: CINEMA.arbel,
   },
   lake: {
     src: f('lake').src, ratio: 2400 / 1329, phone: { src: f('lake').phone, ratio: 864 / 1329, x: 0.5 },
@@ -41,7 +46,7 @@ export const LAND = {
   /** The hillside over the lake that tradition gives to the Sermon on the Mount. */
   hillside: {
     src: f('hillside').src, ratio: 3400 / 1102, phone: { src: f('hillside').phone, ratio: 768 / 1245, x: 0.5 },
-    x: 0.86, y: [0, 1], zoom: [1.02, 1.12], light: { ink: PALE, all: 0.4, low: 0.2 }, dark: { ink: NIGHT, all: 0.52, low: 0.4 }, credit: CINEMA.day,
+    x: 0.86, y: [0, 1], zoom: [1.02, 1.12], light: { ink: PALE, all: 0.2, low: 0.1 }, dark: { ink: NIGHT, all: 0.52, low: 0.4 }, credit: CINEMA.day,
   },
   walls: {
     src: f('walls').src, ratio: 2000 / 1278, phone: { src: f('walls').phone, ratio: 840 / 1278, x: 0.5 },

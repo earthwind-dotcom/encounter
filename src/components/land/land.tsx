@@ -14,6 +14,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (x: number) => x * x * (3 - 2 * x);
 const PHONE = '(max-aspect-ratio: 3/4)';
+const NIGHT = '(prefers-color-scheme: dark)';
 /** How much of the window the next scene takes to come up. */
 const SOFT = 0.34;
 /** Room round a pool for its shadow and for swelling. */
@@ -92,7 +93,7 @@ const BUTTON: Record<'light' | 'dark', [[number, number, number], [number, numbe
 
 /** The light over the home page's sky while the sun is held: cold and dim at the first session, warm and clear at the last. */
 function morning(dark: boolean, t: number) {
-  const [a, b] = dark ? [{ ink: [0.035, 0.04, 0.12], all: 0.7, low: 0.5 }, { ink: [0.12, 0.065, 0.1], all: 0.44, low: 0.42 }] : [{ ink: [0.9, 0.94, 1], all: 0.6, low: 0.42 }, { ink: [1, 0.96, 0.88], all: 0.46, low: 0.46 }];
+  const [a, b] = dark ? [{ ink: [0.035, 0.04, 0.12], all: 0.7, low: 0.5 }, { ink: [0.12, 0.065, 0.1], all: 0.44, low: 0.42 }] : [{ ink: [0.86, 0.91, 1], all: 0.3, low: 0.12 }, { ink: [1, 0.95, 0.85], all: 0.08, low: 0.06 }];
   return { ink: a.ink.map((c, i) => mix(c, b.ink[i], t)) as [number, number, number], all: mix(a.all, b.all, t), low: mix(a.low, b.low, t) };
 }
 
@@ -115,12 +116,21 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
     const horizon = el.querySelector<HTMLElement>('[data-horizon]');
     const phone = matchMedia(PHONE);
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    const night = matchMedia('(prefers-color-scheme: dark)');
+    const night = matchMedia(NIGHT);
     let raf = 0;
     let over = false;
     let last = 0;
     let until = 0;
     let stale = true;
+    const isDark = () => doc.dataset.theme === 'dark' || (doc.dataset.theme !== 'light' && night.matches);
+    // A scene with a day and a night photo follows the system by itself; a theme picked by hand is told here.
+    const sky = () => {
+      const by = doc.dataset.theme;
+      for (const s of stage.querySelectorAll<HTMLSourceElement>('source[data-night]')) {
+        const media = by === 'light' ? 'not all' : [s.dataset.night, by !== 'dark' && NIGHT].filter(Boolean).join(' and ') || 'all';
+        if (s.media !== media) s.media = media;
+      }
+    };
     const ptr = { x: -999, y: -999, on: false, down: null as Element | null };
     const lit = new Spring(0, 120, 20);
     const waves: { x: number; y: number; t: number; k: number }[] = [];
@@ -170,8 +180,10 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
       const top = stage.getBoundingClientRect().top;
       const box = el.getBoundingClientRect();
       const ph = phone.matches;
-      const dark = doc.dataset.theme === 'dark' || (doc.dataset.theme !== 'light' && night.matches);
+      const dark = isDark();
       const soft = h * SOFT;
+      // How much of the change is still to come when the next section's top is reached. After a first screen you hold, all of it: that photo stays whole.
+      const past = held ? soft : soft / 2;
       const tops = starts.map((s) => s.getBoundingClientRect().top - top);
       const seen: { s: Drawn; y: number }[] = [];
       // How far the page of paper has covered the window: the photo behind it settles into the margins.
@@ -190,10 +202,10 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
             return;
           }
           const after = here.indexOf(true, i + 1);
-          const from = tops[i] - soft / 2;
+          const from = tops[i] - soft + past;
           const y = i ? Math.max(-soft, from) : -soft;
           const next = after > 0 ? tops[after] : box.bottom - top;
-          const on = y < h && !(after > 0 && next + soft / 2 <= 0);
+          const on = y < h && !(after > 0 && next + past <= 0);
           l.sc.style.visibility = on ? 'visible' : 'hidden';
           if (!on) return;
           const coming = layers[i + 1]?.im;
@@ -317,7 +329,11 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
     // The card's words change as the sun moves, and with them its size and its buttons.
     const words = new MutationObserver(again);
     for (const w of waters) words.observe(w.el, { childList: true, subtree: true, characterData: true });
-    const mo = new MutationObserver(nudge);
+    sky();
+    const mo = new MutationObserver(() => {
+      sky();
+      nudge();
+    });
     mo.observe(doc, { attributes: true, attributeFilter: ['data-theme'] });
     for (const l of layers) l.im.addEventListener('load', nudge);
     document.fonts.ready.then(again);
@@ -349,8 +365,10 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
           <div key={n} className="ld-sc" data-sc={n}>
             {/* Already sized and compressed; the glass reads the same file. */}
             <picture className="ld-pic">
-              <source media={PHONE} srcSet={LAND[n].phone.src} />
-              <img src={LAND[n].src} alt="" fetchPriority={i ? 'low' : 'high'} loading={i ? 'lazy' : 'eager'} />
+              {LAND[n].day && <source data-night={PHONE} media={`${PHONE} and ${NIGHT}`} srcSet={LAND[n].phone.src} />}
+              {LAND[n].day && <source data-night="" media={NIGHT} srcSet={LAND[n].src} />}
+              <source media={PHONE} srcSet={LAND[n].day?.phone ?? LAND[n].phone.src} />
+              <img src={LAND[n].day?.src ?? LAND[n].src} alt="" fetchPriority={i ? 'low' : 'high'} loading={i ? 'lazy' : 'eager'} />
             </picture>
             <i className="dim" />
             <i className="low" />

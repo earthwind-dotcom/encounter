@@ -10,14 +10,14 @@ html:has(.ld) { overflow-x: clip; }
 html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-bar .glass-strong, html:has(.ld) .lesson-bar.glass-strong { background: light-dark(rgb(251 246 238 / .95), rgb(20 17 30 / .95)); }
 
 /* ---------- the landscape ---------- */
-.ld-stage { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: clip; pointer-events: none; background: #1a1a2c; }
+.ld-stage { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: clip; pointer-events: none; background: light-dark(#e9dfd6, #1a1a2c); }
 .ld-sc { position: absolute; inset: 0 0 auto; height: 134%; overflow: clip; visibility: hidden; }
 .ld-sc:first-child { visibility: visible; }
 .ld-sc + .ld-sc { will-change: transform; -webkit-mask: linear-gradient(transparent, #000 25.4%); mask: linear-gradient(transparent, #000 25.4%); }
 .ld-pic { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; will-change: transform; }
 .ld-pic img { display: block; width: 100%; height: auto; max-width: none; }
 .ld:not([data-live]) .ld-pic { width: max(100%, 168vh); left: 50%; translate: -50% 0; }
-.ld-sc > i { position: absolute; inset: 0 0 auto; height: 100vh; height: 100lvh; color: #0c0c1c; opacity: .3; }
+.ld-sc > i { position: absolute; inset: 0 0 auto; height: 100vh; height: 100lvh; color: light-dark(#fff6ea, #0c0c1c); opacity: .3; }
 .ld-sc > .dim { background: currentColor; }
 .ld-sc > .low { background: linear-gradient(transparent 20%, currentColor 75%); }
 .ld > :not(.ld-stage) { position: relative; z-index: 1; }
@@ -76,7 +76,7 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-marks li { position: absolute; z-index: 2; width: 44px; height: 44px; margin: -22px 0 0 -22px; }
 .ld-marks a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; }
 .ld-marks span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font: 650 .875rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); background: light-dark(#fffaf4, #2b2742); }
-.ld-marks [data-state="done"] span, .ld-marks [data-state="here"] span { color: #2a1708; background: #ffd9ae; }
+.ld-marks [data-state="done"] span, .ld-marks [data-state="here"] span { color: #1e0f04; background: #ffd9ae; }
 [data-wet] .ld-marks span { background: none; }
 .ld-marks [data-at] span { visibility: hidden; }
 .ld-marks a:focus-visible { outline: 2.5px solid var(--ink); outline-offset: -1px; }
@@ -93,6 +93,9 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-now b { font-weight: 480; }
 .ld-state { margin: .55rem 0 0; font: 500 var(--text-ui)/1.3 var(--sans); color: var(--ink-soft); }
 .ld-state b { color: var(--ink); font-weight: 650; }
+/* Before dawn this line lies where the sky is brightest: a shade of its own, and the firmer ink. */
+.ld-first .ld-state { position: relative; width: fit-content; margin-inline: auto; color: light-dark(#302d3a, #fbf3e7); }
+.ld-first .ld-state::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(30rem, 78vw); height: 8rem; translate: -50% -50%; background: radial-gradient(closest-side, light-dark(transparent, rgb(20 12 28 / .42)), light-dark(transparent, rgb(20 12 28 / .34)) 35%, light-dark(transparent, rgb(20 12 28 / .12)) 70%, transparent); pointer-events: none; }
 
 .ld-deck { display: grid; gap: 14px; }
 .ld-card { display: grid; align-items: center; padding: clamp(1.25rem, 2.2vw, 1.9rem) clamp(1.35rem, 2.6vw, 2.2rem); --r: 32px; }
@@ -105,6 +108,9 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-plate .ld-label { font-size: var(--text-micro); }
 .ld-plate-t { font: 600 1.0625rem/1.28 var(--sans); letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ld-steps .ld-label { margin: 0 0 .6rem .3rem; }
+/* The one line of a first screen that lies on open ground: firmer ink by day, with a breath of haze behind it. */
+.ld-on .ld-steps > .ld-label { position: relative; width: fit-content; color: light-dark(#1b1a24, var(--ink-soft)); }
+.ld-on .ld-steps > .ld-label::before { content: ""; position: absolute; z-index: -2; inset: -.9rem -1.6rem; background: radial-gradient(closest-side, light-dark(rgb(255 248 238 / .42), transparent) 35%, transparent); pointer-events: none; }
 .ld-walk { display: grid; gap: 22px; }
 .ld-walk .drop { display: flex; align-items: center; gap: .55rem; min-height: 56px; padding: .6rem 1.2rem; --r: 26px; font: 600 .9375rem/1.22 var(--sans); letter-spacing: -.008em; }
 .ld-walk .drop > span:not(.sr-only) { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
