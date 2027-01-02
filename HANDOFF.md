@@ -47,7 +47,16 @@ The helper scripts are in `.data/`, which git ignores, so they're only in the wo
 ```
 Changed the code? `.data/stop.sh 4744 && lockf -k ~/.claude/state/heavy.lock memcap 8 npm run build && .data/show.sh`
 
-## Checked on a6f80b2, 2027-01-02 (only this file changed after it)
+## Checked in round 3, on daf7786 (2027-01-02)
+- Types, lint on the changed files, and the production build.
+- On that build, signed out: only the photo of the theme in use is asked for, and it stays in one place from the first frame.
+- On the dev server, before the last small changes: the arc's words at 320, 360, 390, 820 and 1440 wide, normal and 125% text, a short and a long name, and all thirteen done; phones in Spanish too. Contrast of every line over photo or glass, light and dark, for a member, a visitor and someone who has finished. Keyboard order, tap, drag and Enter on the sun. By eye: no scripts, no WebGL2, reduced motion, print.
+- `check:layout` on the production build: 126 page views, and the arc's words clear of its numbers in 30 views.
+- The 14 unit test files that touch these pages: 170 tests pass.
+
+**Still to run on this commit:** the full unit suite (a run with two workers was stopped by the 6 GB memory cap before it finished; one worker stays near 1 GB on the files tried), and the browser checks e2e:home, e2e:path, e2e:reader, check:finish, check:shell, check:stage, check:cache, check:follow and check:a11y. Until they pass, this round isn't ready for a pull request. Printing a session leaves out its title, because of the site's own print rule in `globals.css` (`main` does the same).
+
+## Checked in round 2, on a6f80b2 (older code)
 - Types, lint (everything git tracks), build. Unit suite: 1,332 passed, 1 skipped.
 - Browser checks: home, course path, lesson reader, follow, shell, stage, finish, layout, cache. Accessibility: the full sweep, 384 views, English and Spanish, clean.
 - Contrast of every line over photo or glass: the home at all thirteen stops of the sun, and all three screens down the page; light and dark, 390 and 1440. Also once without WebGL2, where the plain frost stands in.
@@ -57,14 +66,13 @@ Changed the code? `.data/stop.sh 4744 && lockf -k ~/.claude/state/heavy.lock mem
 ## Not checked
 - A real iPhone, and Safari's engine since the new photo.
 - Smoothness while the sun is dragged (only scrolling was measured).
-- Reduced motion, and the fallback without WebGL2, by eye.
 - The suites CI runs besides these: join, groups, forum, course groups, syllabus, video, actions, first night, Claude.
 
 ## Next step
-1. An independent review of the branch, then a pull request. Nothing has been opened yet.
+1. The checks still to run, above. Then another independent look at round 3, then a pull request. Nothing has been opened yet.
 2. Try it on a real iPhone.
 3. Then the rest of the app, one group of pages at a time, English first.
 
 `CONTROLS.md` came in with #139 and is left as `main` has it: open pull requests are changing it. Nothing on this branch changes an answer in it.
 
-The unit suite goes past a 6 GB cap with three workers; `npx vitest run --maxWorkers=2` stays under it.
+The unit suite goes past a 6 GB cap with three workers, and once with two. Use `npx vitest run --maxWorkers=1`, and read the log: a capped run can still report exit 0.
