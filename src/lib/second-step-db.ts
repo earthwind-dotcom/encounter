@@ -3,7 +3,7 @@ import { writeActivity } from './activity';
 import { getSessionUser, verifyPassword } from './auth';
 import { endConnections } from './connector/oauth';
 import type { Db } from './db';
-import { hashRecovery, matchCode, newRecoveryCode, newSecret, provedWithin, readTyped, RECENT_MINUTES, RECOVERY_CODES, seal, SETUP_MINUTES, stepHref, stepKey, unseal } from './second-step';
+import { hashRecovery, matchCode, newRecoveryCode, newSecret, provedWithin, readTyped, RECENT_MINUTES, RECOVERY_CODES, seal, SETUP_MINUTES, stepHref, stepKey, STEPPED, unseal } from './second-step';
 
 /** The second sign-in step in the database (migration 21). The rules are in second-step.ts. */
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
@@ -17,7 +17,7 @@ async function hold(t: Db, token: string): Promise<number | null> {
 }
 
 /** The session goes on under a new key, so a copy of the old one is worth nothing. Null if it ended meanwhile. */
-async function renew(t: Db, token: string, stepped: boolean): Promise<string | null> {
+export async function renew(t: Db, token: string, stepped: boolean): Promise<string | null> {
   const next = randomBytes(32).toString('base64url');
   const done = await t.query(
     'UPDATE sessions SET id = $2, proved_at = now(), stepped_at = CASE WHEN $3::boolean THEN now() ELSE stepped_at END WHERE id = $1 AND expires_at > now() RETURNING 1',
@@ -183,10 +183,21 @@ export async function replaceRecoveryCodes(db: Db, userId: number): Promise<stri
   });
 }
 
+/**
+ * Takes the step, its secret and its codes off an account, and signs out every session that hadn't done it: one that
+ * still owed the code must not become an admin's by the step going away. True if the step was on.
+ */
+export async function clearStep(t: Db, userId: number): Promise<boolean> {
+  await t.query('DELETE FROM recovery_codes WHERE user_id = $1', [userId]);
+  const [was] = await t.query<{ secret: string | null }>('DELETE FROM second_steps WHERE user_id = $1 RETURNING secret', [userId]);
+  if (!was?.secret) return false;
+  await t.query(`DELETE FROM sessions s WHERE s.user_id = $1 AND NOT ${STEPPED}`, [userId]);
+  return true;
+}
+
 export async function turnOff(db: Db, userId: number): Promise<void> {
   await db.tx(async (t) => {
-    await t.query('DELETE FROM recovery_codes WHERE user_id = $1', [userId]);
-    const [was] = await t.query<{ secret: string | null }>('DELETE FROM second_steps WHERE user_id = $1 RETURNING secret', [userId]);
-    if (was?.secret) await writeActivity(t, 'second_step_off', userId);
+    await t.query('SELECT 1 FROM users WHERE id = $1 FOR NO KEY UPDATE', [userId]); // the account first, as everywhere
+    if (await clearStep(t, userId)) await writeActivity(t, 'second_step_off', userId);
   });
 }

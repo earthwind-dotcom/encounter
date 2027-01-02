@@ -30,12 +30,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SecondStep({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const next = safeNext((await searchParams).next);
   const user = await requireUser(stepHref('enter', next));
-  if (user.step === 'setup') redirect(STEP_SETUP_PATH);
+  const recent = await isRecent();
+  // Required and not set up yet: on to setting it up, which also asks who they are first when it has been a while.
+  if (user.step === 'setup' && recent) redirect(STEP_SETUP_PATH);
   const lang = await getLang();
   const c = (k: keyof typeof STEP) => pick(STEP[k], lang);
   const db = await getDb();
 
-  if (!user.step && (await isRecent())) {
+  if (!user.step && recent) {
     return (
       <AuthShell title={c('allSet')} intro={c('allSetIntro')}>
         <Link href={lhref(lang, next)} className="btn mt-8 min-h-12 w-full lg:mt-0">{c('go')}</Link>
@@ -46,7 +48,7 @@ export default async function SecondStep({ searchParams }: { searchParams: Promi
   const { hasPassword, googleEmail } = await signInMethods(db, user.id);
   const google = !code && !!googleEmail && googleEnabled();
   return (
-    <AuthShell title={user.step ? c('title') : c('again')} intro={user.step ? c('codeIntro') : c('againIntro')}>
+    <AuthShell title={user.step === 'enter' ? c('title') : c('again')} intro={user.step === 'enter' ? c('codeIntro') : c('againIntro')}>
       {(code || hasPassword) && <ConfirmForm next={next} ask={code ? 'code' : 'password'} lang={lang} />}
       {google && <div className={hasPassword ? 'mt-3' : 'mt-8 lg:mt-0'}><GoogleButton next={stepHref('enter', next)} lang={lang} /></div>}
       {!code && !hasPassword && !google && <p className="mt-8 text-ui leading-relaxed lg:mt-0">{c('signInAgain')}</p>}

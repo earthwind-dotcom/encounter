@@ -168,7 +168,8 @@ for a year. Read it once a month, on the day of the restore drill, and write the
 - an admin opening pages they had no reason to.
 
 If something is wrong: make that person a reset link (using it signs them out everywhere), or take their role away on the
-desk. Rows hold account numbers only and can't be changed. If a row can't be written, people still get in, and the log says
+desk. Rows hold account numbers only, and the app can't change them. A person's progress read through Claude is in Claude's own
+log instead (`claude_calls`: who, which tool, when). If a row can't be written, people still get in, and the log says
 `[activity] not written`; role changes and reset links are refused instead.
 
 ## Second sign-in step
@@ -183,6 +184,31 @@ Two settings on the `web` service in Railway:
 |---|---|---|
 | `SECOND_STEP_KEY` | Encrypts the authenticator keys in the database. 32 random bytes: `openssl rand -base64 32` | The step can't be set up, and the page says so. Signing in works as before |
 | `REQUIRE_ADMIN_SECOND_STEP` | `1`: an admin without the step is sent to set it up before any admin page opens | Admins are asked, not made to |
+
+**Wrong codes.** Five in a row stop app codes for that account for 15 minutes, and every five after that again; twenty
+within a day stop them for a day. Recovery codes still work meanwhile: five wrong ones from one address stop that address
+for 15 minutes.
+
+**Asked again.** This part is for everyone, from the day it is merged, with or without a key: connecting or
+disconnecting Google and deleting an account ask who you are again, unless you signed in within ten minutes. So do
+changing a role, making a reset link, approving Claude and changing the step itself, for admins. It asks for the code if
+the step is on, otherwise the password or Google.
+
+**The record comes with it.** Turning the step on or off and making new recovery codes are saved together with their row
+in the activity record. If the row can't be written, they don't happen, and the page shows an error.
+
+### Deploying it, and going back
+
+- **Don't deploy while the nightly backup runs** (03:30 on the Mac, a few minutes). The backup holds the tables, so the
+  database change would have to wait, and gives up after ten seconds.
+- **Before rolling back**, tell the database which changes the older version knows, or its health check fails and Railway
+  won't switch to it: `DELETE FROM schema_migrations WHERE id > N;`, with `N` the number `/api/health` called `expected`
+  on that version (19 before the activity record). Nothing else is removed, and going forward again puts the rows back.
+- **After rolling back** to a version without the step: the site works, and the tables stay where they are. That version
+  doesn't know about codes, so until you go forward again treat every admin account as protected by its password or Google
+  alone.
+- **Once forward again**, everyone who had the step on is asked for a code as before. Disconnect Claude on each admin's
+  Claude page and connect it again, so that every connection is one approved with the code.
 
 ### Turning it on, in this order
 

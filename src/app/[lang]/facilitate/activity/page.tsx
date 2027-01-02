@@ -14,7 +14,7 @@ import { requireUser } from '@/lib/session';
 
 /**
  * The record of sign-ins and of what admins did (src/lib/activity.ts). Admins only; anyone else gets a 404, the same
- * as a page that doesn't exist. There is nothing to press: no one can change or remove a row.
+ * as a page that doesn't exist. There is nothing to press: the site has no way to change a row.
  */
 export async function generateMetadata(): Promise<Metadata> {
   return { title: pick(ACTIVITY_COPY.title, await getLang()), robots: { index: false } };

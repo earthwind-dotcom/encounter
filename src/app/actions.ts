@@ -33,8 +33,7 @@ import {
   type Role,
 } from '@/lib/auth';
 import { safeNext } from '@/lib/access';
-import { stepHref } from '@/lib/second-step';
-import { afterSignIn } from '@/lib/second-step-db';
+import { afterSignIn, clearStep } from '@/lib/second-step-db';
 import { askAgain } from '@/lib/ask-again';
 import { clientIpFrom } from '@/lib/client-ip';
 import { isDeleteConfirmation } from '@/lib/delete-confirm';
@@ -202,7 +201,7 @@ export async function deleteAccount(form: FormData) {
   if (!user) redirect('/');
   // Typed confirmation, so a session left open on a shared device can't wipe it with two clicks.
   if (!isDeleteConfirmation(form.get('confirm'))) redirect('/account?delete=confirm#delete');
-  if (user.step === 'enter') redirect(stepHref('enter', '/account')); // an admin's account needs the second step too
+  await askAgain('/account?delete=open#delete');
   const db = await getDb();
   await db.query('DELETE FROM users WHERE id = $1', [user.id]);
   afterAnswer(() => noteActivity(db, 'account_deleted', user.id));
@@ -383,7 +382,10 @@ export async function setRole(userId: number, role: 'learner' | 'facilitator' | 
   await (await getDb()).tx(async (t) => {
     const changed = await t.query('UPDATE users SET role = $1 WHERE id = $2 AND role <> $1 RETURNING 1', [role, userId]);
     if (changed.length) await writeActivity(t, `role_${role}`, user.id, userId);
-    if (role !== 'admin') await endConnections(t, userId); // only admins may have Claude connected
+    if (role !== 'admin') {
+      await endConnections(t, userId); // only admins may have Claude connected
+      if (await clearStep(t, userId)) await writeActivity(t, 'second_step_off', user.id, userId); // nor the second step
+    }
   });
   revalidatePath('/facilitate');
 }

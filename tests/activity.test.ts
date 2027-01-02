@@ -3,7 +3,7 @@ import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestDb, migrate, type Db } from '@/lib/db';
-import { createPasswordReset, createSession, createUser, maybePurge, resetPurgeClock, SESSION_COOKIE, throttle, type Role } from '@/lib/auth';
+import { createPasswordReset, createSession, createUser, maybePurge, resetPurgeClock, resolveGoogleSignIn, SESSION_COOKIE, throttle, type Role } from '@/lib/auth';
 import { ACTIVITY, ACTIVITY_KINDS, ACTIVITY_PER_PAGE, listActivity, writeActivity } from '@/lib/activity';
 import { ACTIVITY_LABEL } from '@/lib/activity-copy';
 
@@ -95,6 +95,19 @@ describe('the table', () => {
     expect((await real.query<{ a: number }>('SELECT actor_id AS a FROM activity WHERE actor_id IN (771, 772)')).map((r) => r.a)).toEqual([772]);
   });
 
+  it('the rest of the clean-up runs when one part fails', async () => {
+    await real.query(`INSERT INTO activity (event, actor_id, created_at) VALUES ('role_admin', 773, now() - interval '366 days')`);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    for (const part of [/FROM sessions/, /FROM claude_calls/]) {
+      resetPurgeClock();
+      const ran: string[] = [];
+      const db1: Db = { ...real, query: async (sql, params) => { ran.push(sql); if (part.test(sql)) throw new Error('this part is broken'); return real.query(sql, params); } };
+      expect(await maybePurge(db1)).toBe(false);
+      expect(ran.some((s) => s.includes('DELETE FROM activity'))).toBe(true);
+    }
+    expect(await real.query('SELECT 1 FROM activity WHERE actor_id = 773')).toEqual([]);
+  });
+
   it('survives its own migration run again, rows and all', async () => {
     const other = await createTestDb();
     await writeActivity(other, 'talk_opened', 5);
@@ -153,6 +166,19 @@ describe('signing in', () => {
     await flush();
     const [{ id }] = await real.query<{ id: number }>(`SELECT id FROM users WHERE email = 'new@example.test'`);
     expect(await fresh()).toEqual([['sign_in_password', id, null]]);
+  });
+
+  it('an account the server’s settings make an admin is in the record, and no other new account is', async () => {
+    vi.stubEnv('ADMIN_EMAILS', 'chief@example.test, gchief@gmail.com');
+    try {
+      const u = await createUser(real, { email: 'Chief@example.test', name: 'Chief', password: PASSWORD });
+      expect(u.role).toBe('admin');
+      const g = await resolveGoogleSignIn(real, { sub: 'gchief', email: 'gchief@gmail.com', emailVerified: true, name: 'G', authoritative: true });
+      await createUser(real, { email: 'plain@example.test', name: 'Plain', password: PASSWORD });
+      expect(await fresh()).toEqual([['admin_by_settings', null, u.id], ['admin_by_settings', null, (g as { userId: number }).userId]]);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('a new password by link, which signs them out everywhere, and the Google account it drops', async () => {

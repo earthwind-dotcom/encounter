@@ -123,8 +123,9 @@ const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number, op
 /** One salt for a person's ten codes, so checking one costs one scrypt and not ten. */
 export const hashRecovery = async (code: string, salt: string) => (await scrypt(code.replace(/-/g, ''), Buffer.from(salt, 'base64'), 32, { N: 16384, r: 8, p: 1 })).toString('base64');
 
-/** Secrets nobody finished setting up go after a day. Run by the daily clean-up. */
+/** Secrets nobody finished setting up go after a day, and so does the count of wrong codes once its wait is over. Run by the daily clean-up. */
 export async function purgeSetups(db: Db): Promise<void> {
   await db.query(`UPDATE second_steps SET pending = NULL, pending_at = NULL WHERE pending_at < now() - interval '1 day'`);
   await db.query('DELETE FROM second_steps WHERE secret IS NULL AND pending IS NULL');
+  await db.query(`UPDATE second_steps SET misses = 0, misses_from = NULL, locked_until = NULL WHERE misses_from < now() - interval '1 day' AND COALESCE(locked_until <= now(), true)`);
 }

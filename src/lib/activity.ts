@@ -3,7 +3,8 @@ import type { Db } from './db';
 /**
  * The record of who did what (CONTROLS.md, control 11): sign-ins, and what admins do with other people's accounts.
  * Account numbers only: who, what, whom, when. Never a name, an email, a network address or anything typed. The
- * database itself refuses to change a row, or to delete one before its year is up (migration 20).
+ * database refuses the app's attempts to change a row, or to delete one before its year is up (migration 20). Whoever
+ * runs the database could still take that guard off. What is read through Claude is in Claude's own log (`claude_calls`).
  *
  * A row keeps its bare numbers after an account is deleted, on purpose: otherwise deleting an account would also wipe
  * the trace of what was done to it or with it. Numbers are never given out twice, and with the account gone nothing
@@ -20,6 +21,7 @@ export const ACTIVITY = [
   'role_learner',
   'role_facilitator',
   'role_admin',
+  'admin_by_settings', // a new account whose email the server's settings name as an admin: nobody to name as doing it
   'reset_link_made',
   'learner_opened',
   'talk_opened',
@@ -71,7 +73,7 @@ export const noteOpened = (db: Db, event: Extract<Activity, `${string}_opened`>,
 export const ACTIVITY_KINDS = {
   signins: ['sign_in_password', 'sign_in_google', 'password_reset', 'google_connected', 'google_disconnected', 'account_deleted', 'second_step_passed', 'recovery_code_used', 'second_step_on', 'second_step_off', 'recovery_codes_made', 'second_step_reset'],
   refused: ['sign_in_refused', 'second_step_refused'],
-  admins: ['role_learner', 'role_facilitator', 'role_admin', 'reset_link_made', 'learner_opened', 'talk_opened', 'activity_opened'],
+  admins: ['role_learner', 'role_facilitator', 'role_admin', 'admin_by_settings', 'reset_link_made', 'learner_opened', 'talk_opened', 'activity_opened'],
 } as const satisfies Record<string, readonly Activity[]>;
 export type ActivityKind = keyof typeof ACTIVITY_KINDS;
 export const isActivityKind = (v: unknown): v is ActivityKind => typeof v === 'string' && Object.hasOwn(ACTIVITY_KINDS, v);

@@ -5,7 +5,7 @@ import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestDb, type Db } from '@/lib/db';
-import { createSession, createUser, getSessionUser, SESSION_COOKIE, throttle, type Role, type User } from '@/lib/auth';
+import { createSession, createUser, getSessionUser, maybePurge, resetPurgeClock, SESSION_COOKIE, throttle, type Role, type User } from '@/lib/auth';
 import { base32, codeAt, matchCode, newRecoveryCode, otpauthUri, readTyped, seal, stepKey, unseal } from '@/lib/second-step';
 import { enterCode, finishSetup, pendingSecret, provedRecently, replaceRecoveryCodes, startSetup, stepStatus, turnOff } from '@/lib/second-step-db';
 import { resetSecondStep } from '@/lib/second-step-reset';
@@ -344,6 +344,40 @@ describe('setting it up', () => {
     expect(await enterCode(db, s, codes[0])).toMatchObject({ ok: true });
   });
 
+  it('turned off, sessions that still owed the code are signed out, and the one that did it stays', async () => {
+    const { u, token } = await protectedAdmin();
+    const owed = await createSession(db, u.id);
+    jar.set(SESSION_COOKIE, token);
+    await actions.turnOffSecondStepAction();
+    expect(await getSessionUser(db, owed)).toBeNull();
+    expect(await getSessionUser(db, token)).toMatchObject({ role: 'admin' });
+  });
+
+  it('goes with the admin role: no secret, no codes, no session that owed one, and a row that says who did it', async () => {
+    const [{ u }, boss] = [await protectedAdmin(), await person()];
+    const owed = await createSession(db, u.id);
+    jar.set(SESSION_COOKIE, await createSession(db, boss.id));
+    await actions.setRole(u.id, 'facilitator');
+    expect(await db.query('SELECT 1 FROM second_steps WHERE user_id = $1 UNION ALL SELECT 1 FROM recovery_codes WHERE user_id = $1', [u.id])).toEqual([]);
+    expect(await getSessionUser(db, owed)).toBeNull();
+    expect(await events(boss)).toEqual(['role_facilitator', 'second_step_off']);
+  });
+
+  it('the count of wrong codes is cleared after a day, once any wait is over', async () => {
+    const { u } = await protectedAdmin();
+    const count = async () => (await db.query<{ misses: number }>('SELECT misses FROM second_steps WHERE user_id = $1', [u.id]))[0].misses;
+    await enterCode(db, await createSession(db, u.id), '000000');
+    const clean = async () => { resetPurgeClock(); expect(await maybePurge(db)).toBe(true); };
+    await clean();
+    expect(await count()).toBe(1);
+    await db.query(`UPDATE second_steps SET misses_from = now() - interval '25 hours', locked_until = now() + interval '1 hour' WHERE user_id = $1`, [u.id]);
+    await clean();
+    expect(await count()).toBe(1);
+    await db.query(`UPDATE second_steps SET locked_until = now() - interval '1 minute' WHERE user_id = $1`, [u.id]);
+    await clean();
+    expect(await count()).toBe(0);
+  });
+
   it('turned off, it is gone, and the record says so', async () => {
     const { u, token } = await protectedAdmin();
     jar.set(SESSION_COOKIE, token);
@@ -356,6 +390,20 @@ describe('setting it up', () => {
 });
 
 describe('REQUIRE_ADMIN_SECOND_STEP', () => {
+  it('can be met from an old session: who they are first, then setting it up', async () => {
+    const u = await person();
+    jar.set(SESSION_COOKIE, await createSession(db, u.id));
+    await age(u, 11);
+    env.REQUIRE_ADMIN_SECOND_STEP = '1';
+    expect(await run(actions.startSecondStepAction())).toBe('/second-step?next=%2Faccount%2Fsecond-step');
+    const asks = () => run(StepPage({ searchParams: Promise.resolve({ next: '/account/second-step' }) }));
+    expect(renderToStaticMarkup(createElement('div', null, (await asks()) as ReactElement))).toContain('name="password"');
+    expect(await run(actions.confirmItsYouAction(undefined, form({ password: PASSWORD, next: '/account/second-step' })))).toBe('/account/second-step');
+    expect(await asks()).toBe('/account/second-step');
+    await actions.startSecondStepAction();
+    expect((await actions.finishSecondStepAction(undefined, form({ code: codeAt(await secretOf(u, 'pending'), at()) })))?.codes).toHaveLength(10);
+  });
+
   it('is off unless it is set, and then an admin without the step can only set it up', async () => {
     const u = await person();
     expect(await run(actions.signIn(undefined, form({ email: u.email, password: PASSWORD, next: '/facilitate' })))).toBe('/facilitate');
@@ -445,6 +493,20 @@ describe('asking again (control 4)', () => {
     expect(await role(u)).toBe('facilitator');
   });
 
+  it('before an account is deleted, for everyone, and DELETE still has to be typed', async () => {
+    const u = await person('learner');
+    jar.set(SESSION_COOKIE, await createSession(db, u.id));
+    const there = async () => (await db.query('SELECT 1 FROM users WHERE id = $1', [u.id])).length;
+    await age(u, 11);
+    expect(await run(actions.deleteAccount(form({ confirm: 'DELETE' })))).toBe('/second-step?next=%2Faccount%3Fdelete%3Dopen%23delete');
+    expect(await there()).toBe(1);
+    expect(await run(actions.confirmItsYouAction(undefined, form({ password: PASSWORD, next: '/account?delete=open#delete' })))).toBe('/account?delete=open#delete');
+    expect(await run(actions.deleteAccount(form({ confirm: 'no' })))).toBe('/account?delete=confirm#delete');
+    expect(await there()).toBe(1);
+    expect(await run(actions.deleteAccount(form({ confirm: 'DELETE' })))).toBe('/?deleted=1');
+    expect(await there()).toBe(0);
+  });
+
   it('with the step on, only its code will do', async () => {
     const { u: boss, token } = await protectedAdmin();
     const u = await person('learner');
@@ -487,13 +549,19 @@ describe('asking again (control 4)', () => {
     const max = (await getSessionUser(db, first.session))!;
     await age(max, 30);
     expect(await provedRecently(db, first.session)).toBe(false);
-    expect((await google({ sub: 'max', email: 'max@gmail.com' }, { session: first.session, next: '/second-step?next=%2Faccount' })).to).toBe('/second-step?next=%2Faccount');
-    expect(await provedRecently(db, first.session)).toBe(true);
+    const again = await google({ sub: 'max', email: 'max@gmail.com' }, { session: first.session, next: '/second-step?next=%2Faccount' });
+    expect(again.to).toBe('/second-step?next=%2Faccount');
+    // The same session under a new key, as after a password or a code.
+    expect(await provedRecently(db, again.session)).toBe(true);
+    expect(await getSessionUser(db, again.session)).toMatchObject({ id: max.id });
+    expect(await getSessionUser(db, first.session)).toBeNull();
+    expect(await db.query('SELECT 1 FROM sessions WHERE user_id = $1', [max.id])).toHaveLength(1);
     await db.query(`UPDATE users SET role = 'admin' WHERE id = $1`, [max.id]);
     await startSetup(db, max.id);
     await finishSetup(db, await createSession(db, max.id), codeAt((await pendingSecret(db, max.id))!, at()));
-    await google({ sub: 'max', email: 'max@gmail.com' }, { session: first.session });
-    expect(await provedRecently(db, first.session)).toBe(false);
+    const third = await google({ sub: 'max', email: 'max@gmail.com' }, { session: again.session });
+    expect(await getSessionUser(db, third.session)).toMatchObject({ step: 'enter' });
+    expect(await provedRecently(db, third.session)).toBe(false);
   });
 
   it('the page asks for what will work, or says there’s nothing to do', async () => {

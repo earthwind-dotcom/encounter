@@ -153,9 +153,11 @@ describe('nobody is locked out', () => {
     expect(await google({ sub: 'cy-home', email: 'cy@gmail.com' })).toEqual({ to: '/signin', says: 'already_linked', session: undefined });
     expect((await links(u)).map((l) => l.subject)).toEqual(['cy-work']);
     // The same one again is fine.
-    expect(await google({ sub: 'cy-work', email: 'cy@work.test' }, token)).toMatchObject({ says: 'connected' });
+    const again = await google({ sub: 'cy-work', email: 'cy@work.test' }, token);
+    expect(again).toMatchObject({ says: 'connected' });
     expect(await unlinkGoogle(raw, u.id)).toBe(true);
-    expect(await google({ sub: 'cy-home', email: 'cy@gmail.com' }, token)).toMatchObject({ says: 'connected' });
+    // Google said again who they are, so the session has a new key.
+    expect(await google({ sub: 'cy-home', email: 'cy@gmail.com' }, again.session)).toMatchObject({ says: 'connected' });
   });
 });
 

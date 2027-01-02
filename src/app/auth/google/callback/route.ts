@@ -64,11 +64,16 @@ export async function GET(request: NextRequest) {
   const { userId, linked } = outcome;
   afterAnswer(async () => {
     if (linked) await noteActivity(db, 'google_connected', userId);
-    if (token) await noteActivity(db, 'sign_in_google', userId);
+    if (token && !current) await noteActivity(db, 'sign_in_google', userId);
   });
 
   // Signed in already: they connected Google, or used it to say again who they are (the page that asked is next).
-  if (!token) return finish(!linked && flow.next.startsWith(`${STEP_PATH}?`) ? flow.next : '/account?google=connected');
+  // The second gives the session a new key, as a password or a code does.
+  if (current || !token) {
+    const back = finish(!linked && flow.next.startsWith(`${STEP_PATH}?`) ? flow.next : '/account?google=connected');
+    if (token) back.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
+    return back;
+  }
   const res = finish(await afterSignIn(db, token, flow.next));
   res.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
   // A browser with no language cookie gets the one saved on the account (F86, F94).
