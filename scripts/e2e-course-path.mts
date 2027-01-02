@@ -58,7 +58,9 @@ const begins = page.locator('.course-path a.btn');
 expect((await begins.count()) === 1, `visitor /course: expected one button on the path, found ${await begins.count()}`);
 expect((await begins.first().innerText()).trim().startsWith('Begin'), 'visitor /course: the path button should say Begin');
 expect((await begins.first().getAttribute('href')) === '/course/1', 'visitor /course: Begin should open Session 1');
-expect((await page.getByRole('link', { name: /^Begin/ }).count()) === 1, 'visitor /course: there should be a single Begin on the page');
+// One on the cover, the first thing in view, and one at its own stop further down; both open the same session.
+const begin = await page.getByRole('link', { name: /^Begin/ }).evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+expect(begin.length === 2 && begin.every((h) => h === '/course/1'), `visitor /course: Begin on the cover and at Session 1 only (got ${begin.join(', ')})`);
 expect((await stop(page, 1).getAttribute('data-state')) === 'here', 'visitor /course: Session 1 should be the open stop');
 expect((await stop(page, 2).getAttribute('data-state')) === 'locked', 'visitor /course: Session 2 should be marked as needing an account');
 expect((await stop(page, 2).locator('a').innerText()).includes('Free account'), 'visitor /course: the first gated stop should say "Free account"');

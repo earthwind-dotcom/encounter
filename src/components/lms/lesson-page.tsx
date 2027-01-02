@@ -2,6 +2,9 @@ import type { ComponentProps, ReactNode } from 'react';
 import Link from 'next/link';
 import { HelpCircle } from 'lucide-react';
 import { lhref } from '@/lib/lang-url';
+import { Land } from '@/components/land/land';
+import { SceneCredit, Slab, Strand } from '@/components/land/parts';
+import type { SceneName } from '@/components/land/scenes';
 import { LessonReader } from './lesson-reader';
 import { LessonComplete, type LessonCompleteLabels } from './lesson-complete';
 import { PrintButton } from './print-button';
@@ -60,6 +63,7 @@ export function LessonPage({
   aside,
   sheet,
   after,
+  scene,
 }: {
   lang: Lang;
   itemKey: string;
@@ -103,6 +107,8 @@ export function LessonPage({
   aside?: ReactNode;
   sheet: ReactNode;
   after?: ReactNode;
+  /** The place this lesson opens on. With one, the title and the question stand in the landscape and the text lies on paper over it. */
+  scene?: SceneName;
 }) {
   // On phones the byline moves out of the header: under the passage when reading, straight under the
   // header on a locked preview (where there's no passage to keep in the first screen).
@@ -134,6 +140,33 @@ export function LessonPage({
     </div>
   );
 
+  const start = (
+    <p className="sans text-center text-small text-[var(--ink-soft)]">
+      <Link href={lhref(lang, gate.startHref)} className="hit">{labels.start}</Link>
+    </p>
+  );
+  if (locked && scene)
+    return (
+      <article>
+        {ld}
+        <Land scenes={[scene]} className="ld-lesson ld-locked">
+          <div data-scene={scene} className="ld-on ld-open shell">
+            {head}
+            {phoneByline}
+            <Slab className="ld-question" r={30}>{ask}</Slab>
+            <SceneCredit scene={scene} lang={lang} />
+          </div>
+          <div className="ld-book shell">
+            <div className="ld-paper" data-paper="">
+              <StepsPreview steps={steps} label={labels.steps} textLang={textLang} />
+              {gate.join}
+              {gate.extra}
+              {start}
+            </div>
+          </div>
+        </Land>
+      </article>
+    );
   if (locked) {
     return (
       <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
@@ -145,13 +178,56 @@ export function LessonPage({
           <StepsPreview steps={steps} label={labels.steps} textLang={textLang} />
           {gate.join}
           {gate.extra}
-          <p className="sans text-center text-small text-[var(--ink-soft)]">
-            <Link href={lhref(lang, gate.startHref)} className="hit">{labels.start}</Link>
-          </p>
+          {start}
         </div>
       </article>
     );
   }
+
+  if (scene)
+    return (
+      <article>
+        {ld}
+        <Land scenes={[scene]} className="ld-lesson">
+          <div data-scene={scene} className="ld-on ld-open shell">
+            {head}
+            <Slab className="ld-question" r={30}>{ask}</Slab>
+            <nav className="ld-steps max-lg:hidden" aria-label={labels.steps}>
+              <p className="ld-label" aria-hidden="true">{labels.steps}</p>
+              <Strand className="ld-walk">
+                {steps.slice(0, 6).map((s) => (
+                  <a key={s.id} href={`#${s.id}`} data-drop="" data-r="26" className="drop"><span lang={textLang}>{s.text}</span></a>
+                ))}
+              </Strand>
+            </nav>
+            <SceneCredit scene={scene} lang={lang} />
+          </div>
+          <div className="ld-book shell">
+            <LessonReader {...reader} itemKey={itemKey} lang={lang} textLang={textLang} returnTo={returnTo}>
+              {beacon}
+              <div className="ld-paper" data-paper="">
+                {before}
+                <div id="passage" className="scroll-mt-36">{passage}</div>
+                {phoneByline}
+                {aside}
+                <div className="annotated">
+                  <div className="annot-main reading-sheet" style={{ ['--sec-word' as string]: labels.stepWord }}>
+                    {sheet}
+                  </div>
+                </div>
+              </div>
+              <div className="ld-after">
+                {after}
+                <LessonComplete {...complete} itemKey={itemKey} returnTo={returnTo} labels={labels.complete} />
+                <p className="no-print text-center">
+                  <PrintButton label={labels.print} />
+                </p>
+              </div>
+            </LessonReader>
+          </div>
+        </Land>
+      </article>
+    );
 
   return (
     <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">

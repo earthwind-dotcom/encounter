@@ -147,12 +147,12 @@ function Rail({ done, from, to }: { done?: boolean; from?: 'badge'; to?: 'node' 
   return <span aria-hidden="true" className={`path-seg${done ? ' is-done' : ''}${from ? ` from-${from}` : ''}${to ? ` to-${to}` : ''}`} />;
 }
 
-function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind: PathKind; member: boolean; started: boolean; lang: Lang }) {
+export function OpenStop({ stop, kind, member, started, lang, drop }: { stop: PathStop; kind: PathKind; member: boolean; started: boolean; lang: Lang; drop?: Record<string, string | number> }) {
   const unit = pick(kind === 'course' ? L.session : kind === 'track' ? L.step : L.lesson, lang);
   const cta = member && started ? pick(L.continue, lang) : pick(L.begin, lang);
   const PIcon = stop.practice?.icon === 'notebook' ? NotebookPen : Sprout;
   return (
-    <li id={`stop-${stop.n}`} data-stop={stop.n} data-state="here" className="path-row relative grid grid-cols-[44px_minmax(0,1fr)] gap-x-3 py-3 sm:gap-x-4">
+    <li id={`stop-${stop.n}`} data-stop={stop.n} data-state="here" {...drop} className="path-row relative grid grid-cols-[44px_minmax(0,1fr)] gap-x-3 py-3 sm:gap-x-4">
       <Rail />
       <div className="pt-5">
         <Node stop={stop} member={member} size="lg" />
@@ -208,10 +208,11 @@ function OpenStop({ stop, kind, member, started, lang }: { stop: PathStop; kind:
   );
 }
 
-function Stop({ stop, kind, member, lang, quiet }: { stop: PathStop; kind: PathKind; member: boolean; lang: Lang; quiet?: boolean }) {
+/** `drop`: what makes the row a piece of glass on a strand (components/land). */
+export function Stop({ stop, kind, member, lang, quiet, drop }: { stop: PathStop; kind: PathKind; member: boolean; lang: Lang; quiet?: boolean; drop?: Record<string, string | number> }) {
   const unit = pick(kind === 'course' ? L.session : kind === 'track' ? L.step : L.lesson, lang);
   return (
-    <li id={`stop-${stop.n}`} data-stop={stop.n} data-state={member ? stop.state : stop.locked ? 'locked' : 'open'} className="path-row relative">
+    <li id={`stop-${stop.n}`} data-stop={stop.n} data-state={member ? stop.state : stop.locked ? 'locked' : 'open'} {...drop} className="path-row relative">
       <Rail done={member && stop.state === 'done'} />
       <Link href={lhref(lang, stop.href)} className="path-link group grid grid-cols-[44px_minmax(0,1fr)] items-start gap-x-3 rounded-control py-2.5 pr-2 text-[var(--ink)] sm:gap-x-4 sm:pr-3">
         <Node stop={stop} member={member} />

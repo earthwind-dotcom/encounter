@@ -162,7 +162,7 @@ describe('size is counted as it arrives (control 6)', () => {
 });
 
 describe('raw HTML (control 7)', () => {
-  /** These draw pages from content/ and two start-up scripts. Before adding one, check that nothing a person typed can reach it. */
+  /** These draw pages from content/ and three start-up scripts. Before adding one, check that nothing a person typed can reach it. */
   const CHECKED = [
     'src/app/[lang]/about/[slug]/page.tsx',
     'src/app/[lang]/course/[n]/page.tsx',
@@ -180,6 +180,7 @@ describe('raw HTML (control 7)', () => {
     'src/components/cinema/home-cinema.tsx',
     'src/components/follow/follow-piece.tsx',
     'src/components/json-ld.tsx',
+    'src/components/land/land.tsx',
     'src/components/lms/confidence-check.tsx',
     'src/components/lms/lesson-reader.tsx',
     'src/components/session-depth.tsx',

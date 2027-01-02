@@ -1,7 +1,8 @@
 /**
  * Layout check: no page scrolls sideways on a phone. Opens every main route at 320 and 390px wide,
  * signed out and signed in, and fails if the document is wider than the screen, naming the widest
- * elements so the cause is easy to find.
+ * elements so the cause is easy to find. Then the signed-in home page's arc: its words stay on one line each and clear of the
+ * session numbers at 360px, at the last session, with a long name, with text at 125%, and with all thirteen sessions done.
  *
  *   npm run build && npx next start -p 3417 &   then   npm run check:layout
  *
@@ -32,6 +33,52 @@ async function overflow(page: Page) {
     return { sw, W, leaves };
   });
 }
+
+/** The words inside the arc against its numbers and the sun: what touches, wraps or is cut off. */
+async function arc(page: Page) {
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  await page.locator('.ld[data-live]').waitFor({ state: 'attached' });
+  const look = () =>
+    page.evaluate(() => {
+      const out: string[] = [];
+      const words = ['.ld-arc-in h1', '.ld-now', '.ld-state'].map((q) => document.querySelector<HTMLElement>(q)!);
+      // The ink itself: a box is as wide as its column, the words in it are not. A very long name may end in an ellipsis, where its box does.
+      const ink = (e: Element) => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        const { left, right, top, bottom, height } = r.getBoundingClientRect();
+        const cut = getComputedStyle(e).textOverflow === 'ellipsis' ? e.getBoundingClientRect() : { left, right };
+        return { left: Math.max(left, cut.left), right: Math.min(right, cut.right), top, bottom, height };
+      };
+      const nav = document.querySelector('header')!.getBoundingClientRect();
+      for (const w of words) {
+        const a = ink(w);
+        const name = `"${w.textContent!.trim()}"`;
+        if (a.height > parseFloat(getComputedStyle(w).fontSize) * 1.9) out.push(`${name} wraps`);
+        if (a.left < 0 || a.right > innerWidth) out.push(`${name} runs off the screen`);
+        if (a.top < nav.bottom - 2 && scrollY < 2) out.push(`${name} lies under the top bar`);
+        for (const n of document.querySelectorAll<HTMLElement>('.ld-marks li span, .ld-bead')) {
+          const b = n.classList.contains('ld-bead') ? n.getBoundingClientRect() : ink(n);
+          const pad = n.classList.contains('ld-bead') ? -4 : 2;
+          if (a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad) out.push(`${name} touches ${n.classList.contains('ld-bead') ? 'the sun' : `number ${n.textContent}`}`);
+        }
+      }
+      return out;
+    });
+  await page.waitForTimeout(2200);
+  const at = (await look()).map((x) => `as it opens: ${x}`);
+  await page.locator('.ld-bead').focus();
+  await page.keyboard.press('End');
+  await page.waitForTimeout(1500);
+  return [...at, ...(await look()).map((x) => `at session 13: ${x}`)];
+}
+const LONG_NAME = 'Maximiliana-Guadalupe Hernandez-Villavicencio';
+/** A person's own larger text, as the browser's setting gives it. */
+const larger = (page: Page) => page.addInitScript(() => {
+  const big = () => document.documentElement.style.setProperty('font-size', '125%');
+  if (document.documentElement) big();
+  addEventListener('DOMContentLoaded', big);
+});
 
 const browser = await chromium.launch();
 const failures: string[] = [];
@@ -70,10 +117,51 @@ for (const width of WIDTHS) {
   if (o) failures.push(`${width}px admin /facilitate/forum-reports: page is ${o.sw}px wide\n      ${o.leaves.join('\n      ')}`);
   await ctx.close();
 }
+// The arc, for a short name and a long one. The long one then finishes every session.
+let arcs = 0;
+for (const name of ['Layout Check', LONG_NAME]) {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, locale: 'en-US' });
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/signup?next=/`);
+  await page.fill('input[name=name]', name);
+  await page.fill('input[name=email]', `arc-${name.length}-${Date.now()}@example.test`);
+  await page.fill('input[name=password]', `layout-check-${Date.now()}`);
+  await page.check('input[name=consent]');
+  await Promise.all([page.waitForURL((u) => u.pathname === '/'), page.locator('form button[class*=btn]').last().click()]);
+  const state = await ctx.storageState();
+  const all = async (what: string) => {
+    for (const width of [320, 360, 390, 820, 1440])
+      for (const big of [false, true]) {
+        const c = await browser.newContext({ viewport: { width, height: width > 800 ? 900 : 780 }, isMobile: width < 800, hasTouch: width < 800, storageState: state, locale: 'en-US' });
+        const p = await c.newPage();
+        if (big) await larger(p);
+        for (const x of await arc(p)) failures.push(`${width}px${big ? ', 125% text' : ''}, ${what}, ${x}`);
+        const o = await overflow(p);
+        if (o) failures.push(`${width}px${big ? ', 125% text' : ''}, ${what}: home is ${o.sw}px wide\n      ${o.leaves.join('\n      ')}`);
+        arcs++;
+        await c.close();
+      }
+  };
+  await all(name === LONG_NAME ? 'a long name' : 'a short name');
+  if (name === LONG_NAME) {
+    for (let n = 1; n <= 13; n++) {
+      await page.goto(`${BASE}/course/${n}`);
+      await page.waitForTimeout(500);
+      const from = page.url();
+      await page.locator('section[aria-label^="End of"]').getByRole('button').first().click();
+      await page.waitForURL((u) => u.href !== from);
+    }
+    await page.goto(`${BASE}/`);
+    const big = (await page.locator('.ld-now').textContent())?.trim();
+    if (big !== 'All thirteen') failures.push(`all thirteen done, and the arc says "${big}"`);
+    await all('all thirteen done');
+  }
+  await ctx.close();
+}
 await browser.close();
 
 if (failures.length) {
-  console.error(`Pages wider than a phone screen:\n  ${failures.join('\n  ')}`);
+  console.error(`Layout problems:\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`Layout OK: ${(PUBLIC.length + MEMBER.length + FORUM.length + 1) * WIDTHS.length} page views fit at ${WIDTHS.join(' and ')}px.`);
+console.log(`Layout OK: ${(PUBLIC.length + MEMBER.length + FORUM.length + 1) * WIDTHS.length} page views fit at ${WIDTHS.join(' and ')}px, and the arc's words are clear of its numbers in ${arcs} views.`);

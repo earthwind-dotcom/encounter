@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpenText, CalendarDays, Check, HelpCircle, Languages, Library, Lock, NotebookPen, Play, Sprout, Users } from 'lucide-react';
+import { ArrowRight, BookOpenText, CalendarDays, HelpCircle, Languages, Library, Lock, NotebookPen, Play, Sprout, Users } from 'lucide-react';
 import { getDb } from '@/lib/db';
 import { localizeRef } from '@/lib/bible';
 import type { User } from '@/lib/auth';
@@ -16,12 +16,14 @@ import { groupUnits } from '@/lib/group-units';
 import { practiceDays } from '@/lib/practice';
 import { currentStudy } from '@/lib/notebook';
 import { pick, sessionTime, t, type Lang } from '@/lib/i18n';
-import { PHOTOS, type Photo } from '@/lib/photos';
 import { comeBackOn, homeNudge, homeProgress, isFirstVisit, journeyStates, nextGroupNight, stepWindow } from '@/lib/learner-home';
 import { lessonSteps, sessionSteps } from '@/lib/lesson-steps';
 import { ProgressRing } from '@/components/home/progress-ring';
 import { JourneyMap } from '@/components/home/journey-map';
-import { PhotoFrame } from '@/components/photo';
+import { Land } from '@/components/land/land';
+import { SceneCredit, Slab } from '@/components/land/parts';
+import { Morning, type MorningItem, type MorningStep } from '@/components/land/morning';
+import '@/app/land.css';
 import { PracticeCheckin } from '@/components/lms/practice';
 import { getPractice, getPractices } from '@/lib/practices';
 import { StageAsk } from '@/components/stage-ask';
@@ -124,6 +126,12 @@ const H = {
   inSession: { en: 'In this session', es: 'En esta sesión', pt: 'Nesta sessão' },
   inLesson: { en: 'In this lesson', es: 'En esta lección', pt: 'Nesta lição' },
   stepsCount: { en: '{n} steps', es: '{n} pasos', pt: '{n} passos' },
+  backTo: { en: 'Back to session {n}', es: 'Volver a la sesión {n}', pt: 'Voltar à sessão {n}' },
+  back: { en: 'Back', es: 'Volver', pt: 'Voltar' },
+  lineDone: { en: 'You’ve done this one', es: 'Ya hiciste esta', pt: 'Você já fez esta' },
+  lineAhead: { en: 'Still ahead of you', es: 'Todavía por delante', pt: 'Ainda pela frente' },
+  partAll: { en: 'All done', es: 'Completa', pt: 'Completa' },
+  allThirteen: { en: 'All thirteen', es: 'Las trece', pt: 'As treze' },
   partDone: { en: '{d} of {t} done in this part', es: '{d} de {t} hechas en esta parte', pt: '{d} de {t} feitas nesta parte' },
   groupMeets: { en: 'Your group meets {day}.', es: 'Tu grupo se reúne el {day}.', pt: 'Seu grupo se reúne {day}.' },
   nextNight: { en: 'Next group night', es: 'Próxima noche de grupo', pt: 'Próximo encontro do grupo' },
@@ -157,9 +165,6 @@ const LOCALE = { en: 'en-US', es: 'es-MX', pt: 'pt-BR' } as const;
 /** A date-only day (YYYY-MM-DD) as "Thursday, Dec 17", read in UTC so it never slips a day. */
 const fmtDay = (day: string, lang: Lang) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString(LOCALE[lang], { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
-
-/** Each part of the course gets its own museum plate on the Continue card. */
-const PART_PHOTO: Record<'A' | 'B' | 'C' | 'D', Photo | undefined> = { A: PHOTOS.hero, B: PHOTOS.course, C: PHOTOS.questions, D: PHOTOS.invite };
 
 /** One line of the notebook preview: a study answer or a note on a page. */
 interface Jotting {
@@ -257,44 +262,75 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   const askStage = done.has(courseKey('course', 1)) && !stage;
   // "Welcome" until they finish something or write something; opening Session 1 isn't enough (F168).
   const isNew = isFirstVisit(done, jottings.length);
+  // The first screen: every session with its question and its steps, for the sun to stand at.
+  const items: MorningItem[] = sessions.map((x) => ({
+    n: x.n, title: x.title, question: x.question ?? '', where: `${c('part')} ${x.unit} · ${pick(UNITS[x.unit], lang)}`, state: states[x.n], textLang: x.translated === false ? 'en' : lang,
+    steps: walk(sessionSteps(x, lang), null, states[x.n] === 'done'),
+  }));
+  const startWalk = ((): { base: string; steps: MorningStep[]; lang: Lang } => {
+    if (target.mode === 'finished') return { base: '', steps: [], lang };
+    const n = target.mode === 'start' ? 1 : target.n;
+    const x = target.mode !== 'start' && target.track !== 'course' ? lessons.find((l) => l.n === n) : undefined;
+    const y = x ? undefined : sessions.find((q) => q.n === n);
+    return {
+      base: `/${x ? 'study' : 'course'}/${n}`,
+      steps: walk(y ? sessionSteps(y, lang) : x ? lessonSteps(x, lang) : [], target.mode === 'resume' ? target.step : null),
+      lang: (x ?? y)?.translated === false ? 'en' : lang,
+    };
+  })();
   const library = visits.library ? describeItem(visits.library.itemKey, lang) : null;
   const first = user.name.trim().split(/\s+/)[0] || user.name;
 
-  return (
-    <div className="shell pb-10 pt-8 sm:pt-12">
-      <header className="rise flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <div>
-          <p className="kicker kicker-accent">{c('home')}</p>
-          <h1 className="mt-2 text-heading font-medium leading-[1.08] tracking-[-.02em] text-balance sm:text-[2.6rem]">
-            {c(isNew ? 'welcome' : 'welcomeBack').replace('{name}', first)}
-          </h1>
-        </div>
-      </header>
+  const start = Math.max(0, hereN ? sessions.findIndex((x) => x.n === hereN) : sessions.length - 1);
 
+  return (
+    <Land scenes={['arbel', 'hillside']} className="ld-home" style={{ ['--sun' as string]: Math.cos(Math.PI * (1 - (start + 0.5) / sessions.length)) }}>
+      {/* 1. Where you are this morning, and the one next thing. */}
+      <Morning
+        lang={lang}
+        items={items}
+        start={start}
+        startBase={startWalk.base}
+        startSteps={startWalk.steps}
+        startLang={startWalk.lang}
+        startCard={<ContinueCard target={target} lang={lang} sessions={sessions} lessons={lessons} />}
+        greeting={c(isNew ? 'welcome' : 'welcomeBack').replace('{name}', first)}
+        progress={<><b>{rings.course.done}</b> {c('of')} {rings.course.total} {pick(COURSES.course.labels.unitsDone, lang)}</>}
+        labels={{
+          title: c('mapTitle'), session: t('session', lang), all: c('allThirteen'), done: c('stateDone'), here: c('stateHere'), ahead: c('stateAhead'), open: c('open'), back: c('backTo'), backAll: c('back'), line: { done: c('lineDone'), ahead: c('lineAhead') },
+          steps: target.mode !== 'finished' && target.mode !== 'start' && target.track !== 'course' ? c('inLesson') : c('inSession'), stepDone: t('statusDone', lang), stepHere: c('youWereAt').toLowerCase(),
+        }}
+        finished={rings.course.done === rings.course.total}
+        side={
+          <Link href={lhref(lang, '/course')} className="drop ld-parts max-lg:!hidden" data-drop="" data-r="32">
+            <span className="ld-label">{c('mapTitle')}</span>
+            {parts.map((x) => {
+              const n = x.sessions.filter((q) => q.state === 'done').length;
+              return (
+                <span key={x.id} className="ld-parts-row" data-here={x.sessions.some((q) => q.state === 'here') ? '' : undefined}>
+                  <b>{x.title}</b>
+                  <span>{n === x.sessions.length ? c('partAll') : `${n} ${c('of')} ${x.sessions.length}`}</span>
+                  <i aria-hidden="true">{x.sessions.map((q) => <i key={q.n} data-state={q.state} />)}</i>
+                </span>
+              );
+            })}
+          </Link>
+        }
+        credit={<SceneCredit scene="arbel" lang={lang} />}
+      />
+
+      <div data-scene="hillside" className="ld-rest shell">
       {nudge && <HomeNudgeCard nudge={nudge} practice={nudgePractice} lang={lang} />}
 
-      {/* 1. Continue, with both tracks' progress beside it. */}
-      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-6">
-        <ContinueCard target={target} lang={lang} sessions={sessions} lessons={lessons} done={done} />
-        <section className="paper rise rise-2 flex flex-col p-5 sm:p-6" aria-labelledby="progress-h">
-          <h2 id="progress-h" className="kicker">{c('progress')}</h2>
-          <div className="mt-3 grid grid-cols-2 gap-1 lg:flex-1 lg:grid-cols-1 lg:content-around lg:gap-4">
-            {COURSE_IDS.map((id) => (
-              <ProgressRing key={id} ring={rings[id]} name={pick(COURSES[id].labels.name, lang)} unit={pick(COURSES[id].labels.unitsDone, lang)} of={c('of')} href={lhref(lang, COURSES[id].basePath)} tone={COURSES[id].tone} />
-            ))}
-          </div>
-          <p className="sans mt-auto pt-4 text-micro leading-relaxed text-[var(--faint)]">{c('progressNote')}</p>
-        </section>
-      </div>
-
       {/* 2. This week: the practice, when to come back, the group. */}
-      <section className="paper practice-card rise rise-3 relative mt-5 overflow-hidden p-5 sm:p-6" aria-labelledby="week-h">
+      <div className="ld-pair">
+      <Slab as="section" className="ld-week p-6 sm:p-9" aria-labelledby="week-h">
         <div className={`relative grid gap-6 ${group ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10' : ''}`}>
           <div className="min-w-0">
             <h2 id="week-h" className="kicker kicker-accent flex items-center gap-2"><Sprout size={14} aria-hidden="true" /> {practiced ? c('practice') : c('thisWeek')}</h2>
             {practiced ? (
               <>
-                <p className="mt-2.5 max-w-[60ch] text-body leading-relaxed">{practiced.practice}</p>
+                <p className="ld-say mt-4 max-w-[34ch]">{practiced.practice}</p>
                 <p className="sans mt-1.5 text-small text-[var(--ink-soft)]">
                   {c('fromSession')} <Link href={lhref(lang, `/course/${practiced.n}#practice`)}>{t('session', lang).toLowerCase()} {practiced.n}</Link>
                   {practicedGuide && <> · <Link href={lhref(lang, `/practices/${practicedGuide.slug}`)}>{practicedGuide.title}</Link></>}
@@ -328,35 +364,47 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             </div>
           )}
         </div>
-      </section>
+      </Slab>
 
-      {/* 3. The journey map: every session, done, here, or ahead. */}
-      <section className="mt-12" aria-labelledby="map-h">
+        {hq && (
+          <Slab className="ld-hq">
+          <Link href={lhref(lang, `/questions/${hq.slug}`)} className="ld-hq-in group" aria-describedby="hq-from">
+            <span id="hq-from" className="kicker flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {c('hqFrom').replace('{n}', String(hqSession))}</span>
+            <span className="ld-hq-t">{hq.title}</span>
+            <span className="line-clamp-4 text-ui leading-relaxed">{hq.short}</span>
+            <span className="sans mt-2 inline-flex items-center gap-1.5 text-ui font-medium">
+              {c('readAnswer')} <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+            </span>
+          </Link>
+          </Slab>
+        )}
+        {!hq && askStage && <StageAsk lang={lang} className="ld-plain ld-beside" />}
+      </div>
+
+      {/* 3. Phones and tablets: every session by name. Wide screens have them on the arc. */}
+      <Slab as="section" className="ld-path p-6 lg:!hidden" aria-labelledby="map-h">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="kicker">{c('mapKicker')}</p>
-            <h2 id="map-h" className="mt-1.5 text-title font-medium leading-tight">{c('mapTitle')}</h2>
-          </div>
+          <h2 id="map-h" className="text-heading font-medium leading-tight">{c('mapTitle')}</h2>
           <Link href={lhref(lang, '/course')} className="hit sans text-small font-medium">{c('allSessions')} <ArrowRight size={14} className="inline -translate-y-px" aria-hidden="true" /></Link>
         </div>
-        <div className="paper mt-4 p-5 sm:p-6">
+        <div className="mt-5">
           <JourneyMap
             lang={lang}
             parts={parts}
             labels={{ title: c('mapTitle'), session: t('session', lang), done: c('stateDone'), here: c('stateHere'), ahead: c('stateAhead'), youAreHere: c('youAreHere') }}
           />
         </div>
-      </section>
+      </Slab>
 
-      {askStage && <StageAsk lang={lang} className="rise mt-6" />}
+      {hq && askStage && <StageAsk lang={lang} className="ld-plain" />}
 
       {/* 4. The notebook, with one hard question the current session raises. */}
-      <section className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10" aria-labelledby="nb-h">
-        <div className="min-w-0">
+      <section className={`ld-pair ld-pair-b ${jottings.length > 1 ? '' : 'is-short'}`} aria-labelledby="nb-h">
+        <Slab className="min-w-0 p-6 sm:p-9">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="kicker flex items-center gap-2"><NotebookPen size={14} aria-hidden="true" /> {t('notebook', lang)}</p>
-              <h2 id="nb-h" className="mt-1.5 text-title font-medium leading-tight">{c('notebookTitle')}</h2>
+              <h2 id="nb-h" className="mt-1.5 text-heading font-medium leading-tight">{c('notebookTitle')}</h2>
             </div>
             <p className="sans m-0 inline-flex items-center gap-1.5 text-micro text-[var(--faint)]"><Lock size={12} aria-hidden="true" /> {c('private')}</p>
           </div>
@@ -380,23 +428,22 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
           <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             <Link href={lhref(lang, '/study/notebook')} className="btn btn-ghost btn-sm">{c('notebookOpen')} <ArrowRight size={14} aria-hidden="true" /></Link>
           </p>
-        </div>
-        {hq && (
-          <Link href={lhref(lang, `/questions/${hq.slug}`)} className="paper lift group relative flex flex-col overflow-hidden p-5 text-[var(--ink)] sm:p-6" aria-describedby="hq-from">
-            <span id="hq-from" className="kicker kicker-accent flex items-center gap-2"><HelpCircle size={14} aria-hidden="true" /> {c('hqFrom').replace('{n}', String(hqSession))}</span>
-            <span className="mt-3 block text-title font-medium leading-snug group-hover:text-[var(--accent-ink)]">{hq.title}</span>
-            <span className="mt-2 line-clamp-3 text-ui leading-relaxed text-[var(--ink-soft)]">{hq.short}</span>
-            <span className="sans mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-medium text-[var(--accent-ink)]">
-              {c('readAnswer')} <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-            </span>
-          </Link>
-        )}
+        </Slab>
+        <Slab as="section" className="flex flex-col p-6 sm:p-9" aria-labelledby="progress-h">
+          <h2 id="progress-h" className="kicker">{c('progress')}</h2>
+          <div className="mt-4 grid grid-cols-2 gap-1 lg:flex-1 lg:grid-cols-1 lg:content-around lg:gap-4">
+            {COURSE_IDS.map((id) => (
+              <ProgressRing key={id} ring={rings[id]} name={pick(COURSES[id].labels.name, lang)} unit={pick(COURSES[id].labels.unitsDone, lang)} of={c('of')} href={lhref(lang, COURSES[id].basePath)} tone={COURSES[id].tone} />
+            ))}
+          </div>
+          <p className="sans mt-auto pt-4 text-small leading-relaxed text-[var(--ink-soft)]">{c('progressNote')}</p>
+        </Slab>
       </section>
 
       {/* 5. Explore, smaller: the rest of the site, and the word lookup. */}
-      <section className="mt-12 border-t border-[var(--rule-strong)] pt-6" aria-labelledby="explore-h">
-        <h2 id="explore-h" className="kicker">{c('explore')}</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.35fr)]">
+      <Slab as="section" className="ld-explore" aria-labelledby="explore-h">
+        <h2 id="explore-h" className="sr-only">{c('explore')}</h2>
+        <div className="ld-explore-in">
           {(
             [
               ['/questions', t('navQuestions', lang), c('hqBody'), <HelpCircle key="q" size={18} />, 'accent'],
@@ -404,7 +451,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
               [library?.href ?? '/library', library ? `${t('navLibrary', lang)} · ${c('keepReading')}` : t('navLibrary', lang), library ? library.title : c('libBody'), <Library key="l" size={18} />, 'accent'],
             ] as const
           ).map(([href, title, body, icon, tone]) => (
-            <Link key={href} href={lhref(lang, href)} className="paper lift group flex items-start gap-3 !rounded-control p-4 text-[var(--ink)]">
+            <Link key={href} href={lhref(lang, href)} className="group flex items-start gap-3 text-[var(--ink)]">
               <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-control ${tone === 'ok' ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--accent-soft)] text-[var(--accent)]'}`} aria-hidden="true">{icon}</span>
               <span className="min-w-0 flex-1">
                 <span className="block text-ui font-medium leading-snug group-hover:text-[var(--accent-ink)]">{title}</span>
@@ -412,7 +459,7 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
               </span>
             </Link>
           ))}
-          <div className="paper flex flex-col !rounded-control p-4">
+          <div className="flex flex-col">
             <p className="flex items-center gap-2 text-ui font-medium leading-snug">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true"><Languages size={18} /></span>
               <span id="words-h">{c('wordsTitle')}</span>
@@ -424,33 +471,33 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
             </form>
           </div>
         </div>
-      </section>
-    </div>
+      </Slab>
+      <SceneCredit scene="hillside" lang={lang} />
+      </div>
+    </Land>
   );
 }
 
-/** The first thing on the page: one strong card naming exactly where to go next. */
+/** A session's steps as the home shows them: a few around the one they were on. */
+const walk = (all: Parameters<typeof stepWindow>[0], at: Parameters<typeof stepWindow>[1], read = false): MorningStep[] =>
+  stepWindow(all, at).rows.map((r) => ({ id: r.id, text: r.text, state: read ? 'done' : r.state }));
+
+/** What the card on the first screen says: exactly where to go next. Its glass and the steps under it belong to Morning. */
 function ContinueCard({
   target,
   lang,
   sessions,
   lessons,
-  done,
 }: {
   target: PickUp;
   lang: Lang;
   sessions: ReturnType<typeof getSessions>;
   lessons: ReturnType<typeof getLessons>;
-  done: Set<string>;
 }) {
   const c = (k: keyof typeof H) => pick(H[k], lang);
-  const shell = 'paper rise rise-1 relative grid overflow-hidden !rounded-surface sm:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)]';
-
   if (target.mode === 'finished') {
     return (
-      <section className={shell} aria-labelledby="continue-h">
-        <PhotoFrame photo={PHOTOS.about} className="!rounded-none min-h-[200px] sm:min-h-full" sizes="(min-width: 1024px) 360px, 100vw" />
-        <div className="p-6 sm:p-9">
+      <section aria-labelledby="continue-h">
           <p className="kicker kicker-accent">{c('pickUp')}</p>
           <h2 id="continue-h" className="mt-3 text-heading font-medium leading-tight">{c('finishedTitle')}</h2>
           <p className="mt-3 max-w-[48ch] text-ui leading-relaxed text-[var(--ink-soft)]">{c('finishedBody')}</p>
@@ -459,7 +506,6 @@ function ContinueCard({
             <Link href={lhref(lang, '/library')} className="btn btn-ghost">{t('navLibrary', lang)}</Link>
             <Link href={lhref(lang, '/talk')} className="btn btn-ghost">{t('navTalk', lang)}</Link>
           </div>
-        </div>
       </section>
     );
   }
@@ -468,11 +514,7 @@ function ContinueCard({
     const s1 = sessions[0];
     const l1 = lessons[0];
     return (
-      <section className={shell} aria-labelledby="continue-h">
-        <PhotoFrame photo={PART_PHOTO.A ?? PHOTOS.study} lang={lang} priority position="50% 50%" className="!rounded-none min-h-[200px] sm:min-h-full" sizes="(min-width: 1024px) 360px, 100vw">
-          <span aria-hidden="true" className="lesson-numeral absolute bottom-4 left-5 z-[2] !text-display !text-white [text-shadow:0_4px_24px_rgb(0_0_0/.45)]">01</span>
-        </PhotoFrame>
-        <div className="flex flex-col p-6 sm:p-9">
+      <section className="flex flex-col" aria-labelledby="continue-h">
           <p className="kicker kicker-accent flex items-center gap-2"><Play size={13} aria-hidden="true" /> {c('startHere')}</p>
           <p className="sans mt-4 text-small text-[var(--ink-soft)]">{c('courseName')} · {t('session', lang)} 1</p>
           <h2 id="continue-h" className="mt-1 text-heading font-medium leading-tight tracking-[-.012em]">{s1.title}</h2>
@@ -489,7 +531,6 @@ function ContinueCard({
             </span>
             <ArrowRight size={16} className="text-[var(--accent)] transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
-        </div>
       </section>
     );
   }
@@ -508,85 +549,23 @@ function ContinueCard({
         return `${c('studyName')}${l ? ` · ${pick(STUDY_PARTS[l.part], lang)}` : ''}`;
       })();
   const unitWord = isCourse ? t('session', lang) : c('lesson');
-  const step = target.mode === 'resume' ? target.step : null;
-  // The session's steps, with the one they were on marked and the ones before it ticked.
   const lessonItem = !isCourse ? lessons.find((l) => l.n === target.n) : undefined;
-  const sessionItem = isCourse ? sessions.find((x) => x.n === target.n) : undefined;
-  const allSteps = sessionItem ? sessionSteps(sessionItem, lang) : lessonItem ? lessonSteps(lessonItem, lang) : [];
-  const steps = stepWindow(allSteps, step);
-  // The step names come from the text itself: English when it isn't translated yet.
-  const stepsLang = (sessionItem ?? lessonItem)?.translated === false ? 'en' : lang;
-  const stepBase = `/${target.track}/${target.n}`;
-  const unitKey = isCourse ? sessions.find((x) => x.n === target.n)?.unit : undefined;
-  const partItems = unitKey ? sessions.filter((x) => x.unit === unitKey) : lessons.filter((x) => x.part === lessons.find((l) => l.n === target.n)?.part);
   // What the reader sees: a session's number, or a study lesson's place in the course (its number is only an id).
   const shownN = lessonItem ? lessonItem.trackPos : target.n;
-  const partDoneN = partItems.filter((x) => done.has(`${target.track}:${x.n}`)).length;
-  const photo = unitKey ? PART_PHOTO[unitKey] ?? PHOTOS.study : PHOTOS.about;
 
   return (
-    <section className={shell} aria-labelledby="continue-h">
-      <PhotoFrame photo={photo} lang={lang} priority position="50% 55%" className="!rounded-none min-h-[200px] sm:min-h-full" sizes="(min-width: 1024px) 360px, 100vw">
-        <span aria-hidden="true" className="lesson-numeral absolute bottom-4 left-5 z-[2] !text-display !text-white [text-shadow:0_4px_24px_rgb(0_0_0/.45)]">{String(shownN).padStart(2, '0')}</span>
-      </PhotoFrame>
-      <div className="flex flex-col p-6 sm:p-9">
-        <p className="kicker kicker-accent flex items-center gap-2"><Play size={13} aria-hidden="true" /> {target.mode === 'resume' ? c('pickUp') : c('upNext')}</p>
-        <p className="sans mt-4 text-small text-[var(--ink-soft)]">{where}</p>
-        <h2 id="continue-h" className="mt-1 text-heading font-medium leading-tight tracking-[-.012em]">
-          <span className="sr-only">{unitWord} {shownN}: </span>{title}
-        </h2>
-        {question && <p className="mt-3 max-w-[48ch] text-ui italic leading-relaxed text-[var(--ink-soft)]">{question}</p>}
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href={lhref(lang, target.href)} className="btn !px-7 !py-3.5 text-ui">
-            {target.mode === 'resume' ? c('continue') : `${c('open')} ${unitWord.toLowerCase()} ${shownN}`} <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <Link href={lhref(lang, isCourse ? '/course' : '/study')} className="hit sans text-small font-medium">{isCourse ? c('allSessions') : c('allLessons')}</Link>
-        </div>
-        {steps.rows.length > 0 && (
-          <nav className="mt-6" aria-labelledby="steps-h">
-            <p className="sans flex items-baseline justify-between gap-3 text-micro">
-              <span id="steps-h" className="font-semibold uppercase tracking-[.1em] text-[var(--ink-soft)]">{isCourse ? c('inSession') : c('inLesson')}</span>
-              <span className="mono text-[var(--faint)]">{c('stepsCount').replace('{n}', String(steps.total))}</span>
-            </p>
-            <ol lang={stepsLang} className="m-0 mt-2 list-none border-t border-[var(--rule)] p-0">
-              {steps.rows.map((r) => (
-                <li key={r.id} className="border-b border-[var(--rule)]">
-                  <Link
-                    href={lhref(lang, `${stepBase}#${r.id}`)}
-                    aria-current={r.state === 'here' ? 'step' : undefined}
-                    className="group flex min-h-11 items-center gap-3 py-1.5 text-[var(--ink)]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`sans grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold ${
-                        r.state === 'done' ? 'bg-[var(--ok)] text-[var(--paper)]' : r.state === 'here' ? 'bg-[var(--accent)] text-[var(--on-accent)]' : 'border border-[var(--rule-strong)] text-[var(--ink-soft)]'
-                      }`}
-                    >
-                      {r.state === 'done' ? <Check size={12} strokeWidth={3} /> : String(r.index + 1).padStart(2, '0')}
-                    </span>
-                    <span className={`min-w-0 flex-1 truncate text-small ${r.state === 'here' ? 'font-semibold text-[var(--accent-ink)]' : r.state === 'done' ? 'text-[var(--ink-soft)]' : ''} group-hover:text-[var(--accent-ink)]`}>
-                      {r.text}
-                      {r.state !== 'todo' && <span className="sr-only">, {r.state === 'done' ? t('statusDone', lang) : c('youWereAt').toLowerCase()}</span>}
-                    </span>
-                    {r.state === 'here' && <ArrowRight size={14} aria-hidden="true" className="shrink-0 text-[var(--accent)]" />}
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
-        {partItems.length > 1 && (
-          <div className="mt-auto pt-5">
-            <p className="sans m-0 inline-flex items-center gap-2 text-small text-[var(--ink-soft)]">
-              <span className="flex gap-1" aria-hidden="true">
-                {partItems.map((x) => (
-                  <span key={x.n} className={`h-1.5 w-5 rounded-full ${done.has(`${target.track}:${x.n}`) ? 'bg-[var(--ok)]' : x.n === target.n ? 'bg-[var(--accent)]' : 'bg-[var(--rule-strong)]'}`} />
-                ))}
-              </span>
-              {c('partDone').replace('{d}', String(partDoneN)).replace('{t}', String(partItems.length))}
-            </p>
-          </div>
-        )}
+    <section aria-labelledby="continue-h">
+      <p className="ld-label">{target.mode === 'resume' ? c('pickUp') : c('upNext')}</p>
+      <h2 id="continue-h" className="ld-h2">
+        <span className="sr-only">{unitWord} {shownN}: </span>{title}
+      </h2>
+      {question && <p className="ld-ask">{question}</p>}
+      <p className="ld-where">{where}</p>
+      <div className="ld-acts">
+        <Link href={lhref(lang, target.href)} className="btn">
+          {target.mode === 'resume' ? c('continue') : `${c('open')} ${unitWord.toLowerCase()} ${shownN}`} <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+        <Link href={lhref(lang, isCourse ? '/course' : '/study')} className="btn btn-ghost">{isCourse ? c('allSessions') : c('allLessons')}</Link>
       </div>
     </section>
   );
