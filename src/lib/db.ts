@@ -88,7 +88,6 @@ function pgliteDb(pg: PgLite): Db {
 // are bundled separately), and two PGlite instances on one folder don't see each other's writes,
 // so locally an API route couldn't see a session made by a page. Keep it on globalThis.
 const g = globalThis as unknown as { __encounterDb?: Promise<Db> | null };
-let dbPromise: Promise<Db> | null = g.__encounterDb ?? null;
 
 /**
  * Production must run on real Postgres. Without this check a missing DATABASE_URL would quietly
@@ -155,18 +154,18 @@ export function assertNotBuilding(env: NodeJS.ProcessEnv = process.env): void {
 /** The shared connection, migrated on first use. */
 export function getDb(): Promise<Db> {
   assertNotBuilding();
-  if (!dbPromise) {
-    dbPromise = connect().then(async (db) => {
+  // Looked up on every call: two bundles can both load before either one opens the database.
+  if (!g.__encounterDb) {
+    const opening = connect().then(async (db) => {
       await migrate(db);
       return db;
     });
-    g.__encounterDb = dbPromise;
-    dbPromise.catch(() => {
-      dbPromise = null;
-      g.__encounterDb = null;
+    g.__encounterDb = opening;
+    opening.catch(() => {
+      if (g.__encounterDb === opening) g.__encounterDb = null;
     });
   }
-  return dbPromise;
+  return g.__encounterDb;
 }
 
 /**
