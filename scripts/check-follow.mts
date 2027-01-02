@@ -1,6 +1,6 @@
 /**
  * After the yes check (F39 F40 F170): /follow, /follow/rhythm and /follow/threshold open without an
- * account in English, Spanish and Portuguese, light and dark, at 390 and 1280; nothing scrolls
+ * account in English and Spanish, light and dark, at 390 and 1280; nothing scrolls
  * sideways; axe finds no WCAG A/AA violations; the offer's Yes answer links to /follow; and a
  * member's notebook field on Rhythm keeps what they type across a reload.
  *
@@ -17,7 +17,7 @@ import { FOLLOW, RHYTHM, STAGE_NAMES } from '../src/lib/follow-copy.ts';
 const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:follow runs against a local server only, not ${BASE}`);
 const SHOTS = process.env.SHOTS;
-const LANGS = ['en', 'es', 'pt'] as const;
+const LANGS = ['en', 'es'] as const; // Portuguese isn't offered yet (OFFERED_LANGS)
 const FIRST_WEEKS = ['creed', 'table', 'church', 'doubt-after-yes'].map((s) => `/follow/first-weeks/${s}`);
 const PAGES = ['/follow', '/follow/rhythm', '/follow/threshold', ...FIRST_WEEKS, ...(process.env.EXTRA ?? '').split(',').filter(Boolean)];
 
@@ -60,7 +60,7 @@ for (const theme of ['light', 'dark'] as const) {
         expect((await page.locator('h1').count()) === 1, `${where}: expected one h1`);
         expect(!(await sideways(page)), `${where}: scrolls sideways`);
         if (theme === 'light' || width === 390) await axe(page, where);
-        if (SHOTS && (lang !== 'pt' || path === '/follow')) await page.screenshot({ path: `${SHOTS}/${slug(path)}-${lang}-${theme}-${width}.png`, fullPage: true });
+        if (SHOTS) await page.screenshot({ path: `${SHOTS}/${slug(path)}-${lang}-${theme}-${width}.png`, fullPage: true });
       }
       if (theme === 'light' && width === 1280) {
         await page.goto(`${BASE}/follow`);
@@ -133,4 +133,4 @@ if (failures.length) {
   console.error(`After the yes check failed:\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`After the yes check passed: ${PAGES.length} pages, 3 languages, light and dark, 390 and 1280.`);
+console.log(`After the yes check passed: ${PAGES.length} pages, ${LANGS.length} languages, light and dark, 390 and 1280.`);

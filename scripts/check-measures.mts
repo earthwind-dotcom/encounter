@@ -25,7 +25,7 @@ const BASE = process.env.BASE ?? 'http://localhost:5047';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:measures runs against a local server only, not ${BASE}`);
 const ADMIN = process.env.MEASURES_ADMIN ?? 'measures-admin@example.test';
 const SHOTS = process.env.SHOTS;
-const LANGS = ['en', 'es', 'pt'] as const;
+const LANGS = ['en', 'es'] as const; // Portuguese isn't offered yet (OFFERED_LANGS)
 // Headless Chrome names itself in its user agent, and the beacon (rightly) ignores headless
 // browsers. Present as an ordinary phone or desktop browser so the counts arrive.
 const UA = (phone: boolean) =>
