@@ -1,6 +1,6 @@
 /**
  * Stage panel check: answering "Where are you with following Jesus?" shows the matching panel in
- * place, in English, Spanish and Portuguese; "I'd rather not say" clears it; and the opt-in button
+ * place, in English and Spanish; "I'd rather not say" clears it; and the opt-in button
  * lands on /talk with "I think I want to follow Jesus" preselected (nothing is sent from there).
  *
  *   PGLITE_DIR=<tmp dir> npx next dev -p 3563 &   then   BASE=http://localhost:3563 npm run check:stage
@@ -13,7 +13,8 @@ import { STAGE_COPY, STAGE_OPTIONS } from '../src/lib/stage-copy.ts';
 const BASE = process.env.BASE ?? 'http://localhost:3417';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`check:stage runs against a local server only, not ${BASE}`);
 const SHOTS = process.env.SHOTS;
-const LANGS = ['en', 'es', 'pt'] as const;
+// The languages on offer: a saved Portuguese choice opens the English page since Dec 2026 (src/lib/i18n.ts).
+const LANGS = ['en', 'es'] as const;
 const label = (id: string, l: (typeof LANGS)[number]) => STAGE_OPTIONS.find((o) => o.id === id)!.label[l];
 
 const failures: string[] = [];

@@ -205,6 +205,8 @@ Notes:
 | `browser (layout-forum)` | phone layout, group forums |
 | `browser (groups)` | join links, leaders' tools, course groups, syllabus, films, actions, page cache |
 | `browser (reader)` | the lesson reader, finishing, the first-night track, Claude, the activity record |
+| `browser (member)` | a member's home, the course path, the You page, the indexes, going deeper |
+| `browser (shell)` | the app's frame and tab bar, the stage panel, after the yes, saving as you type, the measures desk |
 | `postgres` | the database tests on a real Postgres 16 |
 | `app` | nothing of its own: green only when every part above is green. **This is the one the merge rule and the deploy wait for** |
 
