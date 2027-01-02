@@ -17,7 +17,7 @@ export interface LandShot {
   /** In the light theme every place is a bright morning with dark words on it; in the dark one it's the hour before dawn. */
   light: Veil;
   dark: Veil;
-  /** The same frame graded for the light theme, where a pale veil over the night one would only turn it grey. */
+  /** A dusk photo's own daylight version for the light theme, where a pale veil over the dusk one would only turn it grey. */
   day?: { src: string; phone: string };
   credit: Pick<Photo, 'place' | 'credit' | 'license' | 'href'> & { plate?: Photo['plate'] };
 }
@@ -37,11 +37,11 @@ export const LAND = {
   },
   lake: {
     src: f('lake').src, ratio: 2400 / 1329, phone: { src: f('lake').phone, ratio: 864 / 1329, x: 0.5 },
-    x: 0.6, y: [0, 1], zoom: [1.02, 1.14], light: { ink: [0.97, 0.985, 1], all: 0.46, low: 0.12 }, dark: { ink: NIGHT, all: 0.52, low: 0.5 }, credit: PHOTOS.invite!,
+    x: 0.12, y: [0, 0.7], zoom: [1.28, 1.36], light: { ink: [1, 0.975, 0.94], all: 0.06, low: 0.1 }, dark: { ink: NIGHT, all: 0.52, low: 0.5 }, day: f('lake-morning'), credit: PHOTOS.invite!,
   },
   synagogue: {
     src: f('synagogue').src, ratio: 2000 / 1332, phone: { src: f('synagogue').phone, ratio: 840 / 1332, x: 0.6 },
-    x: 0.5, y: [0.1, 0.9], zoom: [1.06, 1.12], light: { ink: PALE, all: 0.4, low: 0.2 }, dark: { ink: NIGHT, all: 0.62, low: 0.3 }, credit: PHOTOS.course!,
+    x: 0.5, y: [0.1, 0.9], zoom: [1.06, 1.12], light: { ink: PALE, all: 0.14, low: 0.08 }, dark: { ink: NIGHT, all: 0.62, low: 0.3 }, day: f('synagogue-morning'), credit: PHOTOS.course!,
   },
   /** The hillside over the lake that tradition gives to the Sermon on the Mount. */
   hillside: {
@@ -50,11 +50,11 @@ export const LAND = {
   },
   walls: {
     src: f('walls').src, ratio: 2000 / 1278, phone: { src: f('walls').phone, ratio: 840 / 1278, x: 0.5 },
-    x: 0.5, y: [0.1, 0.9], zoom: [1.06, 1.12], light: { ink: PALE, all: 0.4, low: 0.2 }, dark: { ink: NIGHT, all: 0.62, low: 0.3 }, credit: PHOTOS.about!,
+    x: 0.5, y: [0.1, 0.9], zoom: [1.06, 1.12], light: { ink: PALE, all: 0.14, low: 0.08 }, dark: { ink: NIGHT, all: 0.62, low: 0.3 }, credit: PHOTOS.about!,
   },
   boat: {
     src: f('boat').src, ratio: 2400 / 1290, phone: { src: f('boat').phone, ratio: 870 / 1376, x: 0.5 },
-    x: 0.5, y: [0, 1], zoom: [1.04, 1.16], light: { ink: PALE, all: 0.4, low: 0.2 }, dark: { ink: NIGHT, all: 0.56, low: 0.34 }, credit: CINEMA.boat,
+    x: 0.5, y: [0, 1], zoom: [1.04, 1.16], light: { ink: PALE, all: 0.08, low: 0.08 }, dark: { ink: NIGHT, all: 0.56, low: 0.34 }, day: f('boat-morning'), credit: CINEMA.boat,
   },
 } satisfies Record<string, LandShot> as Record<'arbel' | 'lake' | 'synagogue' | 'hillside' | 'walls' | 'boat', LandShot>;
 export type SceneName = keyof typeof LAND;

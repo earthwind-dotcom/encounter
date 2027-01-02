@@ -140,6 +140,33 @@ export function LessonPage({
     </div>
   );
 
+  const start = (
+    <p className="sans text-center text-small text-[var(--ink-soft)]">
+      <Link href={lhref(lang, gate.startHref)} className="hit">{labels.start}</Link>
+    </p>
+  );
+  if (locked && scene)
+    return (
+      <article>
+        {ld}
+        <Land scenes={[scene]} className="ld-lesson ld-locked">
+          <div data-scene={scene} className="ld-on ld-open shell">
+            {head}
+            {phoneByline}
+            <Slab className="ld-question" r={30}>{ask}</Slab>
+            <SceneCredit scene={scene} lang={lang} />
+          </div>
+          <div className="ld-book shell">
+            <div className="ld-paper" data-paper="">
+              <StepsPreview steps={steps} label={labels.steps} textLang={textLang} />
+              {gate.join}
+              {gate.extra}
+              {start}
+            </div>
+          </div>
+        </Land>
+      </article>
+    );
   if (locked) {
     return (
       <article className="shell pb-28 pt-6 lg:pb-10 lg:pt-8">
@@ -151,9 +178,7 @@ export function LessonPage({
           <StepsPreview steps={steps} label={labels.steps} textLang={textLang} />
           {gate.join}
           {gate.extra}
-          <p className="sans text-center text-small text-[var(--ink-soft)]">
-            <Link href={lhref(lang, gate.startHref)} className="hit">{labels.start}</Link>
-          </p>
+          {start}
         </div>
       </article>
     );

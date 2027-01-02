@@ -5,7 +5,7 @@
  * comes up like a tide with the section it belongs to, and the glass (liquid.ts) is cut from it: it swells toward the pointer,
  * gives under a press and runs together along a strand. Only transform, translate and opacity move. Every scene is a real place, credited in its own section. Without scripts the sections stand on plain grounds.
  */
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Hand } from './hand';
 import { Liquid, Spring, type Group, type Pool, type Rect, type Scene as Drawn, type Shape } from './liquid';
 import { LAND, type SceneName } from './scenes';
@@ -22,6 +22,28 @@ const PAD = 32;
 
 const reach = (px: number, py: number, x: number, y: number, w: number, h: number, far: number) =>
   Math.max(0, 1 - Math.hypot(Math.max(0, Math.abs(px - x) - w / 2), Math.max(0, Math.abs(py - y) - h / 2)) / far);
+
+/**
+ * Gives every scene the photo of its theme: the one picked by hand if there is one, or the system's. The page holds the addresses
+ * back in data-, so no other photo is asked for first. It runs as the page is read (START), and again when the theme changes.
+ * It is turned into text for that, so it uses nothing from outside itself.
+ */
+function hang(stage: Element, phone: string, night: string) {
+  const d = document.documentElement;
+  try {
+    const t = localStorage.getItem('enc-theme');
+    if (!d.dataset.theme && (t === 'light' || t === 'dark')) d.dataset.theme = t;
+  } catch {}
+  const by = d.dataset.theme;
+  for (const s of stage.querySelectorAll<HTMLSourceElement>('source')) {
+    const at = s.dataset.at ?? '';
+    const media = !at.includes('n') ? phone : by === 'light' ? 'not all' : [at.includes('p') && phone, by !== 'dark' && night].filter(Boolean).join(' and ') || 'all';
+    if (s.media !== media) s.media = media;
+    if (!s.srcset) s.srcset = s.dataset.src ?? '';
+  }
+  for (const i of stage.querySelectorAll('img')) if (!i.getAttribute('src')) i.src = i.dataset.src ?? '';
+}
+const START = `(${hang.toString()})(document.currentScript.parentElement,${JSON.stringify(PHONE)},${JSON.stringify(NIGHT)})`;
 
 /** One piece of glass: an element with data-drop, or a button standing in one. */
 class Plate {
@@ -97,7 +119,13 @@ function morning(dark: boolean, t: number) {
   return { ink: a.ink.map((c, i) => mix(c, b.ink[i], t)) as [number, number, number], all: mix(a.all, b.all, t), low: mix(a.low, b.low, t) };
 }
 
-export function Land({ scenes, className = '', children }: { scenes: SceneName[]; className?: string; children: ReactNode }) {
+/** Where a scene's photo starts, for the style sheet: the same place the scripts put it, so it doesn't jump when they arrive. */
+const crop = (n: SceneName): CSSProperties => {
+  const { ratio, phone, x, y, zoom, glow } = LAND[n];
+  return { '--r': ratio, '--rp': phone.ratio, '--x': x, '--xp': phone.x, '--y': y[0], '--z': zoom[0], ...(glow && { '--gx': glow[0], '--gy': glow[1] }) } as CSSProperties;
+};
+
+export function Land({ scenes, className = '', style, children }: { scenes: SceneName[]; className?: string; style?: CSSProperties; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = root.current!;
@@ -123,14 +151,7 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
     let until = 0;
     let stale = true;
     const isDark = () => doc.dataset.theme === 'dark' || (doc.dataset.theme !== 'light' && night.matches);
-    // A scene with a day and a night photo follows the system by itself; a theme picked by hand is told here.
-    const sky = () => {
-      const by = doc.dataset.theme;
-      for (const s of stage.querySelectorAll<HTMLSourceElement>('source[data-night]')) {
-        const media = by === 'light' ? 'not all' : [s.dataset.night, by !== 'dark' && NIGHT].filter(Boolean).join(' and ') || 'all';
-        if (s.media !== media) s.media = media;
-      }
-    };
+    const sky = () => hang(stage, PHONE, NIGHT);
     const ptr = { x: -999, y: -999, on: false, down: null as Element | null };
     const lit = new Spring(0, 120, 20);
     const waves: { x: number; y: number; t: number; k: number }[] = [];
@@ -157,6 +178,7 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
       last = t;
       if (stale) {
         stale = false;
+        held?.hand!.fit();
         for (const w of waters) w.measure();
       }
       let busy = false;
@@ -285,7 +307,11 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
         else pools.push(pool);
       }
       if (sheet) el.toggleAttribute('data-glass', sheet.draw(pools, view));
-      if (own && held && front) held.el.toggleAttribute('data-wet', own.draw([front], view));
+      if (own && held && front) {
+        // The canvas is hidden until its photo is here, so the draw that shows it had no size to draw in: once more, now that it has.
+        const dry = !held.el.hasAttribute('data-wet');
+        if (held.el.toggleAttribute('data-wet', own.draw([front], view)) && dry) nudge();
+      }
     }
 
     const point = (e: PointerEvent) => {
@@ -359,21 +385,33 @@ export function Land({ scenes, className = '', children }: { scenes: SceneName[]
   }, []);
 
   return (
-    <div className={`ld ${className}`} ref={root}>
+    <div className={`ld ${className}`} style={style} ref={root}>
       <div className="ld-stage" aria-hidden="true">
         {scenes.map((n, i) => (
-          <div key={n} className="ld-sc" data-sc={n}>
-            {/* Already sized and compressed; the glass reads the same file. */}
+          <div key={n} className="ld-sc" data-sc={n} style={crop(n)}>
+            {/* Already sized and compressed; the glass reads the same file. `hang` fills in the addresses. */}
             <picture className="ld-pic">
-              {LAND[n].day && <source data-night={PHONE} media={`${PHONE} and ${NIGHT}`} srcSet={LAND[n].phone.src} />}
-              {LAND[n].day && <source data-night="" media={NIGHT} srcSet={LAND[n].src} />}
-              <source media={PHONE} srcSet={LAND[n].day?.phone ?? LAND[n].phone.src} />
-              <img src={LAND[n].day?.src ?? LAND[n].src} alt="" fetchPriority={i ? 'low' : 'high'} loading={i ? 'lazy' : 'eager'} />
+              {LAND[n].day && <source data-at="np" data-src={LAND[n].phone.src} suppressHydrationWarning />}
+              {LAND[n].day && <source data-at="n" data-src={LAND[n].src} suppressHydrationWarning />}
+              <source data-at="p" data-src={LAND[n].day?.phone ?? LAND[n].phone.src} suppressHydrationWarning />
+              <img data-src={LAND[n].day?.src ?? LAND[n].src} alt="" fetchPriority={i ? 'low' : 'high'} loading={i ? 'lazy' : 'eager'} suppressHydrationWarning />
             </picture>
+            {!i && (
+              <noscript>
+                <picture className="ld-pic">
+                  {LAND[n].day && <source media={`${PHONE} and ${NIGHT}`} srcSet={LAND[n].phone.src} />}
+                  {LAND[n].day && <source media={NIGHT} srcSet={LAND[n].src} />}
+                  <source media={PHONE} srcSet={LAND[n].day?.phone ?? LAND[n].phone.src} />
+                  <img src={LAND[n].day?.src ?? LAND[n].src} alt="" />
+                </picture>
+              </noscript>
+            )}
             <i className="dim" />
             <i className="low" />
           </div>
         ))}
+        {/* Our own text, nothing typed by a person. It is for the page as it's read; after that the effect below hangs the photos. */}
+        <script type={typeof window === 'undefined' ? undefined : 'text/plain'} dangerouslySetInnerHTML={{ __html: START }} suppressHydrationWarning />
       </div>
       {children}
     </div>

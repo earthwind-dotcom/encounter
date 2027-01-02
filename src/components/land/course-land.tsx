@@ -73,6 +73,9 @@ export function CourseLand({ lang, kicker, title, dek, dekShort, parts, member, 
                 {member && started ? pick(L.continue, lang) : pick(L.begin, lang)}<span className="sr-only">: {pick(L.session, lang)} {here.n}, {here.title}</span> <ArrowRight size={16} aria-hidden="true" />
               </Link>
             )}
+            {allDone && (
+              <Link href={lhref(lang, finish.href)} className="btn !px-7 !py-3.5">{finish.title} <ArrowRight size={16} aria-hidden="true" /></Link>
+            )}
             <p className="sans">
               {member && <b>{progressLabel}</b>}
               {facts.join(' · ')}

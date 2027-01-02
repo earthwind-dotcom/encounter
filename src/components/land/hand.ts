@@ -8,6 +8,16 @@ import { Spring, type Group, type Rect, type Shape } from './liquid';
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 const smooth = (x: number) => x * x * (3 - 2 * x);
 
+/** The sun rolls to its place once a day, not on every visit. The day is kept on this device only. */
+function firstToday() {
+  const day = new Date().toDateString();
+  try {
+    if (localStorage.getItem('enc-sun') === day) return false;
+    localStorage.setItem('enc-sun', day);
+  } catch {}
+  return true;
+}
+
 export class Hand {
   private arc: HTMLElement;
   private bead: HTMLElement;
@@ -33,14 +43,17 @@ export class Hand {
     this.bead = el.querySelector<HTMLElement>('.ld-bead')!;
     this.glow = el.querySelector<HTMLElement>('.ld-glow')!;
     const marks = [...el.querySelectorAll<HTMLElement>('.ld-marks li')];
+    const open = () => marks[this.sel].querySelector('a')!.click();
     this.n = marks.length;
     this.states = marks.map((m) => m.dataset.state ?? 'ahead');
     this.start = this.sel = Number(el.dataset.hand);
     this.pos = new Spring(this.start, 70, 15);
     const on = { signal: this.off.signal };
+    let from: [number, number] | null = null;
     this.bead.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       this.held = true;
+      from = [e.clientX, e.clientY];
       this.roll = null;
       this.press.to = 1;
       this.bead.setPointerCapture(e.pointerId);
@@ -48,6 +61,9 @@ export class Hand {
     }, on);
     this.bead.addEventListener('pointermove', (e) => {
       if (!this.held) return;
+      // A finger is never quite still: until it has gone a little way this is a tap.
+      if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 7) return;
+      from = null;
       this.pos.snap(this.from(e.clientX, e.clientY));
       this.pick(Math.round(this.pos.x));
       this.settled = false;
@@ -61,14 +77,20 @@ export class Hand {
       wake(200);
     };
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) this.bead.addEventListener(t, up, on);
+    // A tap on the sun opens the session it stands at, as its number would.
+    this.bead.addEventListener('click', () => {
+      if (from) open();
+      from = null;
+    }, on);
     this.bead.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') return open();
       const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 3, PageDown: -3, Home: -99, End: 99 }[e.key];
       if (!d) return;
       e.preventDefault();
       this.go(this.sel + d);
     }, on);
-    // A tap on a mark brings the sun there; the card then opens it. With the keyboard, or a second tap, the mark opens its session.
-    this.arc.addEventListener('click', (e) => {
+    // A tap on a mark brings the sun there; the card, or a tap on the sun, then opens it. With the keyboard the mark opens its session.
+    el.addEventListener('click', (e) => {
       const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-session]');
       if (!li || !e.detail || e.metaKey || e.ctrlKey || e.shiftKey) return;
       const i = marks.indexOf(li);
@@ -78,7 +100,7 @@ export class Hand {
       this.go(i);
     }, { ...on, capture: true });
     el.addEventListener('sungo', (e) => this.go((e as CustomEvent<number>).detail), on);
-    if (!calm() && scrollY < 200) {
+    if (!calm() && scrollY < 200 && firstToday()) {
       this.pos.snap(Math.max(-0.45, this.start - 5));
       this.roll = { from: this.pos.x, to: this.start, t: performance.now() + 120, ms: 1700 };
     }
@@ -132,6 +154,27 @@ export class Hand {
     }
     if (this.falling) busy = this.fall.step(h) || busy;
     return busy;
+  }
+
+  /** Keeps the words clear of the numbers, whatever the screen, the name and the reader's text size. */
+  fit() {
+    const r = this.arc.getBoundingClientRect();
+    const h1 = this.arc.querySelector<HTMLElement>('h1')!;
+    const lines = [...this.arc.querySelectorAll<HTMLElement>('.ld-now, .ld-state')];
+    for (const e of [h1, ...lines]) e.style.fontSize = '';
+    this.el.removeAttribute('data-lift');
+    /** How wide a line may be whose top is this far up the arc: between the numbers on both sides. */
+    const room = (top: number, keep = r.width < 500 ? 20 : 30) => 2 * ((r.width / 2) * Math.sqrt(Math.max(0, 1 - clamp((r.bottom - top + 4) / r.height, 0, 1) ** 2)) - keep);
+    for (const e of lines) {
+      const a = e.getBoundingClientRect();
+      // The last line lies beside the ends of the arc, where the sun is wider than a number.
+      const wide = room(a.top + a.height * 0.15, e === lines[1] ? 33 : undefined);
+      if (a.width > wide) e.style.fontSize = `${Math.max(12, (parseFloat(getComputedStyle(e).fontSize) * wide) / a.width).toFixed(1)}px`;
+    }
+    const b = h1.getBoundingClientRect();
+    if (b.width <= room(b.top)) return;
+    this.el.setAttribute('data-lift', '');
+    if (h1.scrollWidth > h1.clientWidth) h1.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(h1).fontSize) * Math.max(0.76, h1.clientWidth / h1.scrollWidth) * 10) / 10}px`;
   }
 
   /** Reads where the arch is, and puts the bead on it. */

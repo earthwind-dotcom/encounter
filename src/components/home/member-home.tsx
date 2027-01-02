@@ -126,6 +126,12 @@ const H = {
   inSession: { en: 'In this session', es: 'En esta sesión', pt: 'Nesta sessão' },
   inLesson: { en: 'In this lesson', es: 'En esta lección', pt: 'Nesta lição' },
   stepsCount: { en: '{n} steps', es: '{n} pasos', pt: '{n} passos' },
+  backTo: { en: 'Back to session {n}', es: 'Volver a la sesión {n}', pt: 'Voltar à sessão {n}' },
+  back: { en: 'Back', es: 'Volver', pt: 'Voltar' },
+  lineDone: { en: 'You’ve done this one', es: 'Ya hiciste esta', pt: 'Você já fez esta' },
+  lineAhead: { en: 'Still ahead of you', es: 'Todavía por delante', pt: 'Ainda pela frente' },
+  partAll: { en: 'All done', es: 'Completa', pt: 'Completa' },
+  allThirteen: { en: 'All thirteen', es: 'Las trece', pt: 'As treze' },
   partDone: { en: '{d} of {t} done in this part', es: '{d} de {t} hechas en esta parte', pt: '{d} de {t} feitas nesta parte' },
   groupMeets: { en: 'Your group meets {day}.', es: 'Tu grupo se reúne el {day}.', pt: 'Seu grupo se reúne {day}.' },
   nextNight: { en: 'Next group night', es: 'Próxima noche de grupo', pt: 'Próximo encontro do grupo' },
@@ -275,13 +281,15 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
   const library = visits.library ? describeItem(visits.library.itemKey, lang) : null;
   const first = user.name.trim().split(/\s+/)[0] || user.name;
 
+  const start = Math.max(0, hereN ? sessions.findIndex((x) => x.n === hereN) : sessions.length - 1);
+
   return (
-    <Land scenes={['arbel', 'hillside']} className="ld-home">
+    <Land scenes={['arbel', 'hillside']} className="ld-home" style={{ ['--sun' as string]: Math.cos(Math.PI * (1 - (start + 0.5) / sessions.length)) }}>
       {/* 1. Where you are this morning, and the one next thing. */}
       <Morning
         lang={lang}
         items={items}
-        start={Math.max(0, hereN ? sessions.findIndex((x) => x.n === hereN) : sessions.length - 1)}
+        start={start}
         startBase={startWalk.base}
         startSteps={startWalk.steps}
         startLang={startWalk.lang}
@@ -289,28 +297,24 @@ export async function MemberHome({ user, lang }: { user: User; lang: Lang }) {
         greeting={c(isNew ? 'welcome' : 'welcomeBack').replace('{name}', first)}
         progress={<><b>{rings.course.done}</b> {c('of')} {rings.course.total} {pick(COURSES.course.labels.unitsDone, lang)}</>}
         labels={{
-          title: c('mapTitle'), session: t('session', lang), done: c('stateDone'), here: c('stateHere'), ahead: c('stateAhead'), open: c('open'),
+          title: c('mapTitle'), session: t('session', lang), all: c('allThirteen'), done: c('stateDone'), here: c('stateHere'), ahead: c('stateAhead'), open: c('open'), back: c('backTo'), backAll: c('back'), line: { done: c('lineDone'), ahead: c('lineAhead') },
           steps: target.mode !== 'finished' && target.mode !== 'start' && target.track !== 'course' ? c('inLesson') : c('inSession'), stepDone: t('statusDone', lang), stepHere: c('youWereAt').toLowerCase(),
         }}
-        plates={
-          <>
-            {practiced && (
-              <Link href={lhref(lang, practicedGuide ? `/practices/${practicedGuide.slug}` : `/course/${practiced.n}#practice`)} className="drop ld-plate" data-drop="" data-r="24">
-                <span className="ld-label">{c('practice')}</span>
-                <span className="ld-plate-t">{practicedGuide?.title ?? practiced.practice}</span>
-              </Link>
-            )}
-            {hq && (
-              <Link href={lhref(lang, `/questions/${hq.slug}`)} className="drop ld-plate" data-drop="" data-r="24">
-                <span className="ld-label">{c('hqFrom').replace('{n}', String(hqSession))}</span>
-                <span className="ld-plate-t">{hq.title}</span>
-              </Link>
-            )}
-            <Link href={lhref(lang, jottings[0]?.href ?? '/study/notebook')} className="drop ld-plate" data-drop="" data-r="24">
-              <span className="ld-label">{t('notebook', lang)}</span>
-              <span className="ld-plate-t">{jottings[0]?.context ?? c('notebookStart')}</span>
-            </Link>
-          </>
+        finished={rings.course.done === rings.course.total}
+        side={
+          <Link href={lhref(lang, '/course')} className="drop ld-parts max-lg:!hidden" data-drop="" data-r="32">
+            <span className="ld-label">{c('mapTitle')}</span>
+            {parts.map((x) => {
+              const n = x.sessions.filter((q) => q.state === 'done').length;
+              return (
+                <span key={x.id} className="ld-parts-row" data-here={x.sessions.some((q) => q.state === 'here') ? '' : undefined}>
+                  <b>{x.title}</b>
+                  <span>{n === x.sessions.length ? c('partAll') : `${n} ${c('of')} ${x.sessions.length}`}</span>
+                  <i aria-hidden="true">{x.sessions.map((q) => <i key={q.n} data-state={q.state} />)}</i>
+                </span>
+              );
+            })}
+          </Link>
         }
         credit={<SceneCredit scene="arbel" lang={lang} />}
       />

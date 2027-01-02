@@ -16,12 +16,12 @@ import { Strand } from './parts';
 export interface MorningStep { id: string; text: string; state: 'done' | 'here' | 'todo' }
 export interface MorningItem { n: number; title: string; question: string; where: string; state: NodeState; steps: MorningStep[]; textLang: Lang }
 export interface MorningLabels {
-  title: string; session: string; done: string; here: string; ahead: string; open: string; steps: string; stepDone: string; stepHere: string;
+  title: string; session: string; all: string; done: string; here: string; ahead: string; open: string; steps: string; back: string; backAll: string; line: Record<'done' | 'ahead', string>; stepDone: string; stepHere: string;
 }
 
-export function Morning({ items, start, startBase, startCard, startSteps, startLang, greeting, progress, plates, credit, labels, lang }: {
+export function Morning({ items, start, startBase, startCard, startSteps, startLang, greeting, progress, finished, side, credit, labels, lang }: {
   items: MorningItem[]; start: number; startBase: string; startCard: ReactNode; startSteps: MorningStep[]; startLang: Lang;
-  greeting: string; progress: ReactNode; plates: ReactNode; credit: ReactNode; labels: MorningLabels; lang: Lang;
+  greeting: string; progress: ReactNode; finished: boolean; side: ReactNode; credit: ReactNode; labels: MorningLabels; lang: Lang;
 }) {
   const root = useRef<HTMLElement>(null);
   const [at, setAt] = useState(start);
@@ -40,7 +40,6 @@ export function Morning({ items, start, startBase, startCard, startSteps, startL
   const first = at === start;
   const steps = first ? startSteps : it.steps;
   const base = first ? startBase : `/course/${it.n}`;
-  const home = items[start];
   return (
     <section ref={root} data-scene="arbel" data-pool="hand" data-hand={start} className="ld-on ld-first shell">
       <canvas aria-hidden="true" className="pool-c" />
@@ -48,27 +47,16 @@ export function Morning({ items, start, startBase, startCard, startSteps, startL
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100A50 100 0 0 1 100 100" /></svg>
         <div className="ld-horizon" data-horizon="" aria-hidden="true" />
         <i className="ld-glow" style={place(start)} aria-hidden="true" />
-        <nav aria-label={labels.title} className="ld-marks">
-          <ol>
-            {items.map((s, i) => (
-              <li key={s.n} data-session={s.n} data-state={s.state} data-at={i === at ? '' : undefined} style={place(i)}>
-                <Link href={lhref(lang, `/course/${s.n}`)} prefetch={false} aria-label={`${labels.session} ${s.n}: ${s.title}, ${word[s.state]}`} aria-current={s.state === 'here' ? 'step' : undefined} title={s.title}>
-                  <span>{s.n}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <div className="ld-arc-in">
+          <h1>{greeting}</h1>
+          <p className="ld-now" aria-hidden="true">{finished && first ? labels.all : <>{labels.session} <b>{it.n}</b></>}</p>
+          <p className="ld-state">{it.state === 'here' || first ? progress : labels.line[it.state]}</p>
+        </div>
         <div
           className="ld-bead" style={place(start)} role="slider" tabIndex={0} aria-label={labels.title} aria-valuemin={1} aria-valuemax={items.length} aria-valuenow={at + 1}
           aria-valuetext={`${labels.session} ${it.n}: ${it.title}, ${word[it.state]}`}
         >
           <span aria-hidden="true">{it.n}</span>
-        </div>
-        <div className="ld-arc-in">
-          <h1>{greeting}</h1>
-          <p className="ld-now" aria-hidden="true">{labels.session} <b>{it.n}</b></p>
-          <p className="ld-state">{it.state === 'here' || first ? progress : word[it.state]}</p>
         </div>
       </div>
 
@@ -84,13 +72,13 @@ export function Morning({ items, start, startBase, startCard, startSteps, startL
               <div className="ld-acts">
                 <Link href={lhref(lang, `/course/${it.n}`)} className="btn">{labels.open} {labels.session.toLowerCase()} {it.n} <ArrowRight size={16} aria-hidden="true" /></Link>
                 <button type="button" className="btn btn-ghost" onClick={() => root.current?.dispatchEvent(new CustomEvent('sungo', { detail: start }))}>
-                  {labels.session} {home.n}{home.state === 'here' && <>, {word.here}</>}
+                  {finished ? labels.backAll : labels.back.replace('{n}', String(items[start].n))}
                 </button>
               </div>
             </div>
           )}
         </div>
-        <div className="ld-plates">{plates}</div>
+        {side}
       </div>
 
       {steps.length > 0 && (
@@ -107,6 +95,18 @@ export function Morning({ items, start, startBase, startCard, startSteps, startL
           </Strand>
         </nav>
       )}
+      {/* The numbers on the arc. Last in the page: the sun, the card and the steps are the quicker way with a keyboard. */}
+      <nav aria-label={labels.title} className="ld-marks">
+        <ol>
+          {items.map((s, i) => (
+            <li key={s.n} data-session={s.n} data-state={s.state} data-at={i === at ? '' : undefined} style={place(i)}>
+              <Link href={lhref(lang, `/course/${s.n}`)} prefetch={false} aria-label={`${labels.session} ${s.n}: ${s.title}, ${word[s.state]}`} aria-current={s.state === 'here' ? 'step' : undefined} title={s.title}>
+                <span>{s.n}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
       {credit}
     </section>
   );

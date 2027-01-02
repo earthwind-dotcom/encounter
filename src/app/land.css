@@ -16,7 +16,11 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-sc + .ld-sc { will-change: transform; -webkit-mask: linear-gradient(transparent, #000 25.4%); mask: linear-gradient(transparent, #000 25.4%); }
 .ld-pic { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; will-change: transform; }
 .ld-pic img { display: block; width: 100%; height: auto; max-width: none; }
-.ld:not([data-live]) .ld-pic { width: max(100%, 168vh); left: 50%; translate: -50% 0; }
+/* Until the scripts run, the photo lies where they will find it (land.tsx, crop). */
+.ld:not([data-live]) .ld-pic { --W: calc(max(100vw, 100vh * var(--r)) * var(--z)); --W: calc(max(100vw, 100lvh * var(--r)) * var(--z)); width: var(--W); left: calc((100vw - var(--W)) * var(--x)); top: calc((100vh - var(--W) / var(--r)) * var(--y)); top: calc((100lvh - var(--W) / var(--r)) * var(--y)); }
+@media (max-aspect-ratio: 3/4) { .ld-sc { --r: var(--rp) !important; --x: var(--xp) !important; --gx: .5 !important; } }
+/* On the home page its light lies under the sun, and its far shore on the arc's horizon. */
+.ld-home:not([data-live]) .ld-sc:first-child .ld-pic { left: clamp(100vw - var(--W), 50vw + var(--sun) * .45 * min(100vw - 2 * var(--side), 1120px) - var(--gx) * var(--W), 0px); top: clamp(100vh - var(--W) / var(--r), var(--pt) + var(--ry) - var(--gy) * var(--W) / var(--r), 0px); top: clamp(100lvh - var(--W) / var(--r), var(--pt) + var(--ry) - var(--gy) * var(--W) / var(--r), 0px); }
 .ld-sc > i { position: absolute; inset: 0 0 auto; height: 100vh; height: 100lvh; color: light-dark(#fff6ea, #0c0c1c); opacity: .3; }
 .ld-sc > .dim { background: currentColor; }
 .ld-sc > .low { background: linear-gradient(transparent 20%, currentColor 75%); }
@@ -29,6 +33,9 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
   color: var(--ink);
 }
 .ld-on .kicker { color: var(--accent-ink); }
+.ld .path-practice a { color: var(--accent-ink); }
+.ld-open .byline-updated { color: var(--ink-soft); }
+.ld .ld-on .pill-ok, .ld .strand .pill-ok, .ld .slab .pill-ok { color: light-dark(#1c4a30, #b5e3c6); background: light-dark(rgb(251 250 243 / .84), rgb(20 30 30 / .76)); }
 /* One voice for everything that isn't the text itself: the plain face, in sentences. */
 .ld .kicker { font-family: var(--sans); font-size: var(--text-small); font-weight: 600; letter-spacing: -.004em; text-transform: none; }
 .ld h1, .ld-h2, .ld-part-head h2 { font-weight: 420; letter-spacing: -.032em; text-wrap: balance; }
@@ -54,7 +61,7 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .slab { isolation: isolate; }
 .slab, .drop { border-radius: var(--r, 28px); color: var(--ink); background: color-mix(in srgb, var(--paper) 78%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); box-shadow: inset 0 0 0 1px var(--glass-border), var(--drop); }
 .pool-c { position: absolute; z-index: -1; left: -32px; top: -32px; display: none; width: calc(100% + 64px); height: calc(100% + 64px); max-width: none; pointer-events: none; }
-.ld[data-glass] .slab, .ld[data-glass] .strand .drop, [data-wet] .ld-card, [data-wet] .ld-plate { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.ld[data-glass] .slab, .ld[data-glass] .strand .drop, [data-wet] .ld-card, [data-wet] .ld-parts { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 .ld[data-glass] .slab > .pool-c, .ld[data-glass] .strand > .pool-c, [data-wet] > .pool-c { display: block; }
 /* The buttons are glass of their own, drawn with the piece they stand on. */
 .ld[data-glass] .slab .btn, .ld[data-glass] .strand .btn, [data-wet] .btn { background: none; border-color: transparent; box-shadow: none; }
@@ -65,9 +72,14 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 @media (forced-colors: active) { .slab, .drop { border: 1px solid; } .ld-stage { opacity: 0; } }
 
 /* ---------- home: a morning you hold ---------- */
-.ld-first { isolation: isolate; display: grid; min-height: 100svh; align-content: space-between; gap: 1.5rem; padding-top: clamp(6.6rem, 13svh, 9rem); padding-bottom: 1rem; }
+.ld-home { --ry: clamp(13rem, 33svh, 22rem); --pt: clamp(6.6rem, 13svh, 9rem); --side: 40px; }
+@media (max-width: 900px) { .ld-home { --side: 16px; } }
+.ld-first { isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100svh; align-content: space-between; gap: 1.5rem; padding-top: var(--pt); padding-bottom: 1rem; }
 .ld-first > .pool-c { left: 50%; top: 0; width: 100vw; height: 100%; translate: -50% 0; }
-.ld-arc { --ry: clamp(13rem, 33svh, 22rem); position: relative; height: var(--ry); margin: 0 5%; }
+.ld-arc, .ld-marks { position: relative; grid-area: 1 / 1; height: var(--ry); margin: 0 5%; }
+/* The numbers lie on the arc, but come after the card in the page: with the keyboard the next thing to do is first. */
+.ld-marks { pointer-events: none; }
+.ld-marks a { pointer-events: auto; }
 .ld-arc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ld-arc path { fill: none; vector-effect: non-scaling-stroke; stroke: rgb(255 250 242 / .75); stroke-width: 6px; }
 [data-wet] .ld-arc svg { display: none; }
@@ -86,11 +98,16 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-bead:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
 .ld:not([data-live]) .ld-bead span, .ld-first:not([data-wet]) .ld-bead span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff1cf; }
 .ld-glow { position: absolute; z-index: -2; width: 480px; height: 480px; margin: -240px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 206 140 / .62), rgb(255 168 104 / .27) 36%, rgb(255 150 96 / .08) 68%, transparent); }
-.ld-arc-in { position: absolute; left: 14%; right: 14%; bottom: 3%; text-align: center; }
+.ld-arc-in { position: absolute; left: 14%; right: 14%; bottom: 3%; display: grid; justify-items: center; text-align: center; }
 .ld-arc-in::before { content: ""; position: absolute; z-index: -1; inset: -14% -6% -4%; background: radial-gradient(closest-side, light-dark(rgb(255 250 242 / .3), rgb(20 12 28 / .42)) 30%, transparent); pointer-events: none; }
 .ld-arc-in h1 { margin: 0; font-size: clamp(1.35rem, 1rem + 1vw, 1.85rem); font-weight: 450; line-height: 1.15; letter-spacing: -.015em; }
 .ld-now { margin: .1rem 0 0; font: 480 clamp(3.4rem, min(7.4vw, 14.5svh), 7rem)/1 var(--sans); letter-spacing: -.055em; }
 .ld-now b { font-weight: 480; }
+/* One line each, always: hand.ts makes the large one smaller when it would touch the numbers, and lifts a greeting that can't fit over the arc. */
+.ld-arc-in h1, .ld-now, .ld-state { white-space: nowrap; }
+.ld-first[data-lift] { padding-top: calc(var(--pt) + 2.5em); }
+.ld-first[data-lift]::before { content: ""; position: absolute; z-index: -3; inset: 0 0 auto; height: calc(var(--pt) + 6rem); background: linear-gradient(light-dark(transparent, rgb(18 13 30 / .5)) 75%, transparent); pointer-events: none; }
+.ld-first[data-lift] .ld-arc-in h1 { position: absolute; left: 50%; bottom: calc(var(--ry) + 1.6rem); max-width: calc(100vw - 2 * var(--side)); translate: -50% 0; overflow: hidden; text-overflow: ellipsis; padding-bottom: .15em; }
 .ld-state { margin: .55rem 0 0; font: 500 var(--text-ui)/1.3 var(--sans); color: var(--ink-soft); }
 .ld-state b { color: var(--ink); font-weight: 650; }
 /* Before dawn this line lies where the sky is brightest: a shade of its own, and the firmer ink. */
@@ -103,11 +120,17 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-card .ld-ask { margin-top: .55rem; font-size: clamp(1.1rem, 1rem + .35vw, 1.3rem); }
 .ld-where { margin: .55rem 0 0; font: 450 var(--text-small)/1.4 var(--sans); color: var(--ink-soft); }
 .ld-acts { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.15rem; }
-.ld-plates { display: grid; gap: 12px; }
-.ld-plate { display: grid; align-content: center; gap: .15rem; padding: .85rem 1.35rem; --r: 24px; }
-.ld-plate .ld-label { font-size: var(--text-micro); }
-.ld-plate-t { font: 600 1.0625rem/1.28 var(--sans); letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Wide screens: the four parts and how far along each is. Smaller ones have every session by name further down. */
+.ld-parts { display: grid; align-content: center; gap: .95rem; padding: 1.5rem 1.9rem 1.7rem; }
+.ld-parts-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .42rem 1rem; font: 450 var(--text-small)/1.25 var(--sans); color: var(--ink-soft); }
+.ld-parts-row b { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.012em; color: var(--ink); }
+.ld-parts-row > span { font-variant-numeric: tabular-nums; }
+.ld-parts-row > i { grid-column: 1 / -1; display: flex; gap: 5px; }
+.ld-parts-row > i > i { flex: 1; height: 5px; border-radius: 9px; background: light-dark(rgb(40 30 50 / .17), rgb(255 236 214 / .2)); }
+.ld-parts-row [data-state="done"] { background: light-dark(#b9602f, #f2a56f); }
+.ld-parts-row [data-state="here"] { background: linear-gradient(90deg, light-dark(#b9602f, #f2a56f) 45%, light-dark(rgb(40 30 50 / .17), rgb(255 236 214 / .2)) 45%); }
 .ld-steps .ld-label { margin: 0 0 .6rem .3rem; }
+@media (min-width: 1024px) { .ld-deck { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); } }
 /* The one line of a first screen that lies on open ground: firmer ink by day, with a breath of haze behind it. */
 .ld-on .ld-steps > .ld-label { position: relative; width: fit-content; color: light-dark(#1b1a24, var(--ink-soft)); }
 .ld-on .ld-steps > .ld-label::before { content: ""; position: absolute; z-index: -2; inset: -.9rem -1.6rem; background: radial-gradient(closest-side, light-dark(rgb(255 248 238 / .42), transparent) 35%, transparent); pointer-events: none; }
@@ -117,8 +140,6 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-walk .drop svg { flex: none; color: var(--accent-ink); }
 .drop:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
 @media (min-width: 900px) {
-  .ld-deck { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
-  .ld-plates { grid-auto-rows: 1fr; }
   .ld-card { min-height: 17.6rem; }
   .ld-walk { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .ld-walk .drop { justify-content: center; text-align: center; min-height: 62px; }
@@ -156,8 +177,8 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-cover h1 svg { display: none; }
 .ld-beads { z-index: 1; grid-column: 1; grid-row: calc(var(--i) * 2 + 2); display: flex; gap: 18px; width: fit-content; margin: .3rem 0 1.05rem; }
 .ld-beads .drop { position: relative; display: grid; place-items: center; width: 44px; height: 44px; --r: 40px; font: 650 .9375rem/1 var(--sans); font-variant-numeric: tabular-nums; }
-.ld-beads [data-state="done"], .ld-beads [data-state="here"] { color: #2a1708; }
-.ld:not([data-glass]) .ld-beads [data-state="done"], .ld:not([data-glass]) .ld-beads [data-state="here"] { background: #ffd9ae; }
+.ld-beads [data-state="done"], .ld-beads [data-state="here"], .ld-beads [data-signal="1"] { color: #2a1708; }
+.ld:not([data-glass]) .ld-beads [data-state="done"], .ld:not([data-glass]) .ld-beads [data-state="here"], .ld:not([data-glass]) .ld-beads [data-signal="1"] { background: #ffd9ae; }
 .ld-beads [data-state="here"] { width: 52px; height: 52px; margin-block: -4px; font-size: 1.125rem; }
 .ld-beads .drop::after { content: attr(data-name); position: absolute; z-index: 5; bottom: calc(100% + 12px); right: 50%; translate: 50% 4px; width: max-content; max-width: 16rem; padding: .5rem .95rem; border-radius: 16px; font: 560 var(--text-small)/1.25 var(--sans); text-align: center; color: light-dark(#fdf6ec, #1b1a24); background: light-dark(rgb(27 26 36 / .94), rgb(253 246 236 / .95)); opacity: 0; pointer-events: none; transition: opacity .14s, translate .2s var(--ease); }
 @media (hover: hover) { .ld-beads .drop:hover::after { opacity: 1; translate: 50% 0; } }
@@ -174,19 +195,19 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-cover-foot { display: grid; gap: 1.5rem; margin-top: auto; padding-top: 2.2rem; }
 .ld-dek { margin: 0; max-width: 58ch; font-size: var(--text-body); line-height: 1.55; color: var(--ink); text-wrap: pretty; }
 .ld-go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.3rem; }
-.ld-go p { margin: 0; font-size: var(--text-small); line-height: 1.45; color: var(--ink-soft); }
+.ld-go p { margin: 0; font-size: var(--text-small); line-height: 1.45; color: var(--ink); }
 .ld-go b { display: block; font-size: var(--text-ui); color: var(--ink); }
 .ld-cover > .ld-credit { margin: 1.4rem 0 0 auto; }
-.ld-cover::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; background: linear-gradient(light-dark(rgb(255 248 238 / .34), rgb(14 14 34 / .5)), light-dark(rgb(255 248 238 / .3), rgb(14 14 34 / .34)) 60%, transparent); pointer-events: none; }
+.ld-cover::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; background: linear-gradient(light-dark(rgb(255 248 238 / .1), rgb(14 14 34 / .5)), light-dark(rgb(255 248 238 / .16), rgb(14 14 34 / .34)) 60%, transparent); pointer-events: none; }
 @media (min-width: 1000px) { .ld-cover-foot { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3rem; } }
 
 .ld-part { padding-block: 20vh 14vh; display: grid; gap: 1.8rem; }
 /* Shade falls in from the side the words are on and is gone by the glass: the photo keeps its daylight everywhere else. */
 .ld-part-head { position: relative; isolation: isolate; }
-.ld-part-head::before { content: ""; position: absolute; z-index: -1; inset: -10rem -16px -5rem; background: linear-gradient(transparent, light-dark(rgb(255 248 238 / .66), rgb(18 13 30 / .7)) 9rem calc(100% - 7rem), transparent); pointer-events: none; }
+.ld-part-head::before { content: ""; position: absolute; z-index: -1; inset: -10rem -16px -5rem; background: linear-gradient(transparent, light-dark(rgb(255 248 238 / .46), rgb(18 13 30 / .7)) 9rem calc(100% - 7rem), transparent); pointer-events: none; }
 .ld-part > .ld-stops { z-index: 1; }
 .ld-part-head h2 { margin: .5rem 0 0; font-size: clamp(2.5rem, 1.3rem + 4.2vw, 5rem); line-height: .98; }
-.ld-part-head > p:first-child { margin: 0; font-size: var(--text-ui); font-weight: 600; color: var(--accent-ink); }
+.ld-part-head > p:first-child { margin: 0; font-size: var(--text-ui); font-weight: 600; color: light-dark(var(--ink), var(--accent-ink)); }
 .ld-part-head .ld-ask { color: var(--ink); max-width: 26ch; }
 .ld-part-head .ld-credit { margin-top: 1.6rem; max-width: 19rem; flex-direction: column; }
 .ld-stops { margin-inline: -4px; }
@@ -207,8 +228,8 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
   /* On the wide page it belongs to the whole part, from the window's edge, and never reaches into the one before. */
   .ld-part-head::before { display: none; }
   .ld-part { position: relative; isolation: isolate; }
-  .ld-part::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; pointer-events: none; background: linear-gradient(90deg, light-dark(rgb(255 248 238 / .68), rgb(18 13 30 / .7)) 40%, light-dark(rgb(255 248 238 / .36), rgb(18 13 30 / .4)) 52%, transparent 66%); -webkit-mask: linear-gradient(transparent, #000 15% 84%, transparent); mask: linear-gradient(transparent, #000 15% 84%, transparent); }
-  .ld-part.is-flipped::before { background: linear-gradient(270deg, light-dark(rgb(255 248 238 / .68), rgb(18 13 30 / .7)) 42%, light-dark(rgb(255 248 238 / .36), rgb(18 13 30 / .4)) 54%, transparent 68%); }
+  .ld-part::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; pointer-events: none; background: linear-gradient(90deg, light-dark(rgb(255 248 238 / .42), rgb(18 13 30 / 0.7)) 0%, light-dark(rgb(255 248 238 / .4), rgb(18 13 30 / 0.68)) 24%, light-dark(rgb(255 248 238 / .3), rgb(18 13 30 / 0.52)) 40%, light-dark(rgb(255 248 238 / .16), rgb(18 13 30 / 0.3)) 54%, light-dark(rgb(255 248 238 / .05), rgb(18 13 30 / 0.1)) 68%, transparent 82%); -webkit-mask: linear-gradient(transparent, #000 15% 84%, transparent); mask: linear-gradient(transparent, #000 15% 84%, transparent); }
+  .ld-part.is-flipped::before { background: linear-gradient(270deg, light-dark(rgb(255 248 238 / .42), rgb(18 13 30 / 0.7)) 0%, light-dark(rgb(255 248 238 / .4), rgb(18 13 30 / 0.68)) 24%, light-dark(rgb(255 248 238 / .3), rgb(18 13 30 / 0.52)) 40%, light-dark(rgb(255 248 238 / .16), rgb(18 13 30 / 0.3)) 54%, light-dark(rgb(255 248 238 / .05), rgb(18 13 30 / 0.1)) 68%, transparent 82%); }
   .ld-stops li { padding: .55rem 1.1rem .55rem 1.2rem; }
 }
 .path-finish { padding-block: 0 1.5rem; }
@@ -235,6 +256,16 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
 .ld-paper { position: relative; padding: 1.25rem 1.1rem 2.5rem; margin-inline: -16px; border-radius: 26px 26px 0 0; background: light-dark(#fbf6ee, #16131e); box-shadow: 0 -18px 50px -30px rgb(20 8 20 / .6), var(--drop); }
 .ld-paper > * + * { margin-top: 1.5rem; }
 .ld-paper .reading-sheet { border-top: 0; padding-top: 1rem; }
+/* The small lines under a session's title cross sky, hills and stonework: the photo goes soft behind them, with no edge to see. */
+/* No entrance of its own (the title has one): an animated parent would keep the blur from reaching the photo. */
+.ld-open header { position: relative; animation: none; }
+.ld-open header::before { content: ""; position: absolute; z-index: -1; inset: 40% -2.5rem -1.2rem; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); -webkit-mask: linear-gradient(transparent, #000 45% 82%, transparent), linear-gradient(90deg, transparent, #000 2.5rem 55%, transparent 88%); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 45% 82%, transparent) intersect, linear-gradient(90deg, transparent, #000 2.5rem 55%, transparent 88%); pointer-events: none; }
+.ld-open header svg { flex: none; }
+@media (max-width: 1023px) { .ld-locked .ld-open > .byline { margin-top: .55rem; } }
+/* A session you need an account for: the same place and the same paper, with what's inside and the way in. */
+.ld-locked .ld-paper { max-width: 60rem; margin-inline: auto; }
+.ld-locked .ld-paper > section:first-child { border-top: 0; padding-top: .4rem; }
+.ld-locked .ld-paper .paper { background: none; box-shadow: none; border: 1px solid var(--rule-strong); }
 .ld-after { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
 .ld-after > p:last-child > * { padding: .5rem 1rem; border-radius: 999px; color: light-dark(#1b1a24, #fbf3e7); background: light-dark(rgb(255 250 243 / .86), rgb(20 16 30 / .72)); }
 .ld-after > .paper, .ld-after > section > .paper, .ld-after .notebook-sheet { background-color: light-dark(rgb(251 246 238 / .95), rgb(22 19 30 / .94)); }
@@ -256,26 +287,23 @@ html:has(.ld) .header-glass, html:has(.ld) .tabbar-inner, html:has(.ld) .lesson-
   .ld-cover h1 > span { animation: ld-up .8s calc(.08s + var(--i) * .11s) var(--ease) backwards; }
   @keyframes ld-up { from { opacity: 0; transform: translateY(22px); } }
 }
-@media print { .ld-stage, .ld-credit { display: none; } .ld-on { color: #000; --ink: #000; --ink-soft: #222; } .ld { margin-top: 0; } }
+@media print { .ld-stage, .ld-credit { display: none; } .ld-paper { background: none; box-shadow: none; } .ld-on { color: #000; --ink: #000; --ink-soft: #222; } .ld { margin-top: 0; } }
 
 /* ---------- phones ---------- */
 @media (max-width: 639.98px) {
-  .ld-first { padding-top: 6.5rem; gap: 1.1rem; }
-  .ld-arc { --ry: 11.6rem; margin: 0 .9rem; }
+  .ld-home { --ry: 11.6rem; --pt: 6.5rem; }
+  .ld-first { gap: 1.1rem; }
+  .ld-arc, .ld-marks { margin: 0 .9rem; }
   .ld-marks span { width: 24px; height: 24px; font-size: .75rem; }
   .ld-bead { width: 60px; height: 60px; margin: -30px 0 0 -30px; font-size: 1.125rem; }
   .ld:not([data-live]) .ld-bead span, .ld-first:not([data-wet]) .ld-bead span { width: 42px; height: 42px; }
   .ld-glow { width: 300px; height: 300px; margin: -150px; }
-  .ld-now { font-size: 3.1rem; }
+  .ld-now { font-size: min(3.1rem, 12.6vw); }
   .ld-state { margin-top: .3rem; font-size: var(--text-small); }
   .ld-arc-in h1 { font-size: 1.25rem; }
   .ld-card .ld-where { display: none; }
   .ld-arc-in::before { background: radial-gradient(closest-side, light-dark(rgb(255 250 242 / .3), rgb(20 12 28 / .74)) 46%, transparent); }
   .ld-card { min-height: 17.4rem; }
-  .ld-plates { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
-  .ld-plate { padding: .8rem .95rem; }
-  .ld-plates:has(> :nth-child(3)) > :last-child { display: none; }
-  .ld-plate-t { font-size: .9375rem; -webkit-line-clamp: 3; }
   .ld-rest { padding-top: 20vh; }
 }
 
