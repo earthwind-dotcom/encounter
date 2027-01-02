@@ -155,6 +155,8 @@ export async function finishSetup(db: Db, token: string, typed: unknown, now = D
   return db.tx(async (t) => {
     const userId = await hold(t, token);
     if (userId === null) return null;
+    // Still an admin now, with the account held: a role change either came first or waits for this.
+    if (!(await t.query(`SELECT 1 FROM users WHERE id = $1 AND role = 'admin'`, [userId])).length) return null;
     await t.query('SELECT 1 FROM second_steps WHERE user_id = $1 FOR UPDATE', [userId]);
     const secret = await pendingSecret(t, userId);
     const counter = secret && matchCode(secret, read.app, 0, now);

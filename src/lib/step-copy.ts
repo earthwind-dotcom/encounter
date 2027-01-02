@@ -31,11 +31,12 @@ export const STEP = {
     es: '¿Sin teléfono y sin códigos? La persona que administra el servidor de Encounter puede desactivar este paso por ti.',
     pt: 'Sem celular e sem códigos? A pessoa que cuida do servidor do Encounter pode desativar esta etapa para você.',
   },
-  signInAgain: {
-    en: 'Your account has no password, so sign out and sign in again. Then you can make your change.',
-    es: 'Tu cuenta no tiene contraseña, así que cierra sesión y vuelve a entrar. Después podrás hacer tu cambio.',
-    pt: 'Sua conta não tem senha, então saia e entre de novo. Depois você pode fazer a mudança.',
+  noPassword: {
+    en: 'Your account has no password yet. We can email you a link to choose one. Then you’re signed in again and can make your change.',
+    es: 'Tu cuenta todavía no tiene contraseña. Podemos enviarte por correo un enlace para elegir una. Después quedas dentro de nuevo y puedes hacer tu cambio.',
+    pt: 'Sua conta ainda não tem senha. Podemos enviar por e-mail um link para você escolher uma. Depois você já entra de novo e pode fazer a mudança.',
   },
+  getLink: { en: 'Get the link', es: 'Pedir el enlace', pt: 'Pedir o link' },
   allSet: { en: 'You’re all set', es: 'Todo listo', pt: 'Tudo certo' },
   allSetIntro: { en: 'There’s nothing to confirm right now.', es: 'No hay nada que confirmar por ahora.', pt: 'Não há nada para confirmar agora.' },
 

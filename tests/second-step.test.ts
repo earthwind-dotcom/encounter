@@ -308,6 +308,15 @@ describe('setting it up', () => {
     expect(await finishSetup(db, s, codeAt(secret, at()))).toBeNull();
   });
 
+  it('doesn’t finish for someone who stopped being an admin meanwhile', async () => {
+    const u = await person();
+    const s = await createSession(db, u.id);
+    await startSetup(db, u.id);
+    await db.query(`UPDATE users SET role = 'learner' WHERE id = $1`, [u.id]);
+    expect(await finishSetup(db, s, codeAt((await pendingSecret(db, u.id))!, at()))).toBeNull();
+    expect((await stepStatus(db, u.id)).on).toBe(false);
+  });
+
   it('a new phone takes over only when its first code is in', async () => {
     const { u, token } = await protectedAdmin();
     const old = await secretOf(u);
@@ -562,6 +571,15 @@ describe('asking again (control 4)', () => {
     const third = await google({ sub: 'max', email: 'max@gmail.com' }, { session: again.session });
     expect(await getSessionUser(db, third.session)).toMatchObject({ step: 'enter' });
     expect(await provedRecently(db, third.session)).toBe(false);
+  });
+
+  it('with no password, and Google switched off on the server, the page offers a link by email', async () => {
+    const me = (await getSessionUser(db, (await google({ sub: 'nia', email: 'nia@gmail.com' })).session))!;
+    jar.set(SESSION_COOKIE, await createSession(db, me.id));
+    await age(me, 11);
+    const page = renderToStaticMarkup(createElement('div', null, (await StepPage({ searchParams: Promise.resolve({}) })) as ReactElement));
+    expect(page).toContain('href="/forgot"');
+    expect(page).not.toContain('name="password"');
   });
 
   it('the page asks for what will work, or says there’s nothing to do', async () => {

@@ -178,8 +178,12 @@ async function pendingCode(id: number): Promise<string> {
 }
 /** Turns the second step on for someone, from a session of its own. */
 async function giveStep(id: number): Promise<void> {
+  // Only an admin can finish setting it up, so the others here are one for a moment.
+  const [{ role }] = await db.query<{ role: string }>('SELECT role FROM users WHERE id = $1', [id]);
+  await db.query(`UPDATE users SET role = 'admin' WHERE id = $1`, [id]);
   await startSetup(db, id);
   expect(await finishSetup(db, await createSession(db, id, 'vitest'), await pendingCode(id))).not.toBeNull();
+  await db.query('UPDATE users SET role = $1 WHERE id = $2', [role, id]);
 }
 const stepRow = (id: number, where: string) => count(`SELECT count(*)::int AS n FROM second_steps WHERE user_id = $1 AND ${where}`, [id]);
 

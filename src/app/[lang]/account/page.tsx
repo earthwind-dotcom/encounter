@@ -252,7 +252,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         <Row id="delete" icon={<Trash2 size={18} />} title={c('danger')} hint={c('dangerHint')}>
           <details className="sans text-small" open={params.delete === 'confirm' || params.delete === 'open' || undefined}>
             <summary className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-full border border-[var(--rule-strong)] px-4 py-2 font-medium text-[var(--danger)] hover:bg-[var(--glass-inner-hover)] [&::-webkit-details-marker]:hidden">{c('deleteMine')}</summary>
-            <form action={deleteAccount} data-clears-drafts className="well mt-3 max-w-md p-5">
+            <form action={deleteAccount} data-clears-drafts="once-deleted" className="well mt-3 max-w-md p-5">
               <p className="mb-4 text-[var(--ink-soft)]">{c('deleteWarn')}</p>
               <label className="field">
                 <span>{c('typeToConfirm').replace('{word}', DELETE_WORD[lang])}</span>

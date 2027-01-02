@@ -51,7 +51,12 @@ export default async function SecondStep({ searchParams }: { searchParams: Promi
     <AuthShell title={user.step === 'enter' ? c('title') : c('again')} intro={user.step === 'enter' ? c('codeIntro') : c('againIntro')}>
       {(code || hasPassword) && <ConfirmForm next={next} ask={code ? 'code' : 'password'} lang={lang} />}
       {google && <div className={hasPassword ? 'mt-3' : 'mt-8 lg:mt-0'}><GoogleButton next={stepHref('enter', next)} lang={lang} /></div>}
-      {!code && !hasPassword && !google && <p className="mt-8 text-ui leading-relaxed lg:mt-0">{c('signInAgain')}</p>}
+      {!code && !hasPassword && !google && (
+        <div className="mt-8 lg:mt-0">
+          <p className="text-ui leading-relaxed">{c('noPassword')}</p>
+          <Link href={lhref(lang, '/forgot')} className="btn mt-6 min-h-12 w-full">{c('getLink')}</Link>
+        </div>
+      )}
       <form action={signOut} data-clears-drafts className="mt-6 border-t border-[var(--rule)] pt-4">
         <button className="sans inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-small font-medium text-[var(--ink-soft)]"><LogOut size={15} aria-hidden="true" /> {t('signOut', lang)}</button>
       </form>

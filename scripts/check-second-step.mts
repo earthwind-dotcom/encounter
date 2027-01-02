@@ -162,6 +162,35 @@ try {
   await third.locator('[data-second-step=off]').waitFor();
   check(true, 'it can be turned off');
   await third.context().close();
+
+  // 5. Deleting an account may stop to ask first, so unsaved words leave the device only once it has happened.
+  const fourth = await newPage();
+  await fourth.goto(`${BASE}/signup?next=/account`, { waitUntil: 'networkidle' });
+  await fourth.fill('input[name=name]', 'Omar Sample');
+  await fourth.fill('input[name=email]', `omar-${Date.now().toString(36)}@example.test`);
+  await fourth.fill('input[name=password]', PASSWORD);
+  await fourth.check('input[name=consent]');
+  await fourth.locator('form button[class*=btn]').last().click();
+  await fourth.waitForURL(at('/account'));
+  const draft = () => fourth.evaluate(() => localStorage.getItem('enc-draft:0:note:test'));
+  await fourth.waitForLoadState('networkidle');
+  await fourth.evaluate(() => localStorage.setItem('enc-draft:0:note:test', JSON.stringify({ body: 'private', at: 1 })));
+  const remove = async (word: string) => {
+    if (!(await fourth.locator('#delete input[name=confirm]').isVisible())) await fourth.locator('#delete summary').click();
+    await fourth.fill('#delete input[name=confirm]', word);
+    await fourth.locator('#delete form button').click();
+  };
+  await remove('not yet');
+  await fourth.waitForURL((u) => u.searchParams.get('delete') === 'confirm');
+  check(await draft(), 'a delete that was sent back keeps what wasn’t saved yet');
+  await remove('DELETE');
+  await fourth.waitForURL((u) => u.searchParams.has('deleted'));
+  await fourth.waitForTimeout(500);
+  check(!(await draft()), 'and one that happened takes it off the device');
+  await fourth.evaluate(() => localStorage.setItem('enc-draft:0:note:test', '{"body":"x","at":1}'));
+  await fourth.goto(`${BASE}/?deleted=1`, { waitUntil: 'networkidle' });
+  check(await draft(), 'a link to that page removes nothing by itself');
+  await fourth.context().close();
   console.log('check:second-step passed');
 } finally {
   await browser.close();

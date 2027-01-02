@@ -192,7 +192,8 @@ for 15 minutes.
 **Asked again.** This part is for everyone, from the day it is merged, with or without a key: connecting or
 disconnecting Google and deleting an account ask who you are again, unless you signed in within ten minutes. So do
 changing a role, making a reset link, approving Claude and changing the step itself, for admins. It asks for the code if
-the step is on, otherwise the password or Google.
+the step is on, otherwise the password or Google. Google doesn't have people sign in again for this: in a browser already
+signed in to Google it can be one click. The second step's code is the stronger answer.
 
 **The record comes with it.** Turning the step on or off and making new recovery codes are saved together with their row
 in the activity record. If the row can't be written, they don't happen, and the page shows an error.
@@ -201,9 +202,17 @@ in the activity record. If the row can't be written, they don't happen, and the 
 
 - **Don't deploy while the nightly backup runs** (03:30 on the Mac, a few minutes). The backup holds the tables, so the
   database change would have to wait, and gives up after ten seconds.
-- **Before rolling back**, tell the database which changes the older version knows, or its health check fails and Railway
-  won't switch to it: `DELETE FROM schema_migrations WHERE id > N;`, with `N` the number `/api/health` called `expected`
-  on that version (19 before the activity record). Nothing else is removed, and going forward again puts the rows back.
+- **Rolling back** needs the database told which changes the older version knows, or its health check fails and Railway
+  won't switch to it. In the database's own shell on Railway:
+  1. `SELECT max(id) FROM schema_migrations;` It should say 21. If it doesn't, stop and find out why.
+  2. Have the rollback ready to press. Then run `DELETE FROM schema_migrations WHERE id > N;` and press it **at once**: a
+     restart in between puts the rows back. `N` is 19 for the version before the activity record, and 20 for the one with
+     the activity record alone. Never lower, or older changes would run again.
+  3. `/api/health` answers 503 from that moment until the older version is up, so the uptime check may open an issue.
+     Close it by hand.
+
+  Only those rows are removed. Going forward again puts them back by running the same changes, which are safe to run
+  twice, so the rule about the nightly backup holds then too.
 - **After rolling back** to a version without the step: the site works, and the tables stay where they are. That version
   doesn't know about codes, so until you go forward again treat every admin account as protected by its password or Google
   alone.
