@@ -1,0 +1,31 @@
+# Code controls in this project
+
+Bar: OWASP ASVS 5.0.0 Level 2, plus the Level 3 rules on access, logging and secrets
+Last checked: 2027-01-01
+Checked by: a Claude Code session that read the code and the tests. It also wrote the fixes in the same pull request, so someone else has to read those.
+
+Yes needs proof someone else can open. No needs a plan and a date. The dates are proposed, not yet agreed. Checked from the code, its tests and the public pages only: not the live database, the hosting account or the backup computer. This repository is public, so keep anything an attacker could use out of this file.
+
+| # | Control | Met | Proof, or plan and date |
+|---|---|---|---|
+| 1 | One account per person | Yes | One account per email (`src/lib/migrations.ts` 1; `tests/auth.test.ts` "rejects a duplicate email"). In production only `ADMIN_EMAILS` start as admin (same file). No shared or default sign-in in the code |
+| 2 | Second sign-in step | No | None in the app. Build it for admins first, then offer it to everyone, by 2027-01-31 |
+| 3 | Passwords hashed, tries limited | No | Done: scrypt with a salt (`src/lib/auth.ts`), limits per address and per account (`tests/throttle-enumeration.test.ts`), "forgot password" gives nothing away (`tests/controls.test.ts`). Missing: refusing known leaked passwords, advising 15 characters, a stronger scrypt setting. By 2027-01-31 |
+| 4 | Sessions end | No | Done: 60 days after signing in (`tests/controls.test.ts`), at sign-out and when the account goes (`tests/auth.test.ts`), after a password reset (`tests/google-link-reset.test.ts`). Missing: a shorter limit for admins, and asking again before sign-in settings or roles change. Build with control 2, by 2027-01-31 |
+| 5 | Server checks person, role and record | Yes | `tests/authz-matrix.test.ts` calls every action and protected route as each role, and fails if one has no row in `src/lib/authz-matrix.ts`. Other people's records: the same file, `tests/forum.test.ts`, `tests/groups.test.ts` |
+| 6 | Everything sent in is checked | Yes | Type and length in `src/app/actions.ts`, `src/lib/member-writes.ts` and `src/lib/forum-text.ts`. Size counted as it arrives, and made-up roles and ids refused: `tests/controls.test.ts`. No file uploads |
+| 7 | No outside text run as code | Yes | Values go to the database as parameters (`src/lib/db.ts`). Raw HTML only in listed files, which draw our own content (`tests/controls.test.ts` "raw HTML"). Emails escape names (`tests/auth.test.ts`) |
+| 8 | Own pages only, security headers | Yes | `tests/security-headers.test.ts`, seen on the live site 2027-01-01. Changes come only from our pages: Next's own check on actions, `src/lib/same-origin.ts`, `src/app/api/oauth/decision/route.ts`. Sign-in returns only to this site (`tests/controls.test.ts`). Could be tighter: inline scripts are allowed because Next needs them |
+| 9 | Encrypted in transit and at rest | No | In transit: yes, and the live site refuses TLS older than 1.2 (tried 2027-01-01). Backups are sealed with `age` (`scripts/backup/backup.sh`). Missing: written confirmation that the host encrypts the database's disk, and a decision on encrypting notes inside the database. By 2027-01-31 |
+| 10 | Keys with the host, least access | No | No keys in the code: a secrets scan of the whole history on every pull request (`.github/workflows/check.yml`). Missing: a dated list of keys, and a check that the app's database account can do only what it needs. By 2027-01-15 |
+| 11 | Record of who did what, and read | No | Kept today: what Claude did (`claude_calls`) and hidden forum posts (`forum_moderation`). Missing: sign-ins, refusals, role changes, reset links made by an admin, and an admin opening a person's page or the Talk desk. Plan: one table, ID numbers only, kept a year, named on the privacy page, read monthly. By 2027-01-31 |
+| 12 | Safe errors | Yes | People see a short code, never the error. Alerts leave out addresses' private parts (`tests/error-alerts.test.ts`, `tests/controls.test.ts`), and a refused write no longer carries the person's words (`tests/controls.test.ts`). In production the app refuses to run on the stand-in database (`tests/prod-safety.test.ts`) |
+| 13 | Private pages not stored | Yes | `tests/public-cache.test.ts` and `npm run check:cache`; `/signin` answered `no-store` on the live site 2027-01-01. Reset links work once, for an hour (24 if an admin makes one) |
+| 14 | Pull request, tests, separate review | No | Every change has a pull request and checks that must pass. Missing: a recorded review. The last 12 merged pull requests have none on GitHub. Plan: a second session reviews each one and posts it there. By 2027-01-15 |
+| 15 | Packages scanned and fixed in time | Yes | GitHub's package alerts: none open 2027-01-01. `npm audit`: 0, after this pull request updates `js-yaml` (1 high) |
+| 16 | Test and live apart, no real records | Yes | Tests make their own people in a throwaway database (`createTestDb` in `src/lib/db.ts`; `DATA.md`, Test data) |
+| 17 | Backups run, one restored this quarter | No | The scripts exist (`scripts/backup/`, `docs/OPS.md`), but no dated result was open to this check. Plan: run the restore drill and write its date here. By 2027-01-15 |
+| 18 | Export, delete, delete dates | No | Done: deleting an account removes its records (`tests/auth.test.ts`, `tests/privacy.test.ts`), and people can download their notes, notebook and posts (`tests/you.test.ts`). Missing from the download: progress, practice days, groups, suggestions and the faith answer. Talk messages have no delete date. By 2027-01-31 |
+| 19 | Written risk list | No | None. Write it outside this public repository and put its date here. By 2027-01-15 |
+| 20 | Vendors listed, leak plan walked through | No | Vendors are in `DATA.md`; regions and some agreements aren't confirmed. Missing: a leak plan for Encounter, walked through once. By 2027-01-31 |
+| A | AI inside: rules A1 to A9 | No | Only admins' own Claude (`AI.md`). Done: what it may see, undo, limits and a call log (`tests/connector.test.ts`). Missing: separate read and write permission, marking other people's text, and a test that a model picks the right tool. By 2027-02-28 |

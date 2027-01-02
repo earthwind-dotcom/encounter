@@ -1,6 +1,7 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { getDb } from '@/lib/db';
 import { maybePurge } from '@/lib/auth';
+import { readCapped } from '@/lib/read-capped';
 import { identify } from '@/lib/connector/oauth';
 import { allow, callerIp, json, preflight, publicOrigin, withCors } from '@/lib/connector/http';
 import { buildServer } from '@/lib/connector/server';
@@ -25,11 +26,13 @@ export async function POST(request: Request): Promise<Response> {
   }
   if (!allow(`mcp:${who.connectionId}`, 180, 60_000)) return json({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
 
+  const body = await readCapped(request, 1_000_000);
+  if (body === null) return json({ error: 'too_large' }, 413);
   const server = buildServer(who.user, origin);
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   await server.connect(transport);
   try {
-    return withCors(await transport.handleRequest(request));
+    return withCors(await transport.handleRequest(new Request(request.url, { method: 'POST', headers: request.headers, body })));
   } finally {
     await server.close();
   }

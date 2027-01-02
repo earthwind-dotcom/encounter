@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { safeNext } from './access';
 import { siteUrl } from './email';
 
 /**
@@ -64,7 +65,7 @@ export function decodeFlow(raw: string | undefined): Flow | null {
   }
 }
 
-export const safeNext = (v: unknown) => (typeof v === 'string' && v.startsWith('/') && !v.startsWith('//') && !v.startsWith('/\\') ? v : '/');
+export { safeNext };
 
 export const pkceChallenge = (verifier: string) => b64url(createHash('sha256').update(verifier).digest());
 

@@ -10,7 +10,7 @@ import { z } from 'zod';
 import { getDb, type Db } from '@/lib/db';
 import { endConnections } from '@/lib/connector/oauth';
 import { TALK_TOPICS } from '@/lib/talk-topics';
-import { isPracticeDay, setDone, setPracticeDay, setTalkStatus, writeNote } from '@/lib/member-writes';
+import { TALK_STATUS, isPracticeDay, setDone, setPracticeDay, setTalkStatus, writeNote } from '@/lib/member-writes';
 import {
   MIN_PASSWORD_LENGTH,
   SESSION_COOKIE,
@@ -28,7 +28,9 @@ import {
   throttle,
   unlinkGoogle,
   canReadTalk,
+  type Role,
 } from '@/lib/auth';
+import { safeNext } from '@/lib/access';
 import { clientIpFrom } from '@/lib/client-ip';
 import { isDeleteConfirmation } from '@/lib/delete-confirm';
 import { after } from 'next/server';
@@ -74,12 +76,6 @@ async function fail(message: string): Promise<FormState> {
   const lang = await getLang();
   return { error: lang === 'en' ? message : (ERRORS[message]?.[lang] ?? message) };
 }
-
-const safeNext = (v: FormDataEntryValue | null) => {
-  const s = typeof v === 'string' ? v : '';
-  // With nowhere asked for, a member lands on their home.
-  return s.startsWith('/') && !s.startsWith('//') && !s.startsWith('/\\') ? s : '/';
-};
 
 /** The address the brake counts against: x-real-ip or the hop our edge appended, never the spoofable leftmost. */
 async function clientIp() {
@@ -359,16 +355,20 @@ export async function requestConversation(_: FormState, form: FormData): Promise
   return { ok: true };
 }
 
+/** A row number. An action's arguments come from the browser, whatever their types say here. */
+const isId = (v: unknown): v is number => Number.isInteger(v) && (v as number) > 0 && (v as number) <= 2_147_483_647;
+
 export async function setRequestStatus(id: number, status: 'new' | 'replied' | 'closed') {
   const user = await getCurrentUser();
-  if (!canReadTalk(user)) return;
+  if (!canReadTalk(user) || !isId(id) || !TALK_STATUS.includes(status)) return;
   await setTalkStatus(await getDb(), id, status);
   revalidatePath('/facilitate');
 }
 
+const ROLES: readonly Role[] = ['learner', 'facilitator', 'admin'];
 export async function setRole(userId: number, role: 'learner' | 'facilitator' | 'admin') {
   const user = await getCurrentUser();
-  if (!user || user.role !== 'admin' || user.id === userId) return;
+  if (!user || user.role !== 'admin' || user.id === userId || !isId(userId) || !ROLES.includes(role)) return;
   const db = await getDb();
   await db.query('UPDATE users SET role = $1 WHERE id = $2', [role, userId]);
   if (role !== 'admin') await endConnections(db, userId); // only admins may have Claude connected
@@ -571,12 +571,17 @@ export async function requestPasswordReset(_: FormState, form: FormData): Promis
   throttle.fail(ip, 'forgot'); // every request counts toward the limit, found or not
   const db = await getDb();
   const user = await findUserByEmail(db, email);
-  if (user) {
+  // One inbox gets at most twenty an hour, wherever they're asked from. Upper case: sign-in counts under the lower-cased email.
+  const inbox = `FORGOT:${email}`;
+  if (!user || throttle.accountBlocked(inbox)) return { ok: true };
+  throttle.accountFail(inbox);
+  // The language of the page they asked from: they are reading it right now. The account's saved
+  // language can be stale (e.g. set while browsing in another language).
+  const lang = await getLang();
+  // After the answer, so how long it takes says nothing about who has an account.
+  after(async () => {
     const { createPasswordReset, EMAILED_RESET_HOURS } = await import('@/lib/auth');
     const { sendEmail, siteUrl } = await import('@/lib/email');
-    // The language of the page they asked from: they are reading it right now. The account's saved
-    // language can be stale (e.g. set while browsing in another language).
-    const lang = await getLang();
     const token = await createPasswordReset(db, user.id, null, EMAILED_RESET_HOURS);
     await sendEmail({
       to: user.email,
@@ -584,7 +589,7 @@ export async function requestPasswordReset(_: FormState, form: FormData): Promis
       text: RESET_MAIL.body[lang].replace('{name}', user.name),
       action: { label: RESET_MAIL.button[lang], href: `${siteUrl()}/reset/${token}` },
     });
-  }
+  });
   return { ok: true };
 }
 
@@ -592,7 +597,7 @@ export async function requestPasswordReset(_: FormState, form: FormData): Promis
 
 export async function issueResetLink(userId: number): Promise<string | null> {
   const user = await getCurrentUser();
-  if (!user || user.role !== 'admin') return null;
+  if (!user || user.role !== 'admin' || !isId(userId)) return null;
   const { createPasswordReset } = await import('@/lib/auth');
   const token = await createPasswordReset(await getDb(), userId, user.id);
   return `/reset/${token}`;

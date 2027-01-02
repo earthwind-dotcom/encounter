@@ -14,6 +14,8 @@ import { ACTION_MATRIX, AUTHZ_ROLES, ROUTE_MATRIX, type AuthzRole, type Outcome 
 // ---------- the request the server code sees ----------
 
 const jar = new Map<string, string>();
+/** Work an action leaves for after its answer (next/server `after`). */
+const later: (() => unknown)[] = [];
 let db: Db;
 
 vi.mock('next/headers', () => ({
@@ -41,7 +43,7 @@ vi.mock('next/navigation', async (orig) => ({
   },
 }));
 vi.mock('next/cache', async (orig) => ({ ...(await orig<typeof import('next/cache')>()), refresh: () => {}, revalidatePath: () => {}, revalidateTag: () => {} }));
-vi.mock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), after: () => {} }));
+vi.mock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), after: (fn: () => unknown) => void later.push(fn) }));
 vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>()), getDb: async () => db }));
 
 const actions = {
@@ -415,7 +417,9 @@ const SCENARIOS: Record<keyof Actions, Scenario> = {
     return (await count('SELECT count(*)::int AS n FROM cohort_leaders WHERE cohort_id = $1 AND user_id = $2', [w.cohort.id, w.ids.other])) === 0;
   },
   requestPasswordReset: async (w) => {
+    later.length = 0;
     await settle(actions.requestPasswordReset(undefined, form({ email: `other-${w.n}@authz.test` })));
+    for (const fn of later.splice(0)) await fn(); // the link is made after the answer
     return (await count('SELECT count(*)::int AS n FROM password_resets WHERE user_id = $1', [w.ids.other])) === 1;
   },
   issueResetLink: async (w) => {

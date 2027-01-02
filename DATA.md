@@ -12,7 +12,7 @@ Why level 3: people write private notes about their faith and can send messages 
 |---|---|---|---|
 | Name, email, scrambled password, language, joined and last signed in | Sign-in | The person, admins. Name only: leaders of a group they join, and its forum | They delete the account |
 | Google account ID, for people who use Google sign-in | Sign-in | Nobody in the app | They disconnect it or delete the account |
-| Sign-in sessions: scrambled key, browser name | Keep someone signed in | Nobody in the app | 60 days unused, or at sign-out |
+| Sign-in sessions: scrambled key, browser name | Keep someone signed in | Nobody in the app | 60 days after signing in, or at sign-out |
 | Password reset records | Reset links | Nobody | 7 days |
 | Notes and study notebook (stored as plain text) | Their own study | The person. The database owner could technically read them and doesn't | They delete them or the account |
 | Lessons done, last page opened, practice days | Show where they are | The person; group leaders and admins see lessons done; admins see last activity, never which page | They delete the account |
@@ -44,6 +44,7 @@ Why level 3: people write private notes about their faith and can send messages 
 - FTC Act (we do what the privacy page says) and Montana's breach notice law.
 
 ## Open items
-- Fill in `CONTROLS.md`.
+- `CONTROLS.md` lists what isn't met yet, with dates.
+- Talk messages have no delete date. Recommended: a year after they're answered.
 - Notes and notebooks aren't encrypted inside the database. The privacy page says so.
 - Confirm the hosting region and which agreement covers each vendor.
