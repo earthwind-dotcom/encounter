@@ -1,7 +1,7 @@
 # Handoff: the full look (branch `concept/full-look`)
 
 Three sample screens, not merged and not live: the member home, the course cover and a session. Updated 2027-01-02.
-**The direction is decided: keep it** (the owner, 2027-01-02). `main` is merged in up to #139.
+**The direction is decided: keep it** (the owner, 2027-01-02). `main` is merged in up to #140.
 This repo is public, so the owner's notes, the picture page and the plan are in the private vault note "App Remodel", step 4b.
 
 ## What's done
@@ -10,7 +10,22 @@ This repo is public, so the owner's notes, the picture page and the plan are in 
 - **Session:** the question in glass, the steps as a strand on wide screens, then plain paper for reading. No words changed.
 - **Light theme** is a clear morning with dark ink. **Dark theme** is the hour before dawn.
 - **The light home photo has its own color now** (2027-01-02). A pale veil over the pre-dawn photo had turned it grey. `public/photos/land/arbel-morning*.webp` is the same frame graded for daylight: in OKLab, shadows lifted to a floor of .49, curve .88, color times 1.45 with a soft limit at .12. `LAND.arbel.day` in `scenes.ts` points at it, and `sky()` in `land.tsx` switches it when a theme is picked by hand. The first screen's photo also stays whole now: the next place comes up after it.
-- **A bug fixed on the way** (commit f337aa0, `src/lib/db.ts`, with a test): pages and API routes could each open their own local PGlite on one folder and miss each other's writes. Local and test only; production is Postgres. It can go to `main` on its own.
+
+## Round 3 (2027-01-02), from an independent read
+- **The arc's words** stay on one line each and clear of the numbers: `fit()` in `hand.ts` measures them against the arc, makes the large line smaller if it would touch, and lifts a greeting that can't fit above the arc.
+- **All thirteen done:** the arc says "All thirteen", and the cover has a button to the last page.
+- **Credits** link each license to its deed and name the work on the photo's link. A recolored share-alike photo says our version has the same license.
+- **Daylight versions** of the lake, the boat and the synagogue, as Arbel had (`*-morning*.webp`, `day` in `scenes.ts`). The haze beside a part's title fades out with no edge.
+- **A locked session** opens in the same place as an open one, with what's inside and the way in on the page of paper.
+- **The home's first screen** shows the four parts and how far along each is (wide screens only), not the practice, question and notebook that come further down.
+- **With a keyboard** the sun, the card and the steps come first and the thirteen numbers last. A tap on the sun, or Enter, opens its session. The sun rolls to its place once a day (`enc-sun`, kept on the device).
+- **Photos:** a small start-up script (`hang` in `land.tsx`, listed in `tests/controls.test.ts`) asks only for the photo of the theme in use, and CSS lays it where the scripts will find it (`crop`), so it doesn't change or jump.
+- **Found on the way:** the arc's glass could stay undrawn until something moved. Drawn again now as soon as its canvas shows.
+- The local database change that was here is on its own branch, `fix/one-db-pool`.
+
+## Still in the old look
+- **On Its Own Terms:** its path (`/study`) and its 40 lessons (`/study/1` and on), open and locked. They are the next group.
+- Every other page: Hard Questions, Practices, Library, groups, your pages, sign-in, the facilitator pages.
 
 ## Where things are
 | File | What it does |
