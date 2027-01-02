@@ -29,18 +29,39 @@ type PgTxSql = import('postgres').TransactionSql;
 type PgLite = import('@electric-sql/pglite').PGlite;
 type PgLiteTx = import('@electric-sql/pglite').Transaction;
 
+/**
+ * A refused write comes back with the whole row in it ("Failing row contains ..."), the values sent, and a bad value
+ * quoted in the message. Whoever logs the error would be writing down someone's note. The driver locks some of those
+ * fields so they can't be removed: what goes on from here is a new error, with only what is safe to write down.
+ */
+const SAFE = ['code', 'severity', 'table_name', 'column_name', 'constraint_name', 'table', 'column', 'constraint'];
+async function clean<T>(running: PromiseLike<T>): Promise<T> {
+  try {
+    return await running;
+  } catch (e) {
+    if (!(e instanceof Error) || !('code' in e)) throw e;
+    // Class 22 is a bad value: 'invalid input syntax for type integer: "..."'.
+    const message = String(e.code).startsWith('22') ? e.message.replace(/: "[^]*$/, '') : e.message;
+    const safe = new Error(message);
+    safe.name = e.name;
+    safe.stack = e.stack?.replace(e.message, message);
+    for (const k of SAFE) if (k in e) Object.assign(safe, { [k]: (e as unknown as Record<string, unknown>)[k] });
+    throw safe;
+  }
+}
+
 /** The postgres.js driver (production, and the CI Postgres job). */
 function postgresDb(sql: PgSql): Db {
   const inTx = (t: PgTxSql): Db => {
     const db: Db = {
-      query: async <T,>(text: string, params: unknown[] = []) => (await t.unsafe(text, params as never[])) as unknown as T[],
+      query: async <T,>(text: string, params: unknown[] = []) => (await clean(t.unsafe(text, params as never[]))) as unknown as T[],
       exec: async (text: string) => void (await t.unsafe(text).simple()),
       tx: (fn) => fn(db),
     };
     return db;
   };
   return {
-    query: async <T,>(text: string, params: unknown[] = []) => (await sql.unsafe(text, params as never[])) as unknown as T[],
+    query: async <T,>(text: string, params: unknown[] = []) => (await clean(sql.unsafe(text, params as never[]))) as unknown as T[],
     exec: async (text: string) => void (await sql.unsafe(text).simple()),
     tx: async <T,>(fn: (db: Db) => Promise<T>) => (await sql.begin((t) => fn(inTx(t)))) as T,
   };
@@ -50,14 +71,14 @@ function postgresDb(sql: PgSql): Db {
 function pgliteDb(pg: PgLite): Db {
   const inTx = (t: PgLiteTx): Db => {
     const db: Db = {
-      query: async <T,>(text: string, params: unknown[] = []) => (await t.query<T>(text, params)).rows,
+      query: async <T,>(text: string, params: unknown[] = []) => (await clean(t.query<T>(text, params))).rows,
       exec: async (text: string) => void (await t.exec(text)),
       tx: (fn) => fn(db),
     };
     return db;
   };
   return {
-    query: async <T,>(text: string, params: unknown[] = []) => (await pg.query<T>(text, params)).rows,
+    query: async <T,>(text: string, params: unknown[] = []) => (await clean(pg.query<T>(text, params))).rows,
     exec: async (text: string) => void (await pg.exec(text)),
     tx: <T,>(fn: (db: Db) => Promise<T>) => pg.transaction((t) => fn(inTx(t))),
   };

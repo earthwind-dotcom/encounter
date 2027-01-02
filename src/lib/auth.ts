@@ -174,27 +174,20 @@ export async function createSession(db: Db, userId: number, userAgent = ''): Pro
   return token;
 }
 
-/** The user behind a session token, or null. Sliding expiry keeps regular readers signed in. */
+/** The user behind a session token, or null. A sign-in ends 60 days after it began, used or not, as its cookie does. */
 export async function getSessionUser(db: Db, token: string | undefined | null): Promise<User | null> {
   if (!token) return null;
   const id = sha256(token);
-  const rows = await db.query<User & { expires_at: Date | string }>(
-    `SELECT u.id, u.email, u.name, u.role, u.lang, s.expires_at
+  const rows = await db.query<User & { live: boolean }>(
+    `SELECT u.id, u.email, u.name, u.role, u.lang, (s.expires_at > now() AND s.created_at > now() - $2 * interval '1 day') AS live
        FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = $1`,
-    [id],
+    [id, SESSION_DAYS],
   );
   const row = rows[0];
   if (!row) return null;
-  const expires = new Date(row.expires_at).getTime();
-  if (expires <= Date.now()) {
+  if (!row.live) {
     await db.query('DELETE FROM sessions WHERE id = $1', [id]);
     return null;
-  }
-  if (expires - Date.now() < (SESSION_DAYS / 2) * DAY_MS) {
-    await db.query('UPDATE sessions SET expires_at = $1 WHERE id = $2', [
-      new Date(Date.now() + SESSION_DAYS * DAY_MS).toISOString(),
-      id,
-    ]);
   }
   return { id: row.id, email: row.email, name: row.name, role: row.role, lang: row.lang };
 }

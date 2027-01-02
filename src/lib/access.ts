@@ -61,8 +61,14 @@ export const isPublic = (href: string) => gateFor(href) === null;
 export const canOpen = (href: string, signedIn: boolean) => signedIn || isPublic(href);
 
 /** A `next` value that can only point back into this site. */
-export function safeNext(next: string | undefined | null, fallback = '/'): string {
-  if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return fallback;
+export function safeNext(next: unknown, fallback = '/'): string {
+  if (typeof next !== 'string' || !next.startsWith('/')) return fallback;
+  // Read it the way a browser will, which drops tabs and line breaks and takes a backslash for a slash.
+  try {
+    if (new URL(next, 'https://here.invalid').origin !== 'https://here.invalid') return fallback;
+  } catch {
+    return fallback;
+  }
   return next;
 }
 
