@@ -1,6 +1,7 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import type { Db } from './db';
+import { purgeActivity, writeActivity } from './activity';
 import { endConnections, purgeConnector } from './connector/oauth';
 
 /**
@@ -82,11 +83,20 @@ export async function createUser(
   db: Db,
   { email, name, password, lang = 'en', role }: { email: string; name: string; password: string; lang?: User['lang']; role?: Role },
 ): Promise<User> {
-  const rows = await db.query<User>(
-    `INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, $3, $4, $5) RETURNING ${USER_COLUMNS}`,
-    [normalizeEmail(email), name.trim(), await hashPassword(password), lang, role ?? (await defaultRole(db, email))],
-  );
-  return rows[0];
+  const hash = await hashPassword(password);
+  const starts = role ?? (await defaultRole(db, email));
+  return db.tx(async (t) => {
+    const [user] = await t.query<User>(`INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, $3, $4, $5) RETURNING ${USER_COLUMNS}`, [
+      normalizeEmail(email),
+      name.trim(),
+      hash,
+      lang,
+      starts,
+    ]);
+    // An admin nobody made by hand is in the activity record too.
+    if (!role && starts === 'admin') await writeActivity(t, 'admin_by_settings', null, user.id);
+    return user;
+  });
 }
 
 /**
@@ -137,16 +147,19 @@ export function signupNoticeEmail(owner: Pick<User, 'email' | 'name'>, lang: Use
 /** Someone whose password was just checked, and the stored hash it matched. `startSession` signs them in only while that hash stands. */
 export interface Verified { user: User; hash: string }
 
-export async function authenticate(db: Db, email: string, password: string): Promise<Verified | null> {
+export const authenticate = async (db: Db, email: string, password: string): Promise<Verified | null> => (await checkPassword(db, email, password)).verified;
+
+/** The same, and whose account the email names, right password or not: for the activity record, never for the answer. */
+export async function checkPassword(db: Db, email: string, password: string): Promise<{ verified: Verified | null; accountId: number | null }> {
   const rows = await db.query<User & { password_hash: string }>(
     `SELECT ${USER_COLUMNS}, password_hash FROM users WHERE email = $1`,
     [normalizeEmail(email)],
   );
   const row = rows[0];
   const ok = await verifyPassword(password, row?.password_hash ?? (await getDummyHash()));
-  if (!row || !ok) return null;
+  if (!row || !ok) return { verified: null, accountId: row?.id ?? null };
   await db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [row.id]);
-  return { user: { id: row.id, email: row.email, name: row.name, role: row.role, lang: row.lang }, hash: row.password_hash };
+  return { verified: { user: { id: row.id, email: row.email, name: row.name, role: row.role, lang: row.lang }, hash: row.password_hash }, accountId: row.id };
 }
 
 /**
@@ -276,18 +289,25 @@ export async function purge(db: Db, now = new Date()): Promise<{ sessions: numbe
 
 let lastPurge = 0;
 const PURGE_EVERY_MS = 3_600_000;
-/** Runs `purge` if it hasn't run in the last hour (per process). Never throws. */
+/** Runs each part of the clean-up if it hasn't run in the last hour (per process). One that fails doesn't stop the others. True when all of them worked; never throws. */
 export async function maybePurge(db: Db, now = Date.now()): Promise<boolean> {
   if (now - lastPurge < PURGE_EVERY_MS) return false;
   lastPurge = now;
-  try {
-    await purge(db, new Date(now));
-    await purgeConnector(db, new Date(now));
-    return true;
-  } catch (e) {
-    console.error('[purge] failed', e instanceof Error ? e.message : e);
-    return false;
+  const parts = {
+    sessions: () => purge(db, new Date(now)),
+    connector: () => purgeConnector(db, new Date(now)),
+    activity: () => purgeActivity(db),
+  };
+  let all = true;
+  for (const [name, part] of Object.entries(parts)) {
+    try {
+      await part();
+    } catch (e) {
+      all = false;
+      console.error('[purge] failed', name, e instanceof Error ? e.message : e);
+    }
   }
+  return all;
 }
 export const resetPurgeClock = () => void (lastPurge = 0);
 
@@ -329,7 +349,7 @@ export async function redeemPasswordReset(db: Db, token: string, newPassword: st
 }
 
 /** The same, and what `startSession` needs to sign the person in with the password they just chose. */
-export async function setPasswordWithReset(db: Db, token: string, newPassword: string): Promise<Verified | null> {
+export async function setPasswordWithReset(db: Db, token: string, newPassword: string): Promise<(Verified & { googleRemoved: boolean }) | null> {
   // One transaction: the link is spent only if the new password and the sign-out everywhere land too.
   return db.tx(async (t) => {
     const rows = await t.query<{ user_id: number }>(
@@ -344,12 +364,12 @@ export async function setPasswordWithReset(db: Db, token: string, newPassword: s
     await t.query('DELETE FROM sessions WHERE user_id = $1', [userId]);
     // Someone with a stolen session could have connected their own Google account: only one with this account's own
     // email stays. Nobody is locked out, since the new password works, and they can connect another from their page.
-    await t.query(
-      `DELETE FROM identities i USING users u WHERE i.user_id = $1 AND u.id = i.user_id AND i.provider = 'google' AND lower(btrim(i.email)) <> lower(btrim(u.email))`,
+    const removed = await t.query(
+      `DELETE FROM identities i USING users u WHERE i.user_id = $1 AND u.id = i.user_id AND i.provider = 'google' AND lower(btrim(i.email)) <> lower(btrim(u.email)) RETURNING 1`,
       [userId],
     );
     await endConnections(t, userId); // a new password disconnects Claude too
-    return { user, hash };
+    return { user, hash, googleRemoved: removed.length > 0 };
   });
 }
 
@@ -365,7 +385,7 @@ export interface GoogleProfile {
 }
 
 export type GoogleOutcome =
-  | { userId: number; created: boolean }
+  | { userId: number; created: boolean; /** Connected to an account that was already here. */ linked?: true }
   | { error: 'email_exists' | 'linked_elsewhere' | 'already_linked' | 'unverified' | 'signed_out' };
 
 /** Held by everything that links Google, and by a password reset, so one always sees what the other did. The account, then its sessions, then its links. */
@@ -423,7 +443,7 @@ export async function resolveGoogleSignIn(
       if ((await t.query("SELECT 1 FROM identities WHERE provider = 'google' AND user_id = $1", [id])).length) return { error: 'already_linked' };
       await t.query("INSERT INTO identities (provider, subject, user_id, email) VALUES ('google', $1, $2, $3)", [p.sub, id, email]);
       await t.query('UPDATE users SET last_login_at = now() WHERE id = $1', [id]);
-      return { userId: id, created };
+      return created ? { userId: id, created } : { userId: id, created, linked: true };
     };
 
     if (current !== null) return p.emailVerified ? link(current) : { error: 'unverified' };
@@ -436,10 +456,12 @@ export async function resolveGoogleSignIn(
     }
 
     if (!p.emailVerified) return { error: 'unverified' };
+    const role = await defaultRole(t, email);
     const rows = await t.query<{ id: number }>(
       'INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, NULL, $3, $4) RETURNING id',
-      [email, p.name.trim() || email.split('@')[0], lang, await defaultRole(t, email)],
+      [email, p.name.trim() || email.split('@')[0], lang, role],
     );
+    if (role === 'admin') await writeActivity(t, 'admin_by_settings', null, rows[0].id);
     return link(rows[0].id, true);
   });
 }
@@ -459,10 +481,9 @@ export async function signInMethods(db: Db, userId: number): Promise<{ hasPasswo
   return { hasPassword: !!u?.has_password, googleEmail: g?.email ?? null };
 }
 
-/** Disconnects Google, but never the last way in: an account without a password keeps it. */
+/** Disconnects Google, but never the last way in: an account without a password keeps it. True when it was connected and now isn't. */
 export async function unlinkGoogle(db: Db, userId: number): Promise<boolean> {
   const { hasPassword } = await signInMethods(db, userId);
   if (!hasPassword) return false;
-  await db.query("DELETE FROM identities WHERE provider = 'google' AND user_id = $1", [userId]);
-  return true;
+  return (await db.query("DELETE FROM identities WHERE provider = 'google' AND user_id = $1 RETURNING 1", [userId])).length > 0;
 }

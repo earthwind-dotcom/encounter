@@ -1,6 +1,8 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '@/lib/db';
+import { noteActivity } from '@/lib/activity';
+import { afterAnswer } from '@/lib/after-answer';
 import { SESSION_COOKIE, SESSION_MAX_AGE_S, getSessionUser, maybePurge, signInWithGoogle, type GoogleOutcome } from '@/lib/auth';
 import { appOrigin, decodeFlow, exchangeCode, flowCookieName, googleEnabled, googleIsAuthoritative, readIdToken, redirectUri, type GoogleError } from '@/lib/google';
 import { LANG_COOKIE, LANG_COOKIE_OPTIONS, langFrom, langToRestore } from '@/lib/i18n';
@@ -52,7 +54,16 @@ export async function GET(request: NextRequest) {
     console.error('[google] sign-in failed:', err instanceof Error ? err.message : err);
     return fail('failed');
   }
-  if ('error' in outcome) return fail(outcome.error);
+  // The activity record. Only what Google really vouched for is written, so nobody can fill it from outside.
+  if ('error' in outcome) {
+    if (!current) afterAnswer(() => noteActivity(db, 'sign_in_refused', null));
+    return fail(outcome.error);
+  }
+  const { userId, linked } = outcome;
+  afterAnswer(async () => {
+    if (linked) await noteActivity(db, 'google_connected', userId);
+    if (token) await noteActivity(db, 'sign_in_google', userId);
+  });
 
   if (!token) return finish('/account?google=connected');
   const res = finish(flow.next);

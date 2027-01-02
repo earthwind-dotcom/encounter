@@ -223,5 +223,7 @@ export const ROUTE_MATRIX = {
   // learner progress: completion only, never notes (src/lib/learner-progress.ts)
   '/facilitate/learners': ADMIN,
   '/facilitate/learners/[id]': ADMIN,
+  // sign-ins and what admins did, by account number (src/lib/activity.ts); opening it is written down too
+  '/facilitate/activity': ADMIN,
   'GET /api/debug/ip': ADMIN,
 } as const satisfies Record<string, AuthzRow>;

@@ -8,6 +8,8 @@ import { redirect } from 'next/navigation';
 import { refresh, revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { getDb, type Db } from '@/lib/db';
+import { noteActivity, writeActivity } from '@/lib/activity';
+import { afterAnswer } from '@/lib/after-answer';
 import { endConnections } from '@/lib/connector/oauth';
 import { TALK_TOPICS } from '@/lib/talk-topics';
 import { TALK_STATUS, isPracticeDay, setDone, setPracticeDay, setTalkStatus, writeNote } from '@/lib/member-writes';
@@ -15,7 +17,7 @@ import {
   MIN_PASSWORD_LENGTH,
   SESSION_COOKIE,
   SESSION_MAX_AGE_S,
-  authenticate,
+  checkPassword,
   createSession,
   deleteSession,
   findUserByEmail,
@@ -140,6 +142,7 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
     redirect(safeNext(form.get('next')));
   }
   await keepSession(await createSession(db, result.user.id, await userAgent()));
+  afterAnswer(() => noteActivity(db, 'sign_in_password', result.user.id));
   redirect(safeNext(form.get('next')));
 }
 
@@ -150,15 +153,19 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   if (throttle.isBlocked(ip, email) || throttle.accountBlocked(email)) return fail('Too many attempts. Please wait a few minutes.');
   const db = await getDb();
   await maybePurge(db); // housekeeping, at most once an hour; never blocks sign-in on failure
-  const verified = await authenticate(db, email, password);
+  const { verified, accountId } = await checkPassword(db, email, password);
   const token = verified && (await startSession(db, verified, await userAgent()));
   if (!token) {
     throttle.fail(ip, email);
     throttle.accountFail(email);
+    // One row either way, after the answer: neither says whether the email has an account. Tries the brake stops
+    // above aren't written, so a flood of them can't fill the record.
+    afterAnswer(() => noteActivity(db, 'sign_in_refused', null, accountId));
     return fail('That email and password do not match.');
   }
   throttle.succeed(ip, email);
   await keepSession(token);
+  afterAnswer(() => noteActivity(db, 'sign_in_password', verified.user.id));
   await restoreSavedLang(verified.user.lang);
   redirect(safeNext(form.get('next')));
 }
@@ -185,7 +192,8 @@ export async function updateName(form: FormData) {
 export async function unlinkGoogleAction() {
   const user = await getCurrentUser();
   if (!user) redirect('/signin');
-  await unlinkGoogle(await getDb(), user.id);
+  const db = await getDb();
+  if (await unlinkGoogle(db, user.id)) afterAnswer(() => noteActivity(db, 'google_disconnected', user.id));
   revalidatePath('/account');
 }
 
@@ -197,6 +205,7 @@ export async function deleteAccount(form: FormData) {
   if (!isDeleteConfirmation(form.get('confirm'))) redirect('/account?delete=confirm#delete');
   const db = await getDb();
   await db.query('DELETE FROM users WHERE id = $1', [user.id]);
+  afterAnswer(() => noteActivity(db, 'account_deleted', user.id));
   (await cookies()).delete(SESSION_COOKIE);
   redirect('/?deleted=1');
 }
@@ -369,9 +378,12 @@ const ROLES: readonly Role[] = ['learner', 'facilitator', 'admin'];
 export async function setRole(userId: number, role: 'learner' | 'facilitator' | 'admin') {
   const user = await getCurrentUser();
   if (!user || user.role !== 'admin' || user.id === userId || !isId(userId) || !ROLES.includes(role)) return;
-  const db = await getDb();
-  await db.query('UPDATE users SET role = $1 WHERE id = $2', [role, userId]);
-  if (role !== 'admin') await endConnections(db, userId); // only admins may have Claude connected
+  // One transaction: a role never changes without its row in the activity record.
+  await (await getDb()).tx(async (t) => {
+    const changed = await t.query('UPDATE users SET role = $1 WHERE id = $2 AND role <> $1 RETURNING 1', [role, userId]);
+    if (changed.length) await writeActivity(t, `role_${role}`, user.id, userId);
+    if (role !== 'admin') await endConnections(t, userId); // only admins may have Claude connected
+  });
   revalidatePath('/facilitate');
 }
 
@@ -599,7 +611,10 @@ export async function issueResetLink(userId: number): Promise<string | null> {
   const user = await getCurrentUser();
   if (!user || user.role !== 'admin' || !isId(userId)) return null;
   const { createPasswordReset } = await import('@/lib/auth');
-  const token = await createPasswordReset(await getDb(), userId, user.id);
+  const token = await (await getDb()).tx(async (t) => {
+    await writeActivity(t, 'reset_link_made', user.id, userId);
+    return createPasswordReset(t, userId, user.id);
+  });
   return `/reset/${token}`;
 }
 
@@ -618,5 +633,9 @@ export async function resetPassword(_: FormState, form: FormData): Promise<FormS
     return fail('This link has expired or was already used. Ask for a new one.');
   }
   await keepSession(session);
+  afterAnswer(async () => {
+    await noteActivity(db, 'password_reset', verified.user.id);
+    if (verified.googleRemoved) await noteActivity(db, 'google_disconnected', verified.user.id);
+  });
   redirect('/');
 }
