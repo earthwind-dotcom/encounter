@@ -1,7 +1,7 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import type { Db } from './db';
-import { purgeActivity } from './activity';
+import { purgeActivity, writeActivity } from './activity';
 import { endConnections, purgeConnector } from './connector/oauth';
 
 /**
@@ -83,11 +83,20 @@ export async function createUser(
   db: Db,
   { email, name, password, lang = 'en', role }: { email: string; name: string; password: string; lang?: User['lang']; role?: Role },
 ): Promise<User> {
-  const rows = await db.query<User>(
-    `INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, $3, $4, $5) RETURNING ${USER_COLUMNS}`,
-    [normalizeEmail(email), name.trim(), await hashPassword(password), lang, role ?? (await defaultRole(db, email))],
-  );
-  return rows[0];
+  const hash = await hashPassword(password);
+  const starts = role ?? (await defaultRole(db, email));
+  return db.tx(async (t) => {
+    const [user] = await t.query<User>(`INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, $3, $4, $5) RETURNING ${USER_COLUMNS}`, [
+      normalizeEmail(email),
+      name.trim(),
+      hash,
+      lang,
+      starts,
+    ]);
+    // An admin nobody made by hand is in the activity record too.
+    if (!role && starts === 'admin') await writeActivity(t, 'admin_by_settings', null, user.id);
+    return user;
+  });
 }
 
 /**
@@ -280,19 +289,25 @@ export async function purge(db: Db, now = new Date()): Promise<{ sessions: numbe
 
 let lastPurge = 0;
 const PURGE_EVERY_MS = 3_600_000;
-/** Runs `purge` if it hasn't run in the last hour (per process). Never throws. */
+/** Runs each part of the clean-up if it hasn't run in the last hour (per process). One that fails doesn't stop the others. True when all of them worked; never throws. */
 export async function maybePurge(db: Db, now = Date.now()): Promise<boolean> {
   if (now - lastPurge < PURGE_EVERY_MS) return false;
   lastPurge = now;
-  try {
-    await purge(db, new Date(now));
-    await purgeConnector(db, new Date(now));
-    await purgeActivity(db);
-    return true;
-  } catch (e) {
-    console.error('[purge] failed', e instanceof Error ? e.message : e);
-    return false;
+  const parts = {
+    sessions: () => purge(db, new Date(now)),
+    connector: () => purgeConnector(db, new Date(now)),
+    activity: () => purgeActivity(db),
+  };
+  let all = true;
+  for (const [name, part] of Object.entries(parts)) {
+    try {
+      await part();
+    } catch (e) {
+      all = false;
+      console.error('[purge] failed', name, e instanceof Error ? e.message : e);
+    }
   }
+  return all;
 }
 export const resetPurgeClock = () => void (lastPurge = 0);
 
@@ -441,10 +456,12 @@ export async function resolveGoogleSignIn(
     }
 
     if (!p.emailVerified) return { error: 'unverified' };
+    const role = await defaultRole(t, email);
     const rows = await t.query<{ id: number }>(
       'INSERT INTO users (email, name, password_hash, lang, role) VALUES ($1, $2, NULL, $3, $4) RETURNING id',
-      [email, p.name.trim() || email.split('@')[0], lang, await defaultRole(t, email)],
+      [email, p.name.trim() || email.split('@')[0], lang, role],
     );
+    if (role === 'admin') await writeActivity(t, 'admin_by_settings', null, rows[0].id);
     return link(rows[0].id, true);
   });
 }

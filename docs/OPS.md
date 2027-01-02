@@ -168,7 +168,8 @@ for a year. Read it once a month, on the day of the restore drill, and write the
 - an admin opening pages they had no reason to.
 
 If something is wrong: make that person a reset link (using it signs them out everywhere), or take their role away on the
-desk. Rows hold account numbers only and can't be changed. If a row can't be written, people still get in, and the log says
+desk. Rows hold account numbers only, and the app can't change them. A person's progress read through Claude is in Claude's own
+log instead (`claude_calls`: who, which tool, when). If a row can't be written, people still get in, and the log says
 `[activity] not written`; role changes and reset links are refused instead.
 
 ## Uptime

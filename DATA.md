@@ -22,7 +22,7 @@ Why level 3: people write private notes about their faith and can send messages 
 | Forum reports | Safety | Admins | The account or the group is deleted |
 | Talk messages: name, contact, what they wrote | So Irwin can reply | Irwin only | When they ask |
 | Suggested edits | Fix the content | Admins | They delete the account |
-| Activity record: sign-ins, refused sign-ins, password resets, Google connected or disconnected, account deletions, role changes, reset links an admin made, and an admin opening a person's page, the Talk messages or the record itself. Account numbers, what and when only (`src/lib/activity.ts`) | Spot someone getting in who shouldn't; admins answer for what they open | Admins | A year. The database refuses to change a row or delete it sooner. A deleted account leaves its bare number until then, so deleting an account can't wipe the trace of what was done to it |
+| Activity record: sign-ins, refused sign-ins, password resets, Google connected or disconnected, account deletions, role changes, an account that starts as an admin, reset links an admin made, and an admin opening a person's page, the Talk messages or the record itself. Account numbers, what and when only (`src/lib/activity.ts`) | Spot someone getting in who shouldn't; admins answer for what they open | Admins | A year. The app can't change a row or delete it sooner: the database refuses. Reading someone's progress through Claude is in Claude's log instead (`claude_calls`: who, which tool, when; 30 days). A deleted account leaves its bare number until then, so deleting an account can't wipe the trace of what was done to it |
 | Daily page counts | See what is used | Admins | Nothing in them about a person |
 
 ## Vendors that touch it
