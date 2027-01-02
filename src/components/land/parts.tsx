@@ -50,7 +50,7 @@ export function SceneCredit({ scene, lang, className = '' }: { scene: SceneName;
       <span className="ld-place">{c.plate ? c.plate.object[lang] : placeName(c.place, lang)}</span>
       {c.plate && <span>{c.plate.tag[lang]}</span>}
       <span>
-        {PHOTO[lang]}: <a href={c.href} rel="noopener" title={titleOf(c.href)}>{c.credit}</a>, {deed ? <a href={deed} rel="license noopener">{c.license}</a> : FREE[lang]}, {(day ? GRADED : EDITED)[lang]}
+        {PHOTO[lang]}: <a href={c.href} rel="noopener" title={titleOf(c.href)}>{c.credit}</a>, {deed ? <a href={deed} rel="license noopener">{c.license}</a> : c.license === 'Public domain' ? FREE[lang] : c.license}, {(day ? GRADED : EDITED)[lang]}
         {day && c.license.includes('SA') && <>; {SAME[lang]}</>}
       </span>
     </p>
